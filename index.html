@@ -1336,9 +1336,10 @@ textarea.grow { resize: none; overflow: hidden; min-height: 34px; display: block
 .class-picker { align-items: stretch; }
 
 /* ---- batch 3 ---- */
-.adv-opt { display: flex; align-items: flex-start; gap: 8px; padding: 3px 4px; border-radius: 6px; }
+.adv-opt { display: flex; align-items: flex-start; gap: 8px; padding: 3px 4px; border-radius: 6px; min-width: 0; }
 .advb-ticks { display: flex; gap: 3px; flex: none; flex-wrap: nowrap; padding-top: 2px; }
-.adv-text { line-height: 1.3; }
+.adv-text { flex: 1 1 auto; min-width: 0; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.adv-count { flex: none; margin-left: 4px; }
 .adv-opt.part { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .adv-opt.done { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .adv-opt.done .adv-text { font-weight: 700; }
@@ -5485,8 +5486,23 @@ const SHEET_SECTIONS = {
   advancements() {
     const s = sheet();
     const lv = level();
+    // Recover missing or blank advancement labels from the shipped rules. This protects
+    // characters whose locally saved rule edits contain incomplete advancement text.
+    const fallbackTiers = FILE_RULES?.ref?.adv?.tiers || [];
+    const savedTiers = Array.isArray(R.adv?.tiers) ? R.adv.tiers : [];
+    const tiers = (savedTiers.length ? savedTiers : fallbackTiers).map((tier, ti) => {
+      const fallbackTier = fallbackTiers.find(t => +t.from === +tier.from) || fallbackTiers[ti];
+      const options = Array.isArray(tier.opts) && tier.opts.length ? tier.opts : (fallbackTier?.opts || []);
+      return { ...tier, opts: options.map((opt, oi) => {
+        const fallbackOpt = fallbackTier?.opts?.[oi] || [];
+        const text = typeof opt?.[0] === "string" && opt[0].trim() ? opt[0] : (fallbackOpt[0] || `Advancement ${oi + 1}`);
+        const boxes = opt?.[1] != null && Number.isFinite(+opt[1]) ? +opt[1] : (+fallbackOpt[1] || 0);
+        return [text, boxes, opt?.[2] ?? fallbackOpt[2]];
+      }) };
+    });
+    const intro = typeof R.adv?.intro === "string" && R.adv.intro.trim() ? R.adv.intro : (FILE_RULES?.ref?.adv?.intro || "When you Level Up, choose an Advancement.");
 
-    const body = R.adv.tiers.map(tier => {
+    const body = tiers.map(tier => {
       const open = lv >= tier.from;
       const head = tier.from === 1 ? "" : `<div class="move-heading">From Level ${tier.from}${open ? "" : " · locked"}</div>`;
       const opts = tier.opts.map((opt, oi) => {
@@ -5512,10 +5528,10 @@ const SHEET_SECTIONS = {
       return head + opts;
     }).join("");
 
-    const taken = R.adv.tiers.flatMap(tier => tier.opts.map((opt, oi) => [opt, +s.adv[`${tier.from}-${oi}`] || 0]))
+    const taken = tiers.flatMap(tier => tier.opts.map((opt, oi) => [opt, +s.adv[`${tier.from}-${oi}`] || 0]))
       .filter(([, n]) => n > 0).map(([opt, n]) => `<span class="chip strong">${escapeHtml(opt[0].trim())}${n > 1 ? " ×" + n : ""}</span>`).join("");
     return section("advancements", label("secAdvancements", "Advancements"),
-      `<div class="hint">${escapeHtml(R.adv.intro)}</div>`
+      `<div class="hint">${escapeHtml(intro)}</div>`
       + body);
   },
 
