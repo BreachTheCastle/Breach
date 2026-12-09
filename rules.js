@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1796839200000,
-  "version": "v1.83",
-  "vname": "Tokens & Tinkers"
+  "stamp": 1796859000000,
+  "version": "v1.84",
+  "vname": "Group Calls"
  },
  "ref": {
   "notes": {

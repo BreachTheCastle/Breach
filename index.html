@@ -3180,15 +3180,15 @@ function endSessionDialog() {
   // Online, only the Oracle marks the questions the table answers together (from the Table tab, for every sheet at once).
   const gmOnly = !!window.BH_CLOUD && !canOracle();
   const ck = (grp, i, q) => `<label class="eos-q${gmOnly && (grp === "xp" || grp === "grp") ? " locked" : ""}"><input type="checkbox" data-eos="${grp}" data-i="${i}"${gmOnly && (grp === "xp" || grp === "grp") ? " disabled" : ""}> <span>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}</span></label>`;
-  const gmNote = gmOnly ? `<p class="hint">The Oracle marks these for the whole table, so ask them. You'll see the Experience and Group Progress appear on your sheet.</p>` : `<p class="hint">Talk these over together. If you're the Oracle for an online table, mark them for everyone from Table → End the Session instead.</p>`;
+  const gmNote = gmOnly ? `<p class="hint">If "Yes" to any, your GM will mark it for the group.</p>` : "";
   const paths = (s.paths || []).map((p, pi) => { const def = p.pid ? (s.custom.paths || []).find(x => x.id === p.pid) : R.paths.find(x => x.name === p.name); return def?.question ? ck("pr", pi, `**${def.name}:** ${def.question}`) : ""; }).join("");
   const growth = growthQs().map((q, i) => ck("growth", i, q.replace(/^✦\s*/, ""))).join("");
   openDialog("End the Session", `<div class="eos">
-    <h4>Together: each "Yes" marks 1 Experience</h4>${gmNote}${xpQ.map((q, i) => ck("xp", i, q)).join("")}
-    <h4>Your Group: each "Yes" ticks 1 Progress</h4>${grpQ.map((q, i) => ck("grp", i, q)).join("")}
+    <h4>Your Group</h4>${gmNote}<p class="hint">Each "Yes" marks 1 Experience:</p>${xpQ.map((q, i) => ck("xp", i, q)).join("")}
+    <p class="hint">Each "Yes" ticks 1 Group Progress:</p>${grpQ.map((q, i) => ck("grp", i, q)).join("")}
     <h4>Growth: each "Yes" marks 1 Growth</h4>${growth}
     ${paths ? `<h4>Practice: each "Yes" marks 1 Practice on that Path</h4>${paths}` : ""}
-    <h4>On your own: any "Yes" gains 1 Hope</h4>${hopeQ.map((q, i) => ck("hope", i, q)).join("")}
+    <h4>On your own: if any is "Yes", mark one to gain 1 Hope</h4>${hopeQ.map((q, i) => ck("hope", i, q)).join("")}
     <p class="hint">Applying also clears every once-per-Scene, Camp and Session box.</p>
     <div class="toolbar"><button class="btn" data-action="eos-apply">End the Session</button><button class="btn outline" data-action="dialog-close">Cancel</button></div></div>`, null, { wide: true });
 }
@@ -9629,6 +9629,8 @@ function redrawKeepingCaret(input) {
 
 document.addEventListener("change", e => {
   const t = e.target;
+  // End the Session: only one Hope question can be marked.
+  if (t.dataset?.eos === "hope" && t.checked) document.querySelectorAll('#modal input[data-eos="hope"]').forEach(x => { if (x !== t) x.checked = false; });
   const s = sheet();
   if (t.dataset?.edK !== undefined) {
     const node = edGet(edPath), k = Array.isArray(node) ? +t.dataset.edK : t.dataset.edK;
