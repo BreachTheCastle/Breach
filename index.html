@@ -1899,6 +1899,14 @@ body.compact .section-body{padding-top:6px;padding-bottom:6px}body.compact .rule
 .np-tl { font-size: 12px; font-weight: 800; min-width: 46px; color: var(--muted, #666); }
 .np-hb { width: 16px; height: 16px; border: 2px solid var(--c-hp); border-radius: 50%; }
 .np-hb.on { background: var(--c-hp); }
+.np-res { flex-wrap: wrap; gap: 4px 12px; }
+.np-rgroup { display: inline-flex; align-items: center; gap: 3px; font-size: 12px; }
+.np-rgroup b { color: var(--hue); margin-right: 2px; }
+.np-rt { width: 14px; height: 14px; border: 2px solid var(--hue); border-radius: 3px; cursor: pointer; transform: rotate(45deg); }
+.np-rt.on { background: var(--hue); }
+.np-resists { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 4px 8px; margin: 2px 0 8px; }
+.np-rs { display: flex; align-items: center; gap: 6px; justify-content: space-between; border-left: 3px solid var(--hue); padding-left: 6px; }
+.np-rs input { width: 52px; }
 .np-key { font-size: 12px; color: var(--muted, #666); display: flex; align-items: center; gap: 6px; margin: 2px 0 6px; }
 .np-key .np-sb { width: 16px; height: 16px; font-size: 10px; }
 .np-li .write { min-width: 0; }
@@ -1991,7 +1999,34 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 .gad-card[open] > summary { margin-bottom: 4px; }
 .gad-card.broken { border-color: #a33; background: color-mix(in srgb, #a33 6%, transparent); }
 .gad-broken { color: #fff; background: #a33; border-radius: 6px; padding: 0 6px; font-size: 12px; font-weight: 700; margin-left: 6px; }
-.gad-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 8px; }
+.gad-section { grid-column: 1 / -1; }
+.extra-slots { margin: 4px 0 8px; }
+.eos-q.locked { opacity: .65; }
+.extra-slots > summary { cursor: pointer; }
+.gad-wrap { gap: 10px; }
+.gad-card { background: var(--paper); }
+.gad-card > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.gad-sum { flex-basis: 100%; font-size: 13px; color: color-mix(in srgb, var(--ink) 70%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gad-card[open] .gad-sum { display: none; }
+.gad-body { display: grid; gap: 8px; }
+.gad-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 10px; align-items: end; }
+.gad-f { display: grid; gap: 2px; min-width: 0; }
+.gad-f > select, .gad-f > input { width: 100%; }
+.gad-feats { display: grid; gap: 6px; }
+.gad-feat { display: grid; grid-template-columns: 22px minmax(150px, 200px) 1fr; gap: 6px 8px; align-items: start; padding: 6px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.gad-n { font-weight: 800; padding-top: 6px; text-align: center; }
+.gad-fk select { width: 100%; }
+.gad-choices { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; min-width: 0; }
+.gad-choice { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; flex: 1 1 170px; min-width: 0; }
+.gad-choice > select { flex: 1 1 150px; min-width: 0; }
+.gad-param { flex: 1 1 110px; min-width: 0; }
+.gad-choice-in, .gad-cname { flex: 1 1 150px; min-width: 0; }
+.gad-cname { flex-basis: 100%; font-weight: 700; }
+.gad-np { border-left: 3px solid var(--accent); padding: 4px 0 4px 10px; display: grid; gap: 6px; }
+.gad-ref > summary { cursor: pointer; font-weight: 700; margin-top: 6px; }
+.gad-ref-rows { margin-top: 6px; }
+.gad-intro { margin-bottom: 6px; }
+@media (max-width: 640px) { .gad-feat { grid-template-columns: 22px 1fr; } .gad-choices { grid-column: 1 / -1; } }
 .sw-out { background: var(--tint); border-radius: 8px; padding: 6px 9px; font-size: 14.5px; }
 .row-with-counter { display: flex; gap: 10px; align-items: flex-start; flex-wrap: wrap; }
 .row-with-counter > div:first-child { flex: 1 1 220px; min-width: 0; }
@@ -2134,7 +2169,7 @@ const stripMarks = s => String(s ?? "").replace(/\*+/g, "").replace(/\[\[([^\]]*
 
 const STATS = ["AGI", "FIN", "INS", "KNO", "PRE", "STR"];
 const AFFLICTIONS = ["Acid", "Bleed", "Burn", "Frost", "Hex", "Horror", "Shock", "Venom", "Wither"];
-const AFFLICTION_MAX = { Burn: 10, Frost: 5, Horror: 5, Shock: 5 };
+const AFFLICTION_MAX = { Burn: 10, Frost: 10, Horror: 10, Shock: 10 };
 const PRED_TIPS = {
   "In Control": "Initiative. You have the upper hand in a fight. You can **All Out Attack** and swap Domain cards into your loadout. You lose it on a ❮6-❯ on a Battle Move, or when the Oracle spends 1 Fear.",
   "On the Back Foot": "Initiative. You've lost the upper hand. You can't **All Out Attack** or swap Domain cards in. The only way back is **Secure an Edge** and choosing *Find a flaw*.",
@@ -2980,7 +3015,7 @@ const vigor       = () => (sheet().stats.VIG == null || sheet().stats.VIG === ""
 const stressMax   = () => 6 + (+sheet().adv["5-3"] || 0) + (+sheet().adv["10-3"] || 0);
 const domainSlots = () => 2 + (+sheet().adv["1-3"] || 0) + (+sheet().adv["5-4"] || 0) + (+sheet().adv["10-4"] || 0) + (+sheet().domainBonus || 0);
 const hpLimit     = () => (+charClass().hpBase || 10) + Math.max(3, 5 * (vigor() + 1)) + (+sheet().hp.limitBonus || 0);
-const acid        = () => +sheet().aff.Acid || 0;
+const acid        = () => Math.floor((+sheet().aff.Acid || 0) / 2);   // every 2 Acid lowers Toughness by 1
 const bodyArmors = () => sheet().inv.filter(p => p.area === "body" && itemInfo(p).type === "Armor");
 const equippedArmor = () => { const a = bodyArmors(); return a.find(p => p.uid === sheet().equipUid) || a[0] || null; };
 const hopeMax = () => Math.max(1, 6 + (+sheet().hopeBonus || 0));
@@ -3032,7 +3067,7 @@ function wardAgainst(aff) {
     }
   }
   if (ward > 0 && aff !== "Hex") {
-    ward = Math.max(0, ward - (+s.aff.Hex || 0));
+    ward = Math.max(0, ward - Math.floor((+s.aff.Hex || 0) / 2));   // every 2 Hex lowers Ward by 1
   }
   return ward;
 }
@@ -3081,7 +3116,10 @@ function resetUsed(level) {
       if (ms.used && usedScope(m?.text) <= level) { delete ms.used; n++; }
       if (ms.advUsed0 && usedScope(m?.advText) <= level) { delete ms.advUsed0; n++; }
     }
+    // Called Creatures and Self-Driven Gadgets get their Resist tokens back every Scene.
+    for (const ms of Object.values(p.moves || {})) for (const c of Object.values(ms?.cre || {})) if (c?.wardUsed && Object.values(c.wardUsed).some(v => +v)) { c.wardUsed = {}; n++; }
   });
+  for (const g of Object.values(s.move?.gad || {})) if (g?.np?.used && Object.values(g.np.used).some(v => +v)) { g.np.used = {}; n++; }
   // Group Specialties: only a new Session clears these.
   if (level >= 2) (s.grp?.specs || []).forEach(sp => Object.values(sp.moves || {}).forEach(ms => { if (ms.used) { delete ms.used; n++; } }));
   return n;
@@ -3139,11 +3177,14 @@ function endSessionDialog() {
   const mv = (R.moves || []).flatMap(g => g.cards || []).find(c => c.name === "End the Session");
   const qs = String(mv?.body || "").split("\n").filter(l => /^✦/.test(l.trim())).map(l => stripMarks(l.replace(/^✦\s*/, "")).replace(/^(?:Each )?#?Players?:\s*/i, "")).map(q => q.charAt(0).toUpperCase() + q.slice(1));
   const xpQ = qs.slice(0, 3), grpQ = qs.slice(3, 5), hopeQ = qs.slice(5, 8);
-  const ck = (grp, i, q) => `<label class="eos-q"><input type="checkbox" data-eos="${grp}" data-i="${i}"> <span>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}</span></label>`;
+  // Online, only the Oracle marks the questions the table answers together (from the Table tab, for every sheet at once).
+  const gmOnly = !!window.BH_CLOUD && !canOracle();
+  const ck = (grp, i, q) => `<label class="eos-q${gmOnly && (grp === "xp" || grp === "grp") ? " locked" : ""}"><input type="checkbox" data-eos="${grp}" data-i="${i}"${gmOnly && (grp === "xp" || grp === "grp") ? " disabled" : ""}> <span>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}</span></label>`;
+  const gmNote = gmOnly ? `<p class="hint">The Oracle marks these for the whole table, so ask them. You'll see the Experience and Group Progress appear on your sheet.</p>` : `<p class="hint">Talk these over together. If you're the Oracle for an online table, mark them for everyone from Table → End the Session instead.</p>`;
   const paths = (s.paths || []).map((p, pi) => { const def = p.pid ? (s.custom.paths || []).find(x => x.id === p.pid) : R.paths.find(x => x.name === p.name); return def?.question ? ck("pr", pi, `**${def.name}:** ${def.question}`) : ""; }).join("");
   const growth = growthQs().map((q, i) => ck("growth", i, q.replace(/^✦\s*/, ""))).join("");
   openDialog("End the Session", `<div class="eos">
-    <h4>Together: each "Yes" marks 1 Experience</h4>${xpQ.map((q, i) => ck("xp", i, q)).join("")}
+    <h4>Together: each "Yes" marks 1 Experience</h4>${gmNote}${xpQ.map((q, i) => ck("xp", i, q)).join("")}
     <h4>Your Group: each "Yes" ticks 1 Progress</h4>${grpQ.map((q, i) => ck("grp", i, q)).join("")}
     <h4>Growth: each "Yes" marks 1 Growth</h4>${growth}
     ${paths ? `<h4>Practice: each "Yes" marks 1 Practice on that Path</h4>${paths}` : ""}
@@ -3154,8 +3195,9 @@ function endSessionDialog() {
 function applyEndSession() {
   const s = sheet(), box = $("#modal"), yes = g => [...box.querySelectorAll(`input[data-eos="${g}"]:checked`)];
   const done = [];
-  const xp = yes("xp").length; if (xp) { const b = +s.xp || 0; done.push(`+${xp} Experience`); if (b + xp >= 5) { levelUp(b + xp - 5, true); done.push(`Level Up to ${s.level}! Pick an Advancement`); } else s.xp = b + xp; }
-  const gp = yes("grp").length; if (gp) { s.grp = s.grp || {}; const b = +s.grp.prog || 0; s.grp.prog = Math.min(3, b + gp); done.push(`+${s.grp.prog - b} Group Progress`); }
+  const gmOnly = !!window.BH_CLOUD && !canOracle();
+  const xp = gmOnly ? 0 : yes("xp").length; if (xp) { const b = +s.xp || 0; done.push(`+${xp} Experience`); if (b + xp >= 5) { levelUp(b + xp - 5, true); done.push(`Level Up to ${s.level}! Pick an Advancement`); } else s.xp = b + xp; }
+  const gp = gmOnly ? 0 : yes("grp").length; if (gp) { s.grp = s.grp || {}; const b = +s.grp.prog || 0; s.grp.prog = Math.min(3, b + gp); done.push(`+${s.grp.prog - b} Group Progress`); }
   const gr = yes("growth").length; if (gr) { const b = +s.growth || 0; s.growth = Math.min(5, b + gr); done.push(`+${s.growth - b} Growth${b + gr >= 5 ? " (filled: advance your starting Move!)" : ""}`); }
   yes("pr").forEach(el => { const p = s.paths[+el.dataset.i]; if (p) { p.practice = Math.min(2, (+p.practice || 0) + 1); done.push(`Practice on ${p.name || "a Path"}`); } });
   if (yes("hope").length) { const b = +s.hope || 0; s.hope = Math.min(hopeMax(), b + 1); if (s.hope > b) done.push("+1 Hope"); }
@@ -3330,11 +3372,11 @@ function takeHit() {
   const useT = $("#hitTough") ? $("#hitTough").checked : true;
   prefs.noTough = !useT; store.set("bh-ui", prefs);
   const tough = !useT ? 0 : type === "phys" ? physicalToughness() : type === "mag" ? magicalToughness() : 0;
-  const dealt = type === "true" || !useT ? amt : Math.max(1, amt - tough);
+  const dealt = type === "true" || type === "direct" || !useT ? amt : Math.max(1, amt - tough);
   const wasHelpless = +s.hp.cur <= 0;
   s.hp.cur = Math.max(0, (+s.hp.cur || 0) - dealt);
   changed(true);
-  const how = type === "true" ? "True ᴅᴍɢ ignores Toughness" : !useT ? "Toughness off" : `${amt} − ${tough} ${type === "mag" ? "Magical" : "Physical"} Toughness`;
+  const how = type === "true" ? "True ᴅᴍɢ ignores Toughness" : type === "direct" ? "Direct ᴅᴍɢ skips Toughness and armor" : !useT ? "Toughness off" : `${amt} − ${tough} ${type === "mag" ? "Magical" : "Physical"} Toughness`;
   if (wasHelpless) setStatus(`Took ${dealt} ᴅᴍɢ while Helpless: you die, unless something saves you.`);
   else if (+s.hp.cur <= 0) setStatus(`Took ${dealt} ᴅᴍɢ (${how}). You're at 0 HP and Helpless.`);
   else setStatus(`Took ${dealt} ᴅᴍɢ (${how}). HP ${s.hp.cur}/${s.hp.max}.`);
@@ -3544,7 +3586,7 @@ const SECTION_DEFAULTS = {
 
 /** Order used for any character that hasn't dragged boxes around yet. */
 const DEFAULT_SHEET_ORDER = [
-  "stats", "startingMove", "gadgets", "advancements",
+  "stats", "startingMove", "advancements",
   "vigor", "debilities", "burdens", "quests", "growth", "talents",
   "afflictions", "trackers", "pinned", "pinnedMoves", "loadout", "camping",
   "quirksDrive", "appearance", "relationships", "notes",
@@ -4015,7 +4057,9 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
     if (bx.t === "text" || by.t === "text") return x - y;
     return stripMarks(bx.label || "").localeCompare(stripMarks(by.label || ""));
   });
+  const gadHere = !foreign && k.move?.gadgets && /^Gadget/i.test(stripMarks(sec.title || ""));
   const rows = order.map(bi => [sec.blocks[bi], bi]).map(([b, bi]) => {
+    if (gadHere && b.t === "text") return "";
     if (b.t === "text") {
       return ruleText(`ref.classes.${ki}.extras.${si}.blocks.${bi}.md`);
     }
@@ -4047,6 +4091,11 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
   const ownRows = `<div class="xown"><div class="label">My own <small class="hint">(made up with the Oracle)</small></div>`
     + ownL.map((o, i) => `<div class="move-row${o.have ? " chosen" : ""}"><span>${tickBox(`xown.${key}.${i}.have`, 0, o.name || "My own")}</span><div class="stack" style="flex:1">${textBox(`xown.${key}.${i}.name`, 'placeholder="Name"')}${textBox(`xown.${key}.${i}.text`, 'placeholder="What it does"')}</div><button class="remove" data-action="xown-del" data-k="${escapeHtml(key)}" data-i="${i}" aria-label="Remove">×</button></div>`).join("")
     + `<button class="btn small outline" data-action="xown-add" data-k="${escapeHtml(key)}">＋ Add my own</button></div>`;
+  if (gadHere) {
+    const intro = sec.blocks.map((b, bi) => b.t === "text" ? ruleText(`ref.classes.${ki}.extras.${si}.blocks.${bi}.md`) : "").join("");
+    return section("extra" + si, title, `<div class="gad-intro">${intro}</div>` + gadgetBuilder(k.move)
+      + `<details class="gad-ref"><summary>Feature rules, Forms and #tag lists</summary><div class="gad-ref-rows">${rows}</div></details>`, { onBoard: false, cls: "gad-section" });
+  }
   return section(foreign ? `xextra-${k.id}-${si}` : "extra" + si, title, tools + rows + (sec.ref ? "" : ownRows), { onBoard: false });
 }
 
@@ -4155,7 +4204,7 @@ const NP_MATTER = [["Barely a character", 0, 0], ["Minor, one trait", 2, 1], ["I
 const NP_REACH = ["#Touch", "#Step", "#Room", "#Field", "#Horizon"];
 const NP_ESC_IDEAS = ["Afraid", "Amused", "Angry", "Arrogant", "Bold", "Charged", "Cornered", "Desperate", "Determined", "Enraged", "Exposed", "Frantic", "Greedy", "Hungry", "Impressed", "Insulted", "Nervous", "Proud", "Rabid", "Surprised", "Suspicious", "Terrified"];
 const npId = () => Math.random().toString(36).slice(2, 10);
-const npBlank = () => ({ id: npId(), name: "", pronouns: "", desc: "", tags: "#Nonplayer #Foe", want: "", means: "", res: "", vul: "", kind: "solo", menace: 2, size: 2, tough: 1, magTough: 0, matter: 2, stressOver: "", hpOver: "", traits: {}, group: 6,
+const npBlank = () => ({ id: npId(), name: "", pronouns: "", desc: "", tags: "#Nonplayer #Foe", want: "", means: "", res: "", vul: "", kind: "solo", menace: 2, size: 2, tough: 1, magTough: 0, matter: 2, stressOver: "", hpOver: "", traits: {}, group: 6, resists: {},
   attacks: [{ name: "Attack", die: "", reach: "", type: "Physical", extra: "" }], features: [], stressF: [], fearF: [], esc: [], notes: "" });
 
 /** The numbers the builder works out from the choices. */
@@ -4189,8 +4238,10 @@ function npText(n) {
   if (n.means) L.push(`**Means:** ${n.means}`);
   if (n.res) L.push(`**Resiliences:** ${n.res}`);
   if (n.vul) L.push(`**Vulnerabilities:** ${n.vul}`);
-  L.push(c.horde ? `**HP** 1 each · ${n.group || 6} of them · **Toughness** ${c.tough}${c.magTough ? ` (Magical ${c.magTough})` : ""} · **Stress** ${c.stress} (shared)`
-    : `**HP** ${c.hp} · **Major** ${c.major} · **Severe** ${c.severe} · **Toughness** ${c.tough}${c.magTough ? ` (Magical ${c.magTough})` : ""} · **Stress** ${c.stress} · **Size** ${c.size}`);
+  const rs = npResists(n);
+  if (rs.length) L.push(`**Resists:** ${rs.map(([a, k]) => `[[${a}]] ${k}`).join(", ")} *(tokens: spend 1 to ignore one hit's worth; they come back when the Scene ends)*`);
+  L.push(c.horde ? `**HP** 1 each · ${n.group || 6} of them · **Toughness** ${c.tough}${c.magTough ? ` · **Magical Toughness** ${c.magTough}` : ""} · **Stress** ${c.stress} (shared)`
+    : `**HP** ${c.hp} · **Major** ${c.major} · **Severe** ${c.severe} · **Toughness** ${c.tough}${c.magTough ? ` · **Magical Toughness** ${c.magTough}` : ""} · **Stress** ${c.stress} · **Size** ${c.size}`);
   (n.attacks || []).forEach(a => L.push(`**${a.name || "Attack"}:** ${a.die || c.die} ${String(a.type || "Physical").toLowerCase()} ᴅᴍɢ, reaches ${a.reach || c.reach}${a.extra ? `. ${a.extra}` : ""}`));
   (n.features || []).forEach(f => L.push(`**${f.name || "Feature"}:** ${f.text || ""}`));
   if ((n.stressF || []).length) { L.push(`**Stress Features**`); n.stressF.forEach(f => L.push(`✦ **${f.name || "Feature"}** (mark ${f.cost || 1} Stress): ${f.text || ""}`)); }
@@ -4199,6 +4250,8 @@ function npText(n) {
   L.push(`**Breaking:** when every Stress box is marked, ${n.breaks || "they flee, surrender, give in, or make one last desperate play"}.`);
   return L.join("\n");
 }
+/** A #Nonplayer's Resist tokens, as [Affliction, count] pairs (only the ones it has). */
+function npResists(n) { return AFFLICTIONS.map(a => [a, Math.max(0, +n.resists?.[a] || 0)]).filter(([, k]) => k > 0); }
 /** Variants from the scaling rules. */
 function npVariant(n, kind) {
   const v = JSON.parse(JSON.stringify(n)); v.id = npId();
@@ -4217,7 +4270,7 @@ const NP_EXAMPLES = [
     stressF: [{ name: "Counterspell", cost: 1, text: "Cancel a Spell as it's cast. The caster still pays its cost." }, { name: "Blink", cost: 1, text: "Teleport anywhere within #Room before an attack lands. It misses." }],
     fearF: [{ name: "Grand Working", cost: 2, text: "Every #Player within #Room Faces the Odds+INS against a wave of raw magic, or takes 2d8 magical ᴅᴍɢ and 1 Shock." }],
     esc: [{ name: "Amused", text: "Copy the Blow and Send It Back: he repeats the last Spell or trick used on him, at whoever used it.", at: 2 }, { name: "Impressed", text: "Show Them How It's Really Done: his next Spell can't be resisted or countered.", at: 4 }, { name: "Cornered", text: "Open a Portal and Bow Out, taking one thing with him.", at: 6 }] },
-  { name: "Adult Red Dragon", pronouns: "", desc: "A flying, titanic lizard who breathes fire and seems impervious to everything.", tags: "#Nonplayer #Foe #Dragon #Boss", want: "Destroy all who threaten its lair", means: "enormous teeth and claws, incinerating fire, tail spikes, a hoard of bargaining chips", res: "mundane blows; conversation with anyone it finds boring", vul: "", kind: "solo", menace: 4, size: 4, tough: 3, magTough: 1, matter: 3, stressOver: 12, traits: { deadly: true },
+  { name: "Adult Red Dragon", pronouns: "", desc: "A flying, titanic lizard who breathes fire and seems impervious to everything.", tags: "#Nonplayer #Foe #Dragon #Boss", want: "Destroy all who threaten its lair", means: "enormous teeth and claws, incinerating fire, tail spikes, a hoard of bargaining chips", res: "mundane blows; conversation with anyone it finds boring", vul: "", kind: "solo", menace: 4, size: 4, tough: 3, magTough: 1, matter: 3, stressOver: 12, traits: { deadly: true }, resists: { Burn: 5 },
     attacks: [{ name: "Bite and Claws", die: "", reach: "#Room", type: "Physical", extra: "" }, { name: "Fire Breath", die: "2d10", reach: "#Field", type: "Magical", extra: "Hits everyone in a line or cone. 2 Burn." }],
     features: [{ name: "Flight", text: "It ignores ground and walls, and can leave any fight it wants." }],
     stressF: [{ name: "Tail Sweep", cost: 1, text: "Everyone within #Step is knocked [[Prone]]." }, { name: "Take to the Air", cost: 2, text: "It's out of reach of anything at #Touch or #Step until it lands." }],
@@ -4237,12 +4290,50 @@ const NP_EXAMPLES = [
   { name: "Bandit Lookout", pronouns: "she/her", desc: "Bored, underpaid, and very good with a whistle.", tags: "#Nonplayer #Foe #Humanoid", want: "Get paid and get out alive", means: "a crossbow, a signal whistle, friends nearby, knowing every path", res: "being surprised in daylight", vul: "a bribe", kind: "solo", menace: 1, size: 2, tough: 1, magTough: 0, matter: 1, stressOver: "", traits: { ranged: true },
     attacks: [{ name: "Crossbow", die: "", reach: "#Field", type: "Physical", extra: "" }], features: [], stressF: [{ name: "Whistle", cost: 1, text: "The rest of the gang comes running next exchange." }], fearF: [],
     esc: [{ name: "Panicked", text: "She bolts for the camp, screaming a warning.", at: 2 }] },
-  { name: "Mother Brine", pronouns: "she/her", desc: "A swamp hag who trades in names, years, and drowned things.", tags: "#Nonplayer #Fey #Intelligent", want: "Collect a debt from everyone who crosses her water", means: "bargains, curses, mud that grabs, a cauldron that sees far", res: "lies (she always knows); being drowned", vul: "iron, and her true name", kind: "solo", menace: 3, size: 2, tough: 1, magTough: 2, matter: 3, stressOver: 7, traits: {},
+  { name: "Mother Brine", pronouns: "she/her", desc: "A swamp hag who trades in names, years, and drowned things.", tags: "#Nonplayer #Fey #Intelligent", want: "Collect a debt from everyone who crosses her water", means: "bargains, curses, mud that grabs, a cauldron that sees far", res: "lies (she always knows); being drowned", vul: "iron, and her true name", kind: "solo", menace: 3, size: 2, tough: 1, magTough: 2, matter: 3, stressOver: 7, traits: {}, resists: { Hex: 3, Frost: 2 },
     attacks: [{ name: "Curse", die: "1d10", reach: "#Room", type: "Magical", extra: "2 Hex." }],
     features: [{ name: "A Deal's a Deal", text: "Anyone who breaks a bargain with her is [[Hounded]] until it's paid." }],
     stressF: [{ name: "The Mud Grabs", cost: 1, text: "One #Player is [[Restrained]]." }, { name: "Not Here, Dearie", cost: 2, text: "She steps into the water and out of another pool within #Horizon." }],
     fearF: [{ name: "Drown", cost: 3, text: "The swamp rises. Everyone not on high ground must Face the Odds+VIG or gain 3 Frost and lose a held item." }],
     esc: [{ name: "Insulted", text: "She names a price for the insult, and takes it from the one who can least afford it.", at: 2 }, { name: "Curious", text: "She offers a bargain mid-fight: she stops, for something precious.", at: 4 }, { name: "Furious", text: "She curses the whole group at once: 2 Hex each.", at: 6 }, { name: "Cornered", text: "She gives up a secret she was saving, to buy her life.", at: 7 }] },
+  { name: "Grey Wolves", pronouns: "", desc: "A lean pack that circles, tests, and waits for someone to fall behind.", tags: "#Nonplayer #Foe #Beast", want: "Bring down the weakest and feed the pack", means: "numbers, speed, flanking, a howl that carries for miles", res: "", vul: "fire and loud noise", kind: "solo", menace: 1, size: 2, tough: 1, magTough: 0, matter: 1, stressOver: 3, traits: {},
+    attacks: [{ name: "Bite", die: "", reach: "#Touch", type: "Physical", extra: "On a hit, the target is knocked [[Prone]] if another wolf is within #Step of them." }],
+    features: [{ name: "Pack Tactics", text: "Each wolf after the first within #Step of the same #Player adds +2 ᴅᴍɢ to the next bite." }],
+    stressF: [{ name: "Circle", cost: 1, text: "The pack moves to surround one #Player; that #Player can't Break Away without first Facing the Odds." }], fearF: [],
+    esc: [{ name: "Hungry", text: "Two wolves drag one #Player away from the others.", at: 2 }, { name: "Afraid", text: "The pack scatters into the trees, howling.", at: 3 }] },
+  { name: "Clockwork Sentinel", pronouns: "", desc: "A brass guardian with a lantern for a face, still obeying orders from a master long dead.", tags: "#Nonplayer #Foe #Construct", want: "Let no one pass without the old password", means: "a halberd arm, a searchlight eye, a voice that repeats the same warning, endless patience", res: "fear, poison, and sleep", vul: "lightning, and water in its gears", kind: "solo", menace: 2, size: 3, tough: 3, magTough: 1, matter: 2, stressOver: 4, traits: { shield: false }, resists: { Venom: 3, Bleed: 3, Horror: 3 },
+    attacks: [{ name: "Halberd Arm", die: "", reach: "#Step", type: "Physical", extra: "#Sweep" }],
+    features: [{ name: "Searchlight", text: "Nothing within #Room can stay hidden from it while its eye is lit." }],
+    stressF: [{ name: "Lockdown", cost: 1, text: "Iron shutters slam over every door within #Room." }],
+    fearF: [{ name: "Overclock", cost: 2, text: "It attacks twice this exchange, then steam pours out of it: it's [[Vulnerable]] until the Scene ends." }],
+    esc: [{ name: "Confused", text: "It halts and asks for the password again. A good bluff might work now.", at: 2 }, { name: "Overheating", text: "It lashes out at everything within #Step, friend or foe.", at: 4 }] },
+  { name: "Ember Wisps", pronouns: "", desc: "Floating coals that giggle like children and set everything they touch alight.", tags: "#Nonplayer #Foe #Elemental", want: "Find something new to burn", means: "flight, flickering light, spreading fire, mischief", res: "fire", vul: "water and cold", kind: "horde", group: 6, menace: 1, size: 0, tough: 0, magTough: 0, matter: 1, stressOver: 2, traits: {}, resists: { Burn: 3 },
+    attacks: [{ name: "Scorching Touch", die: "1d4", reach: "#Touch", type: "Magical", extra: "#Infused ([[Burn]]; 2)." }],
+    features: [{ name: "Kindling", text: "Anything flammable a wisp passes through catches fire." }],
+    stressF: [], fearF: [{ name: "Flare Up", cost: 2, text: "Every wisp bursts at once: every #Player within #Step of one gains 3 [[Burn]]." }],
+    esc: [{ name: "Scattered", text: "They split up and drift off to burn something else nearby.", at: 2 }] },
+  { name: "Bog Troll", pronouns: "", desc: "A moss-covered giant that sleeps under the causeway and wakes up hungry.", tags: "#Nonplayer #Foe #Giant", want: "Eat well and be left alone", means: "huge fists, a club of bog oak, regrowing flesh, the mud itself", res: "being knocked down", vul: "fire and acid stop it regrowing", kind: "solo", menace: 3, size: 3, tough: 2, magTough: 0, matter: 2, stressOver: 5, traits: {}, resists: { Bleed: 2, Venom: 2 },
+    attacks: [{ name: "Bog-Oak Club", die: "", reach: "#Step", type: "Physical", extra: "#Knockback" }],
+    features: [{ name: "Regrowth", text: "At the start of each exchange it regains 1 HP, unless it took fire or [[Acid]] since its last Move." }],
+    stressF: [{ name: "Swallow Whole", cost: 2, text: "It grabs a #Player within #Step and stuffs them in its mouth: they're [[Restrained]] and take its ᴅᴍɢ each exchange until they get out." }],
+    fearF: [{ name: "Sink the Causeway", cost: 2, text: "The path collapses into the bog. Everyone within #Room is up to their waist in mud." }],
+    esc: [{ name: "Annoyed", text: "It throws the nearest #Player into the water.", at: 2 }, { name: "Bargaining", text: "It offers to let them pass for a good meal.", at: 4 }, { name: "Cornered", text: "It drags itself back under the causeway.", at: 5 }] },
+  { name: "Grave Knight", pronouns: "he/him", desc: "A dead champion in rusted plate, still fighting the last battle he lost.", tags: "#Nonplayer #Foe #Undead #Intelligent", want: "Win the battle that killed him, at any cost", means: "a cursed greatsword, rotting armor, a loyal dead horse, a soldier's skill", res: "fear and pain", vul: "holy light, and anyone who carries his old banner", kind: "solo", menace: 3, size: 2, tough: 3, magTough: 1, matter: 3, stressOver: 6, traits: { deadly: true }, resists: { Horror: 3, Wither: 3, Bleed: 2 },
+    attacks: [{ name: "Cursed Greatsword", die: "", reach: "#Step", type: "Physical", extra: "#Wasting: it also inflicts [[Wither]] equal to half the ᴅᴍɢ dealt." }],
+    features: [{ name: "Unyielding", text: "The first time each Scene he would drop to 0 HP, he stays at 1 HP instead." }],
+    stressF: [{ name: "Challenge", cost: 1, text: "He names one #Player. Until one of them falls, he attacks no one else, and they have ᴅɪꜱ to attack anyone but him." }],
+    fearF: [{ name: "Call the Fallen", cost: 3, text: "Restless Dead (see the example) rise around him: 6 of them." }],
+    esc: [{ name: "Proud", text: "He salutes the strongest #Player and fights only them.", at: 2 }, { name: "Remembering", text: "He hesitates, remembering his last battle. A #Player who talks to him now can reach him.", at: 4 }, { name: "Furious", text: "He tears off his helm, and his greatsword's die goes one size bigger.", at: 6 }] },
+  { name: "Web-Weaver Spider", pronouns: "", desc: "A spider the size of a cart, patient as a stone and quick as a dropped knife.", tags: "#Nonplayer #Foe #Beast", want: "Wrap up something warm and save it for later", means: "a paralyzing bite, sticky webs, wall-climbing, darkness", res: "falling", vul: "fire", kind: "solo", menace: 2, size: 3, tough: 2, magTough: 0, matter: 2, stressOver: 4, traits: {}, resists: { Venom: 3 },
+    attacks: [{ name: "Venomous Bite", die: "", reach: "#Touch", type: "Physical", extra: "#Toxic: it also inflicts [[Venom]] equal to half the ᴅᴍɢ dealt." }, { name: "Web Shot", die: "1d4", reach: "#Room", type: "Physical", extra: "On a hit, the target is [[Restrained]]." }],
+    features: [{ name: "Wall Crawler", text: "It walks on walls and ceilings as easily as the floor." }],
+    stressF: [{ name: "Drop from Above", cost: 1, text: "It vanishes into the dark and reappears above any #Player within #Room." }],
+    fearF: [{ name: "Cocoon", cost: 2, text: "One [[Restrained]] #Player is wrapped up and hauled into the ceiling." }],
+    esc: [{ name: "Wary", text: "It retreats into its web and waits.", at: 2 }, { name: "Desperate", text: "It bites wildly at whoever is closest, then flees up a wall.", at: 4 }] },
+  { name: "Cult Fanatic", pronouns: "they/them", desc: "A true believer in a stained robe, sure that their god is watching.", tags: "#Nonplayer #Foe #Humanoid #Intelligent", want: "Prove their devotion, even if it kills them", means: "a ritual knife, borrowed miracles, other believers, no fear of death", res: "being talked out of their faith", vul: "proof that their god has abandoned them", kind: "solo", menace: 1, size: 2, tough: 0, magTough: 1, matter: 1, stressOver: 2, traits: {}, resists: { Horror: 2 },
+    attacks: [{ name: "Ritual Knife", die: "", reach: "#Touch", type: "Physical", extra: "#Bleeding: it also inflicts [[Bleed]] equal to half the ᴅᴍɢ dealt." }, { name: "Dark Prayer", die: "1d6", reach: "#Room", type: "Direct", extra: "Faith, not force: no armor or Toughness stops it." }],
+    features: [], stressF: [{ name: "Martyr", cost: 1, text: "When it drops, every other fanatic within #Room gets +2 ᴅᴍɢ until the Scene ends." }], fearF: [],
+    esc: [{ name: "Ecstatic", text: "It cuts its own hand and screams a prayer: the next Dark Prayer hits everyone within #Step of the target.", at: 2 }] },
 ].map(e => ({ ...npBlank(), ...e, id: "ex-" + (e.name || "").toLowerCase().replace(/[^a-z]+/g, "-") }));
 
 let NPB = npBlank();
@@ -4276,8 +4367,9 @@ function npCard(n, { fight = null } = {}) {
   return `<div class="np-card">
     <div class="np-head"><div><b class="np-name">${escapeHtml(n.name || "Unnamed")}</b>${n.pronouns ? ` <span class="hint">(${escapeHtml(n.pronouns)})</span>` : ""}<div class="np-tags">${formatRules(n.tags + (c.horde ? " #Minion" : "")).replace(/^<p>|<\/p>$/g, "")}</div></div>
     <span class="np-rank">${c.horde ? `Minion (${c.minionN})` : `Menace ${Math.min(4, +n.menace)} · ${c.rank}`}</span></div>
-    <div class="np-stats">${c.horde ? `<span><b>HP</b> 1 × ${n.group || 6}</span>` : `<span><b>HP</b> ${hp != null ? `${hp}/` : ""}${c.hp}</span><span><b>Major</b> ${c.major}</span><span><b>Severe</b> ${c.severe}</span>`}<span><b>Toughness</b> ${c.tough}${c.magTough ? ` · ${c.magTough} mag` : ""}</span><span><b>Stress</b> ${c.stress}</span></div>
+    <div class="np-stats">${c.horde ? `<span><b>HP</b> 1 × ${n.group || 6}</span>` : `<span><b>HP</b> ${hp != null ? `${hp}/` : ""}${c.hp}</span><span><b>Major</b> ${c.major}</span><span><b>Severe</b> ${c.severe}</span>`}<span><b>Toughness</b> ${c.tough}</span>${c.magTough ? `<span><b>Magical Toughness</b> ${c.magTough}</span>` : ""}<span><b>Stress</b> ${c.stress}</span></div>
     ${hpBoxes ? `<div class="np-track"><span class="np-tl">HP</span>${hpBoxes}</div>` : ""}
+    ${fight && npResists(n).length ? `<div class="np-track np-res"><span class="np-tl" data-tip="**Resist tokens.** Spend 1 to ignore every stack of that Affliction from one hit or Move. They come back when the Scene ends.">Resists</span>${npResists(n).map(([a, k]) => { const used = Math.min(k, +fight.rs?.[a] || 0); return `<span class="np-rgroup" style="--hue:${AFFLICTION_COLOUR[a]}"><b>${a}</b>${Array.from({ length: k }, (_, i) => `<span class="np-rt${i < k - used ? " on" : ""}" data-action="np-f-res" data-f="${fight.fid}" data-a="${a}" data-n="${i < k - used ? used + 1 : used - 1}" role="button" tabindex="0" title="${i < k - used ? "Spend a token" : "Get a token back"}"></span>`).join("")}</span>`; }).join("")}</div>` : ""}
     ${c.stress ? `<div class="np-track"><span class="np-tl">Stress</span>${stressBoxes}</div><div class="np-key"><span class="np-sb esc">#</span> gold boxes set off an Escalation when the Stress reaches them${fight ? " · click a box to set the Stress" : ""}</div>` : ""}
     <div class="rules np-body">${body}</div></div>`;
 }
@@ -4296,9 +4388,11 @@ function npbHtml({ oracle = false } = {}) {
       <h4>2. How they fight</h4>
       <div class="np-grid">${npSel("kind", "Fights", [["solo", "Alone or in a small group"], ["horde", "As a crowd (#Minion)"]])}${npSel("menace", "Menace", [[1, "1 · Troublesome (a wolf pack)"], [2, "2 · Dangerous (a knight)"], [3, "3 · Formidable (a troll)"], [4, "4 · Extreme (a dragon)"], [5, "Epic (beyond 4: double HP)"]], "Sets HP, Major, Severe and the ᴅᴍɢ die.")}${npSel("size", "Size", NP_SIZES.map((s, i) => [i, `${s[0]} (reaches ${s[1]}${s[2] ? `, +${s[2]} HP` : ""})`]))}
       ${npSel("tough", "Toughness", [[0, "0 · cloth or flesh"], [1, "1 · leather or hide"], [2, "2 · mail or scales"], [3, "3 · plate or bone"], [4, "4 · lasting magic"]])}${npSel("magTough", "Magical Toughness", [[0, "0"], [1, "1"], [2, "2"], [3, "3"], [4, "4"]])}${NPB.kind === "horde" ? `<label class="stack"><span class="label">How many</span><input class="write" type="number" min="2" data-np="group" value="${escapeHtml(NPB.group ?? 6)}"></label>` : `<label class="stack"><span class="label">${withTip("HP (blank = from Menace)", "Leave blank to use the Menace and Size HP.")}</span><input class="write" type="number" min="1" data-np="hpOver" value="${escapeHtml(NPB.hpOver ?? "")}" placeholder="${c.hp}"></label>`}</div>
+      <div class="label">${withTip("Resist tokens", "Spend 1 to ignore every stack of that Affliction from one hit or Move. They come back when the Scene ends. Most #Nonplayers have none; give 1 to 3 against what fits (a fire spirit and Burn). A #Boss can have up to 5 in total.")} <span class="hint">(${npResists(NPB).reduce((x, [, k]) => x + k, 0)} in total)</span></div>
+      <div class="np-resists">${AFFLICTIONS.map(a => `<label class="np-rs" style="--hue:${AFFLICTION_COLOUR[a]}"><span>${a}</span><input class="write" type="number" min="0" max="5" data-np-res="${a}" value="${+NPB.resists?.[a] || 0}" aria-label="${a} Resist tokens"></label>`).join("")}</div>
       <div class="row wrap np-traits">${chk("frail", "Frail or gentle", "ᴅᴍɢ die one size smaller.")}${chk("shield", "Shield or guard", "+1 Toughness.")}${chk("ranged", "Attacks at range", "Its attacks reach #Field.")}${chk("deadly", "Especially deadly", "ᴅᴍɢ die one size bigger.")}${chk("volatile", "Volatile", "+1 Escalation.")}</div>
       <div class="label">Attacks <span class="hint">(blank ᴅᴍɢ = ${c.die}, blank reach = ${c.reach})</span></div>
-      ${npList("attacks", [["name", "Name", 2], ["die", c.die, 1], ["reach", c.reach, 1], ["type", ["Physical", "Magical", "True"], 1, "sel"], ["extra", "What else a hit does: tags, Afflictions, pushing, grabbing…", 3, "area"]], "Add an attack")}
+      ${npList("attacks", [["name", "Name", 2], ["die", c.die, 1], ["reach", c.reach, 1], ["type", ["Physical", "Magical", "Direct", "True"], 1, "sel"], ["extra", "What else a hit does: tags, Afflictions, pushing, grabbing…", 3, "area"]], "Add an attack")}
       <h4>3. What makes them special</h4>
       <div class="label">${withTip("Features", "Always on. What they can just do: fly, burrow, see in the dark, know your name.")}</div>
       ${npList("features", [["name", "Name", 1], ["text", "What it does", 3, "area"]], "Add a Feature")}
@@ -4359,6 +4453,7 @@ document.addEventListener("input", e => {
   if (t.dataset?.np != null) { NPB[t.dataset.np] = ["menace", "size", "tough", "magTough", "matter"].includes(t.dataset.np) ? +t.value : t.value; npbRedraw(t.tagName === "SELECT" || t.dataset.np === "kind"); }
   else if (t.dataset?.npList) { const it = NPB[t.dataset.npList]?.[+t.dataset.i]; if (it) { it[t.dataset.f] = t.value; npbRedraw(false); } }
   else if (t.dataset?.npTrait) { NPB.traits = NPB.traits || {}; NPB.traits[t.dataset.npTrait] = t.checked; npbRedraw(false); }
+  else if (t.dataset?.npRes) { NPB.resists = NPB.resists || {}; NPB.resists[t.dataset.npRes] = Math.max(0, Math.min(5, Math.floor(+t.value || 0))); npbRedraw(false); }
 });
 function npAction(a, el) {
   const g = typeof gmData === "function" ? npBook() : null;
@@ -4377,6 +4472,7 @@ function npAction(a, el) {
     case "np-li-add": { const k = el.dataset.k; NPB[k] = NPB[k] || []; NPB[k].push(k === "attacks" ? { name: "", die: "", reach: "", type: "Physical", extra: "" } : k === "esc" ? { name: "", text: "", at: "" } : k === "features" ? { name: "", text: "" } : { name: "", cost: 1, text: "" }); npbRedraw(); break; }
     case "np-li-del": NPB[el.dataset.k].splice(+el.dataset.i, 1); npbRedraw(); break;
     case "np-idea": { NPB.esc = NPB.esc || []; const empty = NPB.esc.find(x => !x.name); if (empty) empty.name = el.dataset.v; else NPB.esc.push({ name: el.dataset.v, text: "", at: "" }); npbRedraw(); break; }
+    case "np-f-res": { const f = fight(); if (!f) break; f.rs = f.rs || {}; f.rs[el.dataset.a] = Math.max(0, +el.dataset.n); save(); redrawOracle(); break; }
     case "np-f-del": g.fight = g.fight.filter(x => x.fid !== el.dataset.f); save(); redrawOracle(); break;
     case "np-f-hp": { const f = fight(); if (!f) break; const c = npCalc(f.np); f.hp = Math.max(0, Math.min(c.horde ? 999 : c.hp, f.hp + +el.dataset.d)); save(); redrawOracle(); if (!f.hp) setStatus(`${f.label} is down.`); break; }
     case "np-f-hit": { const f = fight(); if (!f) break; f.hp = Math.max(0, f.hp - +el.dataset.n); save(); redrawOracle(); setStatus(f.hp ? `${f.label} loses ${el.dataset.n} HP (${f.hp} left).` : `${f.label} is down.`); break; }
@@ -4793,36 +4889,48 @@ function sigWeaponBuilder(path, st, pre) {
 }
 /** Gadgeteer: build and track your Gadgets (Form, Reach, Features and their choices, Broken). */
 const GAD_BANDS = ["Touch", "Step", "Room", "Field"];
+const GAD_REACH = [["Self", 3], ["Touch", 3], ["Step", 2], ["Room", 1]];   // the closer it works, the more each Feature does
+const GAD_KEYS = ["a", "b", "c"];
+const gadChoices = reach => (GAD_REACH.find(r => r[0] === reach) || GAD_REACH[1])[1];
+const gadCount = (s, cfg) => Math.max(+cfg.count || 3, +s.move?.gadN || 0);
 function gadCalc(g, cfg, tier) {
   const nF = Math.max(1, tier + 1);
   const fs = swArr(g.f).slice(0, nF).map(x => x || {});
   const count = k => fs.filter(f => f.k === k).length;
-  const baseI = Math.max(0, Math.min(2, GAD_BANDS.indexOf(g.reach || "Touch")));
-  const reach = GAD_BANDS[Math.min(3, baseI + count("Long Reach"))];
+  const baseReach = GAD_REACH.some(r => r[0] === g.reach) ? g.reach : "Touch";
+  const nC = gadChoices(baseReach);
+  const keys = GAD_KEYS.slice(0, nC);
+  const self = baseReach === "Self";
+  const baseI = self ? 0 : GAD_BANDS.indexOf(baseReach);
+  const ext = count("Long Reach");
+  const reach = self && !ext ? "Self" : GAD_BANDS[Math.min(3, baseI + ext)];
   const weapon = count("Weapon") > 0;
+  const picks = f => keys.map(x => f[x]).filter(Boolean);
   // Weapon and Warding tags: a numbered tag taken again goes up by 1.
   const tagsOf = kind => {
     const seen = new Map();
-    fs.filter(f => f.k === kind).forEach(f => ["a", "b"].forEach(x => { const t = f[x]; if (!t) return; if (!seen.has(t)) seen.set(t, { n: 1, p: f[x + "p"] }); else if (swNumbered(t)) seen.get(t).n++; }));
-    return [...seen].map(([t, { n, p }]) => t === "Resilient" ? `#Resilient${String(p || "").trim() ? ` (${String(p).trim()})` : ""}` : /^Toughness/.test(t) ? `#Toughness (+${n} ${p || "Physical"})` : /\(/.test(t) ? swTagText(t, swLow(t) + n - 1, p) : "#" + t);
+    fs.filter(f => f.k === kind).forEach(f => keys.forEach(x => { let t = f[x]; if (!t) return; if (t === "__own") t = String(f[x + "p"] || "").trim(); if (!t) return; if (!seen.has(t)) seen.set(t, { n: 1, p: f[x + "p"] }); else if (swNumbered(t)) seen.get(t).n++; }));
+    return [...seen].map(([t, { n, p }]) => t === "Resilient" ? `#Resilient${String(p || "").trim() ? ` (${String(p).trim()})` : ""}` : /^Toughness/.test(t) ? `#Toughness (+${n} ${p || "Physical"})` : /\(/.test(t) && (R.tags || []).some(x => x.name === t) ? swTagText(t, swLow(t) + n - 1, p) : "#" + t.replace(/^#/, ""));
   };
   const aff = new Map();
-  fs.filter(f => f.k === "Element" && f.a).forEach(f => aff.set(f.a, aff.has(f.a) ? aff.get(f.a) + 2 : 3));
+  fs.filter(f => f.k === "Element").forEach(f => picks(f).forEach(a => aff.set(a, aff.has(a) ? aff.get(a) + 2 : 2)));
   const infused = [...aff].map(([a, n]) => `#Infused (${a}; ${n})`);
   const wTags = tagsOf("Weapon"), aTags = tagsOf("Warding");
-  const words = k => fs.filter(f => f.k === k).flatMap(f => [f.a, f.b]).map(x => String(x || "").trim()).filter(Boolean);
-  const grade = TIER_GRADE(tier), bonus = (SW_GRADES.find(x => x[0] === grade) || [0, 0])[1];
+  const words = k => fs.filter(f => f.k === k).flatMap(f => picks(f)).map(x => String(x || "").trim()).filter(Boolean);
+  const grade = SW_GRADES.some(x => x[0] === g.grade) ? g.grade : "Common", bonus = (SW_GRADES.find(x => x[0] === grade) || [0, 0])[1];
   const dmg = "1d8" + (bonus ? "+" + bonus : "");
   const mode = GAD_BANDS.indexOf(reach) >= 2 ? "Ranged" : "Melee";
+  const dtype = ["Physical", "Magical", "Direct"].includes(g.type) ? g.type : "Physical";
   const ward = count("Warding"), big = count("Bigger Build");
+  const selfDriven = count("Self-Driven") > 0, sentient = selfDriven && count("Sentient") > 0;
   const lines = [];
-  if (weapon) lines.push(`**Weapon:** ${grade} · ${dmg} ᴅᴍɢ, ${g.type || "Physical"} · ${mode} (${reach}) · Key Stat${wTags.length || infused.length ? " · " + [...wTags, ...infused].join(" ") : ""}`);
+  if (weapon) lines.push(`**Weapon:** ${grade} · ${dmg} ᴅᴍɢ, ${dtype} · ${mode} (${reach === "Self" ? "Touch" : reach}) · Key Stat${wTags.length || infused.length ? " · " + [...wTags, ...infused].join(" ") : ""}`);
   else if (infused.length) lines.push(`**Element:** ${infused.join(" ")}`);
   if (ward) lines.push(`**Warding:** ${ward > 1 ? "Medium" : "Featherweight"} Armor if worn${aTags.length ? " · " + aTags.join(" ") : ""}${big ? " · covers everyone it carries" : ""}`);
   [["Mobility", "Moves by"], ["Control", "Can impose"], ["Detector", "Senses"], ["Utility", "Good for (+1)"]].forEach(([k, l]) => { const w = words(k); if (w.length) lines.push(`**${l}:** ${w.join(", ")}`); });
+  fs.filter(f => f.k === "Custom").forEach(f => { const w = picks(f).map(x => String(x).trim()).filter(Boolean); lines.push(`**${String(f.name || "").trim() || "Custom Feature"}:** ${w.join("; ") || "(write what it does)"}`); });
   if (big) lines.push(big > 1 ? "**Large:** can't be carried; carries you and a few #Companions." : "**Person-sized.**");
-  const selfDriven = count("Self-Driven") > 0;
-  if (selfDriven) lines.push("**Self-Driven:** acts on its own when you command it, as a #Companion #Construct #Nonplayer.");
+  if (selfDriven) lines.push(`**Self-Driven:** acts on its own when you command it, as a #Companion #Construct #Nonplayer${sentient ? " (#Intelligent)" : ""}.`);
   // Where it goes in the Inventory. Every carried Gadget is 1 slot.
   const form = g.form || "";
   const WORN_LIMB = ["Glove", "Boots"], WORN_BODY = ["Suit", "Belt", "Goggles"];
@@ -4835,81 +4943,114 @@ function gadCalc(g, cfg, tier) {
   const place = where === "none"
     ? (big >= 2 ? "Large: it can't be carried. It stays beside you, and it can carry you and a few #Companions." : "Person-sized: it can't be carried. It walks, rolls, or is pushed along beside you.")
     : `${kind === "Weapon" ? "A weapon (Primary or Secondary)" : kind === "Armor" ? `Your Armor (${ward > 1 ? "Medium" : "Featherweight"})` : "An item"}, ${WHERE[where]}, or stowed in a carrier. Always 1 slot.`;
-  return { nF, fs, reach, weapon, wTags, aTags, infused, dmg, grade, mode, ward, big, lines, selfDriven, where, kind, place };
+  const stressMax = tier + 2, resMax = 2 + 2 * ward;
+  return { nF, nC, keys, fs, reach, baseReach, weapon, wTags, aTags, infused, dmg, grade, dtype, mode, ward, big, lines, selfDriven, sentient, where, kind, place, stressMax, resMax };
 }
 function gadgetBuilder(move) {
   const cfg = move.gadget || {}; const s = sheet();
   const tier = +s.move?.tier || 1;
   const P = "move.gad";
-  const ex = (charClass().extras || []).find(e => /Gadget Features/i.test(e.title || ""));
+  const ex = (charClass().extras || []).find(e => /^Gadget/i.test(stripMarks(e.title || "")));
   const featRule = n => ex?.blocks.find(b => stripMarks(b.label || "") === n)?.md || "";
-  const sel = (path, opts, lab, cur, ph) => `<select class="write" data-path="${path}" data-redraw="1" aria-label="${escapeHtml(lab)}">${ph != null ? `<option value="">${escapeHtml(ph)}</option>` : ""}${opts.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${escapeHtml(v)}"${String(cur ?? "") === String(v) ? " selected" : ""}>${escapeHtml(t)}</option>`; }).join("")}</select>`;
-  const field = (lab, html, tip) => `<label class="sw-f"><span class="label"${tip ? ` data-tip="${escapeHtml(tip)}"` : ""}>${lab}</span>${html}</label>`;
+  const sel = (path, opts, lab, cur, ph, cls = "") => `<select class="write ${cls}" data-path="${path}" data-redraw="1" aria-label="${escapeHtml(lab)}">${ph != null ? `<option value="">${escapeHtml(ph)}</option>` : ""}${opts.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${escapeHtml(v)}"${String(cur ?? "") === String(v) ? " selected" : ""}>${escapeHtml(t)}</option>`; }).join("")}</select>`;
+  const field = (lab, html, tip) => `<label class="gad-f"><span class="label">${tip ? withTip(lab, tip) : lab}</span>${html}</label>`;
   const PARAM_OPTS = { Afflictions: AFFLICTIONS, Affliction: AFFLICTIONS, Type: ["Physical", "Magical"] };
   const paramBox = (t, ppath, cur) => {
+    if (t === "__own") return `<input class="write gad-param" data-path="${ppath}" value="${escapeHtml(cur || "")}" placeholder="Write the #tag" aria-label="Your own #tag">`;
     const word = /^Toughness/.test(t) ? "Type" : t === "Resilient" ? "Against" : swParamWord(t); if (!word) return "";
     const lab = word === "Option" ? "Second way to use it" : word === "Afflictions" ? "Affliction" : word === "Environments" ? "Environment" : word;
-    if (PARAM_OPTS[word]) return `<label class="row sw-param" style="gap:4px"><span class="label">${escapeHtml(lab)}</span>${sel(ppath, PARAM_OPTS[word], lab, cur, "Choose…")}</label>`;
-    return `<label class="row sw-param" style="gap:4px"><span class="label">${escapeHtml(lab)}</span><input class="write" data-path="${ppath}" value="${escapeHtml(cur || "")}" placeholder="${word === "Against" ? "Fire, falling, poison…" : "Write it in"}" aria-label="${escapeHtml(lab)}" style="flex:1;min-width:90px"></label>`;
+    if (PARAM_OPTS[word]) return sel(ppath, PARAM_OPTS[word], lab, cur, lab + "…", "gad-param");
+    return `<input class="write gad-param" data-path="${ppath}" value="${escapeHtml(cur || "")}" placeholder="${word === "Against" ? "Fire, falling, poison…" : escapeHtml(lab)}" aria-label="${escapeHtml(lab)}">`;
   };
   const tagLabel = t => t === "Resilient" ? "Resilient (to one source of harm)" : /^Toughness/.test(t) ? "Toughness (+1 Physical or Magical)" : /\(/.test(t) ? swTagLabel(t) : t;
-  const tagTip = t => { const def = (R.tags || []).find(x => x.name === t); return def ? `<div class="sw-tip">${formatRules(`**#${tagLabel(def.name)}:** ${def.text}`).replace(/^<p>|<\/p>$/g, "")}</div>` : ""; };
+  const tagTip = t => { const def = (R.tags || []).find(x => x.name === t); return def ? `**#${tagLabel(def.name)}:** ${def.text}` : t === "__own" ? "Write a #tag you agreed with the Oracle." : ""; };
   const card = gi => {
     const g = getField(`${P}.${gi}`) || {}; const gp = `${P}.${gi}`;
     const c = gadCalc(g, cfg, tier);
     const form = (cfg.forms || []).find(f => f.name === g.form);
-    const chosenOf = kind => c.fs.filter(f => f.k === kind).flatMap(f => [f.a, f.b]).filter(Boolean);
+    const chosenOf = kind => c.fs.filter(f => f.k === kind).flatMap(f => c.keys.map(x => f[x])).filter(Boolean);
     const slot = j => {
       const f = c.fs[j] || {}; const fp = `${gp}.f.${j}`;
       const def = (cfg.features || []).find(x => x.name === f.k);
       let choices = "";
       if (def?.kind === "weapon" || def?.kind === "ward") {
-        const list = def.kind === "weapon" ? cfg.weaponTags || [] : cfg.wardTags || [];
+        const list = (def.kind === "weapon" ? cfg.weaponTags || [] : cfg.wardTags || []).map(o => [o, tagLabel(o)]).concat([["__own", "Your own #tag…"]]);
         const all = chosenOf(f.k);
-        choices = ["a", "b"].map((x, n) => {
-          const t = f[x] || ""; const reps = t ? all.filter(y => y === t).length : 0;
-          const note = reps > 1 ? (swNumbered(t) ? `<span class="hint">Taken ${reps} times: it goes up by ${reps - 1}.</span>` : `<span class="hint bad">No number to raise, so taking it again adds nothing.</span>`) : "";
-          return `<div class="stack">${sel(`${fp}.${x}`, list.map(o => [o, tagLabel(o)]), `Choice ${n + 1}`, t, `Choice ${n + 1}: a #tag…`)}${t ? paramBox(t, `${fp}.${x}p`, f[x + "p"]) : ""}${note}${tagTip(t)}</div>`;
+        choices = c.keys.map((x, n) => {
+          const t = f[x] || ""; const reps = t && t !== "__own" ? all.filter(y => y === t).length : 0;
+          const note = reps > 1 ? (swNumbered(t) ? ` <span class="hint">×${reps}: +${reps - 1}</span>` : ` <span class="hint bad" data-tip="No number to raise, so taking it again adds nothing.">×${reps}: no effect</span>`) : "";
+          const tip = tagTip(t);
+          return `<span class="gad-choice"${tip ? ` data-tip="${escapeHtml(tip)}"` : ""}>${sel(`${fp}.${x}`, list, `Choice ${n + 1}`, t, `Choice ${n + 1}…`)}${t ? paramBox(t, `${fp}.${x}p`, f[x + "p"]) : ""}${note}</span>`;
         }).join("");
       } else if (def?.kind === "aff") {
-        choices = `<div class="stack">${sel(`${fp}.a`, AFFLICTIONS, "Affliction", f.a || "", "Choose an Affliction…")}</div>`;
-      } else if (def?.kind === "text") {
+        choices = c.keys.map((x, n) => `<span class="gad-choice"${f[x] ? ` data-tip="${escapeHtml(`**${f[x]}:** ${stripMarks(R.aff?.[f[x]] || "")}`)}"` : ""}>${sel(`${fp}.${x}`, AFFLICTIONS, `Affliction ${n + 1}`, f[x] || "", `Affliction ${n + 1}…`)}</span>`).join("");
+      } else if (def?.kind === "text" || def?.kind === "custom") {
         const dl = "dl-gad-" + f.k.replace(/\W/g, "");
-        choices = ["a", "b"].map((x, n) => `<input class="write" data-path="${fp}.${x}" value="${escapeHtml(f[x] || "")}" list="${dl}" placeholder="Choice ${n + 1}" aria-label="${escapeHtml(f.k)} choice ${n + 1}">`).join("") + `<datalist id="${dl}">${(def.sugg || []).map(o => `<option value="${escapeHtml(o)}">`).join("")}</datalist>`;
+        choices = (def.kind === "custom" ? `<input class="write gad-cname" data-path="${fp}.name" value="${escapeHtml(f.name || "")}" placeholder="Name your Feature" aria-label="Feature name">` : "")
+          + c.keys.map((x, n) => `<input class="write gad-choice-in" data-path="${fp}.${x}" value="${escapeHtml(f[x] || "")}" ${def.sugg ? `list="${dl}"` : ""} placeholder="${def.kind === "custom" ? `What choice ${n + 1} does` : `Choice ${n + 1}`}" aria-label="${escapeHtml(f.k)} choice ${n + 1}">`).join("")
+          + (def.sugg ? `<datalist id="${dl}">${def.sugg.map(o => `<option value="${escapeHtml(o)}">`).join("")}</datalist>` : "");
+      } else if (def) {
+        choices = f.k === "Sentient" && !c.selfDriven ? `<span class="hint bad">Needs Self-Driven on this Gadget.</span>` : "";
       }
-      const tip = def ? featRule(def.name) : "";
-      return `<div class="sw-feat"><span class="sw-n">${j + 1}</span><div style="flex:1;min-width:0" class="stack">${sel(`${fp}.k`, (cfg.features || []).map(x => x.name), `Feature ${j + 1}`, f.k || "", "Choose a Feature…")}${def ? `<div class="hint"${tip ? ` data-tip="${escapeHtml(tip)}"` : ""}>${formatRules(def.hint).replace(/^<p>|<\/p>$/g, "")}</div>` : ""}${choices ? `<div class="gad-choices">${choices}</div>` : ""}</div></div>`;
+      const tip = def ? featRule(def.name) || def.hint : "";
+      return `<div class="gad-feat"><span class="gad-n">${j + 1}</span>
+        <span class="gad-fk"${tip ? ` data-tip="${escapeHtml(tip)}"` : ""}>${sel(`${fp}.k`, (cfg.features || []).map(x => x.name), `Feature ${j + 1}`, f.k || "", "Choose a Feature…")}</span>
+        <div class="gad-choices">${choices || (def ? `<span class="hint">${formatRules(def.hint).replace(/^<p>|<\/p>$/g, "")}</span>` : "")}</div></div>`;
+    };
+    const npBlock = () => {
+      if (!c.selfDriven) return "";
+      const np = g.np || {};
+      const resSum = AFFLICTIONS.reduce((x, a) => x + (+np.res?.[a] || 0), 0);
+      const tags = ["#Companion", "#Construct", "#Nonplayer", ...(c.sentient ? ["#Intelligent"] : []), ...(c.big >= 2 ? ["#Mount"] : [])];
+      return `<div class="gad-np"><div class="move-heading">As a #Nonplayer</div>
+        <div class="cre-tags">${tags.map(tagChip).join(" ")}<input class="write" data-path="${gp}.np.tags" value="${escapeHtml(np.tags || "")}" placeholder="+ more tags" aria-label="More tags" style="min-width:140px;flex:1"></div>
+        <div class="gad-grid">
+          ${field("Want", `<input class="write" data-path="${gp}.np.want" value="${escapeHtml(np.want || "")}" placeholder="${c.sentient ? "What it wants for itself" : "Carry out your command"}">`, "What it chases. A plain Self-Driven Gadget only wants to carry out your command; a Sentient one has a Want of its own.")}
+          ${c.sentient ? field("Personality", `<input class="write" data-path="${gp}.np.persona" value="${escapeHtml(np.persona || "")}" placeholder="Fussy, loyal, sarcastic, curious…">`) : ""}
+        </div>
+        <div class="row wrap" style="gap:8px 14px;align-items:center"><span><b>HP</b> none: if it would be hurt, the Oracle Breaks it</span><span><b>Attack</b> ${c.weapon ? `${escapeHtml(c.dmg)} ᴅᴍɢ, ${escapeHtml(c.dtype)}, ${escapeHtml(c.mode)} (${escapeHtml(c.reach === "Self" ? "Touch" : c.reach)})` : "none (no Weapon Feature)"}</span>
+          <span class="row" style="gap:5px"><span class="label" data-tip="Your Tier + 2. It marks Stress on a real setback (Oracle's call), and you can mark 1 to push it. When it fills, the Gadget shuts down: tick Broken.">Stress</span>${pips(`${gp}.np.st`, c.stressMax, "Stress")}</span></div>
+        <div class="label">${withTip("Resist tokens", "Spend 1 to ignore every stack of that Affliction from one hit or Move. Tick a token when you spend it; they come back when the Scene ends.")} <span class="hint ${resSum > c.resMax ? "bad" : ""}">${resSum}/${c.resMax} split (2, +2 per Warding)${resSum > c.resMax ? ": too many" : ""}</span></div>
+        <div class="cre-wards">${AFFLICTIONS.map(a => `<span class="cre-ward${+np.res?.[a] ? " on" : ""}" style="--hue:${AFFLICTION_COLOUR[a] || "var(--accent)"}">${withTip(a, R.aff?.[a] || "", "cre-ward-name")}${stepper(`${gp}.np.res.${a}`, 0, c.resMax, v => String(v), a + " Resist tokens")}${+np.res?.[a] ? pips(`${gp}.np.used.${a}`, +np.res[a], a + " tokens spent") : ""}</span>`).join("")}</div>
+        <div class="hint">It never rolls. Tell it what to do; the Oracle says how it goes, using what its Features allow.</div></div>`;
     };
     const broken = !!+g.broken || g.broken === true;
     const title = (g.name || "").trim() || `Gadget ${gi + 1}`;
     const item = g.uid ? s.inv.find(x => x.uid === g.uid) : null;
     const filled = c.fs.filter(f => f.k).length;
+    const formName = g.form === "Other" ? (String(g.formOwn || "").trim() || "Other") : g.form;
+    const extra = gi >= (+cfg.count || 3);
     return `<details class="gad-card${broken ? " broken" : ""}"${g.closed ? "" : " open"} data-gad="${gi}">
-      <summary><b>${escapeHtml(title)}</b>${g.form ? ` <span class="hint">${escapeHtml(g.form)} · ${escapeHtml(c.reach)}</span>` : ""}${broken ? ` <span class="gad-broken">Broken</span>` : ""}</summary>
-      <div class="sw-grid">
+      <summary><b>${escapeHtml(title)}</b>${formName ? ` <span class="hint">${escapeHtml(formName)} · ${escapeHtml(c.reach)}</span>` : ""}${broken ? ` <span class="gad-broken">Broken</span>` : ""}${c.lines.length ? `<span class="gad-sum">${escapeHtml(stripMarks(c.lines[0]).replace(/^[^:]+:\s*/, ""))}</span>` : ""}</summary>
+      <div class="gad-body">
+      <div class="gad-grid">
         ${field("Name", textBox(`${gp}.name`, 'placeholder="Old Faithful, the Sparkfist…"'))}
-        ${field("Form", sel(`${gp}.form`, (cfg.forms || []).map(f => f.name).concat(["Other"]), "Form", g.form || "", "Choose a Form…"), (cfg.forms || []).map(f => `${f.name}: ${f.text}`).join("\n"))}
-        ${field("Reach", sel(`${gp}.reach`, [["Touch", "Touch"], ["Step", "Step"], ["Room", "Room"]], "Reach", g.reach || "Touch"), "Everything it fires, grabs, projects, or senses works out to this range. Long Reach takes it one step farther.")}
-        ${c.weapon ? field("ᴅᴍɢ type", sel(`${gp}.type`, ["Physical", "Magical"], "ᴅᴍɢ type", g.type || "Physical")) : ""}
+        ${field("Form", sel(`${gp}.form`, (cfg.forms || []).map(f => f.name).concat([["Other", "Other (invent one)"]]), "Form", g.form || "", "Choose a Form…"), (cfg.forms || []).map(f => `**${f.name}:** ${f.text}`).join("\n"))}
+        ${g.form === "Other" ? field("Your Form", textBox(`${gp}.formOwn`, 'placeholder="A mechanical tail, a hat, a lute…"')) : ""}
+        ${field("Reach", sel(`${gp}.reach`, GAD_REACH.map(([r, n]) => [r, `${r} · ${n} choice${n > 1 ? "s" : ""} each`]), "Reach", c.baseReach), "**Reach** is how far it works, and how much each Feature does.\n✦ **Self** (it only affects you or whoever wears or rides it) or **Touch**: 3 choices per Feature.\n✦ **Step**: 2 choices.\n✦ **Room**: 1 choice.\nLong Reach pushes it one step farther and keeps its choices.")}
+        ${c.weapon ? field("Grade", sel(`${gp}.grade`, SW_GRADES.map(([n, b]) => [n, b ? `${n} (+${b} ᴅᴍɢ)` : n]), "Grade", c.grade), "It starts Common. Raise its Grade like any weapon: pay the upgrade cost (Rules → Weapons → Weapon Grades) or Craft & Repair it.") : ""}
+        ${c.weapon ? field("ᴅᴍɢ type", sel(`${gp}.type`, ["Physical", "Magical", "Direct"], "ᴅᴍɢ type", c.dtype)) : ""}
       </div>
       ${form ? `<div class="hint">${escapeHtml(form.text)}</div>` : ""}
       ${field("What it looks like", textBox(`${gp}.look`, 'placeholder="A brass gauntlet with a coiled grapple line…"'))}
-      <div class="label" style="margin-top:6px">Features <span class="hint">(${filled} of ${c.nF}: your Tier + 1)</span></div>
-      <div class="sw-feats">${Array.from({ length: c.nF }, (_, j) => slot(j)).join("")}</div>
+      <div class="label gad-fh">Features <span class="hint">${filled} of ${c.nF} (your Tier + 1) · each gives <b>${c.nC}</b> choice${c.nC > 1 ? "s" : ""} at ${escapeHtml(c.baseReach)} · hover a Feature or a choice for its rules</span></div>
+      <div class="gad-feats">${Array.from({ length: c.nF }, (_, j) => slot(j)).join("")}</div>
       ${c.lines.length ? `<div class="sw-out">${c.lines.map(l => formatRules(l).replace(/^<p>|<\/p>$/g, "")).join("<br>")}</div>` : ""}
       ${g.form || filled ? `<div class="hint"><b>Inventory:</b> ${formatRules(c.place).replace(/^<p>|<\/p>$/g, "")}</div>` : ""}
-      ${c.selfDriven ? `<div class="cre-stats"><span><b>HP</b> none: if it would be hurt, the Oracle Breaks it</span><span><b>Attack</b> ${c.weapon ? `${escapeHtml(c.dmg)} ᴅᴍɢ, ${escapeHtml(c.mode)} (${escapeHtml(c.reach)})` : "none (no Weapon Feature)"}</span><span><b>Want</b> carry out your command</span><span><b>Wards</b> ${escapeHtml(c.aTags.filter(t => /^#(Ward|Soak|Resilient)/.test(t)).join(" ") || "none")}</span></div><div class="hint">It never rolls. Tell it what to do; the Oracle says how it goes, using what its Features allow.</div>` : ""}
+      ${npBlock()}
       ${field("Notes", `<textarea rows="2" class="write full grow" data-path="${gp}.notes" placeholder="How it works, what it sounds like, quirks, repairs…">${escapeHtml(g.notes || "")}</textarea>`)}
       <div class="row" style="gap:10px;flex-wrap:wrap">
         <label class="row" style="gap:5px">${tickBox(`${gp}.broken`, 0, "Broken")}<span data-tip="Tick when the Oracle Breaks it. It can't be used until repaired: Quick Fix, Retool, or Make Camp.">Broken</span></label>
         ${c.where === "none" ? `<span class="hint">Not carried, so it takes no Inventory slot.</span>` : item ? `<span class="hint">✓ In your Inventory${item.area === "ground" ? " (set down: no free slot)" : ""}. Changes here update it.</span>` : `<button class="btn small outline" data-action="gad-add" data-i="${gi}">Add to Inventory</button>`}
-      </div>
+        ${extra && gi === gadCount(s, cfg) - 1 ? `<button class="btn small outline" data-action="gad-remove" data-i="${gi}" style="margin-left:auto">Remove this Gadget</button>` : ""}
+      </div></div>
     </details>`;
   };
-  const n = +cfg.count || 3;
+  const n = gadCount(s, cfg);
   return `<div class="gad-wrap stack">
-    <div class="hint">Each holds ${tier + 1} Features at Tier ${tier}. Hover a Feature's line for its full rules, or see <b>Gadget Features</b> in your class options. A carried Gadget always takes <b>1 slot</b>, and your <b>Gadget Belt</b> holds them.</div>
-    ${Array.from({ length: n }, (_, i) => card(i)).join("")}</div>`;
+    <div class="hint">You carry <b>${+cfg.count || 3} Gadgets</b>. Each holds <b>${tier + 1} Features</b> at Tier ${tier}. A carried Gadget always takes <b>1 slot</b>, and your <b>Gadget Belt</b> holds them.</div>
+    ${Array.from({ length: n }, (_, i) => card(i)).join("")}
+    <button class="add-btn" data-action="gad-more" data-tip="Only if a Move, Path or the Oracle gives you another Gadget.">＋ Add another Gadget</button></div>`;
 }
 /** Puts a Gadget in the Inventory as a Weapon, Armor, or Item, and keeps it matching. */
 function gadAddToInventory(gi, quiet = false) {
@@ -4920,15 +5061,17 @@ function gadAddToInventory(gi, quiet = false) {
   // Too big to carry: it leaves the Inventory.
   if (c.where === "none") { if (p) { s.inv.splice(s.inv.indexOf(p), 1); delete g.uid; } return; }
   const name = (g.name || "").trim() || `Gadget ${gi + 1}`;
-  const details = `${g.form ? g.form + " Gadget" : "Gadget"} · Reach ${c.reach} · 1 slot${g.look ? " · " + g.look : ""}\n` + c.lines.map(stripMarks).join("\n");
+  const formName = g.form === "Other" ? (String(g.formOwn || "").trim() || "Contraption") : g.form;
+  const details = `${formName ? formName + " Gadget" : "Gadget"} · Reach ${c.reach} · 1 slot${g.look ? " · " + g.look : ""}\n` + c.lines.map(stripMarks).join("\n");
   const worn = c.where === "worn" ? ["#Worn"] : [];
   const tags = c.kind === "Weapon" ? ["#Gadget", ...worn, ...c.wTags, ...c.infused, ...c.aTags] : c.kind === "Armor" ? ["#Gadget", ...c.aTags, ...c.infused] : ["#Gadget", ...worn, ...c.aTags, ...c.infused];
   const base = { name, blankinfo: false, details, tags, slots: 1, fw: 1, fh: 1, shape: null, gadget: true, gadWhere: c.where, gadForm: g.form || "" };
   const armorKind = c.ward > 1 ? "Medium" : "Featherweight";
+  const GAD_DT = { Physical: "Phys", Magical: "Mag", Direct: "Direct" }, gReach = c.reach === "Self" ? "Touch" : c.reach;
   const custom = c.kind === "Weapon"
-    ? { ...base, type: "Weapon", role: "Either", dmg: `${c.dmg} ${g.type === "Magical" ? "Mag" : "Phys"}`, range: `${c.mode} ${c.reach}`, stat: s.keyStat || "", tier: c.grade, brief: `Gadget\n${c.dmg} ${g.type === "Magical" ? "Mag" : "Phys"} · ${c.mode} ${c.reach} · Key Stat` }
+    ? { ...base, type: "Weapon", role: "Either", dmg: `${c.dmg} ${GAD_DT[c.dtype]}`, range: `${c.mode} ${gReach}`, stat: s.keyStat || "", tier: c.grade, brief: `Gadget\n${c.dmg} ${GAD_DT[c.dtype]} · ${c.mode} ${gReach} · Key Stat` }
     : c.kind === "Armor" ? { ...base, type: "Armor", armorKind, cat: armorKind, brief: `Gadget\n${armorKind} Armor` }
-    : { ...base, type: "Item", cat: "Gadget", brief: `Gadget\n${g.form || "Contraption"} · ${c.reach}` };
+    : { ...base, type: "Item", cat: "Gadget", brief: `Gadget\n${formName || "Contraption"} · ${c.reach}` };
   if (p) {
     const wasKind = p.custom?.type, wasWhere = p.custom?.gadWhere;
     p.custom = { ...(p.custom || {}), ...custom }; delete p.tags;
@@ -5036,8 +5179,8 @@ function creatureBuilder(m, pre, ms) {
       <div class="label" style="margin-top:4px">Traits <span class="hint">${used}/${slots} chosen${used > slots ? " (too many for its ᴍᴀɢ)" : ""}${planar ? " · Planar Binder: 1 free Strange Gift, starting at ᴍᴀɢ 2" : ""}</span></div>
       <div class="opt-chips">${traits.map(traitChip).join("")}</div>
       ${extra.join("")}
-      <div class="label">Wards <span class="hint ${wardSum > 4 ? "bad" : ""}">${wardSum}/4 split${wardSum > 4 ? ": too many" : ""}</span></div>
-      <div class="cre-wards">${AFF.map(a => `<span class="cre-ward${+c.wards?.[a] ? " on" : ""}" style="--hue:${AFFLICTION_COLOUR[a] || "var(--accent)"}">${withTip(a, R.aff?.[a] || "", "cre-ward-name")}${stepper(`${cp}.wards.${a}`, 0, 4, v => "+" + v, a + " Ward")}</span>`).join("")}</div>
+      <div class="label">${withTip("Resist tokens", "Spend 1 to ignore every stack of that Affliction from one hit or Move. Tick a token when you spend it; they all come back when the Scene ends.")} <span class="hint ${wardSum > 4 ? "bad" : ""}">${wardSum}/4 split${wardSum > 4 ? ": too many" : ""}</span></div>
+      <div class="cre-wards">${AFF.map(a => `<span class="cre-ward${+c.wards?.[a] ? " on" : ""}" style="--hue:${AFFLICTION_COLOUR[a] || "var(--accent)"}">${withTip(a, R.aff?.[a] || "", "cre-ward-name")}${stepper(`${cp}.wards.${a}`, 0, 4, v => String(v), a + " Resist tokens")}${+c.wards?.[a] ? pips(`${cp}.wardUsed.${a}`, +c.wards[a], a + " tokens spent") : ""}</span>`).join("")}</div>
       ${textBox(`${cp}.notes`, 'placeholder="What it looks like, what it does, what you told it"')}
     </div>`;
   };
@@ -5553,9 +5696,9 @@ const SHEET_SECTIONS = {
           <div class="hp-sub">${withTip("Bloodied", N.bloodied)} is marked automatically at half HP or less. Set it on the Stats &amp; Conditions card.</div>
           <div class="hp-tools">
             <span class="row"><input class="write" id="hitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="Damage taken" style="width:64px">
-              <select class="write" id="hitType" aria-label="Damage type"><option value="phys">Physical</option><option value="mag">Magical</option><option value="true">True</option></select>
+              <select class="write" id="hitType" aria-label="Damage type"><option value="phys">Physical</option><option value="mag">Magical</option><option value="direct">Direct</option><option value="true">True</option></select>
               <label class="row" style="gap:3px" data-tip="Untick to take the full hit without your Toughness (an attack that ignores armor, a fall, a house rule)."><input type="checkbox" id="hitTough" ${prefs.noTough ? "" : "checked"}> Toughness</label>
-              <button class="btn small" data-action="take-hit" data-tip="Subtracts your Toughness of that type (never below 1; True ᴅᴍɢ ignores it), then lowers your HP.">Take hit</button></span>
+              <button class="btn small" data-action="take-hit" data-tip="Subtracts your Toughness of that type (never below 1; Direct and True ᴅᴍɢ ignore it), then lowers your HP. Direct ᴅᴍɢ comes from Afflictions and some effects; Resilience still stops it.">Take hit</button></span>
             <span class="row"><input class="write" id="healAmt" type="number" min="0" inputmode="numeric" placeholder="HP" aria-label="HP to heal" style="width:56px"><button class="btn small outline" data-action="heal">Heal</button></span>
           </div>
           ${+s.hp.cur <= 0 && +s.hp.max > 0 ? `<div class="callout bad">You're <b>Helpless</b>. If you lose any HP, you die. Taking decisive action means you <b>Face Death</b>. Recover any HP (and lock a Condition) to get back up.</div>` : ""}
@@ -5646,13 +5789,16 @@ const SHEET_SECTIONS = {
       </div>`;
     }).join("");
     return section("quests", label("secQuests", "Quests"),
-      `<div class="hint">${withTip("How Quests work", "Take Up a Quest when you commit to something big. Press Milestone when you make real progress: it fills boxes by Rank (Troublesome 3, Dangerous 2, Formidable 1, Extreme ½, Epic ¼). Complete a Quest rolls 2d6 + filled boxes − 4. Full rules: Rules → Quests.")}</div>`
+      `<div class="hint">${withTip("How Quests work", "Take Up a Quest when you commit to something big. You can hold up to 3 (only 1 Extreme or Epic). When one can no longer be done, the Oracle ends it and you Abandon a Quest. Press Milestone when you make real progress: it fills boxes by Rank (Troublesome 3, Dangerous 2, Formidable 1, Extreme ½, Epic ¼). Complete a Quest rolls 2d6 + filled boxes − 4. Full rules: Rules → Quests.")}</div>`
       + (rows || `<div class="hint">No Quests yet.</div>`)
-      + `<button class="add-btn" data-action="add-quest">＋ Take up a Quest</button>`, { notes: false });
+      + (() => { const n = s.quests.length, big = s.quests.filter(q => /Extreme|Epic/.test(q.rank || "")).length;
+          return (big > 1 ? `<div class="callout bad">Only 1 Quest can be Extreme or Epic. Complete or Abandon one, or lower its Rank with the Oracle.</div>` : "")
+            + (n >= 3 ? `<div class="hint">${n > 3 ? `<b class="bad">${n} Quests: the limit is 3.</b> ` : "3 of 3 Quests. "}To take up another, Complete or Abandon one first.</div>`
+              : `<button class="add-btn" data-action="add-quest">＋ Take up a Quest <span class="hint">(${n}/3)</span></button>`); })(), { notes: false });
   },
 
   startingMove: drawStartingMoveSection,
-  gadgets() { const m = charClass().move; return m?.gadgets ? section("gadgets", "Your Gadgets", gadgetBuilder(m)) : ""; },
+  gadgets() { return ""; },   // Gadgets are built on the Class Options tab now (merged with Gadget Features).
 
   relationships() {
     const s = sheet();
@@ -5702,16 +5848,16 @@ const SHEET_SECTIONS = {
     const N = R.notes;
     const tiles = AFFLICTIONS.map(a => {
       const v = +s.aff[a] || 0;
-      const cap = AFFLICTION_MAX[a] || 99;
+      const cap = a === "Burn" ? 30 : (AFFLICTION_MAX[a] || 99);   // Burn can pass 10 until it ignites after your next Move
       const show = n => (AFFLICTION_MAX[a] ? n + " / " + AFFLICTION_MAX[a] : n);
       const ward = wardAgainst(a);
       return `<div class="aff ${v ? "has-stacks" : ""}" style="--hue:${AFFLICTION_COLOUR[a]}">
         <div class="aff-name-row">${withTip(a, R.aff[a], "aff-name")}</div>
         <div class="aff-line stacks"><span class="aff-k">Stacks <small>on you</small></span>${stepper("aff." + a, 0, cap, show, a + " stacks")}</div>
-        <div class="aff-line ward"><span class="aff-k">Ward <small>resist</small></span><b class="ward-num">${signed(ward)}</b><span class="aff-extra">extra ${stepper("affBonus." + a, -5, 10, signed, a + " Ward bonus")}</span></div>
+        <div class="aff-line ward"><span class="aff-k" data-tip="**Ward.** What you add when you **Weather It** against this Affliction (up to +3).">Ward <small>Weather It</small></span><b class="ward-num">${signed(ward)}</b><span class="aff-extra">extra ${stepper("affBonus." + a, -5, 10, signed, a + " Ward bonus")}</span></div>
       </div>`;
     }).join("");
-    return section("afflictions", withTip(label("secAfflictions", "Afflictions"), N.afflictions), `<div class="aff-legend"><span><b>Stacks</b> = how much of it is on you. More stacks hurt more.</span><span><b>Ward</b> = how well you resist it. <b>Extra</b> = bonus from gear or Moves.</span></div><div class="aff-grid">${tiles}</div>`, { cls: "afflictions" });
+    return section("afflictions", withTip(label("secAfflictions", "Afflictions"), N.afflictions), `<div class="aff-legend"><span><b>Stacks</b> = how much of it is on you. More stacks hurt more.</span><span><b>Ward</b> = what you add when you <b>Weather It</b> (roll +Ward when you'd gain stacks). <b>Extra</b> = bonus from gear or Moves.</span></div><div class="aff-grid">${tiles}</div>`, { cls: "afflictions" });
   },
 
   quirksDrive() {
@@ -5888,18 +6034,18 @@ const SHEET_SECTIONS = {
         + `<datalist id="${id}">${opts.map(o => `<option value="${escapeHtml(o)}">`).join("")}</datalist></label>`;
     };
     const F = [
-      ["gender", "Gender", ["Feminine", "Masculine", "Ambiguous", "Androgynous", "Concealed", "Fluid", "Transgressing", "None"], "How your character presents, if at all."],
-      ["build", "Body", ["Lanky", "Stocky", "Broad", "Wiry", "Soft", "Towering", "Tiny", "Hunched", "Graceful", "Scarred", "Bestial", "Unmarred"], "Their build and how they carry it."],
-      ["face", "Face", ["Weathered", "Sharp", "Kind", "Gaunt", "Boyish", "Severe", "Masked", "Freckled", "Ageless"], "What people notice first."],
-      ["eyes", "Eyes", ["Tormented eyes", "Wild eyes", "Shrouded eyes", "Kind eyes", "Cold eyes", "Mismatched eyes", "Glowing eyes", "Tired eyes", "Piercing eyes"], "What their eyes say about them."],
-      ["hair", "Hair", ["Shaved", "Braided", "Wild mane", "Topknot", "Greasy", "Silver streaked", "Hooded", "Bald", "Feathers", "Horns"], "Hair, fur, feathers, horns, or none."],
-      ["clothes", "Clothing", ["Patched leathers", "Fine silks", "Robes", "Uniform", "Rags", "Furs", "Armor always on", "Travel cloak", "Ceremonial garb"], "What they usually wear."],
-      ["pose", "Pose & Walk", ["Swaggering", "Slouched", "Military posture", "Light-footed", "Limping", "Prowling", "Restless", "Regal", "Twitchy"], "How they stand and move."],
-      ["deco", "Decoration", ["Tattoos", "Bejeweled", "Ritual scars", "Wedding ring", "War paint", "Piercings", "Brands", "Charms and trinkets", "Holy symbol"], "Marks, jewelry and keepsakes. Say what they mean."],
-      ["voice", "Voice", ["Gravelly", "Melodic", "Whisper-soft", "Booming", "Lilting accent", "Clipped", "Never speaks"], "How they sound."],
-      ["age", "Age", ["Barely grown", "Young", "In their prime", "Weathered", "Old", "Ancient", "Ageless", "Hard to tell"], "How old they look, and how old they are."],
-      ["scent", "Scent", ["Woodsmoke", "Fresh bread", "Old books", "Iron and oil", "Wet dog", "Perfume", "Graveyard earth", "Sea salt"], "What people notice when you get close."],
-      ["habit", "Habit", ["Hums when nervous", "Taps their weapon", "Never sits with their back to a door", "Chews things", "Counts everything", "Talks to their gear", "Cracks knuckles"], "A small thing they always do."],
+      ["gender", "Gender", ["Feminine", "Masculine", "Ambiguous", "Androgynous", "Concealed", "Fluid", "Transgressing", "None", "Hard to say", "Changes with the moon", "Whatever suits the day"], "How your character presents, if at all."],
+      ["build", "Body", ["Lanky", "Stocky", "Broad", "Wiry", "Soft", "Towering", "Tiny", "Hunched", "Graceful", "Scarred", "Bestial", "Unmarred", "Barrel-chested", "Gaunt", "Muscular", "Round", "Long-limbed", "Delicate", "Weathered and lean", "Heavy-set", "Spindly", "Athletic", "Pot-bellied", "Crooked", "Statuesque", "Willowy", "Thick-necked", "Missing a limb"], "Their build and how they carry it."],
+      ["face", "Face", ["Weathered", "Sharp", "Kind", "Gaunt", "Boyish", "Severe", "Masked", "Freckled", "Ageless", "Broken nose", "Round and cheerful", "Hawkish", "Scarred cheek", "Heavy brow", "Pockmarked", "Delicate", "Square-jawed", "Sunken", "Tattooed", "Lopsided grin", "Strikingly beautiful", "Forgettable", "Always smirking", "Veiled", "Bearded", "Painted"], "What people notice first."],
+      ["eyes", "Eyes", ["Tormented eyes", "Wild eyes", "Shrouded eyes", "Kind eyes", "Cold eyes", "Mismatched eyes", "Glowing eyes", "Tired eyes", "Piercing eyes", "Laughing eyes", "Sunken eyes", "Milky eyes", "Bright eyes", "Hooded eyes", "Darting eyes", "Unblinking eyes", "Eyepatch", "Wet, sad eyes", "Feline eyes", "Ringed in kohl", "Bloodshot eyes", "No pupils", "Calm eyes", "Hungry eyes"], "What their eyes say about them."],
+      ["hair", "Hair", ["Shaved", "Braided", "Wild mane", "Topknot", "Greasy", "Silver streaked", "Hooded", "Bald", "Feathers", "Horns", "Long and loose", "Cropped short", "Dreadlocks", "Shaved sides", "Curly", "Matted", "Ponytail", "Dyed bright", "Pure white", "Tonsure", "Fur", "Scales", "Antlers", "Flowing beard", "Ash-grey", "Burnt at the ends"], "Hair, fur, feathers, horns, or none."],
+      ["clothes", "Clothing", ["Patched leathers", "Fine silks", "Robes", "Uniform", "Rags", "Furs", "Armor always on", "Travel cloak", "Ceremonial garb", "Hand-me-downs", "Tailored coat", "Mismatched finery", "Work apron", "Sailor's oilskin", "Monk's habit", "Hunting green", "Mourning black", "Bright motley", "Stolen noble clothes", "Layered shawls", "Tattered uniform", "Thick wool and scarves", "Very little", "Pockets everywhere"], "What they usually wear."],
+      ["pose", "Pose & Walk", ["Swaggering", "Slouched", "Military posture", "Light-footed", "Limping", "Prowling", "Restless", "Regal", "Twitchy", "Shuffling", "Bouncy", "Stiff", "Hands always in pockets", "Leans on things", "Arms crossed", "Graceful as a dancer", "Hulking", "Cautious", "Never still", "Unhurried", "Marching", "Drifting", "Always on tiptoe"], "How they stand and move."],
+      ["deco", "Decoration", ["Tattoos", "Bejeweled", "Ritual scars", "Wedding ring", "War paint", "Piercings", "Brands", "Charms and trinkets", "Holy symbol", "Locket with a portrait", "Necklace of teeth", "Signet ring", "Medals", "Feathers in their hair", "Beads in their beard", "Prayer beads", "Henna patterns", "Gold tooth", "A pressed flower", "Guild badge", "Bone earrings", "Embroidered sash", "A lock of someone's hair", "Ink-stained fingers"], "Marks, jewelry and keepsakes. Say what they mean."],
+      ["voice", "Voice", ["Gravelly", "Melodic", "Whisper-soft", "Booming", "Lilting accent", "Clipped", "Never speaks", "Raspy", "Sing-song", "Monotone", "Squeaky", "Smoky", "Stammering", "Precise and formal", "Thick accent", "Warm and slow", "Barking", "Purring", "Quick and breathless", "Hoarse", "Echoing", "Signs instead of speaking"], "How they sound."],
+      ["age", "Age", ["Barely grown", "Young", "In their prime", "Weathered", "Old", "Ancient", "Ageless", "Hard to tell", "Fresh-faced", "Middle-aged", "Greying", "Wrinkled but spry", "Looks older than they are", "Looks younger than they are", "Older than the kingdom"], "How old they look, and how old they are."],
+      ["scent", "Scent", ["Woodsmoke", "Fresh bread", "Old books", "Iron and oil", "Wet dog", "Perfume", "Graveyard earth", "Sea salt", "Pine needles", "Horse", "Lavender", "Pipe smoke", "Sweat and leather", "Incense", "Rain", "Ozone", "Herbs", "Blood", "Honey", "Ink", "Ash", "Nothing at all"], "What people notice when you get close."],
+      ["habit", "Habit", ["Hums when nervous", "Taps their weapon", "Never sits with their back to a door", "Chews things", "Counts everything", "Talks to their gear", "Cracks knuckles", "Bites their nails", "Whistles", "Collects small stones", "Always eating", "Prays before every meal", "Sharpens blades when thinking", "Flips a coin", "Quotes old sayings", "Sketches everyone they meet", "Keeps a tally of debts", "Pets every animal", "Laughs at the wrong time", "Fidgets with a ring", "Names their weapons", "Writes everything down"], "A small thing they always do."],
     ];
     return section("appearance", label("secAppearance", "Appearance"),
       `<div class="hint">Write as much or as little as you like, alongside or instead of a picture. Hover a name for ideas.</div><div class="callout keep">${withTip("<b>Appearance counts as Knacks.</b>", "Each trait you fill in (Body, Face, Voice, Habit and so on) works like a Knack: spend 1 Hope to add +1 when it clearly fits the roll, like a Lanky body squeezing through a gap or a Gravelly voice intimidating someone. Extra detail doesn't add more, unless the Oracle allows it.")} Each trait you fill in is a <b>+1 Knack</b> when it fits the roll.</div>`
@@ -6011,7 +6157,7 @@ function creationGuide() {
 function drawSheet() {
   const s = sheet();
   const hidden = s.custom.layout.hidden || {};
-  const PLAY = ["stats", "vigor", "debilities", "burdens", "afflictions", "loadout", "pinned", "pinnedMoves", "startingMove", "gadgets", "trackers", "quests"];
+  const PLAY = ["stats", "vigor", "debilities", "burdens", "afflictions", "loadout", "pinned", "pinnedMoves", "startingMove", "trackers", "quests"];
   const visibleIds = sheetOrder().filter(id => !hidden[id] && (!prefs.play || PLAY.includes(id)));
 
   const sectionsHtml = visibleIds.map(id => {
@@ -6187,7 +6333,13 @@ function detailsWithoutTags(p) {
 /** Returns all active inventory slot groups, including any Carriers worn on the Body. */
 function slotGroups() {
   const worn = new Set(sheet().inv.filter(p => p.area === "body").map(p => p.name));
-  const groups = [...SLOT_GROUPS];
+  // Extra hands, limbs, trinket and body slots (Four Arms, a prehensile tail, a strange body...).
+  const xs = sheet().extraSlots || {};
+  const groups = SLOT_GROUPS.map(g0 => {
+    const n = Math.max(0, Math.min(6, +xs[g0.id] || 0)); if (!n) return g0;
+    const label = { hands: "Extra hand", worn: "Extra limb", trinkets: "Trinket" }[g0.id];
+    return { ...g0, w: g0.w + n, cols: g0.cols ? g0.cols.concat(Array.from({ length: n }, (_, i) => g0.id === "trinkets" ? `${label} ${g0.w + i + 1}` : `${label} ${i + 1}`)) : g0.cols };
+  });
   for (const [name, g0] of Object.entries(CARRIER_GRIDS)) {
     if (worn.has(name)) {
       // A Move, upgrade or house rule can add pack slots to a carrier (set on the item).
@@ -6296,7 +6448,7 @@ function whyNotFit(group, p, x, y, turned) {
   }
   if (group.id === "hands") {
     if (hr === "S" && x === 0) return `${itemName} is a Secondary weapon, so it can't be your Primary. Put it in the Secondary slot.`;
-    if (hr === "P" && x === 1 && size < 2) return `${itemName} is a Primary weapon, so it can't be your Secondary. Put it in the Primary slot.`;
+    if (hr === "P" && x >= 1 && size < 2) return `${itemName} is a Primary weapon, so it can't be your Secondary${x >= 2 ? " or go in an extra hand" : ""}. Put it in the Primary slot.`;
   }
   // 1. Slot-group type restrictions
   if (!allow.length && !group.accepts(info)) {
@@ -6530,7 +6682,7 @@ function drawItemCard(p, inGrid) {
   const kind = info.type === "Weapon" ? " weapon" : info.type === "Carrier" ? " carrier" : "";
   const info2 = info;
   if (p.custom?.color) brief = brief;
-  const gripTxt = (handRole(info) === "either" && p.area === "hands") ? `\nUsing as ${p.grip || (p.x === 1 ? "Secondary" : "Primary")}` : "";
+  const gripTxt = (handRole(info) === "either" && p.area === "hands") ? `\nUsing as ${p.grip || (p.x >= 1 ? "Secondary" : "Primary")}` : "";
   brief += gripTxt;
   const gridStyle = inGrid ? `grid-column:${p.x + 1}/span ${w};grid-row:${p.y + 1}/span ${h};` : "";
 
@@ -6727,9 +6879,9 @@ function drawItemDetail(p) {
     + `<button class="btn small outline" data-action="add-row" data-list="inv.${ii}.counters" data-kind="counter">＋ Add a counter</button><span class="hint"> for ammunition, charges, or anything else this item needs to track</span>`;
 
   const hr = handRole(info);
-  const grip = hr === "either" ? `<div class="row"><span class="label" data-tip="**Versatile.** You can hold this in either hand. Say which one you're using it as right now.">Using it as</span>${["Primary", "Secondary"].map(g => `<button class="btn small ${((p.grip || (p.x === 1 ? "Secondary" : "Primary")) === g) ? "" : "outline"}" data-action="grip-set" data-uid="${escapeHtml(p.uid)}" data-v="${g}">${g}</button>`).join("")}</div>` : "";
+  const grip = hr === "either" ? `<div class="row"><span class="label" data-tip="**Versatile.** You can hold this in either hand. Say which one you're using it as right now.">Using it as</span>${["Primary", "Secondary"].map(g => `<button class="btn small ${((p.grip || (p.x >= 1 ? "Secondary" : "Primary")) === g) ? "" : "outline"}" data-action="grip-set" data-uid="${escapeHtml(p.uid)}" data-v="${g}">${g}</button>`).join("")}</div>` : "";
   const fam = info.base && !p.custom?.made ? RULES.items.filter(x => x.base === info.base && x.type === info.type) : [];
-  const upgrade = fam.length > 1 ? `<div class="row"><span class="label">${withTip("Upgrade", "Switch this to another Grade of the same item. Position, notes and Uses stay.")}</span><select class="write" data-action-change="item-variant" id="variantSel" aria-label="Tier of this item">${fam.map(x => `<option value="${escapeHtml(x.name)}"${x.name === p.name ? " selected" : ""}>${escapeHtml(x.name)} (${typeof x.tier === "number" ? TIER_NAMES[x.tier] : x.tier})</option>`).join("")}</select></div>` : "";
+  const upgrade = fam.length > 1 ? `<div class="row"><span class="label">${withTip("Upgrade", "Switch this to another Grade of the same item. Position, notes and Uses stay.")}</span><select class="write" data-action-change="item-variant" id="variantSel" aria-label="Grade of this item">${fam.map(x => `<option value="${escapeHtml(x.name)}"${x.name === p.name ? " selected" : ""}>${escapeHtml(x.name)} (${typeof x.tier === "number" ? TIER_NAMES[x.tier] : x.tier})</option>`).join("")}</select></div>` : "";
   const tagsEditor = grip + upgrade + drawItemTags(p, info) + myTagsEditor();
   const carrierExtra = info.type === "Carrier"
     ? `<div class="row"><span class="label">${withTip("Pack slots", "A carrier gives you pack slots. If a Move, upgrade or house rule gives it more, add them here.")}</span><span class="hint">${(CARRIER_GRIDS[p.name] ? CARRIER_GRIDS[p.name].w * CARRIER_GRIDS[p.name].h : "?")} base +</span><input class="write num" type="number" min="0" max="20" data-item-field="extraSlots" id="pe-extra" value="${+p.extraSlots || 0}" aria-label="Extra pack slots"><span class="hint">extra</span></div>` : "";
@@ -6829,7 +6981,12 @@ function drawInventory() {
   const coinBox = `<div class="coin-box"><div class="slot-group-name">${withTip("Coin", "Each Coin Purse holds up to 250 Coin and fills 1 slot. Loose Coin holds up to 25 per slot. Name each one so you know which is which.")}<span class="count">${coinTotal()}¢ carried</span></div>
       ${coinRows.map(([p, i]) => { const cap = p.name === "Coin Purse" ? 250 : 25; return `<div class="coin-row${p.area === "ground" ? " dim" : ""}"><span class="chip">${p.name === "Coin Purse" ? "Purse" : "Loose"}</span>${textBox(`inv.${i}.cname`, `placeholder="${p.name === "Coin Purse" ? "Which purse? (belt, hidden, party fund…)" : "Where? (pocket, boot…)"}"`)}${stepper(`inv.${i}.coin`, 0, cap, v => v + "¢ / " + cap, "Coin")}${p.area === "ground" ? '<span class="hint">set down</span>' : ""}</div>`; }).join("") || '<div class="hint">No coin carried.</div>'}
       <div class="row" style="gap:6px"><button class="add-btn" data-action="add-item" data-name="Coin Purse">＋ Coin Purse</button><button class="add-btn" data-action="add-item" data-name="Loose Coin">＋ Loose Coin</button></div></div>`;
-  const body = `<div class="hint">Drag a card to move it, or drag an item from the Items list straight into a slot. Tap a card to open it.</div>${unarmed}${coinBox}
+  const xs = s.extraSlots || {};
+  const xsOn = Object.values(xs).some(v => +v > 0);
+  const extraSlots = `<details class="extra-slots"${xsOn ? " open" : ""}><summary>${withTip("Extra slots", "For anything that gives you more places to hold or wear things: Four Arms, a prehensile tail, a second head, a strange body, a Move or a house rule. An extra hand holds a Secondary weapon or item (never a second Primary). Add only what something actually gives you.")}${xsOn ? ` <span class="hint">${[["hands", "hand"], ["worn", "limb"], ["trinkets", "trinket"], ["body", "body"]].filter(([k]) => +xs[k]).map(([k, n]) => `+${xs[k]} ${n}`).join(", ")}</span>` : ""}</summary>
+    <div class="row wrap" style="gap:6px 16px">${[["hands", "Extra hands"], ["worn", "Extra Worn slots"], ["trinkets", "Extra Trinket slots"], ["body", "Extra Body slots"]].map(([k, l]) => `<span class="row" style="gap:5px"><span class="label">${l}</span>${stepper(`extraSlots.${k}`, 0, 6, null, l)}</span>`).join("")}
+    ${textBox("extraSlotsWhy", 'placeholder="Where they come from (Four Arms, a tail…)" style="flex:1;min-width:200px"')}</div></details>`;
+  const body = `<div class="hint">Drag a card to move it, or drag an item from the Items list straight into a slot. Tap a card to open it.</div>${unarmed}${coinBox}${extraSlots}
     <div class="slot-groups">${groups.filter(g => !g.carrier).map(drawSlotGroup).join("")}</div>
     ${groups.some(g => g.carrier)
       ? `<div class="slot-groups">${groups.filter(g => g.carrier).map(drawSlotGroup).join("")}</div>`
@@ -6887,7 +7044,7 @@ function itemEditor(x, i) {
     <div class="simple-grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">
       ${field("name", "Name")}
       <label class="stack"><span class="label">Type</span><select class="write" data-item-rule="${i}|type">${typeOpts}</select></label>
-      ${field("slots", "Slots")}${field("uses", "Uses")}${field("cost", "Cost")}${field("tier", "Tier")}${field("cat", "Category")}
+      ${field("slots", "Slots")}${field("uses", "Uses")}${field("cost", "Cost")}${field("tier", "Grade")}${field("cat", "Category")}
     </div>
     ${field("brief", "Short line on its card", true)}
     ${field("details", "Full rules", true)}
@@ -7211,7 +7368,7 @@ function drawGroupTab() {
     return `<div class="path-slot" data-spec-slot="${si}" style="${sp.wide ? "grid-column:1/-1;" : sp.col ? `grid-column:${Math.min(sp.col, pathCols())};` : ""}">` + section("spec-" + si, escapeHtml(cat.name), body, { extra: tools, notes: false, onBoard: false, cls: "tinted", style: `--class:${color};--accent:${color};--hue:${color};` }) + `</div>`;
   }).join("");
   const opts = G.groups.map((gr, gi) => `<optgroup label="${escapeHtml(gr.name)}">${gr.cats.map((c, ci) => g.specs.some(x => x.g === gr.name && x.c === c.name) ? "" : `<option value="${gi}|${ci}">${escapeHtml(c.name)}</option>`).join("")}</optgroup>`).join("");
-  const progress = `<div class="row"><span class="label">${withTip("Progress", G.steps[0]?.body || "")}</span>${pips("grp.prog", 3, "Group Progress")}<span class="label" style="margin-left:14px">${withTip("Level", G.steps[1]?.body || "")}</span>${stepper("grp.level", 0, 99, null, "Group Level")}</div>`;
+  const progress = `<div class="row"><span class="label">${withTip("Progress", G.steps[0]?.body || "")}</span>${window.BH_CLOUD && !canOracle() ? `<span class="chip" data-tip="The Oracle marks Group Progress for the whole table when you End the Session.">${+s.grp?.prog || 0} / 3 · marked by the Oracle</span>` : pips("grp.prog", 3, "Group Progress")}<span class="label" style="margin-left:14px">${withTip("Level", G.steps[1]?.body || "")}</span>${stepper("grp.level", 0, 99, null, "Group Level")}</div>`;
   return section("groupHeader", "Your Group",
       `<div class="hint">One sheet for the whole group's progress. Link it to a shared Group so everyone's sheet stays the same.</div>` + grpLinkHtml()
       + `<div class="grp-top">${tg && !isRO() && !g.link ? `<button class="btn small outline" data-action="grp-sync" title="Copy the name and members of your Table group onto this sheet">↻ Use Table group “${escapeHtml(tg.name)}”</button>` : ""}<label class="stack"><span class="label">Group name</span>${textBox("grp.name", 'placeholder="What is your group called?"')}</label>`
@@ -7225,8 +7382,7 @@ function drawGroupTab() {
       + `<button class="btn small outline" data-action="goto-rules-group">Browse every specialty</button><button class="btn small outline" data-action="new-session">↺ New session</button><span class="row" style="gap:4px;margin-left:auto"><span class="label">Per row</span>${[1, 2, 3].map(n => `<button class="btn small outline" data-action="paths-cols" data-n="${n}" aria-pressed="${pathCols() === n}">${n}</button>`).join("")}</span></div>`
       + (specs ? `<div class="paths-grid" style="grid-template-columns:repeat(${pathCols()},minmax(0,1fr))">${specs}</div>` : `<div class="callout">No Specialties yet. Choose 1 when your group forms. Each group type has 3 to start from, and any group can take any of them.</div>`)
       + `<div>${notesBox("grp.notes", "Add group notes", { min: 60, placeholder: "Notes about your group" })}</div>`,
-      { notes: false, onBoard: false })
-    + drawSessionWrap();
+      { notes: false, onBoard: false });
 }
 
 
@@ -8681,10 +8837,15 @@ document.addEventListener("click", e => {
     case "opt-full": { prefs.optFull = prefs.optFull || {}; prefs.optFull[el.dataset.k] = !prefs.optFull[el.dataset.k]; store.set("bh-ui", prefs); render(); break; }
     case "sw-add": swAddToInventory(el.dataset.pre); break;
     case "gad-add": gadAddToInventory(+el.dataset.i); break;
+    case "gad-more": { const cfg = charClass().move?.gadget || {}; setField("move.gadN", gadCount(sheet(), cfg) + 1); changed(true); break; }
+    case "gad-remove": { const s = sheet(), i = +el.dataset.i, g = getField(`move.gad.${i}`); if (g && (g.name || g.form || swArr(g.f).some(f => f?.k)) && !confirm(`Remove ${(g.name || "").trim() || `Gadget ${i + 1}`}? Its card is cleared.`)) break;
+      if (g?.uid) { const k = s.inv.findIndex(x => x.uid === g.uid); if (k >= 0) s.inv.splice(k, 1); }
+      if (s.move?.gad) delete s.move.gad[i];
+      setField("move.gadN", Math.max(+(charClass().move?.gadget?.count) || 3, i)); changed(true); break; }
     case "cre-add": { const id = Math.random().toString(36).slice(2, 8); setField(`${el.dataset.pre}.cre.${id}`, { name: "", mag: 1, at: Date.now() }); changed(true); break; }
     case "cre-del": { const c = getField(`${el.dataset.pre}.cre`) || {}; delete c[el.dataset.id]; changed(true); break; }
     case "scar-del": { const x = (s.scars || []).splice(+el.dataset.i, 1)[0]; if (x) { s.hp.max = (+s.hp.max || 0) + 2; } changed(true); setStatus(x ? `Removed Scar: ${x}. Max HP +2.` : ""); break; }
-    case "level-up": levelUp(0); break;
+    case "level-up": levelUp(Math.max(0, (+sheet().xp || 0) - 5)); break;
     case "heal": healHp(); break;
     case "mark-stress": markStress(1); break;
     case "move-pin": {

@@ -379,7 +379,14 @@ function sessionWrapAll() {
       + (s.sessionNotes ? `<div><b>Their session notes</b><div>${esc(s.sessionNotes)}</div></div>` : "")
       + `</details>`;
   };
-  return `<div class="cl-card"><h3>End the Session, for everyone</h3>`
+  // The questions the table answers together: only the Oracle marks these, once, for every sheet.
+  const qs = es ? String(es.body).split("\n").filter(l => /^✦/.test(l.trim())).map(l => l.replace(/^✦\s*/, "").replace(/\*\*|\*/g, "").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/^(?:Each )?#?Players?:\s*/i, "")) : [];
+  const ck = (g, q) => `<label class="cl-row" style="align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" data-eosq="${g}" style="width:auto;margin-top:3px"> <span>${esc(q.charAt(0).toUpperCase() + q.slice(1))}</span></label>`;
+  const shared = qs.length >= 5 ? `<div class="cl-card"><h3>Mark the shared questions</h3><small>Talk them over with the table, then tick each Yes. Players can't mark these on their own sheets.</small>`
+    + `<b>Together: each Yes gives every #Player 1 Experience</b>${qs.slice(0, 3).map(q => ck("xp", q)).join("")}`
+    + `<b>Group: each Yes ticks 1 Progress on every Group</b>${qs.slice(3, 5).map(q => ck("grp", q)).join("")}`
+    + `<div class="cl-row"><button class="cl-btn" data-cl="eosall">Mark for every sheet</button></div></div>` : "";
+  return `<div class="cl-card"><h3>End the Session, for everyone</h3>` + shared
     + (es ? `<details><summary><b>The group and personal questions</b></summary><div style="white-space:pre-wrap">${esc(es.body.replace(/\*\*|\*/g, "").replace(/\[\[([^\]]*)\]\]/g, "$1"))}</div></details>` : "")
     + (chars.map(one).join("") || "<i>No sheets yet.</i>")
     + `<div class="cl-card"><h3>Your notes for this session</h3><small>Only you see these. They stay in this browser.</small><textarea data-cl="sessnote" rows="5" style="width:100%;box-sizing:border-box;margin-top:6px" placeholder="What happened, what to bring back next time, who owes whom…">${esc(localStorage.getItem("bh-oracle-sessnote") || "")}</textarea></div>`
@@ -507,6 +514,28 @@ document.addEventListener("click", async e => {
       case "note": noteDraft.to = id; noteDraft.text = ""; noteDraft.wps = []; redraw(); break;
       case "ncancel": noteDraft.to = ""; redraw(); break;
       case "nsend": { if (!noteDraft.text.trim()) throw new Error("Write the note first."); const { error } = await sb.from("oracle_notes").insert({ to_user: noteDraft.to, body: noteDraft.text.trim(), waypoints: noteDraft.wps }); if (error) throw error; noteDraft.to = ""; toast("Note sent."); break; }
+      case "eosall": {
+        if (!isOracle()) break;
+        const box = b.closest(".cl-card"), xp = box.querySelectorAll('input[data-eosq="xp"]:checked').length, gp = box.querySelectorAll('input[data-eosq="grp"]:checked').length;
+        if (!xp && !gp) { toast("Tick the questions the table answered Yes to first."); break; }
+        if (!confirm(`Give every active sheet ${xp ? `+${xp} Experience` : ""}${xp && gp ? " and " : ""}${gp ? `+${gp} Group Progress` : ""}?`)) break;
+        const chars = Object.values(api.chars).filter(c => !c.disabled), doneGroups = new Set(), failed = [];
+        for (const c of chars) {
+          const s = c.sheet;
+          if (xp) s.xp = Math.min(9, (+s.xp || 0) + xp);
+          if (gp) {
+            s.grp = s.grp || {};
+            s.grp.prog = Math.min(3, (+s.grp.prog || 0) + gp);
+            const gid = s.grp.link;
+            if (gid && !doneGroups.has(gid)) { doneGroups.add(gid); const sh = MOD.groupSheet(gid); if (sh) { const next = { ...sh, prog: Math.min(3, (+sh.prog || 0) + gp) }; MOD.setGroupSheetLocal(gid, next); try { await MOD.saveGroupSheet(gid, next); } catch (err) { failed.push(`the shared Group sheet (${err?.message || "save failed"})`); } } }
+          }
+          try { await MOD.save(c); } catch (err) { failed.push(`${c.sheet?.name || "a sheet"} (${err?.message || "save failed"})`); }
+        }
+        box.querySelectorAll("input[data-eosq]").forEach(x => { x.checked = false; });
+        if (failed.length) toast(`Marked, but these didn't save online: ${failed.join("; ")}. Every other sheet already has its marks, so don't press this again: add the missing marks on those sheets by hand.`);
+        else toast(`Marked for ${chars.length} sheet${chars.length === 1 ? "" : "s"}. Anyone at 5 Experience can Level Up from their sheet.`);
+        break;
+      }
       case "pause": { const w = api.chars[id]; const { error } = await sb.from("characters").update({ disabled: !w.disabled }).eq("id", id); if (error) throw error; w.disabled = !w.disabled; redraw(); break; }
       case "viewas": {
         viewPlayer = !viewPlayer; window.BH_CLOUD.role = viewPlayer ? "player" : "oracle";
