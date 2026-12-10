@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1796859000000,
-  "version": "v1.84",
-  "vname": "Group Calls"
+  "stamp": 1796862600000,
+  "version": "v1.85",
+  "vname": "Session Wrap"
  },
  "ref": {
   "notes": {
@@ -18986,7 +18986,7 @@ window.BH_RULES = {
      },
      {
       "name": "End the Session",
-      "body": "This is a Move: make it every time you **reach the end of a session**. The table talks these over together, and **the Oracle marks the answers for everyone** (so no one marks them alone):\n\n✦ **#Players:** did any of us add **Depth** to a Relationship?\n✦ **#Players:** did we defeat a dangerous threat, explore a new and important location, or find a memorable treasure?\n✦ **#Players:** did we learn something new and important about the world or a **#Nonplayer**?\n\nFor each “Yes”, every #Player marks 1 Experience. Then the Oracle asks the Group Playbook questions and marks them for everyone the same way. Every player has a Group Playbook; if you play solo, rename yours and answer the same way:\n\n✦ **#Players:** did our group win a fight, finish a job, or survive a danger that needed every one of us to pull it off?\n✦ **#Players:** did our group act on what it stands for, or change because of it?\n\nFor each “Yes”, tick 1 Progress on your Group Playbook. Then check your Paths and Class to see if your Growth or Practice goes up, and each **#Player** answers these alone:\n\n✦ **Each #Player:** did one of your Flaws influence your actions or choices?\n✦ **Each #Player:** did you act on your Drive?\n✦ **Each #Player:** did you confront, deepen, or reveal something about your Struggle?\n\nIf you answer “Yes” to any of these, gain 1 **Hope** (1 Hope in total, however many you answer “Yes”).\n\n*What's the image everyone takes home from tonight? What's left hanging for next time?*"
+      "body": "This is a Move: make it every time you **reach the end of a session**. **#Players** answer these questions together:\n\n✦ **#Players:** did any of us add **Depth** to a Relationship?\n✦ **#Players:** did we defeat a dangerous threat, explore a new and important location, or find a memorable treasure?\n✦ **#Players:** did we learn something new and important about the world or a **#Nonplayer**?\n\nFor each “Yes”, every #Player marks 1 Experience. Then the **#Players** answer the Group Playbook questions together. Every player has a Group Playbook; if you play solo, rename yours and answer the same way:\n\n✦ **#Players:** did our group win a fight, finish a job, or survive a danger that needed every one of us to pull it off?\n✦ **#Players:** did our group act on what it stands for, or change because of it?\n\nFor each “Yes”, the Oracle ticks 1 Progress on the Group Playbook for the whole group: #Players don't mark this themselves. Then check your Paths and Class to see if your Growth or Practice goes up, and each **#Player** answers these alone:\n\n✦ **Each #Player:** did one of your Flaws influence your actions or choices?\n✦ **Each #Player:** did you act on your Drive?\n✦ **Each #Player:** did you confront, deepen, or reveal something about your Struggle?\n\nIf you answer “Yes” to any of these, gain 1 **Hope** (1 Hope in total, however many you answer “Yes”).\n\n*What's the image everyone takes home from tonight? What's left hanging for next time?*"
      },
      {
       "name": "Return to Adventure (+Variable)",
@@ -19756,7 +19756,7 @@ window.BH_RULES = {
    "steps": [
     {
      "name": "Earning Progress",
-     "body": "When you End the Session, the Oracle asks the two Group questions in End the Session (Reflection Moves) and marks the answers for the whole table. For each Yes, everyone's Group tab ticks 1 Progress box. Players can't tick these themselves: ask the Oracle."
+     "body": "When you End the Session, answer the two Group questions in End the Session (Reflection Moves). For each Yes, the Oracle ticks 1 Progress box on the Group tab for the whole group."
     },
     {
      "name": "At 3 Progress",

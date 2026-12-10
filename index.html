@@ -2001,7 +2001,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 .gad-broken { color: #fff; background: #a33; border-radius: 6px; padding: 0 6px; font-size: 12px; font-weight: 700; margin-left: 6px; }
 .gad-section { grid-column: 1 / -1; }
 .extra-slots { margin: 4px 0 8px; }
-.eos-q.locked { opacity: .65; }
+.eos-gm { margin: 4px 0 6px 24px; padding: 0; } .eos-gm li { margin: 3px 0; }
 .extra-slots > summary { cursor: pointer; }
 .gad-wrap { gap: 10px; }
 .gad-card { background: var(--paper); }
@@ -3177,27 +3177,22 @@ function endSessionDialog() {
   const mv = (R.moves || []).flatMap(g => g.cards || []).find(c => c.name === "End the Session");
   const qs = String(mv?.body || "").split("\n").filter(l => /^✦/.test(l.trim())).map(l => stripMarks(l.replace(/^✦\s*/, "")).replace(/^(?:Each )?#?Players?:\s*/i, "")).map(q => q.charAt(0).toUpperCase() + q.slice(1));
   const xpQ = qs.slice(0, 3), grpQ = qs.slice(3, 5), hopeQ = qs.slice(5, 8);
-  // Online, only the Oracle marks the questions the table answers together (from the Table tab, for every sheet at once).
-  const gmOnly = !!window.BH_CLOUD && !canOracle();
-  const ck = (grp, i, q) => `<label class="eos-q${gmOnly && (grp === "xp" || grp === "grp") ? " locked" : ""}"><input type="checkbox" data-eos="${grp}" data-i="${i}"${gmOnly && (grp === "xp" || grp === "grp") ? " disabled" : ""}> <span>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}</span></label>`;
-  const gmNote = gmOnly ? `<p class="hint">If "Yes" to any, your GM will mark it for the group.</p>` : "";
+  const ck = (grp, i, q) => `<label class="eos-q"><input type="checkbox" data-eos="${grp}" data-i="${i}"> <span>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}</span></label>`;
   const paths = (s.paths || []).map((p, pi) => { const def = p.pid ? (s.custom.paths || []).find(x => x.id === p.pid) : R.paths.find(x => x.name === p.name); return def?.question ? ck("pr", pi, `**${def.name}:** ${def.question}`) : ""; }).join("");
   const growth = growthQs().map((q, i) => ck("growth", i, q.replace(/^✦\s*/, ""))).join("");
   openDialog("End the Session", `<div class="eos">
-    <h4>Your Group</h4>${gmNote}<p class="hint">Each "Yes" marks 1 Experience:</p>${xpQ.map((q, i) => ck("xp", i, q)).join("")}
-    <p class="hint">Each "Yes" ticks 1 Group Progress:</p>${grpQ.map((q, i) => ck("grp", i, q)).join("")}
+    <h4>Together: each "Yes" marks 1 Experience</h4>${xpQ.map((q, i) => ck("xp", i, q)).join("")}
+    <h4>Your Group: each "Yes" ticks 1 Progress</h4><p class="hint">This is the GM's job: they mark Group Progress for the whole group.</p><ul class="eos-gm">${grpQ.map(q => `<li>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ul>
     <h4>Growth: each "Yes" marks 1 Growth</h4>${growth}
     ${paths ? `<h4>Practice: each "Yes" marks 1 Practice on that Path</h4>${paths}` : ""}
-    <h4>On your own: if any is "Yes", mark one to gain 1 Hope</h4>${hopeQ.map((q, i) => ck("hope", i, q)).join("")}
+    <h4>On your own: if any is "Yes", mark 1 to gain 1 Hope</h4>${hopeQ.map((q, i) => ck("hope", i, q)).join("")}
     <p class="hint">Applying also clears every once-per-Scene, Camp and Session box.</p>
     <div class="toolbar"><button class="btn" data-action="eos-apply">End the Session</button><button class="btn outline" data-action="dialog-close">Cancel</button></div></div>`, null, { wide: true });
 }
 function applyEndSession() {
   const s = sheet(), box = $("#modal"), yes = g => [...box.querySelectorAll(`input[data-eos="${g}"]:checked`)];
   const done = [];
-  const gmOnly = !!window.BH_CLOUD && !canOracle();
-  const xp = gmOnly ? 0 : yes("xp").length; if (xp) { const b = +s.xp || 0; done.push(`+${xp} Experience`); if (b + xp >= 5) { levelUp(b + xp - 5, true); done.push(`Level Up to ${s.level}! Pick an Advancement`); } else s.xp = b + xp; }
-  const gp = gmOnly ? 0 : yes("grp").length; if (gp) { s.grp = s.grp || {}; const b = +s.grp.prog || 0; s.grp.prog = Math.min(3, b + gp); done.push(`+${s.grp.prog - b} Group Progress`); }
+  const xp = yes("xp").length; if (xp) { const b = +s.xp || 0; done.push(`+${xp} Experience`); if (b + xp >= 5) { levelUp(b + xp - 5, true); done.push(`Level Up to ${s.level}! Pick an Advancement`); } else s.xp = b + xp; }
   const gr = yes("growth").length; if (gr) { const b = +s.growth || 0; s.growth = Math.min(5, b + gr); done.push(`+${s.growth - b} Growth${b + gr >= 5 ? " (filled: advance your starting Move!)" : ""}`); }
   yes("pr").forEach(el => { const p = s.paths[+el.dataset.i]; if (p) { p.practice = Math.min(2, (+p.practice || 0) + 1); done.push(`Practice on ${p.name || "a Path"}`); } });
   if (yes("hope").length) { const b = +s.hope || 0; s.hope = Math.min(hopeMax(), b + 1); if (s.hope > b) done.push("+1 Hope"); }

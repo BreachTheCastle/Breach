@@ -13,7 +13,7 @@ const noteDraft = { to: "", text: "", wps: [], char: "" };
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const when = t => new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
-let viewPlayer = false;
+let viewPlayer = false, eosBusy = false;
 const isOracle = () => me && me.role === "oracle" && !viewPlayer;
 const nameOf = id => (profiles[id] && profiles[id].display_name) || "Someone";
 const oracleIds = () => Object.values(profiles).filter(p => p.role === "oracle").map(p => p.id);
@@ -379,12 +379,11 @@ function sessionWrapAll() {
       + (s.sessionNotes ? `<div><b>Their session notes</b><div>${esc(s.sessionNotes)}</div></div>` : "")
       + `</details>`;
   };
-  // The questions the table answers together: only the Oracle marks these, once, for every sheet.
+  // The Group questions: only the Oracle marks these, once, for every sheet.
   const qs = es ? String(es.body).split("\n").filter(l => /^✦/.test(l.trim())).map(l => l.replace(/^✦\s*/, "").replace(/\*\*|\*/g, "").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/^(?:Each )?#?Players?:\s*/i, "")) : [];
   const ck = (g, q) => `<label class="cl-row" style="align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" data-eosq="${g}" style="width:auto;margin-top:3px"> <span>${esc(q.charAt(0).toUpperCase() + q.slice(1))}</span></label>`;
-  const shared = qs.length >= 5 ? `<div class="cl-card"><h3>Mark the shared questions</h3><small>Talk them over with the table, then tick each Yes. Players can't mark these on their own sheets.</small>`
-    + `<b>Together: each Yes gives every #Player 1 Experience</b>${qs.slice(0, 3).map(q => ck("xp", q)).join("")}`
-    + `<b>Group: each Yes ticks 1 Progress on every Group</b>${qs.slice(3, 5).map(q => ck("grp", q)).join("")}`
+  const shared = qs.length >= 5 ? `<div class="cl-card"><h3>Mark Group Progress</h3><small>Ask the table, then tick each Yes. Players can't mark these on their own sheets.</small>`
+    + `<b>Each Yes ticks 1 Progress on every Group</b>${qs.slice(3, 5).map(q => ck("grp", q)).join("")}`
     + `<div class="cl-row"><button class="cl-btn" data-cl="eosall">Mark for every sheet</button></div></div>` : "";
   return `<div class="cl-card"><h3>End the Session, for everyone</h3>` + shared
     + (es ? `<details><summary><b>The group and personal questions</b></summary><div style="white-space:pre-wrap">${esc(es.body.replace(/\*\*|\*/g, "").replace(/\[\[([^\]]*)\]\]/g, "$1"))}</div></details>` : "")
@@ -515,11 +514,13 @@ document.addEventListener("click", async e => {
       case "ncancel": noteDraft.to = ""; redraw(); break;
       case "nsend": { if (!noteDraft.text.trim()) throw new Error("Write the note first."); const { error } = await sb.from("oracle_notes").insert({ to_user: noteDraft.to, body: noteDraft.text.trim(), waypoints: noteDraft.wps }); if (error) throw error; noteDraft.to = ""; toast("Note sent."); break; }
       case "eosall": {
-        if (!isOracle()) break;
+        if (!isOracle() || eosBusy) break;
         const box = b.closest(".cl-card"), xp = box.querySelectorAll('input[data-eosq="xp"]:checked').length, gp = box.querySelectorAll('input[data-eosq="grp"]:checked').length;
         if (!xp && !gp) { toast("Tick the questions the table answered Yes to first."); break; }
         if (!confirm(`Give every active sheet ${xp ? `+${xp} Experience` : ""}${xp && gp ? " and " : ""}${gp ? `+${gp} Group Progress` : ""}?`)) break;
         const chars = Object.values(api.chars).filter(c => !c.disabled), doneGroups = new Set(), failed = [];
+        eosBusy = true; b.disabled = true;
+        try {
         for (const c of chars) {
           const s = c.sheet;
           if (xp) s.xp = Math.min(9, (+s.xp || 0) + xp);
@@ -531,9 +532,10 @@ document.addEventListener("click", async e => {
           }
           try { await MOD.save(c); } catch (err) { failed.push(`${c.sheet?.name || "a sheet"} (${err?.message || "save failed"})`); }
         }
+        } finally { eosBusy = false; b.disabled = false; }
         box.querySelectorAll("input[data-eosq]").forEach(x => { x.checked = false; });
         if (failed.length) toast(`Marked, but these didn't save online: ${failed.join("; ")}. Every other sheet already has its marks, so don't press this again: add the missing marks on those sheets by hand.`);
-        else toast(`Marked for ${chars.length} sheet${chars.length === 1 ? "" : "s"}. Anyone at 5 Experience can Level Up from their sheet.`);
+        else toast(`Marked for ${chars.length} sheet${chars.length === 1 ? "" : "s"}. Group Progress is marked.`);
         break;
       }
       case "pause": { const w = api.chars[id]; const { error } = await sb.from("characters").update({ disabled: !w.disabled }).eq("id", id); if (error) throw error; w.disabled = !w.disabled; redraw(); break; }
