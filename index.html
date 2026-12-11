@@ -14,12 +14,12 @@
 
 /* ---------- 1. Colour & Typography Tokens ---------- */
 :root {
-  --bg: #e7e1de;
-  --paper: #faf7f5;
+  --bg: #e9e1d3;
+  --paper: #fcf8f1;
   --ink: #221b1a;
   --muted: #625755;
   --faint: #8d817e;
-  --rule: #e0d7d4;
+  --rule: #e3d8c6;
   --class: #4e1513;
   --on-class: #ffffff;
   --accent: var(--class);
@@ -28,11 +28,11 @@
   --write: #faecc4;
   --write-edge: #e3cf8c;
   --write-ink: #2a2112;
-  --stripe: #f1ecea;
+  --stripe: #f3ede2;
   --aff: #2f2b38;
   --card: #efefef;
   --card-edge: #404040;
-  --cell: #f2eeec;
+  --cell: #f4eee3;
   --cell-edge: #d3c8c6;
   --bad: #a3231c;
   --gm: #1d5c8a;
@@ -42,6 +42,11 @@
   --serif: "Alegreya", Georgia, "Times New Roman", serif;
   --caps: "Alegreya SC", "Alegreya", Georgia, serif;
   --cell-size: 74px;
+  --gold: #c9a24a;
+  --gold-hi: #f0d58a;
+  --navy: #0b1d4f;
+  --parch: #f4ead3;
+  --ink-blue: #23468f;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1529,6 +1534,84 @@ h3.doc-h{padding-bottom:3px}
 .cg-step.ok{opacity:.6}.cg-n{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;background:var(--class);color:var(--on-class);font-weight:800;font-size:12px;flex:none}
 .cg-step.ok .cg-n{background:#2a7a3a}
 body.compact .cguide{display:none}
+
+/* ---------- Class wheel ---------- */
+.cw { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); border-radius: 10px; overflow: hidden; background: var(--parch); color: #2a1f14; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent); }
+.cw-left { padding: 22px 22px 18px; display: grid; justify-items: center; align-content: start; gap: 6px;
+  background: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, .35), transparent 60%), var(--parch); }
+.cw-kicker { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 360px; font: 700 11.5px var(--serif); letter-spacing: .32em; text-transform: uppercase; color: #8a6a24; }
+.cw-kicker::before, .cw-kicker::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .6; }
+.cw-kicker.small { letter-spacing: .22em; font-size: 10.5px; margin-top: 4px; }
+.cw-h { margin: 2px 0 4px; font: 700 clamp(24px, 3.4vw, 34px)/1.1 Cinzel, var(--caps); letter-spacing: .02em; color: #2a1f14; text-align: center; }
+.cw-wheel { position: relative; width: min(400px, 100%); aspect-ratio: 1; }
+.cw-ink { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--ink-blue); }
+.cw-med { position: absolute; transform: translate(-50%, -50%); width: 15%; aspect-ratio: 1; border-radius: 50%; padding: 0; cursor: pointer; display: grid; place-items: center;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 70%, #000));
+  color: #fff8e6; border: 2px solid var(--gold); box-shadow: 0 0 0 2px #fbf3de, 0 0 0 3px color-mix(in srgb, var(--gold) 70%, #000), 0 3px 8px rgba(0, 0, 0, .35);
+  transition: transform .18s, box-shadow .18s; }
+.cw-med svg { width: 58%; height: 58%; }
+.cw-mono { font: 700 22px/1 Cinzel, var(--caps); }
+.cw-med:hover { transform: translate(-50%, -50%) scale(1.1); }
+.cw-med.on { transform: translate(-50%, -50%) scale(1.16); box-shadow: 0 0 0 2px #fbf3de, 0 0 0 4px var(--gold), 0 0 18px 4px color-mix(in srgb, var(--gold) 70%, transparent); }
+.cw-med.on::after { content: "✦"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); color: var(--gold); font-size: 13px; text-shadow: 0 0 4px #fff; }
+.cw-hub { position: absolute; left: 50%; top: 50%; width: 40%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-content: center; text-align: center; gap: 2px;
+  border: 1px solid color-mix(in srgb, var(--gold) 80%, #000); box-shadow: inset 0 0 0 4px var(--parch), inset 0 0 0 5px color-mix(in srgb, var(--gold) 50%, transparent);
+  background: radial-gradient(circle, rgba(255, 255, 255, .45), rgba(255, 255, 255, .1)); }
+.cw-the { font: 700 12px var(--serif); letter-spacing: .3em; text-transform: uppercase; color: #8a6a24; }
+.cw-hubname { font: 700 clamp(15px, 2vw, 20px)/1.2 Cinzel, var(--caps); color: #2a1f14; }
+.cw-wip { width: 100%; display: grid; gap: 6px; justify-items: center; }
+.cw-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px 8px; padding: 4px; }
+.cw-strip .cw-med { position: relative; transform: none; width: 38px; border-width: 1.5px; box-shadow: 0 0 0 1.5px #fbf3de, 0 2px 4px rgba(0, 0, 0, .3); }
+.cw-strip .cw-med:hover { transform: scale(1.12); }
+.cw-strip .cw-med.on { transform: scale(1.18); }
+.cw-strip .cw-med.on::after { top: -16px; font-size: 10px; }
+.cw-strip .cw-mono { font-size: 15px; }
+.cw-wip .hint { color: #6b5a43; }
+.cw-right { position: relative; display: grid; place-items: center; padding: 26px 22px; min-height: 420px;
+  background: radial-gradient(ellipse at 70% 25%, color-mix(in srgb, var(--panel-c, var(--navy)) 55%, transparent), transparent 70%),
+    radial-gradient(ellipse at 20% 90%, rgba(0, 0, 0, .35), transparent 60%), var(--navy); }
+.cw-edge { position: absolute; left: -34px; top: 0; height: 100%; width: 42px; pointer-events: none; color: var(--navy); }
+.cw-panel { position: relative; width: 100%; max-width: 420px; display: grid; justify-items: center; gap: 16px; }
+.cw-big { width: 132px; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; color: #fff8e6;
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 65%, #000));
+  border: 3px solid var(--gold); box-shadow: 0 0 0 5px var(--navy), 0 0 0 6px color-mix(in srgb, var(--gold) 60%, transparent), 0 0 40px 6px color-mix(in srgb, var(--c) 60%, transparent); }
+.cw-big svg { width: 60%; height: 60%; }
+.cw-big .cw-mono { font-size: 56px; }
+.cw-frame { position: relative; width: 100%; padding: 20px 24px 18px; text-align: center; display: grid; gap: 8px; justify-items: center; color: #2a1f14;
+  background: linear-gradient(var(--parch), #f3e7c9); clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+  box-shadow: inset 0 0 0 2px var(--gold), inset 0 0 0 6px var(--parch), inset 0 0 0 7px color-mix(in srgb, var(--gold) 70%, #000); }
+.cw-ptitle { font: 700 22px/1.15 Cinzel, var(--caps); }
+.cw-pblurb { font-style: italic; font-size: 15px; }
+.cw-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; font-size: 13.5px; }
+.cw-hope { font-size: 13.5px; color: #4a3b28; border-top: 1px solid color-mix(in srgb, var(--gold) 60%, transparent); padding-top: 8px; }
+.cw-panel.empty .cw-frame { padding: 26px; }
+.cw-create { margin-top: 4px; background: linear-gradient(#a3231c, #7a1611); color: #fff4dc; font: 700 13px var(--serif); letter-spacing: .14em; text-transform: uppercase; padding: 8px 22px; border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #f0d58a, inset 0 0 0 3px #7a1611, 0 2px 6px rgba(0, 0, 0, .3); }
+.cw-create:hover { filter: brightness(1.12); }
+.dialog .cw { border-radius: 0; box-shadow: none; }
+.dialog.wheel { max-width: min(1060px, 97vw); }
+.dialog.wheel .dialog-body { padding: 0; }
+.welcome-wheel .cw { margin-top: 4px; }
+@media (max-width: 760px) {
+  .cw { grid-template-columns: 1fr; }
+  .cw-right { min-height: 0; }
+  .cw-edge { display: none; }
+}
+
+/* ---------- Gilded chrome: gold trim on the class colour, parchment page ---------- */
+.welcome-note { margin: 0 0 10px; color: var(--muted); font-style: italic; text-align: center; }
+body { background-image: radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, .28), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(120, 90, 40, .07), transparent 60%); background-attachment: fixed; }
+.topbar { border-bottom: 2px solid var(--gold); box-shadow: inset 0 -5px 0 -3px color-mix(in srgb, var(--gold-hi) 55%, transparent), 0 2px 10px rgba(0, 0, 0, .28);
+  background-image: linear-gradient(rgba(255, 255, 255, .07), rgba(0, 0, 0, .12)); }
+.brand { display: flex; align-items: center; gap: 9px; font: 700 21px/1 Cinzel, var(--caps); letter-spacing: .06em; }
+.brand::before { content: "✦"; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font-size: 15px; color: var(--gold-hi);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .25), rgba(0, 0, 0, .25)); border: 2px solid var(--gold); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 35%, transparent); }
+.tabs button[aria-selected="true"] { box-shadow: inset 0 2px 0 var(--gold); }
+.section-head { box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--gold) 85%, transparent); }
+.section-head h2 { font-family: Cinzel, var(--caps); letter-spacing: .05em; }
+.dialog-head { font-family: Cinzel, var(--caps); box-shadow: inset 0 -2px 0 var(--gold); }
+.dialog { box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent), 0 16px 48px rgba(0, 0, 0, .4); }
+.btn:not(.outline):not(.cw-create) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold-hi) 45%, transparent); }
 </style>
 <style>
 .sb-big{font-size:15px;margin:4px 0}.sb-now{font-size:22px;color:var(--accent)}
@@ -2712,7 +2795,7 @@ function lightHue(c) {
 }
 
 function useClassColour() {
-  document.documentElement.style.setProperty("--class", (sheet() ? charClass().color : null) || "#4e1513");
+  document.documentElement.style.setProperty("--class", (sheet() ? charClass().color : null) || "#0b1d4f");
 }
 
 /* ============================================================================
@@ -7778,10 +7861,10 @@ function drawGmBar() {
   </div>`;
 }
 
-function openDialog(title, html, onSave, { wide = false } = {}) {
+function openDialog(title, html, onSave, { wide = false, cls = "" } = {}) {
   const box = $("#modal");
   box.innerHTML = `<div class="overlay">
-    <div class="dialog${wide ? " wide" : ""}" role="dialog" aria-modal="true" aria-label="${escapeHtml(title)}">
+    <div class="dialog${wide ? " wide" : ""}${cls ? " " + cls : ""}" role="dialog" aria-modal="true" aria-label="${escapeHtml(title)}">
       <div class="dialog-head">${escapeHtml(title)}<button class="remove" data-action="dialog-close" aria-label="Close">×</button></div>
       <div class="dialog-body">${html}</div>
     </div>
@@ -8197,12 +8280,9 @@ function render({ top = false } = {}) {
   } else if (tab === "rules") {
     main.innerHTML = drawGmBar() + drawRulesTab();
   } else if (!sheet()) {
-    main.innerHTML = drawGmBar() + `<section class="section">
-      <div class="section-head"><h2 style="padding-left:6px">Welcome</h2></div>
-      <div class="section-body">
-        <div class="rules">Make a character to start. Characters save in this browser. Use <b>Export</b> to send yours to your Oracle or to move it to another device.</div>
-        <div><button class="btn" data-action="new-character">New character</button></div>
-      </div>
+    main.innerHTML = drawGmBar() + `<section class="welcome-wheel">
+      <div class="welcome-note">Make a character to start. Characters save in this browser. Use <b>Export</b> to send yours to your Oracle or to move it to another device.</div>
+      ${classWheel()}
     </section>`;
   } else if (tab === "sheet") {
     main.innerHTML = drawGmBar() + drawSheet();
@@ -8812,6 +8892,7 @@ document.addEventListener("click", e => {
     case "new-character":
       chooseClassDialog();
       break;
+    case "cw-pick": cwPick(el.dataset.cls); break;
     case "new-scene": newScene(); break;
     case "gm-fear": { const g = gmData(), d = +el.dataset.d; g.fear = Math.max(0, Math.min(12, (+g.fear || 0) + d)); if (d < 0) g.spent = (+g.spent || 0) + 1; gmSave(); render(); setStatus(d < 0 ? `Spent 1 Fear (${g.fear} left)` : `Fear ${g.fear}`); break; }
     case "gm-fear-set": { const g = gmData(); g.fear = +el.dataset.n || 0; gmSave(); render(); break; }
@@ -9289,25 +9370,98 @@ document.addEventListener("click", e => {
 });
 
 function chooseClassDialog() {
-  const card = k =>
-    `<button data-action="pick-class" data-cls="${escapeHtml(k.id)}">`
-    + `<div class="swatch" style="background:${escapeHtml(k.color)}"></div>`
-    + `<div class="cname">${escapeHtml(k.name)}${k.done === false || k.unfinished ? UNF_CHIP : ""}</div>`
-    + `<div class="cblurb">${escapeHtml(stripMarks(k.blurb || k.move.name))}</div>`
-    + `</button>`;
+  openDialog("Choose a class", classWheel(), null, { wide: true, cls: "wheel" });
+}
+
+/* ---------- Class wheel: the classes sit in a ring of ink; pick one to read about it, then create. ---------- */
+const CW_GLYPHS = {
+  alchemist: '<path d="M9.5 3h5M10.5 3v6.2L5.3 18a2 2 0 0 0 1.7 3h10a2 2 0 0 0 1.7-3l-5.2-8.8V3"/><path d="M7.6 14.5h8.8"/><circle cx="11" cy="17.3" r=".6"/><circle cx="13.6" cy="16" r=".5"/>',
+  artist: '<path d="M19.5 3.5c-6.5 1-11 6-12.8 12.6L5 20.5l3.6-2.3C15 16.6 19 11 19.5 3.5z"/><path d="M8.2 16.8 14 9.5"/><path d="M4 21h7"/>',
+  conduit: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2M5.3 5.3l2.2 2.2M16.5 16.5l2.2 2.2M5.3 18.7l2.2-2.2M16.5 7.5l2.2-2.2"/>',
+  crafter: '<path d="M13.2 5.3 16 2.5l5.5 5.5-2.8 2.8z"/><path d="M14.6 6.7 3.5 17.8a1.9 1.9 0 0 0 2.7 2.7L17.3 9.4"/>',
+  gadgeteer: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/><circle cx="12" cy="12" r="6.3"/>',
+  metamorph: '<path d="M6.5 3.5c2.6 4.6 2.6 11-.8 17"/><path d="M11.8 3.5c2.6 4.6 2.6 11-.8 17"/><path d="M17.1 3.5c2.6 4.6 2.6 11-.8 17"/>',
+  savant: '<circle cx="8" cy="8" r="4.3"/><path d="M11.1 11.1 20.5 20.5M16.3 16.3l2.3-2.3M18.6 18.6l2-2"/>',
+  warrior: '<path d="M4 3.5l12.2 12.2M20 3.5 7.8 15.7"/><path d="M13.6 18.3l4.6-4.6M5.8 13.7l4.6 4.6M18.7 17.2l2 2M5.3 17.2l-2 2"/>',
+  weaver: '<path d="M12 2.5l2.3 7.2 7.2 2.3-7.2 2.3-2.3 7.2-2.3-7.2L2.5 12l7.2-2.3z"/><circle cx="12" cy="12" r="1.3"/>'
+};
+let cwSel = "";
+const CW_EDGE = `<svg class="cw-edge" viewBox="0 0 42 400" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="cwEdgeF" x="-40%" y="-5%" width="180%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05 .018" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="40" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g fill="currentColor" filter="url(#cwEdgeF)"><rect x="30" y="-20" width="40" height="440"/><circle cx="14" cy="40" r="2.2"/><circle cx="22" cy="95" r="3.5"/><circle cx="8" cy="150" r="1.6"/><circle cx="18" cy="210" r="2.8"/><circle cx="26" cy="260" r="4"/><circle cx="10" cy="318" r="2"/><circle cx="20" cy="370" r="3"/></g></svg>`;
+let cwInk = "";
+/** A ring of ink blots, drawn once: same shape every time. */
+function cwInkRing() {
+  if (cwInk) return cwInk;
+  let s = "";
+  for (let i = 0; i < 120; i++) {
+    const a = i / 120 * Math.PI * 2, j = Math.sin(i * 12.9898) * 43758.5453, f = j - Math.floor(j);
+    const r = 178 + Math.sin(i * 1.7) * 9 + (f - .5) * 16, rr = 7 + f * 15 + Math.max(0, Math.sin(i * .45)) * 8;
+    s += `<circle cx="${(220 + Math.cos(a) * r).toFixed(1)}" cy="${(220 + Math.sin(a) * r).toFixed(1)}" r="${rr.toFixed(1)}" opacity="${(.1 + f * .28).toFixed(2)}"/>`;
+  }
+  for (let i = 0; i < 70; i++) {
+    const a = i * 2.39996, j = Math.sin(i * 78.233) * 12345.678, f = j - Math.floor(j);
+    const r = 150 + f * 85 + (i % 3 ? 0 : 20);
+    s += `<circle cx="${(220 + Math.cos(a) * r).toFixed(1)}" cy="${(220 + Math.sin(a) * r).toFixed(1)}" r="${(.8 + f * 2.6).toFixed(1)}" opacity="${(.35 + f * .4).toFixed(2)}"/>`;
+  }
+  return (cwInk = `<svg class="cw-ink" viewBox="0 0 440 440" aria-hidden="true"><defs><filter id="cwInkF" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="26" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".7"/></filter></defs><g fill="currentColor" filter="url(#cwInkF)">${s}</g><circle cx="220" cy="220" r="178" fill="none" stroke="var(--gold)" stroke-width="1" opacity=".55"/></svg>`);
+}
+function cwGlyph(k) {
+  const g = CW_GLYPHS[k.id];
+  return g ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${g}</svg>`
+    : `<span class="cw-mono" aria-hidden="true">${escapeHtml((k.name || "?").charAt(0))}</span>`;
+}
+function cwMed(k, style) {
+  return `<button type="button" class="cw-med${k.id === cwSel ? " on" : ""}" data-action="cw-pick" data-cls="${escapeHtml(k.id)}" aria-label="${escapeHtml(k.name)}" title="${escapeHtml(k.name)}" style="--c:${escapeHtml(k.color || "#333")};${style || ""}">${cwGlyph(k)}</button>`;
+}
+/** The panel beside the wheel for the chosen class. */
+function cwPanel() {
+  const k = R.classes.find(x => x.id === cwSel);
+  if (!k) return `<div class="cw-panel empty"><div class="cw-frame"><div class="cw-ptitle">${R.classes.filter(x => x.done !== false).length} ways to become a hero.</div><div class="cw-pblurb">Choose a class on the wheel to see how you'd play it.</div></div></div>`;
+  const unf = k.done === false || k.unfinished;
+  const casts = k.castMode && k.castMode !== "none";
+  const hope = k.hopeFeature ? formatRules(k.hopeFeature).replace(/^<p>|<\/p>$/g, "") : "";
+  return `<div class="cw-panel" style="--c:${escapeHtml(k.color || "#333")}">
+    <div class="cw-big">${cwGlyph(k)}</div>
+    <div class="cw-frame">
+      <div class="cw-the">The</div>
+      <div class="cw-ptitle">${escapeHtml(k.name)}${unf ? UNF_CHIP : ""}</div>
+      <div class="cw-pblurb">${escapeHtml(stripMarks(k.blurb || ""))}</div>
+      <div class="cw-facts">
+        ${k.move?.name ? `<span><b>Starting Move:</b> ${escapeHtml(k.move.name)}</span>` : ""}
+        ${k.hpBase ? `<span><b>Starting HP:</b> ${escapeHtml(String(k.hpBase))}</span>` : ""}
+        <span><b>Magic:</b> ${casts ? "casts spells" : "doesn't cast"}</span>
+      </div>
+      ${hope ? `<div class="cw-hope"><b>Hope Feature.</b> ${hope}</div>` : ""}
+      <button type="button" class="btn cw-create" data-action="pick-class" data-cls="${escapeHtml(k.id)}">Create ${/^[aeiou]/i.test(k.name) ? "an" : "a"} ${escapeHtml(k.name)}</button>
+    </div>
+  </div>`;
+}
+function classWheel() {
   const ready = R.classes.filter(k => k.done !== false);
   const wip = RULES.meta.hideUnfinished ? [] : R.classes.filter(k => k.done === false);
-  openDialog(
-    "Choose a class",
-    `<div class="class-picker">`
-    + ready.map(card).join("")
-    + (wip.length
-        ? `<div class="cp-head"><b>UNFINISHED</b> <span class="hint">You can still pick these and fill in the rest yourself.</span></div>` + wip.map(card).join("")
-        : "")
-    + `</div>`,
-    null,
-    { wide: true }
-  );
+  const n = ready.length;
+  const meds = ready.map((k, i) => {
+    const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+    return cwMed(k, `left:${(50 + Math.cos(a) * 40.5).toFixed(2)}%;top:${(50 + Math.sin(a) * 40.5).toFixed(2)}%`);
+  }).join("");
+  const sel = R.classes.find(x => x.id === cwSel);
+  return `<div class="cw">
+    <div class="cw-left">
+      <div class="cw-kicker"><span>Answer the call</span></div>
+      <h2 class="cw-h">Choose Your Class</h2>
+      <div class="cw-wheel">${cwInkRing()}${meds}
+        <div class="cw-hub">${sel ? `<span class="cw-the">The</span><span class="cw-hubname">${escapeHtml(sel.name)}</span>` : `<span class="cw-hubname">Choose<br>a class</span>`}</div>
+      </div>
+      ${wip.length ? `<div class="cw-wip"><div class="cw-kicker small"><span>Unfinished classes</span></div><div class="cw-strip">${wip.map(k => cwMed(k)).join("")}</div><div class="hint">You can still pick these and fill in the rest yourself.</div></div>` : ""}
+    </div>
+    <div class="cw-right" style="--panel-c:${escapeHtml(sel?.color || "#0b1d4f")}">${CW_EDGE}${cwPanel()}</div>
+  </div>`;
+}
+/** Picking a class on the wheel only redraws the wheel itself. */
+function cwPick(id) {
+  cwSel = id;
+  document.querySelectorAll(".cw").forEach(w => { w.outerHTML = classWheel(); });
+  if (window.innerWidth <= 760) document.querySelector("#modal:not([hidden]) .cw-right, .cw-right")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelector(`.cw-med[data-cls="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
 }
 
 function insertFormatting(spec) {

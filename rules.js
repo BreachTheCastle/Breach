@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1796862600000,
-  "version": "v1.85",
-  "vname": "Session Wrap"
+  "stamp": 1796972400000,
+  "version": "v1.86",
+  "vname": "Gilded Wheel"
  },
  "ref": {
   "notes": {
