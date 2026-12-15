@@ -10,7 +10,8 @@
     boost:       { name: "Boost",       shape: "sq", color: "#5fb3e0", size: "d6" },
     difficulty:  { name: "Difficulty",  shape: "dm", color: "#6b3f99", size: "d8" },
     challenge:   { name: "Challenge",   shape: "hx", color: "#b32a2a", size: "d12" },
-    setback:     { name: "Setback",     shape: "sq", color: "#0b0909", size: "d6" }
+    setback:     { name: "Setback",     shape: "sq", color: "#0b0909", size: "d6" },
+    darkness:    { name: "Darkness",    shape: "hx", color: "#4a2a5e", size: "d12" }
   };
 
   // Symbols: small original line drawings that take the current text colour.
@@ -43,7 +44,7 @@
 
   // Inline formatting. Input is already escaped.
   function inline(s, opts) {
-    s = s.replace(/\{(ability|proficiency|boost|difficulty|challenge|setback)\}/g, (m, k) => die(k) + " " + DICE[k].name);
+    s = s.replace(/\{(ability|proficiency|boost|difficulty|challenge|setback|darkness)\}/g, (m, k) => die(k) + " " + DICE[k].name);
     s = s.replace(/\{die:(\w+)\}/g, (m, k) => die(k));
     s = s.replace(/\{(success|failure|advantage|threat|triumph|despair)\}/g, (m, k) => sym(k) + " " + SYM_NAMES[k]);
     s = s.replace(/\{sym:(\w+)\}/g, (m, k) => sym(k));

@@ -245,3 +245,21 @@ details.mini[open] > summary { color: var(--ink); }
   .w30 { max-width: 40%; }
 }
 @media print { .battle, .lib-nav { display: none; } }
+
+/* ------------------------------------------------------------ Dark Heritage */
+.die-darkness::before { content: ""; position: absolute; z-index: 1; inset: 5px; background: #c9a6e0; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+.dk-n { font-family: 'Cinzel', serif; font-size: 13px; color: #d8b9ee; margin: 0 2px; }
+.dk-line { margin-top: 6px; font-size: 14.5px; border-left: 3px solid #4a2a5e; padding: 2px 8px; background: #1a1220; }
+.dk-line.comp { border-color: #b98ad8; color: #ecd9f7; }
+.dk-track { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; border-top: 1px dotted var(--rule); border-bottom: 1px dotted var(--rule); padding: 6px 0; }
+.dk-box { width: 34px; height: 34px; border: 2px solid #b98ad8; background: #171018; color: #c9a6e0; font-family: 'Cinzel', serif; font-size: 11px; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; position: relative; }
+.dk-box.on { background: #4a2a5e; color: #fff; }
+.dk-box.on::after { content: ""; position: absolute; inset: 4px; border: 2px solid #e5cdf5; transform: rotate(45deg) scale(.7); }
+.gift { border-left: 3px solid #4a2a5e; padding: 4px 0 4px 8px; display: flex; flex-direction: column; gap: 2px; }
+.gift.marked { background: #1a1220; border-color: #b98ad8; }
+.gift.learn { border-left-style: dashed; opacity: .9; }
+.gbox { width: 18px; height: 18px; border: 2px solid #d8c9b0; background: transparent; padding: 0; cursor: pointer; flex: none; }
+.gbox.on { background: #7b4a9a; border-color: #e5cdf5; }
+.dk-draw { color: #c9a6e0; font-style: italic; }
+.dk-tag { color: #d8b9ee; font-family: 'Alegreya SC', serif; }
+.dk-urge { border: 2px solid #4a2a5e; padding: 8px 10px; background: #160f17; display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
