@@ -98,6 +98,11 @@
   section("bands", "The 2d6 result bands (10+, 7-9, 6-)", "The narrative dice, read with Reading an old Move.", [mv("Rolls & Results")]);
   section("small-parties", "Small Parties variant", "Nothing yet.", [variant("Small Parties")]);
 
+  // Rules tried in the second-edition preview and then cut.
+  for (const x of window.BH_CUT2E || []) {
+    section(x.id, x.title + " (second-edition preview)", x.replaced, [["The rules as they were", r(x.md)], x.also ? ["Other text that changed with it", r(x.also)] : null]);
+  }
+
   // Every v1.86 Move, word for word.
   toc.push(["moves", "Every v1.86 Move"]);
   let h = '<section class="box arch" id="moves"><h2>Every v1.86 Move</h2><p class="note">The text every Move had before the second edition, including the ones that were reworked.</p>';

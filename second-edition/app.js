@@ -24,7 +24,7 @@
     { name: "Exhausted", text: "+1 Setback to Force, Willpower and Influence" },
     { name: "Ashamed", text: "no Boost from personality" },
     { name: "Afraid", text: "training counts as 0" },
-    { name: "Torn", text: "no Dark Heritage or Gifts" }
+    { name: "Torn", text: "+1 Setback to every roll" }
   ];
   const INJURIES = [
     { name: "Gashed Arm", text: "+1 Setback to Force", hits: ["Force"] },
@@ -44,49 +44,6 @@
     ["Lost", "find the way"],
     ["Helpless", "clear a Wound, or the Scene ends"]
   ];
-  // Dark Heritages. A gift is [name, effect, drawback]. A drawback is {setback: approach} (+1 Setback to that
-  // approach while the gift stays marked), {noBoost: true} (personality words add no Boost while marked), or
-  // {risk: Condition} (roll a d6 when you use it; on a 1 you take that Condition).
-  const HERITAGES = {
-    Bloodcaller: { blurb: "A vampire's blood runs in your line.", can: "wake the strength in your own blood, stir the feelings of people near you, slow or quicken the blood in a body",
-      urge: "To drink: taste a person's blood, and want more.",
-      gifts: [["Crimson Surge", "Add 1 Success to a Force roll, even after the dice are rolled.", { risk: "Exhausted" }], ["Pulse Reader", "For the Scene, hear one person's heartbeat and know when they lie.", { setback: "Precision" }],
-        ["Blood Ties", "Clear 1 Wound and its Injury from someone you touch, or deal ᴅᴍɢ 1 to a target within #Room.", { risk: "Angry" }], ["Thrall's Gaze", "One #Nonplayer who meets your eyes feels what you choose: fear, longing or calm.", { setback: "Reason" }]] },
-    Clawborn: { blurb: "A predator lives in your blood, old as the first hunts.", can: "wake the beast in you, speak with wild things, push your senses and muscles past what a person can do",
-      urge: "To hunt people: stalk someone and bring them down.",
-      gifts: [["Fang and Claw", "Your unarmed hits deal ᴅᴍɢ 2, add 1 Boost die to Force rolls and ignore Exhausted this Scene.", { risk: "Angry" }], ["Threat Scent", "Smell every threat within #Field and learn what kind of thing it is.", { setback: "Reason" }],
-        ["Pounce", "Move up to #Room and attack as one Action.", { risk: "Exhausted" }], ["Pack Call", "Wild animals nearby come when you call and do one simple thing for you.", { setback: "Influence" }]] },
-    Shadebound: { blurb: "A living shadow is bound to your line.", can: "give your shadow a shape and a will, slip through dark places, wrap yourself in darkness",
-      urge: "To terrify: make someone feel true dread, and watch.",
-      gifts: [["Shroud", "Hide yourself or someone within #Step in shadow until they draw attention.", { riskWound: "target" }], ["Cold Heart", "Clear 2 Conditions and add 1 Boost die to Reason rolls this Scene.", { noBoost: true }],
-        ["Shadow Hands", "Your shadow grabs, shoves or trips a target within #Room.", { risk: "Exhausted" }], ["Dark Door", "Step into one shadow and out of another you can see within #Field.", { setback: "Influence" }]] },
-    Gravewalker: { blurb: "Your line has one foot in the grave.", can: "thin the veil between life and death, turn untouchable as a ghost for a moment, call and speak with the dead",
-      urge: "To avenge the dead: do what an angry spirit asks.",
-      gifts: [["Restless Spirit", "A spirit knocks a target within #Room Prone or shoves it one zone.", { risk: "Afraid" }], ["Grave Question", "A spirit here must answer one question truly.", { setback: "Influence" }],
-        ["Mist Form", "Pass through walls and ignore one hit until your next turn.", { risk: "Exhausted" }], ["Last Rites", "When you'd make Face Death, clear 1 Wound instead.", { setback: "Force" }]] },
-    Fatespinner: { blurb: "The fair folk touched your line, and fate bends near you.", can: "nudge fate aside, weave small illusions, find hidden secrets, change how people see and think",
-      urge: "To meddle: play with someone's life for your own amusement.",
-      gifts: [["Fey Charm", "Add 1 Boost die to Subterfuge rolls and ignore Ashamed this Scene.", { setback: "Willpower" }], ["Thread Pull", "Add 1 Success to any roll of yours, even after the dice are rolled.", { later: true }],
-        ["Glamour", "Make a small illusion that fools the eye for the Scene.", { risk: "Ashamed" }], ["Secret Sight", "Learn one secret a person or place is hiding.", { setback: "Reason" }]] },
-    Hexborn: { blurb: "Witchcraft runs in your line: curses, omens and ill luck.", can: "see misfortune coming and turn it aside, glimpse what might happen and what it hides",
-      urge: "To bring ruin: cause someone a terrible misfortune.",
-      gifts: [["Ill Omen", "Get a short vision of the nearest danger to someone you name.", { risk: "Afraid" }], ["Curse Mark", "A #Nonplayer you can see adds 1 Setback die to all its rolls this Scene.", { riskWound: "self" }],
-        ["Turn Aside", "Turn 1 Threat on any roll you can see into an Advantage.", { setback: "Willpower" }], ["Hex Mirror", "When you mark a Wound this Scene, a target you can see takes ᴅᴍɢ 1.", { risk: "Angry" }]] },
-    Rootwarden: { blurb: "Your line is bound to the old forests.", can: "wake the forces of nature, move plants and roots, hear what the wind carries, break something people built",
-      urge: "To tear down: wreck a sign of towns and their ways.",
-      gifts: [["Old Oak", "Add 1 Boost die to Willpower rolls and ignore Angry this Scene.", { setback: "Force" }], ["Bark Hide", "For the Scene, when you'd mark a Wound, roll a d6. On a 5 or 6, you don't.", { setback: "Influence" }],
-        ["Grasping Roots", "Roots pin a target within #Room. It can't move until it breaks free.", { risk: "Exhausted" }], ["Wind Whispers", "Learn what was said near here in the last hour.", { setback: "Reason" }]] }
-  };
-  const DARK_THRESHOLDS = [9, 6, 3];
-  function drawbackText(d) {
-    if (d.setback) return `While marked, add 1 Setback die to ${d.setback} rolls.`;
-    if (d.noBoost) return "While marked, your personality words add no Boost.";
-    if (d.risk) return `Roll a d6 when you use it. On a 1, take ${d.risk}.`;
-    if (d.riskWound) return d.riskWound === "self" ? "Roll a d6 when you use it. On a 1, you mark a Wound." : "Roll a d6 when you use it. On a 1, the one you hid marks a Wound.";
-    if (d.later) return "Later, the Oracle adds a complication to a roll of its choice.";
-    return "";
-  }
-  function giftOf(c, g) { const h = HERITAGES[c.heritage]; return h && h.gifts.find((x) => x[0] === g); }
   const STYLES = [
     ["Archer", "Your ranged attacks add 1 Boost die.", "Spend 2 Advantage on a ranged hit to hit a second target within #Step of the first."],
     ["Brawler", "Your unarmed strikes deal ᴅᴍɢ 1, and 2 Advantage knocks the target Prone.", "Your unarmed strikes deal ᴅᴍɢ 2."],
@@ -108,15 +65,15 @@
     ["Warlord", "On your side's turn, give every #Companion 1 Boost die."]
   ];
   const WARRIOR_LEVELS = [
-    "Fighting Styles (Weapon Mastery + 1 Style) · 2 Dark Gifts",
+    "Fighting Styles (Weapon Mastery + 1 Style)",
     "A second Advancement",
     "No Mercy · learn or Master a Style",
     "A second Advancement",
-    "Learn or Master a Style · a Dark Gift",
+    "Learn or Master a Style",
     "A second Advancement",
     "A Class Feature · learn or Master a Style",
     "A second Advancement",
-    "Learn or Master a Style · a Dark Gift",
+    "Learn or Master a Style",
     "Learn or Master a Style · Unbroken or Warlord"
   ];
   const STYLE_LEVELS = [1, 3, 5, 7, 9, 10];
@@ -131,10 +88,9 @@
     challenge: [[], ["f"], ["f"], ["f", "f"], ["f", "f"], ["t"], ["t"], ["f", "t"], ["f", "t"], ["t", "t"], ["t", "t"], ["D"]],
     setback: [[], [], ["f"], ["f"], ["t"], ["t"]]
   };
-  FACES.darkness = FACES.proficiency; // the Darkness die is a d12 with Proficiency's faces
   const CODE_SYM = { s: "success", f: "failure", a: "advantage", t: "threat", T: "triumph", D: "despair" };
   const DIE_ORDER = ["proficiency", "ability", "boost", "challenge", "difficulty", "setback"];
-  const ROLL_ORDER = ["darkness", ...DIE_ORDER];
+  const ROLL_ORDER = DIE_ORDER;
 
   function rand(n) {
     const a = new Uint32Array(1);
@@ -157,7 +113,7 @@
   }
 
   function poolHtml(pool) {
-    const own = ["darkness", "proficiency", "ability", "boost"].map((k) => die(k).repeat(pool[k] || 0)).join("");
+    const own = ["proficiency", "ability", "boost"].map((k) => die(k).repeat(pool[k] || 0)).join("");
     const opp = ["challenge", "difficulty", "setback"].map((k) => die(k).repeat(pool[k] || 0)).join("");
     return `<div class="pool">${own || '<span class="sm">no dice</span>'}<span class="vs">against</span>${opp || '<span class="sm">nothing</span>'}</div>`;
   }
@@ -171,14 +127,13 @@
     if (n.adv < 0) parts.push(`<span>${sym("threat")} ${-n.adv} Threat</span>`);
     if (n.triumph) parts.push(`<span>${sym("triumph")} ${n.triumph} Triumph</span>`);
     if (n.despair) parts.push(`<span>${sym("despair")} ${n.despair} Despair</span>`);
-    const faces = r.dice.map((d) => `<span class="face" title="${DICE[d.kind].name} rolled ${d.face}">${die(d.kind, false)}${d.kind === "darkness" ? `<b class="dk-n">${d.face}</b>` : ""}${d.syms.length ? d.syms.map((x) => sym(CODE_SYM[x])).join("") : '<span class="blank">blank</span>'}</span>`).join("");
+    const faces = r.dice.map((d) => `<span class="face" title="${DICE[d.kind].name} rolled ${d.face}">${die(d.kind, false)}${d.syms.length ? d.syms.map((x) => sym(CODE_SYM[x])).join("") : '<span class="blank">blank</span>'}</span>`).join("");
     let read = r.success ? "Success" : "Failure";
     if (r.success && n.adv < 0) read = "Success, with Threat left over";
     return `<div class="result">
       <div class="row" style="justify-content:space-between;flex-wrap:wrap"><span class="verdict ${r.success ? "win" : "lose"}">${read}</span>${label ? `<span class="sm">${esc(label)}</span>` : ""}</div>
       <div class="net">${parts.join("")}</div>
       <div class="faces">${faces}</div>
-      ${r.darkness ? `<div class="dk-line ${r.darkness.comp ? "comp" : ""}">${die("darkness", false)} Darkness rolled <b>${r.darkness.face}</b> against ${r.darkness.threshold}+: ${r.darkness.comp ? "<b>a darkness complication.</b> The Oracle makes a Move from your heritage or your Urge, on top of anything Threat or Despair buys." : "no complication."}</div>` : ""}
     </div>`;
   }
 
@@ -202,7 +157,7 @@
       conditions: {}, burdens: {}, otherBurden: "",
       position: { zone: "", engaged: "" },
       styles: {}, noMercyUsed: false, feature7: "", capstone: "", paths: ["", "", "", ""],
-      heritage: "", gifts: [], giftMarks: {}, heritageMarks: 0,
+      
       talismans: [{ name: "", kindled: false }, { name: "", kindled: false }, { name: "", kindled: false }],
       drive: "", flaws: "", notes: ""
     };
@@ -212,9 +167,9 @@
   let currentId = load(CUR_KEY, null);
   if (!chars[currentId]) currentId = Object.keys(chars)[0] || null;
   let tab = load(TAB_KEY, "sheet");
-  const rollState = { approach: "Force", training: 0, fits: false, boost: 0, setback: 0, diff: 2, oppUp: 0, ownUp: 0, callHeritage: false };
+  const rollState = { approach: "Force", training: 0, fits: false, boost: 0, setback: 0, diff: 2, oppUp: 0, ownUp: 0 };
   let lastSheetRoll = null;
-  const freeDice = { darkness: 0, proficiency: 0, ability: 2, boost: 0, challenge: 0, difficulty: 2, setback: 0 };
+  const freeDice = { proficiency: 0, ability: 2, boost: 0, challenge: 0, difficulty: 2, setback: 0 };
   let history = [];
   let movesFilter = { q: "", group: "" };
 
@@ -241,21 +196,16 @@
   // ------------------------------------------------------------ derived rules
   function styleSlots(level) { return STYLE_LEVELS.filter((l) => level >= l).length; }
   function styleUsed(c) { return STYLES.reduce((n, [s]) => n + (c.styles[s] || 0), 0); }
-  function giftSlots(level) { return 2 + (level >= 5 ? 1 : 0) + (level >= 9 ? 1 : 0); }
-  function canExplore(c) { return !!HERITAGES[c.heritage] && !c.conditions.Torn && (c.heritageMarks || 0) < 3; }
 
   function autoSetbacks(c, approach) {
     const out = [];
     if (c.conditions.Angry && ["Reason", "Precision", "Subterfuge"].includes(approach)) out.push("Angry");
     if (c.conditions.Exhausted && ["Force", "Willpower", "Influence"].includes(approach)) out.push("Exhausted");
+    if (c.conditions.Torn) out.push("Torn");
     c.wounds.forEach((w) => {
       if (!w.on || !w.injury) return;
       const inj = INJURIES.find((i) => i.name === w.injury);
       if (inj && inj.hits.includes(approach)) out.push(inj.name);
-    });
-    (c.gifts || []).forEach((g) => {
-      const gf = giftOf(c, g);
-      if (gf && c.giftMarks[g] && gf[2].setback === approach) out.push(g);
     });
     return out;
   }
@@ -269,16 +219,14 @@
     let abil = Math.max(A, T) - prof;
     const ownUp = rollState.ownUp;
     for (let i = 0; i < ownUp; i++) { if (abil > 0) { abil--; prof++; } else abil++; }
-    const noBoostGift = (c.gifts || []).some((g) => { const gf = giftOf(c, g); return gf && c.giftMarks[g] && gf[2].noBoost; });
-    const fits = rollState.fits && !c.conditions.Ashamed && !noBoostGift;
+    const fits = rollState.fits && !c.conditions.Ashamed;
     const boost = (fits ? 1 : 0) + rollState.boost;
     const autos = autoSetbacks(c, rollState.approach);
     const setback = rollState.setback + autos.length;
     let diff = rollState.diff, chal = 0;
     const oppUp = rollState.oppUp;
-    const darkness = rollState.callHeritage && canExplore(c) ? 1 : 0;
     for (let i = 0; i < oppUp; i++) { if (diff > 0) { diff--; chal++; } else diff++; }
-    return { pool: { darkness, proficiency: prof, ability: abil, boost, challenge: chal, difficulty: diff, setback }, autos, trainingWord: tr && tr.word ? tr.word : "" };
+    return { pool: { proficiency: prof, ability: abil, boost, challenge: chal, difficulty: diff, setback }, autos, trainingWord: tr && tr.word ? tr.word : "" };
   }
 
   // ------------------------------------------------------------ views
@@ -343,25 +291,6 @@
     }).join("");
     const levels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<button class="lvl ${n <= lvl ? "on" : ""} ${[3, 7, 10].includes(n) ? "key" : ""}" data-act="level" data-v="${n}" title="Level ${n}: ${esc(WARRIOR_LEVELS[n - 1])}" aria-label="Level ${n}">${n}</button>`).join("");
     const xp = [0, 1, 2, 3, 4].map((i) => `<button class="pip ${i < c.xp ? "on" : ""}" style="border-radius:0;width:18px;height:18px" data-act="xp" data-v="${i + 1}" aria-label="Experience ${i + 1}"></button>`).join("");
-    const her = HERITAGES[c.heritage];
-    c.gifts = (c.gifts || []).filter((g) => giftOf(c, g)); // drop Gifts that no longer exist
-    const herOpts = `<option value="">Choose a Dark Heritage…</option>` + Object.keys(HERITAGES).map((h) => `<option ${c.heritage === h ? "selected" : ""}>${h}</option>`).join("");
-    const gSlots = giftSlots(lvl);
-    const known = her ? her.gifts.filter(([g]) => c.gifts.includes(g)) : [];
-    const unknown = her ? her.gifts.filter(([g]) => !c.gifts.includes(g)) : [];
-    const full = c.gifts.length >= gSlots;
-    const giftCard = ([g, what, dr]) => {
-      const marked = !!c.giftMarks[g];
-      return `<div class="gift ${marked ? "marked" : ""}">
-        <div class="row"><button class="gbox ${marked ? "on" : ""}" data-act="${marked ? "cleargift" : "usegift"}" data-g="${esc(g)}" aria-pressed="${marked}" aria-label="${marked ? "Clear the mark on " : "Mark to use "}${esc(g)}" title="${marked ? "Marked: clear it only by giving in, Gloamwine, or a Talisman" : "Mark to use: no roll, no Action"}"></button>
-          <b class="grow">${esc(g)}</b>${marked ? '<span class="sm dk-tag">marked</span>' : ""}<button class="btn small ghost" data-act="gift" data-g="${esc(g)}" aria-label="Forget ${esc(g)}" title="Forget this Gift">✕</button></div>
-        <div class="sm">${md(what)}</div><div class="sm dk-draw">${esc(drawbackText(dr))}</div></div>`;
-    };
-    const gifts = her ? known.map(giftCard).join("") + (unknown.length ? `<details class="mini" ${known.length ? "" : "open"}><summary>${full ? "Other Gifts of your heritage" : `Choose ${gSlots - c.gifts.length} more Gift${gSlots - c.gifts.length > 1 ? "s" : ""}`}</summary>
-        ${unknown.map(([g, what, dr]) => `<div class="gift learn"><div class="row"><b class="grow">${esc(g)}</b><button class="btn small" data-act="gift" data-g="${esc(g)}" ${full ? "disabled" : ""}>Learn</button></div><div class="sm">${md(what)}</div><div class="sm dk-draw">${esc(drawbackText(dr))}</div></div>`).join("")}</details>` : "")
-      : `<span class="sm">Pick a heritage to see its Dark Gifts.</span>`;
-    const track = [0, 1, 2].map((i) => `<button class="dk-box ${i < c.heritageMarks ? "on" : ""}" data-act="hmark" data-v="${i + 1}" aria-label="Heritage box ${i + 1}, complication on ${DARK_THRESHOLDS[i]} or more"><span>${DARK_THRESHOLDS[i]}+</span></button>`).join("");
-    const anyMark = c.heritageMarks || Object.values(c.giftMarks || {}).some(Boolean);
     const talismans = c.talismans.map((t, i) => `<div class="row">${cb(`talismans.${i}.kindled`, t.kindled, "Kindled")}${txt(`talismans.${i}.name`, t.name, "Talisman")}</div>`).join("");
     const f7 = lvl >= 7 ? `<div class="row"><span class="sm" style="width:58px">Lv 7</span><select data-f="feature7" class="grow"><option value="">Class Feature…</option>${FEATURES7.map(([n]) => `<option ${c.feature7 === n ? "selected" : ""}>${n}</option>`).join("")}</select></div>
       ${c.feature7 ? `<div class="sm">${md(FEATURES7.find((f) => f[0] === c.feature7)[1])}</div>` : ""}` : "";
@@ -425,14 +354,6 @@
             <div class="sm">Mark Experience from End the Session and the Train downtime. Five boxes fill a Level. Each Level Up: choose 1 Advancement, add 1 training rank, and take your Level's Feature.</div></div>
           ${X.right.replace(/^\s*/, "")}
           ${X.paths}
-          <div class="box"><h2 class="hd">DARK HERITAGE</h2>
-            <select data-f="heritage" aria-label="Dark Heritage">${herOpts}</select>
-            ${her ? `<div class="sm"><i>${esc(her.blurb)}</i> You can ${esc(her.can)}.</div>
-            <div class="dk-track"><span class="sc sm">Explore</span>${track}<span class="sm grow">${c.heritageMarks >= 3 ? "All 3 marked: you can't explore it again until the marks clear." : `Mark the next box and roll the ${die("darkness")} Darkness die with your pool. If it shows ${DARK_THRESHOLDS[c.heritageMarks]} or more, the darkness adds a complication.`}</span></div>
-            <div class="hd" style="font-size:13px;border:0;padding:0;margin-top:4px">DARK GIFTS <small>${c.gifts.length} of ${gSlots}</small></div>
-            <div class="sm">Mark a Gift's box to use it: no roll and no Action, even in the middle of a roll. It stays marked, with its drawback, until the marks clear.</div>${gifts}
-            <div class="dk-urge"><div><span class="sc">Urge</span> ${esc(her.urge)}</div><div class="sm">Every mark makes it stronger. Resist and the marks stay. Give in and they all clear.</div>
-              <div class="row" style="flex-wrap:wrap"><button class="btn small" data-act="givein" ${anyMark ? "" : "disabled"}>Give In: clear every mark</button><button class="btn small ghost" data-act="gloam" ${anyMark || c.wounds.some((w) => w.on) ? "" : "disabled"} title="A rare dark draught the Oracle puts in the world">Drink Gloamwine</button></div></div>` : `<span class="sm">Pick a heritage to see its powers, Gifts and Urge.</span>`}</div>
           <div class="box"><h2 class="hd">TALISMANS <small>up to 3 Kindled</small></h2>${talismans}</div>
           <div class="box"><h2 class="hd">NOTES</h2>
             ${c.flaws ? `<textarea data-f="flaws" aria-label="Flaws you typed earlier" placeholder="Flaws">${esc(c.flaws)}</textarea>` : ""}
@@ -458,7 +379,6 @@
         <span class="row" style="gap:6px">upgrade mine ${counter("ownUp", "upgrades")}</span>
         <span class="row" style="gap:6px">upgrade theirs ${counter("oppUp", "Oracle upgrades")}</span>
       </div>
-      ${c.heritage ? `<label class="row sm"><input type="checkbox" class="cb" data-r="callHeritage" ${rollState.callHeritage && canExplore(c) ? "checked" : ""} ${canExplore(c) ? "" : "disabled"}> ${die("darkness", false)} explore my ${esc(c.heritage)}: mark the next box and roll the Darkness die${canExplore(c) ? ` (complication on ${DARK_THRESHOLDS[c.heritageMarks]}+)` : c.conditions.Torn ? " (Torn)" : " (all 3 boxes marked)"}</label>` : ""}
       ${poolHtml(pool)}
       ${autos.length ? `<div class="sm">Added ${die("setback", false)} for: ${autos.map(esc).join(", ")}</div>` : ""}
       ${c.conditions.Afraid && rollState.training ? '<div class="sm">Afraid: training counts as 0.</div>' : ""}
@@ -563,43 +483,11 @@
       case "levelup":
         if (c.level < 10) { c.level++; c.xp = 0; save(); rerender(); setStatus(`Level ${c.level}: ${WARRIOR_LEVELS[c.level - 1]}. Also choose an Advancement and add 1 training rank or a new training word.`); }
         break;
-      case "hmark": { const v = n(t.dataset.v); c.heritageMarks = c.heritageMarks === v ? v - 1 : v; save(); rerender(); break; }
-      case "givein": c.heritageMarks = 0; c.giftMarks = {}; rollState.callHeritage = false; save(); rerender(); setStatus("You gave in to your Urge. Every mark on your heritage and Gifts is clear."); break;
-      case "gloam": c.heritageMarks = 0; c.giftMarks = {}; c.wounds.forEach((w) => { w.on = false; w.injury = ""; }); save(); rerender(); setStatus("Gloamwine: every mark and every Wound is clear. The Oracle says what else it does."); break;
-      case "usegift": {
-        const g = t.dataset.g, gf = giftOf(c, g);
-        if (!gf || c.giftMarks[g]) break;
-        if (c.conditions.Torn) { setStatus("Torn: you can't use Dark Gifts until it clears."); break; }
-        c.giftMarks[g] = true;
-        let msg = `${g}: marked. ${gf[1]}`;
-        if (gf[2].risk || gf[2].riskWound) {
-          const r6 = rand(6) + 1;
-          if (r6 !== 1) msg += ` The d6 rolled ${r6}: no harm.`;
-          else if (gf[2].risk) { c.conditions[gf[2].risk] = true; msg += ` The d6 rolled 1: you take ${gf[2].risk}.`; }
-          else if (gf[2].riskWound === "self") { const w = c.wounds.find((x) => !x.on); if (w) w.on = true; msg += " The d6 rolled 1: you mark a Wound. Roll its Injury."; }
-          else msg += " The d6 rolled 1: the one you hid marks a Wound.";
-        }
-        if (gf[2].later) msg += " The Oracle notes a complication for later.";
-        save(); rerender(); setStatus(msg); break;
-      }
-      case "cleargift": delete c.giftMarks[t.dataset.g]; save(); rerender(); break;
-      case "gift": {
-        const g = t.dataset.g;
-        if (c.gifts.includes(g)) { c.gifts = c.gifts.filter((x) => x !== g); delete c.giftMarks[g]; }
-        else if (c.gifts.length < giftSlots(c.level)) c.gifts.push(g);
-        save(); rerender(); break;
-      }
       case "rs": rollState[t.dataset.k] = Math.max(0, Math.min(8, rollState[t.dataset.k] + n(t.dataset.d))); rerender(); break;
       case "sheetroll": {
         const { pool, trainingWord } = buildPool(c);
         const r = rollPool(pool);
         let label = `${rollState.approach}${trainingWord ? " + " + trainingWord : ""}, ${DIFFICULTIES[rollState.diff]}`;
-        if (pool.darkness) {
-          const d = r.dice.find((x) => x.kind === "darkness");
-          const threshold = DARK_THRESHOLDS[c.heritageMarks];
-          r.darkness = { face: d.face, threshold, comp: d.face >= threshold };
-          c.heritageMarks++; rollState.callHeritage = false; label += ", explored " + c.heritage; save();
-        }
         lastSheetRoll = { r, label };
         history.unshift(lastSheetRoll); history = history.slice(0, 12);
         rerender(); break;
@@ -672,14 +560,6 @@
     };
     rd.readAsText(f);
   }
-
-  // Keep heritage gifts in step with the heritage.
-  document.addEventListener("change", (e) => {
-    if (e.target.dataset && e.target.dataset.f === "heritage") {
-      const c = ch();
-      if (c) { c.gifts = []; c.giftMarks = {}; c.heritageMarks = 0; save(); rerender(); }
-    }
-  });
 
   window.BH2E_H = { txt, cb, ch, save, rerender, chars: () => chars };
   if (!["sheet", "roll", "battle", "rules", "moves", "library"].includes(tab)) tab = "sheet";
