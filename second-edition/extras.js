@@ -7,6 +7,15 @@
   "use strict";
   const R = window.BH_RULES || { ref: {} };
   const ref = R.ref || {};
+  // Bond and Struggle Moves reworded for the new dice (bonds-struggles.js), laid over the live text.
+  (function applyBS(BS) {
+    if (!BS) return;
+    const lay = (list, over) => (list || []).forEach((it) => { const o = over[it.name]; if (o) (it.moves || []).forEach((m) => { if (o[m.name]) m.text = o[m.name]; }); });
+    lay(ref.bonds, BS.bonds || {});
+    lay(ref.struggles, BS.struggles || {});
+    if (ref.strug && ref.strug.opts) ref.strug.opts.forEach((o) => { const k = Object.keys(BS.strugRewards || {}).find((x) => o[0].startsWith(x)); if (k) o[0] = BS.strugRewards[k]; });
+    if (ref.struggleRules) Object.assign(ref.struggleRules, BS.struggleRules || {});
+  })(window.BH2E_BS);
   const M = window.BHMD;
   const esc = M.esc;
   const H = () => window.BH2E_H; // helpers from app.js: txt, cb, ch, save, rerender, chars
