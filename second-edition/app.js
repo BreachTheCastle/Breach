@@ -48,36 +48,42 @@
   // approach while the gift stays marked), {noBoost: true} (personality words add no Boost while marked), or
   // {risk: Condition} (roll a d6 when you use it; on a 1 you take that Condition).
   const HERITAGES = {
-    Wyrmblood: { blurb: "A dragon's blood runs in your line.", can: "breathe fire, harden your skin to scale, smell gold, frighten beasts, sleep on a hoard and wake healed",
-      urge: "To hoard: take something valuable that isn't yours and refuse to give it up.",
-      gifts: [["Scale Hide", "When you'd mark a Wound, don't.", { setback: "Precision" }], ["Smoldering Breath", "Everyone within #Touch of you takes ᴅᴍɢ 2.", { risk: "Exhausted" }],
-        ["Gold Sense", "Learn the most valuable thing nearby and where it is.", { setback: "Influence" }], ["Dragon's Dread", "Beasts and lesser #Nonplayers within #Room won't come closer to you this Scene.", { risk: "Angry" }]] },
-    Fiendblood: { blurb: "Someone in your line made a pact with hell.", can: "see sins, walk through fire, speak the tongues of fiends, make lesser things obey, smell a broken promise",
-      urge: "To make others kneel: break someone's will or force them into a vow.",
-      gifts: [["Binding Word", "A Foe or weaker #Nonplayer obeys one short command.", { risk: "Ashamed" }], ["Hellfire Brand", "Add 1 Success to a Force roll, even after the dice are rolled.", { risk: "Angry" }],
-        ["Devil's Ear", "The Oracle tells you what one person wants most.", { setback: "Reason" }], ["Brimstone Skin", "Fire and heat can't harm you this Scene.", { setback: "Influence" }]] },
-    Graveborn: { blurb: "You were born at a deathbed, or came back from one.", can: "speak with the dead, see spirits, sense death coming, pass unnoticed by the undead, chill a room",
-      urge: "To obey the dead: do what a spirit asks, even when it hurts the living.",
-      gifts: [["Cold Hands", "Clear 1 Wound and its Injury from yourself or someone you touch.", { risk: "Exhausted" }], ["Last Breath", "A spirit of someone who died here must answer one question truly.", { setback: "Influence" }],
-        ["Deathless", "When you'd make Face Death, clear 1 Wound instead.", { setback: "Force" }], ["Grave Hand", "An unseen spirit shoves a target within #Room Prone.", { risk: "Afraid" }]] },
-    Wildblood: { blurb: "A beast lives in your blood.", can: "hunt by scent, see in the dark, grow claws and fangs, speak with animals, run on all fours",
-      urge: "To hunt: chase down someone weaker who runs from you.",
-      gifts: [["Bared Fangs", "Claws and fangs: your unarmed hits deal ᴅᴍɢ 2 and you ignore Exhausted this Scene.", { risk: "Angry" }], ["Scent of Fear", "Learn who within #Field is afraid, and where they hide.", { setback: "Reason" }],
-        ["Pounce", "Move up to #Room and attack as one Action.", { risk: "Exhausted" }], ["Night Eyes", "See in total darkness this Scene.", { setback: "Influence" }]] },
-    Curseborn: { blurb: "Ill luck clings to you.", can: "lay small curses, read omens, sense other curses, rot things with a touch, sour milk and moods",
-      urge: "To curse: never let a slight against you pass.",
-      gifts: [["Ill Gaze", "A #Nonplayer you can see adds 1 Setback die to all its rolls this Scene.", { risk: "Angry" }], ["Black Luck", "Turn 1 Threat on any roll you can see into an Advantage.", { setback: "Willpower" }],
-        ["Rot Touch", "Destroy an ordinary object up to the size of a door.", { setback: "Precision" }], ["Omen", "Ask the Oracle one question about what's coming. The answer is true.", { risk: "Afraid" }]] },
-    Changeling: { blurb: "The fair folk took you once, and sent something back.", can: "wear glamours, step through the shadows of trees, sense a lie in a bargain, charm small creatures, forget on purpose",
-      urge: "To take: steal a name, a memory or a treasure, and leave something false in its place.",
-      gifts: [["Borrowed Face", "Look like someone you've seen, for the Scene.", { noBoost: true }], ["False Seeming", "One #Nonplayer believes a small false thing.", { risk: "Ashamed" }],
-        ["Fairy Step", "Vanish and appear anywhere you can see within #Field.", { risk: "Exhausted" }], ["Glamour Cloak", "Clear 2 Conditions, and add 1 Boost die to Subterfuge rolls this Scene.", { noBoost: true }]] }
+    Bloodcaller: { blurb: "A vampire's blood runs in your line.", can: "wake the strength in your own blood, stir the feelings of people near you, slow or quicken the blood in a body",
+      urge: "To drink: taste a person's blood, and want more.",
+      gifts: [["Crimson Surge", "Add 1 Success to a Force roll, even after the dice are rolled.", { risk: "Exhausted" }], ["Pulse Reader", "For the Scene, hear one person's heartbeat and know when they lie.", { setback: "Precision" }],
+        ["Blood Ties", "Clear 1 Wound and its Injury from someone you touch, or deal ᴅᴍɢ 1 to a target within #Room.", { risk: "Angry" }], ["Thrall's Gaze", "One #Nonplayer who meets your eyes feels what you choose: fear, longing or calm.", { setback: "Reason" }]] },
+    Clawborn: { blurb: "A predator lives in your blood, old as the first hunts.", can: "wake the beast in you, speak with wild things, push your senses and muscles past what a person can do",
+      urge: "To hunt people: stalk someone and bring them down.",
+      gifts: [["Fang and Claw", "Your unarmed hits deal ᴅᴍɢ 2, add 1 Boost die to Force rolls and ignore Exhausted this Scene.", { risk: "Angry" }], ["Threat Scent", "Smell every threat within #Field and learn what kind of thing it is.", { setback: "Reason" }],
+        ["Pounce", "Move up to #Room and attack as one Action.", { risk: "Exhausted" }], ["Pack Call", "Wild animals nearby come when you call and do one simple thing for you.", { setback: "Influence" }]] },
+    Shadebound: { blurb: "A living shadow is bound to your line.", can: "give your shadow a shape and a will, slip through dark places, wrap yourself in darkness",
+      urge: "To terrify: make someone feel true dread, and watch.",
+      gifts: [["Shroud", "Hide yourself or someone within #Step in shadow until they draw attention.", { riskWound: "target" }], ["Cold Heart", "Clear 2 Conditions and add 1 Boost die to Reason rolls this Scene.", { noBoost: true }],
+        ["Shadow Hands", "Your shadow grabs, shoves or trips a target within #Room.", { risk: "Exhausted" }], ["Dark Door", "Step into one shadow and out of another you can see within #Field.", { setback: "Influence" }]] },
+    Gravewalker: { blurb: "Your line has one foot in the grave.", can: "thin the veil between life and death, turn untouchable as a ghost for a moment, call and speak with the dead",
+      urge: "To avenge the dead: do what an angry spirit asks.",
+      gifts: [["Restless Spirit", "A spirit knocks a target within #Room Prone or shoves it one zone.", { risk: "Afraid" }], ["Grave Question", "A spirit here must answer one question truly.", { setback: "Influence" }],
+        ["Mist Form", "Pass through walls and ignore one hit until your next turn.", { risk: "Exhausted" }], ["Last Rites", "When you'd make Face Death, clear 1 Wound instead.", { setback: "Force" }]] },
+    Fatespinner: { blurb: "The fair folk touched your line, and fate bends near you.", can: "nudge fate aside, weave small illusions, find hidden secrets, change how people see and think",
+      urge: "To meddle: play with someone's life for your own amusement.",
+      gifts: [["Fey Charm", "Add 1 Boost die to Subterfuge rolls and ignore Ashamed this Scene.", { setback: "Willpower" }], ["Thread Pull", "Add 1 Success to any roll of yours, even after the dice are rolled.", { later: true }],
+        ["Glamour", "Make a small illusion that fools the eye for the Scene.", { risk: "Ashamed" }], ["Secret Sight", "Learn one secret a person or place is hiding.", { setback: "Reason" }]] },
+    Hexborn: { blurb: "Witchcraft runs in your line: curses, omens and ill luck.", can: "see misfortune coming and turn it aside, glimpse what might happen and what it hides",
+      urge: "To bring ruin: cause someone a terrible misfortune.",
+      gifts: [["Ill Omen", "Get a short vision of the nearest danger to someone you name.", { risk: "Afraid" }], ["Curse Mark", "A #Nonplayer you can see adds 1 Setback die to all its rolls this Scene.", { riskWound: "self" }],
+        ["Turn Aside", "Turn 1 Threat on any roll you can see into an Advantage.", { setback: "Willpower" }], ["Hex Mirror", "When you mark a Wound this Scene, a target you can see takes ᴅᴍɢ 1.", { risk: "Angry" }]] },
+    Rootwarden: { blurb: "Your line is bound to the old forests.", can: "wake the forces of nature, move plants and roots, hear what the wind carries, break something people built",
+      urge: "To tear down: wreck a sign of towns and their ways.",
+      gifts: [["Old Oak", "Add 1 Boost die to Willpower rolls and ignore Angry this Scene.", { setback: "Force" }], ["Bark Hide", "For the Scene, when you'd mark a Wound, roll a d6. On a 5 or 6, you don't.", { setback: "Influence" }],
+        ["Grasping Roots", "Roots pin a target within #Room. It can't move until it breaks free.", { risk: "Exhausted" }], ["Wind Whispers", "Learn what was said near here in the last hour.", { setback: "Reason" }]] }
   };
   const DARK_THRESHOLDS = [9, 6, 3];
   function drawbackText(d) {
     if (d.setback) return `While marked, add 1 Setback die to ${d.setback} rolls.`;
     if (d.noBoost) return "While marked, your personality words add no Boost.";
     if (d.risk) return `Roll a d6 when you use it. On a 1, take ${d.risk}.`;
+    if (d.riskWound) return d.riskWound === "self" ? "Roll a d6 when you use it. On a 1, you mark a Wound." : "Roll a d6 when you use it. On a 1, the one you hid marks a Wound.";
+    if (d.later) return "Later, the Oracle adds a complication to a roll of its choice.";
     return "";
   }
   function giftOf(c, g) { const h = HERITAGES[c.heritage]; return h && h.gifts.find((x) => x[0] === g); }
@@ -566,10 +572,14 @@
         if (c.conditions.Torn) { setStatus("Torn: you can't use Dark Gifts until it clears."); break; }
         c.giftMarks[g] = true;
         let msg = `${g}: marked. ${gf[1]}`;
-        if (gf[2].risk) {
+        if (gf[2].risk || gf[2].riskWound) {
           const r6 = rand(6) + 1;
-          if (r6 === 1) { c.conditions[gf[2].risk] = true; msg += ` The d6 rolled 1: you take ${gf[2].risk}.`; } else msg += ` The d6 rolled ${r6}: no harm.`;
+          if (r6 !== 1) msg += ` The d6 rolled ${r6}: no harm.`;
+          else if (gf[2].risk) { c.conditions[gf[2].risk] = true; msg += ` The d6 rolled 1: you take ${gf[2].risk}.`; }
+          else if (gf[2].riskWound === "self") { const w = c.wounds.find((x) => !x.on); if (w) w.on = true; msg += " The d6 rolled 1: you mark a Wound. Roll its Injury."; }
+          else msg += " The d6 rolled 1: the one you hid marks a Wound.";
         }
+        if (gf[2].later) msg += " The Oracle notes a complication for later.";
         save(); rerender(); setStatus(msg); break;
       }
       case "cleargift": delete c.giftMarks[t.dataset.g]; save(); rerender(); break;
