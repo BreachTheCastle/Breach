@@ -80,15 +80,15 @@
   ];
   const WARRIOR_LEVELS = [
     "Fighting Styles (Weapon Mastery + 1 Style) · 1 Dark Gift",
-    "A Path",
+    "A second Advancement",
     "No Mercy · learn or Master a Style",
-    "An Improvement",
+    "A second Advancement",
     "Learn or Master a Style · a Dark Gift",
-    "A Path",
+    "A second Advancement",
     "A Class Feature · learn or Master a Style",
-    "An Improvement",
+    "A second Advancement",
     "Learn or Master a Style · a Dark Gift",
-    "Learn or Master a Style · a Path · Unbroken or Warlord"
+    "Learn or Master a Style · Unbroken or Warlord"
   ];
   const STYLE_LEVELS = [1, 3, 5, 7, 9, 10];
   const DIFFICULTIES = ["Simple", "Easy", "Average", "Hard", "Daunting", "Formidable"];
@@ -169,8 +169,7 @@
       wounds: [0, 1, 2, 3].map(() => ({ on: false, injury: "" })),
       conditions: {}, burdens: {}, otherBurden: "",
       position: { zone: "", engaged: "" },
-      gear: [{ name: "Longsword", note: "ᴅᴍɢ 2 · Force or Precision" }, { name: "Mail coat", note: "Defense 1" }, { name: "", note: "" }, { name: "", note: "" }],
-      styles: {}, noMercyUsed: false, feature7: "", capstone: "", improvements: ["", ""], paths: ["", "", ""],
+      styles: {}, noMercyUsed: false, feature7: "", capstone: "", paths: ["", "", "", ""],
       heritage: "", gifts: [], giftMarks: {}, heritageMarks: 0,
       talismans: [{ name: "", kindled: false }, { name: "", kindled: false }, { name: "", kindled: false }],
       drive: "", flaws: "", notes: ""
@@ -211,7 +210,6 @@
   function styleSlots(level) { return STYLE_LEVELS.filter((l) => level >= l).length; }
   function styleUsed(c) { return STYLES.reduce((n, [s]) => n + (c.styles[s] || 0), 0); }
   function giftSlots(level) { return 1 + (level >= 5 ? 1 : 0) + (level >= 9 ? 1 : 0); }
-  function pathSlots(level) { return (level >= 2 ? 1 : 0) + (level >= 6 ? 1 : 0) + (level >= 10 ? 1 : 0); }
 
   function autoSetbacks(c, approach) {
     const out = [];
@@ -272,6 +270,7 @@
 
   function drawSheet() {
     const c = ch();
+    const X = c ? window.BH2EX.sheetSections(c) : null;
     if (!c) {
       return drawCharBar() + `<div class="note">Make a Warrior to try the second edition. Only the Warrior is rebuilt so far. Characters you make here are kept apart from the characters on the current sheet, so nothing there changes.</div>
         <p style="margin-top:14px"><button class="btn" data-act="new">＋ New Warrior</button></p>`;
@@ -298,7 +297,6 @@
     }).join("");
     const conds = CONDITIONS.map((k) => `<label class="row" title="${esc(k.text)}">${cb(`conditions.${k.name}`, c.conditions[k.name], k.name)}<span>${k.name}</span><span class="sm grow">${esc(k.text)}</span></label>`).join("");
     const burdens = BURDENS.map(([n, cure]) => `<label class="row">${cb(`burdens.${n}`, c.burdens[n], n)}<span style="width:104px">${n}</span><span class="sm">${esc(cure)}</span></label>`).join("");
-    const gear = c.gear.map((g, i) => `<div class="row">${txt(`gear.${i}.name`, g.name, "item")}${txt(`gear.${i}.note`, g.note, "ᴅᴍɢ, Defense, notes")}</div>`).join("");
     const used = styleUsed(c), slots = styleSlots(lvl);
     const styles = STYLES.map(([n, l, m]) => {
       const r = c.styles[n] || 0;
@@ -318,13 +316,10 @@
     }).join("") : `<span class="sm">Pick a heritage to see its Dark Gifts.</span>`;
     const marks = [1, 2, 3].map((i) => `<button class="pip ${i <= c.heritageMarks ? "on" : ""}" style="border-radius:0" data-act="hmark" data-v="${i}" aria-label="Heritage mark ${i}"></button>`).join("");
     const talismans = c.talismans.map((t, i) => `<div class="row">${cb(`talismans.${i}.kindled`, t.kindled, "Kindled")}${txt(`talismans.${i}.name`, t.name, "Talisman")}</div>`).join("");
-    const pSlots = pathSlots(lvl);
-    const paths = c.paths.map((p, i) => `<div class="row" style="${i < pSlots ? "" : "opacity:.45"}"><span class="sm" style="width:58px">Lv ${[2, 6, 10][i]}</span>${txt(`paths.${i}`, p, i < pSlots ? "Path" : "unlocks at Level " + [2, 6, 10][i])}</div>`).join("");
     const f7 = lvl >= 7 ? `<div class="row"><span class="sm" style="width:58px">Lv 7</span><select data-f="feature7" class="grow"><option value="">Class Feature…</option>${FEATURES7.map(([n]) => `<option ${c.feature7 === n ? "selected" : ""}>${n}</option>`).join("")}</select></div>
       ${c.feature7 ? `<div class="sm">${md(FEATURES7.find((f) => f[0] === c.feature7)[1])}</div>` : ""}` : "";
     const cap = lvl >= 10 ? `<div class="row"><span class="sm" style="width:58px">Lv 10</span><select data-f="capstone" class="grow"><option value="">Capstone…</option>${CAPSTONES.map(([n]) => `<option ${c.capstone === n ? "selected" : ""}>${n}</option>`).join("")}</select></div>
       ${c.capstone ? `<div class="sm">${md(CAPSTONES.find((f) => f[0] === c.capstone)[1])}</div>` : ""}` : "";
-    const imps = [4, 8].map((l, i) => lvl >= l ? `<div class="row"><span class="sm" style="width:58px">Lv ${l}</span>${txt(`improvements.${i}`, c.improvements[i], "Improvement: +1 approach, 2 training ranks, a Path Advanced Move, or a personality word")}</div>` : "").join("");
 
     return drawCharBar() + `<div class="sheet">
       <div class="sheet-head">
@@ -337,7 +332,7 @@
             <div><div class="sm">Name</div>${txt("name", c.name, "Name", "sc")}</div>
             <div><div class="sm">Ancestry</div>${txt("ancestry", c.ancestry, "Ancestry")}</div>
             <div><div class="sm">Level</div><div style="font-size:19px;border-bottom:1px solid var(--rule)">${lvl}</div></div>
-            <div><div class="sm">Drive</div>${txt("drive", c.drive, "Drive")}</div>
+            <div><div class="sm">Drive</div><div style="font-size:17px;border-bottom:1px solid var(--rule);min-height:26px">${esc(c.drivePick || c.drive || "")}</div></div>
           </div>
           <div class="sm">An expert in arms. Key Approach: Force. A personality word that fits the roll adds a ${die("boost")} Boost die.</div>
         </div>
@@ -352,6 +347,7 @@
           <div class="box"><h2 class="hd">TRAINING <button class="btn small ghost" data-act="addtrain">＋ word</button></h2>${training}
             <div class="sm">Roll the higher of approach and rank in ${die("ability")}, then upgrade as many as the lower to ${die("proficiency")}. Afraid makes training 0. Suggested: Swordplay, Axes and Hammers, Spears, Archery, Brawling, Shields, Soldiering, Tactics, Intimidation.</div></div>
           ${drawRollBox(c)}
+          ${X.left}
         </div>
 
         <div class="col">
@@ -360,12 +356,13 @@
           <div class="box"><h2 class="hd">CONDITIONS</h2>${conds}
             <div class="sm">Anything that clears a Condition clears one: 2 ${sym("advantage")}, Recover, your Drive, Take a Breather, Make Camp. Taking one you have marks a Wound. None of them locks.</div></div>
           <div class="box"><h2 class="hd">BURDENS</h2><div class="sm">Only their own cure ends them.</div>${burdens}
-            <div class="row"><span class="sm" style="width:58px">Other</span>${txt("otherBurden", c.otherBurden, "Scarred, Hounded, Beholden…")}</div></div>
+            <div class="sc sm" style="margin-top:6px">Banes</div>${X.banes}
+            <div class="row"><span class="sm" style="width:58px">Other</span>${txt("otherBurden", c.otherBurden, "another Burden the Oracle gives you")}</div></div>
           <div class="box"><h2 class="hd">POSITION</h2>
             <div class="row"><span class="sm" style="width:70px">Zone</span>${txt("position.zone", c.position.zone, "the bridge, the riverbank…")}</div>
             <div class="row"><span class="sm" style="width:70px">Engaged</span>${txt("position.engaged", c.position.engaged, "who you're in melee with")}</div>
-            <div class="sm">Same zone #Step, next zone #Room, two away #Field. Update it when you move.</div></div>
-          <div class="box"><h2 class="hd">GEAR</h2>${gear}<div class="sm">Weapons and armor get their full rework later. Most weapons deal ᴅᴍɢ 1, heavy ones ᴅᴍɢ 2. Armor adds its Defense as ${die("setback")} to attacks on you.</div></div>
+            <div class="sm">Engaged is #Touch. Your zone is #Step and #Room, the next zone is #Field, farther is #Horizon. The <button class="linkish" data-act="tab" data-v="battle">Battle tab</button> shows everyone at once.</div></div>
+          ${X.mid}
         </div>
 
         <div class="col">
@@ -376,10 +373,11 @@
           <div class="box"><h2 class="hd">LEVELS</h2><div class="levels">${levels}</div>
             <div class="sm"><b>Level ${lvl}:</b> ${esc(WARRIOR_LEVELS[lvl - 1])}</div>
             ${lvl >= 3 ? `<div class="feature"><div class="row" style="justify-content:space-between"><span class="sc">Level 3 · No Mercy</span><label class="row sm">used this Scene ${cb("noMercyUsed", c.noMercyUsed, "No Mercy used")}</label></div><div class="sm">Once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene.</div></div>` : `<div class="sm">Level 3: No Mercy. Level 7: a Class Feature. Level 10: Unbroken or Warlord.</div>`}
-            ${f7}${cap}${imps}
+            ${f7}${cap}
             <div class="row" style="gap:6px"><span class="sm" style="margin-right:4px">Experience</span>${xp}<span class="grow"></span>${c.xp >= 5 && lvl < 10 ? '<button class="btn small" data-act="levelup">Level Up</button>' : ""}</div>
-            <div class="sm">Mark Experience from End the Session and the Train downtime. Five boxes fill a Level.</div></div>
-          <div class="box"><h2 class="hd">PATHS <small>${pSlots} of 3 from Levels</small></h2>${paths}</div>
+            <div class="sm">Mark Experience from End the Session and the Train downtime. Five boxes fill a Level. Each Level Up: choose 1 Advancement, add 1 training rank, and take your Level's Feature.</div></div>
+          ${X.right.replace(/^\s*/, "")}
+          ${X.paths}
           <div class="box"><h2 class="hd">DARK HERITAGE</h2>
             <select data-f="heritage" aria-label="Dark Heritage">${herOpts}</select>
             ${her ? `<div class="sm">You can ${esc(her.power)}.</div><div class="sm"><b>Urge:</b> ${esc(her.urge)}</div>` : ""}
@@ -387,9 +385,9 @@
             ${c.heritageMarks ? '<button class="btn small ghost" data-act="givein" style="align-self:flex-start">Give In: clear every mark</button>' : ""}
             <div class="hd" style="font-size:13px;border:0;padding:0;margin-top:4px">DARK GIFTS <small>${c.gifts.length} of ${gSlots}</small></div>${gifts}</div>
           <div class="box"><h2 class="hd">TALISMANS <small>up to 3 Kindled</small></h2>${talismans}</div>
-          <div class="box"><h2 class="hd">FLAWS AND NOTES</h2>
-            <textarea data-f="flaws" aria-label="Flaws" placeholder="Flaws">${esc(c.flaws)}</textarea>
-            <textarea data-f="notes" aria-label="Notes" placeholder="Notes, Talents, Bonds">${esc(c.notes)}</textarea></div>
+          <div class="box"><h2 class="hd">NOTES</h2>
+            ${c.flaws ? `<textarea data-f="flaws" aria-label="Flaws you typed earlier" placeholder="Flaws">${esc(c.flaws)}</textarea>` : ""}
+            <textarea data-f="notes" aria-label="Notes" placeholder="Notes">${esc(c.notes)}</textarea></div>
         </div>
       </div>
     </div>`;
@@ -474,6 +472,8 @@
     if (tab === "sheet") main.innerHTML = drawSheet();
     else if (tab === "roll") main.innerHTML = drawRoller();
     else if (tab === "rules") main.innerHTML = drawRules();
+    else if (tab === "battle") main.innerHTML = window.BH2EX.drawBattle();
+    else if (tab === "library") main.innerHTML = window.BH2EX.drawLibrary();
     else main.innerHTML = drawMoves();
     if (keepScroll) window.scrollTo(0, y);
   }
@@ -513,7 +513,7 @@
       case "level": c.level = n(t.dataset.v); save(); rerender(); break;
       case "xp": c.xp = c.xp === n(t.dataset.v) ? n(t.dataset.v) - 1 : n(t.dataset.v); save(); rerender(); break;
       case "levelup":
-        if (c.level < 10) { c.level++; c.xp = 0; save(); rerender(); setStatus(`Level ${c.level}: ${WARRIOR_LEVELS[c.level - 1]}. Also add 1 training rank or a new training word.`); }
+        if (c.level < 10) { c.level++; c.xp = 0; save(); rerender(); setStatus(`Level ${c.level}: ${WARRIOR_LEVELS[c.level - 1]}. Also choose an Advancement and add 1 training rank or a new training word.`); }
         break;
       case "hmark": { const v = n(t.dataset.v); c.heritageMarks = c.heritageMarks === v ? v - 1 : v; save(); rerender(); break; }
       case "givein": c.heritageMarks = 0; c.giftMarks = {}; rollState.callHeritage = false; save(); rerender(); break;
@@ -539,6 +539,7 @@
         history.unshift({ r, label: "Roller" }); history = history.slice(0, 12); rerender(); break;
       }
       case "freeclear": DIE_ORDER.forEach((k) => (freeDice[k] = 0)); history = []; rerender(); break;
+      case "tab": tab = t.dataset.v; store(TAB_KEY, tab); renderAll(false); window.scrollTo(0, 0); break;
       case "jump": {
         e.preventDefault();
         const el = document.querySelector(t.getAttribute("href"));
@@ -609,6 +610,8 @@
     }
   });
 
+  window.BH2E_H = { txt, cb, ch, save, rerender, chars: () => chars };
+  if (!["sheet", "roll", "battle", "rules", "moves", "library"].includes(tab)) tab = "sheet";
   renderAll(false);
   setStatus(ch() ? "Saved in this browser" : "Ready");
 })();
