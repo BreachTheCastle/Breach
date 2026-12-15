@@ -141,9 +141,8 @@ window.BH2E_BS = {
       "Consumed": "When you would take a course of action that pulls you away from vengeance against your archenemy, take 1 Condition."
     }
   },
-  strugRewards: {
-    "Achieve a Breakthrough.": "Achieve a Breakthrough. UNFINISHED: this filled a Path's Practice and Advances, which the new rules don't have. It needs a new effect before play."
-  },
+  // Struggle rewards taken out of the second edition (kept on the Archive page).
+  strugRemove: ["Achieve a Breakthrough."],
   struggleRules: {
     reveal: "**Reveal Your Struggle.** When you Make Camp while you carry an Injury, or when you Level Up, you may confess a new, terrible truth about your #Player's Struggle. If you do, reveal a new Struggle or add a new detail to an already revealed one. If you made it at camp, clear 1 Wound and its Injury."
   }

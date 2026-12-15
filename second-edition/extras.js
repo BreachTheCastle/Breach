@@ -13,7 +13,7 @@
     const lay = (list, over) => (list || []).forEach((it) => { const o = over[it.name]; if (o) (it.moves || []).forEach((m) => { if (o[m.name]) m.text = o[m.name]; }); });
     lay(ref.bonds, BS.bonds || {});
     lay(ref.struggles, BS.struggles || {});
-    if (ref.strug && ref.strug.opts) ref.strug.opts.forEach((o) => { const k = Object.keys(BS.strugRewards || {}).find((x) => o[0].startsWith(x)); if (k) o[0] = BS.strugRewards[k]; });
+    if (ref.strug && ref.strug.opts) ref.strug.opts = ref.strug.opts.filter((o) => !(BS.strugRemove || []).some((x) => o[0].startsWith(x)));
     if (ref.struggleRules) Object.assign(ref.struggleRules, BS.struggleRules || {});
   })(window.BH2E_BS);
   const M = window.BHMD;
