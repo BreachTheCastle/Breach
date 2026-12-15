@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brightheart · Second edition preview</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <span class="brand">BRIGHTHEART</span><span class="ed">Second edition preview</span>
+    <span class="save-status sm" id="status" role="status"></span>
+    <nav class="top-links"><a href="../">Current sheet (v1.86)</a><a href="../archive/">Archive</a></nav>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="sheet" aria-selected="true">Sheet</button>
+    <button role="tab" data-tab="roll" aria-selected="false">Roll</button>
+    <button role="tab" data-tab="rules" aria-selected="false">Rules</button>
+    <button role="tab" data-tab="moves" aria-selected="false">Moves</button>
+  </nav>
+</header>
+<div class="banner">A preview of the new rules: narrative dice, approaches, Wounds and Injuries, Conditions and Burdens, Dark Heritage, Levels 1 to 10. Only the Warrior is rebuilt so far. The current sheet and its characters are unchanged.</div>
+<main id="main"></main>
+<script src="md.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
