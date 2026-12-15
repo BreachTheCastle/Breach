@@ -310,18 +310,18 @@
             <div><div class="sm">Level</div><div style="font-size:19px;border-bottom:1px solid var(--rule)">${lvl}</div></div>
             <div><div class="sm">Drive</div><div style="font-size:17px;border-bottom:1px solid var(--rule);min-height:26px">${esc(c.drivePick || c.drive || "")}</div></div>
           </div>
-          <div class="sm">An expert in arms. Key Approach: Force. A personality word that fits the roll adds a ${die("boost")} Boost die.</div>
+          <div class="sm">An expert in arms. Key Stat: Force. A personality word that fits the roll adds a ${die("boost")} Boost die.</div>
         </div>
       </div>
 
       <div class="cols">
         <div class="col">
-          <div class="box"><h2 class="hd">APPROACHES <small>3, 2, 2, 2, 1, 1 at the start</small></h2>${approaches}
+          <div class="box"><h2 class="hd">STATS <small>Key Stat 3, then 2, 2, 2, 1, 1</small></h2>${approaches}
             <div class="sm">Each point is one ${die("ability")} Ability die.</div></div>
           <div class="box"><h2 class="hd">PERSONALITY</h2><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${personality}</div>
             <div class="sm">One that fits adds 1 ${die("boost")} Boost. Ashamed shuts this off.</div></div>
           <div class="box"><h2 class="hd">TRAINING <button class="btn small ghost" data-act="addtrain">＋ word</button></h2>${training}
-            <div class="sm">Roll the higher of approach and rank in ${die("ability")}, then upgrade as many as the lower to ${die("proficiency")}. Afraid makes training 0. Suggested: Swordplay, Axes and Hammers, Spears, Archery, Brawling, Shields, Soldiering, Tactics, Intimidation.</div></div>
+            <div class="sm">Roll the higher of Stat and rank in ${die("ability")}, then upgrade as many as the lower to ${die("proficiency")}. Afraid makes training 0. Suggested: Swordplay, Axes and Hammers, Spears, Archery, Brawling, Shields, Soldiering, Tactics, Intimidation.</div></div>
           ${drawRollBox(c)}
           ${X.left}
         </div>
@@ -370,7 +370,7 @@
     const dOpts = DIFFICULTIES.map((d, i) => `<option value="${i}" ${rollState.diff === i ? "selected" : ""}>${d} (${i})</option>`).join("");
     const counter = (key, label) => `<span class="row" style="gap:4px"><button class="btn small ghost" data-act="rs" data-k="${key}" data-d="-1" aria-label="Fewer ${label}">−</button><span style="min-width:16px;text-align:center">${rollState[key]}</span><button class="btn small ghost" data-act="rs" data-k="${key}" data-d="1" aria-label="More ${label}">＋</button></span>`;
     return `<div class="box"><h2 class="hd">ROLL</h2>
-      <div class="row" style="flex-wrap:wrap"><select data-r="approach" aria-label="Approach">${aOpts}</select><select data-r="training" aria-label="Training word">${tOpts}</select>
+      <div class="row" style="flex-wrap:wrap"><select data-r="approach" aria-label="Stat">${aOpts}</select><select data-r="training" aria-label="Training word">${tOpts}</select>
       <select data-r="diff" aria-label="Difficulty">${dOpts}</select></div>
       <label class="row sm"><input type="checkbox" class="cb" data-r="fits" ${rollState.fits ? "checked" : ""} ${c.conditions.Ashamed ? "disabled" : ""}> a personality word fits${c.conditions.Ashamed ? " (Ashamed)" : ""}</label>
       <div class="row sm" style="flex-wrap:wrap;gap:6px 14px">

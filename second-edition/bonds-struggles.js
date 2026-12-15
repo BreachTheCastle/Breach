@@ -35,7 +35,7 @@ window.BH2E_BS = {
     },
     "Rivals": {
       "Always a Competition": "When you start each session, neither of you **has the Upper Hand**. When you **End the Session**, whoever has the Upper Hand marks 1 Experience. Between the two of you, only one can have the Upper Hand at a time.\n\nWhen you **pull off an impressive feat or dangerous trick**, ask your rival if they agree. If they do, gain the Upper Hand. If they don't, either add 1 {boost} die to your next roll or erase 1 Depth with them to gain the Upper Hand anyways (your call).",
-      "I Can Do That": "When you Aid your rival by copying their actions, instead of giving them a {boost} die you may roll the same approach at the same time. If you have more Successes left over, they can use your result instead and you have the Upper Hand.",
+      "I Can Do That": "When you Aid your rival by copying their actions, instead of giving them a {boost} die you may roll the same Stat at the same time. If you have more Successes left over, they can use your result instead and you have the Upper Hand.",
       "Try to Keep Up": "When you **gain the Upper Hand**, you may taunt your rival to clear a Condition. If you do, they add 1 {boost} die to their next roll."
     },
     "Romantic Partners": {
@@ -131,7 +131,7 @@ window.BH2E_BS = {
     },
     "Renowned": {
       "Rumors & Legends": "Your Fame starts at 1. At the start of each session, tell the group a story that someone in the world (any #Nonplayer) heard about you. If your Fame is 2 or more, the Oracle may then add a twist or complication someone else heard. When you End the Session, if you lived up to the story (Oracle's final say), gain 1 Fame (max 3). Otherwise, lose 1 Fame (min -1) and take 1 Condition.",
-      "Larger Than Life": "When you interact with the public, or try to live up to this session's story, you can roll your Fame in place of an approach (at Fame 0 or less, roll 1 {ability} die and add 1 {setback} die). If you do and don't get a clean success, you also lose 1 Fame."
+      "Larger Than Life": "When you interact with the public, or try to live up to this session's story, you can roll your Fame in place of a Stat (at Fame 0 or less, roll 1 {ability} die and add 1 {setback} die). If you do and don't get a clean success, you also lose 1 Fame."
     },
     "Secret Identity": {
       "Unmasked": "When your real identity is revealed to someone new, the Oracle may have the wrong people get news of you or move a danger a step closer (Oracle’s call)."

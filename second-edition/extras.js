@@ -23,7 +23,7 @@
   const store = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage full or blocked */ } };
   const md = (s) => M.inline(esc(s || ""));
   const rd = (s, shift) => M.render(s || "", { shift: shift == null ? 2 : shift, symbols: false });
-  const OLD = /❮|\bHope\b|\bStress\b|\bHP\b|Debilit|\bFear\b|\b(?:AGI|STR|FIN|INS|KNO|PRE|VIG)\b|Afflict|\bKnacks?\b|\bTiers?\b|\bPractice\b|\bGrowth\b|ᴀᴅᴠ|ᴅɪꜱ|\+Key\b|Key Stat/;
+  const OLD = /❮|\bHope\b|\bStress\b|\bHP\b|Debilit|\bFear\b|\b(?:AGI|STR|FIN|INS|KNO|PRE|VIG)\b|Afflict|\bKnacks?\b|\bTiers?\b|\bPractice\b|\bGrowth\b|ᴀᴅᴠ|ᴅɪꜱ|\+Key\b/;
   const badge = (s) => OLD.test(s || "") ? '<span class="badge old" title="This text still uses v1.86 words. Read it with the guide at the top of the Library.">v1.86 wording</span>' : "";
   const byName = (arr, n) => (arr || []).find((x) => x.name === n);
   const domains = Array.isArray(R.domains) ? R.domains : [];
@@ -31,9 +31,9 @@
 
   // ------------------------------------------------------------ character data restored to the sheet
   const ADV = [
-    { from: 1, opts: [["+1 to any approach (max 4)", 2, "appr"], ["Gain a Path (and its Starting Move)", 2, "path"], ["Reveal a Struggle", 1], ["Gain a Domain Card", 3, "domain"], ["Change your Class", 0]] },
-    { from: 5, opts: [["+1 to any approach (max 4)", 1, "appr"], ["Gain a Path (and its Starting Move)", 1, "path"], ["Obtain a magic item (Fine or lower, or one made with your Oracle)", 0], ["Add 2 training ranks", 2, "train"], ["Gain a Domain Card", 2, "domain"], ["Gain a Talent", 1, "talent"]] },
-    { from: 10, opts: [["+1 to your Key Approach (max 5)", 1, "appr"], ["Gain a Path (and its Starting Move)", 1, "path"], ["Obtain an Artifact (one available, or made with your Oracle)", 1], ["Add 2 training ranks", 2, "train"], ["Gain a Domain Card", 2, "domain"], ["Gain a Talent", 1, "talent"]] }
+    { from: 1, opts: [["+1 to any Stat (max 4)", 2, "appr"], ["Gain a Path (and its Starting Move)", 2, "path"], ["Reveal a Struggle", 1], ["Gain a Domain Card", 3, "domain"], ["Change your Class", 0]] },
+    { from: 5, opts: [["+1 to any Stat (max 4)", 1, "appr"], ["Gain a Path (and its Starting Move)", 1, "path"], ["Obtain a magic item (Fine or lower, or one made with your Oracle)", 0], ["Add 2 training ranks", 2, "train"], ["Gain a Domain Card", 2, "domain"], ["Gain a Talent", 1, "talent"]] },
+    { from: 10, opts: [["+1 to your Key Stat (max 5)", 1, "appr"], ["Gain a Path (and its Starting Move)", 1, "path"], ["Obtain an Artifact (one available, or made with your Oracle)", 1], ["Add 2 training ranks", 2, "train"], ["Gain a Domain Card", 2, "domain"], ["Gain a Talent", 1, "talent"]] }
   ];
   const BANES = [
     ["Scarred", "a lost eye, hand, arm, leg, ear, voice or face, each with its own Setback", "a prosthetic or master healer removes the Setback; ᴍᴀɢ 4 magic regrows it"],
@@ -187,7 +187,7 @@
       right: `
         <div class="box"><h2 class="hd">ADVANCEMENTS <small>${advUsed} picked · Level ${lvl}</small></h2>
           <div class="sm">Each time you Level Up, choose one Advancement, as well as your Warrior Level's Feature.</div>${advHtml}
-          <div class="sm">Change your Class keeps your Level, approaches and everything else.</div></div>
+          <div class="sm">Change your Class keeps your Level, Stats and everything else.</div></div>
         <div class="box"><h2 class="hd">TALENTS</h2>${tal || '<div class="sm">No Talents yet.</div>'}
           ${addRow("talents", `<select id="pick-talents" class="grow" aria-label="Talent">${groupedOpts(ref.talents || [], "cat", "Choose a Talent…")}</select>`)}
           <div class="sm">Talents are kept exactly as they are for now. Their Hope, Stress and Knack costs still need a decision.</div></div>
@@ -264,7 +264,7 @@
   const ADAPT = {
     "2) Choose Your Origins": "Knacks are now training words. Your Community and Background become your first training words (rank 1), and personality words come from the Characteristic and Phrase lists.",
     "3) Read Your Starting Move": "Your Starting Move is now your class's core Move, which grows by Rank as you level (the Warrior's is Fighting Styles).",
-    "4) Assign Stats": "Stats are now the six approaches. Put 3, 2, 2, 2, 1 and 1 in Force, Willpower, Influence, Reason, Precision and Subterfuge.",
+    "4) Assign Stats": "Your six Stats are Force, Willpower, Influence, Reason, Precision and Subterfuge. Your class's Key Stat starts at 3; put 2, 2, 2, 1 and 1 in the others.",
     "5) Choose Talents, a Drive, and Flaws": "Unchanged. Talents are kept as they are for now.",
     "6) Choose Gear": "Unchanged. Weapon and armor numbers wait for their rework; the Oracle converts them to Wounds and Setback dice. Trinkets become Talismans you attune to.",
     "9) Relationships, Group, and Bonds": "Unchanged."
