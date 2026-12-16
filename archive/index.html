@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<title>Brightheart · Rules Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;800&display=swap">
+<link rel="stylesheet" href="../second-edition/style.css">
+<style>
+  .arch h2 { margin-top: 0 }
+  .arch-replaced { color: var(--muted, #b9ab95) }
+  .arch-src { border-top: 1px solid rgba(205,191,166,.25); padding: .35rem 0 }
+  .arch-src > summary { cursor: pointer; font-weight: 700 }
+  .arch-src[open] > summary { margin-bottom: .4rem }
+  #arch-toc { display: flex; flex-wrap: wrap; gap: .35rem .8rem; margin: .6rem 0 0 }
+  #arch-toc a { color: inherit }
+  .arch-main { max-width: 980px; margin: 0 auto; padding: 18px }
+  .arch-main .box { margin-bottom: 16px }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <span class="brand">BRIGHTHEART</span><span class="ed">Rules Archive</span>
+    <nav class="top-links"><a href="../">Current sheet (v1.86)</a><a href="../second-edition/">Second edition preview</a></nav>
+  </div>
+</header>
+<main id="main" class="arch-main">
+  <section class="box">
+    <h1>Rules Archive</h1>
+    <p>Nothing was deleted. Every rule the second edition takes out of play is kept here word for word, read from a frozen copy of the v<span id="arch-ver">1.86</span> rules file (<code>archive/rules-v1.86.js</code>). Any of it can be brought back.</p>
+    <nav id="arch-toc" aria-label="Archive sections"></nav>
+  </section>
+  <div id="arch-body"></div>
+</main>
+<script src="../second-edition/md.js"></script>
+<script src="rules-v1.86.js"></script>
+<script src="cut-2e.js"></script>
+<script src="archive.js"></script>
+</body>
+</html>
