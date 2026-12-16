@@ -35,18 +35,12 @@
     { from: 5, opts: [["+1 to any Stat (max 4)", 1, "appr"], ["Gain a Path (and its Starting Move)", 1, "path"], ["Obtain a magic item (Fine or lower, or one made with your Oracle)", 0], ["Add 2 training ranks", 2, "train"], ["Gain a Domain Card", 2, "domain"], ["Gain a Talent", 1, "talent"]] },
     { from: 10, opts: [["+1 to your Key Stat (max 5)", 1, "appr"], ["Gain a Path (and its Starting Move)", 1, "path"], ["Obtain an Artifact (one available, or made with your Oracle)", 1], ["Add 2 training ranks", 2, "train"], ["Gain a Domain Card", 2, "domain"], ["Gain a Talent", 1, "talent"]] }
   ];
-  const BANES = [
-    ["Scarred", "a lost eye, hand, arm, leg, ear, voice or face, each with its own Setback", "a prosthetic or master healer removes the Setback; ᴍᴀɢ 4 magic regrows it"],
-    ["Hounded", "something followed you; once per Session the Oracle makes a Move against you for free", "end that thing: kill it, outrun it, pay it, lay it to rest"],
-    ["Beholden", "you owe one task; until it's done, Advantage can't clear your Conditions", "finish the task"]
-  ];
-
   function ensure(c) {
     if (!c || c._x) return c;
     const d = {
       adv: {}, talents: [], drivePick: "", quirks: [], origins: { community: "", background: "" }, pronouns: "", look: "",
       relationships: [{ name: "", text: "", depth: 0 }], bonds: [], struggle: { name: "", details: "", reward: "" }, domainCards: [],
-      inv: { primary: "", secondary: "", armor: "", carrier: "", coin: 0, pack: [] }, trackers: [], banes: {}
+      inv: { primary: "", secondary: "", armor: "", carrier: "", coin: 0, pack: [] }, trackers: []
     };
     for (const k in d) if (c[k] == null) c[k] = d[k];
     if (Array.isArray(c.paths) && c.paths.length < 4) while (c.paths.length < 4) c.paths.push("");
@@ -154,12 +148,10 @@
     const trk = c.trackers.map((t, i) => `<div class="row">${h.txt(`trackers.${i}.name`, t.name, "ammo, favors, a curse…")}
       <span class="pips">${Array.from({ length: Math.min(12, +t.max || 4) }, (_, b) => `<button class="pip sq ${b < t.val ? "on" : ""}" data-x="trk" data-i="${i}" data-v="${b + 1}" aria-label="${esc(t.name || "tracker")} ${b + 1}"></button>`).join("")}</span>
       <input class="line-in num" type="number" min="1" max="12" data-f="trackers.${i}.max" value="${esc(t.max || 4)}" aria-label="Boxes">${delBtn("trackers", i)}</div>`).join("");
-    const banes = BANES.map(([n, what, cure]) => `<label class="row">${h.cb(`banes.${n}`, c.banes[n], n)}<span style="width:90px">${n}</span><span class="sm grow">${esc(what)}. <i>Cure:</i> ${esc(cure)}</span></label>`).join("");
 
     return {
       paths: `<div class="box"><h2 class="hd">PATHS <small>${c.paths.filter(Boolean).length} of 4 · ${pathsOwned} from Advancements and Struggle</small></h2>${paths}
         <div class="sm">Gain Paths from Advancements and the Broaden Your Training Struggle reward. The limit is 4. Path Moves still use v1.86 wording; read them with the Library guide.</div></div>`,
-      banes,
       left: `
         <div class="box"><h2 class="hd">ORIGINS AND LOOK</h2>
           <div class="row"><span class="sm" style="width:96px">Community</span>${h.txt("origins.community", c.origins.community, "who raised you")}</div>
@@ -180,7 +172,7 @@
           <div class="row"><span class="sm" style="width:84px">Coin</span><input class="line-in num" type="number" min="0" data-f="inv.coin" value="${esc(inv.coin)}" aria-label="Coin"></div>
           <div class="sc sm">Pack <button class="btn small ghost" data-x="addpack">＋ item</button></div>${pack}
           ${addRow("inv.pack", itemSelect("_pick", "", (x) => x.type !== "Artifact", "Add an item from the Items list…").replace('data-f="_pick"', 'id="pick-item"'), "＋ Add")}
-          <div class="sm">Weapon and armor numbers are still v1.86 (dice of ᴅᴍɢ, Uses) until weapons get their rework. Until then, the Oracle turns them into Wounds: a light weapon ᴅᴍɢ 1, a heavy one ᴅᴍɢ 2, and armor's Defense as Setback dice.</div></div>
+          <div class="sm">Weapon numbers are still v1.86 until weapons get their rework. Until then, ᴅᴍɢ is flat: a light weapon ᴅᴍɢ 1, a heavy one ᴅᴍɢ 2. Put your armor's Uses and tags in the Armor box.</div></div>
         <div class="box"><h2 class="hd">DOMAIN CARDS <small>${c.domainCards.length} · ${cardsAllowed} from Advancements</small></h2>${dcards || '<div class="sm">The Warrior can\'t Cast, but the Gain a Domain Card Advancement gives Ability cards from any Domain.</div>'}
           <div class="row">${domSel}</div><div class="row">${cardSel}<button class="btn small" data-x="addcard">＋ Add</button></div>
           <div class="sm">Cards that cost Stress still say so; read Stress as taking 1 Condition until the Domains get their rework.</div></div>`,
@@ -264,9 +256,9 @@
   const ADAPT = {
     "2) Choose Your Origins": "Knacks are now training words. Your Community and Background become your first training words (rank 1), and personality words come from the Characteristic and Phrase lists.",
     "3) Read Your Starting Move": "Your Starting Move is now your class's core Move, which grows by Rank as you level (the Warrior's is Fighting Styles).",
-    "4) Assign Stats": "Your six Stats are Force, Willpower, Influence, Reason, Precision and Subterfuge. Your class's Key Stat starts at 3; put 2, 2, 2, 1 and 1 in the others.",
+    "4) Assign Stats": "Your six Stats are Brawn, Agility, Intellect, Cunning, Willpower and Presence. Your class's Key Stat starts at 3; put 2, 2, 2, 1 and 1 in the others.",
     "5) Choose Talents, a Drive, and Flaws": "Unchanged. Talents are kept as they are for now.",
-    "6) Choose Gear": "Unchanged. Weapon and armor numbers wait for their rework; the Oracle converts them to Wounds and Setback dice. Trinkets become Talismans you attune to.",
+    "6) Choose Gear": "Unchanged. Weapon numbers wait for their rework; until then ᴅᴍɢ is flat, and armor gets Uses and tags that stop ᴅᴍɢ. Trinkets become Talismans you attune to.",
     "9) Relationships, Group, and Bonds": "Unchanged."
   };
   function reading() {
@@ -318,7 +310,7 @@
       list = filt(list, ["name", "details", "cat"]);
       const shown = list.slice(0, 120);
       return `<div class="row" style="margin-bottom:10px">${sel}<span class="sm">${list.length} items${list.length > shown.length ? ", showing the first " + shown.length + ". Search to narrow." : ""}</span></div>
-        <div class="note sm">Weapon ᴅᴍɢ dice, Uses and Stats are v1.86 numbers until weapons get their rework. The Oracle reads a light weapon as ᴅᴍɢ 1, a heavy one as ᴅᴍɢ 2, and armor as Defense.</div>
+        <div class="note sm">Weapon ᴅᴍɢ dice, Uses and Stats are v1.86 numbers until weapons get their rework. The Oracle reads a light weapon as ᴅᴍɢ 1 and a heavy one as ᴅᴍɢ 2. Armor stops 1 ᴅᴍɢ per Use when its tag matches the attack.</div>
         <div class="cards">${shown.map((i) => card(esc(i.name), `${esc(i.type)} · ${esc(i.cat || "")}${i.cost ? " · " + esc(i.cost) + " Coins" : ""}`, `<div class="sm">${md(i.details || "")}</div>`, "")).join("")}</div>`;
     }],
     ["talents", "Talents", () => `<div class="note sm">Talents are kept exactly as they are until you decide how their Hope, Stress and Knack costs change.</div><div class="cards">${filt(ref.talents || [], ["name", "rules", "cat"]).map((t) => card(esc(t.name), esc(t.cat), rd(t.rules, 3) + `<div class="sm">${esc((t.fits || "").replace(/^Fits:\s*/, "Fits: "))}</div>`, t.rules)).join("")}</div>`],
@@ -335,7 +327,6 @@
       return rd(g.intro || "", 3) + rd(g.types || "", 3) + steps + `<h3>Group types and Specialties</h3>` + groups;
     }],
     ["artifacts", "Artifacts", () => `<div class="cards">${(ref.artifacts || []).map((a) => card(esc(a.name), a.track ? esc(a.track) + " " + "▢".repeat(a.boxes || 0) : "", rd(a.desc, 3) + (a.moves || []).map((m) => `<h4>${esc(m.name || "")}</h4>${rd(m.text || "", 4)}`).join(""), a.desc + (a.moves || []).map((m) => m.text || "").join(""))).join("")}</div>`],
-    ["burdens", "Burdens and Banes", () => `<div class="note sm">Burdens need their own cure. Rattled became the Afraid and Ashamed Conditions; the rest are below in their v1.86 words, and the sheet shows their second-edition cures.</div><div class="cards">${(ref.burdens || []).map((b) => card(esc(b.name), esc(b.kind + " · " + b.group), `<div class="sm"><b>When:</b> ${md(b.when)}</div><div class="sm"><b>Effect:</b> ${md(b.effect)}</div><div class="sm"><b>Clear:</b> ${md(b.clear)}</div>`, b.when + b.effect + b.clear)).join("")}</div>`],
     ["tags", "Tags", () => `<div class="cards">${filt(ref.tags || [], ["name", "text", "cat"]).map((t) => card("#" + esc(t.name), esc(t.cat || t.kind || ""), rd(t.text, 3), t.text)).join("")}</div>`],
     ["wild", "Wild Magic tables", () => {
       const w = ref.wild || {};
@@ -347,9 +338,9 @@
       return (ref.variants || []).map((v) => card(esc(v.name), gone.includes(v.name) ? "Archived with Hope and Fear" : "", rd(v.body, 3), v.body)).join("");
     }],
     ["pages", "Reference pages", () => {
-      const keep = ["Introduction", "Game Terms", "Items", "Armor", "Weapons", "Magic Items & Artifacts", "PvP", "Magnitude", "#Nonplayers", "Burdens & Banes"];
+      const keep = ["Introduction", "Game Terms", "Items", "Armor", "Weapons", "Magic Items & Artifacts", "PvP", "Magnitude", "#Nonplayers"];
       return (ref.pages || []).filter((p) => keep.includes(p.title)).map((p) => `<details class="mini"><summary><b>${esc(p.title)}</b> ${badge(p.text)}</summary>${rd(p.text, 2)}</details>`).join("") +
-        `<div class="sm">Hope & Fear, Knacks, Ranges, Afflictions, Menace, Initiative and Quests are on the <a href="../archive/">Archive</a>.</div>`;
+        `<div class="sm">Hope & Fear, Knacks, Ranges, Afflictions, Menace, Initiative, Quests, and Burdens & Banes are on the <a href="../archive/">Archive</a>.</div>`;
     }]
   ];
 

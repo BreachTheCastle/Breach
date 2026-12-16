@@ -6,12 +6,12 @@ window.BH2E_BS = {
   bonds: {
     "Bitter Allies": {
       "Sabotage": "When you indirectly work against your bondmate, you may add a complication to their Move or add 1 {setback} die to one of their rolls. If you do, clear **1 Condition**.",
-      "Lay Into Them": "After you argue with your bondmate, roll Influence against Average and add 1 {boost} die for each Yes:\n\n- Did you put most of the blame on them?\n- Did you insult their Conflict?\n- Do you feel you won?\n- Are you Making Camp?\n\n@success Clear **2 Conditions**, or **1 Condition** and gain **1 Depth** with them.\n@threat Clear **1 Condition**.\n@failure They take **1 Condition** or lose **1 Depth** with you, their choice.",
+      "Lay Into Them": "After you argue with your bondmate, roll Presence against Average and add 1 {boost} die for each Yes:\n\n- Did you put most of the blame on them?\n- Did you insult their Conflict?\n- Do you feel you won?\n- Are you Making Camp?\n\n@success Clear **2 Conditions**, or **1 Condition** and gain **1 Depth** with them.\n@threat Clear **1 Condition**.\n@failure They take **1 Condition** or lose **1 Depth** with you, their choice.",
       "I Can't Be the Only One": "When you **Sense Motive**, you may also ask: “How do you feel about my bondmate?” If they dislike your bondmate more than you, clear **1 Condition**.",
       "The Lesser Evil": "When you put your disdain aside to work toward a common goal, spend **1 Depth** with your bondmate. Until the Scene ends, your rolls toward that goal count one step better: a failure becomes a success with Threat left over, and a success with Threat left over becomes a clean success."
     },
     "Business Partners": {
-      "Open for Business": "You jointly own a venture. Name it above. When you spend 2 Downtime to tend it, roll Influence against Average and add 1 {boost} die for each Business Partners Move you have.\n\n@success Choose 2.\n@threat Choose 1.\n@failure The Oracle adds a complication.\n\n- You each add 1 {boost} die to your next roll.\n- You both mark **1 Experience**.\n- Learn a lead, rumor, or buyer.\n- Gain **25 Coins**.",
+      "Open for Business": "You jointly own a venture. Name it above. When you spend 2 Downtime to tend it, roll Presence against Average and add 1 {boost} die for each Business Partners Move you have.\n\n@success Choose 2.\n@threat Choose 1.\n@failure The Oracle adds a complication.\n\n- You each add 1 {boost} die to your next roll.\n- You both mark **1 Experience**.\n- Learn a lead, rumor, or buyer.\n- Gain **25 Coins**.",
       "Hostile Takeover": "When a rival, creditor, or authority threatens your venture, you may both take **1 Condition** and call in everything. The Oracle says what you save, and what it costs. Once used, you cannot use this again until you **Level Up**.",
       "Read the Market": "At any time, you may ask the Oracle, “What is the best way to make money here?” They answer honestly. If you act on it together, you each add 1 {boost} die to your next roll and the venture grows."
     },
@@ -40,7 +40,7 @@ window.BH2E_BS = {
     },
     "Romantic Partners": {
       "Always on My Mind": "Once per session each, you can **wonder dreamily about your lover** to gain the benefit of an **Aid Another** from them at no cost: 1 {boost} die on a roll, or doing it more effectively.",
-      "Let Me Tell You All About Them": "When you **wax poetically about your lover to a #Nonplayer**, you can **Pull Strings** rolling your Depth with your lover in place of Influence."
+      "Let Me Tell You All About Them": "When you **wax poetically about your lover to a #Nonplayer**, you can **Pull Strings** rolling your Depth with your lover in place of Presence."
     },
     "Siblings": {
       "Look Out For Each Other": "When **your sibling is about to take 1 Condition or a Wound**, if it makes sense in the fiction, you can take the Condition or the Wound instead.",
@@ -104,10 +104,10 @@ window.BH2E_BS = {
     },
     "Hunted": {
       "Catch Me If You Can": "When you would take 1 Condition, you may instead mark Heat. How do you leave evidence of your presence behind? When you Enjoy Downtime, you may pay 100 Coins to erase your Heat.",
-      "Reckoning": "When you reach 3 Heat, or Make Camp with 1 or more Heat, roll Subterfuge against 1 {difficulty} die for each Heat, then erase your Heat.\n\n@success Hunters get distressingly close to finding you, but you slip away; mark 1 Experience.\n@threat Hunters arrive, but you have a chance to act before they spot you.\n@failure Hunters arrive in force here and now."
+      "Reckoning": "When you reach 3 Heat, or Make Camp with 1 or more Heat, roll Cunning against 1 {difficulty} die for each Heat, then erase your Heat.\n\n@success Hunters get distressingly close to finding you, but you slip away; mark 1 Experience.\n@threat Hunters arrive, but you have a chance to act before they spot you.\n@failure Hunters arrive in force here and now."
     },
     "Indebted": {
-      "Collectors": "After you Enjoy Downtime, agents of your creditor approach; roll Influence against 1 {difficulty} die for each Debt.\n\n@success They only want to remind you of your dues; mark 1 Experience.\n@threat They want a small favor or item; take 1 Condition if you refuse them.\n@failure They want something big, and are prepared to force your hand."
+      "Collectors": "After you Enjoy Downtime, agents of your creditor approach; roll Presence against 1 {difficulty} die for each Debt.\n\n@success They only want to remind you of your dues; mark 1 Experience.\n@threat They want a small favor or item; take 1 Condition if you refuse them.\n@failure They want something big, and are prepared to force your hand."
     },
     "Innocent": {
       "Impressionable": "Once per scene, when you reject the words of a #Player or #Nonplayer, take 1 Condition."

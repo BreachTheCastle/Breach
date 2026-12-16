@@ -10,40 +10,58 @@
   const TAB_KEY = "bh-2e-tab";
 
   // ------------------------------------------------------------ game data
-  const APPROACHES = ["Force", "Precision", "Willpower", "Subterfuge", "Reason", "Influence"];
+  const APPROACHES = ["Brawn", "Agility", "Intellect", "Cunning", "Willpower", "Presence"];
   const APPROACH_USE = {
-    Force: "strength, violence or sheer effort",
-    Precision: "aim, sneak, careful work",
-    Willpower: "endure, resist, dig deep",
-    Subterfuge: "lie, cheat, ambush, play dirty",
-    Reason: "think, recall, plan, notice",
-    Influence: "persuade, charm, command"
+    Brawn: "strength and toughness: fight up close, lift, break, endure",
+    Agility: "reflexes and a steady hand: shoot, dodge, climb, ride",
+    Intellect: "think it through: lore, reasoning, tending wounds",
+    Cunning: "street smarts: improvise, lie, read people, spot traps",
+    Willpower: "grit and focus: endure, resist fear, magic or threats",
+    Presence: "charm, lead, bargain, command a room"
   };
+  // Old saved characters used the first preview's Stat names.
+  const OLD_STATS = { Force: "Brawn", Precision: "Agility", Reason: "Intellect", Subterfuge: "Cunning", Influence: "Presence" };
   const CONDITIONS = [
-    { name: "Angry", text: "+1 Setback to Reason, Precision and Subterfuge" },
-    { name: "Exhausted", text: "+1 Setback to Force, Willpower and Influence" },
-    { name: "Ashamed", text: "no Boost from personality" },
-    { name: "Afraid", text: "training counts as 0" },
-    { name: "Torn", text: "+1 Setback to every roll" }
+    { name: "Angry", text: "+1 Setback to Intellect, Agility and Cunning", clears: true },
+    { name: "Exhausted", text: "+1 Setback to Brawn, Willpower and Presence", clears: true },
+    { name: "Ashamed", text: "no Boost from personality", clears: true },
+    { name: "Torn", text: "+1 Setback to every roll", clears: true },
+    { name: "Prone", text: "melee at you +1 Boost, ranged from #Field +1 Setback. Ends: stand up (Maneuver)" },
+    { name: "Pinned", text: "can't move, only try to get free. Ends: Brawn or Agility vs Hard, or freed" },
+    { name: "Hidden", text: "attacks at you +1 Setback, first attack from hiding +1 Boost. Ends: attack or show yourself" },
+    { name: "Unprepared", text: "+1 Setback where you lack the gear. Ends: get the gear or leave" },
+    { name: "Encumbered", text: "Move only reaches #Step, no Sneak Past. Ends: drop the load" },
+    { name: "Helpless", text: "any Wound kills you. Ends: clear a Wound, or the Scene ends" }
   ];
-  const INJURIES = [
-    { name: "Gashed Arm", text: "+1 Setback to Force", hits: ["Force"] },
-    { name: "Hobbled Leg", text: "only 1 Maneuver a turn", hits: [] },
-    { name: "Cracked Ribs", text: "+1 Setback to Willpower", hits: ["Willpower"] },
-    { name: "Shaking Hands", text: "+1 Setback to Precision", hits: ["Precision"] },
-    { name: "Ringing Head", text: "+1 Setback to Reason", hits: ["Reason"] },
-    { name: "Bloodied Face", text: "+1 Setback to Influence and Subterfuge", hits: ["Influence", "Subterfuge"] }
+  const INJURY_TAGS = {
+    Slash: [["Gashed Hand", "Agility", "You drop what that hand holds."], ["Cut Brow", "Cunning", "You can't attack farther than #Room."], ["Slashed Thigh", "Agility", "Your Move Maneuver only reaches #Step."], ["Torn Shoulder", "Brawn", "You can't use #Two-Handed weapons."], ["Opened Side", "Willpower", "You take Exhausted."], ["Laid Open", "Brawn", "You can't Take a Breather until someone Tends your Wounds."]],
+    Pierce: [["Stuck Arm", "Agility", "No ranged attacks until you pull it out with a Maneuver."], ["Pierced Lung", "Willpower", "You take Exhausted."], ["Spiked Foot", "Agility", "You fall Prone."], ["Shot Hand", "Agility", "You drop what that hand holds."], ["Gut Wound", "Brawn", "You can't Take a Breather until someone Tends your Wounds."], ["Eye Wound", "Cunning", "You can't attack farther than #Room."]],
+    Blunt: [["Ringing Head", "Intellect", "You lose your next Maneuver."], ["Cracked Ribs", "Brawn", "You take Exhausted."], ["Broken Fingers", "Agility", "You drop what that hand holds."], ["Knocked Flat", "Agility", "You fall Prone."], ["Crushed Knee", "Agility", "Your Move Maneuver only reaches #Step."], ["Concussed", "Cunning", "You take Unprepared until the Scene ends."]],
+    Fire: [["Singed Hands", "Agility", "You drop what you hold."], ["Choking Smoke", "Willpower", "You take Exhausted."], ["Burned Face", "Presence", "You take Ashamed."], ["Scorched Pack", "Intellect", "One item you carry loses all its Uses."], ["Blistered Skin", "Brawn", "You can't spend armor Uses until you Make Camp."], ["Panic", "Willpower", "You take Angry."]],
+    Cold: [["Numb Fingers", "Agility", "You drop what you hold."], ["Frostbitten Toes", "Agility", "Your Move Maneuver only reaches #Step."], ["Chilled Through", "Brawn", "You take Exhausted."], ["Sluggish", "Agility", "You act last on your side's turn."], ["Stiff Joints", "Brawn", "You can't use #Two-Handed weapons."], ["Shivering", "Willpower", "You can't Take a Breather while you're cold."]]
+  };
+  const SEVERITY = [
+    ["Minor", 1, false, "+1 Setback to its Stat"],
+    ["Serious", 1, true, "+1 Setback to its Stat, and its drawback"],
+    ["Grave", 2, true, "+2 Setback to its Stat, and its drawback"],
+    ["Critical", 2, true, "+2 Setback to its Stat and its drawback; it stays until Downtime"]
   ];
-  const BURDENS = [
-    ["Prone", "stand up as a Maneuver"],
-    ["Restrained", "break free, get cut loose"],
-    ["Pinned", "wrench or wriggle free (Hard)"],
-    ["Hidden", "ends when you attack or show yourself"],
-    ["Encumbered", "drop the load"],
-    ["Unprepared", "get the gear"],
-    ["Lost", "find the way"],
-    ["Helpless", "clear a Wound, or the Scene ends"]
+  function findInjury(name) {
+    for (const tag in INJURY_TAGS) { const i = INJURY_TAGS[tag].find((x) => x[0] === name); if (i) return { tag, name: i[0], stat: i[1], drawback: i[2] }; }
+    return null;
+  }
+  const FEATS = [
+    ["Armor Drill", "Once per fight, stop 1 ᴅᴍɢ with your armor without spending a Use."],
+    ["Shield Bash", "With a shield, spend 2 Advantage on a melee hit to knock the foe Prone."],
+    ["Battle Cry", "Once per fight, as a Maneuver, give every #Companion within #Room 1 Boost die on their next attack."],
+    ["Read the Fight", "At the start of a fight, ask the Oracle which foe is most dangerous. Your first attack on it adds 1 Boost die."],
+    ["Hard to Kill", "Your first Injury each fight is one step less severe."],
+    ["Weapon Care", "When you Make Camp, restore 1 Use to a weapon or armor."],
+    ["Quick Feet", "Leaving melee doesn't give the enemy a Boost die."],
+    ["Stand Firm", "You can't be knocked Prone while you're on your feet and holding a weapon."]
   ];
+  const FEAT_LEVELS = [2, 4, 6, 8];
+  const ARMOR_TAGS = ["Blunt", "Slash", "Pierce", "Fire", "Cold"];
   const STYLES = [
     ["Archer", "Your ranged attacks add 1 Boost die.", "Spend 2 Advantage on a ranged hit to hit a second target within #Step of the first."],
     ["Brawler", "Your unarmed strikes deal ᴅᴍɢ 1, and 2 Advantage knocks the target Prone.", "Your unarmed strikes deal ᴅᴍɢ 2."],
@@ -66,13 +84,13 @@
   ];
   const WARRIOR_LEVELS = [
     "Fighting Styles (Weapon Mastery + 1 Style)",
-    "A second Advancement",
+    "A Feat",
     "No Mercy · learn or Master a Style",
-    "A second Advancement",
+    "A Feat",
     "Learn or Master a Style",
-    "A second Advancement",
+    "A Feat",
     "A Class Feature · learn or Master a Style",
-    "A second Advancement",
+    "A Feat",
     "Learn or Master a Style",
     "Learn or Master a Style · Unbroken or Warlord"
   ];
@@ -148,13 +166,13 @@
   function newCharacter() {
     return {
       id: "w" + Date.now().toString(36) + rand(1e6).toString(36),
-      edition: 2, cls: "warrior", updated: Date.now(),
+      edition: 2, rules: 4, cls: "warrior", updated: Date.now(),
       name: "", ancestry: "", level: 1, xp: 0,
       personality: ["", "", ""],
-      approaches: { Force: 3, Precision: 2, Willpower: 2, Subterfuge: 2, Reason: 1, Influence: 1 },
+      approaches: { Brawn: 3, Agility: 2, Willpower: 2, Cunning: 2, Intellect: 1, Presence: 1 },
       training: [{ word: "Swordplay", rank: 2 }, { word: "", rank: 1 }, { word: "", rank: 1 }],
-      wounds: [0, 1, 2, 3].map(() => ({ on: false, injury: "" })),
-      conditions: {}, burdens: {}, otherBurden: "",
+      wounds: [0, 1, 2, 3].map(() => ({ on: false, injury: "", tag: "Slash" })),
+      conditions: {}, armor: { uses: 0, max: 3, tags: {} }, feats: ["", "", "", ""],
       position: { zone: "", engaged: "" },
       styles: {}, noMercyUsed: false, feature7: "", capstone: "", paths: ["", "", "", ""],
       
@@ -163,11 +181,30 @@
     };
   }
 
+  // Bring characters saved by older previews up to date: new Stat names, Burdens folded into Conditions.
+  function migrate(c) {
+    if (!c || c.rules === 4) return c;
+    const a = c.approaches || {};
+    for (const k in OLD_STATS) if (a[k] != null) { if (a[OLD_STATS[k]] == null) a[OLD_STATS[k]] = a[k]; delete a[k]; }
+    c.approaches = a;
+    APPROACHES.forEach((k) => { if (a[k] == null) a[k] = 1; });
+    c.conditions = c.conditions || {};
+    delete c.conditions.Afraid;
+    const b = c.burdens || {};
+    CONDITIONS.forEach((k) => { if (b[k.name]) c.conditions[k.name] = true; });
+    delete c.burdens; delete c.otherBurden;
+    (c.wounds || []).forEach((w) => { if (!findInjury(w.injury)) w.injury = ""; if (!w.tag) w.tag = "Slash"; });
+    if (!c.armor) c.armor = { uses: 0, max: 3, tags: {} };
+    if (!Array.isArray(c.feats)) c.feats = ["", "", "", ""];
+    c.rules = 4;
+    return c;
+  }
   let chars = load(STORE_KEY, {});
+  Object.keys(chars).forEach((id) => { const c = chars[id]; if (c && c.rules !== 4) chars[id] = migrate(Object.assign(newCharacter(), c, { id, rules: c.rules || 0 })); });
   let currentId = load(CUR_KEY, null);
   if (!chars[currentId]) currentId = Object.keys(chars)[0] || null;
   let tab = load(TAB_KEY, "sheet");
-  const rollState = { approach: "Force", training: 0, fits: false, boost: 0, setback: 0, diff: 2, oppUp: 0, ownUp: 0 };
+  const rollState = { approach: "Brawn", training: 0, fits: false, boost: 0, setback: 0, diff: 2, oppUp: 0, ownUp: 0 };
   let lastSheetRoll = null;
   const freeDice = { proficiency: 0, ability: 2, boost: 0, challenge: 0, difficulty: 2, setback: 0 };
   let history = [];
@@ -199,13 +236,15 @@
 
   function autoSetbacks(c, approach) {
     const out = [];
-    if (c.conditions.Angry && ["Reason", "Precision", "Subterfuge"].includes(approach)) out.push("Angry");
-    if (c.conditions.Exhausted && ["Force", "Willpower", "Influence"].includes(approach)) out.push("Exhausted");
+    if (c.conditions.Angry && ["Intellect", "Agility", "Cunning"].includes(approach)) out.push("Angry");
+    if (c.conditions.Exhausted && ["Brawn", "Willpower", "Presence"].includes(approach)) out.push("Exhausted");
     if (c.conditions.Torn) out.push("Torn");
-    c.wounds.forEach((w) => {
-      if (!w.on || !w.injury) return;
-      const inj = INJURIES.find((i) => i.name === w.injury);
-      if (inj && inj.hits.includes(approach)) out.push(inj.name);
+    c.wounds.forEach((w, i) => {
+      if (!w.injury) return;
+      const inj = findInjury(w.injury);
+      if (!inj || inj.stat !== approach) return;
+      if (!w.on && !(i === 3 && w.critical)) return;
+      for (let n = 0; n < SEVERITY[i][1]; n++) out.push(inj.name);
     });
     return out;
   }
@@ -214,7 +253,6 @@
     const A = c.approaches[rollState.approach] || 0;
     const tr = c.training[rollState.training - 1];
     let T = tr && tr.word ? tr.rank : 0;
-    if (c.conditions.Afraid) T = 0;
     let prof = Math.min(A, T);
     let abil = Math.max(A, T) - prof;
     const ownUp = rollState.ownUp;
@@ -273,16 +311,28 @@
     }).join("");
     const personality = c.personality.map((p, i) => txt(`personality.${i}`, p, ["Stubborn", "Loyal", "Grim"][i] + "…")).join("");
     const wounds = c.wounds.map((w, i) => {
-      const injOpts = `<option value="">Injury…</option>` + INJURIES.map((j, k) => `<option value="${j.name}" ${w.injury === j.name ? "selected" : ""}>${k + 1}. ${j.name}</option>`).join("");
-      const inj = INJURIES.find((j) => j.name === w.injury);
+      const [sev, , hasDraw, sevText] = SEVERITY[i];
+      const tagOpts = Object.keys(INJURY_TAGS).map((t) => `<option value="${t}" ${w.tag === t ? "selected" : ""}>#${t}</option>`).join("");
+      const injOpts = `<option value="">Injury…</option>` + (INJURY_TAGS[w.tag] || []).map((j, k) => `<option value="${j[0]}" ${w.injury === j[0] ? "selected" : ""}>${k + 1}. ${j[0]}</option>`).join("");
+      const inj = findInjury(w.injury);
       return `<div class="wound">${cb(`wounds.${i}.on`, w.on, `Wound ${i + 1}`, "big")}
         <div class="grow"><div class="row" style="justify-content:space-between"><span class="sc" style="font-size:16px">${["First", "Second", "Third", "Fourth"][i]} Wound</span>
-        ${i === 3 ? '<span class="sm">out of the fight: Face Death</span>' : ""}</div>
-        <div class="row"><select data-f="wounds.${i}.injury" aria-label="Injury for Wound ${i + 1}">${injOpts}</select><button class="btn small ghost" data-act="rollinj" data-i="${i}" title="Roll a d6 Injury">d6</button></div>
-        ${inj ? `<span class="sm">${esc(inj.text)}</span>` : ""}</div></div>`;
+        <span class="sm" title="${esc(sevText)}">${sev}</span></div>
+        <div class="row"><select data-f="wounds.${i}.tag" aria-label="Attack tag for Wound ${i + 1}">${tagOpts}</select><select data-f="wounds.${i}.injury" class="grow" aria-label="Injury for Wound ${i + 1}">${injOpts}</select><button class="btn small ghost" data-act="rollinj" data-i="${i}" title="Mark this Wound and roll a d6 on the attack's table">d6</button></div>
+        ${inj ? `<span class="sm">${esc(inj.name)}: ${SEVERITY[i][1]} Setback to ${inj.stat}${hasDraw ? ". " + md(inj.drawback) : ""}</span>` : ""}
+        ${i === 3 ? `<label class="row sm">${cb("wounds.3.critical", w.critical, "Critical Injury still here after the Wound healed")} Critical Injury stays until Downtime</label>` : ""}</div></div>`;
     }).join("");
-    const conds = CONDITIONS.map((k) => `<label class="row" title="${esc(k.text)}">${cb(`conditions.${k.name}`, c.conditions[k.name], k.name)}<span>${k.name}</span><span class="sm grow">${esc(k.text)}</span></label>`).join("");
-    const burdens = BURDENS.map(([n, cure]) => `<label class="row">${cb(`burdens.${n}`, c.burdens[n], n)}<span style="width:104px">${n}</span><span class="sm">${esc(cure)}</span></label>`).join("");
+    const conds = CONDITIONS.map((k) => `<label class="row" title="${esc(k.text)}">${cb(`conditions.${k.name}`, c.conditions[k.name], k.name)}<span style="width:96px">${k.name}</span><span class="sm grow">${md(k.text)}</span></label>`).join("");
+    const ar = c.armor;
+    const armorUses = Array.from({ length: Math.min(8, +ar.max || 3) }, (_, b) => `<button class="pip sq ${b < ar.uses ? "on" : ""}" data-act="armoruse" data-v="${b + 1}" aria-label="Armor Use ${b + 1}"></button>`).join("");
+    const armorTags = ARMOR_TAGS.map((t) => `<label class="row sm" style="gap:4px">${cb(`armor.tags.${t}`, ar.tags[t], "#" + t)}#${t}</label>`).join("");
+    const featRows = FEAT_LEVELS.filter((l) => lvl >= l).map((l, i) => {
+      const cur = c.feats[i] || "";
+      const taken = c.feats.filter((f, j) => f && j !== i);
+      const o = FEATS.filter(([n]) => !taken.includes(n)).map(([n]) => `<option ${cur === n ? "selected" : ""}>${n}</option>`).join("");
+      const f = FEATS.find((x) => x[0] === cur);
+      return `<div class="row"><span class="sm" style="width:58px">Lv ${l}</span><select data-f="feats.${i}" class="grow"><option value="">Feat…</option>${o}</select></div>${f ? `<div class="sm">${md(f[1])}</div>` : ""}`;
+    }).join("");
     const used = styleUsed(c), slots = styleSlots(lvl);
     const styles = STYLES.map(([n, l, m]) => {
       const r = c.styles[n] || 0;
@@ -310,7 +360,7 @@
             <div><div class="sm">Level</div><div style="font-size:19px;border-bottom:1px solid var(--rule)">${lvl}</div></div>
             <div><div class="sm">Drive</div><div style="font-size:17px;border-bottom:1px solid var(--rule);min-height:26px">${esc(c.drivePick || c.drive || "")}</div></div>
           </div>
-          <div class="sm">An expert in arms. Key Stat: Force. A personality word that fits the roll adds a ${die("boost")} Boost die.</div>
+          <div class="sm">An expert in arms. Key Stat: Brawn. A personality word that fits the roll adds a ${die("boost")} Boost die.</div>
         </div>
       </div>
 
@@ -321,19 +371,20 @@
           <div class="box"><h2 class="hd">PERSONALITY</h2><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${personality}</div>
             <div class="sm">One that fits adds 1 ${die("boost")} Boost. Ashamed shuts this off.</div></div>
           <div class="box"><h2 class="hd">TRAINING <button class="btn small ghost" data-act="addtrain">＋ word</button></h2>${training}
-            <div class="sm">Roll the higher of Stat and rank in ${die("ability")}, then upgrade as many as the lower to ${die("proficiency")}. Afraid makes training 0. Suggested: Swordplay, Axes and Hammers, Spears, Archery, Brawling, Shields, Soldiering, Tactics, Intimidation.</div></div>
+            <div class="sm">Roll the higher of Stat and rank in ${die("ability")}, then upgrade as many as the lower to ${die("proficiency")}. Suggested: Swordplay, Axes and Hammers, Spears, Archery, Brawling, Shields, Soldiering, Tactics, Intimidation.</div></div>
           ${drawRollBox(c)}
           ${X.left}
         </div>
 
         <div class="col">
           <div class="box"><h2 class="hd">WOUNDS AND INJURIES</h2>${wounds}
-            <div class="sm">A hit marks Wounds equal to its ᴅᴍɢ. Each Wound brings an Injury until it heals.</div></div>
+            <div class="sm">ᴅᴍɢ is flat. A hit marks Wounds equal to its ᴅᴍɢ, minus what your armor stops. Each Wound rolls an Injury on the attack tag's table, and the box sets how bad it is. A 5th Wound means <i>Face Death</i>.</div></div>
+          <div class="box"><h2 class="hd">ARMOR</h2>
+            <div class="row"><span class="sm" style="width:58px">Uses</span><span class="pips">${armorUses}</span><input class="line-in num" type="number" min="1" max="8" data-f="armor.max" value="${esc(ar.max || 3)}" aria-label="Most armor Uses"></div>
+            <div class="row" style="flex-wrap:wrap;gap:4px 12px"><span class="sm" style="width:58px">Stops</span>${armorTags}</div>
+            <div class="sm">When a hit's tag matches one of these, spend 1 Use to stop 1 ᴅᴍɢ. Spend more to stop more. Shade a box for each Use spent.</div></div>
           <div class="box"><h2 class="hd">CONDITIONS</h2>${conds}
-            <div class="sm">Anything that clears a Condition clears one: 2 ${sym("advantage")}, Recover, your Drive, Take a Breather, Make Camp. Taking one you have marks a Wound. None of them locks.</div></div>
-          <div class="box"><h2 class="hd">BURDENS</h2><div class="sm">Only their own cure ends them.</div>${burdens}
-            <div class="sc sm" style="margin-top:6px">Banes</div>${X.banes}
-            <div class="row"><span class="sm" style="width:58px">Other</span>${txt("otherBurden", c.otherBurden, "another Burden the Oracle gives you")}</div></div>
+            <div class="sm">Angry, Exhausted, Ashamed and Torn clear with 2 ${sym("advantage")}, Recover, your Drive, Take a Breather or Make Camp. The rest end their own way. Taking one you have marks a Wound. None of them locks.</div></div>
           <div class="box"><h2 class="hd">POSITION</h2>
             <div class="row"><span class="sm" style="width:70px">Zone</span>${txt("position.zone", c.position.zone, "the bridge, the riverbank…")}</div>
             <div class="row"><span class="sm" style="width:70px">Engaged</span>${txt("position.engaged", c.position.engaged, "who you're in melee with")}</div>
@@ -343,12 +394,13 @@
 
         <div class="col">
           <div class="box"><h2 class="hd">FIGHTING STYLES <small>${used} of ${slots} picks</small></h2>
-            <div class="sm"><b>Weapon Mastery.</b> Attack with Force or Precision using any weapon.</div>
+            <div class="sm"><b>Weapon Mastery.</b> Attack with Brawn or Agility using any weapon.</div>
             <div class="style-row sm"><span></span><span class="c">Learned</span><span class="c">Mastered</span></div>${styles}
             <div class="sm">Learn 1 at Level 1. At 3, 5, 7, 9 and 10, learn a new Style or Master one you know.</div></div>
           <div class="box"><h2 class="hd">LEVELS</h2><div class="levels">${levels}</div>
             <div class="sm"><b>Level ${lvl}:</b> ${esc(WARRIOR_LEVELS[lvl - 1])}</div>
             ${lvl >= 3 ? `<div class="feature"><div class="row" style="justify-content:space-between"><span class="sc">Level 3 · No Mercy</span><label class="row sm">used this Scene ${cb("noMercyUsed", c.noMercyUsed, "No Mercy used")}</label></div><div class="sm">Once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene.</div></div>` : `<div class="sm">Level 3: No Mercy. Level 7: a Class Feature. Level 10: Unbroken or Warlord.</div>`}
+            ${featRows ? `<div class="sc sm" style="margin-top:6px">Feats</div>${featRows}` : '<div class="sm">Levels 2, 4, 6 and 8: a Feat.</div>'}
             ${f7}${cap}
             <div class="row" style="gap:6px"><span class="sm" style="margin-right:4px">Experience</span>${xp}<span class="grow"></span>${c.xp >= 5 && lvl < 10 ? '<button class="btn small" data-act="levelup">Level Up</button>' : ""}</div>
             <div class="sm">Mark Experience from End the Session and the Train downtime. Five boxes fill a Level. Each Level Up: choose 1 Advancement, add 1 training rank, and take your Level's Feature.</div></div>
@@ -381,7 +433,6 @@
       </div>
       ${poolHtml(pool)}
       ${autos.length ? `<div class="sm">Added ${die("setback", false)} for: ${autos.map(esc).join(", ")}</div>` : ""}
-      ${c.conditions.Afraid && rollState.training ? '<div class="sm">Afraid: training counts as 0.</div>' : ""}
       <button class="btn" data-act="sheetroll">Roll ${esc(rollState.approach)}${trainingWord ? " + " + esc(trainingWord) : ""}</button>
       <div id="sheetResult">${lastSheetRoll ? resultHtml(lastSheetRoll.r, lastSheetRoll.label) : ""}</div>
       <div class="sm">Upgrades: No Mercy upgrades 2 of yours. A strong foe upgrades the Oracle's. Threat on your roll is the Oracle's to spend; Advantage is yours.</div>
@@ -472,7 +523,8 @@
       case "rank": c.training[n(t.dataset.i)].rank = n(t.dataset.v); save(); rerender(); break;
       case "addtrain": c.training.push({ word: "", rank: 1 }); save(); rerender(); break;
       case "deltrain": c.training.splice(n(t.dataset.i), 1); if (rollState.training > c.training.length) rollState.training = 0; save(); rerender(); break;
-      case "rollinj": c.wounds[n(t.dataset.i)].injury = INJURIES[rand(6)].name; c.wounds[n(t.dataset.i)].on = true; save(); rerender(); break;
+      case "rollinj": { const w = c.wounds[n(t.dataset.i)]; const tbl = INJURY_TAGS[w.tag] || INJURY_TAGS.Slash; w.injury = tbl[rand(6)][0]; w.on = true; save(); rerender(); break; }
+      case "armoruse": c.armor.uses = c.armor.uses === n(t.dataset.v) ? n(t.dataset.v) - 1 : n(t.dataset.v); save(); rerender(); break;
       case "style": {
         const s = t.dataset.s, v = n(t.dataset.v), cur = c.styles[s] || 0;
         c.styles[s] = cur >= v ? v - 1 : v;
@@ -523,8 +575,10 @@
     if (!t.dataset.f || !c) return;
     const val = t.type === "checkbox" ? t.checked : t.value;
     setPath(c, t.dataset.f, val);
+    const wt = /^wounds\.(\d)\.tag$/.exec(t.dataset.f);
+    if (wt) c.wounds[+wt[1]].injury = "";
     save();
-    if (final && (t.type === "checkbox" || t.tagName === "SELECT")) rerender();
+    if (final && (t.type === "checkbox" || t.tagName === "SELECT" || t.type === "number")) rerender();
   }
   document.addEventListener("input", (e) => onField(e, false));
   document.addEventListener("change", (e) => {
@@ -550,7 +604,7 @@
         const src = data && data.character;
         if (!src || src.edition !== 2) throw new Error("not 2e");
         const base = newCharacter();
-        const c = Object.assign(base, src, { id: base.id, updated: Date.now() });
+        const c = migrate(Object.assign(base, src, { id: base.id, updated: Date.now(), rules: src.rules || 0 }));
         chars[c.id] = c; currentId = c.id; save(); rerender();
         setStatus(`Imported ${c.name || "a character"}.`);
       } catch (err) {

@@ -36,7 +36,7 @@
   const nt = (key, label) => { const n = note(key); return n ? [label, r(n)] : null; };
   const list = (label, items) => (items && items.length ? [label, `<ul>${items.map((x) => `<li>${x}</li>`).join("")}</ul>`] : null);
   const variant = (name) => { const v = (ref.variants || []).find((x) => x.name === name); return v ? [name + " variant", r(v.body)] : null; };
-  const burden = (name) => { const b = (ref.burdens || []).find((x) => x.name === name); return b ? [name + " Burden", r(b.text)] : null; };
+  const burden = (name) => { const b = (ref.burdens || []).find((x) => x.name === name); return b ? [name + " " + (b.kind || "Burden"), r(b.text || [b.when, b.effect, b.clear].filter(Boolean).join("\n\n"))] : null; };
 
   // 1. What moved to the Archive, row by row.
   section("hope", "Hope, Hope & Fear, Granted Hope and Open Fear",
@@ -47,7 +47,7 @@
     [list("Every class's Hope Feature", (ref.classes || []).filter((c) => c.hopeFeature).map((c) => `<b>${esc(c.name)}:</b> ${md.inline(esc(c.hopeFeature).replace(/^\*\*[^*]+\*\*\s*/, ""))}`))]);
   section("fear", "Fear and the Oracle's Fear economy", "Threat, Despair and the Oracle's Moves.",
     [pg("Menace")]);
-  section("stats", "The seven stats and Key Stat", "Six approaches and a Key Approach.",
+  section("stats", "The seven stats and Key Stat", "Six Stats (Brawn, Agility, Intellect, Cunning, Willpower and Presence) and a Key Stat.",
     [nt("stats", "Stats"), list("Stat names", Object.entries(ref.statNames || {}).map(([k, v]) => `<b>${esc(k)}</b> ${esc(v)}`))]);
   section("knacks", "Knacks", "Training words. The old examples became the word lists for personality and training.",
     [pg("Knacks"), nt("exp", "Experience (Knacks)"), nt("expType", "Knack types"),
@@ -66,10 +66,12 @@
   section("push", "Push Yourself", "Nothing.", [mv("Push Yourself"), nt("pushYourself", "Push Yourself note")]);
   section("face-the-odds", "Style and stunts in Face the Odds", "Nothing. Face the Odds itself stays, reworked.",
     [mv("Face the Odds (+Variable)")]);
-  section("conditions", "The old stat Conditions and locking", "The five new Conditions, which never lock.",
+  section("conditions", "The old stat Conditions and locking", "One list of Conditions, which never lock.",
     [list("Conditions", (ref.conds || []).map((c) => `<b>${esc(c.name)} (${esc(c.stat)}):</b> ${md.inline(esc(c.note))}`)), nt("condition", "Conditions")]);
-  section("rattled", "The Rattled Burden", "The Afraid and Ashamed Conditions.", [burden("Rattled")]);
-  section("hp", "Vigor, HP, HP Limit, Bloodied and raising max HP", "Four Wound boxes.",
+  section("rattled", "The Rattled Burden", "The Ashamed Condition.", [burden("Rattled")]);
+  section("burdens", "Burdens and Banes", "Prone, Pinned, Hidden, Unprepared, Encumbered and Helpless became Conditions. Restrained, Lost, Scarred, Hounded and Beholden: nothing yet.",
+    (ref.burdens || []).filter((b) => b.name !== "Rattled").map((b) => burden(b.name)).concat([pg("Burdens & Banes")]));
+  section("hp", "Vigor, HP, HP Limit, Bloodied, raising max HP, Toughness and ᴅᴍɢ dice", "Four Wound boxes, a 5th Wound means Face Death, flat ᴅᴍɢ, and armor Uses that stop ᴅᴍɢ by tag.",
     [nt("hpName", "HP"), nt("hpLimit", "HP Limit"), nt("limitBonus", "HP Limit bonus"), nt("toughness", "Toughness"), nt("physTough", "Physical Toughness"),
       nt("magTough", "Magical Toughness"), nt("bloodied", "Bloodied"), mv("Bloodied"), mv("ᴅᴍɢ, Toughness & Mitigation")]);
   section("initiative", "In Control, On the Back Foot and the Initiative page", "Combat rounds. All Out Attack stays and needs a weak point.",
