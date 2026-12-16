@@ -263,3 +263,10 @@ details.mini[open] > summary { color: var(--ink); }
 .dk-draw { color: #c9a6e0; font-style: italic; }
 .dk-tag { color: #d8b9ee; font-family: 'Alegreya SC', serif; }
 .dk-urge { border: 2px solid #4a2a5e; padding: 8px 10px; background: #160f17; display: flex; flex-direction: column; gap: 4px; margin-top: 4px; }
+
+/* Clocks on the Battle tab */
+.clock { gap: 10px; align-items: center; }
+.clock-svg { flex: none; }
+.clock-svg path { fill: none; stroke: currentColor; stroke-width: 2; }
+.clock-svg path { stroke: var(--line); }
+.clock-svg path.on { fill: var(--blood); }

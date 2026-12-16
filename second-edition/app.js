@@ -25,20 +25,21 @@
     { name: "Angry", text: "+1 Setback to Intellect, Agility and Cunning", clears: true },
     { name: "Exhausted", text: "+1 Setback to Brawn, Willpower and Presence", clears: true },
     { name: "Ashamed", text: "no Boost from personality", clears: true },
+    { name: "Afraid", text: "your training counts as 0", clears: true },
     { name: "Torn", text: "+1 Setback to every roll", clears: true },
-    { name: "Prone", text: "melee at you +1 Boost, ranged from #Field +1 Setback. Ends: stand up (Ready Maneuver). Dropping Prone is free" },
+    { name: "Prone", text: "melee that lands on you +1 ᴅᴍɢ, ranged from #Field 1 less. Ends: stand up (Ready Maneuver). Dropping Prone is free" },
     { name: "Pinned", text: "can't move, only try to get free. Ends: Brawn or Agility vs Hard, or freed" },
-    { name: "Hidden", text: "attacks at you +1 Setback, first attack from hiding +1 Boost. Ends: attack or show yourself" },
+    { name: "Hidden", text: "enemies can't warn an attack at you, first attack from hiding +1 Boost. Ends: attack or show yourself" },
     { name: "Unprepared", text: "+1 Setback where you lack the gear. Ends: get the gear or leave" },
     { name: "Encumbered", text: "Move only reaches #Step, no Sneak Past. Ends: drop the load" },
     { name: "Helpless", text: "any Wound kills you. Ends: clear a Wound, or the Scene ends" }
   ];
   const INJURY_TAGS = {
-    Slash: [["Gashed Hand", "Agility", "You drop what that hand holds."], ["Cut Brow", "Cunning", "You can't attack farther than #Room."], ["Slashed Thigh", "Agility", "Your Move Maneuver only reaches #Step."], ["Torn Shoulder", "Brawn", "You can't use #Two-Handed weapons."], ["Opened Side", "Willpower", "You take Exhausted."], ["Laid Open", "Brawn", "You can't Take a Breather until someone Tends your Wounds."]],
-    Pierce: [["Stuck Arm", "Agility", "No ranged attacks until you pull it out with a Fix Gear Maneuver."], ["Pierced Lung", "Willpower", "You take Exhausted."], ["Spiked Foot", "Agility", "You fall Prone."], ["Shot Hand", "Agility", "You drop what that hand holds."], ["Gut Wound", "Brawn", "You can't Take a Breather until someone Tends your Wounds."], ["Eye Wound", "Cunning", "You can't attack farther than #Room."]],
+    Slash: [["Gashed Hand", "Agility", "You drop what that hand holds."], ["Cut Brow", "Cunning", "You can't attack farther than #Room."], ["Slashed Thigh", "Agility", "Your Move Maneuver only reaches #Step."], ["Torn Shoulder", "Brawn", "You can't use #Two-Handed weapons."], ["Opened Side", "Willpower", "You take Exhausted."], ["Laid Open", "Brawn", "You can't Take a Breather until it's Patched or Tended."]],
+    Pierce: [["Stuck Arm", "Agility", "No ranged attacks until it's Patched (you pull it out)."], ["Pierced Lung", "Willpower", "You take Exhausted."], ["Spiked Foot", "Agility", "You fall Prone."], ["Shot Hand", "Agility", "You drop what that hand holds."], ["Gut Wound", "Brawn", "You can't Take a Breather until it's Patched or Tended."], ["Eye Wound", "Cunning", "You can't attack farther than #Room."]],
     Blunt: [["Ringing Head", "Intellect", "You lose your next Maneuver."], ["Cracked Ribs", "Brawn", "You take Exhausted."], ["Broken Fingers", "Agility", "You drop what that hand holds."], ["Knocked Flat", "Agility", "You fall Prone."], ["Crushed Knee", "Agility", "Your Move Maneuver only reaches #Step."], ["Concussed", "Cunning", "You take Unprepared until the Scene ends."]],
     Fire: [["Singed Hands", "Agility", "You drop what you hold."], ["Choking Smoke", "Willpower", "You take Exhausted."], ["Burned Face", "Presence", "You take Ashamed."], ["Scorched Pack", "Intellect", "One item you carry loses all its Uses."], ["Blistered Skin", "Brawn", "You can't spend armor Uses until you Make Camp."], ["Panic", "Willpower", "You take Angry."]],
-    Cold: [["Numb Fingers", "Agility", "You drop what you hold."], ["Frostbitten Toes", "Agility", "Your Move Maneuver only reaches #Step."], ["Chilled Through", "Brawn", "You take Exhausted."], ["Sluggish", "Agility", "You act last on your side's turn."], ["Stiff Joints", "Brawn", "You can't use #Two-Handed weapons."], ["Shivering", "Willpower", "You can't Take a Breather while you're cold."]]
+    Cold: [["Numb Fingers", "Agility", "You drop what you hold."], ["Frostbitten Toes", "Agility", "Your Move Maneuver only reaches #Step."], ["Chilled Through", "Brawn", "You take Exhausted."], ["Sluggish", "Agility", "You act last among the #Players each round."], ["Stiff Joints", "Brawn", "You can't use #Two-Handed weapons."], ["Shivering", "Willpower", "You can't Take a Breather while you're cold."]]
   };
   const SEVERITY = [
     ["Minor", 1, false, "+1 Setback to its Stat"],
@@ -57,7 +58,7 @@
     ["Read the Fight", "At the start of a fight, ask the Oracle which foe is most dangerous. Your first attack on it adds 1 Boost die."],
     ["Hard to Kill", "Your first Injury each fight is one step less severe."],
     ["Weapon Care", "When you Make Camp, restore 1 Use to a weapon or armor."],
-    ["Quick Feet", "Leaving melee doesn't give the enemy a Boost die."],
+    ["Quick Feet", "When you leave melee, the foe's warned attack doesn't follow you."],
     ["Stand Firm", "You can't be knocked Prone while you're on your feet and holding a weapon."]
   ];
   const FEAT_LEVELS = [2, 4, 6, 8];
@@ -66,7 +67,7 @@
     ["Archer", "Your ranged attacks add 1 Boost die.", "Spend 2 Advantage on a ranged hit to hit a second target within #Step of the first."],
     ["Brawler", "Your unarmed strikes deal ᴅᴍɢ 1, and 2 Advantage knocks the target Prone.", "Your unarmed strikes deal ᴅᴍɢ 2."],
     ["Dualwielder", "With a weapon in each hand, upgrade 1 die on your melee attacks.", "Spend 2 Advantage on a hit to strike a second foe within #Touch."],
-    ["Duelist", "With a one-handed weapon and your other hand empty, melee attacks against you add 1 Setback die.", "When a melee attack against you fails, make a free attack back."],
+    ["Duelist", "With a one-handed weapon and your other hand empty, a foe only hits you back on Trade Blows when 2 Threat show, not 1.", "Once per fight, when a warned melee attack would land on you, it misses and you make a free attack back."],
     ["Heavyhitter", "Ignore #Clumsy. With a #Two-Handed weapon, spend 2 Advantage on a hit to deal +1 ᴅᴍɢ.", "That costs only 1 Advantage."],
     ["Thrower", "Any weapon you hold can be thrown up to #Room, and it comes back to your hand at the end of your turn.", "Throw two weapons as one Action: one roll, and each deals its ᴅᴍɢ."]
   ];
@@ -75,12 +76,12 @@
     ["Cleave", "When a hit drops a foe, make a free attack on another foe within #Touch."],
     ["Single Combat", "Against a single foe, add 1 Boost die to your attacks."],
     ["Grit Teeth", "Once per fight, clear 1 Wound and its Injury as a Maneuver."],
-    ["Bodyguard", "When you Protect Another, upgrade 1 of the attacker's Difficulty dice."],
+    ["Bodyguard", "When you Protect Another, every attack you take for them deals 1 less ᴅᴍɢ."],
     ["Weapon Focus", "Choose a weapon group. Your Attacks with it upgrade 1 extra die."]
   ];
   const CAPSTONES = [
     ["Unbroken", "The first time you'd Face Death each fight, clear 2 Wounds and their Injuries instead."],
-    ["Warlord", "On your side's turn, give every #Companion 1 Boost die."]
+    ["Warlord", "Each round, give every #Companion 1 Boost die."]
   ];
   const WARRIOR_LEVELS = [
     "Fighting Styles (Weapon Mastery + 1 Style)",
@@ -189,7 +190,6 @@
     c.approaches = a;
     APPROACHES.forEach((k) => { if (a[k] == null) a[k] = 1; });
     c.conditions = c.conditions || {};
-    delete c.conditions.Afraid;
     const b = c.burdens || {};
     CONDITIONS.forEach((k) => { if (b[k.name]) c.conditions[k.name] = true; });
     delete c.burdens; delete c.otherBurden;
@@ -244,7 +244,8 @@
       const inj = findInjury(w.injury);
       if (!inj || inj.stat !== approach) return;
       if (!w.on && !(i === 3 && w.critical)) return;
-      for (let n = 0; n < SEVERITY[i][1]; n++) out.push(inj.name);
+      const n = w.patched ? 1 : SEVERITY[i][1];
+      for (let k = 0; k < n; k++) out.push(inj.name + (w.patched ? " (Patched)" : ""));
     });
     return out;
   }
@@ -252,7 +253,7 @@
   function buildPool(c) {
     const A = c.approaches[rollState.approach] || 0;
     const tr = c.training[rollState.training - 1];
-    let T = tr && tr.word ? tr.rank : 0;
+    let T = tr && tr.word && !c.conditions.Afraid ? tr.rank : 0;
     let prof = Math.min(A, T);
     let abil = Math.max(A, T) - prof;
     const ownUp = rollState.ownUp;
@@ -319,7 +320,8 @@
         <div class="grow"><div class="row" style="justify-content:space-between"><span class="sc" style="font-size:16px">${["First", "Second", "Third", "Fourth"][i]} Wound</span>
         <span class="sm" title="${esc(sevText)}">${sev}</span></div>
         <div class="row"><select data-f="wounds.${i}.tag" aria-label="Attack tag for Wound ${i + 1}">${tagOpts}</select><select data-f="wounds.${i}.injury" class="grow" aria-label="Injury for Wound ${i + 1}">${injOpts}</select><button class="btn small ghost" data-act="rollinj" data-i="${i}" title="Mark this Wound and roll a d6 on the attack's table">d6</button></div>
-        ${inj ? `<span class="sm">${esc(inj.name)}: ${SEVERITY[i][1]} Setback to ${inj.stat}${hasDraw ? ". " + md(inj.drawback) : ""}</span>` : ""}
+        ${inj ? `<span class="sm">${esc(inj.name)}: ${w.patched ? 1 : SEVERITY[i][1]} Setback to ${inj.stat}${hasDraw && !w.patched ? ". " + md(inj.drawback) : ""}${w.patched ? ". Patched: no drawback" : ""}</span>` : ""}
+        ${inj && i > 0 ? `<label class="row sm" title="Patch Up: pull it out, bind it, cauterize it. It adds only 1 Setback and its drawback stops. The Wound stays.">${cb(`wounds.${i}.patched`, w.patched, `Patched Injury ${i + 1}`)} Patched (first aid)</label>` : ""}
         ${i === 3 ? `<label class="row sm">${cb("wounds.3.critical", w.critical, "Critical Injury still here after the Wound healed")} Critical Injury stays until Downtime</label>` : ""}</div></div>`;
     }).join("");
     const conds = CONDITIONS.map((k) => `<label class="row" title="${esc(k.text)}">${cb(`conditions.${k.name}`, c.conditions[k.name], k.name)}<span style="width:96px">${k.name}</span><span class="sm grow">${md(k.text)}</span></label>`).join("");
@@ -384,7 +386,7 @@
             <div class="row" style="flex-wrap:wrap;gap:4px 12px"><span class="sm" style="width:58px">Stops</span>${armorTags}</div>
             <div class="sm">When a hit's tag matches one of these, spend 1 Use to stop 1 ᴅᴍɢ. Spend more to stop more. Shade a box for each Use spent.</div></div>
           <div class="box"><h2 class="hd">CONDITIONS</h2>${conds}
-            <div class="sm">Angry, Exhausted, Ashamed and Torn clear with 2 ${sym("advantage")}, Recover, your Drive, Take a Breather or Make Camp. The rest end their own way. Taking one you have marks a Wound. None of them locks.</div></div>
+            <div class="sm">Angry, Exhausted, Ashamed, Afraid and Torn clear with 2 ${sym("advantage")}, Recover, your Drive, Take a Breather or Make Camp. The rest end their own way. Taking one you have marks a Wound. None of them locks.</div></div>
           <div class="box"><h2 class="hd">POSITION</h2>
             <div class="row"><span class="sm" style="width:70px">Zone</span>${txt("position.zone", c.position.zone, "the bridge, the riverbank…")}</div>
             <div class="row"><span class="sm" style="width:70px">Engaged</span>${txt("position.engaged", c.position.engaged, "who you're in melee with")}</div>
@@ -433,6 +435,7 @@
       </div>
       ${poolHtml(pool)}
       ${autos.length ? `<div class="sm">Added ${die("setback", false)} for: ${autos.map(esc).join(", ")}</div>` : ""}
+      ${c.conditions.Afraid && rollState.training ? '<div class="sm">Afraid: your training counts as 0.</div>' : ""}
       <button class="btn" data-act="sheetroll">Roll ${esc(rollState.approach)}${trainingWord ? " + " + esc(trainingWord) : ""}</button>
       <div id="sheetResult">${lastSheetRoll ? resultHtml(lastSheetRoll.r, lastSheetRoll.label) : ""}</div>
       <div class="sm">Upgrades: No Mercy upgrades 2 of yours. A strong foe upgrades the Oracle's. Threat on your roll is the Oracle's to spend; Advantage is yours.</div>
@@ -523,7 +526,7 @@
       case "rank": c.training[n(t.dataset.i)].rank = n(t.dataset.v); save(); rerender(); break;
       case "addtrain": c.training.push({ word: "", rank: 1 }); save(); rerender(); break;
       case "deltrain": c.training.splice(n(t.dataset.i), 1); if (rollState.training > c.training.length) rollState.training = 0; save(); rerender(); break;
-      case "rollinj": { const w = c.wounds[n(t.dataset.i)]; const tbl = INJURY_TAGS[w.tag] || INJURY_TAGS.Slash; w.injury = tbl[rand(6)][0]; w.on = true; save(); rerender(); break; }
+      case "rollinj": { const w = c.wounds[n(t.dataset.i)]; const tbl = INJURY_TAGS[w.tag] || INJURY_TAGS.Slash; w.injury = tbl[rand(6)][0]; w.on = true; w.patched = false; save(); rerender(); break; }
       case "armoruse": c.armor.uses = c.armor.uses === n(t.dataset.v) ? n(t.dataset.v) - 1 : n(t.dataset.v); save(); rerender(); break;
       case "style": {
         const s = t.dataset.s, v = n(t.dataset.v), cur = c.styles[s] || 0;
@@ -577,6 +580,8 @@
     setPath(c, t.dataset.f, val);
     const wt = /^wounds\.(\d)\.tag$/.exec(t.dataset.f);
     if (wt) c.wounds[+wt[1]].injury = "";
+    const wi = /^wounds\.(\d)\.(tag|injury)$/.exec(t.dataset.f);
+    if (wi) c.wounds[+wi[1]].patched = false;
     save();
     if (final && (t.type === "checkbox" || t.tagName === "SELECT" || t.type === "number")) rerender();
   }

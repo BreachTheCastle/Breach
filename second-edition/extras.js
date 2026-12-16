@@ -392,11 +392,23 @@
       { id: "u4", name: "Weaver", side: "pc", zone: 1, foe: "", wounds: 0, max: 4 },
       { id: "u5", name: "Sniper", side: "npc", zone: 99, foe: "", wounds: 0, max: 2 }
     ],
+    clocks: [{ name: "The bridge gives way", size: 4, filled: 1 }],
     sample: true
   });
   let bt = load(BT_KEY, null) || fresh();
   const OFF = 99; // off the cards: Horizon
+  if (!Array.isArray(bt.clocks)) bt.clocks = [];
   const saveBt = () => store(BT_KEY, bt);
+  function clockSvg(k) {
+    const n = Math.max(2, Math.min(8, k.size || 4)), r = 26, c = 30;
+    let d = "";
+    for (let i = 0; i < n; i++) {
+      const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2;
+      const x0 = (c + r * Math.cos(a0)).toFixed(2), y0 = (c + r * Math.sin(a0)).toFixed(2), x1 = (c + r * Math.cos(a1)).toFixed(2), y1 = (c + r * Math.sin(a1)).toFixed(2);
+      d += `<path d="M${c} ${c}L${x0} ${y0}A${r} ${r} 0 0 1 ${x1} ${y1}Z" class="${i < k.filled ? "on" : ""}"/>`;
+    }
+    return `<svg class="clock-svg" viewBox="0 0 60 60" width="60" height="60" aria-hidden="true">${d}</svg>`;
+  }
   const unit = (id) => bt.units.find((u) => u.id === id);
   const initials = (n) => (n || "?").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "?";
   function range(a, b) {
@@ -442,7 +454,7 @@
       return `<section class="zone" data-zone="${i}" aria-label="Zone ${esc(z.name)}">
         <svg class="zart" viewBox="0 0 150 48" aria-hidden="true">${ZONE_ART[i % ZONE_ART.length]}</svg>
         <header><input class="zname" data-bz="${i}" value="${esc(z.name)}" aria-label="Zone name"><button class="btn small ghost" data-x="bt-delzone" data-i="${i}" aria-label="Remove zone">✕</button></header>
-        <button class="cover c-${z.cover || "open"}" data-x="bt-cover" data-i="${i}" title="Partial cover adds 1 Setback to ranged attacks on anyone here. Full cover stops ranged attacks and Spells.">${COVER[z.cover || ""]}</button>
+        <button class="cover c-${z.cover || "open"}" data-x="bt-cover" data-i="${i}" title="Partial cover: #Players' ranged attacks on anyone here add 1 Setback, and ranged attacks that land on #Players here deal 1 less ᴅᴍɢ. Full cover stops ranged attacks and Spells.">${COVER[z.cover || ""]}</button>
         <div class="zbody">${pairs.map(([a, b]) => `<div class="melee" title="Locked in melee (#Touch)">${token(a)}<svg class="swords" viewBox="0 0 40 40" aria-label="in melee"><path d="M6 34 L30 10 M30 10 l4-6 -6 4 M10 26 l4 4 M34 34 L10 10 M10 10 l-4-6 6 4 M30 26 l-4 4"/></svg>${token(b)}</div>`).join("")}${loose.map(token).join("")}
         ${us.length ? "" : '<div class="sm empty">Drag a token here</div>'}</div></section>`;
     }).join(`<div class="zgap" aria-hidden="true"><svg viewBox="0 0 24 60"><path d="M12 4 v52" stroke-dasharray="2 6"/></svg></div>`);
@@ -469,8 +481,8 @@
     return `<div class="battle">
       <div class="bt-head"><h1 class="title-big">THE FIGHT</h1>
         <div class="row bt-round"><span class="sc">Round</span><button class="btn small ghost" data-x="bt-round" data-d="-1" aria-label="Previous round">−</button><b class="rn">${bt.round}</b><button class="btn small ghost" data-x="bt-round" data-d="1" aria-label="Next round">＋</button>
-          <span class="sc" style="margin-left:14px">First this round</span>
-          <button class="btn small ${bt.first === "pc" ? "" : "ghost"}" data-x="bt-first" data-v="pc">#Players</button><button class="btn small ${bt.first === "npc" ? "" : "ghost"}" data-x="bt-first" data-v="npc">#Nonplayers</button></div></div>
+          <button class="btn small" data-x="bt-endround" style="margin-left:14px" title="Warnings the #Players didn't stop land, then every Clock fills 1 segment">End the round</button></div></div>
+      <div class="note sm">Each round: 1) the Oracle warns what every enemy is about to do, 2) the #Players plan, 3) they act in any order, 4) every warning they didn't stop lands, 5) every Clock ticks.</div>
       ${bt.sample ? '<div class="note sm">A sample fight to show how it works. Clear the board to start your own.</div>' : ""}
       <div class="zones" style="--n:${bt.zones.length}">${zones}</div>
       <div class="offcards zone" data-zone="${OFF}"><span class="sc sm">Off the cards · Horizon</span><div class="zbody">${off.map(token).join("") || '<span class="sm">Drag a token here when it\'s beyond every zone.</span>'}</div></div>
@@ -480,9 +492,13 @@
           <div class="row"><button class="btn small ghost" data-x="bt-mine">＋ My second-edition characters</button><button class="btn small ghost" data-x="bt-zone" ${bt.zones.length >= 4 ? "disabled" : ""}>＋ Zone</button><button class="btn small ghost" data-x="bt-clear">Clear the board</button></div>
           <div class="sm">Drag tokens between zones, or tap one and pick its zone. Drop a token on another in the same zone to lock them in melee.</div></div>
         ${panel || `<div class="box"><h2 class="hd">RANGES BY ZONE</h2>
-          <div class="legend"><span class="rng r-touch">Touch</span> locked in melee <span class="rng r-near">Step/Room</span> same zone <span class="rng r-field">Field</span> the next zone <span class="rng r-far">Horizon</span> farther, or off the cards</div>
-          <div class="sm">Tap a token to see its range to everyone else. Moving one zone takes your Move Maneuver. Leaving melee also takes it, and the foe you leave adds 1 Boost to its next attack on you.</div></div>`}
-        <div class="box"><h2 class="hd">READ IT OUT</h2><div class="sm">Before a side plans, the Oracle reads the zones out loud:</div><p class="sayit">${esc(sayIt)}</p></div>
+          <div class="legend"><span class="rng r-touch">Touch</span> locked in melee, ranged Average <span class="rng r-near">Step/Room</span> same zone, ranged Easy <span class="rng r-field">Field</span> the next zone, ranged Average <span class="rng r-far">Horizon</span> farther or off the cards, ranged Hard</div>
+          <div class="sm">Tap a token to see its range to everyone else. Moving one zone takes your Move Maneuver. Leaving melee also takes it, and the foe you leave can still land its warned attack on you unless you Break Away. Trade your Action for a second Move to go two zones.</div></div>`}
+        <div class="box"><h2 class="hd">READ IT OUT</h2><div class="sm">Before the #Players plan, the Oracle reads the zones out loud, then gives every enemy's warning:</div><p class="sayit">${esc(sayIt)}</p></div>
+        <div class="box"><h2 class="hd">CLOCKS</h2>
+          ${bt.clocks.map((k, i) => `<div class="row clock">${clockSvg(k)}<div class="grow"><input class="line-in" data-bk="${i}" value="${esc(k.name)}" aria-label="Clock name"><div class="sm">${k.filled} of ${k.size}${k.filled >= k.size ? " · it happens now" : ""}</div></div><button class="btn small ghost" data-x="bt-ck" data-i="${i}" data-d="-1" aria-label="Empty 1 segment">−</button><button class="btn small ghost" data-x="bt-ck" data-i="${i}" data-d="1" aria-label="Fill 1 segment">＋</button><button class="btn small ghost" data-x="bt-delck" data-i="${i}" aria-label="Remove Clock">✕</button></div>`).join("") || '<div class="sm">No Clocks yet.</div>'}
+          <div class="row"><input id="btClockName" class="line-in grow" placeholder="What happens when it fills" aria-label="New Clock"><select id="btClockSize" aria-label="Segments"><option>2</option><option selected>4</option><option>6</option><option>8</option></select><button class="btn small" data-x="bt-addck">＋ Clock</button></div>
+          <div class="sm">Every Clock fills 1 segment at the end of each round. 2 Threat fills 1 more, a Despair 2. A #Player's Action against it empties 1 on a success. When it fills, it happens.</div></div>
       </div></div>`;
   }
   function btChange() { bt.sample = false; saveBt(); H().rerender(); }
@@ -498,8 +514,15 @@
     const s = bt.sel && unit(bt.sel);
     switch (x) {
       case "bt-sel": { const id = t.dataset.id; bt.sel = bt.sel === id ? "" : id; saveBt(); H().rerender(); return; }
-      case "bt-round": bt.round = Math.max(1, bt.round + +t.dataset.d); bt.first = ""; break;
-      case "bt-first": bt.first = bt.first === t.dataset.v ? "" : t.dataset.v; break;
+      case "bt-round": bt.round = Math.max(1, bt.round + +t.dataset.d); break;
+      case "bt-endround": bt.round++; bt.clocks.forEach((k) => { k.filled = Math.min(k.size, k.filled + 1); }); break;
+      case "bt-ck": { const k = bt.clocks[+t.dataset.i]; if (k) k.filled = Math.max(0, Math.min(k.size, k.filled + +t.dataset.d)); break; }
+      case "bt-delck": bt.clocks.splice(+t.dataset.i, 1); break;
+      case "bt-addck": {
+        const n = document.getElementById("btClockName"), sz = document.getElementById("btClockSize");
+        bt.clocks.push({ name: (n && n.value.trim()) || "Something happens", size: +(sz && sz.value) || 4, filled: 0 });
+        break;
+      }
       case "bt-cover": { const z = bt.zones[+t.dataset.i]; z.cover = z.cover === "" ? "partial" : z.cover === "partial" ? "full" : ""; break; }
       case "bt-zone": if (bt.zones.length < 4) bt.zones.push({ name: "Zone " + (bt.zones.length + 1), cover: "" }); break;
       case "bt-delzone": {
@@ -520,7 +543,7 @@
         Object.values(all).forEach((c) => { if (!bt.units.some((u) => u.cid === c.id)) bt.units.push({ id: "u" + c.id, cid: c.id, name: c.name || "Warrior", side: "pc", zone: 0, foe: "", wounds: (c.wounds || []).filter((w) => w.on).length, max: 4 }); });
         break;
       }
-      case "bt-clear": bt = { round: 1, first: "", sel: "", zones: [{ name: "Zone 1", cover: "" }, { name: "Zone 2", cover: "" }], units: [] }; break;
+      case "bt-clear": bt = { round: 1, first: "", sel: "", zones: [{ name: "Zone 1", cover: "" }, { name: "Zone 2", cover: "" }], units: [], clocks: [] }; break;
       case "bt-w": if (s) s.wounds = Math.max(0, Math.min(s.max, s.wounds + +t.dataset.d)); break;
       case "bt-del": if (s) { bt.units.forEach((u) => { if (u.foe === s.id) u.foe = ""; }); bt.units = bt.units.filter((u) => u !== s); bt.sel = ""; } break;
       default: return;
@@ -534,6 +557,7 @@
   document.addEventListener("change", (e) => {
     const t = e.target;
     if (t.dataset.bz != null) { bt.zones[+t.dataset.bz].name = t.value || "Zone"; return btChange(); }
+    if (t.dataset.bk != null) { const k = bt.clocks[+t.dataset.bk]; if (k) k.name = t.value || "Clock"; return btChange(); }
     const k = t.dataset.bu;
     if (!k) return;
     const s = bt.sel && unit(bt.sel);
