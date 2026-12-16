@@ -388,9 +388,9 @@
           <div class="box"><h2 class="hd">CONDITIONS</h2>${conds}
             <div class="sm">Angry, Exhausted, Ashamed, Afraid and Torn clear with 2 ${sym("advantage")}, Recover, your Drive, Take a Breather or Make Camp. The rest end their own way. Taking one you have marks a Wound. None of them locks.</div></div>
           <div class="box"><h2 class="hd">POSITION</h2>
-            <div class="row"><span class="sm" style="width:70px">Zone</span>${txt("position.zone", c.position.zone, "the bridge, the riverbank…")}</div>
+            <div class="row"><span class="sm" style="width:70px">Hex</span>${txt("position.zone", c.position.zone, "the bridge, the cellar…")}</div>
             <div class="row"><span class="sm" style="width:70px">Engaged</span>${txt("position.engaged", c.position.engaged, "who you're in melee with")}</div>
-            <div class="sm">Engaged is #Touch. Your zone is #Step and #Room, the next zone is #Field, farther is #Horizon. The <button class="linkish" data-act="tab" data-v="battle">Battle tab</button> shows everyone at once.</div></div>
+            <div class="sm">Engaged is #Touch. Your hex is #Step and #Room, the next hex is #Field, farther is #Horizon. Ranged attacks need a line of fire. The <button class="linkish" data-act="tab" data-v="battle">Battle tab</button> shows everyone at once.</div></div>
           ${X.mid}
         </div>
 
