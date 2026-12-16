@@ -26,7 +26,7 @@
     { name: "Exhausted", text: "+1 Setback to Brawn, Willpower and Presence", clears: true },
     { name: "Ashamed", text: "no Boost from personality", clears: true },
     { name: "Torn", text: "+1 Setback to every roll", clears: true },
-    { name: "Prone", text: "melee at you +1 Boost, ranged from #Field +1 Setback. Ends: stand up (Maneuver)" },
+    { name: "Prone", text: "melee at you +1 Boost, ranged from #Field +1 Setback. Ends: stand up (Ready Maneuver). Dropping Prone is free" },
     { name: "Pinned", text: "can't move, only try to get free. Ends: Brawn or Agility vs Hard, or freed" },
     { name: "Hidden", text: "attacks at you +1 Setback, first attack from hiding +1 Boost. Ends: attack or show yourself" },
     { name: "Unprepared", text: "+1 Setback where you lack the gear. Ends: get the gear or leave" },
@@ -35,7 +35,7 @@
   ];
   const INJURY_TAGS = {
     Slash: [["Gashed Hand", "Agility", "You drop what that hand holds."], ["Cut Brow", "Cunning", "You can't attack farther than #Room."], ["Slashed Thigh", "Agility", "Your Move Maneuver only reaches #Step."], ["Torn Shoulder", "Brawn", "You can't use #Two-Handed weapons."], ["Opened Side", "Willpower", "You take Exhausted."], ["Laid Open", "Brawn", "You can't Take a Breather until someone Tends your Wounds."]],
-    Pierce: [["Stuck Arm", "Agility", "No ranged attacks until you pull it out with a Maneuver."], ["Pierced Lung", "Willpower", "You take Exhausted."], ["Spiked Foot", "Agility", "You fall Prone."], ["Shot Hand", "Agility", "You drop what that hand holds."], ["Gut Wound", "Brawn", "You can't Take a Breather until someone Tends your Wounds."], ["Eye Wound", "Cunning", "You can't attack farther than #Room."]],
+    Pierce: [["Stuck Arm", "Agility", "No ranged attacks until you pull it out with a Fix Gear Maneuver."], ["Pierced Lung", "Willpower", "You take Exhausted."], ["Spiked Foot", "Agility", "You fall Prone."], ["Shot Hand", "Agility", "You drop what that hand holds."], ["Gut Wound", "Brawn", "You can't Take a Breather until someone Tends your Wounds."], ["Eye Wound", "Cunning", "You can't attack farther than #Room."]],
     Blunt: [["Ringing Head", "Intellect", "You lose your next Maneuver."], ["Cracked Ribs", "Brawn", "You take Exhausted."], ["Broken Fingers", "Agility", "You drop what that hand holds."], ["Knocked Flat", "Agility", "You fall Prone."], ["Crushed Knee", "Agility", "Your Move Maneuver only reaches #Step."], ["Concussed", "Cunning", "You take Unprepared until the Scene ends."]],
     Fire: [["Singed Hands", "Agility", "You drop what you hold."], ["Choking Smoke", "Willpower", "You take Exhausted."], ["Burned Face", "Presence", "You take Ashamed."], ["Scorched Pack", "Intellect", "One item you carry loses all its Uses."], ["Blistered Skin", "Brawn", "You can't spend armor Uses until you Make Camp."], ["Panic", "Willpower", "You take Angry."]],
     Cold: [["Numb Fingers", "Agility", "You drop what you hold."], ["Frostbitten Toes", "Agility", "Your Move Maneuver only reaches #Step."], ["Chilled Through", "Brawn", "You take Exhausted."], ["Sluggish", "Agility", "You act last on your side's turn."], ["Stiff Joints", "Brawn", "You can't use #Two-Handed weapons."], ["Shivering", "Willpower", "You can't Take a Breather while you're cold."]]
