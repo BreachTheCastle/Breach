@@ -95,6 +95,8 @@
     "Learn or Master a Style",
     "Learn or Master a Style · Unbroken or Warlord"
   ];
+  // Past Level 10 the class gives nothing new: each Level Up is an Advancement and a training rank.
+  const levelText = (l) => l <= 10 ? WARRIOR_LEVELS[l - 1] : "No class features past Level 10. Choose 1 Advancement from any group, the Level 10 group included";
   const STYLE_LEVELS = [1, 3, 5, 7, 9, 10];
   const DIFFICULTIES = ["Simple", "Easy", "Average", "Hard", "Daunting", "Formidable"];
 
@@ -341,7 +343,7 @@
       return `<div class="style-row"><span title="${esc(l)}" style="font-size:17px">${n}</span><span class="c"><input type="checkbox" class="cb" data-act="style" data-s="${n}" data-v="1" ${r >= 1 ? "checked" : ""} aria-label="${n} learned"></span><span class="c"><input type="checkbox" class="cb" data-act="style" data-s="${n}" data-v="2" ${r >= 2 ? "checked" : ""} ${r < 1 ? "disabled" : ""} aria-label="${n} mastered"></span></div>
         ${r ? `<div class="sm" style="margin:-4px 0 4px">${md(l)}${r >= 2 ? " <b>Mastered:</b> " + md(m) : ""}</div>` : ""}`;
     }).join("");
-    const levels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<button class="lvl ${n <= lvl ? "on" : ""} ${[3, 7, 10].includes(n) ? "key" : ""}" data-act="level" data-v="${n}" title="Level ${n}: ${esc(WARRIOR_LEVELS[n - 1])}" aria-label="Level ${n}">${n}</button>`).join("");
+    const levels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<button class="lvl ${n <= lvl ? "on" : ""} ${[3, 7, 10].includes(n) ? "key" : ""}" data-act="level" data-v="${n}" title="Level ${n}: ${esc(levelText(n))}" aria-label="Level ${n}">${n}</button>`).join("");
     const xp = [0, 1, 2, 3, 4].map((i) => `<button class="pip ${i < c.xp ? "on" : ""}" style="border-radius:0;width:18px;height:18px" data-act="xp" data-v="${i + 1}" aria-label="Experience ${i + 1}"></button>`).join("");
     const talismans = c.talismans.map((t, i) => `<div class="row">${cb(`talismans.${i}.kindled`, t.kindled, "Kindled")}${txt(`talismans.${i}.name`, t.name, "Talisman")}</div>`).join("");
     const f7 = lvl >= 7 ? `<div class="row"><span class="sm" style="width:58px">Lv 7</span><select data-f="feature7" class="grow"><option value="">Class Feature…</option>${FEATURES7.map(([n]) => `<option ${c.feature7 === n ? "selected" : ""}>${n}</option>`).join("")}</select></div>
@@ -400,12 +402,12 @@
             <div class="style-row sm"><span></span><span class="c">Learned</span><span class="c">Mastered</span></div>${styles}
             <div class="sm">Learn 1 at Level 1. At 3, 5, 7, 9 and 10, learn a new Style or Master one you know.</div></div>
           <div class="box"><h2 class="hd">LEVELS</h2><div class="levels">${levels}</div>
-            <div class="sm"><b>Level ${lvl}:</b> ${esc(WARRIOR_LEVELS[lvl - 1])}</div>
+            ${lvl > 10 ? `<div class="row" style="gap:6px"><span class="lvl on key" style="width:auto;padding:0 10px;border-radius:15px">Level ${lvl}</span><button class="btn small ghost" data-act="level" data-v="${lvl - 1}" aria-label="Back one level">−</button></div>` : ""}<div class="sm"><b>Level ${lvl}:</b> ${esc(levelText(lvl))}</div>
             ${lvl >= 3 ? `<div class="feature"><div class="row" style="justify-content:space-between"><span class="sc">Level 3 · No Mercy</span><label class="row sm">used this Scene ${cb("noMercyUsed", c.noMercyUsed, "No Mercy used")}</label></div><div class="sm">Once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene.</div></div>` : `<div class="sm">Level 3: No Mercy. Level 7: a Class Feature. Level 10: Unbroken or Warlord.</div>`}
             ${featRows ? `<div class="sc sm" style="margin-top:6px">Feats</div>${featRows}` : '<div class="sm">Levels 2, 4, 6 and 8: a Feat.</div>'}
             ${f7}${cap}
-            <div class="row" style="gap:6px"><span class="sm" style="margin-right:4px">Experience</span>${xp}<span class="grow"></span>${c.xp >= 5 && lvl < 10 ? '<button class="btn small" data-act="levelup">Level Up</button>' : ""}</div>
-            <div class="sm">Mark Experience from End the Session and the Train downtime. Five boxes fill a Level. Each Level Up: choose 1 Advancement, add 1 training rank, and take your Level's Feature.</div></div>
+            <div class="row" style="gap:6px"><span class="sm" style="margin-right:4px">Experience</span>${xp}<span class="grow"></span>${c.xp >= 5 ? '<button class="btn small" data-act="levelup">Level Up</button>' : ""}</div>
+            <div class="sm">Mark Experience from End the Session and the Train downtime. Five boxes fill a Level. Each Level Up: choose 1 Advancement, add 1 training rank, and take your Level's Feature. Past Level 10 you keep leveling, but only for Advancements and training.</div></div>
           ${X.right.replace(/^\s*/, "")}
           ${X.paths}
           <div class="box"><h2 class="hd">TALISMANS <small>up to 3 Kindled</small></h2>${talismans}</div>
@@ -536,7 +538,8 @@
       case "level": c.level = n(t.dataset.v); save(); rerender(); break;
       case "xp": c.xp = c.xp === n(t.dataset.v) ? n(t.dataset.v) - 1 : n(t.dataset.v); save(); rerender(); break;
       case "levelup":
-        if (c.level < 10) { c.level++; c.xp = 0; save(); rerender(); setStatus(`Level ${c.level}: ${WARRIOR_LEVELS[c.level - 1]}. Also choose an Advancement and add 1 training rank or a new training word.`); }
+        c.level++; c.xp = 0; save(); rerender();
+        setStatus(c.level > 10 ? `Level ${c.level}: no new class features. Choose 1 Advancement from any group and add 1 training rank or a new training word.` : `Level ${c.level}: ${WARRIOR_LEVELS[c.level - 1]}. Also choose an Advancement and add 1 training rank or a new training word.`);
         break;
       case "rs": rollState[t.dataset.k] = Math.max(0, Math.min(8, rollState[t.dataset.k] + n(t.dataset.d))); rerender(); break;
       case "sheetroll": {

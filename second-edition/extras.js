@@ -31,9 +31,9 @@
 
   // ------------------------------------------------------------ character data restored to the sheet
   const ADV = [
-    { from: 1, opts: [["+1 to any Stat (max 4)", 2, "appr"], ["Gain a Path (and its Starting Move)", 2, "path"], ["Reveal a Struggle", 1], ["Gain a Domain Card", 3, "domain"], ["Change your Class", 0]] },
-    { from: 5, opts: [["+1 to any Stat (max 4)", 1, "appr"], ["Gain a Path (and its Starting Move)", 1, "path"], ["Obtain a magic item (Fine or lower, or one made with your Oracle)", 0], ["Add 2 training ranks", 2, "train"], ["Gain a Domain Card", 2, "domain"], ["Gain a Talent", 1, "talent"]] },
-    { from: 10, opts: [["+1 to your Key Stat (max 5)", 1, "appr"], ["Gain a Path (and its Starting Move)", 1, "path"], ["Obtain an Artifact (one available, or made with your Oracle)", 1], ["Add 2 training ranks", 2, "train"], ["Gain a Domain Card", 2, "domain"], ["Gain a Talent", 1, "talent"]] }
+    { from: 1, opts: [["+1 to any Stat (max 4)", 2, "appr"], ["Gain a Path (and its Starting Move)", 2, "path"], ["Advance a Path: gain one more Move from a Path you have", 4, "pathmove"], ["Reveal a Struggle", 1], ["Gain a Domain Card", 3, "domain"], ["Change your Class", 0]] },
+    { from: 5, opts: [["+1 to any Stat (max 4)", 1, "appr"], ["Gain a Path (and its Starting Move)", 1, "path"], ["Advance a Path: gain one more Move from a Path you have", 10, "pathmove"], ["Obtain a magic item (Fine or lower, or one made with your Oracle)", 0], ["Add 2 training ranks", 2, "train"], ["Gain a Domain Card", 2, "domain"], ["Gain a Talent", 1, "talent"]] },
+    { from: 10, opts: [["+1 to your Key Stat (max 5)", 1, "appr"], ["Gain a Path (and its Starting Move)", 1, "path"], ["Advance a Path: gain one more Move from a Path you have", 4, "pathmove"], ["Obtain an Artifact (one available, or made with your Oracle)", 1], ["Add 2 training ranks", 2, "train"], ["Gain a Domain Card", 2, "domain"], ["Gain a Talent", 1, "talent"]] }
   ];
   function ensure(c) {
     if (!c || c._x) return c;
@@ -43,6 +43,13 @@
       inv: { primary: "", secondary: "", armor: "", carrier: "", coin: 0, pack: [] }, trackers: []
     };
     for (const k in d) if (c[k] == null) c[k] = d[k];
+    if (!c.pathMoves || typeof c.pathMoves !== "object") c.pathMoves = {};
+    // Advance a Path was added as the third row of every Advancement group, so older saves move their boxes down one.
+    if ((c.advV || 1) < 2) {
+      const moved = {};
+      Object.keys(c.adv).forEach((k) => { const [f, i] = k.split("-").map(Number); moved[f + "-" + (i >= 2 ? i + 1 : i)] = c.adv[k]; });
+      c.adv = moved; c.advV = 2;
+    }
     if (Array.isArray(c.paths) && c.paths.length < 4) while (c.paths.length < 4) c.paths.push("");
     // Old preview characters typed gear as free text; keep it in the pack.
     if (Array.isArray(c.gear) && c.gear.some((g) => g && g.name) && !c.inv.pack.length && !c.inv.primary) {
@@ -101,10 +108,20 @@
     // Paths (from Advancements and the Struggle reward, limit 4)
     const pathNames = (ref.paths || []).map((p) => p.name);
     const pathsOwned = Math.min(4, advCount(c, "path") + (/Broaden/.test(c.struggle.reward) ? 1 : 0));
+    const pathMovesAllowed = advCount(c, "pathmove");
+    const pathMovesTaken = Object.keys(c.pathMoves).filter((k) => c.pathMoves[k] && c.paths.includes(k.split("|")[0])).length;
     const paths = c.paths.slice(0, 4).map((p, i) => {
       const P = byName(ref.paths, p);
+      const mv = P ? (P.moves || []).map((m, j) => {
+        if (j === 0) return `<div class="mv"><span class="sc sm">Starting Move</span> <b>${esc(m.name)}</b> ${badge(m.text)}${rd(m.text, 3)}</div>`;
+        const k = p + "|" + m.name;
+        const on = !!c.pathMoves[k];
+        const full = !on && pathMovesTaken >= pathMovesAllowed;
+        return `<label class="pick mv ${full ? "locked" : ""}"><span class="row"><input type="checkbox" data-x="pathmove" data-k="${esc(k)}" ${on ? "checked" : ""} ${full ? "disabled" : ""} aria-label="Take ${esc(m.name)}"><b>${esc(m.name)}</b> ${badge(m.text)}</span>${rd(m.text, 3)}</label>`;
+      }).join("") : "";
+      const taken = P ? (P.moves || []).slice(1).filter((m) => c.pathMoves[p + "|" + m.name]).length : 0;
       return `<div class="row" style="${i < Math.max(pathsOwned, c.paths.filter(Boolean).length) || p ? "" : "opacity:.5"}"><select data-f="paths.${i}" class="grow" aria-label="Path ${i + 1}">${opts(pathNames, p, "Path " + (i + 1) + "…")}</select></div>
-        ${P ? `<details class="mini"><summary>${esc(P.tagline || "")}</summary>${(P.moves || []).map((m) => `<div class="mv"><b>${esc(m.name)}</b> ${badge(m.text)}${rd(m.text, 3)}</div>`).join("")}</details>` : ""}`;
+        ${P ? `<details class="mini"><summary>${esc(P.tagline || "")} · ${1 + taken} of ${(P.moves || []).length} Moves</summary>${mv}</details>` : ""}`;
     }).join("");
 
     // Talents
@@ -151,7 +168,7 @@
 
     return {
       paths: `<div class="box"><h2 class="hd">PATHS <small>${c.paths.filter(Boolean).length} of 4 · ${pathsOwned} from Advancements and Struggle</small></h2>${paths}
-        <div class="sm">Gain Paths from Advancements and the Broaden Your Training Struggle reward. The limit is 4. Path Moves still use v1.86 wording; read them with the Library guide.</div></div>`,
+        <div class="sm">Gain Paths from Advancements and the Broaden Your Training Struggle reward. The limit is 4. A new Path gives its Starting Move. Each <i>Advance a Path</i> box lets you tick one more Move from a Path you have: <b>${pathMovesTaken} of ${pathMovesAllowed}</b> taken. Path Moves still use v1.86 wording; read them with the Library guide.</div></div>`,
       left: `
         <div class="box"><h2 class="hd">ORIGINS AND LOOK</h2>
           <div class="row"><span class="sm" style="width:96px">Community</span>${h.txt("origins.community", c.origins.community, "who raised you")}</div>
@@ -209,6 +226,7 @@
     const get = (path) => path.split(".").reduce((o, k) => (o ? o[k] : undefined), c);
     switch (x) {
       case "adv": { const v = n(t.dataset.v); c.adv[t.dataset.k] = (+c.adv[t.dataset.k] || 0) === v ? v - 1 : v; break; }
+      case "pathmove": { const k = t.dataset.k; if (c.pathMoves[k]) delete c.pathMoves[k]; else c.pathMoves[k] = true; break; }
       case "depth": { const r = c.relationships[n(t.dataset.i)]; const v = n(t.dataset.v); r.depth = r.depth === v ? v - 1 : v; break; }
       case "trk": { const r = c.trackers[n(t.dataset.i)]; const v = n(t.dataset.v); r.val = r.val === v ? v - 1 : v; break; }
       case "addrel": c.relationships.push({ name: "", text: "", depth: 0 }); break;
