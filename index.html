@@ -1612,6 +1612,9 @@ body { background-image: radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 
 .dialog-head { font-family: Cinzel, var(--caps); box-shadow: inset 0 -2px 0 var(--gold); }
 .dialog { box-shadow: 0 0 0 1px color-mix(in srgb, var(--gold) 70%, transparent), 0 16px 48px rgba(0, 0, 0, .4); }
 .btn:not(.outline):not(.cw-create) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold-hi) 45%, transparent); }
+textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
+.uses-name, textarea.uses-name { width: 130px; flex: 0 0 130px; min-height: 0; resize: none; font: 700 12px var(--caps); letter-spacing: .06em; color: var(--accent); }
+.uses-extra { gap: 6px; }
 </style>
 <style>
 .sb-big{font-size:15px;margin:4px 0}.sb-now{font-size:22px;color:var(--accent)}
@@ -6089,7 +6092,8 @@ const SHEET_SECTIONS = {
       return `<div class="pin-card">
         <div class="row"><b class="pin-name">${name}</b>${equippedArmor()?.uid === p.uid ? '<span class="chip strong">Worn</span>' : ""}<button class="remove" data-action="item-pin" data-uid="${escapeHtml(p.uid)}" title="Unpin" aria-label="Unpin ${name}">×</button></div>
         ${p.coin != null ? `<div class="row"><span class="label">Coin</span>${stepper(`inv.${idx}.coin`, 0, info.name === "Coin Purse" ? 250 : 25, v => v + "¢", "Coin")}</div>` : ""}
-        ${p.uses != null ? `<div class="row"><span class="label">Uses</span>${stepper(`inv.${idx}.uses`, 0, 99, v => v + (max != null && max !== "" ? " / " + max : ""), "Uses")}${max != null && max !== "" ? `<button class="btn small outline" data-action="pin-refill" data-uid="${escapeHtml(p.uid)}">Refill</button>` : ""}</div>` : ""}
+        ${p.uses != null ? `<div class="row"><span class="label">${escapeHtml(p.usesName || "Uses")}</span>${stepper(`inv.${idx}.uses`, 0, 99, v => v + (max != null && max !== "" ? " / " + max : ""), "Uses")}${max != null && max !== "" ? `<button class="btn small outline" data-action="pin-refill" data-uid="${escapeHtml(p.uid)}">Refill</button>` : ""}</div>` : ""}
+        ${(p.counters || []).map((c, j) => `<div class="row"><span class="label">${escapeHtml(c.label || "Uses")}</span>${stepper(`inv.${idx}.counters.${j}.n`, 0, +c.max > 0 ? +c.max : 99, v => v + (+c.max > 0 ? " / " + c.max : ""), c.label || "Uses")}</div>`).join("")}
         ${tags ? `<div class="pin-tags">${tags}</div>` : ""}
         ${info.brief ? `<div class="hint">${escapeHtml(stripMarks(info.brief))}</div>` : ""}
         <button class="btn small outline" data-action="pin-open" data-uid="${escapeHtml(p.uid)}">${open ? "Hide full text" : "Read all"}</button>
@@ -6755,7 +6759,7 @@ function drawItemCard(p, inGrid) {
   const badge = p.coin != null
     ? `<span class="item-badge">${+p.coin || 0}¢</span>`
     : p.uses != null && p.uses !== ""
-      ? `<span class="item-badge" title="Uses">${escapeHtml(p.uses)}</span>`
+      ? `<span class="item-badge" title="${escapeHtml(p.usesName || "Uses")}">${escapeHtml(p.uses)}</span>`
       : "";
   const kind = info.type === "Weapon" ? " weapon" : info.type === "Carrier" ? " carrier" : "";
   const info2 = info;
@@ -6863,7 +6867,7 @@ const canHaul = p => haulUsed(p) + haulWeight(p) <= haulMax();
 function isPinned(p) {
   if (p.pin === true) return true;
   if (p.pin === false || p.area === "ground") return false;
-  return p.coin != null || p.uses != null || (equippedArmor()?.uid === p.uid) || p.area === "hands";
+  return p.coin != null || p.uses != null || (p.counters || []).length > 0 || (equippedArmor()?.uid === p.uid) || p.area === "hands";
 }
 
 /** Name, Ward, Drawback and the numbers for one custom trinket. No two trinkets may share a Ward or a Drawback. */
@@ -6945,7 +6949,7 @@ function drawItemDetail(p) {
   body += `<label class="stack item-notes"><span class="label" data-tip="Your own notes about this item: history, who gave it to you, how you use it. The summary above stays separate.">My notes</span><textarea class="write grow" rows="2" data-item-field="notes" placeholder="Your notes on this item…">${escapeHtml(p.notes || "")}</textarea></label>`;
   const maxUses = p.usesMax ?? info.uses;
   const uses = p.uses != null
-    ? `<div class="row"><span class="label">Uses</span><button class="stepper-btn" data-action="uses" data-d="-1" aria-label="Spend a Use">−</button>`
+    ? `<div class="row"><input class="write uses-name" data-item-field="usesName" data-soft="1" value="${escapeHtml(p.usesName || "")}" placeholder="Uses" aria-label="Name of these Uses (blank: Uses)"><button class="stepper-btn" data-action="uses" data-d="-1" aria-label="Spend a Use">−</button>`
       + `<span class="uses-pair"><input class="write num" type="number" min="0" data-item-field="uses" id="pe-uses" value="${escapeHtml(p.uses)}" aria-label="Uses left"> <span class="uses-slash">/</span> <input class="write num" type="number" min="0" data-item-field="usesMax" id="pe-usesmax" value="${escapeHtml(maxUses ?? "")}" aria-label="Most Uses" placeholder="–"></span>`
       + `<button class="stepper-btn" data-action="uses" data-d="1" aria-label="Restore a Use">+</button>`
       + (maxUses != null && maxUses !== "" ? `<button class="btn small outline" data-action="uses-refill" title="Set Uses back to the most">Refill</button>` : "")
@@ -6953,8 +6957,14 @@ function drawItemDetail(p) {
     : `<div class="row"><span class="label">Uses</span><button class="btn small outline" data-action="item-give-uses">＋ Add Uses</button><span class="hint">to track charges, doses or durability</span></div>`;
   const ii = sheet().inv.indexOf(p);
   if (ii >= 0 && !Array.isArray(p.counters)) p.counters = [];
-  const counters = ii < 0 ? "" : (p.counters || []).map((c, j) => `<div class="row" style="gap:6px">${textBox(`inv.${ii}.counters.${j}.label`, 'placeholder="What it counts (Ammo, Charges…)" style="flex:1"')}${stepper(`inv.${ii}.counters.${j}.n`, 0, 99, null, "Count")}<button class="remove" data-action="remove-row" data-list="inv.${ii}.counters" data-i="${j}" aria-label="Remove counter">×</button></div>`).join("")
-    + `<button class="btn small outline" data-action="add-row" data-list="inv.${ii}.counters" data-kind="counter">＋ Add a counter</button><span class="hint"> for ammunition, charges, or anything else this item needs to track</span>`;
+  const counters = ii < 0 ? "" : (p.counters || []).map((c, j) => {
+    const cp = `inv.${ii}.counters.${j}`, mx = +c.max > 0;
+    return `<div class="row uses-extra">${textBox(`${cp}.label`, 'placeholder="Uses" aria-label="Name of these Uses (blank: Uses)"', "write uses-name")}<button class="stepper-btn" data-action="ctr-step" data-cpath="${cp}" data-d="-1" aria-label="Spend one">−</button>`
+      + `<span class="uses-pair"><input class="write num" type="number" min="0" data-path="${cp}.n" value="${escapeHtml(c.n ?? 0)}" aria-label="Left"> <span class="uses-slash">/</span> <input class="write num" type="number" min="0" data-path="${cp}.max" value="${mx ? escapeHtml(c.max) : ""}" placeholder="–" aria-label="Most"></span>`
+      + `<button class="stepper-btn" data-action="ctr-step" data-cpath="${cp}" data-d="1" aria-label="Restore one">+</button>`
+      + `${mx ? `<button class="btn small outline" data-action="ctr-refill" data-cpath="${cp}" title="Set back to the most">Refill</button>` : ""}<button class="btn small outline" data-action="remove-row" data-list="inv.${ii}.counters" data-i="${j}">Remove</button></div>`;
+  }).join("")
+    + `<div class="row"><button class="btn small outline" data-action="add-row" data-list="inv.${ii}.counters" data-kind="counter">＋ Add more Uses</button><span class="hint">to track more than one thing (ammo, charges, doses…). Name them if you like; unnamed ones are called Uses.</span></div>`;
 
   const hr = handRole(info);
   const grip = hr === "either" ? `<div class="row"><span class="label" data-tip="**Versatile.** You can hold this in either hand. Say which one you're using it as right now.">Using it as</span>${["Primary", "Secondary"].map(g => `<button class="btn small ${((p.grip || (p.x >= 1 ? "Secondary" : "Primary")) === g) ? "" : "outline"}" data-action="grip-set" data-uid="${escapeHtml(p.uid)}" data-v="${g}">${g}</button>`).join("")}</div>` : "";
@@ -8515,7 +8525,7 @@ const NEW_ROWS = {
   quirk:   { name: "", desc: "" },
   tracker: { label: "", value: 0, max: 5, kind: "count" },
   section: { title: "", text: "" },
-  counter: { label: "", n: 0 },
+  counter: { label: "", n: 1, max: 1 },
   note:    { title: "", text: "", color: "#e8a33a" },
   card:    { name: "", lv: 1, type: "", text: "", st: "" },
 };
@@ -9089,6 +9099,16 @@ document.addEventListener("click", e => {
       if (p && inp && inp.value !== "") p.usesMax = +inp.value;   // use whatever is typed in the box right now
       const m = p && (p.usesMax ?? itemInfo(p).uses);
       if (p && m != null && m !== "") { p.uses = +m; changed(true); }
+      break;
+    }
+    case "ctr-refill": {
+      const c = getField(el.dataset.cpath);
+      if (c && +c.max > 0) { c.n = +c.max; changed(true); }
+      break;
+    }
+    case "ctr-step": {
+      const c = getField(el.dataset.cpath);
+      if (c) { const top = +c.max > 0 ? +c.max : 99; c.n = Math.max(0, Math.min(top, (+c.n || 0) + (+el.dataset.d))); changed(true); }
       break;
     }
     case "uses-remove": {
@@ -9863,7 +9883,7 @@ document.addEventListener("change", e => {
     changed(true);
     return;
   }
-  if (t.dataset.itemField) { changed(true); return; }
+  if (t.dataset.itemField) { changed(t.dataset.soft == null); return; }
   if (t.id === "itemType") { library.type = t.value; render(); return; }
   if (t.id === "itemTier") { library.tier = t.value; render(); return; }
 

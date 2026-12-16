@@ -515,15 +515,14 @@ document.addEventListener("click", async e => {
       case "nsend": { if (!noteDraft.text.trim()) throw new Error("Write the note first."); const { error } = await sb.from("oracle_notes").insert({ to_user: noteDraft.to, body: noteDraft.text.trim(), waypoints: noteDraft.wps }); if (error) throw error; noteDraft.to = ""; toast("Note sent."); break; }
       case "eosall": {
         if (!isOracle() || eosBusy) break;
-        const box = b.closest(".cl-card"), xp = box.querySelectorAll('input[data-eosq="xp"]:checked').length, gp = box.querySelectorAll('input[data-eosq="grp"]:checked').length;
-        if (!xp && !gp) { toast("Tick the questions the table answered Yes to first."); break; }
-        if (!confirm(`Give every active sheet ${xp ? `+${xp} Experience` : ""}${xp && gp ? " and " : ""}${gp ? `+${gp} Group Progress` : ""}?`)) break;
+        const box = b.closest(".cl-card"), gp = box.querySelectorAll('input[data-eosq="grp"]:checked').length;
+        if (!gp) { toast("Tick the questions the table answered Yes to first."); break; }
+        if (!confirm(`Give every active sheet +${gp} Group Progress?`)) break;
         const chars = Object.values(api.chars).filter(c => !c.disabled), doneGroups = new Set(), failed = [];
         eosBusy = true; b.disabled = true;
         try {
         for (const c of chars) {
           const s = c.sheet;
-          if (xp) s.xp = Math.min(9, (+s.xp || 0) + xp);
           if (gp) {
             s.grp = s.grp || {};
             s.grp.prog = Math.min(3, (+s.grp.prog || 0) + gp);
