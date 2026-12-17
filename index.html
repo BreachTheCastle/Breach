@@ -1639,6 +1639,12 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-st-name { white-space: nowrap; } .e2-st-name small { font-size: 10.5px; margin-left: 2px; }
 .e2-stats { width: 100%; } .e2-st-pips .pips { flex-wrap: nowrap; }
 .e2-hp-cols { display: grid; grid-template-columns: 1fr; gap: 4px 16px; }
+.e2-face { position: relative; }
+.e2-drop { font-size: 11px; line-height: 1; padding: 0 3px; margin-left: 2px; }
+.e2-addafter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; }
+.e2-addafter .btn { padding: 0 4px; }
+.adv-locked > summary { cursor: pointer; }
+.e2-talents { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 16px; }
 .e2-hp-cols .e2-debs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .e2-armor-tags { font-size: 14px; margin-top: 4px; }
 .e2-cond { align-items: flex-start; }
@@ -3361,6 +3367,8 @@ const canCast = () => castMode() !== "none";
 
 function castingLimit() {
   const s = sheet();
+  // Second edition: the Casting Limit is your Key Stat's score (1 to 5).
+  if (s.e2?.key && E2R().classes?.[s.cls]) return (+s.e2.stats?.[s.e2.key] || 0) - (castMode() === "path" ? 1 : 0) + (+s.cast.bonus || 0);
   if (!s.keyStat) return null;
   return (+s.stats[s.keyStat] || 0) - (castMode() === "path" ? 1 : 0) + (+s.cast.bonus || 0);
 }
@@ -3625,7 +3633,7 @@ function advFollowUp(text) {
   }
   else if (/Path/i.test(t)) go("paths", null, "Advancement taken: pick your new Path on the Paths tab.");
   else if (/Domain Card/i.test(t)) go("domains", null, "Advancement taken: add your new card on the Domain Cards tab.");
-  else if (/Talent/i.test(t)) go(null, "talents", "Advancement taken: pick your new Talent.");
+  else if (/Talent/i.test(t)) go(null, "levels", "Advancement taken: pick your new Talent in Levels & Class Features.");
   else if (/Stress/i.test(t)) setStatus(`Advancement taken: max Stress is now ${stressMax()}.`);
   else if (/magic item|Artifact/i.test(t)) go("items", null, "Advancement taken: work out the item with the Oracle, then add it from the Items tab.");
   else if (/Struggle/i.test(t)) go("bondsStruggles", null, "Advancement taken: reveal your Struggle on the Bonds & Struggles tab.");
@@ -3844,7 +3852,7 @@ function e2QuickRoll(st, el) {
   const card = el?.closest?.(".rcard, .move-card, .path-move, .domain-card");
   const name = card?.querySelector(".rc-name, .card-name, .move-name, b")?.textContent?.trim();
   const P = e2Pool(st, { train: rollerState.e2train ?? "", diff: rollerState.e2diff ?? 2 }), r = e2RollPool(P.pool);
-  rollerState.log.unshift({ total: r.success ? "✔" : "✘", cls: r.success ? "hit" : "miss", text: `${name ? `<b>${escapeHtml(name)}</b> · ` : ""}${r.success ? "Success" : "Failure"} · ${st}`, e2: e2ResultHtml(r) });
+  rollerState.log.unshift(e2LogEntry(r, `${name ? `<b>${escapeHtml(name)}</b> · ` : ""}${E2_SHORT[st] || st}`));
   drawRoller();
 }
 function quickRoll(stat, el) {
@@ -4104,7 +4112,9 @@ function section(id, title, body, { extra = "", notes = true, cls = "", onBoard 
       + `<div class="resize-grip" data-resize-section="${escapeHtml(id)}" data-resize-mode="xy" title="Drag corner to resize (double-click to reset height)"></div>`
     : "";
 
-  const style = (cols ? `grid-column:span ${cols};` : "") + extraStyle;
+  // Default second-edition layout: the right-hand boxes start at a fixed column, so the two columns never mix.
+  const rightCol = cols && cols < 12 && E2_RIGHT.has(id) && !(layout?.order || []).length && typeof layout?.width?.[id] !== "number";
+  const style = (cols ? (rightCol ? `grid-column:${13 - cols} / span ${cols};` : `grid-column:span ${cols};`) : "") + extraStyle;
   const bodyStyle = onBoard ? sectionBodyStyle(height) : "";
 
   return `<section class="section ${cls} ${closed ? "closed" : ""}" data-section="${escapeHtml(id)}" style="${style}">`
@@ -4137,8 +4147,42 @@ function packBoard() {
       el.style.gridRowEnd = "span " + Math.ceil(h / BOARD_ROW_PX);
     }
     keepQuestsUnderBurdens(board);
+    if (balanceE2Sides(board)) for (const el of kids) {
+      el.style.gridRowEnd = "";
+      el.style.gridRowEnd = "span " + Math.ceil((el.getBoundingClientRect().height + 16) / BOARD_ROW_PX);
+    }
     stretchColumns(board, kids);
   }
+}
+
+/**
+ * Default second-edition layout: Pinned items and Trackers are small, so each goes to whichever
+ * column is shorter. That keeps both columns ending level, whatever the class shows.
+ */
+function balanceE2Sides(board) {
+  const s = sheet();
+  if (!s?.e2 || (s.custom.layout.order || []).length || prefs.play || !board.querySelector(':scope > [data-section="stats"]')) return false;
+  const bw = board.getBoundingClientRect();
+  if (bw.width < 900) return false;
+  const band = [...board.children].filter(el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.width < bw.width - 4; });
+  const side = el => el.getBoundingClientRect().left - bw.left > bw.width * 0.3 ? "R" : "L";
+  const bottom = sd => Math.max(0, ...band.filter(el => side(el) === sd).map(el => el.getBoundingClientRect().bottom));
+  let moved = false;
+  // Fold-away groups in Advancements open by themselves when that evens the columns out.
+  const fill = () => { for (const el of band) { el.style.gridRowEnd = ""; el.style.gridRowEnd = "span " + Math.ceil((el.getBoundingClientRect().height + 16) / BOARD_ROW_PX); } };
+  for (const d of board.querySelectorAll(':scope > [data-section="advancements"] details.adv-locked:not([open])')) {
+    const before = Math.abs(bottom("R") - bottom("L"));
+    d.open = true; fill();
+    if (Math.abs(bottom("R") - bottom("L")) >= before) { d.open = false; fill(); } else moved = true;
+  }
+  for (const id of ["trackers", "pinned"]) {
+    const el = board.querySelector(`:scope > [data-section="${id}"]`);
+    if (!el || typeof s.custom.layout.width?.[id] === "number" || !band.includes(el)) continue;
+    const h = el.getBoundingClientRect().height + 16, sd = side(el);
+    const diff = sd === "R" ? bottom("R") - bottom("L") : bottom("L") - bottom("R");
+    if (diff > h) { el.style.gridColumn = sd === "R" ? "1 / span 5" : "6 / span 7"; moved = true; }
+  }
+  return moved;
 }
 
 /** Quests always sits in the same column as Burdens & Banes, right under it. */
@@ -4415,7 +4459,8 @@ function drawStartingMoveSection() {
   const tierOpts = Array.from({ length: tierMax }, (_, i) => `<option value="${i + 1}"${curTier === i + 1 ? " selected" : ""}>${i + 1}</option>`).join("");
   const tierExtra = `<div class="move-tier">${withTip(label("tier", "Tier"), move.tierNote || R.notes.tier)}<select class="tier-sel" data-path="move.tier" data-num="1" data-redraw="1" aria-label="Grade">${tierOpts}</select></div>`;
 
-  return section("startingMove", titleHtml, body, { extra: tierExtra, cls: "move-section", notes: false });
+  // Rebuilt classes grow by Level, not Tier, so their core Move has no Tier picker.
+  return section("startingMove", titleHtml, body, { extra: e2Class() ? "" : tierExtra, cls: "move-section", notes: false });
 }
 
 /**
@@ -6053,6 +6098,8 @@ const SHEET_SECTIONS = {
           + (ticked ? `<span class="adv-count">${state === "done" ? "✓ taken" : ticked + " / " + boxes}</span>` : "")
           + `</div>`;
       }).join("");
+      // Groups you can't take yet fold away (tap to read them), so the box only takes the room it needs.
+      if (!open) return `<details class="adv-locked"><summary class="move-heading">From Level ${tier.from} · locked</summary>${opts}</details>`;
       return head + opts;
     }).join("");
 
@@ -6291,7 +6338,7 @@ const SHEET_SECTIONS = {
     );
   },
 
-  talents() {
+  talents(bodyOnly) {
     const s = sheet();
     const slot = i => {
       const t = R.talents.find(x => x.name === s.talents[i]);
@@ -6303,6 +6350,7 @@ const SHEET_SECTIONS = {
           + notesBox(`talentNotes.${i}`, "Add notes", { min: 50, placeholder: "What you chose, details, how you use it" }) + `</div>` : "")
         + `</div>`;
     };
+    if (bodyOnly) return `<div class="e2-talents">${slot(0)}${slot(1)}</div>`;
     return section("talents", label("secTalents", "Talents"), slot(0) + '<hr class="divider">' + slot(1));
   },
 
@@ -6482,15 +6530,22 @@ const E2_CODE = { s: "success", f: "failure", a: "advantage", t: "threat", T: "t
 const E2_ORDER = ["proficiency", "ability", "boost", "challenge", "difficulty", "setback"];
 const e2Die = k => window.BHMD ? BHMD.die(k) : k;
 const e2Sym = k => window.BHMD ? BHMD.sym(k) : k;
-const e2fmt = t => formatRules(String(t || "")).replace(/^<p>|<\/p>$/g, "");
+// Short Stats are swapped out before the rules formatter runs (it only knows the old Stats), then coloured.
+const e2fmt = t => formatRules(String(t || "").replace(/(^|[\s(\/,+−-])(\+?)(BRA|AGI|INT|CUN|WIL|PRE)\b/g, "$1\u0001$2$3\u0002")).replace(/^<p>|<\/p>$/g, "")
+  .replace(/\u0001(\+?)(BRA|AGI|INT|CUN|WIL|PRE)\u0002/g, (m, plus, st) => `<span class="statw st-${st} tip" data-tip="${escapeHtml(`**${E2_FROM_SHORT[st]}.** ` + ((E2R().stats || []).find(x => x.name === E2_FROM_SHORT[st])?.use || ""))}">${plus}${st}</span>`);
 /** Second-edition Stats written short (+BRA, AGI…) get their colour and a hover tip, as Stats do everywhere on the site. */
 const e2StatWords = h => h.replace(/(^|[\s(\/,>+−-])(\+?)(BRA|AGI|INT|CUN|WIL|PRE)\b(?![^<]*>)/g, (m, pre, plus, st) => `${pre}<span class="statw st-${st} tip" data-tip="${escapeHtml(`**${E2_FROM_SHORT[st]}.** ` + ((E2R().stats || []).find(x => x.name === E2_FROM_SHORT[st])?.use || ""))}">${plus}${st}</span>`);
 const e2md = t => e2StatWords(window.BHMD ? BHMD.render(String(t || ""), { symbols: true }) : formatRules(t));
 const e2inline = t => e2StatWords(window.BHMD ? BHMD.inline(escapeHtml(String(t || ""))) : escapeHtml(String(t || "")));
 function e2Rand(n) { const a = new Uint32Array(1), lim = Math.floor(0x100000000 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; }
+const e2RollDie = k => { const f = e2Rand(E2_FACES[k].length); return { kind: k, face: f + 1, syms: E2_FACES[k][f] }; };
 function e2RollPool(pool) {
   const dice = [];
-  for (const k of E2_ORDER) for (let i = 0; i < (pool[k] || 0); i++) { const f = e2Rand(E2_FACES[k].length); dice.push({ kind: k, face: f + 1, syms: E2_FACES[k][f] }); }
+  for (const k of E2_ORDER) for (let i = 0; i < (pool[k] || 0); i++) dice.push(e2RollDie(k));
+  return e2Tally(dice);
+}
+/** Reads a set of rolled dice: cancels Successes against Failures and Advantage against Threat. */
+function e2Tally(dice) {
   const c = { s: 0, f: 0, a: 0, t: 0, T: 0, D: 0 };
   dice.forEach(d => d.syms.forEach(x => c[x]++));
   const succ = c.s + c.T - c.f - c.D, adv = c.a - c.t;
@@ -6499,7 +6554,7 @@ function e2RollPool(pool) {
 const e2Class = (s = sheet()) => E2R().classes?.[s?.cls] || null;
 /* HP and Debilities. Max HP is the class's Starting HP +1 per Level; a Wound threshold at half and at a quarter. */
 const E2_ARMOR_TAGS = ["Blunt", "Slash", "Pierce", "Fire", "Cold"];
-const e2HpMax = () => Math.max(1, (+charClass()?.hpBase || 8) + e2Lv() - 1);
+const e2HpMax = () => Math.max(1, +charClass()?.hpBase || 8);
 const e2Half = m => Math.floor(m / 2);
 const e2Quarter = m => Math.max(1, Math.floor(m / 4));
 const e2ThreeQ = m => Math.ceil(m * 3 / 4);
@@ -6632,15 +6687,27 @@ function e2PoolHtml(pool, compact) {
   if (compact) return `<span class="e2-pool">${own}${opp ? `<span class="e2-vs">vs</span>${opp}` : ""}</span>`;
   return `<span class="e2-pool">${own || '<span class="hint">no dice</span>'}<span class="hint"> against </span>${opp || '<span class="hint">nothing</span>'}</span>`;
 }
-function e2ResultHtml(r) {
+const e2Word = r => r.success ? (r.net.adv < 0 ? "Success, Threat left" : "Success") : (r.net.adv > 0 ? "Failure, Advantage left" : "Failure");
+/** A Move roll in the roller history, kept as dice so you can take some away or add more after rolling. */
+function e2LogEntry(r, label) {
+  return { e2dice: r.dice, e2label: label, total: r.success ? "✔" : "✘", cls: r.success ? "hit" : "miss", text: `${e2Word(r)}${label ? " · " + label : ""}`, e2: "" };
+}
+function e2LogRefresh(l) {
+  const r = e2Tally(l.e2dice);
+  Object.assign(l, { total: r.success ? "✔" : "✘", cls: r.success ? "hit" : "miss", text: `${e2Word(r)}${l.e2label ? " · " + l.e2label : ""}` });
+  return r;
+}
+function e2ResultHtml(r, li) {
   const n = r.net, parts = [];
   parts.push(n.succ > 0 ? `${e2Sym("success")} ${n.succ} Success${n.succ > 1 ? "es" : ""}` : `${e2Sym("failure")} ${-n.succ || 0} Failure${n.succ < -1 ? "s" : ""} left`);
   if (n.adv > 0) parts.push(`${e2Sym("advantage")} ${n.adv} Advantage`);
   if (n.adv < 0) parts.push(`${e2Sym("threat")} ${-n.adv} Threat`);
   if (n.triumph) parts.push(`${e2Sym("triumph")} ${n.triumph} Triumph`);
   if (n.despair) parts.push(`${e2Sym("despair")} ${n.despair} Despair`);
-  const faces = r.dice.map(d => `<span class="e2-face" title="${d.kind} die rolled ${d.face}">${e2Die(d.kind)}${d.syms.length ? d.syms.map(x => e2Sym(E2_CODE[x])).join("") : '<small class="hint">blank</small>'}</span>`).join("");
-  return `<div class="e2-net">${parts.map(p => `<span>${p}</span>`).join("")}</div><div class="e2-faces">${faces}</div>`;
+  const edit = li != null;
+  const faces = r.dice.map((d, j) => `<span class="e2-face" title="${d.kind} die rolled ${d.face}">${e2Die(d.kind)}${d.syms.length ? d.syms.map(x => e2Sym(E2_CODE[x])).join("") : '<small class="hint">blank</small>'}${edit ? `<button class="remove e2-drop" data-rl="e2drop" data-log="${li}" data-i="${j}" aria-label="Take this ${d.kind} die away" title="Take this die away">×</button>` : ""}</span>`).join("");
+  const add = edit ? `<div class="e2-addafter"><span class="hint">Add a die:</span>${E2_ORDER.map(k => `<button class="btn small outline" data-rl="e2addafter" data-log="${li}" data-k="${k}" aria-label="Roll one more ${k} die" title="Roll one more ${k} die">＋${e2Die(k)}</button>`).join("")}</div>` : "";
+  return `<div class="e2-net">${parts.map(p => `<span>${p}</span>`).join("")}</div><div class="e2-faces">${faces}</div>${add}`;
 }
 
 /* ---------- Sheet sections ---------- */
@@ -6715,7 +6782,7 @@ function e2WoundsSection() {
   }).join("");
   const nDeb = e2DebOn().length;
   return section("wounds", label("secHp", "HP & Debilities"),
-    `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}) +1 each Level Up. **Wound thresholds:** at ${thr.map(x => `${x.name} (${x.n})`).join(", ")} you take a Wound. You take it again each time you drop past one after healing above it. At 0 HP, *Face Death*.`)}</div>
+    `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wound thresholds:** at ${thr.map(x => `${x.name} (${x.n})`).join(", ")} you take a Wound. You take it again each time you drop past one after healing above it. At 0 HP, *Face Death*.`)}</div>
     <div class="e2-hp-track" role="group" aria-label="HP track">${track}</div>
     <div class="e2-hp-key hint">${thr.map(x => `<span class="thr-key">${x.mark}</span> Wound at ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
     <div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
@@ -6753,13 +6820,16 @@ function e2LevelsSection() {
   const s = sheet(), e = e2(), k = e2Class(s), lv = e2Lv();
   const head = `<div class="row"><b>Level ${lv}</b> ${stepper("level", 1, 30, null, "Level")}<span class="label">Experience</span>${pips("e2.xp", 5, "Experience")}
     <button class="btn small" data-action="e2-levelup" ${(+e.xp || 0) < 5 ? "disabled" : ""}>Level Up</button></div>
-    <div class="hint">Mark Experience from End the Session. Five boxes fill a Level. Each Level Up: +1 max HP, choose 1 Advancement, add 1 training rank, and take your Level's feature.</div>`;
-  if (!k) return section("levels", "Levels", head + `<div class="callout">UNFINISHED: ${escapeHtml(charClass().name)}'s Feats and Class Features come with its rework. Until then its Starting Move and Class Options work as they are.</div>`);
+    <div class="hint">Mark Experience from End the Session. Five boxes fill a Level. Each Level Up: choose 1 Advancement, add 1 training rank, and take your Level's feature.</div>`;
+  if (!k) return section("levels", "Levels", head + `<div class="callout">UNFINISHED: ${escapeHtml(charClass().name)}'s Feats and Class Features come with its rework. Until then its Starting Move and Class Options work as they are.</div>` + e2TalentsHtml());
   const table = k.levels.map((t, i) => `<div class="e2-lv${i + 1 <= lv ? " got" : ""}"><b>${i + 1}</b> ${escapeHtml(t)}</div>`).join("");
   const pick = (path, list, empty) => { const cur = getField(path); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint">${e2fmt(x.text)}</div>` : ""); };
   const feats = k.featLevels.filter(L => L <= lv).map(L => `<div class="stack"><span class="label">Level ${L} Feat</span>${pick(`e2.feats.${L}`, k.feats.filter(f => f.name === e.feats[L] || !Object.values(e.feats).includes(f.name)), "Choose a Feat…")}</div>`).join("");
-  const picks = k.styleLevels.filter(L => L <= lv).length, used = Object.values(e.styles || {}).reduce((n, x) => n + (x?.l ? 1 : 0) + (x?.m ? 1 : 0), 0);
-  const styles = `<div class="move-heading">${withTip("Fighting Styles", "Learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both.", "label")} <span class="hint">${used} of ${picks} picks</span></div>
+  const picks = (k.styleLevels || []).filter(L => L <= lv).length, used = Object.values(e.styles || {}).reduce((n, x) => n + (x?.l ? 1 : 0) + (x?.m ? 1 : 0), 0);
+  const artsN = (si) => { const x = charClass().extras?.[si]; return x ? x.blocks.filter((b, bi) => b.ctl === "check" && getField(`extra.${si}.${bi}`)).length : 0; };
+  const arts = k.arts ? `<div class="move-heading">${withTip("Arcane Arts", "Tick the Arts you know on the Class Options tab. Minor Arts: 2 at Level 1 and 2 more each Level. Major Arts: one at Levels 5, 7, 9 and 10.", "label")}</div>
+    <div class="row e2-arts"><span><b>Minor Arts</b> ${artsN(0)} of ${Math.min(20, k.arts.minorPerLevel * lv)} known</span><span><b>Major Arts</b> ${artsN(1)} of ${k.arts.majorLevels.filter(L => L <= lv).length} known</span><button class="btn small outline" data-action="guide-go" data-t="classOptions" data-sec="">Open Class Options</button></div>` : "";
+  const styles = !k.styles ? arts : `<div class="move-heading">${withTip("Fighting Styles", "Learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both.", "label")} <span class="hint">${used} of ${picks} picks</span></div>
     <div class="e2-styles">${k.styles.map(st => { const x = e.styles?.[st.name] || {}; return `<div class="e2-style${x.l ? " on" : ""}"><div class="row"><b>${escapeHtml(st.name)}</b><label class="row hint">${tickBox(`e2.styles.${st.name}.l`, false, st.name + " learned")} Learned</label><label class="row hint">${tickBox(`e2.styles.${st.name}.m`, !x.l, st.name + " mastered")} Mastered</label></div>
       <div class="e2-style-t${x.l ? " got" : ""}"><span class="e2-ends-k">Learned</span> ${e2fmt(st.learned)}</div><div class="e2-style-t${x.m ? " got" : ""}"><span class="e2-ends-k">Mastered</span> ${e2fmt(st.mastered)}</div></div>`; }).join("")}</div>`;
   const sig = k.signature ? `<div class="e2-feat"><div class="row"><b>Level ${k.signature.level} · ${escapeHtml(k.signature.name)}</b>${lv >= k.signature.level ? `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this Scene")} used this Scene</label>` : '<span class="chip">locked</span>'}</div><div class="hint">${e2fmt(k.signature.text)}</div></div>` : "";
@@ -6768,7 +6838,8 @@ function e2LevelsSection() {
     + (k.mastery ? `<div class="e2-feat"><b>${escapeHtml(k.mastery.name)}.</b> <span class="hint">${e2fmt(k.mastery.text)}</span></div>` : "")
     + styles + sig + (feats || `<div class="hint">Levels 2, 4, 6 and 8: a Feat.</div>`)
     + (lv >= 7 ? `<div class="stack"><span class="label">Level 7 Class Feature</span>${pick("e2.feature", k.features, "Choose a Class Feature…")}</div>` : "")
-    + (lv >= 10 ? `<div class="stack"><span class="label">Level 10 capstone</span>${pick("e2.capstone", k.capstones, "Choose your capstone…")}</div>` : ""));
+    + (lv >= 10 ? `<div class="stack"><span class="label">Level 10 capstone</span>${pick("e2.capstone", k.capstones, "Choose your capstone…")}</div>` : "")
+    + e2TalentsHtml());
 }
 
 function e2GlanceHtml() {
@@ -6810,18 +6881,22 @@ SHEET_SECTIONS.turn = e2TurnSection;
 SHEET_SECTIONS.conditions = e2CondSection;
 SHEET_SECTIONS.levels = e2LevelsSection;
 // Removed in the second edition (kept word for word on the Archive page). Character data for them is kept.
-["vigor", "debilities", "burdens", "quests", "growth", "afflictions"].forEach(k => { delete SHEET_SECTIONS[k]; });
+// Talents live inside Levels & Class Features, so they're never a short box squeezed in a corner.
+const talentsBody = SHEET_SECTIONS.talents;
+const e2TalentsHtml = () => `<div class="move-heading">${withTip("Talents", "Two Talents to start. The Gain a Talent Advancement adds more.", "label")}</div>${talentsBody(true)}`;
+["vigor", "debilities", "burdens", "quests", "growth", "afflictions", "talents"].forEach(k => { delete SHEET_SECTIONS[k]; });
 {
   const startingMove = SHEET_SECTIONS.startingMove;
   // A rebuilt class's old Starting Move (the Warrior's 7-rank Fighting Styles) is replaced by its Levels box.
-  SHEET_SECTIONS.startingMove = () => e2Class() ? "" : startingMove();
+  SHEET_SECTIONS.startingMove = () => e2Class() && !e2Class().keepStartingMove ? "" : startingMove();
 }
 Object.assign(SECTION_NAMES, { stats: "Stats", turn: "Your turn", training: "Ancestry, Traits & Training", wounds: "HP & Debilities", conditions: "Conditions", levels: "Levels & Class Features" });
 // Layout on 12 columns: Stats (5) beside HP (7); Ancestry, Traits & Training (6) with Your turn under it, beside Conditions (6);
 // Levels (7) with Talents and Pinned items under it, beside Advancements (5); then full-width boxes.
-DEFAULT_SHEET_ORDER.splice(0, DEFAULT_SHEET_ORDER.length, "stats", "wounds", "training", "conditions", "turn", "levels", "advancements", "talents", "pinned", "trackers", "camping", "startingMove",
+DEFAULT_SHEET_ORDER.splice(0, DEFAULT_SHEET_ORDER.length, "stats", "wounds", "training", "conditions", "turn", "levels", "advancements", "pinned", "trackers", "camping", "startingMove",
   "pinnedMoves", "loadout", "quirksDrive", "appearance", "relationships", "notes");
-Object.assign(SECTION_DEFAULTS, { trackers: 5, stats: 7, wounds: 5, training: 7, conditions: 5, turn: 7, levels: 7, advancements: 5, talents: 5, pinned: 7, camping: 7 });
+var E2_RIGHT = new Set(["wounds", "conditions", "levels", "pinned", "trackers", "startingMove"]);
+Object.assign(SECTION_DEFAULTS, { trackers: 7, stats: 5, wounds: 7, training: 5, conditions: 7, turn: 5, levels: 7, advancements: 5, pinned: 7, camping: 7, startingMove: 7 });
 
 function sheetOrder() {
   const s = sheet();
@@ -6887,7 +6962,7 @@ function creationGuide() {
     ["Origins", !!(s.ancestry && (s.exps || []).filter(e => (e.text || "").trim()).length >= 2), "sheet", "banner", tip(1)],
     ["Starting Move", !!(s.guide && s.guide.move), "sheet", "startingMove", tip(2), true],
     ["Stats", !!(s.sb && s.sb.done) || (!!s.keyStat && +s.stats[s.keyStat] === 2), "sheet", "stats", tip(3)],
-    ["Talents, Drive & Flaws", (s.talents || []).filter(Boolean).length >= 1 && !!s.drive && (s.quirks || []).some(q => q.name), "sheet", "talents", tip(4)],
+    ["Talents, Drive & Flaws", (s.talents || []).filter(Boolean).length >= 1 && !!s.drive && (s.quirks || []).some(q => q.name), "sheet", "levels", tip(4)],
     ["Domain cards", loadout >= 2, "domains", "", "Pick 2 cards from your Domains for your loadout."],
     ["Gear", (s.inv || []).some(p => p.area !== "trinkets"), "inventory", "", tip(5)],
     ["Name & Appearance", !!(s.name || "").trim(), "sheet", "appearance", tip(6)],
@@ -9324,7 +9399,7 @@ document.addEventListener("click", e => {
     }
     case "e2-wound": e2WoundDialog(1); break;
     case "e2-deb-mark": e2MarkDebility(el.dataset.d); break;
-    case "e2-levelup": { const e = e2(); if ((+e.xp || 0) < 5) break; s.level = e2Lv() + 1; e.xp = 0; e2SyncHp(); changed(true); setStatus(`Level ${s.level}! +1 max HP. Choose 1 Advancement and add 1 training rank.`); break; }
+    case "e2-levelup": { const e = e2(); if ((+e.xp || 0) < 5) break; s.level = e2Lv() + 1; e.xp = 0; e2SyncHp(); changed(true); setStatus(`Level ${s.level}! Choose 1 Advancement and add 1 training rank.`); break; }
     case "e2-adv-stat": { const e = e2(), st = el.dataset.st, mx = +el.dataset.max || 4; closeDialog(); if ((+e.stats[st] || 0) >= mx) { setStatus(`${st} is already at its max (${mx}).`); break; } e.stats[st] = (+e.stats[st] || 0) + 1; changed(true); setStatus(`${st} is now ${e.stats[st]}.`); break; }
     case "e2-group": listSearch.e2group = el.dataset.g; render(); break;
     case "e2-page": rulesSel.e2 = +el.dataset.i; rulesTab = "core"; rulesQuery = ""; render({ top: true }); break;
@@ -11261,7 +11336,7 @@ function drawRoller() {
   const dStatOpts = `<option value="">No Stat</option>` + [...STATS, "VIG"].map(x => `<option value="${x}" ${R_.dmgStat === x ? "selected" : ""}>${x} ${signed(s ? statTotal(x) : 0)}</option>`).join("");
   const wp = rollerWeapons();
   const wOpts = `<option value="">Pick a weapon…</option>` + wp.map((w, i) => `<option value="${i}" ${R_.weapon === String(i) ? "selected" : ""}>${escapeHtml(w.name)}${w.dmg ? " (" + w.dmg + ")" : ""}</option>`).join("");
-  const log = R_.log.slice(0, 12).map(l => l.e2 ? `<div class="rl-row e2 ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span>${l.e2}</div>` : `<div class="rl-row ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span></div>`).join("") || `<div class="hint">Nothing rolled yet.</div>`;
+  const log = R_.log.slice(0, 12).map((l, li) => l.e2dice ? `<div class="rl-row e2 ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span>${e2ResultHtml(e2Tally(l.e2dice), li)}</div>` : l.e2 ? `<div class="rl-row e2 ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span>${l.e2}</div>` : `<div class="rl-row ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span></div>`).join("") || `<div class="hint">Nothing rolled yet.</div>`;
   box.innerHTML = `<div class="rl-head"><b>🎲 Dice</b><button class="remove" data-rl="close" aria-label="Close">×</button></div>
   <div class="rl-body">
    ${s ? (() => {
@@ -11279,7 +11354,7 @@ function drawRoller() {
     <div class="rl-dice">${["ability", "proficiency", "boost", "difficulty", "challenge", "setback"].map(dieBtn).join("")}</div>
     <div class="rl-line">${e2PoolHtml(P.pool)}<button class="btn rl-go" data-rl="e2roll">Roll ${E2_SHORT[st] || st}</button>${Object.keys(R_.e2adj || {}).some(k => R_.e2adj[k]) || R_.e2upm || R_.e2upt ? `<button class="btn small outline" data-rl="e2reset">Reset dice</button>` : ""}</div>
     ${P.why.length ? `<div class="hint">${P.why.map(escapeHtml).join(" · ")}</div>` : ""}
-    <div class="hint">Add or take away any die with − and +. Need at least 1 Success left after cancelling. Threat on your roll is the Oracle's to spend; Advantage is yours.</div></div>
+    <div class="hint">Add or take away any die with − and + before you roll. After you roll, × takes a die away and ＋ rolls one more. Need at least 1 Success left after cancelling. Threat on your roll is the Oracle's to spend; Advantage is yours.</div></div>
     <div class="rl-sec"><div class="rl-t">Ask the Oracle</div>
     <div class="rl-line">${[["likely", "Likely"], ["even", "50/50"], ["unlikely", "Unlikely"]].map(([v, l]) => `<button class="btn small outline" data-rl="e2oracle" data-v="${v}">${l}</button>`).join("")}</div>
     <div class="hint">A yes-or-no question. Likely rolls ${e2Die("ability")}${e2Die("ability")} against ${e2Die("difficulty")}, 50/50 ${e2Die("ability")}${e2Die("ability")} against ${e2Die("difficulty")}${e2Die("difficulty")}, Unlikely ${e2Die("ability")} against ${e2Die("difficulty")}${e2Die("difficulty")}.</div></div>`;
@@ -11333,6 +11408,11 @@ document.addEventListener("click", e => {
     adj[kk] = (+adj[kk] || 0) + (+b.dataset.d); drawRoller();
   }
   else if (k === "e2reset") { Object.assign(rollerState, { e2adj: {}, e2upm: 0, e2upt: 0 }); drawRoller(); }
+  else if (k === "e2drop" || k === "e2addafter") {
+    const l = rollerState.log[+b.dataset.log]; if (!l?.e2dice) return;
+    l.e2dice = k === "e2drop" ? l.e2dice.filter((_, j) => j !== +b.dataset.i) : [...l.e2dice, e2RollDie(b.dataset.k)];
+    e2LogRefresh(l); drawRoller();
+  }
   else if (k === "clearlog") { rollerState.log = []; drawRoller(); }
   else if (k === "e2oracle") {
     const v = b.dataset.v, pool = { ability: v === "unlikely" ? 1 : 2, difficulty: v === "likely" ? 1 : 2 };
@@ -11349,7 +11429,7 @@ document.addEventListener("click", e => {
     const R_ = rollerState, e = e2(), st = R_.e2stat || e.key || "Brawn";
     const P = e2RollerPool();
     const r = e2RollPool(P.pool), tr = e.train[+R_.e2train];
-    R_.log.unshift({ total: r.success ? "✔" : "✘", cls: r.success ? "hit" : "miss", text: `${r.success ? (r.net.adv < 0 ? "Success, with Threat" : "Success") : "Failure"} · ${E2_SHORT[st] || st}${R_.e2train !== "" && R_.e2train != null && tr ? " + " + escapeHtml(tr.w) : ""}`, e2: e2ResultHtml(r) });
+    R_.log.unshift(e2LogEntry(r, `${E2_SHORT[st] || st}${R_.e2train !== "" && R_.e2train != null && tr ? " + " + escapeHtml(tr.w) : ""}`));
     Object.assign(R_, { e2adj: {}, e2upm: 0, e2upt: 0, e2pers: false });
     drawRoller();
   }

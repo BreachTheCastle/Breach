@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797550021624,
-  "version": "v2.0",
-  "vname": "Second Edition"
+  "stamp": 1797551840763,
+  "version": "v2.1",
+  "vname": "The Conduit"
  },
  "ref": {
   "notes": {
@@ -3677,7 +3677,7 @@ window.BH_RULES = {
     "title": "The Conduit",
     "blurb": "Your magic comes from a Source, and you are a master at shaping it.",
     "namesHint": "e.g. Ba'al, Cadeus, Harjaz, Hawk, Ioulos, Lenna, Paride, Niblung, Salah, Tassan, Temujin",
-    "hopeFeature": "**Raw Power:** Spend **3 Hope** to maximize any number of your ᴅᴍɢ dice on an attack that deals magical ᴅᴍɢ.",
+    "hopeFeature": "**Raw Power:** at Level 3, once per Scene, a Spell you cast that deals ᴅᴍɢ deals +2 ᴅᴍɢ.",
     "casting": "",
     "vig": -1,
     "hpBase": 6,
@@ -3689,13 +3689,13 @@ window.BH_RULES = {
       "Where your magic came from. Examples:\n✦ A bloodline: dragon, fey, fiend, celestial, giant.\n✦ An object: a star shard, a cursed ring, an old crown.\n✦ A blessing or pact: a god, a spirit, a patron.\n✦ A place or event: a ley line, a lightning strike, a failed experiment.",
       "Name 3 things your magic does. Examples:\n✦ Dragon blood: fire, wings, terror.\n✦ Fey blessing: illusions, charm, dreams.\n✦ Star shard: light, gravity, visions.\n✦ Sea spirit's pact: water, storms, sea creatures.",
       "How others can tell you're using it. Examples: your eyes glow, frost spreads from your feet, your shadow moves on its own, you smell of brimstone.",
-      "Picked Custom? Write your own ❮7-9❯ option here, worked out with the Oracle."
+      "Picked Custom? Write your own Price here, worked out with the Oracle."
      ],
      "tierMax": 6,
      "blocks": [
       {
        "t": "text",
-       "md": "Your magic comes from a **Source**, like a bloodline, an object, or a blessing. Wherever it came from, it lives in you now, and you've mastered it. When you invoke magic that fits your **Source** and follows your **Aspects**, you can **Cast a Spell+Key**. Your body is your arcane focus: it can't be taken, removed, or dispelled without doing something to your body."
+       "md": "Your magic comes from a **Source**, like a bloodline, an object, or a blessing. Wherever it came from, it lives in you now, and you've mastered it. When you invoke magic that fits your **Source** and follows your **Aspects**, you can *Cast a Spell* with **Willpower** (+WIL) and a casting training word. Your **Casting Limit** is your Willpower. Your body is your arcane focus: it can't be taken, removed, or dispelled without doing something to your body."
       },
       {
        "t": "row",
@@ -3720,13 +3720,13 @@ window.BH_RULES = {
       },
       {
        "t": "row",
-       "label": "❮7-9❯ Option",
-       "md": "You may swap it when you **Make Camp**, and write your own with the Oracle any time.",
+       "label": "Your Price",
+       "md": "When you *Cast a Spell* and get a Success with Threat left, this is the unique option your magic gives you. You may swap it when you *Make Camp*, and write your own with the Oracle any time.",
        "ctl": "pick",
        "opts": [
         {
          "name": "Recoil",
-         "text": "The power tears through you on its way out; take 1d4 true ᴅᴍɢ."
+         "text": "The power tears through you on its way out: lose 1 HP."
         },
         {
          "name": "Laid Bare",
@@ -3734,11 +3734,11 @@ window.BH_RULES = {
         },
         {
          "name": "Offering",
-         "text": "Your Source wants something back: a drop of blood, a treasured trinket, a secret spoken aloud, an hour of silence. The Oracle names it. Give it before the Scene ends, or **mark 2 Stress** when the Scene ends."
+         "text": "Your Source wants something back: a drop of blood, a treasured trinket, a secret spoken aloud, an hour of silence. The Oracle names it. Give it before the Scene ends, or take 1 Condition when the Scene ends."
         },
         {
          "name": "Temptation",
-         "text": "The Oracle names something selfish your power wants. Do it before the Scene ends (it causes trouble the Oracle can use) and **clear 1 marked Condition**, because it feels good. Or refuse and **mark 2 Stress**."
+         "text": "The Oracle names something selfish your power wants. Do it before the Scene ends (it causes trouble the Oracle can use) and clear 1 Condition, because it feels good. Or refuse and take Torn."
         },
         {
          "name": "Untamed",
@@ -3754,15 +3754,15 @@ window.BH_RULES = {
         },
         {
          "name": "Deeply Felt",
-         "text": "It takes more out of you than it should. Mark **1 Stress**."
+         "text": "It takes more out of you than it should. Take 1 Condition of the Oracle's choice."
         },
         {
          "name": "Flare-Up",
-         "text": "Your power runs hot until the Scene ends: your Spells deal +1d4 ᴅᴍɢ, but each one also catches one extra target the Oracle chooses, friend or foe."
+         "text": "Your power runs hot until the Scene ends: your Spells deal +1 ᴅᴍɢ, but each one also catches one extra target the Oracle chooses, friend or foe."
         },
         {
          "name": "Spent",
-         "text": "You're running on empty. Your next **Cast a Spell** before the Scene ends has ᴅɪꜱ."
+         "text": "You're running on empty. Your next *Cast a Spell* before the Scene ends adds 1 {setback} die."
         },
         {
          "name": "Custom",
@@ -3775,11 +3775,11 @@ window.BH_RULES = {
        "label": "Custom Option",
        "md": "",
        "ctl": "write",
-       "tip": "Picked Custom? Write your own ❮7-9❯ option here, worked out with the Oracle."
+       "tip": "Picked Custom? Write your own Price here, worked out with the Oracle."
       },
       {
        "t": "text",
-       "md": "**Minor Arts**: you know 2. You learn 2 per Tier, so you know all 20 at Tier 10; tick them in the Arcane Arts. Before you Cast a Spell of ᴍᴀɢ 1 or higher, you may apply up to 2 Arts you know."
+       "md": "**Arcane Arts:** you know 2 **Minor Arts** at Level 1 and learn 2 more each Level, so you know all 20 at Level 10. From Level 5 you also learn **Major Arts**. Tick them on the Class Options tab. Before you *Cast a Spell* of ᴍᴀɢ 1 or higher, apply up to 2 Arts you know."
       }
      ]
     },
@@ -3790,12 +3790,12 @@ window.BH_RULES = {
       "blocks": [
        {
         "t": "text",
-        "md": "Minor Arts shape a Spell as you cast it. You learn **2 per Tier** of Living Power, so you know ***all 20 at Tier 10***. Before you **Cast a Spell** of ᴍᴀɢ 1 or higher, apply up to **2 Arts** you know, each only once (Invigorating is the one exception). Arts never apply to Rituals and never raise a Spell’s ᴍᴀɢ unless they say so. Tick the Arts you know."
+        "md": "Minor Arts shape a Spell as you cast it. You know **2 at Level 1** and learn **2 more each Level**, so you know ***all 20 at Level 10***. Before you *Cast a Spell* of ᴍᴀɢ 1 or higher, apply up to **2 Arts** you know, each only once (Invigorating is the one exception). Arts never apply to Rituals and never raise a Spell's ᴍᴀɢ unless they say so. Tick the Arts you know."
        },
        {
         "t": "row",
         "label": "Cascading",
-        "md": "After the Spell resolves, mark **1 Condition** to have it resolve again against another valid target in range that it hasn’t affected.",
+        "md": "After the Spell resolves, take **1 Condition** to have it resolve again against another valid target in range that it hasn't affected.",
         "ctl": "check"
        },
        {
@@ -3807,7 +3807,7 @@ window.BH_RULES = {
        {
         "t": "row",
         "label": "Draining",
-        "md": "If the Spell deals ᴅᴍɢ, you regain HP equal to a quarter of the ᴅᴍɢ dealt, rounded down.",
+        "md": "If the Spell deals ᴅᴍɢ, you regain 1 HP.",
         "ctl": "check"
        },
        {
@@ -3819,7 +3819,7 @@ window.BH_RULES = {
        {
         "t": "row",
         "label": "Empowered",
-        "md": "Add 1 more die of the same size to the Spell's ᴅᴍɢ roll. Annihilating never doubles this die.",
+        "md": "The Spell deals +1 ᴅᴍɢ. Annihilating never doubles this.",
         "ctl": "check"
        },
        {
@@ -3837,13 +3837,13 @@ window.BH_RULES = {
        {
         "t": "row",
         "label": "Forceful",
-        "md": "Before you roll, mark **1 Stress** to roll with ᴀᴅᴠ.",
+        "md": "Before you roll, take **1 Condition** (Exhausted fits) to upgrade 1 {ability} die in your pool to a {proficiency} die.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Invigorating",
-        "md": "Mark **1 Condition**. You or one target of the Spell regains 1d6 HP. You can apply this Art twice to the same Spell (using both of your Arts) to make it 1d8 instead.",
+        "md": "Take **1 Condition**. You or one target of the Spell regains 2 HP. You can apply this Art twice to the same Spell (using both of your Arts) to make it 3 HP instead.",
         "ctl": "check"
        },
        {
@@ -3873,7 +3873,7 @@ window.BH_RULES = {
        {
         "t": "row",
         "label": "Steady",
-        "md": "Ignore one source of ᴅɪꜱ on this **Cast a Spell**, other than the ᴅɪꜱ for casting a Spell whose ᴍᴀɢ equals your Casting Limit.",
+        "md": "Remove 1 {setback} die from this *Cast a Spell*.",
         "ctl": "check"
        },
        {
@@ -3885,7 +3885,7 @@ window.BH_RULES = {
        {
         "t": "row",
         "label": "Sure",
-        "md": "Reroll 1 of the Spell’s ᴅᴍɢ dice and keep the higher result.",
+        "md": "After you roll, reroll 1 of your {ability} or {proficiency} dice and keep the new result.",
         "ctl": "check"
        },
        {
@@ -3897,7 +3897,7 @@ window.BH_RULES = {
        {
         "t": "row",
         "label": "Unbound",
-        "md": "**Cast a Spell** your Source would not normally allow. Treat the Spell's ᴍᴀɢ as 1 higher when you compare it to your Casting Limit.",
+        "md": "*Cast a Spell* your Source would not normally allow. Treat the Spell's ᴍᴀɢ as 1 higher when you compare it to your Casting Limit.",
         "ctl": "check"
        },
        {
@@ -3909,7 +3909,7 @@ window.BH_RULES = {
        {
         "t": "row",
         "label": "Warding",
-        "md": "Until the Scene ends, the first time you would take ᴅᴍɢ, reduce it by 1d6.",
+        "md": "Until the Scene ends, the first time you would take ᴅᴍɢ, take 2 less.",
         "ctl": "check"
        }
       ]
@@ -3919,12 +3919,12 @@ window.BH_RULES = {
       "blocks": [
        {
         "t": "text",
-        "md": "A Major Art counts as ***both of your Arts***, so it is the only Art on its Spell. When you use one, ***mark Conditions equal to half the Spell’s ᴍᴀɢ*** (rounded down). Learn them from your **Level Up** choices: **twice from Level 5**, and **twice more from Level 10**. Tick the Arts you know."
+        "md": "A Major Art counts as ***both of your Arts***, so it is the only Art on its Spell. When you use one, ***take Conditions equal to half the Spell's ᴍᴀɢ*** (rounded down). You learn one at **Levels 5, 7, 9 and 10**. Tick the Arts you know."
        },
        {
         "t": "row",
         "label": "Annihilating",
-        "md": "Double the number of dice in the Spell's ᴅᴍɢ roll. Dice added by other Arts, like Empowered, aren't doubled.",
+        "md": "Double the Spell's ᴅᴍɢ. ᴅᴍɢ added by other Arts, like Empowered, isn't doubled.",
         "ctl": "check"
        },
        {
@@ -3936,13 +3936,13 @@ window.BH_RULES = {
        {
         "t": "row",
         "label": "Eternal",
-        "md": "One ongoing Spell you cast through your **Arts** lasts until it's dispelled, you end it, or it's overcome by ordinary means. You can have 1 Eternal Spell at a time. It only works on your Arts (never Domain cards, items, or other Moves), and it can't stretch an effect that protects from ᴅᴍɢ or hides you (Resilience, less ᴅᴍɢ, [[Invisible]], [[Cloaked]]); those still end when the Scene does.",
+        "md": "One ongoing Spell you cast through your **Arts** lasts until it's dispelled, you end it, or it's overcome by ordinary means. You can have 1 Eternal Spell at a time. It only works on your Arts (never Domain cards, items, or other Moves), and it can't stretch an effect that protects from ᴅᴍɢ or hides you (less ᴅᴍɢ, Invisible, Cloaked); those still end when the Scene does.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Perfected",
-        "md": "Raise the result one step: a ❮6-❯ becomes a ❮7-9❯, and a ❮7-9❯ becomes a ❮10+❯.",
+        "md": "Move the result one step up: a Failure becomes a Success with Threat left, and a Success with Threat left becomes a Success.",
         "ctl": "check"
        },
        {
@@ -22390,13 +22390,142 @@ window.BH_RULES = {
       "level": 3,
       "text": "Once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene."
      },
-     "page": "*An expert in arms. Sharpen your weapons with precision.* The Warrior is the first class rebuilt on the new rules, and the Sheet tab is built for it.\n\n- **Key Stat:** Brawn.\n- **Suggested Stats:** Brawn 3, Agility 2, Willpower 2, Cunning 2, Intellect 1, Presence 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Swordplay, Axes and Hammers, Spears, Archery, Brawling, Shields, Soldiering, Tactics, Intimidation.\n- **Suggested Traits:** Stubborn, Loyal, Hot-headed, Grim, Proud, Steady.\n- **HP:** 10, the Warrior's Starting HP, +1 each Level. Starting gear stays as it is on the site: two Common weapons, one Common armor, one carrier and your Coin Purse. Until weapons are converted, a light weapon is ᴅᴍɢ 1, most are ᴅᴍɢ 2 and a heavy one is ᴅᴍɢ 3, every Crit rating is 3, and your armor works by its tags.\n\n### Core Move: Fighting Styles\n\n**Weapon Mastery:** you can Attack with Brawn or Agility with any weapon, whichever you like.\n\n**Styles:** learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both. That's the whole core Move: no ranks to track, no tables of tags.\n\n| Style | Learned | Mastered |\n| --- | --- | --- |\n| **Archer** | Your ranged attacks add 1 {boost} die. | Spend 2 Advantage on a ranged hit to hit a second target within #Step of the first. |\n| **Brawler** | Your unarmed strikes deal ᴅᴍɢ 1, and 2 Advantage knocks the target Prone. | Your unarmed strikes deal ᴅᴍɢ 2. |\n| **Dualwielder** | With a weapon in each hand, upgrade 1 die on your melee attacks. | Spend 2 Advantage on a hit to strike a second foe within #Touch. |\n| **Duelist** | With a one-handed weapon and your other hand empty, a foe only hits you back on *Trade Blows* when 2 Threat show, not 1. | Once per fight, when a warned melee attack would land on you, it misses and you make a free attack back. |\n| **Heavyhitter** | Ignore #Clumsy. With a #Two-Handed weapon, spend 2 Advantage on a hit to deal +1 ᴅᴍɢ. | That costs only 1 Advantage. |\n| **Thrower** | Any weapon you hold can be thrown up to #Room, and it comes back to your hand at the end of your turn. | Throw two weapons as one Action: one roll, and each deals its ᴅᴍɢ. |\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Armor Drill** | Once per fight, stop 1 ᴅᴍɢ with your armor without spending a Use. |\n| **Shield Bash** | With a shield, spend 2 Advantage on a melee hit to knock the foe Prone. |\n| **Battle Cry** | Once per fight, as a Maneuver, give every #Companion within #Room 1 {boost} die on their next attack. |\n| **Read the Fight** | At the start of a fight, ask the Oracle which foe is most dangerous. Your first attack on it adds 1 {boost} die. |\n| **Hard to Kill** | The first time each fight you'd take a Wound from a threshold, you don't. |\n| **Weapon Care** | When you Make Camp, restore 1 Use to a weapon or armor. |\n| **Quick Feet** | When you leave melee, the foe's warned attack doesn't follow you. |\n| **Stand Firm** | You can't be knocked Prone while you're on your feet and holding a weapon. |\n\n### Level 3: No Mercy\n\nThe Warrior's old Hope Feature, as its signature Feature. **No Mercy:** once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Iron Wall** | Your Take Cover Maneuver also covers a #Companion within #Touch. |\n| **Cleave** | When a hit drops a foe, make a free attack on another foe within #Touch. |\n| **Single Combat** | Against a single foe, add 1 {boost} die to your attacks. |\n| **Grit Teeth** | Once per fight, regain 3 HP as a Maneuver. |\n| **Bodyguard** | When you Protect Another, every attack you take for them deals 1 less ᴅᴍɢ. |\n| **Weapon Focus** | Choose a weapon group. Your Attacks with it upgrade 1 extra die. |\n\n### Level 10: Capstone (choose 1)\n\n- **Unbroken:** the first time you'd Face Death each fight, you drop to 1 HP instead.\n- **Warlord:** each round, give every #Companion 1 {boost} die.\n\n### The Warrior from 1 to 10\n\n| Level | The Warrior gains |\n| --- | --- |\n| 1 | Fighting Styles (Weapon Mastery + 1 Style) |\n| 2 | A Feat |\n| 3 | No Mercy · learn or Master a Style |\n| 4 | A Feat |\n| 5 | Learn or Master a Style |\n| 6 | A Feat |\n| 7 | A Class Feature · learn or Master a Style |\n| 8 | A Feat |\n| 9 | Learn or Master a Style |\n| 10 | Learn or Master a Style · Unbroken or Warlord |\n| 11 and up | Nothing new from the class: 1 Advancement and 1 training rank |\n"
+     "page": "*An expert in arms. Sharpen your weapons with precision.*\n\n- **Key Stat:** Brawn.\n- **Suggested Stats:** Brawn 3, Agility 2, Willpower 2, Cunning 2, Intellect 1, Presence 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Swordplay, Axes and Hammers, Spears, Archery, Brawling, Shields, Soldiering, Tactics, Intimidation.\n- **Suggested Traits:** Stubborn, Loyal, Hot-headed, Grim, Proud, Steady.\n- **HP:** 10, the Warrior's Starting HP. Leveling up doesn't change it. Starting gear stays as it is on the site: two Common weapons, one Common armor, one carrier and your Coin Purse. Until weapons are converted, a light weapon is ᴅᴍɢ 1, most are ᴅᴍɢ 2 and a heavy one is ᴅᴍɢ 3, every Crit rating is 3, and your armor works by its tags.\n\n### Core Move: Fighting Styles\n\n**Weapon Mastery:** you can Attack with Brawn or Agility with any weapon, whichever you like.\n\n**Styles:** learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both. That's the whole core Move: no ranks to track, no tables of tags.\n\n| Style | Learned | Mastered |\n| --- | --- | --- |\n| **Archer** | Your ranged attacks add 1 {boost} die. | Spend 2 Advantage on a ranged hit to hit a second target within #Step of the first. |\n| **Brawler** | Your unarmed strikes deal ᴅᴍɢ 1, and 2 Advantage knocks the target Prone. | Your unarmed strikes deal ᴅᴍɢ 2. |\n| **Dualwielder** | With a weapon in each hand, upgrade 1 die on your melee attacks. | Spend 2 Advantage on a hit to strike a second foe within #Touch. |\n| **Duelist** | With a one-handed weapon and your other hand empty, a foe only hits you back on *Trade Blows* when 2 Threat show, not 1. | Once per fight, when a warned melee attack would land on you, it misses and you make a free attack back. |\n| **Heavyhitter** | Ignore #Clumsy. With a #Two-Handed weapon, spend 2 Advantage on a hit to deal +1 ᴅᴍɢ. | That costs only 1 Advantage. |\n| **Thrower** | Any weapon you hold can be thrown up to #Room, and it comes back to your hand at the end of your turn. | Throw two weapons as one Action: one roll, and each deals its ᴅᴍɢ. |\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Armor Drill** | Once per fight, stop 1 ᴅᴍɢ with your armor without spending a Use. |\n| **Shield Bash** | With a shield, spend 2 Advantage on a melee hit to knock the foe Prone. |\n| **Battle Cry** | Once per fight, as a Maneuver, give every #Companion within #Room 1 {boost} die on their next attack. |\n| **Read the Fight** | At the start of a fight, ask the Oracle which foe is most dangerous. Your first attack on it adds 1 {boost} die. |\n| **Hard to Kill** | The first time each fight you'd take a Wound from a threshold, you don't. |\n| **Weapon Care** | When you Make Camp, restore 1 Use to a weapon or armor. |\n| **Quick Feet** | When you leave melee, the foe's warned attack doesn't follow you. |\n| **Stand Firm** | You can't be knocked Prone while you're on your feet and holding a weapon. |\n\n### Level 3: No Mercy\n\n**No Mercy:** once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Iron Wall** | Your Take Cover Maneuver also covers a #Companion within #Touch. |\n| **Cleave** | When a hit drops a foe, make a free attack on another foe within #Touch. |\n| **Single Combat** | Against a single foe, add 1 {boost} die to your attacks. |\n| **Grit Teeth** | Once per fight, regain 3 HP as a Maneuver. |\n| **Bodyguard** | When you Protect Another, every attack you take for them deals 1 less ᴅᴍɢ. |\n| **Weapon Focus** | Choose a weapon group. Your Attacks with it upgrade 1 extra die. |\n\n### Level 10: Capstone (choose 1)\n\n- **Unbroken:** the first time you'd Face Death each fight, you drop to 1 HP instead.\n- **Warlord:** each round, give every #Companion 1 {boost} die.\n\n### The Warrior from 1 to 10\n\n| Level | The Warrior gains |\n| --- | --- |\n| 1 | Fighting Styles (Weapon Mastery + 1 Style) |\n| 2 | A Feat |\n| 3 | No Mercy · learn or Master a Style |\n| 4 | A Feat |\n| 5 | Learn or Master a Style |\n| 6 | A Feat |\n| 7 | A Class Feature · learn or Master a Style |\n| 8 | A Feat |\n| 9 | Learn or Master a Style |\n| 10 | Learn or Master a Style · Unbroken or Warlord |\n| 11 and up | Nothing new from the class: 1 Advancement and 1 training rank |\n"
+    },
+    "conduit": {
+     "key": "Willpower",
+     "suggested": {
+      "Willpower": 3,
+      "Presence": 2,
+      "Intellect": 2,
+      "Agility": 2,
+      "Brawn": 1,
+      "Cunning": 1
+     },
+     "training": [
+      "Channeling",
+      "Spellshaping",
+      "Arcana",
+      "Lore of your Source",
+      "Concentration",
+      "Intimidation",
+      "Persuasion",
+      "Insight"
+     ],
+     "levels": [
+      "Living Power (Source, Aspects, Price) · 2 Minor Arts",
+      "A Feat · 2 Minor Arts",
+      "Raw Power · 2 Minor Arts",
+      "A Feat · 2 Minor Arts",
+      "A Major Art · 2 Minor Arts",
+      "A Feat · 2 Minor Arts",
+      "A Class Feature · a Major Art · 2 Minor Arts",
+      "A Feat · 2 Minor Arts",
+      "A Major Art · 2 Minor Arts",
+      "A Major Art · 2 Minor Arts · Avatar or Limitless"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Source Sense",
+       "text": "You feel magic within #Room. Ask the Oracle what it is and where it came from."
+      },
+      {
+       "name": "Quickened",
+       "text": "Once per fight, *Cast a Spell* of ᴍᴀɢ 0 as a Maneuver instead of your Action."
+      },
+      {
+       "name": "Spell Shield",
+       "text": "Once per fight, as a Maneuver, ward a #Companion within #Room: the next hit on them this round deals 2 less ᴅᴍɢ."
+      },
+      {
+       "name": "Unbound Voice",
+       "text": "You can *Cast a Spell* while Pinned, gagged or bound."
+      },
+      {
+       "name": "Resonance",
+       "text": "When a #Companion within #Room casts a Spell, spend your Maneuver to give them 1 {boost} die."
+      },
+      {
+       "name": "Fourth Aspect",
+       "text": "Name a fourth Aspect for your Source."
+      },
+      {
+       "name": "Overchannel",
+       "text": "Once per fight, upgrade 1 die in your *Cast a Spell* pool. If that roll shows a {despair}, lose 2 HP as well."
+      },
+      {
+       "name": "Wellspring",
+       "text": "When you *Make Camp*, clear 1 more Condition than you would."
+      }
+     ],
+     "features": [
+      {
+       "name": "Deep Well",
+       "text": "Apply up to 3 Minor Arts to a Spell instead of 2."
+      },
+      {
+       "name": "Second Source",
+       "text": "Gain a second Source with 2 Aspects of its own, and a second Price."
+      },
+      {
+       "name": "Counterspell",
+       "text": "Once per Scene, when a #Being within #Field casts a Spell, *Cast a Spell* to unravel it, against Difficulty from its ᴍᴀɢ. On a success, it does nothing."
+      },
+      {
+       "name": "Source Skin",
+       "text": "While you wear no armor, hits deal 1 less ᴅᴍɢ to you."
+      },
+      {
+       "name": "Borrowed Art",
+       "text": "Once per Scene, apply a Minor Art you don't know."
+      },
+      {
+       "name": "Kin to the Source",
+       "text": "Pick one kind of harm that fits your Source, like fire, cold or poison. It deals you no ᴅᴍɢ and can't make you Suffering."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Avatar",
+       "text": "Once per Session, become your Source until the Scene ends: your Casting Limit goes up by 2, and every *Cast a Spell* adds 1 {boost} die."
+      },
+      {
+       "name": "Limitless",
+       "text": "Once per Session, *Cast a Spell* whose ᴍᴀɢ is above your Casting Limit as if it were equal to it."
+      }
+     ],
+     "mastery": {
+      "name": "Living Power",
+      "text": "Your Source, Aspects and Price are in the Living Power box. *Cast a Spell* with +WIL; your Casting Limit is your Willpower."
+     },
+     "signature": {
+      "name": "Raw Power",
+      "level": 3,
+      "text": "Once per Scene, a Spell you cast that deals ᴅᴍɢ deals +2 ᴅᴍɢ."
+     },
+     "arts": {
+      "minorPerLevel": 2,
+      "majorLevels": [
+       5,
+       7,
+       9,
+       10
+      ]
+     },
+     "keepStartingMove": true,
+     "page": "*Your magic comes from a Source, and you are a master at shaping it.*\n\n- **Key Stat:** Willpower. Your Casting Limit is your Willpower.\n- **Suggested Stats:** Willpower 3, Presence 2, Intellect 2, Agility 2, Brawn 1, Cunning 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Channeling, Spellshaping, Arcana, Lore of your Source, Concentration, Intimidation, Persuasion, Insight.\n- **Suggested Traits:** Proud, Restless, Haunted, Curious, Reckless, Composed.\n- **HP:** 6, the Conduit's Starting HP. Leveling up doesn't change it. Starting gear stays as it is on the site.\n\n### Core Move: Living Power\n\nYour magic comes from a **Source**, like a bloodline, an object, or a blessing. Wherever it came from, it lives in you now, and you've mastered it. When you invoke magic that fits your **Source** and follows your **Aspects**, you can *Cast a Spell* with **Willpower** (+WIL) and a casting training word. Your **Casting Limit** is your Willpower. Your body is your arcane focus: it can't be taken, removed, or dispelled without doing something to your body.\n\n- **Your Source:** where your magic came from: a bloodline, an object, a blessing or pact, a place or event.\n- **Aspects:** name 3 things your magic does, like fire, wings and terror for dragon blood. Any ability that fits an Aspect is something you can do with your power.\n- **How it shows:** how others can tell you're using it.\n- **Your Price:** when you *Cast a Spell* and get a Success with Threat left, your Price is one of the options you can choose. Pick one; you may swap it when you *Make Camp*.\n\n| Price | What it does |\n| --- | --- |\n| **Recoil** | The power tears through you on its way out: lose 1 HP. |\n| **Laid Bare** | Your magic gives away a secret about you or your Source: a name, a debt, a weakness, where you came from. The Oracle says who learns it, and they'll use it. |\n| **Offering** | Your Source wants something back: a drop of blood, a treasured trinket, a secret spoken aloud, an hour of silence. The Oracle names it. Give it before the Scene ends, or take 1 Condition when the Scene ends. |\n| **Temptation** | The Oracle names something selfish your power wants. Do it before the Scene ends (it causes trouble the Oracle can use) and clear 1 Condition, because it feels good. Or refuse and take Torn. |\n| **Untamed** | Your magic spills past what you meant and does something you didn't want: it sets something alight, wakes something that was sleeping, shatters something fragile, or hits someone you didn't aim at. The Oracle says what, and it's a real problem, not just a light show. |\n| **Numbed** | One of your senses goes dead until the Scene ends (the Oracle picks sight, hearing, touch, smell, or taste). You simply don't have it: you can't do anything that needs it, and anything you can't sense can catch you unaware. |\n| **Mutation** | Your Source leaves its mark on your body, and it doesn't fade with the Scene: a patch of scales, an eye that changed colour, a hand that's always cold. The Oracle says what it is and the trouble it causes (it slows you, it frightens people, it gets in the way of armor or gloves). It stays until you Make Camp, and the third time you choose this, it stays for good. |\n| **Deeply Felt** | It takes more out of you than it should. Take 1 Condition of the Oracle's choice. |\n| **Flare-Up** | Your power runs hot until the Scene ends: your Spells deal +1 ᴅᴍɢ, but each one also catches one extra target the Oracle chooses, friend or foe. |\n| **Spent** | You're running on empty. Your next *Cast a Spell* before the Scene ends adds 1 {setback} die. |\n| **Custom** | Write your own option in the box below, worked out with the Oracle to cost about as much as the others. |\n\n### Arcane Arts\n\n- **Minor Arts:** you know 2 at Level 1 and learn 2 more each Level. Apply up to 2 to a Spell of ᴍᴀɢ 1 or higher.\n- **Major Arts:** you learn one at Levels 5, 7, 9 and 10. A Major Art is both of your Arts on its Spell, and you take Conditions equal to half the Spell's ᴍᴀɢ (rounded down).\n\nEvery Art is listed on the Class Options tab, where you tick the ones you know.\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Source Sense** | You feel magic within #Room. Ask the Oracle what it is and where it came from. |\n| **Quickened** | Once per fight, *Cast a Spell* of ᴍᴀɢ 0 as a Maneuver instead of your Action. |\n| **Spell Shield** | Once per fight, as a Maneuver, ward a #Companion within #Room: the next hit on them this round deals 2 less ᴅᴍɢ. |\n| **Unbound Voice** | You can *Cast a Spell* while Pinned, gagged or bound. |\n| **Resonance** | When a #Companion within #Room casts a Spell, spend your Maneuver to give them 1 {boost} die. |\n| **Fourth Aspect** | Name a fourth Aspect for your Source. |\n| **Overchannel** | Once per fight, upgrade 1 die in your *Cast a Spell* pool. If that roll shows a {despair}, lose 2 HP as well. |\n| **Wellspring** | When you *Make Camp*, clear 1 more Condition than you would. |\n\n### Level 3: Raw Power\n\n**Raw Power:** once per Scene, a Spell you cast that deals ᴅᴍɢ deals +2 ᴅᴍɢ.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Deep Well** | Apply up to 3 Minor Arts to a Spell instead of 2. |\n| **Second Source** | Gain a second Source with 2 Aspects of its own, and a second Price. |\n| **Counterspell** | Once per Scene, when a #Being within #Field casts a Spell, *Cast a Spell* to unravel it, against Difficulty from its ᴍᴀɢ. On a success, it does nothing. |\n| **Source Skin** | While you wear no armor, hits deal 1 less ᴅᴍɢ to you. |\n| **Borrowed Art** | Once per Scene, apply a Minor Art you don't know. |\n| **Kin to the Source** | Pick one kind of harm that fits your Source, like fire, cold or poison. It deals you no ᴅᴍɢ and can't make you Suffering. |\n\n### Level 10: Capstone (choose 1)\n\n- **Avatar:** Once per Session, become your Source until the Scene ends: your Casting Limit goes up by 2, and every *Cast a Spell* adds 1 {boost} die.\n- **Limitless:** Once per Session, *Cast a Spell* whose ᴍᴀɢ is above your Casting Limit as if it were equal to it.\n\n### The Conduit from 1 to 10\n\n| Level | The Conduit gains |\n| --- | --- |\n| 1 | Living Power (Source, Aspects, Price) · 2 Minor Arts |\n| 2 | A Feat · 2 Minor Arts |\n| 3 | Raw Power · 2 Minor Arts |\n| 4 | A Feat · 2 Minor Arts |\n| 5 | A Major Art · 2 Minor Arts |\n| 6 | A Feat · 2 Minor Arts |\n| 7 | A Class Feature · a Major Art · 2 Minor Arts |\n| 8 | A Feat · 2 Minor Arts |\n| 9 | A Major Art · 2 Minor Arts |\n| 10 | A Major Art · 2 Minor Arts · Avatar or Limitless |\n| 11 and up | Nothing new from the class: 1 Advancement and 1 training rank |\n"
     }
    },
    "pages": [
     {
      "title": "How the new Brightheart plays",
-     "md": "Brightheart now runs on narrative dice: you build a pool from your Stat and training, the Oracle adds danger dice, and the symbols left over tell you if you succeed and what else happens. Your personal tracks are **HP**, **Debilities** and **Conditions**.\n\n- **One roll for everything:** Stat dice + training upgrades + Trait help, against the Oracle's {difficulty} dice. Success or failure, no partial results.\n- **Side effects come from the dice:** Advantage and Triumph are good for you. Threat and Despair are what the Oracle spends to make things worse, so everyone can see when a soft or hard Move happens.\n- **#Players roll, enemies don't:** each round the Oracle warns what every enemy is about to do. The #Players plan and act in any order, and whatever they didn't stop lands at the end of the round. Dangers that run on time, like a collapsing bridge, get a **Clock**.\n- **HP and Debilities:** your HP comes from your class and grows each Level. Dropping to three-quarters, half or a quarter of it gives you a Wound: you mark a Debility (Weakened, Dazed or Confused), which adds a {challenge} die to two Stats. At 0 HP you *Face Death*. Plus one list of Conditions. No Hope, Fear, Stress, Afflictions, Burdens or Banes.\n- **ᴅᴍɢ:** your hit deals the weapon's ᴅᴍɢ +1 for each extra Success. Enemies deal flat ᴅᴍɢ. Armor does what its tags say, like #Block (X): mark a Use to stop X ᴅᴍɢ.\n- **Turns:** 1 Action and 1 Maneuver each round.\n- **Levels 1 to 10:** a class table like D&D, where every level gives your class something of its own. The Warrior is the first class rebuilt.\n\nEverything removed moves to the **Archive** page and an archive file in the repository, so nothing is lost.\n"
+     "md": "Brightheart now runs on narrative dice: you build a pool from your Stat and training, the Oracle adds danger dice, and the symbols left over tell you if you succeed and what else happens. Your personal tracks are **HP**, **Debilities** and **Conditions**.\n\n- **One roll for everything:** Stat dice + training upgrades + Trait help, against the Oracle's {difficulty} dice. Success or failure, no partial results.\n- **Side effects come from the dice:** Advantage and Triumph are good for you. Threat and Despair are what the Oracle spends to make things worse, so everyone can see when a soft or hard Move happens.\n- **#Players roll, enemies don't:** each round the Oracle warns what every enemy is about to do. The #Players plan and act in any order, and whatever they didn't stop lands at the end of the round. Dangers that run on time, like a collapsing bridge, get a **Clock**.\n- **HP and Debilities:** your HP comes from your class and never grows with Levels. Dropping to three-quarters, half or a quarter of it gives you a Wound: you mark a Debility (Weakened, Dazed or Confused), which adds a {challenge} die to two Stats. At 0 HP you *Face Death*. Plus one list of Conditions. No Hope, Fear, Stress, Afflictions, Burdens or Banes.\n- **ᴅᴍɢ:** your hit deals the weapon's ᴅᴍɢ +1 for each extra Success. Enemies deal flat ᴅᴍɢ. Armor does what its tags say, like #Block (X): mark a Use to stop X ᴅᴍɢ.\n- **Turns:** 1 Action and 1 Maneuver each round.\n- **Levels 1 to 10:** a class table like D&D, where every level gives your class something of its own. The Warrior is the first class rebuilt.\n\nEverything removed moves to the **Archive** page and an archive file in the repository, so nothing is lost.\n"
     },
     {
      "title": "The dice",
@@ -22416,7 +22545,7 @@ window.BH_RULES = {
     },
     {
      "title": "HP and Debilities",
-     "md": "Your **HP** is how much more you can take before you go down. Your max HP is your class's **Starting HP** (6 to 10), and it goes up by **1 every Level Up**. Nothing else changes it: Brawn doesn't, and there's no HP Limit.\n\n### Taking ᴅᴍɢ\n\n- **Your hits:** a hit deals the weapon's ᴅᴍɢ (light weapons 1, most weapons 2, heavy weapons 3) **+1 for each Success left over beyond the first**.\n- **Enemy hits:** enemies never roll, so an enemy's hit deals its flat ᴅᴍɢ.\n- **Armor does what its tags say.** Not every armor stops ᴅᴍɢ, and each does it its own way. The common one is **#Block (X)**: mark a Use to stop X ᴅᴍɢ of a hit (Half or All stop half or all of it). **#Toughness (+X)** takes X less ᴅᴍɢ from the named type. Other tags work as written on the armor. Brawn adds nothing. UNFINISHED: armor's numbers aren't converted to the new ᴅᴍɢ yet.\n- **Criticals:** on a hit, spend Advantage equal to the weapon's **Crit rating**, or a Triumph, to land a **Critical**. Until the weapon list is reworked, every weapon's Crit rating is **3**. A Critical on an enemy deals **2 more ᴅᴍɢ**. A Critical on a #Player gives them a **Wound**. Enemies don't roll, so the Oracle can spend a Despair on your roll as a Critical on you.\n- **A Condition you already have:** if you'd take it again, you *Face Desolation*.\n\n### Wounds: three-quarters, half and a quarter\n\nYour HP track has three **Wound thresholds**, one for each Debility: **three-quarters** of your max HP (round up), **half** (round down), and **a quarter** (round down, at least 1). When your HP drops to a threshold or lower, you take a **Wound**. You take it again each time you drop past it after healing above it.\n\n| Max HP | Three-quarters | Half | Quarter |\n| --- | --- | --- | --- |\n| 6 | 5 | 3 | 1 |\n| 8 | 6 | 4 | 2 |\n| 10 | 8 | 5 | 2 |\n| 12 | 9 | 6 | 3 |\n\nAt **0 HP** you make the *Face Death* Move.\n\n### Debilities\n\nA **Wound is a Debility.** When you take one, mark 1 of the 3 Debilities. Each one hits two Stats, and a marked Debility adds **1 {challenge} die** to rolls with them.\n\n| Debility | Stats | What it feels like |\n| --- | --- | --- |\n| **Weakened** | Brawn, Agility | You're battered and worn down, running on willpower alone. |\n| **Dazed** | Cunning, Willpower | Your head is ringing and your hands won't cooperate. |\n| **Confused** | Intellect, Presence | Your thoughts won't line up and the right words slip away. |\n\n- **Your last box:** if you mark the last of the three, you drop to 0 HP and *Face Death*. Afterwards, clear 1 Debility.\n- **Resting doesn't clear them.** A Debility clears with *Treat a Debility*, *Seek Treatment*, or anything else that says it clears one.\n- **A Debility holds your HP down:** while you have a Debility that isn't healed or treated with Medicine, you can't heal above **half** your max HP.\n\n### Patch Up and Medicine\n\n- **Patch Up** (a Maneuver, on a #Companion within #Touch; on yourself it takes your Action): bind it, splint it, cauterize it. That Debility's {challenge} die becomes a {difficulty} die. No roll.\n- **Medicine** (*Treat a Debility*, 1 Use): that Debility's die becomes a {setback} die instead, it no longer holds your HP down, and it heals the next time you *Make Camp*.\n\n### Healing HP\n\n| How | You regain |\n| --- | --- |\n| *Tend Wounds* (1 Use of Medicine, roll Intellect against Average) | 2 HP, +1 for each Success beyond the first |\n| A Bond: once per Session, someone you share a Bond with looks after you | 2 HP |\n| *Make Camp* with Provisions / a Hearty Feast | half your max HP / all of it |\n| *Enjoy Downtime* | all your HP |\n\n### Face Death\n\nAt **0 HP**, choose 1:\n\n- **Go down:** you're Helpless and out until the Scene ends, or until an ally *Recovers* you. Gain a Flaw that fits.\n- **Gamble with Death:** roll Willpower against Hard. On a success, regain half your max HP and keep acting. On a failure you go down, and on a Despair you die before the Scene ends.\n- **Bargain with Death:** regain 1 HP and keep acting, and you owe Death something it will collect.\n- **Blaze of Glory:** take control of the Scene for one last deed, then die."
+     "md": "Your **HP** is how much more you can take before you go down. Your max HP is your class's **Starting HP** (6 to 10). Leveling up doesn't raise it, and nothing else does either: Brawn doesn't, and there's no HP Limit.\n\n### Taking ᴅᴍɢ\n\n- **Your hits:** a hit deals the weapon's ᴅᴍɢ (light weapons 1, most weapons 2, heavy weapons 3) **+1 for each Success left over beyond the first**.\n- **Enemy hits:** enemies never roll, so an enemy's hit deals its flat ᴅᴍɢ.\n- **Armor does what its tags say.** Not every armor stops ᴅᴍɢ, and each does it its own way. The common one is **#Block (X)**: mark a Use to stop X ᴅᴍɢ of a hit (Half or All stop half or all of it). **#Toughness (+X)** takes X less ᴅᴍɢ from the named type. Other tags work as written on the armor. Brawn adds nothing. UNFINISHED: armor's numbers aren't converted to the new ᴅᴍɢ yet.\n- **Criticals:** on a hit, spend Advantage equal to the weapon's **Crit rating**, or a Triumph, to land a **Critical**. Until the weapon list is reworked, every weapon's Crit rating is **3**. A Critical on an enemy deals **2 more ᴅᴍɢ**. A Critical on a #Player gives them a **Wound**. Enemies don't roll, so the Oracle can spend a Despair on your roll as a Critical on you.\n- **A Condition you already have:** if you'd take it again, you *Face Desolation*.\n\n### Wounds: three-quarters, half and a quarter\n\nYour HP track has three **Wound thresholds**, one for each Debility: **three-quarters** of your max HP (round up), **half** (round down), and **a quarter** (round down, at least 1). When your HP drops to a threshold or lower, you take a **Wound**. You take it again each time you drop past it after healing above it.\n\n| Max HP | Three-quarters | Half | Quarter |\n| --- | --- | --- | --- |\n| 6 | 5 | 3 | 1 |\n| 8 | 6 | 4 | 2 |\n| 10 | 8 | 5 | 2 |\n| 12 | 9 | 6 | 3 |\n\nAt **0 HP** you make the *Face Death* Move.\n\n### Debilities\n\nA **Wound is a Debility.** When you take one, mark 1 of the 3 Debilities. Each one hits two Stats, and a marked Debility adds **1 {challenge} die** to rolls with them.\n\n| Debility | Stats | What it feels like |\n| --- | --- | --- |\n| **Weakened** | Brawn, Agility | You're battered and worn down, running on willpower alone. |\n| **Dazed** | Cunning, Willpower | Your head is ringing and your hands won't cooperate. |\n| **Confused** | Intellect, Presence | Your thoughts won't line up and the right words slip away. |\n\n- **Your last box:** if you mark the last of the three, you drop to 0 HP and *Face Death*. Afterwards, clear 1 Debility.\n- **Resting doesn't clear them.** A Debility clears with *Treat a Debility*, *Seek Treatment*, or anything else that says it clears one.\n- **A Debility holds your HP down:** while you have a Debility that isn't healed or treated with Medicine, you can't heal above **half** your max HP.\n\n### Patch Up and Medicine\n\n- **Patch Up** (a Maneuver, on a #Companion within #Touch; on yourself it takes your Action): bind it, splint it, cauterize it. That Debility's {challenge} die becomes a {difficulty} die. No roll.\n- **Medicine** (*Treat a Debility*, 1 Use): that Debility's die becomes a {setback} die instead, it no longer holds your HP down, and it heals the next time you *Make Camp*.\n\n### Healing HP\n\n| How | You regain |\n| --- | --- |\n| *Tend Wounds* (1 Use of Medicine, roll Intellect against Average) | 2 HP, +1 for each Success beyond the first |\n| A Bond: once per Session, someone you share a Bond with looks after you | 2 HP |\n| *Make Camp* with Provisions / a Hearty Feast | half your max HP / all of it |\n| *Enjoy Downtime* | all your HP |\n\n### Face Death\n\nAt **0 HP**, choose 1:\n\n- **Go down:** you're Helpless and out until the Scene ends, or until an ally *Recovers* you. Gain a Flaw that fits.\n- **Gamble with Death:** roll Willpower against Hard. On a success, regain half your max HP and keep acting. On a failure you go down, and on a Despair you die before the Scene ends.\n- **Bargain with Death:** regain 1 HP and keep acting, and you owe Death something it will collect.\n- **Blaze of Glory:** take control of the Scene for one last deed, then die."
     },
     {
      "title": "Conditions",
@@ -22444,11 +22573,11 @@ window.BH_RULES = {
     },
     {
      "title": "Levels 1 to 10",
-     "md": "Every class levels like a D&D class, from Level 1 to 10 (and past it, for Advancements only), and every class uses the same table. **Every level gives your class something of its own.** What changes between classes is the core Move, the Feats, the signature Feature and the Class Features you choose from. Tiers, Growth, Practice and Path questions are gone.\n\n| Level | You gain |\n| --- | --- |\n| 1 | Core Move (Rank 1) · Stats, Traits, training and starting equipment |\n| 2 | A **Feat** from your class's list |\n| 3 | Core Move Rank 2 · your class's **signature Feature** (its old Hope Feature, reworked) |\n| 4 | A **Feat** from your class's list |\n| 5 | Core Move Rank 3 |\n| 6 | A **Feat** from your class's list |\n| 7 | Core Move Rank 4 · a Class Feature from your class's list |\n| 8 | A **Feat** from your class's list |\n| 9 | Core Move Rank 5 |\n| 10 | Core Move Rank 6 · your class's capstone |\n| 11 and up | Nothing new from your class. You keep leveling for Advancements |\n\n**Every Level Up** you also choose **1 Advancement** (below) and add 1 rank to a training word, or a new training word at rank 1, and your max HP goes up by 1.\n\n### Advancements\n\nThese are the site's Advancements, kept and converted. The boxes show how many times you can take each one; ∞ has no limit. A group unlocks at the Level shown and adds to the ones before it.\n\n| From | Advancement | Times |\n| --- | --- | --- |\n| Level 1 | +1 to any Stat (max 4) | 2 |\n| Level 1 | Gain a Path and its Starting Move | 2 |\n| Level 1 | Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced | 4 |\n| Level 1 | Reveal a Struggle | 1 |\n| Level 1 | Gain a Domain Card | 3 |\n| Level 1 | Change your Class | ∞ |\n| Level 5 | +1 to any Stat (max 4) | 1 |\n| Level 5 | Gain a Path and its Starting Move | 1 |\n| Level 5 | Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced | 10 |\n| Level 5 | Obtain a magic item (Fine or lower, or one made with your Oracle) | ∞ |\n| Level 5 | Add 2 training ranks (was: +1 max Stress) | 2 |\n| Level 5 | Gain a Domain Card | 2 |\n| Level 5 | Gain a Talent | 1 |\n| Level 10 | +1 to your Key Stat (max 5) | 1 |\n| Level 10 | Gain a Path and its Starting Move | 1 |\n| Level 10 | Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced | 4 |\n| Level 10 | Obtain an Artifact | 1 |\n| Level 10 | Add 2 training ranks (was: +1 max Stress) | 2 |\n| Level 10 | Gain a Domain Card | 2 |\n| Level 10 | Gain a Talent | 1 |\n\n- **Core Move Ranks:** the old Tiers 1 to 6 of each class's Starting Move become Ranks 1 to 6, so the core Move keeps growing all the way to 10.\n- **Signature Feature:** every class's old Hope Feature becomes the Feature it gains at Level 3, rewritten without Hope.\n- **Class Features:** each class has its own list of 6, and you pick 1 at Level 7. The capstone at Level 10 is a choice of 2. This is where the variety comes from.\n- **Feats:** each class has a list of about 8 small class abilities. Pick one at Levels 2, 4, 6 and 8, and each Feat only once. The Warrior's are on its page; the other classes get theirs when they're rebuilt (UNFINISHED).\n- **Paths:** you gain Paths from Advancements and from the Struggle reward Broaden Your Training. The limit stays 4. A new Path gives you its Starting Move. **Advance a Path** gives you a Path Move from a Path you already have, or advances a Path Move you have that can be advanced; it replaces the old Path questions. There are 18 boxes in all (4 from Level 1, 10 from Level 5, 4 from Level 10), enough to fill most Paths if you spend on them.\n- **Leveling up:** you Level Up when your **5-box** Experience track fills, from the End the Session questions or the Train downtime. Failed rolls no longer mark Experience.\n- **Past Level 10:** you keep leveling, but your class gives nothing new. Each Level Up past 10 is only **1 Advancement** from any group, the Level 10 group included, and 1 training rank. That is where the late game grows.\n"
+     "md": "Every class levels like a D&D class, from Level 1 to 10 (and past it, for Advancements only), and every class uses the same table. **Every level gives your class something of its own.** What changes between classes is the core Move, the Feats, the signature Feature and the Class Features you choose from. Tiers, Growth, Practice and Path questions are gone.\n\n| Level | You gain |\n| --- | --- |\n| 1 | Core Move (Rank 1) · Stats, Traits, training and starting equipment |\n| 2 | A **Feat** from your class's list |\n| 3 | Core Move Rank 2 · your class's **signature Feature** (its old Hope Feature, reworked) |\n| 4 | A **Feat** from your class's list |\n| 5 | Core Move Rank 3 |\n| 6 | A **Feat** from your class's list |\n| 7 | Core Move Rank 4 · a Class Feature from your class's list |\n| 8 | A **Feat** from your class's list |\n| 9 | Core Move Rank 5 |\n| 10 | Core Move Rank 6 · your class's capstone |\n| 11 and up | Nothing new from your class. You keep leveling for Advancements |\n\n**Every Level Up** you also choose **1 Advancement** (below) and add 1 rank to a training word, or a new training word at rank 1. Your max HP stays the same.\n\n### Advancements\n\nThese are the site's Advancements, kept and converted. The boxes show how many times you can take each one; ∞ has no limit. A group unlocks at the Level shown and adds to the ones before it.\n\n| From | Advancement | Times |\n| --- | --- | --- |\n| Level 1 | +1 to any Stat (max 4) | 2 |\n| Level 1 | Gain a Path and its Starting Move | 2 |\n| Level 1 | Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced | 4 |\n| Level 1 | Reveal a Struggle | 1 |\n| Level 1 | Gain a Domain Card | 3 |\n| Level 1 | Change your Class | ∞ |\n| Level 5 | +1 to any Stat (max 4) | 1 |\n| Level 5 | Gain a Path and its Starting Move | 1 |\n| Level 5 | Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced | 10 |\n| Level 5 | Obtain a magic item (Fine or lower, or one made with your Oracle) | ∞ |\n| Level 5 | Add 2 training ranks (was: +1 max Stress) | 2 |\n| Level 5 | Gain a Domain Card | 2 |\n| Level 5 | Gain a Talent | 1 |\n| Level 10 | +1 to your Key Stat (max 5) | 1 |\n| Level 10 | Gain a Path and its Starting Move | 1 |\n| Level 10 | Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced | 4 |\n| Level 10 | Obtain an Artifact | 1 |\n| Level 10 | Add 2 training ranks (was: +1 max Stress) | 2 |\n| Level 10 | Gain a Domain Card | 2 |\n| Level 10 | Gain a Talent | 1 |\n\n- **Core Move Ranks:** the old Tiers 1 to 6 of each class's Starting Move become Ranks 1 to 6, so the core Move keeps growing all the way to 10.\n- **Signature Feature:** every class's old Hope Feature becomes the Feature it gains at Level 3, rewritten without Hope.\n- **Class Features:** each class has its own list of 6, and you pick 1 at Level 7. The capstone at Level 10 is a choice of 2. This is where the variety comes from.\n- **Feats:** each class has a list of about 8 small class abilities. Pick one at Levels 2, 4, 6 and 8, and each Feat only once. The Warrior's are on its page; the other classes get theirs when they're rebuilt (UNFINISHED).\n- **Paths:** you gain Paths from Advancements and from the Struggle reward Broaden Your Training. The limit stays 4. A new Path gives you its Starting Move. **Advance a Path** gives you a Path Move from a Path you already have, or advances a Path Move you have that can be advanced; it replaces the old Path questions. There are 18 boxes in all (4 from Level 1, 10 from Level 5, 4 from Level 10), enough to fill most Paths if you spend on them.\n- **Leveling up:** you Level Up when your **5-box** Experience track fills, from the End the Session questions or the Train downtime. Failed rolls no longer mark Experience.\n- **Past Level 10:** you keep leveling, but your class gives nothing new. Each Level Up past 10 is only **1 Advancement** from any group, the Level 10 group included, and 1 training rank. That is where the late game grows.\n"
     },
     {
      "title": "What moves to the Archive",
-     "md": "Nothing is deleted. Every rule below leaves play but is kept word for word on a new **Archive** page on the site, and the whole current rules file (v1.87) is saved in the repo as a frozen copy, so any old rule can be brought back.\n\n| Removed | What replaces it |\n| --- | --- |\n| Hope, Hope & Fear page, Hope cost on Knacks, Granted Hope and Open Fear variants | Advantage, Triumph and {boost} dice. Tempt Fate stays, as pure luck. |\n| Hope Features | Each class's Level 3 signature Feature |\n| Fear and the Oracle's Fear economy | Threat, Despair and the Oracle's Moves |\n| The seven old stats (AGI, FIN, INS, KNO, PRE, STR, VIG) | Six new Stats: Brawn, Agility, Intellect, Cunning, Willpower and Presence. Each class still names a Key Stat. |\n| Knacks | Training words; the old examples become word lists |\n| Afflictions page, Wards, Resist tokens, #Affliction weapon tags | Conditions, HP and Debilities. Weather It stays, reworked. |\n| Ward Trinkets | Talismans |\n| Stress track | Conditions. Face Desolation and Lose Your Composure stay, reworked; Domain card Stress costs come later. |\n| The six old Debilities, −1 per mark | Three Debilities, each adding 1 {challenge} die to two Stats |\n| Dark Heritage, Dark Gifts, Urges, the Darkness die and Gloamwine (tried in this preview) | Nothing. Torn now adds 1 {setback} die to every roll. |\n| The Struggle reward Achieve a Breakthrough | Nothing. Resolving a Struggle offers the other three rewards. |\n| Push Yourself | Nothing |\n| Style and stunts in Face the Odds | Nothing; Face the Odds itself stays |\n| The old stat Conditions and locking | One list of Conditions, which never lock |\n| The Rattled Burden | The Afraid and Ashamed Conditions |\n| Vigor, HP Limit, Bloodied | Max HP from your class, +1 each Level, with Wound thresholds at half and a quarter |\n| Four Wound boxes, the Injury tables and the Injury roll (tried in the first build) | HP, Wound thresholds and Debilities |\n| Toughness, Mitigation and ᴅᴍɢ dice | Weapon ᴅᴍɢ +1 per extra Success, Criticals, and armor Uses that stop ᴅᴍɢ when the armor's tag matches the attack |\n| Burdens and Banes | Prone, Pinned, Hidden, Unprepared, Encumbered and Helpless became Conditions. Restrained, Lost, Scarred, Hounded and Beholden: nothing yet. |\n| The preview's armor Defense and d6 Injury table (tried in this preview) | Injuries rolled by the attack's tag, and armor Uses |\n| In Control, On the Back Foot, Initiative page | Combat rounds. All Out Attack stays and needs a weak point. |\n| Ranges & Moving card | Positions on a hex map |\n| 2 to 4 zones in a row, with range by zones away (tried in this preview) | A hex map with named hexes, edges, links and line of fire |\n| Menace page, Major and Severe thresholds, NPC Stress, Escalations, Fear Features | Enemy Ranks; enemies keep their HP |\n| Quests page, the four Quest Moves, the Lose ground option | Nothing yet |\n| Face a Setback | Threat and Despair |\n| Tiers, Growth, Practice, Path questions | Levels 1 to 10 with Advancements; Path Moves come from the Advance a Path Advancement |\n| The Warrior's 7-rank Fighting Styles | Learned and Mastered Styles |\n| The 2d6 result bands (10+, 7-9, 6-) | The narrative dice, read with Reading an old Move |\n| Small Parties variant | Nothing yet |\n| Up to 3 Maneuvers a turn, the 2nd and 3rd rolled, and Full Maneuvers like Dash and Hunker Down (tried in this preview) | 1 Action and 1 Maneuver |\n| Sides taking turns, the Oracle picking who goes first, and enemies rolling their own dice (tried in this preview) | Warnings, what lands at the end of the round, one hit per foe, and Clocks. Enemies never roll |\n| Trading your Action for a second Maneuver, range Difficulties (Easy in your hex, Hard 2 hexes away), the Conditions clearing list, losing 1 HP for a repeat Condition | 1 Action and 1 Maneuver, every attack Average, Conditions clear only through Moves, a repeat Condition means *Face Desolation* |\n\nKept from the current site and shown on the sheet or in the Library: starting equipment, Advancements, Paths, Domains and Domain cards, Talents, Drives, Flaws, Origins, Relationships, Bonds, Struggles, Group, items, Artifacts, tags, Wild Magic, variants and reference pages. Where they still use old words, the Library marks them.\n\nLeft for later, not archived: the other classes and their Moves, 1,368 Domain cards that cost Stress, about 400 weapons, and Struggle rewards that mention Practice.\n"
+     "md": "Nothing is deleted. Every rule below leaves play but is kept word for word on a new **Archive** page on the site, and the whole current rules file (v1.87) is saved in the repo as a frozen copy, so any old rule can be brought back.\n\n| Removed | What replaces it |\n| --- | --- |\n| Hope, Hope & Fear page, Hope cost on Knacks, Granted Hope and Open Fear variants | Advantage, Triumph and {boost} dice. Tempt Fate stays, as pure luck. |\n| Hope Features | Each class's Level 3 signature Feature |\n| Fear and the Oracle's Fear economy | Threat, Despair and the Oracle's Moves |\n| The seven old stats (AGI, FIN, INS, KNO, PRE, STR, VIG) | Six new Stats: Brawn, Agility, Intellect, Cunning, Willpower and Presence. Each class still names a Key Stat. |\n| Knacks | Training words; the old examples become word lists |\n| Afflictions page, Wards, Resist tokens, #Affliction weapon tags | Conditions, HP and Debilities. Weather It stays, reworked. |\n| Ward Trinkets | Talismans |\n| Stress track | Conditions. Face Desolation and Lose Your Composure stay, reworked; Domain card Stress costs come later. |\n| The six old Debilities, −1 per mark | Three Debilities, each adding 1 {challenge} die to two Stats |\n| Dark Heritage, Dark Gifts, Urges, the Darkness die and Gloamwine (tried in this preview) | Nothing. Torn now adds 1 {setback} die to every roll. |\n| The Struggle reward Achieve a Breakthrough | Nothing. Resolving a Struggle offers the other three rewards. |\n| Push Yourself | Nothing |\n| Style and stunts in Face the Odds | Nothing; Face the Odds itself stays |\n| The old stat Conditions and locking | One list of Conditions, which never lock |\n| The Rattled Burden | The Afraid and Ashamed Conditions |\n| Vigor, HP Limit, Bloodied | Max HP from your class, never raised by Levels, with Wound thresholds at half and a quarter |\n| Four Wound boxes, the Injury tables and the Injury roll (tried in the first build) | HP, Wound thresholds and Debilities |\n| Toughness, Mitigation and ᴅᴍɢ dice | Weapon ᴅᴍɢ +1 per extra Success, Criticals, and armor Uses that stop ᴅᴍɢ when the armor's tag matches the attack |\n| Burdens and Banes | Prone, Pinned, Hidden, Unprepared, Encumbered and Helpless became Conditions. Restrained, Lost, Scarred, Hounded and Beholden: nothing yet. |\n| The preview's armor Defense and d6 Injury table (tried in this preview) | Injuries rolled by the attack's tag, and armor Uses |\n| In Control, On the Back Foot, Initiative page | Combat rounds. All Out Attack stays and needs a weak point. |\n| Ranges & Moving card | Positions on a hex map |\n| 2 to 4 zones in a row, with range by zones away (tried in this preview) | A hex map with named hexes, edges, links and line of fire |\n| Menace page, Major and Severe thresholds, NPC Stress, Escalations, Fear Features | Enemy Ranks; enemies keep their HP |\n| Quests page, the four Quest Moves, the Lose ground option | Nothing yet |\n| Face a Setback | Threat and Despair |\n| Tiers, Growth, Practice, Path questions | Levels 1 to 10 with Advancements; Path Moves come from the Advance a Path Advancement |\n| The Warrior's 7-rank Fighting Styles | Learned and Mastered Styles |\n| The 2d6 result bands (10+, 7-9, 6-) | The narrative dice, read with Reading an old Move |\n| Small Parties variant | Nothing yet |\n| Up to 3 Maneuvers a turn, the 2nd and 3rd rolled, and Full Maneuvers like Dash and Hunker Down (tried in this preview) | 1 Action and 1 Maneuver |\n| Sides taking turns, the Oracle picking who goes first, and enemies rolling their own dice (tried in this preview) | Warnings, what lands at the end of the round, one hit per foe, and Clocks. Enemies never roll |\n| Trading your Action for a second Maneuver, range Difficulties (Easy in your hex, Hard 2 hexes away), the Conditions clearing list, losing 1 HP for a repeat Condition | 1 Action and 1 Maneuver, every attack Average, Conditions clear only through Moves, a repeat Condition means *Face Desolation* |\n\nKept from the current site and shown on the sheet or in the Library: starting equipment, Advancements, Paths, Domains and Domain cards, Talents, Drives, Flaws, Origins, Relationships, Bonds, Struggles, Group, items, Artifacts, tags, Wild Magic, variants and reference pages. Where they still use old words, the Library marks them.\n\nLeft for later, not archived: the other classes and their Moves, 1,368 Domain cards that cost Stress, about 400 weapons, and Struggle rewards that mention Practice.\n"
     }
    ],
    "groups": [
@@ -22517,7 +22646,7 @@ window.BH_RULES = {
      "group": "action",
      "name": "Cast a Spell",
      "roll": "Your magic's Stat + a casting training word",
-     "md": "When you **invoke magic you can use**, say what you want to happen. You need an arcane focus equipped: a Primary or Secondary with #Focus (innate foci always count). Roll the Stat your magic uses (the Oracle names it until your class does) with a fitting casting training word. The Oracle tells you the effect's ᴍᴀɢ and compares it to your Casting Limit:\n\n- **ᴍᴀɢ below your Casting Limit:** Average (2 {difficulty})\n- **ᴍᴀɢ equal to your Casting Limit:** Hard (3 {difficulty})\n- **ᴍᴀɢ above your Casting Limit:** beyond you; settle for a lesser effect or *Perform a Ritual*\n\n@triumph The magic surges: double one number in the effect (ᴅᴍɢ, reach, how long it lasts).\n@success The effect comes to fruition as intended.\n@threat It happens, but choose 1:\n\n- A unique option from your magic's source\n- *The effort is tiring;* take 1 Condition (Exhausted fits)\n- *There's a twist;* the Oracle adds an \"and\" or \"but\" to its effect\n\n@advantage The spell fizzles, but it doesn't backfire, and you learn what went wrong.\n@failure Something goes terribly wrong, and the Oracle makes a Move.\n@despair The magic turns on you or an ally: the Oracle says how, and it's bad.\n\n*What does your magic look, sound, and feel like coming out of you? What does it leave behind when it's gone?*",
+     "md": "When you **invoke magic you can use**, say what you want to happen. You need an arcane focus equipped: a Primary or Secondary with #Focus (innate foci always count). Roll the Stat your magic uses (a #Conduit rolls Willpower; for other classes the Oracle names it until the class is rebuilt) with a fitting casting training word. The Oracle tells you the effect's ᴍᴀɢ and compares it to your Casting Limit:\n\n- **ᴍᴀɢ below your Casting Limit:** Average (2 {difficulty})\n- **ᴍᴀɢ equal to your Casting Limit:** Hard (3 {difficulty})\n- **ᴍᴀɢ above your Casting Limit:** beyond you; settle for a lesser effect or *Perform a Ritual*\n\n@triumph The magic surges: double one number in the effect (ᴅᴍɢ, reach, how long it lasts).\n@success The effect comes to fruition as intended.\n@threat It happens, but choose 1:\n\n- A unique option from your magic's source\n- *The effort is tiring;* take 1 Condition (Exhausted fits)\n- *There's a twist;* the Oracle adds an \"and\" or \"but\" to its effect\n\n@advantage The spell fizzles, but it doesn't backfire, and you learn what went wrong.\n@failure Something goes terribly wrong, and the Oracle makes a Move.\n@despair The magic turns on you or an ally: the Oracle says how, and it's bad.\n\n*What does your magic look, sound, and feel like coming out of you? What does it leave behind when it's gone?*",
      "was": "Cast a Spell (+Variable)"
     },
     {
@@ -22818,7 +22947,7 @@ window.BH_RULES = {
      "group": "personal",
      "name": "Level Up",
      "roll": "No roll",
-     "md": "When you **mark your 5th Experience box**, clear the track and *Level Up*: add 1 to your Level and take that Level's row on your class's level table. Every Level also adds 1 rank to a training word, or gives you a new training word at rank 1. Your max HP goes up by 1.\n\n*What did this level teach you? Show it: a new habit, a new scar, a new way of standing.*",
+     "md": "When you **mark your 5th Experience box**, clear the track and *Level Up*: add 1 to your Level and take that Level's row on your class's level table. Every Level also adds 1 rank to a training word, or gives you a new training word at rank 1.\n\n*What did this level teach you? Show it: a new habit, a new scar, a new way of standing.*",
      "was": "Level Up"
     },
     {
@@ -22993,7 +23122,7 @@ window.BH_RULES = {
      "group": "reference",
      "name": "HP, Debilities and Conditions",
      "roll": "Reference",
-     "md": "- **HP:** your class's Starting HP, +1 each Level. At three-quarters, half and a quarter you take a **Wound**: mark a Debility. At 0 HP, *Face Death*.\n- **Debilities:** Weakened (BRA, AGI), Dazed (CUN, WIL), Confused (INT, PRE). Each adds 1 {challenge} to its two Stats. Patch Up makes it a {difficulty}; Medicine makes it a {setback}.\n- **Conditions:** clear only through Moves: 2 {advantage} left over on any Move, or a Move that clears them (*Recover*, *Take a Breather*, *Make Camp*). Taking one you already have means *Face Desolation*. A 4th Angry, Exhausted, Ashamed, Afraid or Torn means *Reach Your Limit*.\n- Nothing locks.",
+     "md": "- **HP:** your class's Starting HP. Levels don't raise it. At three-quarters, half and a quarter you take a **Wound**: mark a Debility. At 0 HP, *Face Death*.\n- **Debilities:** Weakened (BRA, AGI), Dazed (CUN, WIL), Confused (INT, PRE). Each adds 1 {challenge} to its two Stats. Patch Up makes it a {difficulty}; Medicine makes it a {setback}.\n- **Conditions:** clear only through Moves: 2 {advantage} left over on any Move, or a Move that clears them (*Recover*, *Take a Breather*, *Make Camp*). Taking one you already have means *Face Desolation*. A 4th Angry, Exhausted, Ashamed, Afraid or Torn means *Reach Your Limit*.\n- Nothing locks.",
      "was": "Stress, Conditions & Debilities"
     },
     {
