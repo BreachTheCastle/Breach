@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797426000000,
-  "version": "v1.87",
-  "vname": "Many Uses"
+  "stamp": 1797550021624,
+  "version": "v2.0",
+  "vname": "Second Edition"
  },
  "ref": {
   "notes": {
@@ -96,18 +96,25 @@ window.BH_RULES = {
    "Wither": "Each [[Wither]] lowers your max HP by 1. If your HP is above your new max, lower it to match. If [[Wither]] drops your max HP to 0, you die at once: you don't get to Face Death.\n\n#Nonplayers: at 5 [[Wither]], reset it to 0 and lower its max HP by 1 until the Scene ends. If that leaves it with no HP, it dies.\n\nLose 2 [[Wither]] each time you Weather It or Face the Odds. Remove all when the Scene ends."
   },
   "adv": {
-   "intro": "You start at Level 0. When you Level Up, your Level goes up by 1: increase your max and current HP by 1 (up to your HP Limit), then choose one of the following:",
+   "intro": "Every Level Up, choose 1 Advancement and add 1 rank to a training word (or a new word at rank 1). Each group opens at its Level and adds to the ones before it.",
    "tiers": [
     {
      "from": 1,
      "opts": [
       [
-       " +1 to any Stat (max. +2)",
-       2
+       "+1 to any Stat (max 4)",
+       2,
+       "appr"
       ],
       [
        "Gain a Path (and its Starting Move)",
-       2
+       2,
+       "path"
+      ],
+      [
+       "Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced",
+       4,
+       "pathmove"
       ],
       [
        "Reveal a Struggle",
@@ -115,7 +122,8 @@ window.BH_RULES = {
       ],
       [
        "Gain a Domain Card",
-       3
+       3,
+       "domain"
       ],
       [
        "Change your Class",
@@ -127,21 +135,28 @@ window.BH_RULES = {
      "from": 5,
      "opts": [
       [
-       " +1 to any Stat (max. +2)",
-       1
+       "+1 to any Stat (max 4)",
+       1,
+       "appr"
       ],
       [
        "Gain a Path (and its Starting Move)",
-       1
+       1,
+       "path"
       ],
       [
-       "Obtain a magic item (Fine or lower, or one created with your Oracle)",
+       "Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced",
+       10,
+       "pathmove"
+      ],
+      [
+       "Obtain a magic item (Fine or lower, or one made with your Oracle)",
        0
       ],
       [
-       "Increase your max Stress by 1",
+       "Add 2 training ranks",
        2,
-       "stress"
+       "train"
       ],
       [
        "Gain a Domain Card",
@@ -150,7 +165,8 @@ window.BH_RULES = {
       ],
       [
        "Gain a Talent",
-       1
+       1,
+       "talent"
       ]
      ]
     },
@@ -158,21 +174,28 @@ window.BH_RULES = {
      "from": 10,
      "opts": [
       [
-       "+1 to your Key Stat (max. +3)",
-       1
+       "+1 to your Key Stat (max 5)",
+       1,
+       "appr"
       ],
       [
        "Gain a Path (and its Starting Move)",
+       1,
+       "path"
+      ],
+      [
+       "Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced",
+       4,
+       "pathmove"
+      ],
+      [
+       "Obtain an Artifact (one available, or made with your Oracle)",
        1
       ],
       [
-       "Obtain an Artifact (those available, or one created with your Oracle)",
-       1
-      ],
-      [
-       "Increase your max Stress by 1",
+       "Add 2 training ranks",
        2,
-       "stress"
+       "train"
       ],
       [
        "Gain a Domain Card",
@@ -181,7 +204,8 @@ window.BH_RULES = {
       ],
       [
        "Gain a Talent",
-       1
+       1,
+       "talent"
       ]
      ]
     }
@@ -192,10 +216,6 @@ window.BH_RULES = {
    "opts": [
     [
      "Gain one Level Up.",
-     0
-    ],
-    [
-     "Achieve a Breakthrough. Immediately fill every progress track on one Path you own: its Practice, and the Advances of every Move you have from it.",
      0
     ],
     [
@@ -6121,7 +6141,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You carry **3 Gadgets**. Build them on the **Class Options** tab, under **Gadgets**. You start with a free **Gadget Belt** to hold them, and a carried Gadget always takes **1 slot**. Each Gadget has:\n✦ **Form:** what it is: a glove, goggles, boots, a golem... or one you invent.\n✦ **Reach:** Self, #Touch, #Step, or #Room. The closer it works, the more it can do: each Feature gives **3 choices** at Self or #Touch, **2** at #Step, and **1** at #Room.\n✦ **Features:** what it does. ***Each Gadget holds {T+1} Features*** (your Tier + 1), so every Gadget gains one when your Tier rises. Put any Feature on any Gadget, and take the same one again for more choices.\n\nA Gadget can only do what its Form and Features reasonably allow. When a Move is done through a Gadget, or a Gadget meaningfully helps, you can use your **Key Stat** for it.\n\n**Broken:** push a Gadget past its limits (roll a ❮6-❯ with it, pull off something incredible, or expose it to real danger) and the Oracle can **Break** it. Tick Broken on it: it can't be used until it's repaired. When you **Make Camp**, repair every Broken Gadget."
+       "md": "You carry **3 Gadgets**. Build them on the **Class Options** tab, under **Gadgets**. You start with a free **Gadget Belt** to hold them (it holds 4, so there's room for 1 more Gadget or a Tool), and a carried Gadget always takes **1 slot**. Each Gadget has:\n✦ **Form:** what it is: a glove, goggles, boots, a golem... or one you invent.\n✦ **Reach:** Self, #Touch, #Step, or #Room. The closer it works, the more it can do: each Feature gives **3 choices** at Self or #Touch, **2** at #Step, and **1** at #Room.\n✦ **Features:** what it does. ***Each Gadget holds {T+1} Features*** (your Tier + 1), so every Gadget gains one when your Tier rises. Put any Feature on any Gadget, and take the same one again for more choices.\n\nA Gadget can only do what its Form and Features reasonably allow. When a Move is done through a Gadget, or a Gadget meaningfully helps, you can use your **Key Stat** for it.\n\n**Broken:** push a Gadget past its limits (roll a ❮6-❯ with it, pull off something incredible, or expose it to real danger) and the Oracle can **Break** it. Tick Broken on it: it can't be used until it's repaired. When you **Make Camp**, repair every Broken Gadget."
       },
       {
        "t": "row",
@@ -22003,7 +22023,1147 @@ window.BH_RULES = {
     "note": "Your thoughts won't line up and the right words slip away. Each mark gives -1 to your PRE and KNO rolls.\n\nClear a Debility with Treat a Debility.\n\nIf you ever mark your **last** Debility box (all three Debilities full), you drop to 0 HP and **Face Death**. Afterwards, clear 1 Debility box."
    }
   ],
-  "bodyMind": "| **Track** | **What it's for** | **How it feels** |\n| **Stress** | Your cheap resource for skills: Recall Domain cards, weapon abilities, Path Moves and Talents. | Easy to mark, easy to clear. When every slot is full, the next Stress marks 1 HP instead and you **Face Desolation**. |\n| **Conditions** | The self-inflicted price of Moves, and what pressure does to your mind: Paranoid, Frustrated, Overwhelmed. | ᴅɪꜱ on one Stat until you clear it. Easier to clear than a Debility, but it can lock. |\n| **Debilities** | For when you're desperate and every other option is rough: Push Yourself, a brutal hit. | −1 per mark to two Stats, and hard to clear. Mark your last box and you drop to 0 HP and **Face Death**, then clear 1 Debility box. |\n\n✦ **Rule of thumb:** a skill costs Stress, a Move costs a Condition, and desperation costs a Debility.\n✦ **HP** is your body's meter: it drops when you're hit, and it's where full Stress spills over."
+  "bodyMind": "| **Track** | **What it's for** | **How it feels** |\n| **Stress** | Your cheap resource for skills: Recall Domain cards, weapon abilities, Path Moves and Talents. | Easy to mark, easy to clear. When every slot is full, the next Stress marks 1 HP instead and you **Face Desolation**. |\n| **Conditions** | The self-inflicted price of Moves, and what pressure does to your mind: Paranoid, Frustrated, Overwhelmed. | ᴅɪꜱ on one Stat until you clear it. Easier to clear than a Debility, but it can lock. |\n| **Debilities** | For when you're desperate and every other option is rough: Push Yourself, a brutal hit. | −1 per mark to two Stats, and hard to clear. Mark your last box and you drop to 0 HP and **Face Death**, then clear 1 Debility box. |\n\n✦ **Rule of thumb:** a skill costs Stress, a Move costs a Condition, and desperation costs a Debility.\n✦ **HP** is your body's meter: it drops when you're hit, and it's where full Stress spills over.",
+  "e2": {
+   "intro": "Second edition rules. The Oracle can edit any of these in the Data editor.",
+   "stats": [
+    {
+     "name": "Brawn",
+     "use": "raw strength, toughness"
+    },
+    {
+     "name": "Agility",
+     "use": "hand-eye coordination, reflexes, body control, ranged and piloting"
+    },
+    {
+     "name": "Intellect",
+     "use": "book smarts, reasoning, diagnostics, technical and lore checks"
+    },
+    {
+     "name": "Cunning",
+     "use": "street smarts, improvisation, deception, reading people or traps"
+    },
+    {
+     "name": "Willpower",
+     "use": "mental grit, focus, discipline, resisting fear or coercion"
+    },
+    {
+     "name": "Presence",
+     "use": "charisma, leadership, negotiation, personal magnetism"
+    }
+   ],
+   "difficulties": [
+    "Simple",
+    "Easy",
+    "Average",
+    "Hard",
+    "Daunting",
+    "Formidable"
+   ],
+   "conditions": [
+    {
+     "name": "Angry",
+     "text": "+1 {setback} to Intellect, Agility and Cunning",
+     "clears": true
+    },
+    {
+     "name": "Exhausted",
+     "text": "+1 {setback} to Brawn, Willpower and Presence",
+     "clears": true
+    },
+    {
+     "name": "Ashamed",
+     "text": "no Boost from Ancestry or Traits",
+     "clears": true
+    },
+    {
+     "name": "Afraid",
+     "text": "your training counts as 0",
+     "clears": true
+    },
+    {
+     "name": "Torn",
+     "text": "+1 {setback} to every roll",
+     "clears": true
+    },
+    {
+     "name": "Prone",
+     "text": "melee attacks against you add 1 {boost} die, ranged from #Field or farther add 1 {setback} die, you can't move farther than #Touch. Dropping Prone takes a Maneuver. Ends: stand up with a Maneuver"
+    },
+    {
+     "name": "Pinned",
+     "text": "can't move, and your only Action is to get free. Ends: a Success or Triumph when you Face the Odds, rolling +BRA or +AGI, or someone frees you"
+    },
+    {
+     "name": "Hidden",
+     "text": "attacks against you add 1 {setback} die, your first attack from hiding adds 1 {boost} die. Ends: you attack, make noise or step into the open"
+    },
+    {
+     "name": "Suffering",
+     "text": "bleeding, burning, poisoned, freezing or anything else that hurts over time: lose 1 HP at the end of each round (outside a fight, every few minutes). Ends: deal with the cause, like Patch Up for bleeding or putting out the fire"
+    },
+    {
+     "name": "Encumbered",
+     "text": "you can barely move: your Move only reaches #Touch, no Sneak Past, and add 1 {challenge} die to every roll. Ends: drop the load"
+    },
+    {
+     "name": "Helpless",
+     "text": "any ᴅᴍɢ kills you. Ends: regain any HP, or the Scene ends"
+    }
+   ],
+   "armorTags": [
+    "Blunt",
+    "Slash",
+    "Pierce",
+    "Fire",
+    "Cold"
+   ],
+   "adv": [
+    {
+     "from": 1,
+     "opts": [
+      [
+       "+1 to any Stat (max 4)",
+       2,
+       "appr"
+      ],
+      [
+       "Gain a Path (and its Starting Move)",
+       2,
+       "path"
+      ],
+      [
+       "Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced",
+       4,
+       "pathmove"
+      ],
+      [
+       "Reveal a Struggle",
+       1
+      ],
+      [
+       "Gain a Domain Card",
+       3,
+       "domain"
+      ],
+      [
+       "Change your Class",
+       0
+      ]
+     ]
+    },
+    {
+     "from": 5,
+     "opts": [
+      [
+       "+1 to any Stat (max 4)",
+       1,
+       "appr"
+      ],
+      [
+       "Gain a Path (and its Starting Move)",
+       1,
+       "path"
+      ],
+      [
+       "Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced",
+       10,
+       "pathmove"
+      ],
+      [
+       "Obtain a magic item (Fine or lower, or one made with your Oracle)",
+       0
+      ],
+      [
+       "Add 2 training ranks",
+       2,
+       "train"
+      ],
+      [
+       "Gain a Domain Card",
+       2,
+       "domain"
+      ],
+      [
+       "Gain a Talent",
+       1,
+       "talent"
+      ]
+     ]
+    },
+    {
+     "from": 10,
+     "opts": [
+      [
+       "+1 to your Key Stat (max 5)",
+       1,
+       "appr"
+      ],
+      [
+       "Gain a Path (and its Starting Move)",
+       1,
+       "path"
+      ],
+      [
+       "Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced",
+       4,
+       "pathmove"
+      ],
+      [
+       "Obtain an Artifact (one available, or made with your Oracle)",
+       1
+      ],
+      [
+       "Add 2 training ranks",
+       2,
+       "train"
+      ],
+      [
+       "Gain a Domain Card",
+       2,
+       "domain"
+      ],
+      [
+       "Gain a Talent",
+       1,
+       "talent"
+      ]
+     ]
+    }
+   ],
+   "classes": {
+    "warrior": {
+     "key": "Brawn",
+     "suggested": {
+      "Brawn": 3,
+      "Agility": 2,
+      "Willpower": 2,
+      "Cunning": 2,
+      "Intellect": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Swordplay",
+      "Axes and Hammers",
+      "Spears",
+      "Archery",
+      "Brawling",
+      "Shields",
+      "Soldiering",
+      "Tactics",
+      "Intimidation"
+     ],
+     "levels": [
+      "Fighting Styles (Weapon Mastery + 1 Style)",
+      "A Feat",
+      "No Mercy · learn or Master a Style",
+      "A Feat",
+      "Learn or Master a Style",
+      "A Feat",
+      "A Class Feature · learn or Master a Style",
+      "A Feat",
+      "Learn or Master a Style",
+      "Learn or Master a Style · Unbroken or Warlord"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "styleLevels": [
+      1,
+      3,
+      5,
+      7,
+      9,
+      10
+     ],
+     "feats": [
+      {
+       "name": "Armor Drill",
+       "text": "Once per fight, stop 1 ᴅᴍɢ with your armor without spending a Use."
+      },
+      {
+       "name": "Shield Bash",
+       "text": "With a shield, spend 2 Advantage on a melee hit to knock the foe Prone."
+      },
+      {
+       "name": "Battle Cry",
+       "text": "Once per fight, as a Maneuver, give every #Companion within #Room 1 {boost} die on their next attack."
+      },
+      {
+       "name": "Read the Fight",
+       "text": "At the start of a fight, ask the Oracle which foe is most dangerous. Your first attack on it adds 1 {boost} die."
+      },
+      {
+       "name": "Hard to Kill",
+       "text": "The first time each fight you'd take a Wound from a threshold, you don't."
+      },
+      {
+       "name": "Weapon Care",
+       "text": "When you Make Camp, restore 1 Use to a weapon or armor."
+      },
+      {
+       "name": "Quick Feet",
+       "text": "When you leave melee, the foe's warned attack doesn't follow you."
+      },
+      {
+       "name": "Stand Firm",
+       "text": "You can't be knocked Prone while you're on your feet and holding a weapon."
+      }
+     ],
+     "styles": [
+      {
+       "name": "Archer",
+       "learned": "Your ranged attacks add 1 {boost} die.",
+       "mastered": "Spend 2 Advantage on a ranged hit to hit a second target within #Step of the first."
+      },
+      {
+       "name": "Brawler",
+       "learned": "Your unarmed strikes deal ᴅᴍɢ 1, and 2 Advantage knocks the target Prone.",
+       "mastered": "Your unarmed strikes deal ᴅᴍɢ 2."
+      },
+      {
+       "name": "Dualwielder",
+       "learned": "With a weapon in each hand, upgrade 1 die on your melee attacks.",
+       "mastered": "Spend 2 Advantage on a hit to strike a second foe within #Touch."
+      },
+      {
+       "name": "Duelist",
+       "learned": "With a one-handed weapon and your other hand empty, a foe only hits you back on Trade Blows when 2 Threat show, not 1.",
+       "mastered": "Once per fight, when a warned melee attack would land on you, it misses and you make a free attack back."
+      },
+      {
+       "name": "Heavyhitter",
+       "learned": "Ignore #Clumsy. With a #Two-Handed weapon, spend 2 Advantage on a hit to deal +1 ᴅᴍɢ.",
+       "mastered": "That costs only 1 Advantage."
+      },
+      {
+       "name": "Thrower",
+       "learned": "Any weapon you hold can be thrown up to #Room, and it comes back to your hand at the end of your turn.",
+       "mastered": "Throw two weapons as one Action: one roll, and each deals its ᴅᴍɢ."
+      }
+     ],
+     "features": [
+      {
+       "name": "Iron Wall",
+       "text": "Your Take Cover Maneuver also covers a #Companion within #Touch."
+      },
+      {
+       "name": "Cleave",
+       "text": "When a hit drops a foe, make a free attack on another foe within #Touch."
+      },
+      {
+       "name": "Single Combat",
+       "text": "Against a single foe, add 1 {boost} die to your attacks."
+      },
+      {
+       "name": "Grit Teeth",
+       "text": "Once per fight, regain 3 HP as a Maneuver."
+      },
+      {
+       "name": "Bodyguard",
+       "text": "When you Protect Another, every attack you take for them deals 1 less ᴅᴍɢ."
+      },
+      {
+       "name": "Weapon Focus",
+       "text": "Choose a weapon group. Your Attacks with it upgrade 1 extra die."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Unbroken",
+       "text": "The first time you'd Face Death each fight, you drop to 1 HP instead."
+      },
+      {
+       "name": "Warlord",
+       "text": "Each round, give every #Companion 1 {boost} die."
+      }
+     ],
+     "mastery": {
+      "name": "Weapon Mastery",
+      "text": "Attack with Brawn or Agility using any weapon."
+     },
+     "signature": {
+      "name": "No Mercy",
+      "level": 3,
+      "text": "Once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene."
+     },
+     "page": "*An expert in arms. Sharpen your weapons with precision.* The Warrior is the first class rebuilt on the new rules, and the Sheet tab is built for it.\n\n- **Key Stat:** Brawn.\n- **Suggested Stats:** Brawn 3, Agility 2, Willpower 2, Cunning 2, Intellect 1, Presence 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Swordplay, Axes and Hammers, Spears, Archery, Brawling, Shields, Soldiering, Tactics, Intimidation.\n- **Suggested Traits:** Stubborn, Loyal, Hot-headed, Grim, Proud, Steady.\n- **HP:** 10, the Warrior's Starting HP, +1 each Level. Starting gear stays as it is on the site: two Common weapons, one Common armor, one carrier and your Coin Purse. Until weapons are converted, a light weapon is ᴅᴍɢ 1, most are ᴅᴍɢ 2 and a heavy one is ᴅᴍɢ 3, every Crit rating is 3, and your armor works by its tags.\n\n### Core Move: Fighting Styles\n\n**Weapon Mastery:** you can Attack with Brawn or Agility with any weapon, whichever you like.\n\n**Styles:** learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both. That's the whole core Move: no ranks to track, no tables of tags.\n\n| Style | Learned | Mastered |\n| --- | --- | --- |\n| **Archer** | Your ranged attacks add 1 {boost} die. | Spend 2 Advantage on a ranged hit to hit a second target within #Step of the first. |\n| **Brawler** | Your unarmed strikes deal ᴅᴍɢ 1, and 2 Advantage knocks the target Prone. | Your unarmed strikes deal ᴅᴍɢ 2. |\n| **Dualwielder** | With a weapon in each hand, upgrade 1 die on your melee attacks. | Spend 2 Advantage on a hit to strike a second foe within #Touch. |\n| **Duelist** | With a one-handed weapon and your other hand empty, a foe only hits you back on *Trade Blows* when 2 Threat show, not 1. | Once per fight, when a warned melee attack would land on you, it misses and you make a free attack back. |\n| **Heavyhitter** | Ignore #Clumsy. With a #Two-Handed weapon, spend 2 Advantage on a hit to deal +1 ᴅᴍɢ. | That costs only 1 Advantage. |\n| **Thrower** | Any weapon you hold can be thrown up to #Room, and it comes back to your hand at the end of your turn. | Throw two weapons as one Action: one roll, and each deals its ᴅᴍɢ. |\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Armor Drill** | Once per fight, stop 1 ᴅᴍɢ with your armor without spending a Use. |\n| **Shield Bash** | With a shield, spend 2 Advantage on a melee hit to knock the foe Prone. |\n| **Battle Cry** | Once per fight, as a Maneuver, give every #Companion within #Room 1 {boost} die on their next attack. |\n| **Read the Fight** | At the start of a fight, ask the Oracle which foe is most dangerous. Your first attack on it adds 1 {boost} die. |\n| **Hard to Kill** | The first time each fight you'd take a Wound from a threshold, you don't. |\n| **Weapon Care** | When you Make Camp, restore 1 Use to a weapon or armor. |\n| **Quick Feet** | When you leave melee, the foe's warned attack doesn't follow you. |\n| **Stand Firm** | You can't be knocked Prone while you're on your feet and holding a weapon. |\n\n### Level 3: No Mercy\n\nThe Warrior's old Hope Feature, as its signature Feature. **No Mercy:** once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Iron Wall** | Your Take Cover Maneuver also covers a #Companion within #Touch. |\n| **Cleave** | When a hit drops a foe, make a free attack on another foe within #Touch. |\n| **Single Combat** | Against a single foe, add 1 {boost} die to your attacks. |\n| **Grit Teeth** | Once per fight, regain 3 HP as a Maneuver. |\n| **Bodyguard** | When you Protect Another, every attack you take for them deals 1 less ᴅᴍɢ. |\n| **Weapon Focus** | Choose a weapon group. Your Attacks with it upgrade 1 extra die. |\n\n### Level 10: Capstone (choose 1)\n\n- **Unbroken:** the first time you'd Face Death each fight, you drop to 1 HP instead.\n- **Warlord:** each round, give every #Companion 1 {boost} die.\n\n### The Warrior from 1 to 10\n\n| Level | The Warrior gains |\n| --- | --- |\n| 1 | Fighting Styles (Weapon Mastery + 1 Style) |\n| 2 | A Feat |\n| 3 | No Mercy · learn or Master a Style |\n| 4 | A Feat |\n| 5 | Learn or Master a Style |\n| 6 | A Feat |\n| 7 | A Class Feature · learn or Master a Style |\n| 8 | A Feat |\n| 9 | Learn or Master a Style |\n| 10 | Learn or Master a Style · Unbroken or Warlord |\n| 11 and up | Nothing new from the class: 1 Advancement and 1 training rank |\n"
+    }
+   },
+   "pages": [
+    {
+     "title": "How the new Brightheart plays",
+     "md": "Brightheart now runs on narrative dice: you build a pool from your Stat and training, the Oracle adds danger dice, and the symbols left over tell you if you succeed and what else happens. Your personal tracks are **HP**, **Debilities** and **Conditions**.\n\n- **One roll for everything:** Stat dice + training upgrades + Trait help, against the Oracle's {difficulty} dice. Success or failure, no partial results.\n- **Side effects come from the dice:** Advantage and Triumph are good for you. Threat and Despair are what the Oracle spends to make things worse, so everyone can see when a soft or hard Move happens.\n- **#Players roll, enemies don't:** each round the Oracle warns what every enemy is about to do. The #Players plan and act in any order, and whatever they didn't stop lands at the end of the round. Dangers that run on time, like a collapsing bridge, get a **Clock**.\n- **HP and Debilities:** your HP comes from your class and grows each Level. Dropping to three-quarters, half or a quarter of it gives you a Wound: you mark a Debility (Weakened, Dazed or Confused), which adds a {challenge} die to two Stats. At 0 HP you *Face Death*. Plus one list of Conditions. No Hope, Fear, Stress, Afflictions, Burdens or Banes.\n- **ᴅᴍɢ:** your hit deals the weapon's ᴅᴍɢ +1 for each extra Success. Enemies deal flat ᴅᴍɢ. Armor does what its tags say, like #Block (X): mark a Use to stop X ᴅᴍɢ.\n- **Turns:** 1 Action and 1 Maneuver each round.\n- **Levels 1 to 10:** a class table like D&D, where every level gives your class something of its own. The Warrior is the first class rebuilt.\n\nEverything removed moves to the **Archive** page and an archive file in the repository, so nothing is lost.\n"
+    },
+    {
+     "title": "The dice",
+     "md": "Brightheart uses narrative dice. You roll a pool of six kinds of dice, cancel opposing symbols, and read what is left. Every die and symbol has its own mark, drawn for Brightheart, and the sheet and roller show the mark wherever the die or symbol matters.\n\n| Mark | Die | Color and size | Where it comes from |\n| --- | --- | --- | --- |\n| {die:ability} | **Ability** | green d8 | 1 per point in the Stat you roll |\n| {die:proficiency} | **Proficiency** | yellow d12 | an {ability} die upgraded by training |\n| {die:boost} | **Boost** | blue d6 | a fitting Trait, help, aiming, good gear, a clever plan |\n| {die:difficulty} | **Difficulty** | purple d8 | the Oracle's difficulty |\n| {die:challenge} | **Challenge** | red d12 | a {difficulty} die upgraded by a strong foe, or added by a Debility |\n| {die:setback} | **Setback** | black d6 | cover, Conditions, bad odds |\n\n### The symbols\n\n| Mark | Symbol | What it means | Cancels |\n| --- | --- | --- | --- |\n| ✦ | **Success** | You need at least 1 left over to succeed | Failure |\n| ✕ | **Failure** | Cancels Successes | Success |\n| ☀ | **Advantage** | Something good on the side, even on a failure | Threat |\n| ☾ | **Threat** | Something bad on the side, even on a success | Advantage |\n| ♔ | **Triumph** | Counts as a Success, and something great happens. Never cancelled | none |\n| ☠ | **Despair** | Counts as a Failure, and something terrible happens. Never cancelled | none |\n\n\n### What each result means\n\nEvery rolled Move lists what happens on each result. From best to worst:\n\n- **{triumph} Triumph:** you succeed, and something great happens on top.\n- **{success} Success:** at least 1 {success} left. You do it. Any {advantage} left over is yours to spend.\n- **Success, Threat left:** you do it, but at a cost. The Move's cost list says what the Threat buys.\n- **Failure, Advantage left:** you don't do it, but something goes your way. The Move says what.\n- **{failure} Failure:** you don't do it, and the Oracle makes a Move. With Threat left over too, that Move is a hard one.\n- **{despair} Despair:** you fail badly, and something terrible happens.\n\nA Triumph and a Despair can land on the same roll. Read both.\n\n### Building a pool\n\n1. **Stat and training:** compare the Stat you're using (1 to 5) with the rank of a training word that fits (0 to 5). Roll {ability} dice equal to the higher number, then upgrade {ability} dice to {proficiency} dice equal to the lower number.\n2. **Ancestry and Traits:** if your Ancestry or one of your Traits fits, add 1 {boost} die.\n3. **Help and harm:** help, aiming or a good plan adds {boost} dice. Cover and Conditions add {setback} dice, and each marked Debility on that Stat adds 1 {challenge} die. They don't cancel each other; you roll them all.\n4. **Difficulty:** the Oracle sets it for almost every Move, from what you're facing, and adds {difficulty} dice: Simple 0, Easy 1, Average 2, Hard 3, Daunting 4, Formidable 5. Something trivial needs no roll.\n5. **Upgrades from danger:** a strong foe upgrades {difficulty} dice to {challenge} dice.\n\nRoll everything at once. You roll the Oracle's dice too.\n\n*Example: a Warrior with Brawn 3 and Swordplay 2 attacks a bandit. Three dice from Brawn, two upgraded by Swordplay: 2 Proficiency + 1 Ability. Stubborn fits holding the line, so add 1 Boost. The bandit wears mail: Average (2 Difficulty) plus 1 Setback.*\n\nIf you have to upgrade but no {ability} die is left, add an {ability} die instead. The same goes for {difficulty} dice. A downgrade turns a Proficiency into an Ability, or a Challenge into a Difficulty.\n\n**Opposed rolls:** when you act against a #Nonplayer who resists with skill, like lying to a sharp-eyed captain, the Oracle sets the Difficulty from that #Nonplayer's Rank: Average, upgraded once for an Elite and twice for a #Boss (see Enemies).\n\n### Rolling with ordinary dice\n\nThe Roll tab reads the symbols for you. To roll at the table without special dice, use a normal die of the right size and read this table.\n\n| Face | {die:ability} d8 | {die:proficiency} d12 | {die:boost} d6 | {die:difficulty} d8 | {die:challenge} d12 | {die:setback} d6 |\n| --- | --- | --- | --- | --- | --- | --- |\n| 1 | blank | blank | blank | blank | blank | blank |\n| 2 | ✦ | ✦ | blank | ✕ | ✕ | blank |\n| 3 | ✦ | ✦ | ✦ | ✕✕ | ✕ | ✕ |\n| 4 | ✦✦ | ✦✦ | ✦☀ | ☾ | ✕✕ | ✕ |\n| 5 | ☀ | ✦✦ | ☀☀ | ☾ | ✕✕ | ☾ |\n| 6 | ☀ | ☀ | ☀ | ☾ | ☾ | ☾ |\n| 7 | ✦☀ | ✦☀ |  | ☾☾ | ☾ |  |\n| 8 | ☀☀ | ✦☀ |  | ✕☾ | ✕☾ |  |\n| 9 |  | ✦☀ |  |  | ✕☾ |  |\n| 10 |  | ☀☀ |  |  | ☾☾ |  |\n| 11 |  | ☀☀ |  |  | ☾☾ |  |\n| 12 |  | ♔ Triumph |  |  | ☠ Despair |  |\n"
+    },
+    {
+     "title": "Making a character",
+     "md": "1. **Class:** pick one on the wheel. It sets your **Key Stat**, your **Starting HP** and your starting gear.\n2. **Stats:** your Key Stat is 3. Put 2, 2, 2, 1 and 1 in the other five.\n3. **Ancestry and Traits:** choose your Ancestry and three Traits (see *Ancestry, Traits and training*).\n4. **Training:** pick three training words with ranks 2, 1 and 1. Your class, Community and Background are good places to start.\n5. **HP:** start at your class's Starting HP, with your HP track full.\n6. **Level 1:** take what your class gives at Level 1. A Warrior learns 1 Fighting Style.\n7. **The rest stays as it is on the site:** Domains, Talents, Paths, Bonds, Struggles, Flaws, Drive, gear and your Coin Purse."
+    },
+    {
+     "title": "Stats",
+     "md": "You have six **Stats**. A Stat is *how* you act, not what you're good at. Each is rated 1 to 5, and each point is one {ability} die.\n\n| Stat | What it covers |\n| --- | --- |\n| **Brawn** | raw strength and toughness: fight up close, lift, break, carry, endure |\n| **Agility** | hand-eye coordination, reflexes and body control: shoot, dodge, climb, ride, steer or pilot |\n| **Intellect** | book smarts, reasoning and diagnostics: recall lore, work out how something works, technical checks, tend a wound |\n| **Cunning** | street smarts, improvisation and deception: lie, cheat, read people, spot a trap |\n| **Willpower** | mental grit, focus and discipline: endure pain, resist fear or coercion, magic and temptation |\n| **Presence** | charisma, leadership, negotiation and personal magnetism: charm, lead, bargain, command a room |\n\nThe same deed can use different Stats. Breaking down a door is Brawn; picking its lock is Agility; tricking the guard into opening it is Cunning. You say how you do it, and the Oracle names the Stat.\n\n**At creation:** your class's **Key Stat** starts at 3. Put 2, 2, 2, 1 and 1 in the other five. No Stat starts above 3.\n\n**Maximum:** 5. Stats rise only from Advancements (see Levels). Your Stats never change your HP.\n\n**Old stats:** Force becomes Brawn, Precision becomes Agility, Reason becomes Intellect, Subterfuge becomes Cunning, Willpower stays, and Influence becomes Presence. From the site's oldest stats, STR becomes Brawn, AGI and FIN become Agility, KNO becomes Intellect, PRE becomes Presence, and INS splits between Willpower (nerve) and Cunning (reading people or danger). Vigor and the HP Limit are gone. Each class names a Key Stat, as before."
+    },
+    {
+     "title": "Ancestry, Traits and training",
+     "md": "Your **Ancestry**, your three **Traits** and your **training** are short words you write yourself, and they are where your extra dice come from. **Training replaces Knacks**, and the old Knack examples become the word lists below.\n\n- **Ancestry:** every character has one, like Human, Dwarf or Goat-kin. It works like a Trait: when being what you are helps, add 1 {boost} die.\n- **Traits:** three words for how you act, like Stubborn, Charming or Reckless. When one fits how you go about the roll, add 1 {boost} die.\n- **Only one Boost from these per roll,** whether it comes from your Ancestry or a Trait.\n- **Training:** words for what you've learned, each with a rank from 1 to 5, like Swordplay 2, Haggle 1 or Tracking 1. When one fits, compare its rank with the Stat: roll the higher number as {ability} dice, then upgrade as many as the lower number to {proficiency} dice. Only one training word per roll.\n\n**Does it fit?** You say why the word fits and the Oracle has the last word. Keep training words narrow: Swordplay fits sword fights, not every fight. A Trait can work against you too: the Oracle can say it gets in your way and add a {setback} die instead.\n\n**Traits and Flaws:** a Trait is how you act, and it helps your rolls. A Flaw (on the Flaws & Drive box) is what gets you in trouble, and it earns Experience at the end of a Session. The same word can be both.\n\n**At creation:** choose your Ancestry and three Traits. Pick three training words and set their ranks to 2, 1 and 1. Your Community and Background make good first training words.\n\n### Word lists\n\nUse them as they are, change them, or write your own.\n\n- **Traits:** Affable, Battle-Hardened, Bookworm, Brave, Charming, Cautious, Cheerful, Cold, Cowardly, Curious, Friend to All, Gentle, Grim, Helpful, Honest, Hot-headed, Intimidating, Lone Wolf, Loyal, Observant, Patient, Prankster, Proud, Reckless, Silver-Tongued, Steady, Stubborn to a Fault, Survivor, Young and Naive.\n- **Mottos as Traits:** Catch Me If You Can, Fake It Till You Make It, First Time's the Charm, Hold the Line, I Won't Let You Down, I've Got Your Back, Knowledge Is Power, Nature's Friend, Never Again, No One Left Behind, Pick on Someone Your Own Size, The Show Must Go On, This Is Not a Negotiation, Wolf in Sheep's Clothing.\n- **Ancestries:** Ape-kin, Bird-kin, Celestial, Construct, Dragonborn, Dwarf, Earthkin, Elf, Faerie, Feline, Flamekin, Frog-kin, Ghostborn, Giantkin, Gnome, Goat-kin, Goblin, Golem, Halfling, Human, Mushroomfolk, Orc, Ox-kin, Plantfolk, Rabbit-kin, Reptilian, Tiefling, Turtle-kin, Waterkin, Windkin, or your own.\n- **Training from a background:** Artisan, Assassin, Bandit, Blacksmith, Bodyguard, Bounty Hunter, Chef to the Royal Family, Circus Performer, Con Artist, Curator, Fallen Monarch, Field Medic, Free Spirit, Gamekeeper, Gladiator, Gossipmonger, Heir(ess), Hermit, High Priestess, Leader, Librarian, Magician, Merchant, Miner, Noble, Pirate, Politician, Revolutionary, Runaway, Sailor, Scholar, Sellsword, Sheriff, Soldier, Squire, Storyteller, Teacher, Thief, Urchin, Wanted Criminal, Warlord, Wilderness Guide, Wizard’s Apprentice, World Traveler.\n- **Training from a skill:** Animal Whisperer, Barter, Deadly Aim, Fast Learner, Incredible Strength, Liar, Light Feet, Negotiator, Photographic Memory, Quick Hands, Repair, Scavenger, Tracker.\n- **Training from a specialty:** Acrobat, Daredevil, Gambler, Magical Historian, Mapmaker, Master of Disguise, Mender, Navigator, Sharpshooter, Strategist, Survivalist, Tinkerer.\n- **Training from where you grew up:** raised by a bunch of lowlifes, a heartbroken vampire, a pack of wild animals, a street gang, brutal warriors, denizens of the deep tunnels, devout people, ever-curious scholars, fellow prisoners, filthy rich people, forest dryads, hospitable travelers, isolated devotees, landed gentry, law enforcers, magicians, nomadic people, obstinate industrialists, peaceful farmers, privileged pricks, reclusive artists, retired heroes, sacred protectors, self-sacrificing miners, tough sailors, villagers, wandering bounty hunters. It fits when you deal with people or places like them.\n\n**Old Knacks elsewhere:** anything that counted as a Knack (Artistic Skill, Crafting Trade, Cunning Skills) now counts as a training word at rank 1. An effect that gave a +1 Knack gives a training word at rank 1 while it lasts.\n\n**Growing:** every Level adds 1 rank to a training word or gives you a new word at rank 1. Ranks max at 5. You can rewrite a Trait when your character changes, at the end of a Session.\n\nTwo Conditions shut these off: **Ashamed** stops your Ancestry and Traits, and **Afraid** stops training.\n\n**Appearance** can count as a Trait: a Lanky body or a Gravelly voice adds the Boost when it fits how you act."
+    },
+    {
+     "title": "HP and Debilities",
+     "md": "Your **HP** is how much more you can take before you go down. Your max HP is your class's **Starting HP** (6 to 10), and it goes up by **1 every Level Up**. Nothing else changes it: Brawn doesn't, and there's no HP Limit.\n\n### Taking ᴅᴍɢ\n\n- **Your hits:** a hit deals the weapon's ᴅᴍɢ (light weapons 1, most weapons 2, heavy weapons 3) **+1 for each Success left over beyond the first**.\n- **Enemy hits:** enemies never roll, so an enemy's hit deals its flat ᴅᴍɢ.\n- **Armor does what its tags say.** Not every armor stops ᴅᴍɢ, and each does it its own way. The common one is **#Block (X)**: mark a Use to stop X ᴅᴍɢ of a hit (Half or All stop half or all of it). **#Toughness (+X)** takes X less ᴅᴍɢ from the named type. Other tags work as written on the armor. Brawn adds nothing. UNFINISHED: armor's numbers aren't converted to the new ᴅᴍɢ yet.\n- **Criticals:** on a hit, spend Advantage equal to the weapon's **Crit rating**, or a Triumph, to land a **Critical**. Until the weapon list is reworked, every weapon's Crit rating is **3**. A Critical on an enemy deals **2 more ᴅᴍɢ**. A Critical on a #Player gives them a **Wound**. Enemies don't roll, so the Oracle can spend a Despair on your roll as a Critical on you.\n- **A Condition you already have:** if you'd take it again, you *Face Desolation*.\n\n### Wounds: three-quarters, half and a quarter\n\nYour HP track has three **Wound thresholds**, one for each Debility: **three-quarters** of your max HP (round up), **half** (round down), and **a quarter** (round down, at least 1). When your HP drops to a threshold or lower, you take a **Wound**. You take it again each time you drop past it after healing above it.\n\n| Max HP | Three-quarters | Half | Quarter |\n| --- | --- | --- | --- |\n| 6 | 5 | 3 | 1 |\n| 8 | 6 | 4 | 2 |\n| 10 | 8 | 5 | 2 |\n| 12 | 9 | 6 | 3 |\n\nAt **0 HP** you make the *Face Death* Move.\n\n### Debilities\n\nA **Wound is a Debility.** When you take one, mark 1 of the 3 Debilities. Each one hits two Stats, and a marked Debility adds **1 {challenge} die** to rolls with them.\n\n| Debility | Stats | What it feels like |\n| --- | --- | --- |\n| **Weakened** | Brawn, Agility | You're battered and worn down, running on willpower alone. |\n| **Dazed** | Cunning, Willpower | Your head is ringing and your hands won't cooperate. |\n| **Confused** | Intellect, Presence | Your thoughts won't line up and the right words slip away. |\n\n- **Your last box:** if you mark the last of the three, you drop to 0 HP and *Face Death*. Afterwards, clear 1 Debility.\n- **Resting doesn't clear them.** A Debility clears with *Treat a Debility*, *Seek Treatment*, or anything else that says it clears one.\n- **A Debility holds your HP down:** while you have a Debility that isn't healed or treated with Medicine, you can't heal above **half** your max HP.\n\n### Patch Up and Medicine\n\n- **Patch Up** (a Maneuver, on a #Companion within #Touch; on yourself it takes your Action): bind it, splint it, cauterize it. That Debility's {challenge} die becomes a {difficulty} die. No roll.\n- **Medicine** (*Treat a Debility*, 1 Use): that Debility's die becomes a {setback} die instead, it no longer holds your HP down, and it heals the next time you *Make Camp*.\n\n### Healing HP\n\n| How | You regain |\n| --- | --- |\n| *Tend Wounds* (1 Use of Medicine, roll Intellect against Average) | 2 HP, +1 for each Success beyond the first |\n| A Bond: once per Session, someone you share a Bond with looks after you | 2 HP |\n| *Make Camp* with Provisions / a Hearty Feast | half your max HP / all of it |\n| *Enjoy Downtime* | all your HP |\n\n### Face Death\n\nAt **0 HP**, choose 1:\n\n- **Go down:** you're Helpless and out until the Scene ends, or until an ally *Recovers* you. Gain a Flaw that fits.\n- **Gamble with Death:** roll Willpower against Hard. On a success, regain half your max HP and keep acting. On a failure you go down, and on a Despair you die before the Scene ends.\n- **Bargain with Death:** regain 1 HP and keep acting, and you owe Death something it will collect.\n- **Blaze of Glory:** take control of the Scene for one last deed, then die."
+    },
+    {
+     "title": "Conditions",
+     "md": "Every lasting trouble is now a **Condition**, in one list. Each does one thing, written in one line, and none of them ever locks. Together with HP and Debilities they replace the old Conditions, Afflictions, Stress, Bloodied, Push Yourself, Burdens and Banes.\n\n| Condition | Effect | Usually ends |\n| --- | --- | --- |\n| **Angry** | Add 1 {setback} die to Intellect, Agility and Cunning rolls. | Any clear (below). |\n| **Exhausted** | Add 1 {setback} die to Brawn, Willpower and Presence rolls. | Any clear. |\n| **Ashamed** | You can't add {boost} dice from your Ancestry or Traits. | Any clear. |\n| **Afraid** | Your training counts as 0. | Any clear. |\n| **Torn** | Add 1 {setback} die to every roll. | Any clear. |\n| **Prone** | Melee attacks against you add 1 {boost} die; ranged attacks from #Field or farther add 1 {setback} die. You can't move farther than #Touch. Dropping Prone takes a Maneuver. | Stand up with a Maneuver. |\n| **Pinned** | You can't move, and your only Action is to get free. | *Face the Odds* (+BRA or +AGI): a Success or Triumph frees you. Or someone frees you. |\n| **Suffering** | Bleeding, burning, poisoned, freezing, or anything else that hurts over time. Lose 1 HP at the end of each round, or every few minutes outside a fight. The source can say more, like 2 HP for a raging fire. | Deal with the cause: Patch Up a bleeding wound, put out the fire, drink the antidote. |\n| **Hidden** | Attacks against you add 1 {setback} die. Your first attack from hiding adds 1 {boost} die. | You attack, make noise or step into the open. |\n| **Encumbered** | You can barely move: your Move Maneuver only reaches #Touch, and you can't Sneak Past. Add 1 {challenge} die to every roll. | Drop the load. |\n| **Helpless** | Any ᴅᴍɢ you take while Helpless kills you. | Regain any HP, or the Scene ends. |\n\n**Taking them:** the Oracle gives Conditions with Threat and Despair, and some Moves ask you to take one as a cost.\n\n**Taking one you already have:** you *Face Desolation*.\n\n**Clearing them** always takes a Move:\n\n- **Advantage left over:** when you roll any Move and have 2 {advantage} left over, you can spend them to clear 1 Condition from yourself or a #Companion within #Room.\n- **A Move that clears them:** *Recover*, *Take a Breather*, *Make Camp*, and any other Move that says it clears a Condition.\n\n\"Usually ends\" is a guide. Anything that makes sense in the story can end a Condition too, if the Oracle agrees.\n"
+    },
+    {
+     "title": "Combat",
+     "md": "A fight runs in rounds. **The #Players roll for everything; enemies never roll.** Instead, the Oracle warns what each enemy is about to do, the #Players act, and anything they didn't stop lands at the end of the round. Each #Player gets **1 Action and 1 Maneuver** a round (see Your turn).\n\n### A round\n\n1. **Warnings:** the Oracle reads the map out loud, then says what every enemy is about to do and to whom: *the ogre raises its club over Mira; two archers draw on the bridge.* It also shows any Clocks. Warnings are the Oracle's soft Moves.\n2. **Plan:** the #Players talk it over and change plans freely until everyone agrees.\n3. **Act:** the #Players act in any order, and each rolls when they act. Threat, Despair and failures bring the Oracle's Moves right away, so a foe can strike before its warning comes due. If an earlier result makes your plan pointless, like your target already fell, switch to another Action of the same kind.\n4. **What lands:** every warning the #Players didn't stop happens now, as a hard Move, with no roll. A warned attack deals the enemy's ᴅᴍɢ, and armor Uses stop it as usual.\n5. **Clocks tick:** fill 1 segment of every Clock. Then start the next round at step 1.\n\n**Ambushes:** when the #Players ambush, the first round has no warnings. When enemies ambush, their first warnings land before the #Players act.\n\n### Stopping a warning\n\nA warning is a promise, not a roll, so the way to beat it is to act on it:\n\n- **Take the enemy out:** drop it, pin it, knock it Prone or scare it off.\n- **Get out of reach:** move away from a warned attack. Leaving melee doesn't stop the foe you leave, though: its warned attack follows you unless you *Break Away*.\n- **Hold its attention:** *Keep Them Busy* turns it onto you, or off everyone.\n- **Stand in the way:** *Protect Another* takes the hit for someone.\n- **Guard yourself:** 2 Advantage on a *Trade Blows* hit stops that foe's warned attack on you this round.\n- **Soften it:** *Take Cover* makes warned ranged attacks deal less ᴅᴍɢ, and *Protect Another* takes the first blow for 1 less.\n\n**One hit per foe:** each enemy lands at most **one attack a round** (a #Boss two). If it already hit someone back in an exchange or a retaliation (*Trade Blows*, *All Out Attack*, *Keep Them Busy*, *Wrest Control*), or 3 Threat made it strike early, its warned attack doesn't land as well. That's why an exchange is fair: the foe's blow back is its attack for the round. Despair is the exception, because it's a disaster, not an attack.\n\n### Clocks\n\nSome dangers don't wait their turn: a bridge giving way, water filling the room, a ritual finishing, guards on the way, a friend hanging off a ledge. The Oracle gives each one a **Clock**, a named circle with 2, 4, 6 or 8 segments, and shows it to everyone. The Battle tab keeps them.\n\n- **Ticking:** a Clock fills 1 segment at the end of every round. The Oracle can spend 2 Threat to fill 1 more, and a Despair fills 2.\n- **Fighting it:** a #Player can spend their Action on a Clock, rolling whatever fits: Brawn to hold the door, Intellect to break the ritual, Agility to haul a friend up. A success empties 1 segment, +1 for every 2 Advantage, and a Triumph ends the Clock for good. A failure fills 1 more.\n- **When it fills,** it happens at once, as a hard Move with no roll. The Clock was its warning.\n- **Short ones:** someone knocked off a ledge grabs the edge: a 2-segment Clock until they fall. A door being battered down: 4. Reinforcements on the road: 6.\n- **Outside a fight,** Clocks work the same way, but fill once each time the #Players make a Move instead of once a round: a guard patrol while you pick a lock, a fire spreading through the inn, a ship sinking.\n\n### Positions: the hex map\n\nIn theater of the mind it's easy to forget where everyone stands, so a fight tracks it on a map of hexes that everyone can see. Each hex is one named area. A big battlefield might be 3 hexes; a tavern might be a hex for every room, the stairs and the street outside.\n\n- **Build the map:** the Oracle lays out hexes and names each one, like the bridge, the riverbank and the tower. A hex can have partial or full cover, rough ground, and a note. Use the Battle tab, or draw hexes on paper. Everyone puts a token in a hex.\n- **Edges:** every side two hexes share is one of five things, and the Oracle picks which:\n\n| Edge | Moving across | Shooting across |\n| --- | --- | --- |\n| Open | 1 Move | Clear |\n| Doorway | 1 Move | +1 {setback} die |\n| Window or rail | Your Maneuver and your Action | Clear |\n| Thin wall | Can't | Only an attack that can punch through it, with 2 {setback} dice |\n| Wall | Can't | Can't |\n\n- **Links:** stairs, a ladder, a trapdoor or a tunnel can join two hexes that don't touch. Crossing a link is 1 Move, and it gives no line of fire.\n- **Line of fire:** a ranged attack or Spell needs a straight line of hexes from you to the target. A wall, a hex that isn't on the map, or a hex with full cover in between blocks it. Doorways add 1 {setback} die, and a thin wall lets through only an attack strong enough to punch a hole (a heavy weapon, a battering charge, a Spell that says it breaks things; the Oracle's call).\n- **Engaged:** two tokens locked together in a hex are in melee, at #Touch. Engaging or leaving melee takes a Move Maneuver, and the foe you leave can still land its warned attack on you unless you *Break Away* (see Stopping a warning).\n- **Ranges by hex:** every Move, tag and card that names a range still works. Count hexes along the line of fire:\n\n| Range | Where |\n| --- | --- |\n| #Touch | Engaged with them |\n| #Step or #Room | Anyone else in your hex |\n| #Field | The next hex |\n| #Horizon | 2 or more hexes away, or off the map |\n\n- **Attack Difficulty:** every attack, melee or ranged, is Average unless the Oracle says otherwise. If you can see and reach the target, range doesn't change it. Only a shot at #Horizon adds 1 {setback} die.\n\n- **Moving:** one Move Maneuver takes you across one open edge or doorway, across a link, or engages or leaves a foe in your hex. Entering rough ground takes your Maneuver and your Action.\n- **Cover:** a hex can have cover. Partial cover adds 1 {setback} die to #Players' ranged attacks on anyone in it, and ranged attacks that land on #Players in it deal 1 less ᴅᴍɢ. Full cover stops ranged attacks and Spells from outside the hex, and blocks line of fire through it.\n- **Off the map:** someone beyond every hex is at #Horizon with no line of fire, unless the Oracle says they can see in.\n- **Check every round:** before the #Players plan, the Oracle reads the map out loud: who is in which hex, and who is engaged with whom.\n- **The Battle tab:** build the map in Build mode (tap ＋ to add a hex, tap the line between two hexes to change the edge, link hexes from a hex's panel), then play: tap a token to see its range, line of fire and Moves to everyone, and tap a hex to move it there, or drag tokens. It also reads the map out for you. Your sheet keeps a Position line too.\n\n### Your turn: 1 Action and 1 Maneuver\n\nOn your turn you get **1 Action** and **1 Maneuver**, in either order.\n\n- **Free Maneuvers:** 2 {advantage} left over on a roll can buy a free Maneuver.\n- **Dropping Prone** is a Maneuver too.\n\n### Maneuvers\n\nA Maneuver is something small that needs no roll.\n\n- **Move:** go to the next hex, cross a link like stairs, or engage or leave a foe in your hex (see Positions).\n- **Aim:** add 1 {boost} die to your next attack this turn. Aim twice for 2.\n- **Take Cover:** get behind something. Ranged attacks that land on you deal 1 less ᴅᴍɢ until the next round.\n- **Ready or stow:** draw, stow or swap a weapon or item, restring a bow, buckle loose armor or tie a shield back on.\n- **Interact:** open a door, pull a lever, grab something off a table, kick over a brazier, climb onto a ledge.\n- **Stand up:** get up from Prone.\n- **Patch Up:** turn a #Companion's Debility {challenge} die into a {difficulty} die, within #Touch (see HP and Debilities). Patching yourself takes your Action.\n- **Assist:** give a #Companion within #Room 1 {boost} die on their next roll this round.\n- **Drop Prone:** get down on the ground.\n\nEnemies don't take Maneuvers of their own. What they do each round is in their warnings, and Threat can give one a free Maneuver.\n\n### Actions\n\nYour Action is the thing you roll for. It's one of three:\n\n- **Attack:** *Trade Blows*, or *All Out Attack* on a weak point.\n- **Use a Move:** any other Move, like *Secure an Edge*, *Keep Them Busy*, *Recover*, *Protect Another*, or fighting a Clock. Patching yourself is this too.\n\nHow the main fight Actions work:\n\n- **Trade Blows (attack):** roll Brawn or Agility with a fitting training word. Average, melee or ranged. Ranged needs a line of fire (see Positions). A success deals the weapon's ᴅᴍɢ +1 for each Success beyond the first, minus any the target stops with armor Uses. In melee, Threat left over lets the foe hit you back for its ᴅᴍɢ, and that hit is its attack for the round.\n- **Secure an Edge:** roll Intellect or Willpower against Average to find a weak point. On a success, the next attack on that target by anyone this round adds 1 {boost} die per Success left over (up to 3). Triumph finds a true weakness that downgrades every attack on it by 1 for the rest of the fight.\n- **All Out Attack:** strike a weak point that Secure an Edge found, alone or together. One #Player rolls Trade Blows with 1 die upgraded for the weak point, and each helper spends their Action to upgrade 1 more die. On a success, the hit deals +1 ᴅᴍɢ per helper, up to +2. Both sides deal ᴅᴍɢ: the foe hits back unless you spend 2 Advantage to stop it, and that hit back is its attack for the round.\n- **Protect Another:** stand in front of someone within #Touch. Attacks that would land on them this round land on you instead, and the first deals 1 less ᴅᴍɢ.\n- **Every other Move:** Keep Them Busy, Wrest Control, Give Chase, Break Away, Lay Down Arms, Cast a Spell, Recover and the rest, rolled as Every Move on the new dice shows.\n\n### Spending Advantage and Triumph\n\n| Spend | On your roll |\n| --- | --- |\n| 1 Advantage | Notice something useful, or give the next #Companion to act 1 {boost} die |\n| 2 Advantage | Clear 1 Condition (you or a #Companion within #Room), take a free Maneuver, trigger a weapon quality, or on a hit stop that foe's warned attack on you this round |\n| 3 Advantage | Land a Critical (the weapon's Crit rating, 3 for now): +2 ᴅᴍɢ. Or knock an enemy Prone, or give it Exhausted |\n| Triumph | Land a Critical on a hit, or anything the table agrees is remarkable |\n\nIn Control and On the Back Foot are gone: warnings and guarding yourself with Advantage do that job, and All Out Attack now needs a weak point from Secure an Edge instead of In Control.\n"
+    },
+    {
+     "title": "Every Move on the new dice",
+     "md": "Every basic Move stays: Action, Adventure, Battle, Camp, Hardship, Reflection, Project and Downtime. Each keeps its name, trigger and options, and only the roll changes. Moves that fed a removed system are reworked to fit the new one. Four stay archived because you asked to remove their systems: Push Yourself, Face a Setback and the Quest Moves (see Still open).\n\n### Reading an old Move\n\n| Old wording | Now |\n| --- | --- |\n| roll +STR, +AGI and so on | roll the matching Stat plus a fitting training word, against Difficulty the Oracle sets (Average if unsure) |\n| roll with +1 for each Yes | roll the Stat in the tables below and add 1 {boost} die per Yes; a −1 adds 1 {setback} die |\n| ᴀᴅᴠ / ᴅɪꜱ | 1 {boost} die / 1 {setback} die |\n| ❮10+❯ | a success with no Threat left over |\n| ❮7-9❯ | a success with Threat left over. The Move's cost list is what the Threat buys: choose 1 cost, and with 3 or more Threat the Oracle chooses a second |\n| ❮6-❯ | a failure: the Move's miss result, and the Oracle makes a Move |\n| ❮12+❯ | a Triumph |\n| choose 2, choose 3 | spend 2 Advantage for one more pick |\n| gain 1 Hope | gone; Advantage does that job |\n| mark Stress, lose Hope, lock a Condition | take 1 Condition that fits |\n| mark a Debility box, take True ᴅᴍɢ | mark a Debility, or lose the HP it says (armor can't stop it) |\n| heal HP | regain HP, as HP and Debilities says |\n| mark 1 Experience on a miss | gone; Experience comes from End the Session |\n\nA Despair on any Move is the Oracle's hard Move, on top of the result.\n\nEvery Move's full second-edition text is on the **Moves** tab.\n"
+    },
+    {
+     "title": "Enemies",
+     "md": "Enemies never roll, and a whole stat block fits on a card. Each #Foe has a Rank, armor Uses, HP, ᴅᴍɢ and a few Tricks. The #Players roll against them, and the Rank says how hard. It keeps its HP from the site and takes ᴅᴍɢ the same way you do. Menace, Major and Severe thresholds, Stress, Escalations and Fear Features are gone.\n\n| Rank | Your rolls against it | Warnings a round | Armor Uses | ᴅᴍɢ | Tricks |\n| --- | --- | --- | --- | --- | --- | --- |\n| Mob (#Minion) | As normal | 1 for the whole group | 0 | 1 | 0 to 1 |\n| Foe | As normal | 1 | 1 | 2 | 1 |\n| Elite | Upgrade 1 {difficulty} die | 1 | 2 | 2 | 2 |\n| #Boss | Upgrade 2 {difficulty} dice | 2 | 3 | 3 | 3 |\n\n- **Mobs** act as one group with one warning and one attack. A hit kills one member, +1 more per Success left over.\n- **A #Boss** gives 2 warnings a round and can land 2 attacks. When its HP reaches 0 the first time, it changes: a new form, a new weapon, its lair turns on you. Restore its HP and start phase two.\n- **Tricks** are what make a foe more than numbers: one line each, like *Pack Tactics: +1 ᴅᴍɢ when another wolf is within #Touch of the target.* A Trick can cost Threat from a #Player's roll, be always on, or happen once per fight.\n- **Weak to and Resists:** an attack that hits a weakness is downgraded once (a Challenge becomes Difficulty, or remove a Difficulty). One that hits a resistance is upgraded once.\n- **Morale:** most foes flee or surrender when half their side is down. Foes take Conditions too, like Prone, Pinned, Exhausted and Afraid. An Afraid foe's warnings are about getting away, not attacking. Their armor stops ᴅᴍɢ with Uses, by tag, like yours.\n\n### How enemies hurt you\n\nEnemies hurt you in three ways, and none of them is a roll: a warning that lands at the end of the round, a hit back when your *Trade Blows* shows Threat or fails, and the Oracle's Moves on your Threat and Despair. Each enemy still lands only one attack a round (see Combat).\n\nOutside a fight it's the same. When you sneak past, lie to or chase a #Nonplayer, you roll and their Rank sets how hard.\n\n### Example\n\n**Bandit Captain** · Elite (your rolls against him upgrade 1 {difficulty} die) · Armor 2 Uses (mail: #Slash, #Pierce) · HP 20 · ᴅᴍɢ 2 (greataxe, #Slash)\n\n- *Rally the Gang:* when a #Player's roll near him shows 2 Threat, every fallen Mob member gets back up.\n- *Dirty Fighter:* once per fight, throw sand: a #Player within #Touch takes Angry.\n- *Weak to fire,* because of the barrels of oil behind him."
+    },
+    {
+     "title": "The Oracle's Moves",
+     "md": "The Oracle makes a Move only at four clear moments, so no one has to guess. A soft Move is a warning or a small cost. A hard Move is a real loss that can't be avoided.\n\n| When | Soft or hard | What the Oracle does |\n| --- | --- | --- |\n| Threat on a #Player's roll | Soft, or hard at 3 Threat | Spends it using the table below |\n| Despair on any roll | Hard | Something terrible, from the table below |\n| A #Player fails | Soft | They don't get what they wanted, and the Oracle says how the situation gets worse |\n| The end of the round | Hard | Every warning the #Players didn't stop lands, and every Clock ticks. A Clock that fills happens |\n\n**The one rule:** never a hard Move without a warning first, unless the dice show 3 Threat or a Despair. Warnings and Clocks are how the Oracle gives that warning, so danger still comes every round no matter how well the #Players roll, and every Threat gives the Oracle something to spend.\n\n### Spending Threat and Despair\n\n| Spend | On a #Player's roll |\n| --- | --- |\n| 1 Threat | A small cost: drop something, lose a little ground, or add 1 {setback} die to their next roll |\n| 2 Threat | Give them a Condition that fits, an enemy takes a free Maneuver, or a Clock fills 1 segment |\n| 3 Threat | An enemy's warning lands right now, or the Scene shifts against them |\n| Despair | A Critical on them (they take a Wound and mark a Debility), break a weapon or armor, or bring in a new danger |\n\n### Outside a fight\n\nThe same rules apply. A failed *Sneak Past* means you're spotted, and Threat on it might mean you also dropped the key. Moves keep their triggers, and their option lists change like this:\n\n- The old ❮10+❯ result is now a success. Choose 1 option from the list, +1 more for every 2 Advantage.\n- The old ❮7-9❯ costs are what Threat can buy on that Move.\n- The old ❮6-❯ result is now a failure. Experience is no longer marked on a failure.\n"
+    },
+    {
+     "title": "Talismans",
+     "md": "Trinkets become **Talismans**: magic items that only work once you've **Kindled** them, like attunement in D&D. You can have up to **3 Kindled Talismans** at a time.\n\n- **Kindle:** hold the item through a Take a Breather or Make Camp and learn its name. It works for you from then on.\n- **Let go:** you can stop Kindling a Talisman at any time, for free. If someone else Kindles it, yours ends.\n- **Which items:** anything with the #Kindle tag. All Grand and Wondrous items and all Artifacts have it. Lesser and Fine items mostly don't, and work for anyone.\n- **Limits:** a Talisman can say who may Kindle it, like only a Warrior or only someone with a Bond to its maker.\n\n### Starter Talismans\n\n| Talisman | Grade | While Kindled |\n| --- | --- | --- |\n| Wolf-Tooth Charm | Lesser | +1 {boost} die when you track or hunt |\n| Saint's Knucklebone | Lesser | Once per Scene, clear Ashamed or Afraid |\n| Iron Nail of the Hearth | Lesser | Fey and Changelings can't touch you uninvited |\n| Mourning Locket | Fine | Once per Session, clear 1 Condition from yourself |\n| Truthlight Lantern | Fine | Your light shows hidden and invisible things within #Room |\n| Blackthorn Ring | Fine | Once per fight, an attack that lands on you deals 1 less ᴅᴍɢ |\n\nThe old Ward trinkets and their Ward bonuses go to the Archive, because Afflictions are gone. The Gadgeteer's wind-up Trinkets are a different thing and keep their name.\n"
+    },
+    {
+     "title": "Levels 1 to 10",
+     "md": "Every class levels like a D&D class, from Level 1 to 10 (and past it, for Advancements only), and every class uses the same table. **Every level gives your class something of its own.** What changes between classes is the core Move, the Feats, the signature Feature and the Class Features you choose from. Tiers, Growth, Practice and Path questions are gone.\n\n| Level | You gain |\n| --- | --- |\n| 1 | Core Move (Rank 1) · Stats, Traits, training and starting equipment |\n| 2 | A **Feat** from your class's list |\n| 3 | Core Move Rank 2 · your class's **signature Feature** (its old Hope Feature, reworked) |\n| 4 | A **Feat** from your class's list |\n| 5 | Core Move Rank 3 |\n| 6 | A **Feat** from your class's list |\n| 7 | Core Move Rank 4 · a Class Feature from your class's list |\n| 8 | A **Feat** from your class's list |\n| 9 | Core Move Rank 5 |\n| 10 | Core Move Rank 6 · your class's capstone |\n| 11 and up | Nothing new from your class. You keep leveling for Advancements |\n\n**Every Level Up** you also choose **1 Advancement** (below) and add 1 rank to a training word, or a new training word at rank 1, and your max HP goes up by 1.\n\n### Advancements\n\nThese are the site's Advancements, kept and converted. The boxes show how many times you can take each one; ∞ has no limit. A group unlocks at the Level shown and adds to the ones before it.\n\n| From | Advancement | Times |\n| --- | --- | --- |\n| Level 1 | +1 to any Stat (max 4) | 2 |\n| Level 1 | Gain a Path and its Starting Move | 2 |\n| Level 1 | Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced | 4 |\n| Level 1 | Reveal a Struggle | 1 |\n| Level 1 | Gain a Domain Card | 3 |\n| Level 1 | Change your Class | ∞ |\n| Level 5 | +1 to any Stat (max 4) | 1 |\n| Level 5 | Gain a Path and its Starting Move | 1 |\n| Level 5 | Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced | 10 |\n| Level 5 | Obtain a magic item (Fine or lower, or one made with your Oracle) | ∞ |\n| Level 5 | Add 2 training ranks (was: +1 max Stress) | 2 |\n| Level 5 | Gain a Domain Card | 2 |\n| Level 5 | Gain a Talent | 1 |\n| Level 10 | +1 to your Key Stat (max 5) | 1 |\n| Level 10 | Gain a Path and its Starting Move | 1 |\n| Level 10 | Advance a Path: gain a Path Move from a Path you have, or advance a Path Move you have that can be advanced | 4 |\n| Level 10 | Obtain an Artifact | 1 |\n| Level 10 | Add 2 training ranks (was: +1 max Stress) | 2 |\n| Level 10 | Gain a Domain Card | 2 |\n| Level 10 | Gain a Talent | 1 |\n\n- **Core Move Ranks:** the old Tiers 1 to 6 of each class's Starting Move become Ranks 1 to 6, so the core Move keeps growing all the way to 10.\n- **Signature Feature:** every class's old Hope Feature becomes the Feature it gains at Level 3, rewritten without Hope.\n- **Class Features:** each class has its own list of 6, and you pick 1 at Level 7. The capstone at Level 10 is a choice of 2. This is where the variety comes from.\n- **Feats:** each class has a list of about 8 small class abilities. Pick one at Levels 2, 4, 6 and 8, and each Feat only once. The Warrior's are on its page; the other classes get theirs when they're rebuilt (UNFINISHED).\n- **Paths:** you gain Paths from Advancements and from the Struggle reward Broaden Your Training. The limit stays 4. A new Path gives you its Starting Move. **Advance a Path** gives you a Path Move from a Path you already have, or advances a Path Move you have that can be advanced; it replaces the old Path questions. There are 18 boxes in all (4 from Level 1, 10 from Level 5, 4 from Level 10), enough to fill most Paths if you spend on them.\n- **Leveling up:** you Level Up when your **5-box** Experience track fills, from the End the Session questions or the Train downtime. Failed rolls no longer mark Experience.\n- **Past Level 10:** you keep leveling, but your class gives nothing new. Each Level Up past 10 is only **1 Advancement** from any group, the Level 10 group included, and 1 training rank. That is where the late game grows.\n"
+    },
+    {
+     "title": "What moves to the Archive",
+     "md": "Nothing is deleted. Every rule below leaves play but is kept word for word on a new **Archive** page on the site, and the whole current rules file (v1.87) is saved in the repo as a frozen copy, so any old rule can be brought back.\n\n| Removed | What replaces it |\n| --- | --- |\n| Hope, Hope & Fear page, Hope cost on Knacks, Granted Hope and Open Fear variants | Advantage, Triumph and {boost} dice. Tempt Fate stays, as pure luck. |\n| Hope Features | Each class's Level 3 signature Feature |\n| Fear and the Oracle's Fear economy | Threat, Despair and the Oracle's Moves |\n| The seven old stats (AGI, FIN, INS, KNO, PRE, STR, VIG) | Six new Stats: Brawn, Agility, Intellect, Cunning, Willpower and Presence. Each class still names a Key Stat. |\n| Knacks | Training words; the old examples become word lists |\n| Afflictions page, Wards, Resist tokens, #Affliction weapon tags | Conditions, HP and Debilities. Weather It stays, reworked. |\n| Ward Trinkets | Talismans |\n| Stress track | Conditions. Face Desolation and Lose Your Composure stay, reworked; Domain card Stress costs come later. |\n| The six old Debilities, −1 per mark | Three Debilities, each adding 1 {challenge} die to two Stats |\n| Dark Heritage, Dark Gifts, Urges, the Darkness die and Gloamwine (tried in this preview) | Nothing. Torn now adds 1 {setback} die to every roll. |\n| The Struggle reward Achieve a Breakthrough | Nothing. Resolving a Struggle offers the other three rewards. |\n| Push Yourself | Nothing |\n| Style and stunts in Face the Odds | Nothing; Face the Odds itself stays |\n| The old stat Conditions and locking | One list of Conditions, which never lock |\n| The Rattled Burden | The Afraid and Ashamed Conditions |\n| Vigor, HP Limit, Bloodied | Max HP from your class, +1 each Level, with Wound thresholds at half and a quarter |\n| Four Wound boxes, the Injury tables and the Injury roll (tried in the first build) | HP, Wound thresholds and Debilities |\n| Toughness, Mitigation and ᴅᴍɢ dice | Weapon ᴅᴍɢ +1 per extra Success, Criticals, and armor Uses that stop ᴅᴍɢ when the armor's tag matches the attack |\n| Burdens and Banes | Prone, Pinned, Hidden, Unprepared, Encumbered and Helpless became Conditions. Restrained, Lost, Scarred, Hounded and Beholden: nothing yet. |\n| The preview's armor Defense and d6 Injury table (tried in this preview) | Injuries rolled by the attack's tag, and armor Uses |\n| In Control, On the Back Foot, Initiative page | Combat rounds. All Out Attack stays and needs a weak point. |\n| Ranges & Moving card | Positions on a hex map |\n| 2 to 4 zones in a row, with range by zones away (tried in this preview) | A hex map with named hexes, edges, links and line of fire |\n| Menace page, Major and Severe thresholds, NPC Stress, Escalations, Fear Features | Enemy Ranks; enemies keep their HP |\n| Quests page, the four Quest Moves, the Lose ground option | Nothing yet |\n| Face a Setback | Threat and Despair |\n| Tiers, Growth, Practice, Path questions | Levels 1 to 10 with Advancements; Path Moves come from the Advance a Path Advancement |\n| The Warrior's 7-rank Fighting Styles | Learned and Mastered Styles |\n| The 2d6 result bands (10+, 7-9, 6-) | The narrative dice, read with Reading an old Move |\n| Small Parties variant | Nothing yet |\n| Up to 3 Maneuvers a turn, the 2nd and 3rd rolled, and Full Maneuvers like Dash and Hunker Down (tried in this preview) | 1 Action and 1 Maneuver |\n| Sides taking turns, the Oracle picking who goes first, and enemies rolling their own dice (tried in this preview) | Warnings, what lands at the end of the round, one hit per foe, and Clocks. Enemies never roll |\n| Trading your Action for a second Maneuver, range Difficulties (Easy in your hex, Hard 2 hexes away), the Conditions clearing list, losing 1 HP for a repeat Condition | 1 Action and 1 Maneuver, every attack Average, Conditions clear only through Moves, a repeat Condition means *Face Desolation* |\n\nKept from the current site and shown on the sheet or in the Library: starting equipment, Advancements, Paths, Domains and Domain cards, Talents, Drives, Flaws, Origins, Relationships, Bonds, Struggles, Group, items, Artifacts, tags, Wild Magic, variants and reference pages. Where they still use old words, the Library marks them.\n\nLeft for later, not archived: the other classes and their Moves, 1,368 Domain cards that cost Stress, about 400 weapons, and Struggle rewards that mention Practice.\n"
+    }
+   ],
+   "groups": [
+    {
+     "id": "action",
+     "name": "Action",
+     "intro": "Moves you can make at any time, in or out of a fight, whenever the fiction calls for them."
+    },
+    {
+     "id": "adventure",
+     "name": "Adventure",
+     "intro": "Moves for exploring, traveling, and learning about the places and dangers ahead."
+    },
+    {
+     "id": "battle",
+     "name": "Battle",
+     "intro": "Moves for fighting. Combat on the Rules tab says how a round works, what a Maneuver is, and how the hex map tracks who is where."
+    },
+    {
+     "id": "camp",
+     "name": "Camp",
+     "intro": "Moves for when the #Members stop to rest. Most happen while you Make Camp."
+    },
+    {
+     "id": "hardship",
+     "name": "Hardship",
+     "intro": "Moves for when things go badly: hurt, shaken, or facing death."
+    },
+    {
+     "id": "personal",
+     "name": "Reflection",
+     "intro": "Moves for the story between your characters: comfort, Bonds, Struggles, Levelling Up, and the End the Session Move you make at the end of every session."
+    },
+    {
+     "id": "project",
+     "name": "Project",
+     "intro": "Moves for long work that takes time: crafting, researching, and rituals. They have no roll, so they're unchanged."
+    },
+    {
+     "id": "downtime",
+     "name": "Downtime",
+     "intro": "Activities you spend Downtime on when you **Enjoy Downtime**. The number is the Downtime it costs."
+    },
+    {
+     "id": "reference",
+     "name": "Reference",
+     "intro": "Rules to look up while you play. These aren't Moves you make; they explain how things work."
+    }
+   ],
+   "moves": [
+    {
+     "group": "action",
+     "name": "Aid Another",
+     "roll": "No roll",
+     "md": "When you **help a #Being**, they add 1 {boost} die to their roll, or do it more effectively. Before they roll, choose one:\n\n- *It's risky;* all consequences from this also affect you\n- *It's straining;* take 1 Condition that fits\n- *It's frustrating;* erase **1 Depth** with them\n\n*Show the help: what do you hand over, shout, or block? Do they see it coming, or does it surprise them?*",
+     "was": "Aid Another"
+    },
+    {
+     "group": "action",
+     "name": "Pull Strings",
+     "roll": "+PRE, +CUN or +BRA, against the target's Rank",
+     "md": "When you **convince or manipulate a #Nonplayer into doing what you want**, choose a Stat and roll it. The Oracle sets the Difficulty from the target's Rank.\n\n- **PRE** if you persuade them openly and honestly. They might ask for a promise or payment, or only partly follow through\n- **CUN** if you deceive them with false words or sleight of hand. They might add a twist or learn something about you\n- **BRA** if you threaten their safety or interests. They might go back on their word later, escalate the conflict, or look to escape\n\n@triumph They go further than you asked, and they'll remember you kindly.\n@success They'll do it as best as they can.\n@threat They'll try, but the Oracle adds a complication from the list for your Stat.\n@advantage They won't do it, but they let something useful slip: a name, a price, or what would change their mind.\n@failure They make things worse, and the Oracle makes a Move.\n@despair They turn against you openly, and word of it spreads.\n\nTo convince or manipulate a #Player, ask them how you could succeed. They will either answer or ask you to *Sense Motive*.\n\n*What do they want that you can use? What do you say, and what does your face do while you say it?*",
+     "was": "Pull Strings (+PRE)"
+    },
+    {
+     "group": "action",
+     "name": "Cast a Spell",
+     "roll": "Your magic's Stat + a casting training word",
+     "md": "When you **invoke magic you can use**, say what you want to happen. You need an arcane focus equipped: a Primary or Secondary with #Focus (innate foci always count). Roll the Stat your magic uses (the Oracle names it until your class does) with a fitting casting training word. The Oracle tells you the effect's ᴍᴀɢ and compares it to your Casting Limit:\n\n- **ᴍᴀɢ below your Casting Limit:** Average (2 {difficulty})\n- **ᴍᴀɢ equal to your Casting Limit:** Hard (3 {difficulty})\n- **ᴍᴀɢ above your Casting Limit:** beyond you; settle for a lesser effect or *Perform a Ritual*\n\n@triumph The magic surges: double one number in the effect (ᴅᴍɢ, reach, how long it lasts).\n@success The effect comes to fruition as intended.\n@threat It happens, but choose 1:\n\n- A unique option from your magic's source\n- *The effort is tiring;* take 1 Condition (Exhausted fits)\n- *There's a twist;* the Oracle adds an \"and\" or \"but\" to its effect\n\n@advantage The spell fizzles, but it doesn't backfire, and you learn what went wrong.\n@failure Something goes terribly wrong, and the Oracle makes a Move.\n@despair The magic turns on you or an ally: the Oracle says how, and it's bad.\n\n*What does your magic look, sound, and feel like coming out of you? What does it leave behind when it's gone?*",
+     "was": "Cast a Spell (+Variable)"
+    },
+    {
+     "group": "action",
+     "name": "Sneak Past",
+     "roll": "+CUN, or +AGI for pure stealth, against the watchers",
+     "md": "When you **stealthily evade notice**, roll +CUN, or AGI if it's pure quiet movement. The Oracle sets the Difficulty from whoever is watching.\n\n@triumph You get past, and you overhear or spot something they didn't want seen.\n@success You remain completely undetected.\n@threat You get past, but choose 1:\n\n- *Someone notices signs of your presence;* add 1 {setback} die to *Sneak Past* until suspicion fades\n- *You did it by the skin of your teeth;* take 1 Condition\n- *You stumble into a hazardous or compromising position;* you don't have long before you're caught or exposed\n\n@advantage You're stopped short, but still hidden, and you see a way through.\n@failure You're spotted or expected, and the Oracle makes a Move.\n@despair You're caught at the worst moment, in the worst place.\n\n*What's the one sound you're terrified of making? Where do you hide when footsteps come close?*",
+     "was": "Sneak Past (+FIN)"
+    },
+    {
+     "group": "action",
+     "name": "Face the Odds",
+     "roll": "The Stat the Oracle names",
+     "md": "When you **contend with a risk, threat, or obstacle** and no other Move fits, say how you do it. This is the Move for anything else: dodging a blade, holding up a falling ceiling, winning over a whole courtroom. The Oracle names the Stat, add a training word that fits, and roll:\n\n- **BRA** if you push, lift, break or overpower something\n- **AGI** if you run, jump, dodge, climb, aim, or do careful work with your hands\n- **WIL** if you endure pain, exhaustion or fear, or trust your gut\n- **INT** if you notice danger, read a situation, plan, or work out how something works\n- **PRE** if you charm, impress, or provoke\n- **CUN** if you trick, cheat, or play dirty\n\n@triumph You overcome it with style: add 1 {boost} die to your next roll, or give it to a #Companion.\n@success You overcome it flawlessly.\n@threat You prevail, but choose 1:\n\n- *The effort drains or rattles you;* take 1 Condition\n- *You draw unwanted attention or escalate the situation;* the Oracle says how after you choose this\n- *You lose or break something;* choose what. The Oracle may ask for more\n\n@advantage You don't manage it, but you find another way to try, or something useful along the way.\n@failure Your efforts are thwarted or go terribly wrong, and the Oracle makes a Move.\n@despair It goes as badly as it can: the Oracle makes a hard Move.\n\n*Paint it: what do you use around you, and what would happen if it went wrong?*",
+     "was": "Face the Odds (+Variable)"
+    },
+    {
+     "group": "action",
+     "name": "Struggle as One",
+     "roll": "Everyone rolls their own Stat",
+     "md": "When a danger threatens the whole group, everyone involved says how they deal with it in one sentence, and rolls the Stat that fits. If most of you succeed, the group overcomes it. Otherwise, the Oracle makes a Move. Then each of you reads your own roll:\n\n@success You come through cleanly.\n@triumph You can also take a cost from the list below yourself, so that someone who had Threat left over avoids theirs.\n@threat Choose 1:\n\n- *You lose or break something;* choose what. The Oracle may ask for more\n- *You're thrown off course;* you end up separated, delayed, or out of position\n- *Trouble finds you;* you suffer a new danger or complication\n\n@advantage You end up in a bad spot, but you can see the way out.\n@failure You end up in a bad spot, and the Oracle describes it.\n@despair Everyone who failed ends up in the same bad spot, and the Oracle makes a hard Move.\n\n*Who takes the lead, and who trusts them without asking? What do you shout to each other?*",
+     "was": "Struggle as One"
+    },
+    {
+     "group": "action",
+     "name": "Tempt Fate",
+     "roll": "2 {ability} against 2 {difficulty}",
+     "md": "When **the outcome is left to chance**, roll 2 {ability} dice against 2 {difficulty} dice. No Stat and no training count; this is pure luck. Help, a lucky charm or a clever setup can still add {boost} dice.\n\n@triumph Things go your way better than you hoped.\n@success Things go your way.\n@threat They do, but with a tradeoff; ask the Oracle what.\n@advantage You get the opposite, but with a silver lining the Oracle names.\n@failure You get the opposite.\n@despair You get the opposite, and something else goes wrong too.\n\n*What are you betting on, and who's watching you roll the dice? What do you whisper before you let go?*",
+     "was": "Tempt Fate (+Hope Spent)"
+    },
+    {
+     "group": "action",
+     "name": "Ask the Oracle",
+     "roll": "No roll, or the Oracle dice",
+     "md": "When you want to know something the story hasn't settled yet (what lies past the ridge, how a #Nonplayer reacts, whether the storm breaks), ask the Oracle. They answer truthfully, or ask what you think and build on it.\n\nIf the Oracle can't decide, or you play without one, ask a yes-or-no question, say how likely a \"yes\" is, and roll:\n\n- *Likely:* 2 {ability} against 1 {difficulty}\n- *50/50:* 2 {ability} against 2 {difficulty}\n- *Unlikely:* 1 {ability} against 2 {difficulty}\n\n@triumph Yes, and something great comes with it.\n@success Yes. Advantage left makes it \"yes, and…\".\n@threat Yes, but…\n@advantage No, but…\n@failure No. Threat left makes it \"no, and…\".\n@despair No, and something worse is true.\n\n**Not a loophole.** Asking the Oracle is for learning what's true in the fiction. It can't replace a Move, undo a consequence, skip a roll, or stand in for *Tempt Fate*. If something is at stake, or the outcome is left to chance, make the Move or Tempt Fate instead.\n\n*Before you roll, say what you hope the answer is, and what you're afraid it is.*",
+     "was": "Ask the Oracle"
+    },
+    {
+     "group": "action",
+     "name": "Sense Motive",
+     "roll": "+INT, or +PRE while you talk",
+     "md": "When you **scrutinize someone throughout a conversation**, roll +INT, or PRE if you're steering the talk. Against a #Nonplayer, the Oracle sets the Difficulty from their Rank; against a #Player, it's Average.\n\n@triumph Ask three questions, and they don't notice you reading them.\n@success Ask their #Player two questions during the conversation (the Oracle answers for a #Nonplayer).\n@threat Ask only one.\n@advantage You don't learn much, but they don't notice you trying.\n@failure Studying a #Nonplayer, you're discovered or interrupted, and the Oracle makes a Move. Studying a #Player, they ask you a question instead.\n@despair They notice, and they're offended or alarmed.\n\nThe questions can be about a character's thoughts, feelings, or motivations. All answers must be truthful, even if the character might not be. For example:\n\n- Are you lying about ___________?\n- How might I get you to ___________?\n- How do you feel about ___________?\n- What do you desire most?\n\n*What gives them away: a glance, a pause, a hand that won't stay still? What do they think you can't see?*",
+     "was": "Sense Motive (+INS)"
+    },
+    {
+     "group": "action",
+     "name": "Call In a Contact",
+     "roll": "+PRE + 1 {boost} per Yes",
+     "md": "When you **need help from someone you've already met in the story** (a contact, #Companion, rival, or organization), say who they are and what history you share. This Move can't change how they feel about you. Answer the questions below, then roll +PRE with 1 {boost} die for each \"Yes\":\n\n- Have you helped them, earned their trust, or parted on good terms?\n- Are they in a position to help, and do you know how to find or contact them?\n- Is there a good reason they would want to help you?\n\n@triumph They help with no strings attached this time.\n@success They help, and you choose 1:\n\n- *They're the right person;* they have exactly the skills or resources the problem calls for\n- *They're generous;* they help right away and ask little or nothing in return\n- *They open doors;* their involvement brings contacts or opportunities you didn't expect\n- *They vouch for you;* their word earns you trust with someone who matters\n\n@threat They help, but the Oracle chooses 1:\n\n- *They want a favor first;* they'll help once you help them\n- *They're out of their depth;* not quite cut out for this\n- *They have an agenda;* you can't exactly trust them\n- *They're exposed;* helping you puts them at risk\n\n@advantage You choose 1 from the second list, and the Oracle doesn't choose another.\n@failure You choose 1 from the second list and the Oracle chooses another.\n@despair Your contact is in trouble, or the call brings trouble to you.\n\n*Who is this person to you, and what was the last thing you said to each other?*",
+     "was": "Call In a Contact (+Questions)"
+    },
+    {
+     "group": "adventure",
+     "name": "Break Away",
+     "roll": "+AGI or +BRA + 1 {boost} per item",
+     "md": "When you **try to escape an immediate threat**, alone or with #Companions, roll +AGI to slip away or BRA to bull through, with 1 {boost} die for each that applies:\n\n- Your escape route was planned in advance\n- The threat is slow, cumbersome, or otherwise constrained\n- The threat is distracted, delayed, or held off by someone buying time\n\nAdd 1 {setback} die if #Companions escaping are slowed by heavy loads, injury, age or youth, or anything else that would noticeably slow the escape.\n\n@triumph You get clean away, and you can bring someone with you.\n@success You get away, but choose 1 from the list below.\n@threat You get away, but choose 1 and the Oracle chooses 1:\n\n- *You're scattered;* any #Companions escaping with you become separated\n- *It's costly;* you lose something valuable, useful, or important during the escape; choose what. The Oracle may ask for more\n- *Out of the frying pan;* you stumble into a new danger, complication, or unwanted situation\n- *It's not over;* you escape for now, but the threat remains active and may find you again soon\n\n@advantage You don't get away yet, but you end up in a better spot.\n@failure The escape fails, stalls, or succeeds at a severe cost, and the Oracle makes a Move.\n@despair You're caught fast: take 1 Condition, and the Oracle makes a hard Move.\n\n*What do you leave behind to get out: a weapon, a friend's trust, your dignity?*",
+     "was": "Break Away"
+    },
+    {
+     "group": "adventure",
+     "name": "Recall Lore",
+     "roll": "+INT + 1 {boost} per Yes",
+     "md": "When you **search your memory for information about a specific subject**, ask the Oracle one question about it, answer the questions below, then roll +INT with 1 {boost} die for each \"Yes\":\n\n- Do you have access to a book or equivalent record about this subject?\n- Is this subject related to your Origins?\n- Is this subject relevant to your Struggle?\n\n@success The Oracle answers generously.\n@triumph You or a #Companion also add 1 {boost} die the first time someone acts on the answer.\n@threat The Oracle answers generously, then spends the Threat as usual.\n@advantage The Oracle answers, but only in part: enough to point you somewhere.\n@failure The Oracle answers with danger or an unwelcome truth, and makes a Move.\n@despair What you remember is wrong in a way that will hurt.\n\nExample questions: Where is ___ located? What could have caused ___? What might be the best way to accomplish ___? What have I heard or read about ___? How might I gain access to ___?\n\n*Where did you learn this: a book, a grandmother, a scar? What detail do you remember that nobody else would?*",
+     "was": "Recall Lore (+Questions)"
+    },
+    {
+     "group": "adventure",
+     "name": "Undertake a Perilous Journey",
+     "roll": "The leader's +WIL, or +INT with a map",
+     "md": "When you **travel through hostile territory**, choose a destination, a leader, and a pace:\n\n- *Quickly, risking it all:* add 1 {setback} die, and everyone takes Exhausted; you arrive earlier than expected\n- *Regular pace:* only the leader takes Exhausted; you arrive when expected\n- *Slow & careful:* add 1 {boost} die; you arrive later than expected\n\nThe journey's Rank sets the Difficulty: Troublesome Easy (1 {difficulty}), Dangerous Average (2), Formidable Hard (3), Extreme Daunting (4). Transport or good preparation can add {boost} dice. An **Epic** journey is made of legs: make this Move once for each leg, and only the last one arrives.\n\nThe leader rolls +WIL, or INT if they have a map.\n\n@triumph You arrive with a boon.\n@success You arrive; choose 1 from the list below.\n@threat You arrive; the Oracle chooses 2 from the list, unless the leader takes 1 Condition to choose instead:\n\n- *You were followed;* let whoever followed you arrive with you, or everyone takes 1 Condition to lose them\n- *Trouble awaits;* something dangerous or unpleasant is waiting at your destination\n- *Danger on the road;* you meet something dangerous along the way, but you have the drop on it\n- *Hard travel;* your transport is broken, injured, or otherwise impaired. Without one, everyone takes 1 Condition instead\n- *The journey takes its toll;* everyone takes 1 Condition, or the Oracle chooses another fitting consequence\n\n@advantage A danger surprises you, but you see it a moment before it hits.\n@failure A danger surprises you, and the Oracle makes a Move.\n@despair You're lost or ambushed, and the leader takes 1 Condition.\n\n*Picture the road: the weather, the land, how long the days feel. Who leads, and how do the others feel about it?*",
+     "was": "Undertake a Perilous Journey"
+    },
+    {
+     "group": "adventure",
+     "name": "Scavenge for Resources",
+     "roll": "+INT",
+     "md": "When you **search your surroundings for useful natural resources**, roll +INT.\n\n@triumph Choose 4, in any mix.\n@success Choose 3, in any mix:\n\n- *Stock up;* gain 1 Use of Adventuring Gear, Medicine, or Provisions\n- *Make do;* improvise the gear someone's missing\n\n@threat Choose 2, or take Exhausted to choose a third.\n@advantage You find nothing useful, but nothing finds you either.\n@failure You find something dangerous, or it finds you, and the Oracle makes a Move.\n@despair Something dangerous finds you while your hands are full.\n\n*What do you find, and what made it hard to get? What did you have to touch, climb, or kill for it?*",
+     "was": "Scavenge for Resources (+KNO)"
+    },
+    {
+     "group": "adventure",
+     "name": "Do Your Homework",
+     "roll": "+INT",
+     "md": "When you **spend time researching a dangerous place before exploring it** (often during *Enjoy Downtime*), gathering rumors, studying records, or questioning locals, name the place and roll +INT.\n\n@triumph Choose 3.\n@success Choose 2.\n@threat Choose 1, but part of it is incomplete, outdated, or slightly wrong.\n\n- *A map or route;* you acquire a map, route, or useful landmark. Add 1 {boost} die to the first roll where it meaningfully helps\n- *A hazard or trap;* describe the trap, hazard, or environmental danger. Add 1 {boost} die to the first roll to overcome or avoid it\n- *A reward;* describe the valuable treasure, resource, or reward\n- *A threat;* describe the dangerous creature, faction, or threat in the area. Add 1 {boost} die to your first roll against it\n- *A secret;* tell us something useful about the area's history, layout, customs, politics, or secrets\n- *A tool;* you acquire something useful for the expedition, such as a key, password, contact, tool, or map fragment\n\n@advantage Choose 1 anyway, with no cost to learn it.\n@failure Choose 1 anyway, but the Oracle tells you what it cost to learn, and the information is misleading.\n@despair What you learn is a trap: someone wanted you to find it.\n\n*Who did you ask, what did you read, and what did it cost you to find out? What doesn't add up?*",
+     "was": "Do Your Homework (+KNO)"
+    },
+    {
+     "group": "adventure",
+     "name": "Scout Ahead",
+     "roll": "The Stat for how you scout",
+     "md": "When you **split from the group to scout a dangerous area**, say how you go about it and roll:\n\n- **BRA** if you break through obstacles or force a path\n- **WIL** if you endure the dangers along the way\n- **AGI** if you move unseen or quickly navigate hazards\n- **INT** if you analyze clues, follow tracks, predict dangers, or rely on planning\n- **PRE** if you gather information through conversation\n- **CUN** if you blend in or deceive the locals\n\n@triumph You make it back, and you choose 3.\n@success You make it back safely and the Oracle describes what you discovered. Choose 2:\n@threat You make it back, and choose only 1:\n\n- *You're stealthy;* you leave no sign of your presence and draw no suspicion\n- *You're perceptive;* you notice something hidden, unusual, or not what it first appeared to be\n- *You gather intel;* you learn something important about the area's inhabitants, leadership, or defenses\n- *You size it up;* you identify the greatest threat, danger, or obstacle ahead\n- *You spot a chance;* you discover an opportunity, resource, or point of interest\n- *You pocket something;* you acquire something small and useful without being noticed\n- *You prepare the way;* set up an advantage for the group's return and describe it\n- *You set a snare;* you set a trap in that area\n\n@advantage You make it back empty-handed, but unseen.\n@failure Choose 1:\n- You make it back, but trouble follows close behind\n- You don't make it back, and the Oracle tells you where you ended up and what danger you face\n@despair You're seen, and now they know you're coming.\n\n*What's the first thing you notice, and what's the thing you almost missed?*",
+     "was": "Scout Ahead (+Variable)"
+    },
+    {
+     "group": "adventure",
+     "name": "Unearth Secrets",
+     "roll": "+INT",
+     "md": "When you **search, investigate, or observe your surroundings for something hidden or unusual**, ask the Oracle, \"*What do I notice?*\" The Oracle tells you what you discover. If there's something worth discovering, roll +INT. Whatever you roll, you always discover something.\n\n@triumph Your discovery is clear and significant, and it points to another secret.\n@success Your discovery is clear and significant.\n@threat Choose 1:\n\n- *The discovery is incomplete;* you get an important clue, but no clear answer\n- *The discovery puts you at risk;* the Oracle says how after you choose this option\n- *The discovery rattles you;* take 1 Condition\n- *The discovery shakes your confidence;* take Afraid\n\n@advantage You find a clue, but it's not the whole story.\n@failure The discovery is dangerous, and the Oracle makes a Move.\n@despair Your discovery wakes or alerts something that should have stayed hidden.\n\n*What's hidden here, and who went to the trouble of hiding it?*",
+     "was": "Unearth Secrets (+INS)"
+    },
+    {
+     "group": "adventure",
+     "name": "Hold Your Breath",
+     "roll": "No roll",
+     "md": "When you **can't safely breathe**, gain **Breath** equal to your BRA + 2 (+1 if you take a deep breath first).\n\nWhenever you make a Move without safe air, spend 1 Breath. With no Breath left, every Move you make costs 1 HP.\n\n*What does it feel like when your lungs start to burn? What do you think about to keep going?*",
+     "was": "Hold Your Breath"
+    },
+    {
+     "group": "adventure",
+     "name": "Search Your Pack",
+     "roll": "+AGI",
+     "md": "When you **try to pull an item from your carrier while in danger or under pressure**, roll +AGI. In calm moments, it's free.\n\n@triumph You have it in hand, and it's the best one you have.\n@success You have it in hand.\n@threat You have it, but choose 1:\n\n- *The effort is tiring;* take 1 Condition\n- *It draws attention;* the Oracle makes a Move\n- *It's the wrong one;* you grab a different item instead\n\n@advantage You don't find it, but you find something that'll do.\n@failure You don't find it, and the Oracle makes a Move.\n@despair You don't find it, and you drop or break something else.\n\nIn a fight, swapping a held weapon for another takes a **Ready** Maneuver instead of a roll.\n\n*What do your fingers find first that isn't what you wanted?*",
+     "was": "Search Your Pack (+FIN)"
+    },
+    {
+     "group": "battle",
+     "name": "Trade Blows",
+     "roll": "+BRA or +AGI + a fighting training word",
+     "md": "When you **attack a foe with a weapon**, roll +BRA or AGI (whichever the weapon uses) with a training word that fits.\n\n- **Melee or ranged,** it's Average (2 {difficulty}) unless the Oracle says otherwise. A shot at #Horizon adds 1 {setback} die.\n- A tough foe upgrades {difficulty} dice as its stat block says. An armored foe's armor works by its tags, like yours.\n\n@triumph You hit as with Success, and it's a Critical: +2 ᴅᴍɢ.\n@success You hit: deal your weapon's ᴅᴍɢ, +1 for each Success beyond the first.\n@threat You hit, but in melee the foe hits you back for its ᴅᴍɢ (that's its attack for the round). At range, choose 1 instead:\n- Take 1 Condition (Angry fits)\n- The foe gets an opening (the Oracle makes a soft Move)\n- You lose or break something\n@advantage You miss, but you make an opening: your next attack on this foe adds 1 {boost} die.\n@failure You miss, and the Oracle makes a Move. In melee, that's usually the foe's blow landing.\n@despair You miss, and the foe's blow lands hard: it's a Critical on you (you take a Wound).\n\nSpend Advantage on a hit:\n\n- **1 {advantage}:** *Opening;* the next #Companion to *Secure an Edge* against this foe adds 1 {boost} die\n- **2 {advantage}:** *Guard yourself;* the foe can't hit you back from this roll, and its warned attack on you doesn't land this round\n- **3 {advantage} or {triumph}:** *Critical;* deal 2 more ᴅᴍɢ (3 is every weapon's Crit rating for now)\n\n*Describe the exchange: their blow, your answer. Who's breathing harder?*",
+     "was": "Trade Blows (Attack Move)"
+    },
+    {
+     "group": "battle",
+     "name": "All Out Attack",
+     "roll": "Trade Blows, 1 die upgraded per striker",
+     "md": "When you **strike at a weak point that Secure an Edge found**, alone or together, one #Player rolls *Trade Blows* with 1 die upgraded for the weak point. Each #Companion who joins in spends their Action to upgrade 1 more die. Both sides deal ᴅᴍɢ.\n\n@triumph As above, and it's a Critical: +2 ᴅᴍɢ.\n@success Deal your weapon's ᴅᴍɢ +1 for each Success beyond the first, and +1 for each helper (up to +2). The foe hits back for its ᴅᴍɢ unless you spend 2 {advantage} to stop it.\n@threat As above, and the Threat buys 1 more cost: take 1 Condition, the foe gets an opening (soft Move), or you lose or break something.\n@advantage You miss, but the foe doesn't hit back this time.\n@failure You miss, the foe hits back, and the Oracle makes a Move.\n@despair You miss, the foe hits back, and it's a Critical on you (you take a Wound).\n\nSpend Advantage on a hit: 2 {advantage} to temporarily disable an attack, technique, or trait you know the foe has, or to throw a foe your size into the next hex, if the edge between is open or a doorway.\n\n*Where's the weak point, and what does it look like when you hit it?*",
+     "was": "All Out Attack (Attack Move)"
+    },
+    {
+     "group": "battle",
+     "name": "Keep Them Busy",
+     "roll": "+BRA up close, +AGI from afar, +PRE to provoke",
+     "md": "When you **preoccupy an enemy or hold them off**, say how you do it:\n\n- **BRA** if you engage them upfront. They might hurt you\n- **AGI** if you harass them from a distance or the shadows. They might trap or trick you\n- **PRE** if you provoke them with loud noises or biting words. They might escalate the situation\n\n@triumph Choose 2 and avoid their retaliation.\n@success Choose 2, or choose 1 and avoid their retaliation.\n@threat Choose 1, and they retaliate based on the Stat you rolled.\n\n- *Hold their attention;* they focus on you: their warned attack turns onto you, or onto no one if you're out of reach, and they can't act against anyone else until something changes\n- *Distract, impress, exhaust, or frighten them;* they act accordingly. Exhausted or Afraid fits\n- *Weaken them;* the next time they hit, they deal 1 less ᴅᴍɢ\n\n@advantage They slip past you, but they don't hurt you.\n@failure They overpower or outmaneuver you, and the Oracle makes a Move.\n@despair They overpower you and turn on someone you were protecting.\n\n*How do you get their attention, and what does it cost you to keep it?*",
+     "was": "Keep Them Busy (+Variable)"
+    },
+    {
+     "group": "battle",
+     "name": "Secure an Edge",
+     "roll": "+INT or +WIL",
+     "md": "When you **survey the battlefield or seek an advantage**, say how: roll +INT to search your memory or scan the place, or WIL to stay calm and read a foe's moves. If you already know of an advantage from before the battle, state it and count this as a success.\n\n@success Choose 1:\n@threat Choose 1, and the Oracle says how your edge is temporary or complicated.\n\n- *Find a flaw;* you find a weak point. The next attack on that foe this round, by anyone, adds 1 {boost} die per Success left over (up to 3), and the weak point opens the foe to *All Out Attack*\n- *Use your surroundings;* find something useful in the place that you can use to *Aid Another* without taking a Condition\n- *Catch your breath;* find a moment's rest and clear 1 Condition\n\n@triumph You find a true weakness: every attack on that foe is downgraded by 1 for the rest of the fight.\n@advantage Your efforts are fruitless, but you don't leave yourself open.\n@failure Your efforts are fruitless and leave you open; the Oracle makes a Move.\n@despair You leave yourself wide open: the next attack on you is a Critical.\n\n*What do you see that they don't? How long before they see it too?*",
+     "was": "Secure an Edge (+Variable)"
+    },
+    {
+     "group": "battle",
+     "name": "Give Chase",
+     "roll": "+BRA to outrun or outlast, +INT to track",
+     "md": "When you **pursue a fleeing target**, say how you do it and roll +BRA to outrun or outlast them, or INT to track, predict, or find them. The Oracle sets the Difficulty from their Rank.\n\n@triumph You catch them, and they drop or reveal something.\n@success You catch them, or force a confrontation on your terms.\n@threat You gain ground, but the Oracle chooses 1 (take Exhausted to choose it yourself):\n\n- *One last obstacle;* you're close, but something stands between you and them\n- *They've found refuge or concealment;* you know where they are, but reaching them won't be easy\n- *They turn the tables;* they force a fight right now, on their terms\n\n@advantage They escape, but you know where they're headed.\n@failure They escape your immediate pursuit, and the Oracle makes a Move.\n@despair They escape, and you run into something worse.\n\n*What's in the way: a crowd, a cliff, a locked door? What do you shout after them?*",
+     "was": "Give Chase (+Variable)"
+    },
+    {
+     "group": "battle",
+     "name": "Protect Another",
+     "roll": "No roll",
+     "md": "When you **stand between someone and harm**, move into #Touch with them as part of it, and say how you shield them.\n\n**In a fight:** until the next round, attacks that would land on them land on you instead, and the first one deals 1 less ᴅᴍɢ.\n\n**Against any other danger** (a falling beam, a trap, a spell), you take its ᴅᴍɢ and effects instead of them. Make *Face the Odds* to lessen it if you can.\n\n*What do you put between them and harm: your body, your shield, your reputation? Do they thank you, or resent it?*",
+     "was": "Protect Another (+Variable)"
+    },
+    {
+     "group": "battle",
+     "name": "Recover",
+     "roll": "+WIL",
+     "md": "When you **spend your Action to pull yourself together**, or an ally within #Touch, roll +WIL.\n\n@success Clear 1 Condition. Recovering an ally who went down gives them 1 HP instead, and they get back up.\n@triumph Clear all Conditions instead.\n@threat Clear 1 Condition, but it takes everything you have: you can't take a Maneuver this round.\n@advantage You can't shake it, but you're ready for what comes next.\n@failure You can't shake it, and the Oracle makes a Move.\n@despair You can't shake it, and you take 1 more Condition.\n\n*What do you say to yourself, or to them? What do you have to ignore to do it?*",
+     "was": "new"
+    },
+    {
+     "group": "battle",
+     "name": "Gloss Over a Fight",
+     "roll": "The Stat for your part",
+     "md": "When **victory is no longer in doubt and everyone agrees to skip the details**, describe your part in the fight and roll the Stat that fits it.\n\n@triumph Choose 2 from the first list.\n@success Choose 1:\n\n- *Unscathed;* you come out of the fight without a scratch\n- *Take the hit for someone;* take 1 cost from the list below yourself, so that someone else avoids one of theirs; explain how\n\n@threat Choose 1:\n\n- *You take a hit;* lose HP equal to the foes' ᴅᴍɢ; describe how\n- *You take 1 Condition;* describe why\n- *You lose or break something;* choose what. The Oracle may ask for more\n- *The fight creates a new complication, cost, or missed opportunity;* the Oracle describes it\n\n@advantage Choose 1 from the second list, and the Oracle doesn't choose another.\n@failure Choose 1 from the second list and the Oracle chooses another.\n@despair The Oracle chooses 2 from the second list.\n\n*Tell the fight in one breath: the first blow, the worst moment, and how it ended.*",
+     "was": "Gloss Over a Fight (+Variable)"
+    },
+    {
+     "group": "battle",
+     "name": "Wrest Control",
+     "roll": "+INT to outthink, the weapon's Stat to overpower",
+     "md": "When you **try to take something from an enemy** (an object, a position, authority), say what it is and how:\n\n- **INT** if you outthink or outmaneuver them. They might take something from you as well\n- **Your weapon's Stat** if you overwhelm them with force. They might hurt you\n\n@triumph You take it, choose 2, and avoid their retaliation.\n@success You take it. Choose 2, or choose 1 and avoid their retaliation.\n@threat You take it. Choose 1, and they retaliate based on the Stat you rolled.\n\n- *Secure it;* they can't reclaim it soon\n- *Take heart;* clear 1 Condition\n- *Overpower them;* if you used force, deal your weapon's ᴅᴍɢ\n\n@advantage You don't take it, but they don't retaliate.\n@failure You don't take it, they retaliate, and the Oracle makes a Move.\n@despair You don't take it, they retaliate, and you drop or break what you had.\n\n*What do you take from them: a weapon, a foothold, a hostage, the high ground?*",
+     "was": "Wrest Control (+Variable)"
+    },
+    {
+     "group": "battle",
+     "name": "Lay Down Arms",
+     "roll": "The Stat the Oracle names",
+     "md": "When you **surrender or offer terms to end a fight**, say what you offer and how you make your case. The Oracle names the Stat: PRE to plead or command respect, INT to cite law or what they stand to lose, BRA to prove you're still too dangerous to finish, WIL to endure their blows and refuse to break, AGI to show empty hands and stay out of reach.\n\nThe fight ends whatever you roll, but it always costs you:\n\n@triumph You set the terms, with no cost.\n@success You set the terms; choose 1 cost.\n@threat You bargain; choose 1 cost and the Oracle chooses 1.\n@advantage They dictate the terms, but the Oracle chooses only 1 cost.\n@failure They dictate the terms; the Oracle chooses 2 costs.\n\n- *You're taken;* you're captured, imprisoned, or held until someone frees you or wins your release\n- *You give something up;* hand over valuable gear, treasure, or information. Name what it is\n- *You owe them;* you take on a bargain, debt, or promise they can hold you to. Name the terms\n- *You lose standing;* your reputation, #Companions, or place in the world suffers. Name who or what\n@despair They dictate the terms and take something you really care about.\n\n*Who lowers their weapon first? What do you say that makes them stop?*",
+     "was": "Lay Down Arms (+Variable)"
+    },
+    {
+     "group": "camp",
+     "name": "Make Camp",
+     "roll": "No roll",
+     "md": "Once per session, you may spend a few hours resting and describe what each #Player does. You can use all Camp Moves, but the world may worsen each time you *Make Camp*. This is also when you can **Kindle** a Talisman.\n\nWhen you **finish**, clear all your Conditions, and each #Companion eats:\n\n- *Provisions:* regain half your max HP\n- *Hearty Feast:* regain all your HP\n- *Neither:* clear nothing at all, not even Conditions, and take Exhausted\n\nIf you don't need food, you skip the meal without penalty. Any Debility treated with Medicine heals now.\n\n*Describe your camp: where you sleep, what you eat, what you talk about by the fire. What sound in the dark makes everyone go quiet?*",
+     "was": "Make Camp"
+    },
+    {
+     "group": "camp",
+     "name": "Keep Watch",
+     "roll": "+INT or +WIL",
+     "md": "When you Make Camp somewhere wild, dangerous, or exposed, or when you ride, travel, or wait for a friend, you may give up some rest to keep watch. Watchers keep Exhausted when camp ends, even though camp clears their other Conditions (unless they don't need sleep). The Oracle may say at any time, \"Something approaches. Which of you is watching?\" Say who; the Oracle describes what they see, and the watcher rolls +INT to make sense of it or WIL to stay sharp. Other watchers can Aid.\n\n@triumph Choose 3.\n@success Choose 2.\n@threat Choose 1:\n\n- *Alert others;* your #Companions within #Room are ready when it arrives\n- *Confront it;* get the drop on it in a zone of your choice\n- *Watch carefully;* ask the Oracle any 2 questions about what's coming, as in *Sense Motive*\n\n@advantage It gets close before you notice, but not the drop on you.\n@failure It gets the drop on you, friendly or otherwise, and the Oracle makes a Move.\n@despair It gets the drop on you while someone is asleep or alone.\n\n*What sound do you decide isn't worth waking anyone for, and are you right?*",
+     "was": "Keep Watch (+KNO)"
+    },
+    {
+     "group": "camp",
+     "name": "Mull It Over",
+     "roll": "No roll",
+     "md": "When you ***Make Camp*** **with a problem, decision, or uncertainty weighing on you**, say what's troubling you. When camp ends, choose 1. Unless you chose *Let It Rest*, you take **Torn** after camp clears your Conditions.\n\n- ***Clear Head:*** ask the Oracle what important detail, consequence, or possibility you overlooked\n- ***New Perspective:*** ask another #Player what you should do and why; if you seriously consider it, gain 1 **Depth** with them\n- ***Made Up My Mind:*** declare what you've decided; add 1 {boost} die to your first Move following through\n- ***Let It Rest:*** accept you don't need an answer yet\n\n*Stare into the fire. What piece of the puzzle won't fit?*",
+     "was": "Mull It Over"
+    },
+    {
+     "group": "camp",
+     "name": "Lose Your Composure",
+     "roll": "No roll",
+     "md": "Once each time you *Make Camp*, you may willingly lose your composure. Regain half your max HP, and immediately *Gain a* ***Flaw***.\n\n*What do you do when it all comes out: cry, laugh, scream, break something? Who sees it?*",
+     "was": "Lose Your Composure"
+    },
+    {
+     "group": "camp",
+     "name": "Different Demons",
+     "roll": "No roll",
+     "md": "When you ***Make Camp***, reflect on how one of your **Flaws** has changed. Replace it with another **Flaw** of your choice, and describe how or why it changed.\n\n*What keeps you awake by the fire? Who notices, and what do they say?*",
+     "was": "Different Demons"
+    },
+    {
+     "group": "hardship",
+     "name": "Face Death",
+     "roll": "+WIL, against Hard, if you Gamble",
+     "md": "When you **drop to 0 HP**, you're out of the fight. Choose 1:\n\n- *Go down;* you're **Helpless** and out until the Scene ends, or until an ally *Recovers* you. Gain a **Flaw** that fits\n- *Gamble with Death;* roll +WIL against Hard (3 {difficulty}). On a success, regain half your max HP and keep acting. On a failure you go down. On a {despair}, you'll die before this Scene ends; you say when, and what your last words are\n- *Bargain with Death;* regain 1 HP and keep acting, and say what death asks of you. The Oracle can ask for more, and says how soon it comes to collect\n- *Go Out in a Blaze of Glory;* briefly take control of the Scene, describe one last deed you accomplish, then die\n\nWhile Helpless, any ᴅᴍɢ you take kills you.\n\n*Picture what lies past death for your character. Does death take a shape: kind, cruel, bored, curious?*",
+     "was": "Face Death"
+    },
+    {
+     "group": "hardship",
+     "name": "Reach Your Limit",
+     "roll": "No roll",
+     "md": "When you **take your 4th Condition** (Prone, Pinned, Hidden, Suffering, Encumbered and Helpless don't count), clear all your Conditions, then choose and act out one of these outbursts. Each lists Flaws that might fit it:\n\n- *Distracted:* wander off alone or miss something relevant (Compulsion, Gambler, Addiction, Detachment)\n- *Paranoid:* distrust your #Companions or act on a threat that may not be there (Paranoia, Fearful, Phobia, Withdrawal)\n- *Frustrated:* lash out or break something important (Savage, Detachment, Abusive, Masochistic)\n- *Overwhelmed:* shut down, freeze, or flee from the situation (Withdrawal, Hopeless, Phobia, Fearful)\n- *Insecure:* overcompensate or harshly criticize someone (Guilt, Greed, Selfish, Avarice)\n- *Fatigued:* collapse or give up when it matters (Hopeless, Withdrawal, Gluttony, Addiction)\n- *Hurt:* refuse to go on, or push on recklessly despite your injuries (Fearful, Phobia, Withdrawal, Addiction)\n\nIf your outburst isn't extreme enough, the Oracle may ask you to go further. Afterward, *Gain a* ***Flaw*** that befits it. Nothing locks.\n\n*Describe the outburst: what you say, what you break, who sees it. Who do you owe an apology?*",
+     "was": "Reach Your Limit"
+    },
+    {
+     "group": "hardship",
+     "name": "Take a Breather",
+     "roll": "No roll",
+     "md": "When you **spend a few minutes resting quietly in a safe spot**, choose 1:\n\n- *Collect yourself;* clear 1 Condition\n- *Something of your own;* choose a unique option granted by something you have, like a Path, an item, a Domain card, or a class\n\nYou can also **Kindle** a Talisman you hold. You can't benefit from this Move again until things meaningfully worsen or change.\n\n*Where do you sit, and what do you do with your hands while you rest?*",
+     "was": "Take a Breather"
+    },
+    {
+     "group": "hardship",
+     "name": "Tend Wounds",
+     "roll": "+INT",
+     "md": "When you **spend a few minutes in a safe place cleaning, binding, or treating someone's wounds**, spend 1 Use of Medicine and roll +INT.\n\n@success They regain 2 HP, +1 for each Success beyond the first.\n@triumph Also Patch Up one of their Debilities.\n@threat They regain 2 HP, but it uses up 2 Uses of Medicine instead of 1, or takes long enough to draw trouble (the Oracle's choice).\n@advantage Nothing heals, but the Use isn't spent.\n@failure The Use is spent, and nothing heals.\n@despair The Use is spent, and you make it worse: they lose 1 HP.\n\nYou can't benefit from this Move again until the wounds meaningfully worsen or circumstances change.\n\n*How bad is it up close? What do they say through gritted teeth while you work?*",
+     "was": "Tend Wounds"
+    },
+    {
+     "group": "hardship",
+     "name": "Treat a Debility",
+     "roll": "No roll",
+     "md": "When you **treat a Debility or another problematic wound**, spend 1 Use of Medicine, or describe how you do it without. With Medicine, that Debility's die becomes a {setback} die, it no longer holds your HP down, and it heals the next time you *Make Camp*. Without it, the Oracle tells you whether that's enough or what else is required: more Medicine, a healer, something you must find or do, or time to recover.\n\n*What does it look like, and what does it feel like to fix it? Does it heal clean, or leave a mark?*",
+     "was": "Treat a Debility"
+    },
+    {
+     "group": "hardship",
+     "name": "Gird Your Mind",
+     "roll": "+WIL, against the force compelling you",
+     "md": "When **you're compelled to act against your will**, you can obey, or resist and roll +WIL. The Oracle sets the Difficulty from whatever compels you.\n\n@triumph You break free, and the force can't compel you again this Scene.\n@success You break free and act as you wish.\n@threat Choose 1:\n\n- *Last-second turn;* begin acting as compelled, but stop or divert yourself at the last moment\n- *Hurt yourself to regain control;* lose 1 HP\n\n@advantage Choose 1, but you can try again next round.\n@failure Choose 1:\n\n- *Tear yourself free;* mark a Debility, take Torn, *Gain a* ***Flaw*** that befits it, and do something drastic to regain control\n- *Give in;* give in completely. You regain control later, having done things beyond your recollection or control\n@despair It takes you completely until the Scene ends, and the Oracle says what you do.\n\n*What's pulling at you, and what does it promise? What do you hold onto to stay yourself?*",
+     "was": "Gird Your Mind (+INS)"
+    },
+    {
+     "group": "hardship",
+     "name": "Steel Yourself",
+     "roll": "+WIL",
+     "md": "When you **steel yourself against pain, fear, or despair** and force yourself onward, roll +WIL.\n\n@success You hold firm; clear Afraid.\n@triumph Also choose 2:\n\n- *Reforged:* remove 1 **Flaw**\n- *Second Wind:* clear 2 Conditions\n- *Clear Head:* add 1 {boost} die to your next roll\n- *Unshaken:* you don't need to *Steel Yourself* or *Gird Your Mind* for the rest of the Scene, and can't be frightened until it ends\n\n@threat You hold, but take 1 Condition.\n@advantage You break, but you choose 1 and also clear Afraid.\n@failure You break; choose 1:\n\n- *Panic:* flee until the source is no longer present\n- *Frozen:* lock up until something extreme snaps you out of it, or you take ᴅᴍɢ\n- *Fury:* fly into an uncontrolled rage until the threat is gone\n- *Fracture:* gain a **Flaw**\n- *Shaken:* take Afraid\n@despair You break, and you also take Afraid.\n\n*What do you tell yourself to keep standing? Whose face do you think of?*",
+     "was": "Steel Yourself (+INS)"
+    },
+    {
+     "group": "hardship",
+     "name": "Weather It",
+     "roll": "+BRA against poison, sickness and cold; +WIL against curses",
+     "md": "When **a hazard would give you a Condition or ᴅᴍɢ** (poison, sickness, cold, fire, a curse), roll +BRA to shrug off the body's harm or WIL to resist the mind's. The Oracle sets the Difficulty from the hazard, and a Talisman that guards against it can add {boost} dice.\n\n@triumph It does nothing to you, and you're immune to it until the Scene ends.\n@success It does nothing to you.\n@threat You take the Condition, but not the ᴅᴍɢ.\n@advantage You take all of it, but not the Condition.\n@failure You take all of it.\n@despair You take all of it, and you take a Wound too.\n\n*Where does it hit you first? What does your body do to fight it off?*",
+     "was": "Weather It (+Ward)"
+    },
+    {
+     "group": "hardship",
+     "name": "Face Desolation",
+     "roll": "+WIL",
+     "md": "When **you'd take a Condition you already have**, lose 1 HP, then roll +WIL (3 {difficulty}).\n\n@triumph You hold yourself together and clear 1 Condition.\n@success You hold yourself together. Just the HP.\n@threat Choose 1:\n- Act out an outburst from *Reach Your Limit*\n- Take Torn\n@advantage You break, but you choose the outburst yourself.\n@failure You break. The Oracle chooses an outburst from *Reach Your Limit* for you to act out.\n@despair You break, act out an outburst, and take Torn.\n\n*What can't your character stop seeing or hearing? Who notices first, and what do they do about it?*",
+     "was": "Face Desolation (+INS)"
+    },
+    {
+     "group": "personal",
+     "name": "Comfort or Support",
+     "roll": "No roll",
+     "md": "Once per session, after you offer comfort or support to another #Player, answer these questions:\n\n- Did you take an action that changed your Relationship or Bond, or directly address something that had come between you?\n- Did either of you reveal a previously unknown part of your Struggle?\n- Did supporting them require you to accept a risk, give something up, or suffer a consequence?\n\nFor each \"Yes\", the comforted chooses one: clear 1 Condition, gain 1 **Depth** to their Relationship with the comforter, or have the comforter clear 1 Condition. They can choose an option more than once.\n\n*Describe the scene: where you are, what you say or do, and what they finally let you see.*",
+     "was": "Comfort or Support"
+    },
+    {
+     "group": "personal",
+     "name": "Forge a Bond",
+     "roll": "No roll",
+     "md": "When two #Beings have their maximum **Depth** in a Relationship (normally 3), clear both tracks, then choose one:\n\n- **Establish or Reinforce the Bond.** If you don't already share a Bond, choose any normal Bond's Core Move and gain it together. If you already share a Bond, gain 1 Bond Move from any Bond type whose Core Move you already share, or gain another Core Move to unlock that Bond type\n- **\"How are you really feeling?\"** Ask each other at least one question about your character's thoughts, feelings, or motivations. If both answer truthfully, each marks 1 **Experience** or clears 1 Debility\n\nA pair of #Players can have no more than 4 Bond Moves in total. If you would gain a fifth, replace 1 of your current Bond Moves. If you replace a Core Move, also replace any Bond Moves that require it.\n\n*What do you each promise, out loud or not?*",
+     "was": "Forge a Bond"
+    },
+    {
+     "group": "personal",
+     "name": "Level Up",
+     "roll": "No roll",
+     "md": "When you **mark your 5th Experience box**, clear the track and *Level Up*: add 1 to your Level and take that Level's row on your class's level table. Every Level also adds 1 rank to a training word, or gives you a new training word at rank 1. Your max HP goes up by 1.\n\n*What did this level teach you? Show it: a new habit, a new scar, a new way of standing.*",
+     "was": "Level Up"
+    },
+    {
+     "group": "personal",
+     "name": "Reveal Your Struggle",
+     "roll": "No roll",
+     "md": "When you ***Make Camp*** **while you have a Debility**, or when you *Level Up*, you may confess a new, terrible truth about your #Player's Struggle. If you do, reveal a new Struggle or add a new detail to one already revealed. If you made it at camp, clear 1 Debility.\n\nYou can only have one revealed Struggle at a time. When your revealed Struggle is resolved, *Level Up* (keeping marked Experience), erase the Struggle, and lose both its Benefit (+) and Drawback (-).\n\n*Where are you when it comes out, and who hears it first?*",
+     "was": "Reveal Your Struggle"
+    },
+    {
+     "group": "personal",
+     "name": "End the Session",
+     "roll": "No roll",
+     "md": "This is a Move: make it every time you **reach the end of a session**. #Players answer these questions together:\n\n- **#Players:** did any of us add **Depth** to a Relationship?\n- **#Players:** did we defeat a dangerous threat, explore a new and important location, or find a memorable treasure?\n- **#Players:** did we learn something new and important about the world or a #Nonplayer?\n\nFor each \"Yes\", every #Player marks 1 **Experience** (5 boxes fill a Level). Then the #Players answer the Group Playbook questions together:\n\n- **#Players:** did our group win a fight, finish a job, or survive a danger that needed every one of us to pull it off?\n- **#Players:** did our group act on what it stands for, or change because of it?\n\nFor each \"Yes\", the Oracle ticks 1 Progress on the Group Playbook. Then each #Player answers these alone:\n\n- **Each #Player:** did one of your Flaws influence your actions or choices?\n- **Each #Player:** did you act on your Drive?\n- **Each #Player:** did you confront, deepen, or reveal something about your Struggle?\n\nIf you answer \"Yes\" to any of these, regain 2 HP.\n\n*What's the image everyone takes home from tonight? What's left hanging for next time?*",
+     "was": "End the Session"
+    },
+    {
+     "group": "personal",
+     "name": "Return to Adventure",
+     "roll": "The Stat for what you did",
+     "md": "When you **return after being away for a session or more**, explain what you were up to in the meanwhile, then roll the Stat that fits: BRA if you fought or broke free, AGI if you fled or slipped in somewhere, CUN if you stole or lied, INT if you investigated or built something, WIL if you went on a spiritual journey or endured something, PRE if you made friends, joined a group, or bought something.\n\n@triumph It went brilliantly; choose 4.\n@success Your time away was prosperous; choose 3.\n@threat It was challenging; choose 2.\n@advantage It was perilous; choose 1, but you also come back with a lead.\n@failure It was perilous; choose 1.\n\n- *No trouble follows you back;* if you don't choose this, the Oracle says what does\n- *You grew more capable;* mark 2 **Experience**\n- *You found something valuable;* gain 25 Coins\n- *You found an opportunity;* it's tied to what you were doing, and the Oracle says what it is\n- *You worked through something;* clear 1 Debility\n@despair It was a disaster; choose 1, and something you left behind is in danger.\n\nWhatever you roll, the Oracle then describes the circumstances of your return.\n\n*Where have you been? Who did you meet, and what did you bring back with you?*",
+     "was": "Return to Adventure (+Variable)"
+    },
+    {
+     "group": "project",
+     "name": "Craft & Repair",
+     "roll": "No roll",
+     "md": "When you **craft or repair an object**, tell the Oracle what you want it to be capable of. The Oracle tells you a number of requirements (1-4, based on how ambitious it is) from the following (filling in the blanks or making choices when needed):\n\n✦ First you must ___________\n✦ It's going to take days/weeks/months\n✦ It will require ___________\n✦ You'll need a specialized tool or station: ___________\n✦ The result will be unreliable or limited\n✦ You and your #Companions will risk ___________\n✦ You'll need help from ___________\n✦ You'll have to give up ___________ to do it\n\nOnce all requirements are fulfilled, the object is crafted or repaired.\n\n*What does your workspace look like, and what goes wrong before it goes right? What do you add that makes it yours?*",
+     "was": "Craft & Repair"
+    },
+    {
+     "group": "project",
+     "name": "Find an Answer",
+     "roll": "No roll",
+     "md": "When you **investigate a question or problem**, tell the Oracle what you're trying to learn. The Oracle tells you a number of requirements (1-4, based on how obscure it is) from the following (filling in the blanks or making choices when needed):\n\n✦ First you must ___________\n✦ It's going to take days/weeks/months\n✦ It will require access to ___________\n✦ You'll need to acquire ___________\n✦ The answer will be incomplete or uncertain\n✦ You and your #Companions will risk ___________\n✦ You'll need help from ___________\n✦ You'll have to give up ___________ to learn it\n\nOnce all requirements are fulfilled, the Oracle tells you truthfully what you learn, including what must be done if you were seeking a solution.\n\n*Where do you look: dusty archives, a drunk's memory, the stars? What do you find that you weren't looking for?*",
+     "was": "Find an Answer"
+    },
+    {
+     "group": "project",
+     "name": "Perform a Ritual",
+     "roll": "No roll",
+     "md": "When you **draw on a font of magical power** (an object, person, or place) to create an effect, tell the Oracle what you're trying to achieve. The Oracle tells you a number of requirements up to the effect's ᴍᴀɢ (min 1) from the following (filling in the blanks or making choices when needed):\n\n✦ First you must ___________\n✦ It's going to take days/weeks/months\n✦ It will require ___________\n✦ The effect will be unreliable or limited\n✦ You and your #Companions will risk ___________\n✦ You'll need help from ___________\n✦ You'll have to destroy ___________ to do it\n\nOnce all requirements are fulfilled, the ritual is complete and the magical effect takes place.\n\n*Describe the ritual: the circle, the words, the offering. What answers, and how do you know it's listening?*",
+     "was": "Perform a Ritual"
+    },
+    {
+     "group": "project",
+     "name": "Study a Book",
+     "roll": "No roll",
+     "md": "When you **spend a Scene reading a Book item**, and you aren't too distracted (light tasks like walking or eating are fine, but fighting or fleeing aren't), you gain its benefit when the Scene ends.\n\nYou can only Study one Book per Scene.\n\n*Where do you read it, and what's written in the margins? What line do you read twice?*",
+     "was": "Study a Book"
+    },
+    {
+     "group": "downtime",
+     "name": "Enjoy Downtime",
+     "roll": "No roll",
+     "md": "When the Oracle gives the #Members time in a safe place, the Oracle sets a **Downtime** budget for each of you. Spend it on any of the Downtime activities below. Every Project Move can be worked on during Downtime alongside other activities.\n\nThese are always free during Downtime:\n\n- *Heal:* regain all your HP and clear all Conditions (Debilities need *Treat a Debility* or *Seek Treatment*)\n- *Regroup:* with the other #Members, swap any of your group's **Enabled Specialties** for others it owns\n- *Swap Cards:* swap any Domain cards in your loadout for others you meet the Level for\n- *Swap Talismans:* stop Kindling a Talisman and Kindle another you carry\n\n*What does a quiet day look like for your character? What do they do when nobody needs them?*",
+     "was": "Enjoy Downtime"
+    },
+    {
+     "group": "downtime",
+     "name": "Carouse (1 Downtime)",
+     "roll": "No roll",
+     "md": "Pay 25 Coins; clear 1 Condition or gain 1 **Depth** with a #Companion present. Pay 100 to clear 1 Debility instead.\n\n*Where's the party, who's buying, and what do you wake up regretting?*",
+     "was": "Carouse (1 Downtime)"
+    },
+    {
+     "group": "downtime",
+     "name": "Practice (Varies)",
+     "roll": "No roll",
+     "md": "Learn or sharpen a skill: add 1 rank to a training word (max 5), or gain a new training word at rank 1. The Oracle sets the time and cost.\n\n*What do you practise until your hands ache? Who's watching?*",
+     "was": "Practice (Varies)"
+    },
+    {
+     "group": "downtime",
+     "name": "Retrain (2 Downtime)",
+     "roll": "No roll",
+     "md": "With the Oracle's agreement, swap one of these for another you qualify for, keeping your Class:\n\n- One **Talent**\n- One of your **Domains** (cards from the old Domain leave your loadout)\n- One **Path** and the Moves you took from it\n- One training word (keep its rank) or one Trait\n\nYou can Retrain once per Downtime.\n\n*What did you let go of, and what replaced it?*",
+     "was": "Retrain (2 Downtime)"
+    },
+    {
+     "group": "downtime",
+     "name": "Seek Treatment (Varies)",
+     "roll": "No roll",
+     "md": "Pay 50+ Coins to clear 1 **Debility**, or treat another problem.\n\n*Who treats you, and how much does it hurt? What do they tell you to stop doing?*",
+     "was": "Seek Treatment (Varies)"
+    },
+    {
+     "group": "downtime",
+     "name": "Train (4 Downtime)",
+     "roll": "No roll",
+     "md": "Pay 100 Coins to mark 1 **Experience**.\n\n*Who teaches you, and what do they make you do over and over?*",
+     "was": "Train (4 Downtime)"
+    },
+    {
+     "group": "downtime",
+     "name": "Unwind (1 Downtime)",
+     "roll": "No roll",
+     "md": "Pay 100 Coins to clear all your Conditions.\n\n*What do you do just for yourself? What's the small joy nobody else knows about?*",
+     "was": "Unwind (1 Downtime)"
+    },
+    {
+     "group": "downtime",
+     "name": "Do Your Homework (1 Downtime)",
+     "roll": "No roll",
+     "md": "Make the **Do Your Homework** Move about a place you plan to explore. You can only do this once per place until something about it meaningfully changes.\n\n*Whose door do you knock on, and what did you have to trade to get in?*",
+     "was": "Do Your Homework (1 Downtime)"
+    },
+    {
+     "group": "downtime",
+     "name": "Procure (Varies)",
+     "roll": "No roll",
+     "md": "Pay Coins to repair, buy, or hire; the Oracle sets prices.\n\n*Who are you buying from, and what makes you think they're honest? What do they ask about you?*",
+     "was": "Procure (Varies)"
+    },
+    {
+     "group": "downtime",
+     "name": "Relax (2 Downtime)",
+     "roll": "No roll",
+     "md": "Pay 100 Coins to *Make Camp* without its usual risks.\n\n*What finally lets your shoulders drop? Who do you spend it with?*",
+     "was": "Relax (2 Downtime)"
+    },
+    {
+     "group": "downtime",
+     "name": "Resupply (1 Downtime)",
+     "roll": "No roll",
+     "md": "Pay 25 Coins per item to refresh its Uses. The 1 Downtime covers all of them.\n\n*Which shop do you trust, and what does the shopkeeper know about you?*",
+     "was": "Resupply (1 Downtime)"
+    },
+    {
+     "group": "downtime",
+     "name": "Seek Help (Varies)",
+     "roll": "No roll",
+     "md": "Work on a **Flaw**; the Oracle sets what it takes. This may take several Downtimes. When it's done, remove the Flaw.\n\n*Who do you go to, and what does it cost you to ask? What do they see in you that you couldn't?*",
+     "was": "Seek Help (Varies)"
+    },
+    {
+     "group": "reference",
+     "name": "The Dice",
+     "roll": "Reference",
+     "md": "Build a pool and roll it all at once:\n\n1. **Stat and training:** roll {ability} dice equal to the higher of your Stat and training rank, and upgrade as many as the lower to {proficiency} dice.\n2. **Ancestry and Traits:** one that fits adds 1 {boost} die.\n3. **Help and harm:** help and a good plan add {boost}; cover and Conditions add {setback}; a Debility on that Stat adds {challenge}.\n4. **Difficulty:** Simple 0, Easy 1, Average 2, Hard 3, Daunting 4, Formidable 5 {difficulty} dice. Danger upgrades them to {challenge}.\n\nCancel {success} with {failure} and {advantage} with {threat}. At least 1 {success} left is a success. {triumph} counts as a Success and something great happens; {despair} counts as a Failure and something terrible happens. Neither is ever cancelled.\n\nThreat left over on a success buys the Move's costs: you choose 1, and with 3 or more Threat the Oracle chooses a second. A Move with no cost list leaves the Threat for the Oracle to spend. Where a Move says \"choose\", spend 2 {advantage} for one more pick.\n\n**Results:** Triumph, Success, Success with Threat left, Failure with Advantage left, Failure, Despair. Every rolled Move says what each one does. A Failure with Threat left makes the Oracle's Move a hard one.",
+     "was": "Rolls & Results"
+    },
+    {
+     "group": "reference",
+     "name": "Your Turn",
+     "roll": "Reference",
+     "md": "Each round you get **1 Action** and **1 Maneuver**, in either order.\n\n**1 Action**, which you roll:\n- Attack (*Trade Blows* or *All Out Attack*)\n- Use any other Move\n\n**1 Maneuver**, no roll:\n- Move a hex, cross a link, or engage or leave a foe\n- Aim: +1 {boost} on your next attack\n- Take Cover: ranged hits on you deal 1 less ᴅᴍɢ\n- Ready or stow a weapon or item\n- Interact with something nearby\n- Stand up, or drop Prone\n- Patch Up a #Companion's Debility\n- Assist: +1 {boost} on a #Companion's next roll\n\n**Attacks** are Average, melee or ranged, unless the Oracle says otherwise. Ranged attacks need a line of fire, and a shot at #Horizon adds 1 {setback} die.\n\n**Before you act,** the Oracle warns what every enemy is about to do. Whatever you don't stop lands at the end of the round.",
+     "was": "new"
+    },
+    {
+     "group": "reference",
+     "name": "Positions",
+     "roll": "Reference",
+     "md": "- **Hexes:** the Oracle builds a map of named hexes, one area each, on the Battle tab or on paper. Everyone puts a token in one.\n- **Edges:** open (move, shoot), doorway (move, shots +1 {setback}), window (your Maneuver and Action to climb, shoot), thin wall (no moving; only an attack that can punch through, +2 {setback}), wall (nothing).\n- **Links:** stairs, ladders and trapdoors join hexes that don't touch. 1 Move, no line of fire.\n- **Engaged:** tokens locked together in a hex are in melee (#Touch). Leaving melee takes a Move Maneuver, and the foe you leave can still land its warned attack on you unless you *Break Away*.\n- **Ranges:** engaged #Touch, same hex #Step or #Room, next hex #Field, 2 or more hexes or off the map #Horizon. Attacks are Average at any range; a shot at #Horizon adds 1 {setback} die. Ranged attacks need a line of fire. The Battle tab shows it all.\n- **Cover and ground:** partial cover adds 1 {setback} die to #Players' ranged attacks on anyone in that hex, and ranged attacks that land on #Players in it deal 1 less ᴅᴍɢ. Full cover stops ranged attacks from outside and blocks line of fire through. Rough ground takes your Maneuver and your Action to enter.\n- **Every round,** the Oracle reads the map out loud before the #Players plan. Keep your sheet's Position line up to date.",
+     "was": "Ranges & Moving, Cover"
+    },
+    {
+     "group": "reference",
+     "name": "ᴅᴍɢ and Armor",
+     "roll": "Reference",
+     "md": "- **Your hit** deals the weapon's ᴅᴍɢ (light 1, most 2, heavy 3) **+1 for each Success beyond the first**. An enemy's hit deals its flat ᴅᴍɢ.\n- **Armor** does what its tags say, like #Block (X): mark a Use to stop X ᴅᴍɢ. Not every armor blocks.\n- **Critical:** Advantage equal to the Crit rating (3 for now), or a {triumph}: +2 ᴅᴍɢ on an enemy. On a #Player it's a Wound.",
+     "was": "ᴅᴍɢ, Toughness & Mitigation"
+    },
+    {
+     "group": "reference",
+     "name": "Weak to and Resists",
+     "roll": "Reference",
+     "md": "- **Weak to:** an attack that hits a weakness is downgraded once: a {challenge} becomes a {difficulty}, or remove a {difficulty}.\n- **Resists:** an attack that hits a resistance is upgraded once.",
+     "was": "Resilience & Vulnerability"
+    },
+    {
+     "group": "reference",
+     "name": "HP, Debilities and Conditions",
+     "roll": "Reference",
+     "md": "- **HP:** your class's Starting HP, +1 each Level. At three-quarters, half and a quarter you take a **Wound**: mark a Debility. At 0 HP, *Face Death*.\n- **Debilities:** Weakened (BRA, AGI), Dazed (CUN, WIL), Confused (INT, PRE). Each adds 1 {challenge} to its two Stats. Patch Up makes it a {difficulty}; Medicine makes it a {setback}.\n- **Conditions:** clear only through Moves: 2 {advantage} left over on any Move, or a Move that clears them (*Recover*, *Take a Breather*, *Make Camp*). Taking one you already have means *Face Desolation*. A 4th Angry, Exhausted, Ashamed, Afraid or Torn means *Reach Your Limit*.\n- Nothing locks.",
+     "was": "Stress, Conditions & Debilities"
+    },
+    {
+     "group": "reference",
+     "name": "Scenes, Camps & Sessions",
+     "roll": "Reference",
+     "md": "- **Scene:** one stretch of action in one place: a fight, a chase, a talk. *Once per Scene* refreshes when a new one starts.\n- **Round:** in a fight, the Oracle's warnings, the #Players' turn, then what lands and the Clocks ticking.\n- **Camp:** one *Make Camp*, at most once per Session. It refreshes once-per-Camp and once-per-Scene effects.\n- **Session:** one night of play. *End the Session* refreshes once-per-Session, Camp, and Scene effects.\n- **Downtime:** time away from danger, spent through *Enjoy Downtime*.",
+     "was": "Scenes, Camps & Sessions"
+    },
+    {
+     "group": "reference",
+     "name": "Magnitude (ᴍᴀɢ)",
+     "roll": "Reference",
+     "md": "Magnitude (ᴍᴀɢ) is a spell's overall power. The Oracle has the final say on a spell's ᴍᴀɢ, based on the effect's severity, target, range, duration, area, and similar factors. Use these as a guide:\n\n**ᴍᴀɢ 0 —** Minor magic (cantrips, orisons, rote spells) that even beginners can do. It's the equivalent of 5e's Spell Level 0, and you could do much of it without magic at all. **Examples:** shoot a magical dart (1d4 ᴅᴍɢ); heal scratches and bruises (1d4 HP restored); speak across a room; summon a tiny sprite; read someone's current emotions; charm someone distracted or exhausted; induce a light, fitful sleep; slow a fall; turn someone invisible for a few seconds; repair ordinary wear and tear.\n\n**ᴍᴀɢ 1 —** Basic magic that ordinary practitioners do often, equal to 5e's Spell Levels 1 and 2. Doing the same without magic takes real effort or coordination. **Examples:** shoot an acid arrow (1d6 ᴅᴍɢ); heal deep cuts (1d6 HP restored); speak across a town; summon a sly imp; read someone's surface thoughts; charm an ordinary person; induce a deep but ordinary slumber; float up to Room; turn someone invisible for a few minutes; create a mundane item from raw materials.\n\n**ᴍᴀɢ 2 —** Skilled magic that strains most practitioners; only experts do it reliably. It's equal to 5e's Spell Levels 3 and 4, and doing it without magic would take extreme effort, tools, time, or training. **Examples:** shoot an explosive fireball (1d8 ᴅᴍɢ); heal broken bones (1d8 HP restored); speak with a ghost or spirit; summon an elemental servant; read someone's secret desire; charm a guarded or hostile mind; induce sleep that lasts until the next day; fly for a few minutes; turn someone invisible for an hour; conjure a mundane item out of thin air.\n\n**ᴍᴀɢ 3 —** Advanced magic that only masters can cast. It's equal to 5e's Spell Levels 5 and 6, and it would be nearly impossible without magic. **Examples:** call down a crushing bolt of force (1d10 ᴅᴍɢ); restore someone on the verge of death (1d10 HP restored); speak across a country; summon a demonic guardian; control a weakened mind; induce a week-long slumber; fly for a few hours; turn someone invisible for the rest of the day; transform a creature into another similar one.\n\n**ᴍᴀɢ 4 —** Master magic that takes a lifetime to reach. It's equal to 5e's Spell Levels 7 and 8. **Examples:** emit a cloud of gas that poisons all who breathe it (1d12 ᴅᴍɢ); mend a body that has been shattered (1d12 HP restored); communicate with another realm of existence; summon a fiendish lord; control a guarded mind; induce a year-long slumber; fly for a day; create a door to another dimension; lift a boulder or small house with your mind; teleport a few kilometers.\n\n**ᴍᴀɢ 5 —** Mythical magic that only the best of the best can cast; most people need to *Perform a Ritual* instead. It's equal to 5e's Spell Level 9, and these feats are often only heard about in stories and legends. **Examples:** utter a forbidden word of power that kills instantly or deals 1d12+1d6 ᴅᴍɢ; resurrect a #Being from the dead; communicate through time and space; summon a monstrous behemoth; control an alien mind; induce an eternal slumber; fly forever; create a magic item or Artifact; teleport yourself and your #Companions anywhere in the world.\n\n*When your magic is big, what does the world do in answer? Does the air change, do animals go quiet, does someone far away feel it?*\n\n*Second edition note: the ᴅᴍɢ and HP dice in these examples are still v1.87 numbers (UNFINISHED). Until spells are reworked, roll them as written.*",
+     "was": "Magnitude (MAG)"
+    }
+   ],
+   "archivedMoves": [
+    "Push Yourself",
+    "Face a Setback",
+    "Take Up a Quest (+PRE)",
+    "Reach a Milestone",
+    "Complete a Quest",
+    "Abandon a Quest",
+    "In Control & On the Back Foot",
+    "Spending Hope",
+    "Bloodied",
+    "Afflictions, Wards & Resists"
+   ],
+   "oldAdv": {
+    "intro": "You start at Level 0. When you Level Up, your Level goes up by 1: increase your max and current HP by 1 (up to your HP Limit), then choose one of the following:",
+    "tiers": [
+     {
+      "from": 1,
+      "opts": [
+       [
+        " +1 to any Stat (max. +2)",
+        2
+       ],
+       [
+        "Gain a Path (and its Starting Move)",
+        2
+       ],
+       [
+        "Reveal a Struggle",
+        1
+       ],
+       [
+        "Gain a Domain Card",
+        3
+       ],
+       [
+        "Change your Class",
+        0
+       ]
+      ]
+     },
+     {
+      "from": 5,
+      "opts": [
+       [
+        " +1 to any Stat (max. +2)",
+        1
+       ],
+       [
+        "Gain a Path (and its Starting Move)",
+        1
+       ],
+       [
+        "Obtain a magic item (Fine or lower, or one created with your Oracle)",
+        0
+       ],
+       [
+        "Increase your max Stress by 1",
+        2,
+        "stress"
+       ],
+       [
+        "Gain a Domain Card",
+        2,
+        "domain"
+       ],
+       [
+        "Gain a Talent",
+        1
+       ]
+      ]
+     },
+     {
+      "from": 10,
+      "opts": [
+       [
+        "+1 to your Key Stat (max. +3)",
+        1
+       ],
+       [
+        "Gain a Path (and its Starting Move)",
+        1
+       ],
+       [
+        "Obtain an Artifact (those available, or one created with your Oracle)",
+        1
+       ],
+       [
+        "Increase your max Stress by 1",
+        2,
+        "stress"
+       ],
+       [
+        "Gain a Domain Card",
+        2,
+        "domain"
+       ],
+       [
+        "Gain a Talent",
+        1
+       ]
+      ]
+     }
+    ]
+   },
+   "archived": [
+    {
+     "id": "first-build-wounds",
+     "title": "Wounds and Injuries (tried in the first build)",
+     "replaced": "HP with two Wound thresholds, and the three Debilities (Weakened, Dazed, Confused). Treat an Injury went back to Treat a Debility.",
+     "also": "**Other first-build text that pointed at it:**\n\n- **Treat an Injury:** When you **try to heal a Wound and its Injury early**, describe how you do it. The Oracle tells you whether that's enough or what else is required: more Medicine, a healer, something you must find or do, or time to rest.\n- **Severity:** Minor: +1 Setback to its Stat; Serious: +1 Setback to its Stat, and its drawback; Grave: +2 Setback to its Stat, and its drawback; Critical: +2 Setback to its Stat and its drawback; it stays until Downtime\n- **Hard to Kill:** Your first Injury each fight is one step less severe.\n- **Grit Teeth:** Once per fight, clear 1 Wound and its Injury as a Maneuver.\n- **Unbroken:** The first time you'd Face Death each fight, clear 2 Wounds and their Injuries instead.\n- **Helpless:** any Wound kills you. Ends: clear a Wound, or the Scene ends.\n- **The sheet:** 4 Wound boxes, each with an attack tag, an Injury picked from its table, a d6 button that rolled it, and a Patched box.",
+     "md": "Every #Player has **4 Wound boxes**, and that never goes up. A Wound can be a cut, a broken rib, a burn or a frostbitten hand, and the Oracle describes it.\n\n**Taking Wounds:** ᴅᴍɢ is flat, and nobody rolls for it. A hit marks Wounds equal to the weapon's ᴅᴍɢ: most weapons deal ᴅᴍɢ 1 and heavy ones deal ᴅᴍɢ 2. Extra Successes don't add ᴅᴍɢ. Triumph and some weapon qualities can add 1. Taking a Condition you already have marks 1 Wound instead.\n\n**Armor:** Toughness and Defense are gone, and armor no longer adds Setback dice. Instead, every armor and shield has **Uses** and lists the tags it protects against, like #Blunt, #Slash, #Pierce, #Fire or #Cold. When an attack hits you, spend **1 Use** of an armor whose tag matches the attack's tag to **stop 1 ᴅᴍɢ**. Spend more Uses to stop more. Armor with no Uses left stops nothing until it's repaired, as the site's armor rules already say. Enemies' armor works the same way.\n\n**Your last box:** when you'd mark a **5th Wound**, you mark nothing more. You're out of the fight and make the *Face Death* Move.\n\n### Injuries\n\nEvery Wound you mark comes with an **Injury**, written beside that Wound box. This replaces Debilities. You don't pick it: **the attack's tag picks the table, a d6 picks the Injury, and the Wound box you just filled sets how bad it is.** If you roll an Injury you already have, take the next one down the table. An attack with none of these tags uses the nearest table, and the Oracle says which.\n\n| Wound box | Severity | Effect |\n| --- | --- | --- |\n| 1st | **Minor** | Add 1 Setback die to rolls with the Injury's Stat. |\n| 2nd | **Serious** | As Minor, and you also suffer the Injury's drawback. |\n| 3rd | **Grave** | Add 2 Setback dice to rolls with the Injury's Stat, and you suffer its drawback. |\n| 4th | **Critical** | As Grave, and the Injury stays after its Wound heals, until you Enjoy Downtime. |\n\n### First aid: Patch Up\n\nYou can make an Injury smaller long before it heals. Pull out the arrow, bind the gash, cauterize the cut, splint the arm, or shake your head until it stops spinning: say how. That's the **Patch Up** Maneuver (see Combat).\n\nA **Patched** Injury:\n\n- adds only **1 Setback die** to its Stat, whatever its Wound box says,\n- and its **drawback stops**. A drawback that already happened, like dropping your weapon or falling Prone, isn't undone.\n\nIt doesn't heal. The Wound stays marked, the Injury stays written beside it, and a Critical Injury still lasts until Downtime. Clearing it still takes *Tend Wounds*, a Bond, *Make Camp* or *Enjoy Downtime*. Each Injury can be Patched once, and a Minor Injury is already as small as patching can make it.\n\n- **In a fight:** patching a #Companion within #Touch is a Maneuver. Patching yourself takes your **Action**, unless you spend 1 Use of Medicine, which makes it a Maneuver. No roll.\n- **Outside a fight:** a few quiet minutes patch every Injury in the group. No roll and no Maneuvers.\n\n**#Slash**\n\n| d6 | Injury | Stat | Drawback |\n| --- | --- | --- | --- |\n| 1 | Gashed Hand | Agility | You drop what that hand holds. |\n| 2 | Cut Brow | Cunning | Blood in your eyes: you can't attack farther than #Room. |\n| 3 | Slashed Thigh | Agility | Your Move Maneuver only reaches #Step. |\n| 4 | Torn Shoulder | Brawn | You can't use #Two-Handed weapons. |\n| 5 | Opened Side | Willpower | You take Exhausted. |\n| 6 | Laid Open | Brawn | You can't Take a Breather until someone Tends your Wounds. |\n\n**#Pierce**\n\n| d6 | Injury | Stat | Drawback |\n| --- | --- | --- | --- |\n| 1 | Stuck Arm | Agility | No ranged attacks until it's Patched (you pull it out). |\n| 2 | Pierced Lung | Willpower | You take Exhausted. |\n| 3 | Spiked Foot | Agility | You fall Prone. |\n| 4 | Shot Hand | Agility | You drop what that hand holds. |\n| 5 | Gut Wound | Brawn | You can't Take a Breather until someone Tends your Wounds. |\n| 6 | Eye Wound | Cunning | You can't attack farther than #Room. |\n\n**#Blunt**\n\n| d6 | Injury | Stat | Drawback |\n| --- | --- | --- | --- |\n| 1 | Ringing Head | Intellect | You lose your next Maneuver. |\n| 2 | Cracked Ribs | Brawn | You take Exhausted. |\n| 3 | Broken Fingers | Agility | You drop what that hand holds. |\n| 4 | Knocked Flat | Agility | You fall Prone. |\n| 5 | Crushed Knee | Agility | Your Move Maneuver only reaches #Step. |\n| 6 | Concussed | Cunning | You take Unprepared until the Scene ends. |\n\n**#Fire**\n\n| d6 | Injury | Stat | Drawback |\n| --- | --- | --- | --- |\n| 1 | Singed Hands | Agility | You drop what you hold. |\n| 2 | Choking Smoke | Willpower | You take Exhausted. |\n| 3 | Burned Face | Presence | You take Ashamed. |\n| 4 | Scorched Pack | Intellect | One item you carry loses all its Uses. |\n| 5 | Blistered Skin | Brawn | You can't spend armor Uses until you Make Camp. |\n| 6 | Panic | Willpower | You take Angry. |\n\n**#Cold**\n\n| d6 | Injury | Stat | Drawback |\n| --- | --- | --- | --- |\n| 1 | Numb Fingers | Agility | You drop what you hold. |\n| 2 | Frostbitten Toes | Agility | Your Move Maneuver only reaches #Step. |\n| 3 | Chilled Through | Brawn | You take Exhausted. |\n| 4 | Sluggish | Agility | You act last on your side's turn. |\n| 5 | Stiff Joints | Brawn | You can't use #Two-Handed weapons. |\n| 6 | Shivering | Willpower | You can't Take a Breather while you're cold. |\n\nThe Warrior sheet rolls the right table for you when you mark a Wound.\n\n### Face Death\n\nWhen you'd mark a 5th Wound, choose 1:\n\n- **Go down:** you're Helpless and out until the Scene ends or an ally pulls you up with a Recover action. Gain a Flaw that fits.\n- **Gamble with Death:** roll Willpower against Hard. On a success, clear 1 Wound and keep acting. On a failure you go down, and on a Despair you die before the Scene ends.\n- **Bargain with Death:** clear 1 Wound and keep acting, and you owe Death something it will collect.\n- **Blaze of Glory:** take control of the Scene for one last deed, then die.\n\n### Healing Wounds\n\n| How | Clears |\n| --- | --- |\n| Tend Wounds (spend 1 Use of Medicine, roll Intellect vs Average) | 1 Wound, +1 for Triumph |\n| A Bond: once per Session, someone you share a Bond with comforts you | 1 Wound |\n| Make Camp with Provisions / a Hearty Feast | 1 Wound / 2 Wounds |\n| Enjoy Downtime | all Wounds, and every Critical Injury |\n\nWhen a Wound heals, clear the newest one first, and its Injury goes with it. A Critical Injury stays until Downtime even after its Wound is gone."
+    }
+   ],
+   "debilities": [
+    {
+     "name": "Weakened",
+     "stats": [
+      "Brawn",
+      "Agility"
+     ],
+     "text": "You're battered and worn down, running on willpower alone."
+    },
+    {
+     "name": "Dazed",
+     "stats": [
+      "Cunning",
+      "Willpower"
+     ],
+     "text": "Your head is ringing and your hands won't cooperate."
+    },
+    {
+     "name": "Confused",
+     "stats": [
+      "Intellect",
+      "Presence"
+     ],
+     "text": "Your thoughts won't line up and the right words slip away."
+    }
+   ],
+   "critRating": 3,
+   "statShort": {
+    "Brawn": "BRA",
+    "Agility": "AGI",
+    "Intellect": "INT",
+    "Cunning": "CUN",
+    "Willpower": "WIL",
+    "Presence": "PRE"
+   },
+   "traitExamples": {
+    "traits": "Affable, Battle-Hardened, Bookworm, Brave, Charming, Cautious, Cheerful, Cold, Cowardly, Curious, Friend to All, Gentle, Grim, Helpful, Honest, Hot-headed, Intimidating, Lone Wolf, Loyal, Observant, Patient, Prankster, Proud, Reckless, Silver-Tongued, Steady, Stubborn to a Fault, Survivor, Young and Naive",
+    "mottos": "Catch Me If You Can, Hold the Line, I Won't Let You Down, I've Got Your Back, Knowledge Is Power, No One Left Behind, The Show Must Go On, Wolf in Sheep's Clothing"
+   }
+  }
  },
  "items": [
   {

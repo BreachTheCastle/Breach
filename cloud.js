@@ -514,7 +514,8 @@ document.addEventListener("click", async e => {
       case "ncancel": noteDraft.to = ""; redraw(); break;
       case "nsend": { if (!noteDraft.text.trim()) throw new Error("Write the note first."); const { error } = await sb.from("oracle_notes").insert({ to_user: noteDraft.to, body: noteDraft.text.trim(), waypoints: noteDraft.wps }); if (error) throw error; noteDraft.to = ""; toast("Note sent."); break; }
       case "eosall": {
-        if (!isOracle() || eosBusy) break;
+        if (eosBusy) break;
+        if (!isOracle()) { toast(viewPlayer ? "You're viewing as a player. Press View as player again to mark for every sheet." : "Only the Oracle can mark this for every sheet."); break; }
         const box = b.closest(".cl-card"), gp = box.querySelectorAll('input[data-eosq="grp"]:checked').length;
         if (!gp) { toast("Tick the questions the table answered Yes to first."); break; }
         if (!confirm(`Give every active sheet +${gp} Group Progress?`)) break;
@@ -533,7 +534,7 @@ document.addEventListener("click", async e => {
         }
         } finally { eosBusy = false; b.disabled = false; }
         box.querySelectorAll("input[data-eosq]").forEach(x => { x.checked = false; });
-        if (failed.length) toast(`Marked, but these didn't save online: ${failed.join("; ")}. Every other sheet already has its marks, so don't press this again: add the missing marks on those sheets by hand.`);
+        if (failed.length) toast(`Marked, but these didn't save online: ${failed.join("; ")}. Every other sheet already has its marks, so don't press this again: add the missing marks on those sheets by hand${failed.some(x => x.startsWith("the shared Group sheet")) ? " (the shared Group sheet's Group Progress is on the Group tab)" : ""}.`);
         else toast(`Marked for ${chars.length} sheet${chars.length === 1 ? "" : "s"}. Group Progress is marked.`);
         break;
       }

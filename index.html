@@ -1272,6 +1272,8 @@ textarea.grow { resize: none; overflow: hidden; min-height: 34px; display: block
   .banner-body > :nth-child(2) { grid-column: 1; grid-row: 2; }
   .banner-body > :nth-child(4) { grid-column: 1; grid-row: 3; }
   .banner-body > :nth-child(3) { grid-column: 2; grid-row: 1 / span 3; }
+  .banner-body.e2b { grid-template-columns: 1fr 1fr !important; grid-template-rows: auto; }
+  .banner-body.e2b > * { grid-column: auto; grid-row: auto; }
 }
 }
 .callout { border-left: 4px solid var(--accent); background: var(--tint); border-radius: 0 8px 8px 0; padding: 8px 12px; font-size: 15.5px; line-height: 1.45; font-style: normal; }
@@ -1476,7 +1478,7 @@ h4.doc-h { font-size: 17px; }
 .ed-toolbar { position: sticky; top: 0; z-index: 3; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding: 6px 8px; background: color-mix(in srgb, var(--accent) 16%, var(--paper)); border: 1.5px solid var(--accent); border-radius: 8px; margin-bottom: 8px; }
 .dom-strip{background:var(--dc);color:var(--dt);padding:8px 12px;border-radius:6px;margin-bottom:10px}.dom-strip *{color:inherit}
 .class-summary{display:grid;gap:8px}.cs-row{border-left:6px solid var(--class);padding:6px 10px;background:rgba(0,0,0,.03);border-radius:6px}.cs-facts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.92em;margin:4px 0}
-.statw{font-weight:800;letter-spacing:.02em}.cond-name{font-weight:700}.stat-name.st-AGI,.stat-name.st-FIN{}.st-AGI{color:#1f7a4d}.st-FIN{color:#0f7b86}.st-INS{color:#7a4fb8}.st-KNO{color:#1f5fa8}.st-PRE{color:#b5651d}.st-STR{color:#b3261e}.st-VIG{color:#6b4f1d}
+.statw{font-weight:800;letter-spacing:.02em}.cond-name{font-weight:700}.stat-name.st-AGI,.stat-name.st-FIN{}.st-AGI{color:#1f7a4d}.st-FIN{color:#0f7b86}.st-INS{color:#7a4fb8}.st-KNO{color:#1f5fa8}.st-PRE{color:#b5651d}.st-STR{color:#b3261e}.st-VIG{color:#6b4f1d}.st-BRA{color:#b3261e}.st-INT{color:#1f5fa8}.st-CUN{color:#0f7b86}.st-WIL{color:#7a4fb8}
 .pred{font-variant:small-caps;font-weight:800;letter-spacing:.03em;border-bottom:1px dotted currentColor;cursor:help}.threshold-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px dashed var(--rule);border-radius:8px;padding:6px 10px;margin:8px 0;opacity:.75}.threshold-box.on{opacity:1;border-style:solid;border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,transparent)}.threshold-box .number{font-size:20px}.hp-name-row{gap:6px;margin-top:4px}.hp-name-in{max-width:190px;padding:2px 6px;font-size:13px}.hope-name-in{max-width:130px;padding:2px 6px;font-size:13px}.affw{font-family:Cinzel,var(--serif);font-weight:700;font-size:.92em}
 .wrap-block .bullet{display:block}.wrap-block{border-left:4px solid var(--accent);padding:4px 10px;margin:8px 0}.wrap-item p{margin:2px 0}
 .sd-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:start;margin-top:10px}
@@ -1615,6 +1617,83 @@ body { background-image: radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, 
 textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .uses-name, textarea.uses-name { width: 130px; flex: 0 0 130px; min-height: 0; resize: none; font: 700 12px var(--caps); letter-spacing: .06em; color: var(--accent); }
 .uses-extra { gap: 6px; }
+
+/* Second edition: drawn dice and symbols, Wounds, Conditions, Levels */
+.die { width: 17px; height: 17px; vertical-align: -4px; margin-right: 1px; flex: none; overflow: visible; }
+.sym { width: 15px; height: 15px; vertical-align: -3px; flex: none; --sym-hole: var(--paper, #fbf6ea); }
+.sym-success, .sym-triumph { color: #a87a12; }
+.sym-failure, .sym-despair { color: #a8322a; }
+.sym-advantage { color: #2f7fae; }
+.sym-threat { color: #5d3f8f; }
+.e2-pool { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 1px; }
+.e2-net { display: flex; flex-wrap: wrap; gap: 4px 12px; font-weight: 700; margin-top: 3px; }
+.e2-faces { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 3px; font-size: 12px; }
+.e2-face { display: inline-flex; align-items: center; gap: 1px; }
+.rl-row.e2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; } .rl-row.e2 .e2-net, .rl-row.e2 .e2-faces { flex-basis: 100%; }
+.rl-step { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; }
+.e2-stats td { padding: 3px 6px; vertical-align: middle; }
+.e2-stat-dice .die { width: 14px; height: 14px; }
+.e2-vs { font: 700 10px var(--caps); color: var(--muted, #7a6a55); margin: 0 3px; }
+.e2-pers .write { flex: 1; min-width: 70px; } .e2-anc .write { flex: 1; }
+.e2-need { margin: 4px 0; padding: 4px 8px; }
+.e2-st-name { white-space: nowrap; } .e2-st-name small { font-size: 10.5px; margin-left: 2px; }
+.e2-stats { width: 100%; } .e2-st-pips .pips { flex-wrap: nowrap; }
+.e2-hp-cols { display: grid; grid-template-columns: 1fr; gap: 4px 16px; }
+.e2-hp-cols .e2-debs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.e2-armor-tags { font-size: 14px; margin-top: 4px; }
+.e2-cond { align-items: flex-start; }
+.e2-ends { font-size: 13px; margin-top: 1px; }
+.e2-ends-k { display: inline-block; font: 700 10.5px var(--caps); letter-spacing: .05em; text-transform: uppercase; color: var(--paper, #fbf6ea); background: var(--accent); border-radius: 4px; padding: 0 5px; margin-right: 3px; vertical-align: 1px; }
+.e2-styles { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin: 6px 0 10px; }
+.e2-style { border: 1.5px solid var(--line, #d8c9a8); border-radius: 6px; padding: 6px 8px; font-size: 13.5px; }
+.e2-style.on { border-color: var(--accent); }
+.e2-style .row { gap: 10px; margin-bottom: 3px; } .e2-style .row b { margin-right: auto; }
+.e2-style-t { margin: 2px 0; color: var(--muted, #7a6a55); } .e2-style-t.got { color: inherit; }
+.e2-move .e2-roll { margin: 0 0 4px; font-size: 14px; }
+.e2-was { font-size: 12px; margin-top: 4px; }
+.rules .res, .e2-rules .res { margin: 5px 0; padding: 3px 8px 3px 10px; border-left: 3px solid var(--oc, #888); border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--oc, #888) 8%, transparent); }
+.res.res-success, .res.res-triumph { --oc: var(--r-hit); } .res.res-threat, .res.res-advantage { --oc: var(--r-mixed); } .res.res-failure, .res.res-despair { --oc: var(--r-miss); }
+.e2-move .rules ul, .e2-rules ul, .e2-turn ul { list-style: none; padding-left: 1.15em; margin: 4px 0; }
+.e2-move .rules ul > li, .e2-rules ul > li { position: relative; margin: 3px 0; }
+.e2-move .rules ul > li::before, .e2-rules ul > li::before { content: "✦"; position: absolute; left: -1.15em; color: var(--cc, var(--accent)); font-size: .85em; top: .1em; }
+.e2-move .rules h3, .e2-move .rules h4 { font-size: 15px; margin: 8px 0 2px; color: var(--cc, var(--accent)); }
+.e2-key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 6px; font-size: 12.5px; margin-top: 3px; }
+.e2-key-i { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.e2-key-i .sym { width: 16px; height: 16px; }
+.e2-train textarea { flex: 1; min-width: 120px; }
+.e2-hp-head { display: flex; align-items: baseline; gap: 8px; }
+.e2-hp-num { font: 800 22px/1 var(--serif); color: var(--accent); font-variant-numeric: tabular-nums; }
+.e2-hp-num b { font-size: 26px; }
+.e2-hp-track { display: flex; flex-wrap: wrap; gap: 3px; margin: 8px 0 2px; }
+.e2-hp-box { position: relative; width: 26px; height: 30px; border: 1.75px solid var(--accent); border-radius: 4px; background: none; color: var(--accent); font: 700 11px var(--caps); cursor: pointer; padding: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px; }
+.e2-hp-box.on { background: var(--accent); color: var(--paper, #fbf6ea); }
+.e2-hp-box.thr { border-width: 2.5px; border-color: #a8322a; }
+.e2-hp-box.thr.on { background: #a8322a; }
+.e2-hp-box i { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font: 800 11px/1 var(--serif); font-style: normal; color: #a8322a; background: var(--paper, #fbf6ea); padding: 0 2px; border-radius: 3px; }
+.e2-hp-box.capped:not(.on) { background: repeating-linear-gradient(45deg, transparent 0 4px, rgba(168, 50, 42, .18) 4px 6px); }
+.e2-hp-key { margin: 6px 0; }
+.e2-hp-key .thr-key { display: inline-block; font: 800 11px var(--serif); color: #fff; background: #a8322a; border-radius: 3px; padding: 0 4px; }
+.e2-hp-key .cap-key { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; border: 1px solid #a8322a; background: repeating-linear-gradient(45deg, transparent 0 3px, rgba(168, 50, 42, .3) 3px 5px); }
+.e2-hp-tools { gap: 6px; flex-wrap: wrap; margin: 6px 0; }
+.e2-debs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 4px 0 8px; }
+.e2-deb { border: 1.5px solid var(--line, #d8c9a8); border-radius: 6px; padding: 6px 8px; }
+.e2-deb.on { border-color: #a8322a; background: rgba(168, 50, 42, .06); }
+.e2-deb.on b { color: #a8322a; }
+.e2-deb .row { gap: 6px; align-items: center; }
+.e2-deb-die { margin-left: auto; opacity: .35; } .e2-deb.on .e2-deb-die { opacity: 1; }
+.e2-deb-stats { font: 700 11px var(--caps); letter-spacing: .05em; color: var(--muted, #7a6a55); margin: 2px 0 4px; }
+.e2-deb select { width: 100%; }
+.e2-deb-opt { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; width: 100%; }
+.e2-armor-tags { flex-wrap: wrap; gap: 4px 10px; }
+.e2-cond { display: flex; gap: 6px; align-items: baseline; padding: 3px 0; border-bottom: 1px dotted var(--line, #d8c9a8); }
+.e2-cond.on b { color: #a8322a; }
+.e2-lv { padding: 2px 0; } .e2-lv b { display: inline-block; width: 22px; } .e2-lv.got { font-weight: 700; }
+.e2-feat { margin: 8px 0; }
+.e2-clock { gap: 6px; margin: 4px 0; } .e2-steps { margin: 4px 0 8px 18px; padding: 0; }
+.e2-roll { font-size: 13px; margin: 4px 0; }
+.e2-gh { margin: 16px 0 4px; }
+.e2-rules table { border-collapse: collapse; margin: 8px 0; } .e2-rules td, .e2-rules th { border: 1px solid var(--line, #d8c9a8); padding: 3px 6px; }
+.res { display: flex; gap: 8px; margin: 4px 0; } .res-k { font-weight: 700; white-space: nowrap; display: inline-flex; gap: 3px; align-items: center; }
 </style>
 <style>
 .sb-big{font-size:15px;margin:4px 0}.sb-now{font-size:22px;color:var(--accent)}
@@ -1727,6 +1806,7 @@ select{background-color:#fff;color:#222}
 #roller .rl-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}
 #roller input.write,#roller select.write{max-width:140px}
 #roller .rl-go{margin-left:auto}
+#roller .rl-dice{display:grid;grid-template-columns:repeat(3,auto);gap:4px 10px;justify-content:start;margin:4px 0}#roller .rl-die{display:inline-flex;align-items:center;gap:3px}#roller .rl-die .die{width:20px;height:20px}#roller .rl-die b{min-width:1.1em;text-align:center}#roller .rl-loghead{justify-content:space-between;margin-top:6px}
 #roller .rl-log{border-top:2px solid var(--rule);padding-top:6px;display:flex;flex-direction:column;gap:3px}
 #roller .rl-row{display:flex;gap:8px;align-items:baseline;font-size:14px}
 #roller .rl-row b{font-size:24px;min-width:36px}
@@ -1926,7 +2006,7 @@ body.compact .section-body{padding-top:6px;padding-bottom:6px}body.compact .rule
 /* Dark mode: brighter roll colours, Stat colours and Afflictions; dark text on light-filled buttons. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --r-hit: #6fd39a; --r-mixed: #f0b45a; --r-miss: #ff8b80; --r-pass: #6cd0cc; }
   :root:not([data-theme="light"]) :is(.affw, .aff-name) { filter: brightness(1.75) saturate(1.1); }
-  :root:not([data-theme="light"]) .st-AGI{color:#5fd39a} :root:not([data-theme="light"]) .st-FIN{color:#4fd0dc} :root:not([data-theme="light"]) .st-INS{color:#b99cf0} :root:not([data-theme="light"]) .st-KNO{color:#7fb2f5} :root:not([data-theme="light"]) .st-PRE{color:#f0a868} :root:not([data-theme="light"]) .st-STR{color:#ff8a80} :root:not([data-theme="light"]) .st-VIG{color:#d9b679}
+  :root:not([data-theme="light"]) .st-AGI{color:#5fd39a} :root:not([data-theme="light"]) .st-FIN{color:#4fd0dc} :root:not([data-theme="light"]) .st-INS{color:#b99cf0} :root:not([data-theme="light"]) .st-KNO{color:#7fb2f5} :root:not([data-theme="light"]) .st-PRE{color:#f0a868} :root:not([data-theme="light"]) .st-STR{color:#ff8a80} :root:not([data-theme="light"]) .st-VIG{color:#d9b679} :root:not([data-theme="light"]) .st-BRA{color:#ff8a80} :root:not([data-theme="light"]) .st-INT{color:#7fb2f5} :root:not([data-theme="light"]) .st-CUN{color:#4fd0dc} :root:not([data-theme="light"]) .st-WIL{color:#b99cf0}
   :root:not([data-theme="light"]) :is(.fchip[aria-pressed="true"], .rn-g[aria-pressed=true], .btn.outline[aria-pressed="true"], .item-chips .fchip.on) { color: #1e1817; } }
 :root[data-theme="dark"] { --r-hit: #6fd39a; --r-mixed: #f0b45a; --r-miss: #ff8b80; --r-pass: #6cd0cc; }
 :root[data-theme="dark"] :is(.affw, .aff-name) { filter: brightness(1.75) saturate(1.1); }
@@ -2092,6 +2172,8 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 .gad-wrap { gap: 10px; }
 .gad-card { background: var(--paper); }
 .gad-card > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+.gad-card > summary::before { content: "▸"; color: var(--class); }
+.gad-card[open] > summary::before { content: "▾"; }
 .gad-sum { flex-basis: 100%; font-size: 13px; color: color-mix(in srgb, var(--ink) 70%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gad-card[open] .gad-sum { display: none; }
 .gad-body { display: grid; gap: 8px; }
@@ -2152,7 +2234,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
     <div class="top-controls">
       <select class="top-select" id="charSel" aria-label="Character"></select>
       <button class="top-btn" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button><button class="top-btn" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷</button>
-      <button class="top-btn" id="rollBtn" title="Dice roller: 2d6, ADV/DIS, damage">🎲 Roll</button>
+      <button class="top-btn" id="rollBtn" title="Dice roller: narrative dice pools, and any other dice">🎲 Roll</button>
       <button class="top-btn" id="searchBtn" title="Search everything (Ctrl+K)">🔍 Search</button>
       <button class="top-btn" id="readBtn" title="Hide empty boxes, buttons, hints and unchosen options, so you only read what's written">📖 Reading view</button>
       <button class="top-btn" id="newChar">＋ New</button>
@@ -2195,6 +2277,163 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
 <script src="rules.js"></script>
+<script>
+/* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
+   Used by the second-edition pages and the Archive page. All marks are original drawings. */
+(function () {
+  "use strict";
+
+  // Dice: a coloured shape. Diamond = d8, hexagon = d12, square = d6.
+  const DICE = {
+    ability:     { name: "Ability",     shape: "dm", color: "#3f9b52", size: "d8",  mark: "up1",   ink: "#fff" },
+    proficiency: { name: "Proficiency", shape: "hx", color: "#e0b52c", size: "d12", mark: "up2",   ink: "#3a2a12" },
+    boost:       { name: "Boost",       shape: "sq", color: "#79c3ea", size: "d6",  mark: "plus",  ink: "#16354a" },
+    difficulty:  { name: "Difficulty",  shape: "dm", color: "#6b3f99", size: "d8",  mark: "down1", ink: "#fff" },
+    challenge:   { name: "Challenge",   shape: "hx", color: "#b32a2a", size: "d12", mark: "down2", ink: "#fff" },
+    setback:     { name: "Setback",     shape: "sq", color: "#1a1614", size: "d6",  mark: "minus", ink: "#fff" },
+    darkness:    { name: "Darkness",    shape: "hx", color: "#4a2a5e", size: "d12", mark: "dark",  ink: "#e2c8f2" }
+  };
+
+  // Symbols: small original line drawings that take the current text colour.
+  const SYM_PATHS = {
+    success:   '<path fill="currentColor" d="M12 2 14.5 9.5 22 12 14.5 14.5 12 22 9.5 14.5 2 12 9.5 9.5Z"/>',
+    failure:   '<path d="M5 5 19 19M19 5 5 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>',
+    advantage: '<circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M4.2 19.8 7 17M17 7l2.8-2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    threat:    '<path fill="currentColor" d="M15 2.5a9.5 9.5 0 1 0 6.5 16 7.5 7.5 0 1 1-6.5-16Z"/>',
+    triumph:   '<path fill="currentColor" d="M3 19 4.5 7l5 5L12 4l2.5 8 5-5L21 19Z"/>',
+    despair:   '<path fill="currentColor" d="M12 2.5a8.5 8.5 0 0 0-8.5 8.5c0 3 1.5 5.2 4 6.4V21h9v-3.6c2.5-1.2 4-3.4 4-6.4A8.5 8.5 0 0 0 12 2.5Z"/><circle cx="8.6" cy="11" r="2" fill="var(--sym-hole,#1e1817)"/><circle cx="15.4" cy="11" r="2" fill="var(--sym-hole,#1e1817)"/>'
+  };
+  const SYM_NAMES = { success: "Success", failure: "Failure", advantage: "Advantage", threat: "Threat", triumph: "Triumph", despair: "Despair" };
+  const SYM_CHARS = { "✦": "success", "✕": "failure", "☀": "advantage", "☾": "threat", "♔": "triumph", "☠": "despair" };
+
+  // Dice: original SVG icons. Shape tells the size (diamond d8, hexagon d12, square d6), the inner mark tells the side:
+  // chevrons up for your dice, chevrons down for the ones against you, plus and minus for Boost and Setback.
+  const DIE_SHAPES = {
+    dm: { body: '<path d="M12 1.2 22.8 12 12 22.8 1.2 12Z"/>', hi: '<path d="M12 1.2 22.8 12H1.2Z"/>' },
+    hx: { body: '<path d="M6.4 2h11.2L23 12l-5.4 10H6.4L1 12Z"/>', hi: '<path d="M6.4 2h11.2L23 12H1Z"/>' },
+    sq: { body: '<rect x="2.2" y="2.2" width="19.6" height="19.6" rx="3.6"/>', hi: '<path d="M5.8 2.2h12.4a3.6 3.6 0 0 1 3.6 3.6L2.2 18.2V5.8a3.6 3.6 0 0 1 3.6-3.6Z"/>' }
+  };
+  const DIE_MARKS = {
+    up1: "M7.6 14.2 12 9.6l4.4 4.6", up2: "M7.6 11.6 12 7.2l4.4 4.4M7.6 16.6 12 12.2l4.4 4.4",
+    down1: "M7.6 9.8 12 14.4l4.4-4.6", down2: "M7.6 7.4 12 11.8l4.4-4.4M7.6 12.4 12 16.8l4.4-4.4",
+    plus: "M12 7.4v9.2M7.4 12h9.2", minus: "M7.4 12h9.2", dark: "M12 7.5 13.3 10.7 16.5 12 13.3 13.3 12 16.5 10.7 13.3 7.5 12 10.7 10.7Z"
+  };
+  function dieSvg(kind) {
+    const d = DICE[kind], s = DIE_SHAPES[d.shape];
+    const line = d.ink === "#fff" ? "#2b1d12" : "#3a2a12";
+    const edge = kind === "setback" ? "#8a7d70" : line;
+    const mark = d.mark === "dark" ? `<path d="${DIE_MARKS.dark}" fill="${d.ink}"/>` : `<path d="${DIE_MARKS[d.mark]}" fill="none" stroke="${d.ink}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    return `<g fill="${d.color}" stroke="${edge}" stroke-width="1.4" stroke-linejoin="round">${s.body}</g><g fill="#fff" opacity=".2">${s.hi}</g>${mark}`;
+  }
+  function die(kind, title) {
+    const d = DICE[kind];
+    if (!d) return "";
+    const t = title === false ? "" : `<title>${d.name} die (${d.size})</title>`;
+    return `<svg class="die die-${kind}" viewBox="0 0 24 24" role="img" aria-label="${d.name} die">${t}${dieSvg(kind)}</svg>`;
+  }
+  function sym(kind) {
+    const p = SYM_PATHS[kind];
+    if (!p) return "";
+    return `<svg class="sym sym-${kind}" viewBox="0 0 24 24" role="img" aria-label="${SYM_NAMES[kind]}"><title>${SYM_NAMES[kind]}</title>${p}</svg>`;
+  }
+
+  function esc(s) {
+    return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // Inline formatting. Input is already escaped.
+  function inline(s, opts) {
+    s = s.replace(/\{(ability|proficiency|boost|difficulty|challenge|setback|darkness)\}/g, (m, k) => die(k) + " " + DICE[k].name);
+    s = s.replace(/\{die:(\w+)\}/g, (m, k) => die(k));
+    s = s.replace(/\{(success|failure|advantage|threat|triumph|despair)\}/g, (m, k) => sym(k) + " " + SYM_NAMES[k]);
+    s = s.replace(/\{sym:(\w+)\}/g, (m, k) => sym(k));
+    if (opts && opts.symbols) s = s.replace(/[✦✕☀☾♔☠]/g, (c) => sym(SYM_CHARS[c]));
+    s = s.replace(/\[\[([^\]]+)\]\]/g, "<b>$1</b>");
+    s = s.replace(/\*\*\*([^*]+?)\*\*\*/g, "<b><i>$1</i></b>");
+    s = s.replace(/\*\*([^*]+?)\*\*/g, "<b>$1</b>");
+    s = s.replace(/(^|[^\w*])\*([^*\n]+?)\*(?!\w)/g, "$1<i>$2</i>");
+    s = s.replace(/(^|[\s(])#([A-Z][A-Za-z-]+)/g, '$1<span class="tag">#$2</span>');
+    return s;
+  }
+
+  const RES = {
+    success: ["success", "Success"],
+    threat: ["threat", "Success, Threat left"],
+    advantage: ["advantage", "Failure, Advantage left"],
+    failure: ["failure", "Failure"],
+    triumph: ["triumph", "Triumph"],
+    despair: ["despair", "Despair"]
+  };
+
+  function slug(s) {
+    return String(s).toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  // Block rendering.
+  function render(src, opts) {
+    opts = opts || {};
+    const lines = String(src || "").replace(/\r/g, "").split("\n");
+    const out = [];
+    let i = 0;
+    const isTable = (l) => /^\s*\|.*\|\s*$/.test(l);
+    const isList = (l) => /^\s*(?:[-*✦◆]|\d+\.)\s+/.test(l);
+    while (i < lines.length) {
+      let line = lines[i];
+      if (!line.trim()) { i++; continue; }
+      let m;
+      if ((m = line.match(/^(#{1,6})\s+(.*)$/))) {
+        const lvl = Math.min(6, m[1].length + (opts.shift || 0));
+        const text = inline(esc(m[2]), opts);
+        out.push(`<h${lvl} id="${(opts.idPrefix || "") + slug(m[2])}">${text}</h${lvl}>`);
+        i++; continue;
+      }
+      if ((m = line.match(/^@(success|threat|advantage|failure|triumph|despair)\s+(.*)$/))) {
+        const [k, label] = RES[m[1]];
+        out.push(`<div class="res res-${k}"><span class="res-k">${sym(k)}${label}</span><span class="res-t">${inline(esc(m[2]), opts)}</span></div>`);
+        i++; continue;
+      }
+      if ((m = line.match(/^\s*✷\s*(.*)$/))) { // v1.87 result lines
+        out.push(`<p class="old-res">${inline(esc(m[1]), opts)}</p>`);
+        i++; continue;
+      }
+      if (isTable(line)) {
+        const rows = [];
+        while (i < lines.length && isTable(lines[i])) { rows.push(lines[i]); i++; }
+        const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+        let head = null, body = rows;
+        if (rows.length > 1 && /^\s*\|?\s*:?-{2,}/.test(rows[1])) { head = cells(rows[0]); body = rows.slice(2); }
+        let h = '<div class="tbl"><table>';
+        if (head) h += "<thead><tr>" + head.map((c) => `<th>${inline(esc(c), opts)}</th>`).join("") + "</tr></thead>";
+        h += "<tbody>" + body.map((r) => "<tr>" + cells(r).map((c) => `<td>${inline(esc(c), opts)}</td>`).join("") + "</tr>").join("") + "</tbody></table></div>";
+        out.push(h);
+        continue;
+      }
+      if (isList(line)) {
+        const ordered = /^\s*\d+\./.test(line);
+        const items = [];
+        while (i < lines.length && isList(lines[i]) && (/^\s*\d+\./.test(lines[i]) === ordered)) {
+          items.push(lines[i].replace(/^\s*(?:[-*✦◆]|\d+\.)\s+/, ""));
+          i++;
+        }
+        const tag = ordered ? "ol" : "ul";
+        out.push(`<${tag}>` + items.map((t) => `<li>${inline(esc(t), opts)}</li>`).join("") + `</${tag}>`);
+        continue;
+      }
+      // Paragraph: gather until a blank line or another block.
+      const para = [];
+      while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|@\w+\s|\s*✷)/.test(lines[i]) && !isTable(lines[i]) && !isList(lines[i])) {
+        para.push(lines[i]); i++;
+      }
+      if (!para.length) { para.push(lines[i]); i++; }
+      out.push(`<p>${inline(esc(para.join("\n")), opts).replace(/\n/g, "<br>")}</p>`);
+    }
+    return out.join("\n");
+  }
+
+  window.BHMD = { render, inline, esc, die, sym, slug, DICE, SYM_NAMES };
+})();
+
+</script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
 <script src="cloud.js"></script>
@@ -2911,7 +3150,15 @@ function gearCards(par, opts) {
   return `<div class="gear-grid">${cards}</div>`;
 }
 
+/** Rules text with the dice and result icons: {challenge} draws the die and its name, {die:challenge} just the die, {sym:success} a result. */
 function formatRules(text, opts = {}) {
+  const h = formatRulesBase(text, opts);
+  if (!window.BHMD || !/\{(?:die:|sym:)?[a-z]+\}/.test(h)) return h;
+  return h.replace(/\{die:([a-z]+)\}/g, (m, k) => BHMD.die(k) || m)
+    .replace(/\{sym:([a-z]+)\}/g, (m, k) => BHMD.sym(k) || m)
+    .replace(/\{(ability|proficiency|boost|difficulty|challenge|setback|darkness)\}/g, (m, k) => BHMD.die(k) + " " + k.charAt(0).toUpperCase() + k.slice(1));
+}
+function formatRulesBase(text, opts = {}) {
   if (text == null || text === "") return "";
   const tips = opts.tips !== false;
 
@@ -3160,6 +3407,9 @@ function wardAgainst(aff) {
 
 /** The always-visible summary strip on the sheet: HP, Stress, Hope, Conditions, Debilities, Burdens & Banes. */
 function glanceHtml() {
+  return e2GlanceHtml();
+}
+function glanceHtmlV1() {
   const s = sheet(); if (!s) return "";
   const go = (sec, t = "sheet") => `data-action="guide-go" data-t="${t}" data-sec="${sec}"`;
   const hpC = +s.hp.cur || 0, hpM = Math.max(1, +s.hp.max || 0);
@@ -3210,9 +3460,9 @@ function resetUsed(level) {
   if (level >= 2) (s.grp?.specs || []).forEach(sp => Object.values(sp.moves || {}).forEach(ms => { if (ms.used) { delete ms.used; n++; } }));
   return n;
 }
-function newScene() { const s = sheet(); if (!s) return; const n = resetUsed(0); changed(true); setStatus(`New Scene: cleared ${n} once-per-Scene box${n === 1 ? "" : "es"}`); }
+function newScene() { const s = sheet(); if (!s) return; const n = resetUsed(0); const e = e2(); e.sigUsed = 0; e.htk = 0; e.unb = 0; e.conds.Helpless = 0; changed(true); setStatus(`New Scene: cleared ${n} once-per-Scene box${n === 1 ? "" : "es"}`); }
 
-function makeCampDialog() {
+function makeCampDialogV1() {
   const s = sheet(); if (!s) return;
   const marked = Object.entries(s.conds || {}).filter(([, v]) => +v === 1).map(([k]) => k).sort((a, b) => (a === "Bloodied") - (b === "Bloodied"));
   const meals = [["prov", "Provisions", "Clear 1 marked Condition, regain half your HP, restore lost max HP."], ["feast", "Hearty Feast", "Clear 1 marked Condition, heal to full HP, restore lost max HP."], ["none", "Neither", "No Condition cleared, no HP. Erase all Hope, mark 2 Stress, lose ¼ max HP until you eat."], ["skip", "I don't need food", "Skip the meal with no penalty."]];
@@ -3221,7 +3471,7 @@ function makeCampDialog() {
     ${marked.length ? `<div class="label" style="margin-top:10px">Condition to clear (if you ate)</div><div class="row" style="flex-wrap:wrap;gap:8px">${marked.map((c, i) => `<label class="row" style="gap:4px"><input type="radio" name="campCond" value="${escapeHtml(c)}"${i === 0 ? " checked" : ""}>${escapeHtml(c)}</label>`).join("")}</div>` : `<div class="hint" style="margin-top:8px">No marked Conditions to clear (locked ones stay).</div>`}
     <div class="toolbar"><button class="btn" data-action="camp-apply">Make Camp</button><button class="btn outline" data-action="dialog-close">Cancel</button></div>`);
 }
-function applyCamp() {
+function applyCampV1() {
   const s = sheet(), box = $("#modal");
   const meal = box.querySelector('input[name="campMeal"]:checked')?.value || "skip";
   const cond = box.querySelector('input[name="campCond"]:checked')?.value;
@@ -3245,6 +3495,51 @@ function applyCamp() {
   setStatus("Made Camp: " + (done.join(", ") || "nothing changed"));
 }
 
+
+/* Second edition session tools. */
+const E2_CLEARABLE = ["Angry", "Exhausted", "Ashamed", "Afraid", "Torn"];
+function makeCampDialog() {
+  const s = sheet(); if (!s) return;
+  const meals = [["prov", "Provisions", "Regain half your max HP."], ["feast", "Hearty Feast", "Regain all your HP."], ["none", "Neither", "Clear nothing at all, not even Conditions, and take Exhausted."], ["skip", "I don't need food", "Skip the meal without penalty."]];
+  openDialog("Make Camp", `<div class="rules"><p>Rest a few hours. When you finish, clear all your Conditions and eat. Any Debility treated with Medicine heals. Once-per-Camp and once-per-Scene boxes clear. You can also Kindle a Talisman.</p></div>
+    <div class="stack" style="gap:6px">${meals.map(([v, n, d], i) => `<label class="camp-opt"><input type="radio" name="campMeal" value="${v}"${i === 0 ? " checked" : ""}> <b>${n}</b> <span class="hint">${d}</span></label>`).join("")}</div>
+    <div class="toolbar"><button class="btn" data-action="camp-apply">Make Camp</button><button class="btn outline" data-action="dialog-close">Cancel</button></div>`);
+}
+function applyCamp() {
+  const s = sheet(), e = e2(), box = $("#modal"), done = [];
+  const meal = box.querySelector('input[name="campMeal"]:checked')?.value || "skip";
+  if (meal === "none") { e.conds.Exhausted = 1; done.push("no meal: Exhausted"); }
+  else {
+    const cl = E2_CLEARABLE.filter(c => e.conds[c]); cl.forEach(c => { e.conds[c] = 0; }); if (cl.length) done.push("cleared " + cl.join(", "));
+    const med = e2DebOn().filter(d => e.deb[d.name].care === "medicine"); med.forEach(d => { e.deb[d.name] = { on: 0, care: "" }; }); if (med.length) done.push(med.map(d => d.name).join(", ") + " healed");
+    const h = e2HealHp(meal === "feast" ? e2HpMax() : meal === "prov" ? Math.floor(e2HpMax() / 2) : 0); if (h) done.push(`+${h} HP`);
+  }
+  const n = resetUsed(1); if (n) done.push(`${n} used box${n === 1 ? "" : "es"} cleared`);
+  closeDialog(); changed(true);
+  setStatus("Made Camp: " + (done.join(", ") || "nothing changed"));
+}
+function endSessionDialog() {
+  const s = sheet(); if (!s) return;
+  const mv = (E2R().moves || []).find(c => c.name === "End the Session");
+  const qs = String(mv?.md || "").split("\n").filter(l => /^- \*\*/.test(l.trim())).map(l => stripMarks(l.replace(/^-\s*/, "")).replace(/^(?:Each )?#?Players?:\s*/i, "")).map(q => q.charAt(0).toUpperCase() + q.slice(1));
+  const xpQ = qs.slice(0, 3), grpQ = qs.slice(3, 5), ownQ = qs.slice(5, 8);
+  const ck = (grp, i, q) => `<label class="eos-q"><input type="checkbox" data-eos="${grp}" data-i="${i}"> <span>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}</span></label>`;
+  openDialog("End the Session", `<div class="eos">
+    <h4>Together: each "Yes" marks 1 Experience</h4>${xpQ.map((q, i) => ck("xp", i, q)).join("")}
+    <h4>Your Group: each "Yes" ticks 1 Progress</h4><p class="hint">This is the GM's job: they mark Group Progress for the whole group.</p><ul class="eos-gm">${grpQ.map(q => `<li>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ul>
+    <h4>On your own: if any is "Yes", regain 2 HP</h4>${ownQ.map((q, i) => ck("own", i, q)).join("")}
+    <p class="hint">Applying also clears every once-per-Scene, Camp and Session box.</p>
+    <div class="toolbar"><button class="btn" data-action="eos-apply">End the Session</button><button class="btn outline" data-action="dialog-close">Cancel</button></div></div>`, null, { wide: true });
+}
+function applyEndSession() {
+  const s = sheet(), e = e2(), box = $("#modal"), yes = g => [...box.querySelectorAll(`input[data-eos="${g}"]:checked`)], done = [];
+  const xp = yes("xp").length;
+  if (xp) { const b = +e.xp || 0; e.xp = Math.min(5, b + xp); done.push(`+${xp} Experience`); if (b + xp >= 5) done.push("Experience full: press Level Up"); }
+  if (yes("own").length) { const h = e2HealHp(2); if (h) done.push(`+${h} HP`); }
+  const n = resetUsed(2); if (n) done.push(`${n} used box${n === 1 ? "" : "es"} cleared`);
+  closeDialog(); changed(true);
+  setStatus("Session ended: " + (done.join(", ") || "nothing marked"));
+}
 /** This character's Growth questions: their own wording where they wrote one, otherwise their Class's. */
 function growthQs() {
   const s = sheet(), base = (charClass()?.growth?.triggers || R.growth?.triggers || []).map(String);
@@ -3258,7 +3553,7 @@ function tierText(html, tier) {
   return String(html).replace(/\{T\+(\d)\}/g, (_, n) => `<b class="tier-num">${+n + tier}</b>`).replace(/\{HALF\}/g, `<b class="tier-num">${Math.max(1, Math.floor((1 + tier) / 2))}</b>`).replace(/\{GRADE\}/g, `<b class="tier-num">${TIER_GRADE(tier)}</b>`);
 }
 
-function endSessionDialog() {
+function endSessionDialogV1() {
   const s = sheet(); if (!s) return;
   const mv = (R.moves || []).flatMap(g => g.cards || []).find(c => c.name === "End the Session");
   const qs = String(mv?.body || "").split("\n").filter(l => /^✦/.test(l.trim())).map(l => stripMarks(l.replace(/^✦\s*/, "")).replace(/^(?:Each )?#?Players?:\s*/i, "")).map(q => q.charAt(0).toUpperCase() + q.slice(1));
@@ -3275,7 +3570,7 @@ function endSessionDialog() {
     <p class="hint">Applying also clears every once-per-Scene, Camp and Session box.</p>
     <div class="toolbar"><button class="btn" data-action="eos-apply">End the Session</button><button class="btn outline" data-action="dialog-close">Cancel</button></div></div>`, null, { wide: true });
 }
-function applyEndSession() {
+function applyEndSessionV1() {
   const s = sheet(), box = $("#modal"), yes = g => [...box.querySelectorAll(`input[data-eos="${g}"]:checked`)];
   const done = [];
   const xp = yes("xp").length; if (xp) { const b = +s.xp || 0; done.push(`+${xp} Experience`); if (b + xp >= 5) { levelUp(b + xp - 5, true); done.push(`Level Up to ${s.level}! Pick an Advancement`); } else s.xp = b + xp; }
@@ -3316,7 +3611,14 @@ const SCAR_PARTS = ["Lost an eye", "Lost a hand", "Lost an arm", "Lost a leg", "
 function advFollowUp(text) {
   const t = String(text);
   const go = (tab, sec, msg) => { setStatus(msg); if (tab) { const b = document.querySelector(`nav [data-tab="${tab}"]`); if (b) setTimeout(() => b.click(), 300); } if (sec) setTimeout(() => document.querySelector(`[data-section="${sec}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 350); };
+  if (/training rank/i.test(t)) { go(null, "stats", "Advancement taken: add 2 training ranks."); return; }
   if (/Stat/i.test(t)) {
+    const e = e2(), key2 = /Key Stat/i.test(t), mx2 = +((/max\.?\s*\+?(\d)/i.exec(t) || [])[1] || 4);
+    const list2 = key2 ? [e.key].filter(Boolean) : E2_STATS;
+    openDialog("Which Stat gets +1?", `<div class="hint">${escapeHtml(t)}</div><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${list2.map(st => `<button class="btn small" data-action="e2-adv-stat" data-st="${st}" data-max="${mx2}">${st} ${+e.stats[st] || 0}</button>`).join("")}</div>`);
+    return;
+  }
+  if (false) {
     const key = /Key Stat/i.test(t), mx = +((/max\.?\s*\+(\d)/i.exec(t) || [])[1] || 2);
     const list = key ? [sheet().keyStat].filter(Boolean) : [...STATS];
     openDialog("Which Stat gets +1?", `<div class="hint">${escapeHtml(t)}</div><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${list.map(st => { const v = +sheet().stats?.[st] || 0; return `<button class="btn ${v >= mx ? "outline" : ""}" data-action="adv-stat" data-st="${st}" data-max="${mx}" ${v >= mx ? "disabled" : ""}>${st} ${signed(v)} → ${signed(Math.min(mx, v + 1))}</button>`; }).join("") || `<span class="hint">Pick a Key Stat first.</span>`}</div><div class="toolbar"><button class="btn outline" data-action="dialog-close">I'll do it myself</button></div>`);
@@ -3411,32 +3713,14 @@ function drawOracleTab() {
   const party = cloud?.partyTable ? cloud.partyTable() : `<div class="hint">Sign in to see every #Player's HP, Stress, Hope, Initiative, Burdens and Conditions here.</div>`;
   return `<section class="section"><div class="section-head"><h2 style="padding-left:6px">🔮 Oracle</h2></div><div class="section-body oracle-tab">
     <div class="o-grid">
-      <div class="o-card o-fearcard">
-        <h3>Fear <span class="o-big">${g.fear}</span></h3>
-        <div class="o-pips">${pips}</div>
-        <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">
-          <button class="btn" data-action="gm-fear" data-d="-1" ${g.fear ? "" : "disabled"}>Spend 1 Fear</button>
-          <button class="btn outline" data-action="gm-fear" data-d="1">Gain 1</button>
-          <button class="btn outline small" data-action="gm-fear-set" data-n="0">Clear</button>
-          <span class="hint">Spent this Scene: <b>${g.spent || 0}</b></span>
-        </div>
-        <div class="label" style="margin-top:12px">This Scene is…</div>
-        <div class="row o-scenes">${SCENES.map(([n, lo, hi]) => `<button class="fchip${n === g.scene ? " on" : ""}" aria-pressed="${n === g.scene}" data-action="gm-scene" data-s="${n}">${n} <small>${lo}-${hi}</small></button>`).join("")}</div>
-        <div class="hint" style="margin:4px 0 6px">${formatRules(sc[3]).replace(/^<p>|<\/p>$/g, "")} Budget <b>${sc[1]}-${sc[2]}</b> Fear.</div>
-        <div class="row" style="gap:6px;flex-wrap:wrap">${Array.from({ length: sc[2] - sc[1] + 1 }, (_, i) => sc[1] + i).map(n => `<button class="btn small outline" data-action="gm-start" data-n="${n}">Start Scene with ${n}</button>`).join("")}</div>
-        <div class="hint" style="margin-top:6px">Darker diamonds past ${sc[2]} are above this Scene's budget. Lower it if the #Players came well prepared.</div>
-      </div>
-      <div class="o-card"><h3>Spending Fear</h3><div class="rules">${formatRules(spend)}</div></div>
-      <div class="o-card"><h3>How much Fear a Scene gets</h3><div class="rules">${formatRules(budget.replace("**How much Fear a Scene gets:** ", ""))}</div></div>
+      ${e2OracleCards(g)}
       <div class="o-card o-wide"><h3>Private notes <span class="hint">${gmWhere === "account" ? "Saved to your account. Only you can see them." : "Saved in this browser only. Nobody else can see them."}</span></h3>
         ${notes}<button class="add-btn" data-action="gm-note-add">＋ Add a note</button></div>
       <div class="o-card o-wide"><h3>Finished &amp; unfinished content</h3>${wipHtml()}</div>
       <div class="o-card o-wide"><h3>The party</h3>${party}</div>
-      <div class="o-card o-wide"><h3>The fight <span class="hint">Track HP and Stress; Escalations fire when the Stress reaches them, and Fear Features spend your Fear.</span></h3>${npFightHtml()}</div>
+      <div class="o-card o-wide"><h3>The fight <span class="hint">UNFINISHED: these stat blocks still use first-edition HP, Stress and Fear until the #Nonplayer builder gets Ranks, Wounds and Tricks.</span></h3>${npFightHtml()}</div>
       <div class="o-card o-wide"><h3>#Nonplayer builder</h3>${npbHtml({ oracle: true })}</div>
-      <details class="o-card"><summary><h3 style="display:inline">Everywhere else Fear comes up</h3></summary><ul class="o-list">${fearMentions().map(([src, t]) => `<li><b>${escapeHtml(src)}:</b> ${formatRules(t).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ul></details>
-      <details class="o-card"><summary><h3 style="display:inline">Menace and Rank</h3></summary><div class="rules">${formatRules(menace)}</div></details>
-      <details class="o-card"><summary><h3 style="display:inline">Burdens &amp; Banes at a glance</h3></summary><ul class="o-list">${burd}</ul></details>
+      ${(E2R().pages || []).filter(p => /^(Enemies|Combat)$/.test(p.title)).map(p => `<details class="o-card o-wide"><summary><h3 style="display:inline">${escapeHtml(p.title)}</h3></summary><div class="rules e2-rules">${e2md(p.md)}</div></details>`).join("")}
     </div></div></section>`;
 }
 document.addEventListener("input", e => {
@@ -3445,6 +3729,26 @@ document.addEventListener("input", e => {
   if (!g.notes[i]) return;
   if (t.dataset.gmTitle != null) g.notes[i].title = t.value; else g.notes[i].text = t.value;
   gmSave();
+});
+
+/* Second edition Oracle tools: the round, Clocks, and the Oracle's Moves. */
+function e2OracleCards(g) {
+  g.clocks = g.clocks || []; g.round = +g.round || 1;
+  const om = (E2R().pages || []).find(p => p.title === "The Oracle's Moves");
+  const clocks = g.clocks.map((c, i) => `<div class="e2-clock row"><input class="write" data-gm-clock="${i}" value="${escapeHtml(c.name || "")}" placeholder="What happens when it fills" style="flex:1">
+    <span class="pips">${Array.from({ length: +c.size || 4 }, (_, j) => `<button class="pip" data-action="gm-clock-tick" data-i="${i}" data-n="${j + 1 === +c.n ? j : j + 1}" aria-pressed="${j < +c.n}" aria-label="Segment ${j + 1}"></button>`).join("")}</span>
+    <span class="hint">${+c.n || 0}/${+c.size || 4}</span>${+c.n >= +c.size ? '<span class="chip strong">Full</span>' : ""}<button class="remove" data-action="gm-clock-del" data-i="${i}" aria-label="Remove clock">×</button></div>`).join("");
+  return `<div class="o-card"><h3>Round <span class="o-big">${g.round}</span></h3>
+      <ol class="hint e2-steps"><li><b>Warnings:</b> say what each enemy is about to do.</li><li><b>Plan:</b> the #Players decide.</li><li><b>Act:</b> each #Player takes 1 Action and 1 Maneuver.</li><li><b>What lands:</b> every warned attack nobody stopped hits, one hit per foe (a #Boss two).</li><li><b>Clocks tick.</b></li></ol>
+      <div class="row" style="gap:6px"><button class="btn" data-action="gm-round-end">End the round</button><button class="btn outline small" data-action="gm-round-reset">New fight</button></div></div>
+    <div class="o-card"><h3>Clocks</h3>${clocks || '<div class="hint">No Clocks yet.</div>'}
+      <div class="row" style="gap:6px;margin-top:6px">${[2, 4, 6, 8].map(n => `<button class="btn small outline" data-action="gm-clock-add" data-n="${n}">＋ ${n}</button>`).join("")}</div>
+      <div class="hint">2 Threat on a #Player's roll fills 1 segment, a Despair fills 2. A #Player can spend their Action to work against a Clock.</div></div>
+    ${om ? `<div class="o-card"><h3>The Oracle's Moves</h3><div class="rules e2-rules">${e2md(om.md)}</div></div>` : ""}`;
+}
+document.addEventListener("input", e => {
+  const t = e.target; if (t.dataset?.gmClock == null) return;
+  const g = gmData(); const c = (g.clocks || [])[+t.dataset.gmClock]; if (!c) return; c.name = t.value; gmSave();
 });
 /* ---------- HP and Stress helpers for the table ---------- */
 function takeHit() {
@@ -3523,12 +3827,26 @@ function findMove(key) {
     const q = R.quirks.find(x => x.name === k.slice(5)); if (!q) return null;
     return { key: k, name: q.name, cat: "Flaw", hue: "#8a5a2b", body: q.desc || q.text || "" };
   }
+  { // Second edition Moves come first; an old name still finds its new card.
+    const D = E2R(), gs = D.groups || [], m = (D.moves || []).find(x => x.name === k) || (D.moves || []).find(x => String(x.was || "").split(", ").includes(k));
+    if (m) { const gi = Math.max(0, gs.findIndex(g => g.id === m.group)); return { key: k, name: m.name, cat: (gs[gi]?.name || "Move"), hue: CAT_HUES[gi % CAT_HUES.length], body: m.md || "", html: `${m.roll && !/^(No roll|Reference)$/.test(m.roll) ? `<div class="e2-roll"><span class="e2-ends-k">Roll</span> ${e2inline(m.roll)}</div>` : ""}${e2md(m.md)}` }; }
+  }
   for (const [gi, g] of (R.moves || []).entries()) for (const c of (g.cards || [])) if (c.name === k) return { key: k, name: c.name, cat: g.name, hue: CAT_HUES[gi], body: c.body || "" };
   return null;
 }
 const pinBtn = (key, label) => sheet() ? `<button class="pin-btn" data-action="move-pin" data-n="${escapeHtml(key)}" aria-pressed="${(sheet().pinMoves || []).includes(key)}" title="${(sheet().pinMoves || []).includes(key) ? "Unpin from your Sheet" : "Pin to your Sheet"}" aria-label="Pin ${escapeHtml(label)}">📌</button>` : "";
 
 /* ---------- Roll straight from the sheet ---------- */
+/** Rolls a Stat's pool against Average from a click on a Stat name or a Move. */
+function e2QuickRoll(st, el) {
+  if (!sheet()) return;
+  Object.assign(rollerState, { open: true, e2stat: st });
+  const card = el?.closest?.(".rcard, .move-card, .path-move, .domain-card");
+  const name = card?.querySelector(".rc-name, .card-name, .move-name, b")?.textContent?.trim();
+  const P = e2Pool(st, { train: rollerState.e2train ?? "", diff: rollerState.e2diff ?? 2 }), r = e2RollPool(P.pool);
+  rollerState.log.unshift({ total: r.success ? "✔" : "✘", cls: r.success ? "hit" : "miss", text: `${name ? `<b>${escapeHtml(name)}</b> · ` : ""}${r.success ? "Success" : "Failure"} · ${st}`, e2: e2ResultHtml(r) });
+  drawRoller();
+}
 function quickRoll(stat, el) {
   const s = sheet(); if (!s || !STATS.concat("VIG").includes(stat)) return;
   const R_ = rollerState;
@@ -3548,11 +3866,11 @@ function quickRoll(stat, el) {
 document.addEventListener("click", e => {
   const t = e.target.closest?.(".statw, .stat-name");
   if (!t || editingRules || customizing || !sheet() || e.target.closest(".popover, [data-edit], #roller")) return;
-  const st = (t.textContent.match(/AGI|FIN|INS|KNO|PRE|STR|VIG/) || [])[0];
-  if (!st) return;
+  const m = t.textContent.match(/Brawn|Agility|Intellect|Cunning|Willpower|Presence|BRA|INT|CUN|WIL|AGI|FIN|INS|KNO|PRE|STR|VIG/);
+  if (!m) return;
   if (e.altKey || e.shiftKey) return;
   e.preventDefault(); e.stopPropagation(); hideTip();
-  quickRoll(st, t);
+  e2QuickRoll(E2_FROM_SHORT[m[0]] || E2_FROM_OLD[m[0]] || m[0], t);
 }, true);
 
 /* ---------- Sheet history: a snapshot every so often, kept in this browser ---------- */
@@ -3575,9 +3893,9 @@ function expAllDialog() {
   if (String(s.ancestry || "").trim()) rows.push(["Ancestry", s.ancestry]);
   (s.exps || []).forEach(x => { if (String(x.text || "").trim()) rows.push([x.type || "Knack", `${EXPERIENCE_TYPES[x.type] ? EXPERIENCE_TYPES[x.type] + " " : ""}${x.text}`]); });
   const html = rows.length
-    ? `<div class="hint" style="margin-bottom:8px">Each is +1. Spend 1 Hope to add one to a roll when it fits. ${rows.length} in all.</div><div class="exp-all">${rows.map(([k, v]) => `<div class="exp-all-row"><span class="chip">${escapeHtml(k)}</span><span>${escapeHtml(v)}</span></div>`).join("")}</div>`
-    : `<div class="hint">No Knacks written yet. Add them under Ancestry &amp; Knacks.</div>`;
-  openDialog("All your Knacks", html + `<div class="toolbar"><button class="btn outline" data-action="dialog-close">Close</button></div>`);
+    ? `<div class="hint" style="margin-bottom:8px">Your Ancestry and Origins. They're story now: training words live in Personality &amp; Training. ${rows.length} in all.</div><div class="exp-all">${rows.map(([k, v]) => `<div class="exp-all-row"><span class="chip">${escapeHtml(k)}</span><span>${escapeHtml(v)}</span></div>`).join("")}</div>`
+    : `<div class="hint">No Origins written yet. Add them under Ancestry &amp; Origins.</div>`;
+  openDialog("Ancestry & Origins", html + `<div class="toolbar"><button class="btn outline" data-action="dialog-close">Close</button></div>`);
 }
 function historyDialog() {
   const list = store.get(snapKey(), []);
@@ -3731,6 +4049,7 @@ function sectionCols(id) {
   if (id.startsWith("extra")) {
     return (charClass()?.extras?.length || 0) > 1 ? 6 : 12;
   }
+  if (typeof SECTION_DEFAULTS[id] === "number") return SECTION_DEFAULTS[id];
   return SECTION_WIDTHS[SECTION_DEFAULTS[id] || "M"] || 6;
 }
 
@@ -3916,17 +4235,18 @@ function drawBanner() {
   }
 
   const ex = R.expExamples || {};
-  const ancestryTip = escapeHtml(N.ancestry + "\n\n" + N.ancestryXp);
+  const ancestryTip = escapeHtml("**Ancestry.** Your people. It's part of who you are and the story the Oracle tells around you, not a word you roll.\n\n" + N.ancestry);
+  const originTip = "**Origins.** Where you come from and who you were. They're story, not bonuses. If one taught you something, write it as a **training word** in Personality & Training: at creation, your first training words often come from here.";
 
   const expRows = s.exps.map((x, i) => {
     const promptHint = EXPERIENCE_TYPES[x.type] || "";
     const tipText = [
       promptHint ? `"${promptHint}…"` : "",
       ex[x.type] ? `Examples: ${ex[x.type]}, or write your own.` : "",
-      N.exp,
+      originTip,
     ].filter(Boolean).join("\n\n");
 
-    const typeSelect = `<select class="xp-type-select" data-path="exps.${i}.type" data-redraw="1" aria-label="Knack type">`
+    const typeSelect = `<select class="xp-type-select" data-path="exps.${i}.type" data-redraw="1" aria-label="Origin type">`
       + Object.keys(EXPERIENCE_TYPES).sort((a, b) => a.localeCompare(b)).map(t =>
           `<option value="${escapeHtml(t)}"${x.type === t ? " selected" : ""}>${escapeHtml(t)}</option>`
         ).join("")
@@ -3934,7 +4254,6 @@ function drawBanner() {
 
     return `<div class="xp-item">
       <div class="xp-head">
-        <span class="xp-bonus" data-tip="${escapeHtml(N.exp)}">+1</span>
         ${typeSelect}${ex[x.type] ? `<span class="tip hint" data-tip="${escapeHtml(tipText)}" tabindex="0">ⓘ</span>` : ""}
         ${s.exps.length > 1 ? `<button class="remove" data-action="remove-row" data-list="exps" data-i="${i}" aria-label="Remove" style="margin-left:auto">×</button>` : ""}
       </div>
@@ -3966,10 +4285,10 @@ function drawBanner() {
       </div>
       <div class="level-box">
         <span class="label">${label("level", "Level")}</span>
-        <div class="row">${stepper("level", 0, 20, null, "Level")}<span>Experience</span>${pips("xp", 5, "Experience")}${+s.xp >= 5 ? `<button class="btn small lvl-up" data-action="level-up" data-tip="Your Experience track is full: clear it, add 1 to your Level, raise max and current HP by 1 (up to your HP Limit), then pick an Advancement.">⬆ Level Up!</button>` : ""}</div>
+        <div class="row">${stepper("level", 1, 30, null, "Level")}<span>Experience</span>${pips("e2.xp", 5, "Experience")}${+(s.e2?.xp) >= 5 ? `<button class="btn small lvl-up" data-action="e2-levelup" data-tip="Your Experience track is full: clear it, add 1 to your Level and 1 to your max and current HP, then choose 1 Advancement and add 1 training rank.">⬆ Level Up!</button>` : ""}</div>
       </div>
     </div>
-    <div class="banner-body" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+    <div class="banner-body e2b" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
       <div class="banner-cell">
         <div class="row">${label("casting", "Casting Limit", "span", "label")}${castToggle}</div>
         ${castingBody}
@@ -3980,24 +4299,7 @@ function drawBanner() {
         </div>
       </div>
       <div class="banner-cell">
-        <div class="row" style="gap:10px">${withTip(label("hope", "Hope"), N.hope, "label")}<div class="hope">${pips("hope", hopeMax(), "Hope", "diamond")}</div><span class="bonus hint">max ${hopeMax()} ${stepper("hopeBonus", -3, 10, signed, "Max Hope bonus")}</span></div>
-        <div><span class="label">${label("hopeFeature", "Hope Feature")}</span>${ruleText(`ref.classes.${ki}.hopeFeature`)}</div>
-      </div>
-      <div class="banner-cell">
-        <span class="label">${label("secAncestry", "Ancestry & Knacks")}</span>
-        <div class="xp-list">
-          <div class="xp-item">
-            <div class="xp-head"><span class="xp-bonus" data-tip="${escapeHtml(N.ancestryXp)}">+1</span><span class="xp-type">${withTip(label("ancestry", "Ancestry"), ancestryTip, "span")}</span></div>
-            <div class="xp-line">${textBox("ancestry", 'placeholder="Human, Dwarf, Goat-kin…"')}</div>
-          </div>
-          ${expRows}
-        </div>
-        <button class="add-btn" data-action="add-row" data-list="exps" data-kind="exp">＋ Add a Knack</button>
-      </div>
-      <div class="banner-cell">
-        <span class="label">${withTip("Initiative", N.initiative || "")}</span>
-        <div class="row init-row"><label class="row">${tickBox("inControl", 0, "In Control")}${withTip(`<b>${+s.inControl ? "In Control" : "On the Back Foot"}</b>`, N.initiative || "")}</label><span class="hint">in a fight</span></div>
-        <div class="hint">${withTip("Movement", N.movement)}: Touch, Step, Room need no roll. Field or Horizon: Face the Odds+AGI.</div>
+        ${e2DiceKey()}
       </div>
     </div>
   </section>`;
@@ -4509,7 +4811,8 @@ function drawNpcBuilder() {
 function npFightHtml() {
   const g = npBook();
   if (!g.fight.length) return `<div class="hint">Nobody in the fight yet. Build or open a #Nonplayer and press ⚔ Add to fight.</div>`;
-  return `<div class="np-fight">${g.fight.map(f => {
+  const spent = g.fight.some(f => Object.values(f.rs || {}).some(v => +v > 0));
+  return `${spent ? `<div class="np-fight-bar"><button class="btn small outline" data-action="np-f-scene" data-tip="The Scene is over: every #Nonplayer gets its spent Resist tokens back.">🎬 Scene ends: refresh Resists</button></div>` : ""}<div class="np-fight">${g.fight.map(f => {
     const n = f.np, c = npCalc(n);
     const fear = (n.fearF || []).map((x, i) => `<button class="btn small" data-action="np-f-fear" data-f="${f.fid}" data-i="${i}" ${(+g.fear || 0) < (+x.cost || 1) ? "disabled" : ""} title="${escapeHtml(stripMarks(x.text || ""))}">◆${x.cost || 1} ${escapeHtml(x.name || "Fear Feature")}</button>`).join("");
     const sf = (n.stressF || []).map((x, i) => `<button class="btn small outline" data-action="np-f-sf" data-f="${f.fid}" data-i="${i}" title="${escapeHtml(stripMarks(x.text || ""))}">■${x.cost || 1} ${escapeHtml(x.name || "Stress Feature")}</button>`).join("");
@@ -4554,6 +4857,7 @@ function npAction(a, el) {
     case "np-li-del": NPB[el.dataset.k].splice(+el.dataset.i, 1); npbRedraw(); break;
     case "np-idea": { NPB.esc = NPB.esc || []; const empty = NPB.esc.find(x => !x.name); if (empty) empty.name = el.dataset.v; else NPB.esc.push({ name: el.dataset.v, text: "", at: "" }); npbRedraw(); break; }
     case "np-f-res": { const f = fight(); if (!f) break; f.rs = f.rs || {}; f.rs[el.dataset.a] = Math.max(0, +el.dataset.n); save(); redrawOracle(); break; }
+    case "np-f-scene": { let n = 0; g.fight.forEach(f => { if (f.rs && Object.values(f.rs).some(v => +v > 0)) n++; f.rs = {}; }); save(); redrawOracle(); setStatus(`Scene over: Resist tokens refreshed for ${n} #Nonplayer${n === 1 ? "" : "s"}.`); break; }
     case "np-f-del": g.fight = g.fight.filter(x => x.fid !== el.dataset.f); save(); redrawOracle(); break;
     case "np-f-hp": { const f = fight(); if (!f) break; const c = npCalc(f.np); f.hp = Math.max(0, Math.min(c.horde ? 999 : c.hp, f.hp + +el.dataset.d)); save(); redrawOracle(); if (!f.hp) setStatus(`${f.label} is down.`); break; }
     case "np-f-hit": { const f = fight(); if (!f) break; f.hp = Math.max(0, f.hp - +el.dataset.n); save(); redrawOracle(); setStatus(f.hp ? `${f.label} loses ${el.dataset.n} HP (${f.hp} left).` : `${f.label} is down.`); break; }
@@ -4990,8 +5294,8 @@ function gadCalc(g, cfg, tier) {
   // Weapon and Warding tags: a numbered tag taken again goes up by 1.
   const tagsOf = kind => {
     const seen = new Map();
-    fs.filter(f => f.k === kind).forEach(f => keys.forEach(x => { let t = f[x]; if (!t) return; if (t === "__own") t = String(f[x + "p"] || "").trim(); if (!t) return; if (!seen.has(t)) seen.set(t, { n: 1, p: f[x + "p"] }); else if (swNumbered(t)) seen.get(t).n++; }));
-    return [...seen].map(([t, { n, p }]) => t === "Resilient" ? `#Resilient${String(p || "").trim() ? ` (${String(p).trim()})` : ""}` : /^Toughness/.test(t) ? `#Toughness (+${n} ${p || "Physical"})` : /\(/.test(t) && (R.tags || []).some(x => x.name === t) ? swTagText(t, swLow(t) + n - 1, p) : "#" + t.replace(/^#/, ""));
+    fs.filter(f => f.k === kind).forEach(f => keys.forEach(x => { let t = f[x]; if (!t) return; if (t === "__own") t = String(f[x + "p"] || "").trim(); if (!t) return; const key = t === "Resilient" ? t + "|" + String(f[x + "p"] || "").trim().toLowerCase() : t; if (!seen.has(key)) seen.set(key, { t, n: 1, p: f[x + "p"] }); else if (swNumbered(t)) seen.get(key).n++; }));
+    return [...seen.values()].map(({ t, n, p }) => t === "Resilient" ? `#Resilient${String(p || "").trim() ? ` (${String(p).trim()})` : ""}` : /^Toughness/.test(t) ? `#Toughness (+${n} ${p || "Physical"})` : /\(/.test(t) && (R.tags || []).some(x => x.name === t) ? swTagText(t, swLow(t) + n - 1, p) : "#" + t.replace(/^#/, ""));
   };
   const aff = new Map();
   fs.filter(f => f.k === "Element").forEach(f => picks(f).forEach(a => aff.set(a, aff.has(a) ? aff.get(a) + 2 : 2)));
@@ -5058,7 +5362,7 @@ function gadgetBuilder(move) {
         const list = (def.kind === "weapon" ? cfg.weaponTags || [] : cfg.wardTags || []).map(o => [o, tagLabel(o)]).concat([["__own", "Your own #tag…"]]);
         const all = chosenOf(f.k);
         choices = c.keys.map((x, n) => {
-          const t = f[x] || ""; const reps = t && t !== "__own" ? all.filter(y => y === t).length : 0;
+          const t = f[x] || ""; const reps = t && t !== "__own" && t !== "Resilient" ? all.filter(y => y === t).length : 0;
           const note = reps > 1 ? (swNumbered(t) ? ` <span class="hint">×${reps}: +${reps - 1}</span>` : ` <span class="hint bad" data-tip="No number to raise, so taking it again adds nothing.">×${reps}: no effect</span>`) : "";
           const tip = tagTip(t);
           return `<span class="gad-choice"${tip ? ` data-tip="${escapeHtml(tip)}"` : ""}>${sel(`${fp}.${x}`, list, `Choice ${n + 1}`, t, `Choice ${n + 1}…`)}${t ? paramBox(t, `${fp}.${x}p`, f[x + "p"]) : ""}${note}</span>`;
@@ -6130,7 +6434,7 @@ const SHEET_SECTIONS = {
       ["habit", "Habit", ["Hums when nervous", "Taps their weapon", "Never sits with their back to a door", "Chews things", "Counts everything", "Talks to their gear", "Cracks knuckles", "Bites their nails", "Whistles", "Collects small stones", "Always eating", "Prays before every meal", "Sharpens blades when thinking", "Flips a coin", "Quotes old sayings", "Sketches everyone they meet", "Keeps a tally of debts", "Pets every animal", "Laughs at the wrong time", "Fidgets with a ring", "Names their weapons", "Writes everything down"], "A small thing they always do."],
     ];
     return section("appearance", label("secAppearance", "Appearance"),
-      `<div class="hint">Write as much or as little as you like, alongside or instead of a picture. Hover a name for ideas.</div><div class="callout keep">${withTip("<b>Appearance counts as Knacks.</b>", "Each trait you fill in (Body, Face, Voice, Habit and so on) works like a Knack: spend 1 Hope to add +1 when it clearly fits the roll, like a Lanky body squeezing through a gap or a Gravelly voice intimidating someone. Extra detail doesn't add more, unless the Oracle allows it.")} Each trait you fill in is a <b>+1 Knack</b> when it fits the roll.</div>`
+      `<div class="hint">Write as much or as little as you like, alongside or instead of a picture. Hover a name for ideas.</div><div class="callout keep">${withTip("<b>Appearance can be a Trait.</b>", "**Appearance.** Something you fill in (Body, Face, Voice, Habit and so on) can count as a Trait: when it clearly fits how you go about a roll, like a Lanky body squeezing through a gap or a Gravelly voice intimidating someone, add 1 {boost} die. Still only one Boost from your Ancestry and Traits per roll.")} A trait that fits how you act adds 1 ${e2Die("boost")} Boost die.</div>`
       + `<div class="look-grid">${F.map(f => field(...f)).join("")}</div>`
       + `<label class="stack"><span class="label">More details</span>${textBox("look", 'placeholder="Anything else: a smell, a habit, what changes when they\'re angry…"')}</label>`,
       { notes: false });
@@ -6156,6 +6460,369 @@ const SHEET_SECTIONS = {
 };
 
 /** Computes the ordered list of section IDs on the Sheet tab, including split class extras and custom sections. */
+/* ============================================================================
+   Second edition: narrative dice, six Stats, personality and training, Wounds and
+   Injuries, one Conditions list, Levels 1 to 10. Game data lives in rules.js (ref.e2).
+   A character's first-edition fields stay on it untouched; the new ones live in s.e2.
+   ============================================================================ */
+const E2R = () => R.e2 || FILE_RULES?.ref?.e2 || {};
+const E2_STATS = ["Brawn", "Agility", "Intellect", "Cunning", "Willpower", "Presence"];
+const E2_SHORT = { Brawn: "BRA", Agility: "AGI", Intellect: "INT", Cunning: "CUN", Willpower: "WIL", Presence: "PRE" };
+const E2_FROM_SHORT = { BRA: "Brawn", AGI: "Agility", INT: "Intellect", CUN: "Cunning", WIL: "Willpower", PRE: "Presence" };
+const E2_FROM_OLD = { STR: "Brawn", VIG: "Brawn", AGI: "Agility", FIN: "Agility", KNO: "Intellect", INS: "Willpower", PRE: "Presence" };
+const E2_FACES = {
+  ability: [[], ["s"], ["s"], ["s", "s"], ["a"], ["a"], ["s", "a"], ["a", "a"]],
+  proficiency: [[], ["s"], ["s"], ["s", "s"], ["s", "s"], ["a"], ["s", "a"], ["s", "a"], ["s", "a"], ["a", "a"], ["a", "a"], ["T"]],
+  boost: [[], [], ["s"], ["s", "a"], ["a", "a"], ["a"]],
+  difficulty: [[], ["f"], ["f", "f"], ["t"], ["t"], ["t"], ["t", "t"], ["f", "t"]],
+  challenge: [[], ["f"], ["f"], ["f", "f"], ["f", "f"], ["t"], ["t"], ["f", "t"], ["f", "t"], ["t", "t"], ["t", "t"], ["D"]],
+  setback: [[], [], ["f"], ["f"], ["t"], ["t"]],
+};
+const E2_CODE = { s: "success", f: "failure", a: "advantage", t: "threat", T: "triumph", D: "despair" };
+const E2_ORDER = ["proficiency", "ability", "boost", "challenge", "difficulty", "setback"];
+const e2Die = k => window.BHMD ? BHMD.die(k) : k;
+const e2Sym = k => window.BHMD ? BHMD.sym(k) : k;
+const e2fmt = t => formatRules(String(t || "")).replace(/^<p>|<\/p>$/g, "");
+/** Second-edition Stats written short (+BRA, AGI…) get their colour and a hover tip, as Stats do everywhere on the site. */
+const e2StatWords = h => h.replace(/(^|[\s(\/,>+−-])(\+?)(BRA|AGI|INT|CUN|WIL|PRE)\b(?![^<]*>)/g, (m, pre, plus, st) => `${pre}<span class="statw st-${st} tip" data-tip="${escapeHtml(`**${E2_FROM_SHORT[st]}.** ` + ((E2R().stats || []).find(x => x.name === E2_FROM_SHORT[st])?.use || ""))}">${plus}${st}</span>`);
+const e2md = t => e2StatWords(window.BHMD ? BHMD.render(String(t || ""), { symbols: true }) : formatRules(t));
+const e2inline = t => e2StatWords(window.BHMD ? BHMD.inline(escapeHtml(String(t || ""))) : escapeHtml(String(t || "")));
+function e2Rand(n) { const a = new Uint32Array(1), lim = Math.floor(0x100000000 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; }
+function e2RollPool(pool) {
+  const dice = [];
+  for (const k of E2_ORDER) for (let i = 0; i < (pool[k] || 0); i++) { const f = e2Rand(E2_FACES[k].length); dice.push({ kind: k, face: f + 1, syms: E2_FACES[k][f] }); }
+  const c = { s: 0, f: 0, a: 0, t: 0, T: 0, D: 0 };
+  dice.forEach(d => d.syms.forEach(x => c[x]++));
+  const succ = c.s + c.T - c.f - c.D, adv = c.a - c.t;
+  return { dice, success: succ >= 1, net: { succ, adv, triumph: c.T, despair: c.D } };
+}
+const e2Class = (s = sheet()) => E2R().classes?.[s?.cls] || null;
+/* HP and Debilities. Max HP is the class's Starting HP +1 per Level; a Wound threshold at half and at a quarter. */
+const E2_ARMOR_TAGS = ["Blunt", "Slash", "Pierce", "Fire", "Cold"];
+const e2HpMax = () => Math.max(1, (+charClass()?.hpBase || 8) + e2Lv() - 1);
+const e2Half = m => Math.floor(m / 2);
+const e2Quarter = m => Math.max(1, Math.floor(m / 4));
+const e2ThreeQ = m => Math.ceil(m * 3 / 4);
+/** The three Wound thresholds, one for each Debility box. */
+const e2Thr = m => [{ k: "t", n: e2ThreeQ(m), mark: "¾", name: "three-quarters" }, { k: "h", n: e2Half(m), mark: "½", name: "half" }, { k: "q", n: e2Quarter(m), mark: "¼", name: "a quarter" }];
+const e2Has = name => { const e = sheet().e2 || {}; return Object.values(e.feats || {}).includes(name) || e.feature === name || e.capstone === name; };
+/** Keeps HP in step with the class and Level: a higher max also raises current HP by the same amount. */
+function e2SyncHp() {
+  const s = sheet(), e = s.e2, m = e2HpMax();
+  s.hp = s.hp || {};
+  // A new character (or one new to HP) starts with the track full.
+  if (s.hp.cur == null || s.hp.cur === "" || !+e.hpSeen) s.hp.cur = m;
+  if (+e.hpSeen && m > +e.hpSeen) s.hp.cur = (+s.hp.cur || 0) + (m - +e.hpSeen);
+  e.hpSeen = m; s.hp.max = m;
+  s.hp.cur = Math.max(0, Math.min(m, Math.floor(+s.hp.cur || 0)));
+  // Healing back above a threshold arms it again.
+  for (const x of e2Thr(m)) if (s.hp.cur > x.n) e.thr[x.k] = 0;
+}
+const e2DebOn = () => (E2R().debilities || []).filter(d => e2().deb[d.name]?.on);
+/** While a Debility isn't healed or treated with Medicine, HP can't be healed above half. */
+const e2HealCap = () => e2DebOn().some(d => e2().deb[d.name].care !== "medicine") ? e2Half(e2HpMax()) : e2HpMax();
+let e2PendingWounds = 0;
+function e2Damage(n) {
+  const s = sheet(), e = e2(), m = e2HpMax(), before = +s.hp.cur || 0;
+  if (n <= 0) return;
+  s.hp.cur = Math.max(0, before - n);
+  const msg = [`Took ${n} ᴅᴍɢ: HP ${before} → ${s.hp.cur}`];
+  let wounds = 0;
+  for (const x of e2Thr(m)) if (s.hp.cur <= x.n && !e.thr[x.k]) { e.thr[x.k] = 1; wounds++; }
+  if (wounds && e2Has("Hard to Kill") && !e.htk) { e.htk = 1; wounds--; msg.push("Hard to Kill stops a Wound"); }
+  if (s.hp.cur <= 0 && e2Has("Unbroken") && !e.unb) { e.unb = 1; s.hp.cur = 1; msg.push("Unbroken: you drop to 1 HP instead"); }
+  else if (s.hp.cur <= 0) msg.push("you're at 0 HP: Face Death");
+  if (wounds) msg.push(`${wounds} Wound${wounds > 1 ? "s" : ""}: mark a Debility`);
+  changed(true); setStatus(msg.join(". ") + ".");
+  if (wounds) e2WoundDialog(wounds);
+}
+function e2HealHp(n) {
+  const s = sheet(), before = +s.hp.cur || 0, cap = Math.max(before, e2HealCap());
+  s.hp.cur = Math.min(cap, before + Math.max(0, n));
+  e2SyncHp();
+  return s.hp.cur - before;
+}
+function e2WoundDialog(n = 1) {
+  e2PendingWounds = n;
+  const e = e2(), list = E2R().debilities || [], free = list.filter(d => !e.deb[d.name]?.on);
+  const last = free.length === 1;
+  openDialog("Take a Wound", `<div class="rules"><p>A Wound is a Debility. Mark 1 of the three.${n > 1 ? ` You have ${n} Wounds to mark.` : ""}</p>
+    ${last ? `<div class="callout bad">This is your <b>last</b> Debility box. Marking it drops you to 0 HP and you <b>Face Death</b>. Afterwards, clear 1 Debility.</div>` : ""}</div>
+    <div class="stack e2-deb-pick">${free.map(d => `<button class="btn outline e2-deb-opt" data-action="e2-deb-mark" data-d="${escapeHtml(d.name)}"><b>${escapeHtml(d.name)}</b> <span class="e2-deb-stats">${d.stats.join(", ")}</span><span class="hint">${escapeHtml(d.text)}</span></button>`).join("")}</div>
+    <div class="toolbar"><button class="btn outline" data-action="dialog-close">Not now</button></div>`);
+}
+function e2MarkDebility(name) {
+  const s = sheet(), e = e2();
+  e.deb[name] = { on: 1, care: "" };
+  e2PendingWounds = Math.max(0, e2PendingWounds - 1);
+  closeDialog();
+  if (e2DebOn().length >= (E2R().debilities || []).length) {
+    s.hp.cur = 0; e.thr = { t: 1, h: 1, q: 1 }; e2PendingWounds = 0;
+    changed(true); setStatus(`${name} marked. That was your last box: you drop to 0 HP. Face Death, then clear 1 Debility.`);
+    return;
+  }
+  changed(true); setStatus(`${name} marked.`);
+  if (e2PendingWounds > 0) e2WoundDialog(e2PendingWounds);
+}
+
+/** Builds a character's second-edition fields from what it already has. Nothing old is removed. */
+function e2Init(s) {
+  const k = E2R().classes?.[s.cls];
+  const key = k?.key || E2_FROM_OLD[s.keyStat] || "Brawn";
+  let stats;
+  if (k?.suggested) stats = { ...k.suggested };
+  else {
+    const old = x => Math.max(-9, ...Object.entries(E2_FROM_OLD).filter(([, n]) => n === x).map(([o]) => +s.stats?.[o] || 0));
+    const rest = E2_STATS.filter(x => x !== key).sort((a, b) => old(b) - old(a));
+    stats = { [key]: 3 }; rest.forEach((x, i) => { stats[x] = i < 3 ? 2 : 1; });
+  }
+  const words = (s.exps || []).map(e => String(e.text || "").trim()).filter(Boolean);
+  s.e2 = {
+    v: 1, key, stats, pers: ["", "", ""],
+    train: (words.length ? words : ["", "", ""]).slice(0, 6).map((w, i) => ({ w, r: i === 0 ? 2 : 1 })),
+    deb: {}, thr: { t: 0, h: 0, q: 0 },
+    armor: { max: 0, used: 0, tags: {} }, conds: {}, xp: 0, feats: {}, styles: {}, feature: "", capstone: "", sigUsed: 0,
+  };
+  if (!(+s.level >= 1)) s.level = 1;
+  // HP comes back from the class: keep the old numbers beside it, and start the new track full.
+  if (s.hp && +s.hp.max) { s.e1hp = { ...s.hp }; s.hp.cur = null; }
+  // The new Advancements have different rows: keep the old ticks beside them so nothing is lost.
+  if (s.adv && Object.keys(s.adv).length && !s.e1adv) { s.e1adv = s.adv; s.adv = {}; }
+}
+function e2() {
+  const s = sheet(); if (!s.e2) e2Init(s);
+  const e = s.e2;
+  // First build had 4 Wound boxes and no HP. Keep them as they were, start the HP track full.
+  if (!e.deb) { if (e.wounds) { e.e1wounds = e.wounds; delete e.wounds; } e.deb = {}; }
+  if (!e.thr) e.thr = { t: 0, h: 0, q: 0 };
+  if (!s.e1hp && s.hp && +s.hp.max && !e.hpSeen) { s.e1hp = { ...s.hp }; s.hp.cur = null; }
+  e2SyncHp();
+  return e;
+}
+const e2Lv = () => Math.max(1, +sheet().level || 1);
+
+/** Dice pool for a Stat, with the sheet's Conditions and Debilities added in. */
+function e2Pool(st, o = {}) {
+  const e = e2(), why = [];
+  const S = +e.stats?.[st] || 0;
+  let T = o.train >= 0 && o.train !== "" ? (+e.train[+o.train]?.r || 0) : 0;
+  if (T && e.conds.Afraid) { T = 0; why.push("Afraid: training counts as 0"); }
+  let prof = Math.min(S, T), abil = Math.max(S, T) - prof;
+  for (let i = 0; i < (+o.upMine || 0); i++) { if (abil > 0) { abil--; prof++; } else abil++; }
+  let boost = +o.boost || 0, setback = +o.setback || 0;
+  if (o.pers) { if (e.conds.Ashamed) why.push("Ashamed: no Boost from your Ancestry or Traits"); else boost++; }
+  if (e.conds.Angry && ["Intellect", "Agility", "Cunning"].includes(st)) { setback++; why.push("Angry: +1 Setback"); }
+  if (e.conds.Exhausted && ["Brawn", "Willpower", "Presence"].includes(st)) { setback++; why.push("Exhausted: +1 Setback"); }
+  if (e.conds.Torn) { setback++; why.push("Torn: +1 Setback"); }
+  let diff = Math.max(0, +o.diff || 0), chal = 0;
+  if (e.conds.Encumbered || isHauling()) { chal++; why.push("Encumbered: +1 Challenge"); }
+  for (let i = 0; i < (+o.upTheirs || 0); i++) { if (diff > 0) { diff--; chal++; } else diff++; }
+  for (const d of e2DebOn()) {
+    if (!d.stats.includes(st)) continue;
+    const c = e.deb[d.name].care;
+    if (c === "medicine") { setback++; why.push(`${d.name} (Medicine): +1 Setback`); }
+    else if (c === "patched") { diff++; why.push(`${d.name} (Patched Up): +1 Difficulty`); }
+    else { chal++; why.push(`${d.name}: +1 Challenge`); }
+  }
+  return { pool: { ability: abil, proficiency: prof, boost, difficulty: diff, challenge: chal, setback }, why };
+}
+function e2PoolHtml(pool, compact) {
+  const own = ["proficiency", "ability", "boost"].map(k => e2Die(k).repeat(pool[k] || 0)).join("");
+  const opp = ["challenge", "difficulty", "setback"].map(k => e2Die(k).repeat(pool[k] || 0)).join("");
+  if (compact) return `<span class="e2-pool">${own}${opp ? `<span class="e2-vs">vs</span>${opp}` : ""}</span>`;
+  return `<span class="e2-pool">${own || '<span class="hint">no dice</span>'}<span class="hint"> against </span>${opp || '<span class="hint">nothing</span>'}</span>`;
+}
+function e2ResultHtml(r) {
+  const n = r.net, parts = [];
+  parts.push(n.succ > 0 ? `${e2Sym("success")} ${n.succ} Success${n.succ > 1 ? "es" : ""}` : `${e2Sym("failure")} ${-n.succ || 0} Failure${n.succ < -1 ? "s" : ""} left`);
+  if (n.adv > 0) parts.push(`${e2Sym("advantage")} ${n.adv} Advantage`);
+  if (n.adv < 0) parts.push(`${e2Sym("threat")} ${-n.adv} Threat`);
+  if (n.triumph) parts.push(`${e2Sym("triumph")} ${n.triumph} Triumph`);
+  if (n.despair) parts.push(`${e2Sym("despair")} ${n.despair} Despair`);
+  const faces = r.dice.map(d => `<span class="e2-face" title="${d.kind} die rolled ${d.face}">${e2Die(d.kind)}${d.syms.length ? d.syms.map(x => e2Sym(E2_CODE[x])).join("") : '<small class="hint">blank</small>'}</span>`).join("");
+  return `<div class="e2-net">${parts.map(p => `<span>${p}</span>`).join("")}</div><div class="e2-faces">${faces}</div>`;
+}
+
+/* ---------- Sheet sections ---------- */
+/** The six dice and six results, drawn with their icons. */
+function e2DiceKey() {
+  const d = k => `<span class="e2-key-i">${e2Die(k)}${k.charAt(0).toUpperCase() + k.slice(1)}</span>`;
+  const y = k => `<span class="e2-key-i">${e2Sym(k)}${k.charAt(0).toUpperCase() + k.slice(1)}</span>`;
+  return `<span class="label">${withTip("Your dice", "**Your dice.** Roll Ability and Proficiency for your Stat and training, add Boost for help, against Difficulty and Challenge for how hard it is, and Setback for what's in your way. Successes cancel Failures, Advantage cancels Threat. Triumph and Despair never cancel.")}</span>
+    <div class="e2-key">${["ability", "proficiency", "boost"].map(d).join("")}</div>
+    <div class="e2-key">${["difficulty", "challenge", "setback"].map(d).join("")}</div>
+    <div class="e2-key">${["success", "advantage", "triumph"].map(y).join("")}</div>
+    <div class="e2-key">${["failure", "threat", "despair"].map(y).join("")}</div>`;
+}
+function e2StatsSection() {
+  const s = sheet(), e = e2(), use = Object.fromEntries((E2R().stats || []).map(x => [x.name, x.use]));
+  const rows = E2_STATS.map(st => {
+    const { pool } = e2Pool(st);
+    return `<tr><td class="e2-st-name">${withTip(`<b class="st-${E2_SHORT[st]}">${st}</b>`, `**${st}.** ${use[st] || ""}\n\nRolls ${+e.stats[st] || 0} {ability} dice. Click to roll it.`, "stat-name")} <small class="statw st-${E2_SHORT[st]}">${E2_SHORT[st]}</small>${e.key === st ? ' <span class="chip strong">Key</span>' : ""}</td>
+    <td class="e2-st-pips">${pips(`e2.stats.${st}`, 5, st)}</td><td class="e2-stat-dice">${e2PoolHtml(pool, true)}</td><td><button class="btn small outline" data-action="e2-roll" data-st="${st}" aria-label="Roll ${st}">🎲</button></td></tr>`;
+  }).join("");
+  return section("stats", label("secStats", "Stats"),
+    `<table class="table e2-stats"><tbody>${rows}</tbody></table>
+    <div class="row">${withTip(label("keyStat", "Key Stat"), "Your class's Key Stat starts at 3. Put 2, 2, 2, 1 and 1 in the other five. No Stat starts above 3, and the most any Stat can reach is 5.", "label")}${dropdown("e2.key", E2_STATS, "Pick one")}</div>
+    <div class="hint">Each point is one ${e2Die("ability")} Ability die. The dice beside a Stat are what you roll before training and the Difficulty, with your Debilities and Conditions in.</div>`);
+}
+
+function e2TrainingSection() {
+  const s = sheet(), e = e2(), R2 = E2R(), ex = R.expExamples || {}, tx = R2.traitExamples || {}, N = R.notes || {};
+  const train = e.train.map((t, i) => `<div class="row e2-train">${textBox(`e2.train.${i}.w`, 'placeholder="training word"')}${pips(`e2.train.${i}.r`, 5, "Rank")}<button class="remove" data-action="e2-train-del" data-i="${i}" aria-label="Remove">×</button></div>`).join("");
+  const noAnc = !String(s.ancestry || "").trim();
+  const ancTip = `**Ancestry.** Every character has one. It works like a Trait: when being what you are helps, add 1 {boost} die (only one Boost from your Ancestry and Traits per roll). A Dwarf drinking everyone under the table can fairly use being a Dwarf.\n\n${N.ancestry}`;
+  const traitTip = `**Traits.** Three words for how you act. When one fits how you go about a roll, add 1 {boost} die. Only one Boost from your Ancestry and Traits per roll. While you're **Ashamed**, they add nothing. A Trait can also work against you: the Oracle can add a {setback} die instead.\n\nExamples: ${tx.traits || ""}.\n\nMottos work too: ${tx.mottos || ""}.\n\nA Trait is how you act; a Flaw is what gets you in trouble. The same word can be both.`;
+  const trainTip = `**Training.** Words for what you've learned, each with a rank from 1 to 5. When one fits the roll, compare it with the Stat: roll the **higher** number as {ability} dice, then upgrade as many as the **lower** number into {proficiency} dice. One training word per roll. While you're **Afraid**, training counts as 0. Each Level Up adds 1 rank to a word, or a new word at rank 1. Keep words narrow: Swordplay fits sword fights, not every fight.\n\n**From a skill:** ${ex.Skill || ""}.\n\n**From a background:** ${ex.Background || ""}.\n\n**From a specialty:** ${ex.Specialty || ""}.\n\n**From where you grew up:** raised by ${String(ex.Community || "").toLowerCase()}.`;
+  return section("training", label("secTraining", "Ancestry, Traits & Training"),
+    `<div class="move-heading">${withTip("Ancestry", ancTip, "label")}</div>
+    <div class="row e2-anc">${textBox("ancestry", 'placeholder="Human, Dwarf, Goat-kin…"')}</div>
+    ${noAnc ? `<div class="callout bad e2-need">Choose your Ancestry. Every character has one.</div>` : ""}
+    <div class="move-heading">${withTip("Traits", traitTip, "label")}</div>
+    <div class="row e2-pers">${[0, 1, 2].map(i => textBox(`e2.pers.${i}`, `placeholder="${["Stubborn", "Loyal", "Grim"][i]}…"`)).join("")}</div>
+    <div class="hint">Your Ancestry or a Trait fits how you act: +1 ${e2Die("boost")} (one per roll).</div>
+    <div class="move-heading">${withTip("Training", trainTip, "label")}</div>
+    ${train}
+    <button class="btn small outline" data-action="e2-train-add">＋ Training word</button>
+    <div class="hint">Stat 3 with rank 2 rolls ${e2Die("proficiency")}${e2Die("proficiency")}${e2Die("ability")}.</div>`);
+}
+
+/** The armor you wear, from your Inventory: what it does is on its tags. */
+function e2ArmorHtml() {
+  const list = bodyArmors(), a = equippedArmor();
+  if (!list.length) return `<div class="hint">You aren't wearing armor. Add some on the Inventory tab.</div>`;
+  const sel = `<select class="write" data-action-select="equip" id="armorSel" aria-label="Armor worn">${list.map(x => `<option value="${escapeHtml(x.uid)}"${a?.uid === x.uid ? " selected" : ""}>${escapeHtml(x.custom?.name || x.name)}</option>`).join("")}</select>`;
+  if (!a) return `<div class="row armor-pick">${sel}</div>`;
+  const info = itemInfo(a), max = a.usesMax ?? info.uses; if (a.uses == null) a.uses = max != null ? +max : 0;
+  const i = sheet().inv.indexOf(a), tags = (info.tags || []).join(" ");
+  return `<div class="row armor-pick">${sel}<span class="row" style="gap:4px"><span class="label">Uses</span>${stepper(`inv.${i}.uses`, 0, max != null ? +max : 99, null, "Armor Uses")}${max != null ? `<span class="hint">of ${escapeHtml(max)}</span>` : ""}</span></div>
+    ${tags ? `<div class="rules e2-armor-tags">${formatRules(tags)}</div>` : `<div class="hint">This armor has no tags: it doesn't stop ᴅᴍɢ.</div>`}`;
+}
+
+function e2WoundsSection() {
+  const s = sheet(), e = e2(), m = e2HpMax(), cur = +s.hp.cur || 0, thr = e2Thr(m);
+  const k = charClass(), cap = e2HealCap();
+  const track = Array.from({ length: m }, (_, i) => {
+    const n = i + 1, x = thr.find(y => y.n === n);
+    return `<button class="e2-hp-box${n <= cur ? " on" : ""}${x ? " thr" : ""}${n > cap ? " capped" : ""}" data-action="e2-hp-set" data-n="${n}" aria-pressed="${n <= cur}" aria-label="HP ${n}${x ? ", Wound at " + x.name : ""}"><span>${n}</span>${x ? `<i>${x.mark}</i>` : ""}</button>`;
+  }).join("");
+  const debs = (E2R().debilities || []).map(d => {
+    const x = e.deb[d.name] || {}, on = !!x.on;
+    const die = !on ? "challenge" : x.care === "medicine" ? "setback" : x.care === "patched" ? "difficulty" : "challenge";
+    return `<div class="e2-deb${on ? " on" : ""}"><div class="row">${tickBox(`e2.deb.${d.name}.on`, false, d.name)}${withTip(`<b>${escapeHtml(d.name)}</b>`, `**${d.name}.** ${d.text}\n\nAdds 1 {challenge} die to ${d.stats.join(" and ")} rolls. Patch Up turns it into a {difficulty} die; Medicine turns it into a {setback} die and it heals at Make Camp. Resting alone doesn't clear it.`)}<span class="e2-deb-die">${e2Die(die)}</span></div>
+      <div class="e2-deb-stats">${d.stats.map(x => `<span class="st-${E2_SHORT[x]}">${E2_SHORT[x]}</span>`).join(" · ")}</div>
+      ${on ? dropdown(`e2.deb.${d.name}.care`, [["patched", "Patched Up"], ["medicine", "Medicine"]], "Untreated", 'data-redraw="1"') : ""}</div>`;
+  }).join("");
+  const nDeb = e2DebOn().length;
+  return section("wounds", label("secHp", "HP & Debilities"),
+    `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}) +1 each Level Up. **Wound thresholds:** at ${thr.map(x => `${x.name} (${x.n})`).join(", ")} you take a Wound. You take it again each time you drop past one after healing above it. At 0 HP, *Face Death*.`)}</div>
+    <div class="e2-hp-track" role="group" aria-label="HP track">${track}</div>
+    <div class="e2-hp-key hint">${thr.map(x => `<span class="thr-key">${x.mark}</span> Wound at ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
+    <div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
+      <input class="write" id="e2HealAmt" type="number" min="0" inputmode="numeric" placeholder="HP" aria-label="HP regained" style="width:56px"><button class="btn small outline" data-action="e2-heal">Heal</button>
+      <button class="btn small outline" data-action="e2-wound" title="A Critical on you gives a Wound">Take a Wound</button></div>
+    ${cur <= 0 ? `<div class="callout bad">You're at <b>0 HP</b>: make the <b>Face Death</b> Move.${nDeb >= 3 ? " Afterwards, clear 1 Debility." : ""}</div>` : ""}
+    <div class="e2-hp-cols"><div>
+    <div class="move-heading">${withTip("Debilities", "A **Wound** is a Debility: mark 1 of the 3. Each adds 1 {challenge} die to rolls with its two Stats. If you mark your **last** box, you drop to 0 HP and *Face Death*, then clear 1 box. They clear with *Treat a Debility*, *Seek Treatment* or anything that says so, never by resting alone.", "label")}</div>
+    <div class="e2-debs">${debs}</div></div>
+    <div><div class="move-heading">${withTip("Armor", "**Armor does what its tags say.** Not every armor stops ᴅᴍɢ, and each does it its own way. The common one is **#Block (X)**: mark a Use to stop X ᴅᴍɢ of a hit. **#Toughness** takes some ᴅᴍɢ off every hit of its type. Hover a tag to read it. Brawn adds nothing. Use your armor before you press Take hit.", "label")}</div>
+    ${e2ArmorHtml()}</div></div>`);
+}
+
+function e2CondSection() {
+  const e = e2(), list = E2R().conditions || [];
+  const row = c => {
+    const [eff, ends] = String(c.text).split(/\.?\s*Ends:\s*/);
+    return `<div class="e2-cond${e.conds[c.name] ? " on" : ""}">${tickBox(`e2.conds.${c.name}`, false, c.name)}<div><b>${escapeHtml(c.name)}</b> <span class="hint">${e2fmt(eff)}</span>${ends ? `<div class="e2-ends"><span class="e2-ends-k">Usually ends</span> ${e2fmt(ends)}</div>` : ""}</div></div>`;
+  };
+  return section("conditions", "Conditions", list.map(row).join("")
+    + (isHauling() && !e.conds.Encumbered ? `<div class="hint">You're carrying more than you can: mark Encumbered.</div>` : ""));
+}
+
+/** Your turn, with every Maneuver spelled out. */
+function e2TurnSection() {
+  const yt = (E2R().moves || []).find(m => m.name === "Your Turn"), cb = (E2R().pages || []).find(p => p.title === "Combat");
+  const man = cb ? (/### Maneuvers\n([\s\S]*?)(?=\n### |$)/.exec(cb.md) || [])[1] : "";
+  return section("turn", label("secTurn", "Your turn"),
+    `<div class="rules e2-rules">${yt ? e2md(yt.md) : ""}</div>`
+    + (man ? `<details class="e2-table"><summary>What each Maneuver does</summary><div class="rules e2-rules">${e2md(man)}</div></details>` : "")
+    + `<div class="hint">The whole fight is on Rules → Combat.</div>`);
+}
+
+function e2LevelsSection() {
+  const s = sheet(), e = e2(), k = e2Class(s), lv = e2Lv();
+  const head = `<div class="row"><b>Level ${lv}</b> ${stepper("level", 1, 30, null, "Level")}<span class="label">Experience</span>${pips("e2.xp", 5, "Experience")}
+    <button class="btn small" data-action="e2-levelup" ${(+e.xp || 0) < 5 ? "disabled" : ""}>Level Up</button></div>
+    <div class="hint">Mark Experience from End the Session. Five boxes fill a Level. Each Level Up: +1 max HP, choose 1 Advancement, add 1 training rank, and take your Level's feature.</div>`;
+  if (!k) return section("levels", "Levels", head + `<div class="callout">UNFINISHED: ${escapeHtml(charClass().name)}'s Feats and Class Features come with its rework. Until then its Starting Move and Class Options work as they are.</div>`);
+  const table = k.levels.map((t, i) => `<div class="e2-lv${i + 1 <= lv ? " got" : ""}"><b>${i + 1}</b> ${escapeHtml(t)}</div>`).join("");
+  const pick = (path, list, empty) => { const cur = getField(path); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint">${e2fmt(x.text)}</div>` : ""); };
+  const feats = k.featLevels.filter(L => L <= lv).map(L => `<div class="stack"><span class="label">Level ${L} Feat</span>${pick(`e2.feats.${L}`, k.feats.filter(f => f.name === e.feats[L] || !Object.values(e.feats).includes(f.name)), "Choose a Feat…")}</div>`).join("");
+  const picks = k.styleLevels.filter(L => L <= lv).length, used = Object.values(e.styles || {}).reduce((n, x) => n + (x?.l ? 1 : 0) + (x?.m ? 1 : 0), 0);
+  const styles = `<div class="move-heading">${withTip("Fighting Styles", "Learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both.", "label")} <span class="hint">${used} of ${picks} picks</span></div>
+    <div class="e2-styles">${k.styles.map(st => { const x = e.styles?.[st.name] || {}; return `<div class="e2-style${x.l ? " on" : ""}"><div class="row"><b>${escapeHtml(st.name)}</b><label class="row hint">${tickBox(`e2.styles.${st.name}.l`, false, st.name + " learned")} Learned</label><label class="row hint">${tickBox(`e2.styles.${st.name}.m`, !x.l, st.name + " mastered")} Mastered</label></div>
+      <div class="e2-style-t${x.l ? " got" : ""}"><span class="e2-ends-k">Learned</span> ${e2fmt(st.learned)}</div><div class="e2-style-t${x.m ? " got" : ""}"><span class="e2-ends-k">Mastered</span> ${e2fmt(st.mastered)}</div></div>`; }).join("")}</div>`;
+  const sig = k.signature ? `<div class="e2-feat"><div class="row"><b>Level ${k.signature.level} · ${escapeHtml(k.signature.name)}</b>${lv >= k.signature.level ? `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this Scene")} used this Scene</label>` : '<span class="chip">locked</span>'}</div><div class="hint">${e2fmt(k.signature.text)}</div></div>` : "";
+  return section("levels", "Levels & Class Features", head
+    + `<details class="e2-table"><summary>${escapeHtml(charClass().name)} levels</summary>${table}</details>`
+    + (k.mastery ? `<div class="e2-feat"><b>${escapeHtml(k.mastery.name)}.</b> <span class="hint">${e2fmt(k.mastery.text)}</span></div>` : "")
+    + styles + sig + (feats || `<div class="hint">Levels 2, 4, 6 and 8: a Feat.</div>`)
+    + (lv >= 7 ? `<div class="stack"><span class="label">Level 7 Class Feature</span>${pick("e2.feature", k.features, "Choose a Class Feature…")}</div>` : "")
+    + (lv >= 10 ? `<div class="stack"><span class="label">Level 10 capstone</span>${pick("e2.capstone", k.capstones, "Choose your capstone…")}</div>` : ""));
+}
+
+function e2GlanceHtml() {
+  const s = sheet(); if (!s) return ""; const e = e2();
+  const go = sec => `data-action="guide-go" data-t="sheet" data-sec="${sec}"`;
+  const hp = +s.hp.cur || 0, m = e2HpMax(), deb = e2DebOn(), conds = Object.keys(e.conds).filter(c => e.conds[c]);
+  const none = `<span class="g-none">none</span>`;
+  return `<button class="g-item g-hp" ${go("wounds")} aria-label="Hit Points"><span class="g-ico">♥</span><b>${hp}/${m}</b><span class="g-bar"><i style="width:${Math.max(0, Math.min(100, hp / m * 100))}%"></i></span>${deb.map(d => `<span class="g-chip">${escapeHtml(d.name)}</span>`).join("")}</button>`
+    + `<button class="g-item g-cond" ${go("conditions")}><span class="g-ico">●</span><span class="g-lbl">Conditions</span>${conds.length ? conds.map(c => `<span class="g-chip">${escapeHtml(c)}</span>`).join("") : none}</button>`
+    + `<button class="g-item g-hope" ${go("levels")}><span class="g-ico">◆</span><b>Level ${e2Lv()}</b><span class="g-lbl">${+e.xp || 0}/5 Experience</span></button>`;
+}
+
+/** One second-edition Move as a card, coloured by its group like the site's Moves always were. */
+function e2MoveCard(m, gi, g) {
+  const roll = m.roll && !/^(No roll|Reference)$/.test(m.roll) ? `<div class="e2-roll"><span class="e2-ends-k">Roll</span> ${e2inline(m.roll)}</div>` : "";
+  return `<div class="rcard e2-move" style="--cc:${CAT_HUES[gi % CAT_HUES.length]}"><div class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(g?.name || "")}</span>${pinBtn(m.name, m.name)}</div>
+    ${roll}<div class="rules">${e2md(m.md)}</div></div>`;
+}
+function e2MovesHtml() {
+  const D = E2R(), gs = D.groups || [], q = (listSearch.e2moves || "").trim().toLowerCase(), pick = listSearch.e2group || "";
+  const count = g => (D.moves || []).filter(m => m.group === g.id).length;
+  const chips = [`<button class="fchip" data-action="e2-group" data-g="" aria-pressed="${!pick}">All</button>`].concat(gs.map((g, gi) => `<button class="fchip" style="--cc:${CAT_HUES[gi % CAT_HUES.length]}" data-action="e2-group" data-g="${g.id}" aria-pressed="${pick === g.id}">${escapeHtml(g.name)} <small>${count(g)}</small></button>`)).join("");
+  const cards = (D.moves || []).map(m => [m, gs.findIndex(g => g.id === m.group)])
+    .filter(([m]) => (!pick || m.group === pick) && (!q || (m.name + " " + m.md + " " + m.roll).toLowerCase().includes(q)))
+    .map(([m, gi]) => e2MoveCard(m, Math.max(0, gi), gs[gi])).join("");
+  const intro = pick ? gs.find(g => g.id === pick)?.intro : "";
+  return `<div class="row" style="margin-bottom:8px"><input class="write" id="e2MoveSearch" data-e2-search="1" placeholder="Search moves" value="${escapeHtml(listSearch.e2moves || "")}" style="flex:1;max-width:360px"></div><div class="fchips">${chips}</div>${intro ? `<p class="hint">${escapeHtml(intro)}</p>` : ""}<div class="masonry rcards">${cards || '<div class="hint">Nothing matches.</div>'}</div>`;
+}
+
+function e2RulesHtml() {
+  const pages = E2R().pages || [], pi = Math.min(+rulesSel.e2 || 0, Math.max(0, pages.length - 1)), p = pages[pi];
+  return p ? section("e2pg-" + pi, escapeHtml(p.title), `<div class="rules e2-rules">${e2md(p.md)}</div>`, { notes: false, onBoard: false }) : "";
+}
+
+SHEET_SECTIONS.stats = e2StatsSection;
+SHEET_SECTIONS.wounds = e2WoundsSection;
+SHEET_SECTIONS.training = e2TrainingSection;
+SHEET_SECTIONS.turn = e2TurnSection;
+SHEET_SECTIONS.conditions = e2CondSection;
+SHEET_SECTIONS.levels = e2LevelsSection;
+// Removed in the second edition (kept word for word on the Archive page). Character data for them is kept.
+["vigor", "debilities", "burdens", "quests", "growth", "afflictions"].forEach(k => { delete SHEET_SECTIONS[k]; });
+{
+  const startingMove = SHEET_SECTIONS.startingMove;
+  // A rebuilt class's old Starting Move (the Warrior's 7-rank Fighting Styles) is replaced by its Levels box.
+  SHEET_SECTIONS.startingMove = () => e2Class() ? "" : startingMove();
+}
+Object.assign(SECTION_NAMES, { stats: "Stats", turn: "Your turn", training: "Ancestry, Traits & Training", wounds: "HP & Debilities", conditions: "Conditions", levels: "Levels & Class Features" });
+// Layout on 12 columns: Stats (5) beside HP (7); Ancestry, Traits & Training (6) with Your turn under it, beside Conditions (6);
+// Levels (7) with Talents and Pinned items under it, beside Advancements (5); then full-width boxes.
+DEFAULT_SHEET_ORDER.splice(0, DEFAULT_SHEET_ORDER.length, "stats", "wounds", "training", "conditions", "turn", "levels", "advancements", "talents", "pinned", "trackers", "camping", "startingMove",
+  "pinnedMoves", "loadout", "quirksDrive", "appearance", "relationships", "notes");
+Object.assign(SECTION_DEFAULTS, { trackers: 5, stats: 7, wounds: 5, training: 7, conditions: 5, turn: 7, levels: 7, advancements: 5, talents: 5, pinned: 7, camping: 7 });
+
 function sheetOrder() {
   const s = sheet();
   const ownIds = s.custom.sections.map((_, i) => "own" + i);
@@ -6239,7 +6906,7 @@ function creationGuide() {
 function drawSheet() {
   const s = sheet();
   const hidden = s.custom.layout.hidden || {};
-  const PLAY = ["stats", "vigor", "debilities", "burdens", "afflictions", "loadout", "pinned", "pinnedMoves", "startingMove", "trackers", "quests"];
+  const PLAY = ["stats", "wounds", "training", "conditions", "turn", "levels", "loadout", "pinned", "pinnedMoves", "startingMove", "trackers"];
   const visibleIds = sheetOrder().filter(id => !hidden[id] && (!prefs.play || PLAY.includes(id)));
 
   const sectionsHtml = visibleIds.map(id => {
@@ -6256,15 +6923,15 @@ function drawSheet() {
 
   const toolbar = `<div class="row session-bar"><span class="label">Session</span>
     <button class="btn small" data-action="new-scene" data-tip="Clears every once-per-Scene box.">🎬 New Scene</button>
-    <button class="btn small" data-action="make-camp" data-tip="Eat, heal, clear a Condition, and clear once-per-Camp and once-per-Scene boxes.">🔥 Make Camp…</button>
-    <button class="btn small" data-action="end-session" data-tip="Answer the End the Session questions. Marks Experience, Group Progress, Growth, Practice and Hope for you, then clears every used box.">🌙 End the Session…</button>
+    <button class="btn small" data-action="make-camp" data-tip="Clear your Conditions, eat to heal Wounds, and clear once-per-Camp and once-per-Scene boxes.">🔥 Make Camp…</button>
+    <button class="btn small" data-action="end-session" data-tip="Answer the End the Session questions. Marks Experience and heals a Wound for you, then clears every used box.">🌙 End the Session…</button>
   </div>
   <div class="row sheet-toolbar" style="margin-bottom:12px">
     <button class="btn outline small" data-action="arrange">${arranging ? "Done with layout" : "Layout options"}</button>
     <button class="btn outline small" data-action="add-row" data-list="custom.sections" data-kind="section">＋ Add a section</button>
     <span class="hint">${arranging ? "Use S/M/L/F presets, ↕ height, or ✕ hide — or drag any box header & edges directly." : "Drag any box header to move it, or drag its edges/corner to resize."}</span>
     ${arranging ? `<button class="btn outline small" data-action="reset-layout">Reset layout</button>` : ""}
-    <button class="btn ${prefs.play ? "" : "outline"} small" data-action="play-toggle" aria-pressed="${!!prefs.play}" data-tip="Play mode shows only what you need at the table: Stats, HP, Stress, Debilities, Burdens, Afflictions, loadout cards, pinned items, your starting Move, trackers and Quests.">${prefs.play ? "▶ Play mode on" : "▶ Play mode"}</button>
+    <button class="btn ${prefs.play ? "" : "outline"} small" data-action="play-toggle" aria-pressed="${!!prefs.play}" data-tip="Play mode shows only what you need at the table: Stats, HP and Debilities, Personality and Training, Conditions, Levels, loadout cards, pinned items and trackers.">${prefs.play ? "▶ Play mode on" : "▶ Play mode"}</button>
     <button class="btn outline small" data-action="glance-toggle" aria-pressed="${!prefs.hideGlance}">${prefs.hideGlance ? "Show summary bar" : "Hide summary bar"}</button>
     ${hiddenChips}
   </div>`;
@@ -7080,7 +7747,7 @@ function drawInventory() {
       ? `<div class="slot-groups">${groups.filter(g => g.carrier).map(drawSlotGroup).join("")}</div>`
       : `<div class="notice">Put a carrier (Backpack, Frame Pack, Satchel, Belt Pouch, Quiver, Scabbard, Weapon Harness, Tool Roll, Potion Belt or Hidden Pocket) in a Body slot to open its slots.</div>`}
     <div class="slot-group haul-group ${hauling.length ? "on" : ""}">
-      <div class="slot-group-name">${withTip("Hauling", "Carried, but not in a slot: a body over your shoulder, a chest in your arms, loot that won't fit your pack. You can haul up to STR + 2 items (a Big item counts as 2). While anything is here you're Encumbered: in danger only #Touch and #Step are free moves, reaching #Room or farther takes Face the Odds+AGI with ᴅɪꜱ, and you can't Sneak Past.")}<span class="count">${haulUsed()} / ${haulMax()}</span>${hauling.length ? `<span class="chip bad">Encumbered</span>` : ""}</div>
+      <div class="slot-group-name">${withTip("Hauling", "Carried, but not in a slot: a body over your shoulder, a chest in your arms, loot that won't fit your pack. You can haul up to STR + 2 items (a Big item counts as 2). While anything is here you're Encumbered: you can barely move (your Move only reaches #Touch), you can't Sneak Past, and every roll adds 1 Challenge die.")}<span class="count">${haulUsed()} / ${haulMax()}</span>${hauling.length ? `<span class="chip bad">Encumbered</span>` : ""}</div>
       <div class="set-down haul" data-group="haul">${hauling.map(p => drawItemCard(p)).join("") || '<span class="hint">Drag something here to carry it without a slot. You\'ll be Encumbered.</span>'}</div>
     </div>
     <div class="slot-group">
@@ -7346,7 +8013,7 @@ function drawDomainCards() {
 /* ============================================================================
    13. Rules Reference Tab
    ============================================================================ */
-let rulesTab = "classes";
+let rulesTab = "core";
 let rulesQuery = "";
 function applyRulesFilter() {
   const q = rulesQuery.trim().toLowerCase(), els = document.querySelectorAll("#main .rcard, #main .gear-card, #main .spec-card, #main .doc-table tbody tr, #main .tag-group, #main .master-row");
@@ -7606,7 +8273,7 @@ function classEditor(i, k) {
 
 function drawRulesTab() {
   const tabs = [
-    ["classes", "Classes"], ["paths", "Paths"], ["bonds", "Bonds"], ["struggles", "Struggles"],
+    ["core", "Core rules"], ["classes", "Classes"], ["paths", "Paths"], ["bonds", "Bonds"], ["struggles", "Struggles"],
     ["talents", "Talents"], ["drives", "Drives"], ["quirks", "Flaws"], ["tags", "Tags"],
     ["moves", "Moves"], ["creation", "Character creation"], ["variants", "Variant rules"], ["wild", "Wild magic"], ["group", "Group & Specialties"],
     ["other", "Conditions & Afflictions"], ["pages", "Player Reference"],
@@ -7615,9 +8282,14 @@ function drawRulesTab() {
   const gmBtn = (action, label, extra = "") => editingRules ? `<button class="gm-btn" data-action="${action}" ${extra}>${label}</button>` : "";
   let body = "";
 
-  if (rulesTab === "classes") {
+  if (rulesTab === "core") {
+    body = e2RulesHtml();
+  } else if (rulesTab === "classes") {
     body = (R.pathsIntro ? `<details class="cvp-box"><summary><b>Class or Path? How to tell them apart</b></summary><div class="rules">${formatRules(R.pathsIntro)}</div></details>` : "") + masterDetail("classes", R.classes.map((k, i) => {
       const unfinished = !k.move?.name || /^new|todo/i.test(k.move.name) || k.unfinished || k.done === false;
+      // A class rebuilt for the second edition shows its new rules; the first-edition text is in the Archive.
+      const e2p = E2R().classes?.[k.id]?.page;
+      if (e2p && !editingRules) return { name: k.name, color: k.color, sub: k.blurb, unf: false, search: `${k.name} ${k.blurb || ""} ${e2p}`, html: card("cls-" + k.id, escapeHtml(k.name), `<div class="rules e2-rules">${e2md(e2p)}</div>`, "tinted", `--class:${k.color}`) };
       return {
         name: k.name, color: k.color, sub: k.blurb, unf: unfinished, search: `${k.name} ${k.blurb || ""} ${k.title || ""}`,
         html: card("cls-" + k.id, escapeHtml(k.name) + (unfinished ? UNF_CHIP : ""), `
@@ -7697,7 +8369,7 @@ function drawRulesTab() {
     if (p && /^#?Nonplayers$/i.test(stripMarks(p.title || ""))) body += drawNpcBuilder();
     if (editingRules) body += gmBtn("ref-page-new", "＋ New page") + `<div class="row" style="gap:5px;flex-wrap:wrap">${pages.map((x, i) => `<button class="fchip" data-action="rules-page" data-i="${i}" aria-pressed="${i === pi}">${escapeHtml(stripMarks(x.title))}</button>`).join("")}</div>`;
   } else if (rulesTab === "moves") {
-    body = movesRefHtml();
+    body = e2MovesHtml();
   } else if (rulesTab === "domainCards") {
     body = masterDetail("domainCards", RULES.domains.map((d, di) => {
       const hue = d.color || `hsl(${(di * 47) % 360} 45% 38%)`;
@@ -7755,21 +8427,25 @@ function drawRulesTab() {
 
   const pgIdx = t => (R.pages || []).findIndex(p => stripMarks(p.title || "").toLowerCase().startsWith(t.toLowerCase()));
   const GROUPS = [
-    ["Character", [["classes", "Classes"], ["paths", "Paths"], ["bonds", "Bonds"], ["struggles", "Struggles"], ["talents", "Talents"], ["drives", "Drives"], ["quirks", "Flaws"], ["domainsGlance", "Domains at a glance"], ["domainCards", "Domain cards"], ["creation", "Character creation"]]],
-    ["How to play", [["moves", "Moves"], ["pg:Hope", "Hope & Fear"], ["pg:Knacks", "Knacks"], ["pg:Ranges", "Ranges"], ["pg:Game Terms", "Game Terms"], ["pg:Initiative", "Initiative"], ["pg:Quests", "Quests"], ["pg:Menace", "Menace & Ranks"], ["pg:Magnitude", "Magnitude"], ["pg:PvP", "PvP"], ["pg:#Nonplayers", "#Nonplayers & Builder"], ["group", "Group & Specialties"]]],
+    ["How to play", [["e2:How the new Brightheart plays", "How it plays"], ["e2:The dice", "The dice"], ["e2:Stats", "Stats"], ["e2:Ancestry, Traits and training", "Ancestry, Traits & training"], ["e2:HP and Debilities", "HP & Debilities"], ["e2:Conditions", "Conditions"], ["e2:Combat", "Combat"], ["moves", "Moves"], ["e2:Every Move on the new dice", "Every Move at a glance"], ["e2:Levels 1 to 10", "Levels"], ["e2:Talismans", "Talismans"], ["pg:Ranges", "Ranges"], ["pg:Game Terms", "Game Terms"], ["pg:PvP", "PvP"], ["group", "Group & Specialties"]]],
+    ["Character", [["e2:Making a character", "Making a character"], ["classes", "Classes"], ["paths", "Paths"], ["bonds", "Bonds"], ["struggles", "Struggles"], ["talents", "Talents"], ["drives", "Drives"], ["quirks", "Flaws"], ["domainsGlance", "Domains at a glance"], ["domainCards", "Domain cards"]]],
     ["Gear", [["pg:Items", "Items"], ["pg:Armor", "Armor"], ["pg:Weapons", "Weapons"], ["pg:Magic Items", "Magic Items & Artifacts"], ["tags", "Tags"]]],
-    ["Conditions", [["other", "Conditions & Afflictions"], ["pg:Burdens", "Burdens & Banes"], ["pg:Afflictions", "Afflictions (reference)"]]],
+    ["Oracle", [["e2:Enemies", "Enemies"], ["e2:The Oracle's Moves", "The Oracle's Moves"], ["pg:#Nonplayers", "#Nonplayers & Builder"], ["pg:Magnitude", "Magnitude"]]],
     ["Optional", [["variants", "Variant rules"], ["wild", "Wild magic"]]],
+    ["Archive", [["e2:What moves to the Archive", "What changed"], ["pg:Hope", "Hope & Fear"], ["pg:Knacks", "Knacks"], ["pg:Initiative", "Initiative"], ["pg:Quests", "Quests"], ["pg:Menace", "Menace & Ranks"], ["other", "Conditions & Afflictions"], ["pg:Burdens", "Burdens & Banes"], ["pg:Afflictions", "Afflictions"], ["creation", "Old character creation"]]],
   ];
+  const e2Idx = title => (E2R().pages || []).findIndex(p => p.title === title);
   const curKey = rulesTab === "pages" ? "pg:" + stripMarks((R.pages || [])[rulesSel.pages ?? 0]?.title || "") : rulesTab;
-  const isOn = k => k.startsWith("pg:") ? curKey.toLowerCase().startsWith(k.toLowerCase()) : curKey === k;
+  const isOn = k => k.startsWith("e2:") ? rulesTab === "core" && e2Idx(k.slice(3)) === Math.min(+rulesSel.e2 || 0, (E2R().pages || []).length - 1)
+    : k.startsWith("pg:") ? curKey.toLowerCase().startsWith(k.toLowerCase()) : curKey === k;
   const grp = GROUPS.find(([, l]) => l.some(([k]) => isOn(k))) || GROUPS[0];
-  const btn = ([k, n]) => k.startsWith("pg:")
+  const btn = ([k, n]) => k.startsWith("e2:") ? `<button class="fchip" data-action="e2-page" data-i="${e2Idx(k.slice(3))}" aria-pressed="${isOn(k)}">${escapeHtml(n)}</button>`
+    : k.startsWith("pg:")
     ? `<button class="fchip" data-action="rules-page" data-i="${pgIdx(k.slice(3))}" aria-pressed="${isOn(k)}">${escapeHtml(n)}</button>`
     : `<button class="fchip" data-action="rules-tab" data-t="${k}" aria-pressed="${isOn(k)}">${escapeHtml(n)}</button>`;
-  const first = l => l[0][0].startsWith("pg:") ? `data-action="rules-page" data-i="${pgIdx(l[0][0].slice(3))}"` : `data-action="rules-tab" data-t="${l[0][0]}"`;
+  const first = l => l[0][0].startsWith("e2:") ? `data-action="e2-page" data-i="${e2Idx(l[0][0].slice(3))}"` : l[0][0].startsWith("pg:") ? `data-action="rules-page" data-i="${pgIdx(l[0][0].slice(3))}"` : `data-action="rules-tab" data-t="${l[0][0]}"`;
   return `<div class="rules-nav"><div class="rn-groups">${GROUPS.map(([g, l]) => `<button class="rn-g" ${first(l)} aria-pressed="${g === grp[0]}">${g}</button>`).join("")}</div>`
-    + `<div class="rn-items">${grp[1].map(btn).join("")}</div><input id="rulesFind" class="write rn-find" type="search" placeholder="Filter this page (type a name or word)…" value="${escapeHtml(rulesQuery)}" aria-label="Filter this page"><span id="rulesFindN" class="hint"></span></div>${body}`;
+    + `<div class="rn-items">${grp[1].map(btn).join("")}</div>${grp[0] === "Archive" ? `<div class="hint">First-edition rules that the second edition replaced, kept as they were. Every removed rule, word for word, is on the <a href="second-edition/archive/index.html" target="_blank" rel="noopener">Archive page</a>.</div>` : ""}<input id="rulesFind" class="write rn-find" type="search" placeholder="Filter this page (type a name or word)…" value="${escapeHtml(rulesQuery)}" aria-label="Filter this page"><span id="rulesFindN" class="hint"></span></div>${body}`;
 }
 
 const CAT_HUES = ["#b3261e", "#1d6f42", "#1f5fa8", "#8a4fb8", "#b5651d", "#0f7b86", "#9c2f6b", "#5f6b1a", "#3d4fa3", "#4f5b66"];
@@ -8307,7 +8983,7 @@ function render({ top = false } = {}) {
   } else if (tab === "editor") {
     main.innerHTML = drawGmBar() + drawEditorTab();
   } else if (tab === "moves") {
-    main.innerHTML = drawGmBar() + `<section class="section"><div class="section-head"><h2 style="padding-left:6px">Moves</h2></div><div class="section-body">${movesRefHtml()}</div></section>`;
+    main.innerHTML = drawGmBar() + `<section class="section"><div class="section-head"><h2 style="padding-left:6px">Moves</h2></div><div class="section-body">${e2MovesHtml()}</div></section>`;
   } else if (tab === "group") {
     main.innerHTML = drawGmBar() + drawGroupTab();
   } else if (tab.startsWith("ct:")) {
@@ -8631,6 +9307,27 @@ document.addEventListener("click", e => {
       setStatus("Downloaded a full backup");
       $("#modal").hidden = true;
       return;
+    // --- Second edition ---
+    case "e2-roll": Object.assign(rollerState, { open: true, e2stat: el.dataset.st }); drawRoller(); break;
+    case "e2-train-add": e2().train.push({ w: "", r: 1 }); changed(true); break;
+    case "e2-train-del": e2().train.splice(+el.dataset.i, 1); changed(true); break;
+    case "e2-hit": { const n = Math.max(0, Math.floor(+$("#e2HitAmt")?.value || 0)); if (!n) { setStatus("Type how much ᴅᴍɢ first"); break; } e2Damage(n); break; }
+    case "e2-heal": {
+      const n = Math.max(0, Math.floor(+$("#e2HealAmt")?.value || 0)); if (!n) { setStatus("Type how much HP first"); break; }
+      const got = e2HealHp(n); changed(true);
+      setStatus(`Regained ${got} HP (${sheet().hp.cur}/${e2HpMax()})${got < n && e2HealCap() < e2HpMax() ? ". An untreated Debility holds you at half" : ""}.`); break;
+    }
+    case "e2-hp-set": {
+      const n = +el.dataset.n, cur = +s.hp.cur || 0, to = n === cur ? n - 1 : n;
+      if (to < cur) e2Damage(cur - to); else if (to > cur) { e2HealHp(to - cur); changed(true); }
+      break;
+    }
+    case "e2-wound": e2WoundDialog(1); break;
+    case "e2-deb-mark": e2MarkDebility(el.dataset.d); break;
+    case "e2-levelup": { const e = e2(); if ((+e.xp || 0) < 5) break; s.level = e2Lv() + 1; e.xp = 0; e2SyncHp(); changed(true); setStatus(`Level ${s.level}! +1 max HP. Choose 1 Advancement and add 1 training rank.`); break; }
+    case "e2-adv-stat": { const e = e2(), st = el.dataset.st, mx = +el.dataset.max || 4; closeDialog(); if ((+e.stats[st] || 0) >= mx) { setStatus(`${st} is already at its max (${mx}).`); break; } e.stats[st] = (+e.stats[st] || 0) + 1; changed(true); setStatus(`${st} is now ${e.stats[st]}.`); break; }
+    case "e2-group": listSearch.e2group = el.dataset.g; render(); break;
+    case "e2-page": rulesSel.e2 = +el.dataset.i; rulesTab = "core"; rulesQuery = ""; render({ top: true }); break;
     // --- Character fields ---
     case "toggle":
       setField(el.dataset.path, getField(el.dataset.path) ? 0 : 1);
@@ -8904,6 +9601,11 @@ document.addEventListener("click", e => {
       break;
     case "cw-pick": cwPick(el.dataset.cls); break;
     case "new-scene": newScene(); break;
+    case "gm-round-end": { const g = gmData(); g.round = (+g.round || 1) + 1; gmSave(); render(); setStatus(`Round ${g.round}: give your warnings.`); break; }
+    case "gm-round-reset": { const g = gmData(); g.round = 1; gmSave(); render(); break; }
+    case "gm-clock-add": { const g = gmData(); (g.clocks = g.clocks || []).push({ name: "", size: +el.dataset.n, n: 0 }); gmSave(); render(); break; }
+    case "gm-clock-del": { const g = gmData(); g.clocks.splice(+el.dataset.i, 1); gmSave(); render(); break; }
+    case "gm-clock-tick": { const g = gmData(); const c = g.clocks[+el.dataset.i]; if (c) c.n = Math.max(0, Math.min(+c.size, +el.dataset.n)); gmSave(); render(); break; }
     case "gm-fear": { const g = gmData(), d = +el.dataset.d; g.fear = Math.max(0, Math.min(12, (+g.fear || 0) + d)); if (d < 0) g.spent = (+g.spent || 0) + 1; gmSave(); render(); setStatus(d < 0 ? `Spent 1 Fear (${g.fear} left)` : `Fear ${g.fear}`); break; }
     case "gm-fear-set": { const g = gmData(); g.fear = +el.dataset.n || 0; gmSave(); render(); break; }
     case "gm-scene": { const g = gmData(); g.scene = el.dataset.s; gmSave(); render(); break; }
@@ -9727,6 +10429,7 @@ function gmAction(a, el) {
 document.addEventListener("input", e => {
   const t = e.target;
   if (t.matches?.("textarea.grow")) autoGrow(t);
+  if (t.dataset?.e2Search) { listSearch.e2moves = t.value; redrawKeepingCaret(t); return; }
   if (t.id === "editValue" && t.tagName === "TEXTAREA") {
     const pv = $("#editPreview");
     if (pv) pv.innerHTML = formatRules(t.value);
@@ -10542,6 +11245,13 @@ function rollerWeapons() {
     return { name: p.custom?.name || info.name, dmg: m ? m[1].replace(/\s+/g, "") : "", stat: best, stats };
   });
 }
+/** The pool the roller will roll: the Stat's pool with every die the player added or took away. */
+function e2RollerPool() {
+  const R_ = rollerState, e = e2(), st = R_.e2stat || e.key || "Brawn";
+  const P = e2Pool(st, { train: R_.e2train ?? "", diff: R_.e2diff ?? 2, upMine: R_.e2upm, upTheirs: R_.e2upt, pers: R_.e2pers });
+  for (const [k, d] of Object.entries(R_.e2adj || {})) P.pool[k] = Math.max(0, (P.pool[k] || 0) + (+d || 0));
+  return P;
+}
 function drawRoller() {
   let box = document.getElementById("roller");
   if (!rollerState.open) { if (box) box.remove(); return; }
@@ -10551,24 +11261,30 @@ function drawRoller() {
   const dStatOpts = `<option value="">No Stat</option>` + [...STATS, "VIG"].map(x => `<option value="${x}" ${R_.dmgStat === x ? "selected" : ""}>${x} ${signed(s ? statTotal(x) : 0)}</option>`).join("");
   const wp = rollerWeapons();
   const wOpts = `<option value="">Pick a weapon…</option>` + wp.map((w, i) => `<option value="${i}" ${R_.weapon === String(i) ? "selected" : ""}>${escapeHtml(w.name)}${w.dmg ? " (" + w.dmg + ")" : ""}</option>`).join("");
-  const log = R_.log.slice(0, 6).map(l => `<div class="rl-row ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span></div>`).join("") || `<div class="hint">Nothing rolled yet.</div>`;
+  const log = R_.log.slice(0, 12).map(l => l.e2 ? `<div class="rl-row e2 ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span>${l.e2}</div>` : `<div class="rl-row ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span></div>`).join("") || `<div class="hint">Nothing rolled yet.</div>`;
   box.innerHTML = `<div class="rl-head"><b>🎲 Dice</b><button class="remove" data-rl="close" aria-label="Close">×</button></div>
   <div class="rl-body">
-   <div class="rl-sec"><div class="rl-t">Move roll (2d6)</div>
-    <div class="rl-line"><label>Stat <select class="write" data-rl="stat">${statOpts}</select></label>
-     <label>Extra <input class="write" type="number" data-rl="bonus" value="${R_.bonus || ""}" placeholder="+0"></label></div>
-    <div class="rl-line">${[["", "Normal"], ["adv", "ᴀᴅᴠ"], ["dis", "ᴅɪꜱ"]].map(([v, l]) => `<button class="btn small ${R_.mode === v ? "" : "outline"}" data-rl="mode" data-v="${v}">${l}</button>`).join("")}
-     <button class="btn rl-go" data-rl="roll">Roll</button></div></div>
-   ${wp.length ? `<div class="rl-sec"><div class="rl-t">Weapon attack</div>
-    <div class="rl-line"><label>Weapon <select class="write" data-rl="weapon">${wOpts}</select></label>
-     <button class="btn rl-go" data-rl="attack" ${R_.weapon === "" || R_.weapon == null ? "disabled" : ""}>⚔ Attack</button></div>
-    <div class="hint">Rolls 2d6 + the weapon's best Stat (with the ᴀᴅᴠ/ᴅɪꜱ above), then its ᴅᴍɢ + Bonus below.</div></div>` : ""}
-   <div class="rl-sec"><div class="rl-t">Roll any dice</div>
-    <div class="rl-line"><label>Dice <input class="write" data-rl="formula" value="${escapeHtml(R_.formula)}" placeholder="1d20, 3d6+2, d8+d4" size="14"></label>
-     <label>Stat <select class="write" data-rl="dmgStat">${dStatOpts}</select></label></div>
-    <div class="rl-line"><label>Bonus <input class="write" type="number" data-rl="dmgBonus" value="${R_.dmgBonus || ""}" placeholder="+0"></label></div>
-    <div class="rl-line">${[["", "Normal"], ["adv", "ᴀᴅᴠ"], ["dis", "ᴅɪꜱ"]].map(([v, l]) => `<button class="btn small ${(R_.dmgMode || "") === v ? "" : "outline"}" data-rl="dmgMode" data-v="${v}" title="${v === "adv" ? "Roll it all twice and keep the higher total" : v === "dis" ? "Roll it all twice and keep the lower total" : "Roll once"}">${l}</button>`).join("")}
-     <button class="btn rl-go" data-rl="dmg">Roll</button></div></div>
+   ${s ? (() => {
+     const e = e2(), st = R_.e2stat || e.key || "Brawn", tr = R_.e2train ?? "";
+     const P = e2RollerPool();
+     const stepBtn = (k, lab) => `<span class="rl-step">${lab} <button class="btn small outline" data-rl="e2step" data-k="${k}" data-d="-1" aria-label="Fewer">−</button><b>${+R_[k] || 0}</b><button class="btn small outline" data-rl="e2step" data-k="${k}" data-d="1" aria-label="More">+</button></span>`;
+     const dieBtn = k => `<span class="rl-die">${e2Die(k)}<button class="btn small outline" data-rl="e2adj" data-k="${k}" data-d="-1" aria-label="One less ${k} die">−</button><b>${P.pool[k] || 0}</b><button class="btn small outline" data-rl="e2adj" data-k="${k}" data-d="1" aria-label="One more ${k} die">+</button></span>`;
+     const diffs = E2R().difficulties || [];
+     return `<div class="rl-sec"><div class="rl-t">Move roll</div>
+    <div class="rl-line"><label>Stat <select class="write" data-rl="e2stat">${E2_STATS.map(x => `<option value="${x}" ${st === x ? "selected" : ""}>${E2_SHORT[x]} ${x} ${+e.stats[x] || 0}</option>`).join("")}</select></label>
+     <label>Training <select class="write" data-rl="e2train"><option value="">none</option>${e.train.map((t, i) => t.w ? `<option value="${i}" ${String(tr) === String(i) ? "selected" : ""}>${escapeHtml(t.w)} ${+t.r || 0}</option>` : "").join("")}</select></label></div>
+    <div class="rl-line"><label>Difficulty <select class="write" data-rl="e2diff">${diffs.map((d, i) => `<option value="${i}" ${+(R_.e2diff ?? 2) === i ? "selected" : ""}>${d} (${i})</option>`).join("")}</select></label>
+     <label class="row"><input type="checkbox" data-rl="e2pers" ${R_.e2pers ? "checked" : ""}> your Ancestry or a Trait fits</label></div>
+    <div class="rl-line">${stepBtn("e2upm", "Upgrade mine")}${stepBtn("e2upt", "Upgrade theirs")}</div>
+    <div class="rl-dice">${["ability", "proficiency", "boost", "difficulty", "challenge", "setback"].map(dieBtn).join("")}</div>
+    <div class="rl-line">${e2PoolHtml(P.pool)}<button class="btn rl-go" data-rl="e2roll">Roll ${E2_SHORT[st] || st}</button>${Object.keys(R_.e2adj || {}).some(k => R_.e2adj[k]) || R_.e2upm || R_.e2upt ? `<button class="btn small outline" data-rl="e2reset">Reset dice</button>` : ""}</div>
+    ${P.why.length ? `<div class="hint">${P.why.map(escapeHtml).join(" · ")}</div>` : ""}
+    <div class="hint">Add or take away any die with − and +. Need at least 1 Success left after cancelling. Threat on your roll is the Oracle's to spend; Advantage is yours.</div></div>
+    <div class="rl-sec"><div class="rl-t">Ask the Oracle</div>
+    <div class="rl-line">${[["likely", "Likely"], ["even", "50/50"], ["unlikely", "Unlikely"]].map(([v, l]) => `<button class="btn small outline" data-rl="e2oracle" data-v="${v}">${l}</button>`).join("")}</div>
+    <div class="hint">A yes-or-no question. Likely rolls ${e2Die("ability")}${e2Die("ability")} against ${e2Die("difficulty")}, 50/50 ${e2Die("ability")}${e2Die("ability")} against ${e2Die("difficulty")}${e2Die("difficulty")}, Unlikely ${e2Die("ability")} against ${e2Die("difficulty")}${e2Die("difficulty")}.</div></div>`;
+   })() : ""}
+   ${R_.log.length ? `<div class="rl-line rl-loghead"><span class="rl-t">Rolled</span><button class="btn small outline" data-rl="clearlog">Clear history</button></div>` : ""}
    <div class="rl-log" aria-live="polite">${log}</div></div>`;
 }
 function doRoll(kind) {
@@ -10609,6 +11325,34 @@ document.addEventListener("click", e => {
   else if (k === "mode") { rollerState.mode = b.dataset.v; drawRoller(); }
   else if (k === "dmgMode") { rollerState.dmgMode = b.dataset.v; drawRoller(); }
   else if (k === "roll" || k === "dmg") doRoll(k);
+  else if (k === "e2step") { const kk = b.dataset.k; rollerState[kk] = Math.max(0, (+rollerState[kk] || 0) + (+b.dataset.d)); drawRoller(); }
+  else if (k === "e2adj") {
+    // Add or take away one die of any kind; the pool never goes below 0 of a kind.
+    const kk = b.dataset.k, adj = rollerState.e2adj = rollerState.e2adj || {}, now = e2RollerPool().pool[kk] || 0;
+    if (+b.dataset.d < 0 && now <= 0) return;
+    adj[kk] = (+adj[kk] || 0) + (+b.dataset.d); drawRoller();
+  }
+  else if (k === "e2reset") { Object.assign(rollerState, { e2adj: {}, e2upm: 0, e2upt: 0 }); drawRoller(); }
+  else if (k === "clearlog") { rollerState.log = []; drawRoller(); }
+  else if (k === "e2oracle") {
+    const v = b.dataset.v, pool = { ability: v === "unlikely" ? 1 : 2, difficulty: v === "likely" ? 1 : 2 };
+    const r = e2RollPool(pool), n = r.net;
+    let ans = r.success ? "Yes" : "No";
+    if (n.triumph) ans = "Yes, and something great comes with it";
+    else if (n.despair) ans = "No, and something worse is true";
+    else if (n.adv > 0) ans += r.success ? ", and…" : ", but…";
+    else if (n.adv < 0) ans += r.success ? ", but…" : ", and…";
+    rollerState.log.unshift({ total: r.success ? "✔" : "✘", cls: r.success ? "hit" : "miss", text: `<b>Ask the Oracle</b> (${v === "even" ? "50/50" : v === "likely" ? "Likely" : "Unlikely"}) · ${ans}`, e2: e2ResultHtml(r) });
+    drawRoller();
+  }
+  else if (k === "e2roll") {
+    const R_ = rollerState, e = e2(), st = R_.e2stat || e.key || "Brawn";
+    const P = e2RollerPool();
+    const r = e2RollPool(P.pool), tr = e.train[+R_.e2train];
+    R_.log.unshift({ total: r.success ? "✔" : "✘", cls: r.success ? "hit" : "miss", text: `${r.success ? (r.net.adv < 0 ? "Success, with Threat" : "Success") : "Failure"} · ${E2_SHORT[st] || st}${R_.e2train !== "" && R_.e2train != null && tr ? " + " + escapeHtml(tr.w) : ""}`, e2: e2ResultHtml(r) });
+    Object.assign(R_, { e2adj: {}, e2upm: 0, e2upt: 0, e2pers: false });
+    drawRoller();
+  }
   else if (k === "attack") {
     const w = rollerWeapons()[+rollerState.weapon]; if (!w) return;
     const keep = { stat: rollerState.stat, formula: rollerState.formula, dmgStat: rollerState.dmgStat };
