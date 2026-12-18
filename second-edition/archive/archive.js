@@ -105,6 +105,30 @@
     section(x.id, x.title + " (second-edition preview)", x.replaced, [["The rules as they were", r(x.md)], x.also ? ["Other text that changed with it", r(x.also)] : null]);
   }
 
+
+  // Card, gear and Path text as it stood just before it moved onto the narrative dice (v2.16).
+  const P = (window.BH_RULES_PRE || {}), pref = P.ref || {};
+  if (P.meta) {
+    toc.push(["pre-sweep", "Cards, gear and Paths before the narrative-dice sweep"]);
+    let hp = '<section class="box arch" id="pre-sweep"><h2>Cards, gear and Paths before the narrative-dice sweep</h2><p class="note">Word for word from v2.16 (<code>archive/rules-v2.16.js</code>): Hope, Fear, ᴀᴅᴠ and ᴅɪꜱ, ❮10+❯ results, dice ᴅᴍɢ, Afflictions, Toughness and the old Stats, before they became Advantage, Threat, Boost and Setback dice, Successes, flat ᴅᴍɢ, Suffering and #Block.</p>';
+    const det = (id, title, body) => `<details class="arch-src" id="${id}"><summary>${esc(title)}</summary><div class="prose">${body}</div></details>`;
+    hp += "<h3>Domain cards</h3>";
+    for (const d of P.domains || []) hp += det("pre-dom-" + slug(d.name || ""), d.name || "", (d.desc ? r(d.desc) : "") + (d.cards || []).map((c) => `<h4>${esc(c.name || "")}</h4>` + r(c.text || "")).join(""));
+    hp += "<h3>Paths</h3>";
+    for (const p of pref.paths || []) hp += det("pre-path-" + slug(p.name || ""), p.name || "", (p.moves || []).map((m) => `<h4>${esc(m.name || "")}</h4>` + r(m.text || "") + (m.advText ? r(m.advText) : "")).join(""));
+    hp += det("pre-talents", "Talents", (pref.talents || []).map((t) => `<h4>${esc(t.name || "")}</h4>` + r(t.rules || t.text || "")).join(""));
+    hp += det("pre-tags", "Tags", `<ul>${(pref.tags || []).map((t) => `<li><b>${esc(t.name)}:</b> ${md.inline(esc(t.text || ""))}</li>`).join("")}</ul>`);
+    const byType = {};
+    for (const x of P.items || []) (byType[x.type || "Item"] = byType[x.type || "Item"] || []).push(x);
+    for (const [ty, xs] of Object.entries(byType)) hp += det("pre-items-" + slug(ty), ty + " (" + xs.length + ")", `<ul>${xs.map((x) => `<li><b>${esc(x.name)}:</b> ${md.inline(esc(x.details || ""))}</li>`).join("")}</ul>`);
+    for (const t of ["Armor", "Weapons", "Items", "Magic Items & Artifacts", "Game Terms", "Ranges", "PvP", "Magnitude (ᴍᴀɢ)", "#Nonplayers"]) {
+      const pg_ = (pref.pages || []).find((x) => x.title === t);
+      if (pg_) hp += det("pre-page-" + slug(t), t + " page", r(pg_.text));
+    }
+    for (const v of (pref.variants || []).filter((v) => /Hope|Fear/.test(v.name))) hp += det("pre-var-" + slug(v.name), v.name + " variant", r(v.body));
+    out.push(hp + "</section>");
+  }
+
   // Every v1.87 Move, word for word.
   toc.push(["moves", "Every v1.87 Move"]);
   let h = '<section class="box arch" id="moves"><h2>Every v1.87 Move</h2><p class="note">The text every Move had before the second edition, including the ones that were reworked.</p>';
