@@ -3666,10 +3666,23 @@ function levelUp(carry = 0, quiet = false) {
 }
 const SCAR_PARTS = ["Lost an eye", "Lost a hand", "Lost an arm", "Lost a leg", "Lost an ear", "Lost your voice", "Ruined face"];
 
+/** Pick which training word an Advancement raises. Rank 4 needs a word at 3, rank 5 a word at 4; the open one also offers a new word. */
+function e2TrainDialog(max, text) {
+  const e = e2(), open = max <= 3;
+  const rows = e.train.map((tw, i) => {
+    const r = +tw.r || 0, ok = open ? r < 3 : r === max - 1;
+    return `<button class="btn small ${ok ? "" : "outline"}" data-action="e2-train-up" data-i="${i}" data-max="${max}" ${ok ? "" : "disabled"}>${escapeHtml(tw.w || "(unnamed word)")} ${r} → ${Math.min(max, r + 1)}</button>`;
+  }).join("");
+  openDialog("Which training word?", `<div class="hint">${escapeHtml(text)}</div>
+    <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${rows}${open ? `<button class="btn small" data-action="e2-train-new">＋ New word at rank 1</button>` : ""}</div>
+    ${!open && !e.train.some(tw => +tw.r === max - 1) ? `<p class="hint">You need a training word at rank ${max - 1} first.</p>` : ""}`);
+}
 /** After you tick an Advancement, offer the matching next step. */
 function advFollowUp(text) {
   const t = String(text);
   const go = (tab, sec, msg) => { setStatus(msg); if (tab) { const b = document.querySelector(`nav [data-tab="${tab}"]`); if (b) setTimeout(() => b.click(), 300); } if (sec) setTimeout(() => document.querySelector(`[data-section="${sec}"]`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 350); };
+  if (/rank 4/i.test(t)) { e2TrainDialog(4, t); return; }
+  if (/rank 5/i.test(t)) { e2TrainDialog(5, t); return; }
   if (/training rank/i.test(t)) { go(null, "stats", "Advancement taken: add 2 training ranks."); return; }
   if (/Stat/i.test(t)) {
     const e = e2(), key2 = /Key Stat/i.test(t), mx2 = +((/max\.?\s*\+?(\d)/i.exec(t) || [])[1] || 4);
@@ -6133,7 +6146,7 @@ const SHEET_SECTIONS = {
         const [text, boxes] = opt;
         const key = `${tier.from}-${oi}`;
         if (boxes === 0) {
-          return `<div class="adv-opt inf"><b class="number">∞</b><span class="adv-text">${escapeHtml(text.trim())}</span>${/Change your Class/i.test(text) ? `<button class="btn small outline" data-action="change-class">⇄ Change class…</button>` : ""}</div>`;
+          return `<div class="adv-opt inf"><b class="number">∞</b><span class="adv-text">${escapeHtml(text.trim())}</span>${/Change your Class/i.test(text) ? `<button class="btn small outline" data-action="change-class">⇄ Change class…</button>` : ""}${s.e2 && /training word/i.test(text) ? `<button class="btn small outline" data-action="e2-train-adv"${open ? "" : " disabled"}>＋ Take it…</button>` : ""}</div>`;
         }
         const ticked = +s.adv[key] || 0;
         const ticks = Array.from({ length: boxes }, (_, i) => {
@@ -6982,7 +6995,7 @@ function e2LevelsSection() {
   const s = sheet(), e = e2(), k = e2Class(s), lv = e2Lv();
   const head = `<div class="row"><b>Level ${lv}</b> ${stepper("level", 1, 30, null, "Level")}<span class="label">Experience</span>${pips("e2.xp", 5, "Experience")}
     <button class="btn small" data-action="e2-levelup" ${(+e.xp || 0) < 5 ? "disabled" : ""}>Level Up</button></div>
-    <div class="hint">Mark Experience from End the Session. Five boxes fill a Level. Each Level Up: choose 1 Advancement, add 1 training rank, and take your Level's feature.</div>`;
+    <div class="hint">Mark Experience from End the Session. Five boxes fill a Level. Each Level Up: choose 1 Advancement and take your Level's feature. Training ranks come only from Advancements.</div>`;
   if (!k) return section("levels", "Levels", head + `<div class="callout">UNFINISHED: ${escapeHtml(charClass().name)}'s Feats and Class Features come with its rework. Until then its Starting Move and Class Options work as they are.</div>` + e2TalentsHtml());
   const table = k.levels.map((t, i) => `<div class="e2-lv${i + 1 <= lv ? " got" : ""}"><b>${i + 1}</b> ${escapeHtml(t)}</div>`).join("");
   const pick = (path, list, empty) => { const cur = getField(path); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint keep">${e2fmt(x.text)}</div>` : ""); };
@@ -9874,6 +9887,9 @@ document.addEventListener("click", e => {
       changed(true); break; }
     case "e2-pers-del": e2().pers.splice(+el.dataset.i, 1); changed(true); break;
     case "e2-train-add": e2().train.push({ w: "", r: 1 }); changed(true); break;
+    case "e2-train-adv": e2TrainDialog(3, "Gain a training word at rank 1, or raise one by 1 rank (max rank 3)"); break;
+    case "e2-train-up": { const tw = e2().train[+el.dataset.i], mx = +el.dataset.max || 3; closeDialog(); if (!tw) break; if ((+tw.r || 0) >= mx) { setStatus(`That word is already at rank ${mx}.`); break; } tw.r = (+tw.r || 0) + 1; changed(true); setStatus(`${tw.w || "Training"} is now rank ${tw.r}.`); break; }
+    case "e2-train-new": { closeDialog(); e2().train.push({ w: "", r: 1 }); changed(true); setStatus("New training word at rank 1: write it in Training on the sheet."); break; }
     case "e2-train-del": e2().train.splice(+el.dataset.i, 1); changed(true); break;
     case "e2-hit": { const n = Math.max(0, Math.floor(+$("#e2HitAmt")?.value || 0)); if (!n) { setStatus("Type how much ᴅᴍɢ first"); break; } e2Damage(n); break; }
     case "e2-heal": {
@@ -9888,7 +9904,7 @@ document.addEventListener("click", e => {
     }
     case "e2-wound": e2WoundDialog(1); break;
     case "e2-deb-mark": e2MarkDebility(el.dataset.d); break;
-    case "e2-levelup": { const e = e2(); if ((+e.xp || 0) < 5) break; s.level = e2Lv() + 1; e.xp = 0; e2SyncHp(); changed(true); setStatus(`Level ${s.level}! Choose 1 Advancement and add 1 training rank.`); break; }
+    case "e2-levelup": { const e = e2(); if ((+e.xp || 0) < 5) break; s.level = e2Lv() + 1; e.xp = 0; e2SyncHp(); changed(true); setStatus(`Level ${s.level}! Choose 1 Advancement.`); break; }
     case "e2-adv-stat": { const e = e2(), st = el.dataset.st, mx = +el.dataset.max || 4; closeDialog(); if ((+e.stats[st] || 0) >= mx) { setStatus(`${st} is already at its max (${mx}).`); break; } e.stats[st] = (+e.stats[st] || 0) + 1; changed(true); setStatus(`${st} is now ${e.stats[st]}.`); break; }
     case "e2-group": listSearch.e2group = el.dataset.g; render(); break;
     case "e2-page": rulesSel.e2 = +el.dataset.i; rulesTab = "core"; rulesQuery = ""; render({ top: true }); break;
