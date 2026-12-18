@@ -5766,6 +5766,10 @@ const GAD_BANDS = ["Touch", "Step", "Room", "Field"];
 const GAD_REACH = [["Self", 3], ["Touch", 3], ["Step", 2], ["Room", 1]];   // the closer it works, the more each Feature does
 const GAD_KEYS = ["a", "b", "c"];
 const gadChoices = reach => (GAD_REACH.find(r => r[0] === reach) || GAD_REACH[1])[1];
+// Second edition: Features per Gadget come from Level (2 at Level 1, +1 at Levels 3, 6 and 9), not Tier.
+const gadE2 = () => !!E2R().classes?.gadgeteer && !!sheet()?.e2;
+const gadTier = s => gadE2() ? [1, 3, 6, 9].filter(L => L <= e2Lv()).length : (+s?.move?.tier || 1);
+const gadTypes = () => { const d = E2R().dmgTypes || {}; return Object.values(d.families || {}).flat(); };
 const gadCount = (s, cfg) => Math.max(+cfg.count || 3, +s.move?.gadN || 0);
 function gadCalc(g, cfg, tier) {
   const nF = Math.max(1, tier + 1);
@@ -5784,22 +5788,25 @@ function gadCalc(g, cfg, tier) {
   const tagsOf = kind => {
     const seen = new Map();
     fs.filter(f => f.k === kind).forEach(f => keys.forEach(x => { let t = f[x]; if (!t) return; if (t === "__own") t = String(f[x + "p"] || "").trim(); if (!t) return; const key = t === "Resilient" ? t + "|" + String(f[x + "p"] || "").trim().toLowerCase() : t; if (!seen.has(key)) seen.set(key, { t, n: 1, p: f[x + "p"] }); else if (swNumbered(t)) seen.get(key).n++; }));
-    return [...seen.values()].map(({ t, n, p }) => t === "Resilient" ? `#Resilient${String(p || "").trim() ? ` (${String(p).trim()})` : ""}` : /^Toughness/.test(t) ? `#Toughness (+${n} ${p || "Physical"})` : /\(/.test(t) && (R.tags || []).some(x => x.name === t) ? swTagText(t, swLow(t) + n - 1, p) : "#" + t.replace(/^#/, ""));
+    return [...seen.values()].map(({ t, n, p }) => t === "Resilient" ? `#Resilient${String(p || "").trim() ? ` (${String(p).trim()})` : ""}` : /^Toughness/.test(t) ? `#Toughness (+${n} ${p || "Physical"})` : /^Block \(/.test(t) ? `#Block (${n} ${p || "All"})` : /\(/.test(t) && (R.tags || []).some(x => x.name === t) ? swTagText(t, swLow(t) + n - 1, p) : "#" + t.replace(/^#/, ""));
   };
   const aff = new Map();
-  fs.filter(f => f.k === "Element").forEach(f => picks(f).forEach(a => aff.set(a, aff.has(a) ? aff.get(a) + 2 : 2)));
-  const infused = [...aff].map(([a, n]) => `#Infused (${a}; ${n})`);
+  const E2G = gadE2();
+  fs.filter(f => f.k === "Element").forEach(f => picks(f).forEach(a => aff.set(a, aff.has(a) ? aff.get(a) + (E2G ? 1 : 2) : (E2G ? 1 : 2))));
+  const infused = E2G ? [] : [...aff].map(([a, n]) => `#Infused (${a}; ${n})`);
+  const elements = E2G ? [...aff].map(([a, n]) => n > 1 ? `${a} (a hit also gives Suffering (${a}))` : a) : [];
   const wTags = tagsOf("Weapon"), aTags = tagsOf("Warding");
   const words = k => fs.filter(f => f.k === k).flatMap(f => picks(f)).map(x => String(x || "").trim()).filter(Boolean);
   const grade = SW_GRADES.some(x => x[0] === g.grade) ? g.grade : "Common", bonus = (SW_GRADES.find(x => x[0] === grade) || [0, 0])[1];
-  const dmg = "1d8" + (bonus ? "+" + bonus : "");
+  const dmg = E2G ? String(1 + bonus) : "1d8" + (bonus ? "+" + bonus : "");
   const mode = GAD_BANDS.indexOf(reach) >= 2 ? "Ranged" : "Melee";
-  const dtype = ["Physical", "Magical", "Direct"].includes(g.type) ? g.type : "Physical";
+  const dtype = E2G ? (gadTypes().includes(g.type) ? g.type : "Crushing") : ["Physical", "Magical", "Direct"].includes(g.type) ? g.type : "Physical";
   const ward = count("Warding"), big = count("Bigger Build");
   const selfDriven = count("Self-Driven") > 0, sentient = selfDriven && count("Sentient") > 0;
   const lines = [];
   if (weapon) lines.push(`**Weapon:** ${grade} · ${dmg} ᴅᴍɢ, ${dtype} · ${mode} (${reach === "Self" ? "Touch" : reach}) · Key Stat${wTags.length || infused.length ? " · " + [...wTags, ...infused].join(" ") : ""}`);
   else if (infused.length) lines.push(`**Element:** ${infused.join(" ")}`);
+  if (elements.length) lines.push(`**Element:** its ᴅᴍɢ or effect can be ${elements.join(" or ")}, your choice each time`);
   if (ward) lines.push(`**Warding:** ${ward > 1 ? "Medium" : "Featherweight"} Armor if worn${aTags.length ? " · " + aTags.join(" ") : ""}${big ? " · covers everyone it carries" : ""}`);
   [["Mobility", "Moves by"], ["Control", "Can impose"], ["Detector", "Senses"], ["Utility", "Good for (+1)"]].forEach(([k, l]) => { const w = words(k); if (w.length) lines.push(`**${l}:** ${w.join(", ")}`); });
   fs.filter(f => f.k === "Custom").forEach(f => { const w = picks(f).map(x => String(x).trim()).filter(Boolean); lines.push(`**${String(f.name || "").trim() || "Custom Feature"}:** ${w.join("; ") || "(write what it does)"}`); });
@@ -5818,25 +5825,25 @@ function gadCalc(g, cfg, tier) {
     ? (big >= 2 ? "Large: it can't be carried. It stays beside you, and it can carry you and a few #Companions." : "Person-sized: it can't be carried. It walks, rolls, or is pushed along beside you.")
     : `${kind === "Weapon" ? "A weapon (Primary or Secondary)" : kind === "Armor" ? `Your Armor (${ward > 1 ? "Medium" : "Featherweight"})` : "An item"}, ${WHERE[where]}, or stowed in a carrier. Always 1 slot.`;
   const stressMax = tier + 2, resMax = 2 + 2 * ward;
-  return { nF, nC, keys, fs, reach, baseReach, weapon, wTags, aTags, infused, dmg, grade, dtype, mode, ward, big, lines, selfDriven, sentient, where, kind, place, stressMax, resMax };
+  return { nF, nC, keys, fs, reach, baseReach, weapon, wTags, aTags, infused, elements, dmg, grade, dtype, mode, ward, big, lines, selfDriven, sentient, where, kind, place, stressMax, resMax };
 }
 function gadgetBuilder(move) {
   const cfg = move.gadget || {}; const s = sheet();
-  const tier = +s.move?.tier || 1;
+  const tier = gadTier(s);
   const P = "move.gad";
   const ex = (charClass().extras || []).find(e => /^Gadget/i.test(stripMarks(e.title || "")));
   const featRule = n => ex?.blocks.find(b => stripMarks(b.label || "") === n)?.md || "";
   const sel = (path, opts, lab, cur, ph, cls = "") => `<select class="write ${cls}" data-path="${path}" data-redraw="1" aria-label="${escapeHtml(lab)}">${ph != null ? `<option value="">${escapeHtml(ph)}</option>` : ""}${opts.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${escapeHtml(v)}"${String(cur ?? "") === String(v) ? " selected" : ""}>${escapeHtml(t)}</option>`; }).join("")}</select>`;
   const field = (lab, html, tip) => `<label class="gad-f"><span class="label">${tip ? withTip(lab, tip) : lab}</span>${html}</label>`;
-  const PARAM_OPTS = { Afflictions: AFFLICTIONS, Affliction: AFFLICTIONS, Type: ["Physical", "Magical"] };
+  const PARAM_OPTS = { Afflictions: AFFLICTIONS, Affliction: AFFLICTIONS, Type: gadE2() ? ["All", "Physical", "Magical", ...gadTypes()] : ["Physical", "Magical"] };
   const paramBox = (t, ppath, cur) => {
     if (t === "__own") return `<input class="write gad-param" data-path="${ppath}" value="${escapeHtml(cur || "")}" placeholder="Write the #tag" aria-label="Your own #tag">`;
-    const word = /^Toughness/.test(t) ? "Type" : t === "Resilient" ? "Against" : swParamWord(t); if (!word) return "";
+    const word = /^(Toughness|Block \()/.test(t) ? "Type" : t === "Resilient" ? "Against" : swParamWord(t); if (!word) return "";
     const lab = word === "Option" ? "Second way to use it" : word === "Afflictions" ? "Affliction" : word === "Environments" ? "Environment" : word;
     if (PARAM_OPTS[word]) return sel(ppath, PARAM_OPTS[word], lab, cur, lab + "…", "gad-param");
     return `<input class="write gad-param" data-path="${ppath}" value="${escapeHtml(cur || "")}" placeholder="${word === "Against" ? "Fire, falling, poison…" : escapeHtml(lab)}" aria-label="${escapeHtml(lab)}">`;
   };
-  const tagLabel = t => t === "Resilient" ? "Resilient (to one source of harm)" : /^Toughness/.test(t) ? "Toughness (+1 Physical or Magical)" : /\(/.test(t) ? swTagLabel(t) : t;
+  const tagLabel = t => /^Block \(/.test(t) ? "Block (1 Type)" : t === "Resilient" ? (gadE2() ? "Resilient" : "Resilient (to one source of harm)") : /^Toughness/.test(t) ? "Toughness (+1 Physical or Magical)" : /\(/.test(t) ? swTagLabel(t) : t;
   const tagTip = t => { const def = (R.tags || []).find(x => x.name === t); return def ? `**#${tagLabel(def.name)}:** ${def.text}` : t === "__own" ? "Write a #tag you agreed with the Oracle." : ""; };
   const card = gi => {
     const g = getField(`${P}.${gi}`) || {}; const gp = `${P}.${gi}`;
@@ -5857,7 +5864,8 @@ function gadgetBuilder(move) {
           return `<span class="gad-choice"${tip ? ` data-tip="${escapeHtml(tip)}"` : ""}>${sel(`${fp}.${x}`, list, `Choice ${n + 1}`, t, `Choice ${n + 1}…`)}${t ? paramBox(t, `${fp}.${x}p`, f[x + "p"]) : ""}${note}</span>`;
         }).join("");
       } else if (def?.kind === "aff") {
-        choices = c.keys.map((x, n) => `<span class="gad-choice"${f[x] ? ` data-tip="${escapeHtml(`**${f[x]}:** ${stripMarks(R.aff?.[f[x]] || "")}`)}"` : ""}>${sel(`${fp}.${x}`, AFFLICTIONS, `Affliction ${n + 1}`, f[x] || "", `Affliction ${n + 1}…`)}</span>`).join("");
+        choices = gadE2() ? c.keys.map((x, n) => `<span class="gad-choice">${sel(`${fp}.${x}`, gadTypes().filter(y => !/^(Cutting|Piercing|Crushing)$/.test(y)), `Element ${n + 1}`, f[x] || "", `Damage type ${n + 1}…`)}</span>`).join("")
+          : c.keys.map((x, n) => `<span class="gad-choice"${f[x] ? ` data-tip="${escapeHtml(`**${f[x]}:** ${stripMarks(R.aff?.[f[x]] || "")}`)}"` : ""}>${sel(`${fp}.${x}`, AFFLICTIONS, `Affliction ${n + 1}`, f[x] || "", `Affliction ${n + 1}…`)}</span>`).join("");
       } else if (def?.kind === "text" || def?.kind === "custom") {
         const dl = "dl-gad-" + f.k.replace(/\W/g, "");
         choices = (def.kind === "custom" ? `<input class="write gad-cname" data-path="${fp}.name" value="${escapeHtml(f.name || "")}" placeholder="Name your Feature" aria-label="Feature name">` : "")
@@ -5883,9 +5891,9 @@ function gadgetBuilder(move) {
           ${c.sentient ? field("Personality", `<input class="write" data-path="${gp}.np.persona" value="${escapeHtml(np.persona || "")}" placeholder="Fussy, loyal, sarcastic, curious…">`) : ""}
         </div>
         <div class="row wrap" style="gap:8px 14px;align-items:center"><span><b>HP</b> none: if it would be hurt, the Oracle Breaks it</span><span><b>Attack</b> ${c.weapon ? `${escapeHtml(c.dmg)} ᴅᴍɢ, ${escapeHtml(c.dtype)}, ${escapeHtml(c.mode)} (${escapeHtml(c.reach === "Self" ? "Touch" : c.reach)})` : "none (no Weapon Feature)"}</span>
-          <span class="row" style="gap:5px"><span class="label" data-tip="Your Tier + 2. It marks Stress on a real setback (Oracle's call), and you can mark 1 to push it. When it fills, the Gadget shuts down: tick Broken.">Stress</span>${pips(`${gp}.np.st`, c.stressMax, "Stress")}</span></div>
-        <div class="label">${withTip("Resist tokens", "Spend 1 to ignore every stack of that Affliction from one hit or Move. Tick a token when you spend it; they come back when the Scene ends.")} <span class="hint ${resSum > c.resMax ? "bad" : ""}">${resSum}/${c.resMax} split (2, +2 per Warding)${resSum > c.resMax ? ": too many" : ""}</span></div>
-        <div class="cre-wards">${AFFLICTIONS.map(a => `<span class="cre-ward${+np.res?.[a] ? " on" : ""}" style="--hue:${AFFLICTION_COLOUR[a] || "var(--accent)"}">${withTip(a, R.aff?.[a] || "", "cre-ward-name")}${stepper(`${gp}.np.res.${a}`, 0, c.resMax, v => String(v), a + " Resist tokens")}${+np.res?.[a] ? pips(`${gp}.np.used.${a}`, +np.res[a], a + " tokens spent") : ""}</span>`).join("")}</div>
+          ${gadE2() ? "" : `<span class="row" style="gap:5px"><span class="label" data-tip="Your Tier + 2. It marks Stress on a real setback (Oracle's call), and you can mark 1 to push it. When it fills, the Gadget shuts down: tick Broken.">Stress</span>${pips(`${gp}.np.st`, c.stressMax, "Stress")}</span>`}</div>
+        ${gadE2() ? `<div class="gad-grid">${field("Resists", `<input class="write" data-path="${gp}.np.resText" value="${escapeHtml(np.resText || "")}" placeholder="${c.ward ? `Up to ${1 + c.ward} damage types` : "1 damage type, like Fire"}">`, "Hits of these types are upgraded once against it, like an enemy's Resists. 1 type, +1 for each Warding Feature on it.")}</div>` : `<div class="label">${withTip("Resist tokens", "Spend 1 to ignore every stack of that Affliction from one hit or Move. Tick a token when you spend it; they come back when the Scene ends.")} <span class="hint ${resSum > c.resMax ? "bad" : ""}">${resSum}/${c.resMax} split (2, +2 per Warding)${resSum > c.resMax ? ": too many" : ""}</span></div>
+        <div class="cre-wards">${AFFLICTIONS.map(a => `<span class="cre-ward${+np.res?.[a] ? " on" : ""}" style="--hue:${AFFLICTION_COLOUR[a] || "var(--accent)"}">${withTip(a, R.aff?.[a] || "", "cre-ward-name")}${stepper(`${gp}.np.res.${a}`, 0, c.resMax, v => String(v), a + " Resist tokens")}${+np.res?.[a] ? pips(`${gp}.np.used.${a}`, +np.res[a], a + " tokens spent") : ""}</span>`).join("")}</div>`}
         <div class="hint">It never rolls. Tell it what to do; the Oracle says how it goes, using what its Features allow.</div></div>`;
     };
     const broken = !!+g.broken || g.broken === true;
@@ -5903,11 +5911,11 @@ function gadgetBuilder(move) {
         ${g.form === "Other" ? field("Your Form", textBox(`${gp}.formOwn`, 'placeholder="A mechanical tail, a hat, a lute…"')) : ""}
         ${field("Reach", sel(`${gp}.reach`, GAD_REACH.map(([r, n]) => [r, `${r} · ${n} choice${n > 1 ? "s" : ""} each`]), "Reach", c.baseReach), "**Reach** is how far it works, and how much each Feature does.\n✦ **Self** (it only affects you or whoever wears or rides it) or **Touch**: 3 choices per Feature.\n✦ **Step**: 2 choices.\n✦ **Room**: 1 choice.\nLong Reach pushes it one step farther and keeps its choices.")}
         ${c.weapon ? field("Grade", sel(`${gp}.grade`, SW_GRADES.map(([n, b]) => [n, b ? `${n} (+${b} ᴅᴍɢ)` : n]), "Grade", c.grade), "It starts Common. Raise its Grade like any weapon: pay the upgrade cost (Rules → Weapons → Weapon Grades) or Craft & Repair it.") : ""}
-        ${c.weapon ? field("ᴅᴍɢ type", sel(`${gp}.type`, ["Physical", "Magical", "Direct"], "ᴅᴍɢ type", c.dtype)) : ""}
+        ${c.weapon ? field("ᴅᴍɢ type", sel(`${gp}.type`, gadE2() ? gadTypes() : ["Physical", "Magical", "Direct"], "ᴅᴍɢ type", c.dtype)) : ""}
       </div>
       ${form ? `<div class="hint">${escapeHtml(form.text)}</div>` : ""}
       ${field("What it looks like", textBox(`${gp}.look`, 'placeholder="A brass gauntlet with a coiled grapple line…"'))}
-      <div class="label gad-fh">Features <span class="hint">${filled} of ${c.nF} (your Tier + 1) · each gives <b>${c.nC}</b> choice${c.nC > 1 ? "s" : ""} at ${escapeHtml(c.baseReach)} · hover a Feature or a choice for its rules</span></div>
+      <div class="label gad-fh">Features <span class="hint">${filled} of ${c.nF} ${gadE2() ? "(2, +1 at Levels 3, 6 and 9)" : "(your Tier + 1)"} · each gives <b>${c.nC}</b> choice${c.nC > 1 ? "s" : ""} at ${escapeHtml(c.baseReach)} · hover a Feature or a choice for its rules</span></div>
       <div class="gad-feats">${Array.from({ length: c.nF }, (_, j) => slot(j)).join("")}</div>
       ${c.lines.length ? `<div class="sw-out">${c.lines.map(l => formatRules(l).replace(/^<p>|<\/p>$/g, "")).join("<br>")}</div>` : ""}
       ${g.form || filled ? `<div class="hint"><b>Inventory:</b> ${formatRules(c.place).replace(/^<p>|<\/p>$/g, "")}</div>` : ""}
@@ -5922,7 +5930,7 @@ function gadgetBuilder(move) {
   };
   const n = gadCount(s, cfg);
   return `<div class="gad-wrap stack">
-    <div class="hint">You carry <b>${+cfg.count || 3} Gadgets</b>. Each holds <b>${tier + 1} Features</b> at Tier ${tier}. A carried Gadget always takes <b>1 slot</b>, and your <b>Gadget Belt</b> holds them.</div>
+    <div class="hint">You carry <b>${+cfg.count || 3} Gadgets</b>. Each holds <b>${tier + 1} Features</b> ${gadE2() ? `at Level ${e2Lv()}` : `at Tier ${tier}`}. A carried Gadget always takes <b>1 slot</b>, and your <b>Gadget Belt</b> holds them.</div>
     ${Array.from({ length: n }, (_, i) => card(i)).join("")}
     <button class="add-btn" data-action="gad-more" data-tip="Only if a Move, Path or the Oracle gives you another Gadget.">＋ Add another Gadget</button></div>`;
 }
@@ -5930,7 +5938,7 @@ function gadgetBuilder(move) {
 function gadAddToInventory(gi, quiet = false) {
   const s = sheet(); const g = getField(`move.gad.${gi}`); if (!g) return;
   const move = charClass().move; if (!move?.gadgets) return;
-  const c = gadCalc(g, move.gadget || {}, +s.move?.tier || 1);
+  const c = gadCalc(g, move.gadget || {}, gadTier(s));
   let p = g.uid ? s.inv.find(x => x.uid === g.uid) : null;
   // Too big to carry: it leaves the Inventory.
   if (c.where === "none") { if (p) { s.inv.splice(s.inv.indexOf(p), 1); delete g.uid; } return; }
@@ -5943,7 +5951,7 @@ function gadAddToInventory(gi, quiet = false) {
   const armorKind = c.ward > 1 ? "Medium" : "Featherweight";
   const GAD_DT = { Physical: "Phys", Magical: "Mag", Direct: "Direct" }, gReach = c.reach === "Self" ? "Touch" : c.reach;
   const custom = c.kind === "Weapon"
-    ? { ...base, type: "Weapon", role: "Either", dmg: `${c.dmg} ${GAD_DT[c.dtype]}`, range: `${c.mode} ${gReach}`, stat: s.keyStat || "", tier: c.grade, brief: `Gadget\n${c.dmg} ${GAD_DT[c.dtype]} · ${c.mode} ${gReach} · Key Stat` }
+    ? { ...base, type: "Weapon", role: "Either", dmg: `${c.dmg} ${GAD_DT[c.dtype] || c.dtype}`, range: `${c.mode} ${gReach}`, stat: s.keyStat || "", tier: c.grade, brief: `Gadget\n${c.dmg} ${GAD_DT[c.dtype] || c.dtype} · ${c.mode} ${gReach} · Key Stat` }
     : c.kind === "Armor" ? { ...base, type: "Armor", armorKind, cat: armorKind, brief: `Gadget\n${armorKind} Armor` }
     : { ...base, type: "Item", cat: "Gadget", brief: `Gadget\n${formName || "Contraption"} · ${c.reach}` };
   if (p) {

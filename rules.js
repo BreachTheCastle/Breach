@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797578246859,
-  "version": "v2.20",
-  "vname": "Foes & Fights"
+  "stamp": 1797579778669,
+  "version": "v2.24",
+  "vname": "Spare Parts"
  },
  "ref": {
   "notes": {
@@ -1956,7 +1956,7 @@ window.BH_RULES = {
     "title": "The Artist",
     "blurb": "An artist through and through, with ambitions far beyond merely pleasing an audience.",
     "namesHint": "e.g. Artemisia, Astrafel, Baldric, Casault, Harmenszoon, Keeva, Lodovico, Merida, Sai, Velasco",
-    "hopeFeature": "**Showstopper:** Spend 4 Advantage to immediately **Perform Your Art** again for the same audience.",
+    "hopeFeature": "**Showstopper:** at Level 3, once per Session, *Perform Your Art* again right away for the same audience, and they can benefit a second time.",
     "casting": "Cannot Cast",
     "vig": 0,
     "hpBase": 8,
@@ -1975,11 +1975,11 @@ window.BH_RULES = {
        "label": "Artistic Skill",
        "md": "",
        "ctl": "write",
-       "tip": "Artistic Skill\nWrite the art you perform, like cooking, music, poetry, painting, or dance. It also counts as a Trait: spend 2 Advantage before you roll to add its bonus when it applies."
+       "tip": "Artistic Skill\nWrite the art you perform, like cooking, music, poetry, painting, or dance. It counts as a Trait."
       },
       {
        "t": "text",
-       "md": "*You express yourself through your art and move those who witness it.*\nWhen you perform your art for an audience, roll **Perform Your Art+Key**.\n✷ On a Success, choose {T+1} options (1 + your Tier).\n✷ On a Success with Threat, choose {HALF} (half that, rounded down).\n✷ On a Failure, the performance falls flat: choose 1 option, and mark 1 Condition (Ashamed or Exhausted).\n✦ **No repeats:** pick each option only once per performance. You can spend a choice to **Enhance** an option you already picked instead, as many times as you like.\n✦ **Once per Scene:** each #Being benefits from your art only once per Scene.\n✦ **It's a Trait:** your **Artistic Skill** is also a Trait."
+       "md": "*You express yourself through your art and move those who witness it.*\nWhen you perform your art for an audience, roll your **Key Stat**, adding your **Artistic Skill** if it applies.\n✷ **Success:** choose **2** options (3 from Level 5, 4 from Level 9).\n✷ **Success with Threat:** choose your options, then 1 cost: the performance drains you (take Exhausted), someone in the audience takes it the wrong way (the Oracle says who), or choose 1 fewer option.\n✷ **Failure:** the performance falls flat. The Oracle makes a Move, and you mark 1 Experience.\n✦ **No repeats:** pick each option only once per performance. You can spend a choice to **Enhance** an option you already picked instead, as many times as you like.\n✦ **Once per Scene:** each #Being benefits from your art only once per Scene."
       },
       {
        "t": "h",
@@ -2006,13 +2006,13 @@ window.BH_RULES = {
       {
        "t": "row",
        "label": "Soothe",
-       "md": "Every #Player in your audience restores 3 HP and clears 1 Condition.\n***Enhanced:*** 2 more HP and 1 more Conditions.",
+       "md": "Every #Player in your audience regains 2 HP and clears 1 Condition.\n***Enhanced:*** 1 more HP and 1 more Condition.",
        "ctl": null
       },
       {
        "t": "row",
        "label": "Uplift",
-       "md": "Every #Player in your audience adds 1 Boost die to spend on a Move before they next Make Camp.\n***Enhanced:*** they gain 1 more 1 Boost die.",
+       "md": "Every #Player in your audience gains 1 {boost} die to add to a Move before they next *Make Camp*.\n***Enhanced:*** 1 more {boost} die.",
        "ctl": null
       },
       {
@@ -6131,7 +6131,7 @@ window.BH_RULES = {
     "title": "The Gadgeteer",
     "blurb": "An inventor who never leaves home without a belt full of contraptions, each built for the job at hand.",
     "namesHint": "e.g. Brass, Cog, Edda, Fenwick, Ilse, Nix, Orrin, Pip, Sprocket, Tamsin, Wren",
-    "hopeFeature": "**Overclock:** Spend 4 Advantage to add any Feature to a Gadget, or use a Broken one, until the Scene ends.",
+    "hopeFeature": "**Overclock:** at Level 3, once per Scene, add any Feature to a Gadget, or use a Broken one, until the Scene ends.",
     "casting": "Cannot Cast",
     "vig": 1,
     "hpBase": 8,
@@ -6143,7 +6143,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You carry **3 Gadgets**. Build them on the **Class Options** tab, under **Gadgets**. You start with a free **Gadget Belt** to hold them (it holds 4, so there's room for 1 more Gadget or a Tool), and a carried Gadget always takes **1 slot**. Each Gadget has:\n✦ **Form:** what it is: a glove, goggles, boots, a golem... or one you invent.\n✦ **Reach:** Self, #Touch, #Step, or #Room. The closer it works, the more it can do: each Feature gives **3 choices** at Self or #Touch, **2** at #Step, and **1** at #Room.\n✦ **Features:** what it does. ***Each Gadget holds {T+1} Features*** (your Tier + 1), so every Gadget gains one when your Tier rises. Put any Feature on any Gadget, and take the same one again for more choices.\n\nA Gadget can only do what its Form and Features reasonably allow. When a Move is done through a Gadget, or a Gadget meaningfully helps, you can use your **Key Stat** for it.\n\n**Broken:** push a Gadget past its limits (roll a Failure with it, pull off something incredible, or expose it to real danger) and the Oracle can **Break** it. Tick Broken on it: it can't be used until it's repaired. When you **Make Camp**, repair every Broken Gadget."
+       "md": "You carry **3 Gadgets**. Build them on the **Class Options** tab, under **Gadgets**. You start with a free **Gadget Belt** to hold them (it holds 4, so there's room for 1 more Gadget or a Tool), and a carried Gadget always takes **1 slot**. Each Gadget has:\n✦ **Form:** what it is: a glove, goggles, boots, a golem... or one you invent.\n✦ **Reach:** Self, #Touch, #Step, or #Room. The closer it works, the more it can do: each Feature gives **3 choices** at Self or #Touch, **2** at #Step, and **1** at #Room.\n✦ **Features:** what it does. ***Each Gadget holds 2 Features*** at Level 1, and every Gadget gains one more at Levels 3, 6 and 9. Put any Feature on any Gadget, and take the same one again for more choices.\n\nA Gadget can only do what its Form and Features reasonably allow. When a Move is done through a Gadget, or a Gadget meaningfully helps, you can use your **Key Stat** for it.\n\n**Broken:** push a Gadget past its limits (roll a Failure with it, pull off something incredible, or expose it to real danger) and the Oracle can **Break** it. Tick Broken on it: it can't be used until it's repaired. When you **Make Camp**, repair every Broken Gadget."
       },
       {
        "t": "row",
@@ -6247,17 +6247,15 @@ window.BH_RULES = {
        "Wrest"
       ],
       "wardTags": [
-       "Block (X)",
-       "Brace (Type)",
-       "Camouflage (Environments; X)",
-       "Climber (X)",
-       "Insulated (Environments; X)",
-       "Lighter (X)",
-       "Quiet (X)",
-       "Soak (Afflictions; X)",
+       "Block (X Type)",
        "Sturdy (X)",
-       "Toughness (+X Type)",
-       "Ward (Afflictions; X)",
+       "Ward (Hazards)",
+       "Shrug (Hazards)",
+       "Insulated (Environments)",
+       "Camouflage (Environments)",
+       "Climber",
+       "Quiet",
+       "Lighter (X)",
        "Weatherproof",
        "Resilient"
       ],
@@ -6270,12 +6268,12 @@ window.BH_RULES = {
        {
         "name": "Element",
         "kind": "aff",
-        "hint": "Each choice: an Affliction it carries, as #Infused (Affliction; 2). Pick the same Affliction again for +2."
+        "hint": "Each choice is a damage type its ᴅᴍɢ or effect can be. Pick the same type twice: a hit also gives Suffering (that type)."
        },
        {
         "name": "Warding",
         "kind": "ward",
-        "hint": "Each choice is an armor #tag, or Resilient to one source of harm."
+        "hint": "Each choice is an armor #tag."
        },
        {
         "name": "Mobility",
@@ -6351,7 +6349,7 @@ window.BH_RULES = {
        {
         "name": "Self-Driven",
         "kind": "none",
-        "hint": "No choices. It acts on its own as a #Companion #Construct #Nonplayer, with its own Want and Resist tokens."
+        "hint": "No choices. It acts on its own as a #Companion #Construct #Nonplayer, with its own Want and Resists."
        },
        {
         "name": "Sentient",
@@ -6400,24 +6398,24 @@ window.BH_RULES = {
       "blocks": [
        {
         "t": "text",
-        "md": "Build your Gadgets here. Each Gadget holds **Features equal to your Tier + 1**. How many choices each Feature gives depends on the Gadget's **Reach**: the closer it works, the more it does.\n✦ **Self** (it only affects you, or whoever wears or rides it: a suit, boots, goggles) or **#Touch**: **3 choices** per Feature.\n✦ **#Step**: **2 choices** per Feature.\n✦ **#Room**: **1 choice** per Feature.\nTake a Feature again on the same Gadget for more choices. **Long Reach** pushes it one step farther without losing choices."
+        "md": "Build your Gadgets here. Each Gadget holds **2 Features** at Level 1, and one more at Levels 3, 6 and 9. How many choices each Feature gives depends on the Gadget's **Reach**: the closer it works, the more it does.\n✦ **Self** (it only affects you, or whoever wears or rides it: a suit, boots, goggles) or **#Touch**: **3 choices** per Feature.\n✦ **#Step**: **2 choices** per Feature.\n✦ **#Room**: **1 choice** per Feature.\nTake a Feature again on the same Gadget for more choices. **Long Reach** pushes it one step farther without losing choices."
        },
        {
         "t": "row",
         "label": "Weapon",
-        "md": "It's a weapon for your Primary or Secondary slot: **1 ᴅᴍɢ**, Physical, Magical or Direct (choose when you build it), Melee at Self, #Touch or #Step and Ranged at #Room or farther. It uses your Key Stat. Each choice is 1 weapon #tag from the list below; taking a numbered tag again raises it by 1. It starts **Common**. Like any weapon, you can raise its Grade by paying the upgrade cost (see Rules → Weapons → Weapon Grades), or with Craft & Repair.",
+        "md": "It's a weapon for your Primary or Secondary slot: **1 ᴅᴍɢ** (+1 per Grade above Common) of one damage type you choose when you build it, like Crushing, Piercing or Shock. Melee at Self, #Touch or #Step and Ranged at #Room or farther. It uses your Key Stat. Each choice is 1 weapon #tag from the list below; taking a numbered tag again raises it by 1. It starts **Common**. Like any weapon, you can raise its Grade by paying the upgrade cost (see Rules → Weapons → Weapon Grades), or with Craft & Repair.",
         "ctl": null
        },
        {
         "t": "row",
         "label": "Element",
-        "md": "Its attacks or effects carry an Affliction. Each choice is 1 Affliction ([[Suffering]] (acid), [[Suffering]] (bleeding), [[Suffering]] (burning), [[Suffering]] (freezing), [[Suffering]] (a curse), **[[Afraid]]**, [[Suffering]] (shock), [[Suffering]] (poison), or [[Suffering]] (withering)): it gains **#Infused (that Affliction; 2)**, so every hit also inflicts 2 stacks. Pick the same Affliction again for +2.",
+        "md": "Its attacks or effects carry an element. Each choice is 1 damage type (Fire, Frost, Shock, Acid, Venom, Bleed, Psychic, Dread, Radiant, Wither or Force): its ᴅᴍɢ or effect can be that type, your choice each time. Pick the same type twice and a hit of that type also makes the target take **Suffering** (that type).",
         "ctl": null
        },
        {
         "t": "row",
         "label": "Warding",
-        "md": "It protects whoever wears or holds it. Each choice is 1 armor #tag from the list below, or Resilient to one source of harm (fire, falling, poison...). A worn Gadget with Warding can be your Armor: it counts as Featherweight Armor, or Medium Armor if it has Warding twice, plus its tags. If it is Bigger Build, its Warding covers everyone it carries. On a Self-Driven Gadget, each Warding also gives it 2 more Resist tokens.",
+        "md": "It protects whoever wears or holds it. Each choice is 1 armor #tag from the list below. A worn Gadget with Warding can be your Armor: it counts as Featherweight Armor, or Medium Armor if it has Warding twice, plus its tags. If it is Bigger Build, its Warding covers everyone it carries. On a Self-Driven Gadget, each Warding also lets it resist 1 more damage type.",
         "ctl": null
        },
        {
@@ -6453,7 +6451,7 @@ window.BH_RULES = {
        {
         "t": "row",
         "label": "Self-Driven",
-        "md": "No choices. It moves and acts on its own when you command it, so you don't need to hold it. It's a #Companion #Construct #Nonplayer: it never rolls, and the Oracle says how well it does.\n✦ **Want:** carry out your command (or its own, if Sentient).\n\n✦ **HP:** none. If it would be hurt, the Oracle Breaks it instead.\n✦ **Resist tokens:** split 2 among Afflictions (+2 for each Warding Feature on it). They come back when the Scene ends.\n✦ **#Tags:** #Companion #Construct #Nonplayer, plus any that fit its Form (#Mount if it's Large and carries you).",
+        "md": "No choices. It moves and acts on its own when you command it, so you don't need to hold it. It's a #Companion #Construct #Nonplayer: it never rolls, and the Oracle says how well it does.\n✦ **Want:** carry out your command (or its own, if Sentient).\n\n✦ **HP:** none. If it would be hurt, the Oracle Breaks it instead.\n✦ **Resists:** 1 damage type, +1 for each Warding Feature on it. Hits of those types are upgraded once against it.\n✦ **#Tags:** #Companion #Construct #Nonplayer, plus any that fit its Form (#Mount if it's Large and carries you).",
         "ctl": null
        },
        {
@@ -6478,7 +6476,7 @@ window.BH_RULES = {
         "t": "row",
         "label": "In your Inventory",
         "ctl": null,
-        "md": "Every carried Gadget takes **1 slot**, whatever its Form. Press **Add to Inventory** on a Gadget and it goes where it belongs:\n✦ **With Weapon:** a weapon for your Primary or Secondary hand (a Glove or Boots one is #Worn instead).\n✦ **With Warding, and worn** (Suit, Belt, Goggles, Glove, Boots): your Armor, in a Body slot.\n✦ **Anything else:** held in your Hands, or worn (Glove and Boots in a Worn slot; Suit, Belt and Goggles in a Body slot).\n✦ Any Gadget can also be stowed in a carrier. Your **Gadget Belt** holds 4 Gadgets or Tools, and anything in it comes out free.\n✦ **Person-sized** (Bigger Build once, except a Suit) or **Large** (Bigger Build twice): too big to carry, so it takes no slot. It stays beside you.\n✦ **Self-Driven:** a #Companion #Construct #Nonplayer with its own Want and Resist tokens (tracked on its Gadget card). A small one can still be stowed when it isn't working."
+        "md": "Every carried Gadget takes **1 slot**, whatever its Form. Press **Add to Inventory** on a Gadget and it goes where it belongs:\n✦ **With Weapon:** a weapon for your Primary or Secondary hand (a Glove or Boots one is #Worn instead).\n✦ **With Warding, and worn** (Suit, Belt, Goggles, Glove, Boots): your Armor, in a Body slot.\n✦ **Anything else:** held in your Hands, or worn (Glove and Boots in a Worn slot; Suit, Belt and Goggles in a Body slot).\n✦ Any Gadget can also be stowed in a carrier. Your **Gadget Belt** holds 4 Gadgets or Tools, and anything in it comes out free.\n✦ **Person-sized** (Bigger Build once, except a Suit) or **Large** (Bigger Build twice): too big to carry, so it takes no slot. It stays beside you.\n✦ **Self-Driven:** a #Companion #Construct #Nonplayer with its own Want and Resists (written on its Gadget card). A small one can still be stowed when it isn't working."
        },
        {
         "t": "row",
@@ -6495,7 +6493,7 @@ window.BH_RULES = {
        {
         "t": "row",
         "label": "Warding #tags",
-        "md": "#Block (1), #Brace (Type), #Camouflage (Environments; 1), #Climber (1), #Insulated (Environments; 1), #Lighter (1), #Quiet (1), #Soak (Afflictions; 1), #Sturdy (1), #Block (1 Physical or Magical), #Ward (Afflictions; 1), #Weatherproof, #Resilient (to one source of harm).\nEvery tag works as written in the Rules.",
+        "md": "#Block (1 Type), #Sturdy (1), #Ward (Hazards), #Shrug (Hazards), #Insulated (Environments), #Camouflage (Environments), #Climber, #Quiet, #Lighter (1), #Weatherproof, #Resilient.\nEvery tag works as written in the Rules.",
         "ctl": null
        }
       ],
@@ -10888,7 +10886,7 @@ window.BH_RULES = {
     "title": "The Savant",
     "blurb": "A specialist for every job. Whatever the problem, the Savant knows a trick for it.",
     "namesHint": "e.g. Aldin, Cowl, Dominic, Eirene, Grimalkin, Kiera, Marlow, Merinier, Red, Riley, Senya, Yalt",
-    "hopeFeature": "**Jack of All Trades:** Spend 4 Advantage. Until the Scene ends, every Move you make counts as having one more Cunning Skill applied to it, even Moves your Skills don't normally help with (still no more than 2d8+2).",
+    "hopeFeature": "**Called It:** at Level 3, once per Scene, when a Cunning Skill applies, upgrade 1 more die.",
     "casting": "Cannot Cast",
     "vig": 0,
     "hpBase": 8,
@@ -10903,12 +10901,24 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "Your **Cunning Skills** are short phrases for what you're especially good at, like \"find or disable traps\" or \"read people and social dynamics\". A Skill applies when it clearly helps you **Break Away**, **Face the Odds**, **Pull Strings**, **Recall Lore**, **Sense Motive**, **Sneak Past**, or **Unearth Secrets** (the Oracle has the final say).\n✷ One Skill applies: roll **1d8+1d6** instead of 2d6.\n✷ Two apply: roll **2d8** instead.\nYou start with **3** Cunning Skills. Each time your Tier rises, gain **2** more. Each Cunning Skill also counts as a **Trait**."
+       "md": "Your **Cunning Skills** are short phrases for what you're especially good at, like \"find or disable traps\" or \"read people and social dynamics\". A Skill applies when it clearly helps you *Break Away*, *Face the Odds*, *Pull Strings*, *Recall Lore*, *Sense Motive*, *Sneak Past* or *Unearth Secrets* (the Oracle has the final say).\n✷ **One Skill applies:** upgrade 1 die in your pool.\n✷ **Two apply:** upgrade 2 dice.\n\nYou start with **3** Cunning Skills and gain **2** more at Levels 3, 5, 7 and 9."
       },
       {
        "t": "h",
        "md": "Cunning Skills",
        "tip": "Cunning Skills\nWrite each one as a short phrase for something you're especially good at. Make up your own with the Oracle, or take any of these:\n\n✦ notice hidden details\n✦ find or disable traps\n✦ spot danger\n✦ navigate and hide in urban environments\n✦ navigate and hide in natural terrain\n✦ enter or leave unnoticed\n✦ climb or leap\n✦ maneuver through confined or precarious spaces\n✦ find or create advantageous positions\n✦ bypass obstacles and defenses\n✦ gain access to secured places or objects\n✦ acquire or conceal items\n✦ deceive or manipulate others\n✦ read people and social dynamics\n✦ blend in\n✦ assume false identities\n✦ detect or evade surveillance\n✦ create or exploit a distraction\n✦ lose or evade pursuers\n✦ create or escape restraints\n✦ track or ambush a target\n✦ identify or exploit weaknesses\n✦ outmaneuver or outsmart an opponent\n✦ create or appraise convincing items\n✦ manipulate or decipher communications\n✦ uncover secrets\n✦ inspect evidence\n✦ reconstruct events\n✦ connect or follow clues\n✦ recognize physiological weaknesses\n✦ diagnose unusual ailments\n✦ perform delicate procedures"
+      },
+      {
+       "t": "row",
+       "label": "",
+       "md": "",
+       "ctl": "write"
+      },
+      {
+       "t": "row",
+       "label": "",
+       "md": "",
+       "ctl": "write"
       },
       {
        "t": "row",
@@ -12467,7 +12477,7 @@ window.BH_RULES = {
     "title": "The Weaver",
     "blurb": "A lifetime of study & dedication in exchange for mastering reality.",
     "namesHint": "e.g. Ba'al, Cadeus, Harjaz, Hawk, Ioulos, Lenna, Paride, Niblung, Salah, Tassan, Temujin",
-    "hopeFeature": "**Mental Reserves:** Spend **4 Advantage** to instantly Prepare a School of Magic, up to your normal limit (swap one out if you're full).",
+    "hopeFeature": "**Mental Reserves:** at Level 3, once per Scene, Prepare a School right away, swapping one out if you're full.",
     "casting": "",
     "vig": -1,
     "hpBase": 6,
@@ -12476,19 +12486,19 @@ window.BH_RULES = {
     "move": {
      "name": "Weave the Arcane",
      "notes": [
-      "Tick a School to Prepare it. You can have 1 + your Tier Prepared (2 at Tier 1, all 8 at Tier 7). Each School lists its substance, then its verbs: combine a verb and a substance from your Prepared Schools to make a Spell.",
+      "Tick a School to Prepare it: 2 at Level 1, plus 1 at Levels 3, 5, 7 and 9. Each School lists its substance, then its verbs: combine a verb and a substance from your Prepared Schools to make a Spell.",
       "Focus Benefit\nEvery Spell you cast through your arcane focus, whatever form it takes, gets the benefit you pick in the box to the right. Choose 1; you can change it when you Make Camp."
      ],
      "tierMax": 6,
      "blocks": [
       {
        "t": "text",
-       "md": "You've studied the eight **Schools** below. ***Prepare*** 1 + your Tier of them, and change them when you finish **Making Camp**. **Cast a Spell+Key** by combining a ***verb*** and a ***substance*** from your Prepared Schools (even mixing them), with your ***arcane focus*** in hand. You also have a ***Focus Benefit*** (below) on every Spell you cast through your focus; change it when you **Make Camp**."
+       "md": "You've studied the eight **Schools** below. ***Prepare*** 2 of them at Level 1, and 1 more at Levels 3, 5, 7 and 9. Change them when you finish *Making Camp*. *Cast a Spell* with your **Key Stat** by combining a ***verb*** and a ***substance*** from your Prepared Schools (even mixing them), with your ***arcane focus*** in hand. You're a **Fullcaster**: your **Casting Limit** is 2, raised only by a bonus you earn in play. You also have a ***Focus Benefit*** (below) on every Spell you cast through your focus; change it when you *Make Camp*."
       },
       {
        "t": "h",
        "md": "Schools of Magic",
-       "tip": "Tick a School to Prepare it. You can have 1 + your Tier Prepared (2 at Tier 1, all 8 at Tier 7). Each School lists its substance, then its verbs: combine a verb and a substance from your Prepared Schools to make a Spell."
+       "tip": "Tick a School to Prepare it: 2 at Level 1, plus 1 at Levels 3, 5, 7 and 9. Each School lists its substance, then its verbs: combine a verb and a substance from your Prepared Schools to make a Spell."
       },
       {
        "t": "row",
@@ -22392,7 +22402,7 @@ window.BH_RULES = {
       "level": 3,
       "text": "Once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene."
      },
-     "page": "*An expert in arms. Sharpen your weapons with precision.*\n\n- **Key Stat:** Brawn.\n- **Suggested Stats:** Brawn 3, Agility 2, Willpower 2, Cunning 2, Intellect 1, Presence 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Swordplay, Axes and Hammers, Spears, Archery, Brawling, Shields, Soldiering, Tactics, Intimidation.\n- **Suggested Traits:** Stubborn, Loyal, Hot-headed, Grim, Proud, Steady.\n- **HP:** 10, the Warrior's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse. A light weapon is ᴅᴍɢ 1, most are ᴅᴍɢ 2 and a heavy one is ᴅᴍɢ 3, every Crit rating is 3, and your armor works by its tags.\n\n### Core Move: Fighting Styles\n\n**Styles:** learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both. That's the whole core Move: no ranks to track, no tables of tags.\n\n| Style | Learned | Mastered |\n| --- | --- | --- |\n| **Archer** | Your ranged attacks add 1 {boost} die. | Spend 2 Advantage on a ranged hit to hit a second target within #Step of the first. |\n| **Brawler** | Your unarmed strikes deal ᴅᴍɢ 1, and 2 Advantage knocks the target Prone. | Your unarmed strikes deal ᴅᴍɢ 2. |\n| **Dualwielder** | With a weapon in each hand, upgrade 1 die on your melee attacks. | Spend 2 Advantage on a hit to strike a second foe within #Touch. |\n| **Duelist** | With a one-handed weapon and your other hand empty, a foe only hits you back on *Trade Blows* when 2 Threat show, not 1. | Once per fight, when a warned melee attack would land on you, it misses and you make a free attack back. |\n| **Heavyhitter** | Ignore #Clumsy. With a #Two-Handed weapon, spend 2 Advantage on a hit to deal +1 ᴅᴍɢ. | That costs only 1 Advantage. |\n| **Thrower** | Any weapon you hold can be thrown up to #Room, and it comes back to your hand at the end of your turn. | Throw two weapons as one Action: one roll, and each deals its ᴅᴍɢ. |\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Weapon Mastery** | When you make a battle Move with a weapon you're trained in (one of your training words fits it), you can roll your Key Stat instead of the Stat the Move lists. |\n| **Armor Drill** | Once per fight, stop 1 ᴅᴍɢ with your armor without spending a Use. |\n| **Shield Bash** | With a shield, spend 2 Advantage on a melee hit to knock the foe Prone. |\n| **Battle Cry** | Once per fight, as a Maneuver, give every #Companion within #Room 1 {boost} die on their next attack. |\n| **Read the Fight** | At the start of a fight, ask the Oracle which foe is most dangerous. Your first attack on it adds 1 {boost} die. |\n| **Hard to Kill** | The first time each fight you'd take a Wound from a threshold, you don't. |\n| **Weapon Care** | When you Make Camp, restore 1 Use to a weapon or armor. |\n| **Quick Feet** | When you leave melee, the foe's warned attack doesn't follow you. |\n| **Stand Firm** | You can't be knocked Prone while you're on your feet and holding a weapon. |\n\n### Level 3: No Mercy\n\n**No Mercy:** once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Iron Wall** | Your Take Cover Maneuver also covers a #Companion within #Touch. |\n| **Cleave** | When a hit drops a foe, make a free attack on another foe within #Touch. |\n| **Single Combat** | Against a single foe, add 1 {boost} die to your attacks. |\n| **Grit Teeth** | Once per fight, regain 3 HP as a Maneuver. |\n| **Bodyguard** | When you Protect Another, every attack you take for them deals 1 less ᴅᴍɢ. |\n| **Weapon Focus** | Choose a weapon group. Your Attacks with it upgrade 1 extra die. |\n\n### Level 10: Capstone (choose 1)\n\n- **Unbroken:** the first time you'd Face Death each fight, you drop to 1 HP instead.\n- **Warlord:** each round, give every #Companion 1 {boost} die.\n\n### The Warrior from 1 to 10\n\n| Level | The Warrior gains |\n| --- | --- |\n| 1 | Fighting Styles (1 Style) |\n| 2 | A Feat |\n| 3 | No Mercy · learn or Master a Style |\n| 4 | A Feat |\n| 5 | Learn or Master a Style |\n| 6 | A Feat |\n| 7 | A Class Feature · learn or Master a Style |\n| 8 | A Feat |\n| 9 | Learn or Master a Style |\n| 10 | Learn or Master a Style · Unbroken or Warlord |\n| 11 and up | Nothing new from the class: 1 Advancement and 1 training rank |\n"
+     "page": "*An expert in arms. Sharpen your weapons with precision.*\n\n- **Key Stat:** Brawn.\n- **Suggested Stats:** Brawn 3, Agility 2, Willpower 2, Cunning 2, Intellect 1, Presence 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Swordplay, Axes and Hammers, Spears, Archery, Brawling, Shields, Soldiering, Tactics, Intimidation.\n- **Suggested Traits:** Stubborn, Loyal, Hot-headed, Grim, Proud, Steady.\n- **HP:** 10, the Warrior's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse. A light weapon is ᴅᴍɢ 1, most are ᴅᴍɢ 2 and a heavy one is ᴅᴍɢ 3, every Crit rating is 3, and your armor works by its tags.\n\n### Core Move: Fighting Styles\n\n**Styles:** learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both. That's the whole core Move: no ranks to track, no tables of tags.\n\n| Style | Learned | Mastered |\n| --- | --- | --- |\n| **Archer** | Your ranged attacks add 1 {boost} die. | Spend 2 Advantage on a ranged hit to hit a second target within #Step of the first. |\n| **Brawler** | Your unarmed strikes deal ᴅᴍɢ 1, and 2 Advantage knocks the target Prone. | Your unarmed strikes deal ᴅᴍɢ 2. |\n| **Dualwielder** | With a weapon in each hand, upgrade 1 die on your melee attacks. | Spend 2 Advantage on a hit to strike a second foe within #Touch. |\n| **Duelist** | With a one-handed weapon and your other hand empty, a foe only hits you back on *Trade Blows* when 2 Threat show, not 1. | Once per fight, when a warned melee attack would land on you, it misses and you make a free attack back. |\n| **Heavyhitter** | Ignore #Clumsy. With a #Two-Handed weapon, spend 2 Advantage on a hit to deal +1 ᴅᴍɢ. | That costs only 1 Advantage. |\n| **Thrower** | Any weapon you hold can be thrown up to #Room, and it comes back to your hand at the end of your turn. | Throw two weapons as one Action: one roll, and each deals its ᴅᴍɢ. |\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Weapon Mastery** | When you make a battle Move with a weapon you're trained in (one of your training words fits it), you can roll your Key Stat instead of the Stat the Move lists. |\n| **Armor Drill** | Once per fight, stop 1 ᴅᴍɢ with your armor without spending a Use. |\n| **Shield Bash** | With a shield, spend 2 Advantage on a melee hit to knock the foe Prone. |\n| **Battle Cry** | Once per fight, as a Maneuver, give every #Companion within #Room 1 {boost} die on their next attack. |\n| **Read the Fight** | At the start of a fight, ask the Oracle which foe is most dangerous. Your first attack on it adds 1 {boost} die. |\n| **Hard to Kill** | The first time each fight you'd take a Wound from a threshold, you don't. |\n| **Weapon Care** | When you Make Camp, restore 1 Use to a weapon or armor. |\n| **Quick Feet** | When you leave melee, the foe's warned attack doesn't follow you. |\n| **Stand Firm** | You can't be knocked Prone while you're on your feet and holding a weapon. |\n\n### Level 3: No Mercy\n\n**No Mercy:** once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Iron Wall** | Your Take Cover Maneuver also covers a #Companion within #Touch. |\n| **Cleave** | When a hit drops a foe, make a free attack on another foe within #Touch. |\n| **Single Combat** | Against a single foe, add 1 {boost} die to your attacks. |\n| **Grit Teeth** | Once per fight, regain 3 HP as a Maneuver. |\n| **Bodyguard** | When you Protect Another, every attack you take for them deals 1 less ᴅᴍɢ. |\n| **Weapon Focus** | Choose a weapon group. Your Attacks with it upgrade 1 extra die. |\n\n### Level 10: Capstone (choose 1)\n\n- **Unbroken:** the first time you'd Face Death each fight, you drop to 1 HP instead.\n- **Warlord:** each round, give every #Companion 1 {boost} die.\n\n### The Warrior from 1 to 10\n\n| Level | The Warrior gains |\n| --- | --- |\n| 1 | Fighting Styles (1 Style) |\n| 2 | A Feat |\n| 3 | No Mercy · learn or Master a Style |\n| 4 | A Feat |\n| 5 | Learn or Master a Style |\n| 6 | A Feat |\n| 7 | A Class Feature · learn or Master a Style |\n| 8 | A Feat |\n| 9 | Learn or Master a Style |\n| 10 | Learn or Master a Style · Unbroken or Warlord |\n| 11 and up | Nothing new from the class: 1 Advancement |\n"
     },
     "conduit": {
      "key": "Willpower",
@@ -22521,7 +22531,479 @@ window.BH_RULES = {
       ]
      },
      "keepStartingMove": true,
-     "page": "*Your magic comes from a Source, and you are a master at shaping it.*\n\n- **Key Stat:** Willpower. Living Power rolls your Key Stat. You're a Fullcaster: your Casting Limit is 2, plus any bonus you earn in play.\n- **Suggested Stats:** Willpower 3, Presence 2, Intellect 2, Agility 2, Brawn 1, Cunning 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Channeling, Spellshaping, Arcana, Dragon Lore (or your Source's lore), Sensing Magic, Rituals, Intimidation, Etiquette.\n- **Suggested Traits:** Proud, Restless, Curious, Reckless, Calm, Ambitious.\n- **HP:** 6, the Conduit's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse.\n\n### Core Move: Living Power\n\nYour magic comes from a **Source**, like a bloodline, an object, or a blessing. Wherever it came from, it lives in you now, and you've mastered it. When you invoke magic that fits your **Source** and follows your **Aspects**, you can *Cast a Spell* with your **Key Stat** and a casting training word. You're a **Fullcaster**: your **Casting Limit** is 2, raised only by a bonus you earn in play. Your body is your arcane focus: it can't be taken, removed, or dispelled without doing something to your body.\n\n- **Your Source:** where your magic came from: a bloodline, an object, a blessing or pact, a place or event.\n- **Aspects:** name 3 things your magic does, like fire, wings and terror for dragon blood. Any ability that fits an Aspect is something you can do with your power.\n- **How it shows:** how others can tell you're using it.\n- **Your Price:** when you *Cast a Spell* and get a Success with Threat left, your Price is one of the options you can choose. Pick one; you may swap it when you *Make Camp*.\n\n| Price | What it does |\n| --- | --- |\n| **Recoil** | The power tears through you on its way out: lose 1 HP. |\n| **Spent** | Your next *Cast a Spell* before the Scene ends adds 1 {setback} die. |\n| **Temptation** | The Oracle names something selfish your power wants. Do it before the Scene ends and clear 1 Condition, or refuse and take Torn. |\n| **Laid Bare** | Your magic gives away a secret about you or your Source. The Oracle says who learns it. |\n| **Untamed** | The magic also hits something you didn't aim at. The Oracle says what. |\n| **Numbed** | One of your senses goes dead until the Scene ends. The Oracle picks which. |\n| **Mutation** | Your Source marks your body until you *Make Camp*. The third time, the mark stays for good. |\n| **Flare-Up** | Until the Scene ends, your Spells deal +1 ᴅᴍɢ, but each also catches one extra target the Oracle picks. |\n| **Custom** | Write your own with the Oracle, costing about as much as these. |\n\n### Arcane Arts\n\n- **Minor Arts:** you know 2 at Level 1 and learn 2 more each Level. Apply up to 2 to a Spell of ᴍᴀɢ 1 or higher.\n- **Major Arts:** you learn one at Levels 5, 7, 9 and 10. A Major Art is both of your Arts on its Spell, and you take Conditions equal to half the Spell's ᴍᴀɢ (rounded down).\n\nEvery Art is listed on the Class Options tab, where you tick the ones you know.\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Source Sense** | You feel magic within #Room. Ask the Oracle what it is and where it came from. |\n| **Quickened** | Once per fight, *Cast a Spell* of ᴍᴀɢ 0 as a Maneuver instead of your Action. |\n| **Spell Shield** | Once per fight, as a Maneuver, ward a #Companion within #Room: the next hit on them this round deals 2 less ᴅᴍɢ. |\n| **Unbound Voice** | You can *Cast a Spell* while Pinned, gagged or bound. |\n| **Resonance** | When a #Companion within #Room casts a Spell, spend your Maneuver to give them 1 {boost} die. |\n| **Fourth Aspect** | Name a fourth Aspect for your Source. |\n| **Overchannel** | Once per fight, upgrade 1 die in your *Cast a Spell* pool. If that roll shows a {despair}, lose 2 HP as well. |\n| **Wellspring** | When you *Make Camp*, clear 1 more Condition than you would. |\n\n### Level 3: Raw Power\n\n**Raw Power:** once per Scene, a Spell you cast that deals ᴅᴍɢ deals +2 ᴅᴍɢ.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Deep Well** | Apply up to 3 Minor Arts to a Spell instead of 2. |\n| **Second Source** | Gain a second Source with 2 Aspects of its own, and a second Price. |\n| **Counterspell** | Once per Scene, when a #Being within #Field casts a Spell, *Cast a Spell* to unravel it, against Difficulty from its ᴍᴀɢ. It takes no Action. On a success, it does nothing. |\n| **Source Skin** | While you wear no armor, hits deal 1 less ᴅᴍɢ to you. |\n| **Borrowed Art** | Once per Scene, apply a Minor Art you don't know. |\n| **Kin to the Source** | Pick one kind of harm that fits your Source, like fire, cold or poison. It deals you no ᴅᴍɢ and can't make you Suffering. |\n\n### Level 10: Capstone (choose 1)\n\n- **Avatar:** Once per Session, become your Source until the Scene ends: your Casting Limit goes up by 1, and every *Cast a Spell* adds 1 {boost} die.\n- **Limitless:** Once per Session, *Cast a Spell* whose ᴍᴀɢ is above your Casting Limit as if it were equal to it.\n\n### The Conduit from 1 to 10\n\n| Level | The Conduit gains |\n| --- | --- |\n| 1 | Living Power (Source, Aspects, Price) · 2 Minor Arts |\n| 2 | A Feat · 2 Minor Arts |\n| 3 | Raw Power · 2 Minor Arts |\n| 4 | A Feat · 2 Minor Arts |\n| 5 | A Major Art · 2 Minor Arts |\n| 6 | A Feat · 2 Minor Arts |\n| 7 | A Class Feature · a Major Art · 2 Minor Arts |\n| 8 | A Feat · 2 Minor Arts |\n| 9 | A Major Art · 2 Minor Arts |\n| 10 | A Major Art · 2 Minor Arts · Avatar or Limitless |\n| 11 and up | Nothing new from the class: 1 Advancement and 1 training rank |\n"
+     "page": "*Your magic comes from a Source, and you are a master at shaping it.*\n\n- **Key Stat:** Willpower. Living Power rolls your Key Stat. You're a Fullcaster: your Casting Limit is 2, plus any bonus you earn in play.\n- **Suggested Stats:** Willpower 3, Presence 2, Intellect 2, Agility 2, Brawn 1, Cunning 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Channeling, Spellshaping, Arcana, Dragon Lore (or your Source's lore), Sensing Magic, Rituals, Intimidation, Etiquette.\n- **Suggested Traits:** Proud, Restless, Curious, Reckless, Calm, Ambitious.\n- **HP:** 6, the Conduit's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse.\n\n### Core Move: Living Power\n\nYour magic comes from a **Source**, like a bloodline, an object, or a blessing. Wherever it came from, it lives in you now, and you've mastered it. When you invoke magic that fits your **Source** and follows your **Aspects**, you can *Cast a Spell* with your **Key Stat** and a casting training word. You're a **Fullcaster**: your **Casting Limit** is 2, raised only by a bonus you earn in play. Your body is your arcane focus: it can't be taken, removed, or dispelled without doing something to your body.\n\n- **Your Source:** where your magic came from: a bloodline, an object, a blessing or pact, a place or event.\n- **Aspects:** name 3 things your magic does, like fire, wings and terror for dragon blood. Any ability that fits an Aspect is something you can do with your power.\n- **How it shows:** how others can tell you're using it.\n- **Your Price:** when you *Cast a Spell* and get a Success with Threat left, your Price is one of the options you can choose. Pick one; you may swap it when you *Make Camp*.\n\n| Price | What it does |\n| --- | --- |\n| **Recoil** | The power tears through you on its way out: lose 1 HP. |\n| **Spent** | Your next *Cast a Spell* before the Scene ends adds 1 {setback} die. |\n| **Temptation** | The Oracle names something selfish your power wants. Do it before the Scene ends and clear 1 Condition, or refuse and take Torn. |\n| **Laid Bare** | Your magic gives away a secret about you or your Source. The Oracle says who learns it. |\n| **Untamed** | The magic also hits something you didn't aim at. The Oracle says what. |\n| **Numbed** | One of your senses goes dead until the Scene ends. The Oracle picks which. |\n| **Mutation** | Your Source marks your body until you *Make Camp*. The third time, the mark stays for good. |\n| **Flare-Up** | Until the Scene ends, your Spells deal +1 ᴅᴍɢ, but each also catches one extra target the Oracle picks. |\n| **Custom** | Write your own with the Oracle, costing about as much as these. |\n\n### Arcane Arts\n\n- **Minor Arts:** you know 2 at Level 1 and learn 2 more each Level. Apply up to 2 to a Spell of ᴍᴀɢ 1 or higher.\n- **Major Arts:** you learn one at Levels 5, 7, 9 and 10. A Major Art is both of your Arts on its Spell, and you take Conditions equal to half the Spell's ᴍᴀɢ (rounded down).\n\nEvery Art is listed on the Class Options tab, where you tick the ones you know.\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Source Sense** | You feel magic within #Room. Ask the Oracle what it is and where it came from. |\n| **Quickened** | Once per fight, *Cast a Spell* of ᴍᴀɢ 0 as a Maneuver instead of your Action. |\n| **Spell Shield** | Once per fight, as a Maneuver, ward a #Companion within #Room: the next hit on them this round deals 2 less ᴅᴍɢ. |\n| **Unbound Voice** | You can *Cast a Spell* while Pinned, gagged or bound. |\n| **Resonance** | When a #Companion within #Room casts a Spell, spend your Maneuver to give them 1 {boost} die. |\n| **Fourth Aspect** | Name a fourth Aspect for your Source. |\n| **Overchannel** | Once per fight, upgrade 1 die in your *Cast a Spell* pool. If that roll shows a {despair}, lose 2 HP as well. |\n| **Wellspring** | When you *Make Camp*, clear 1 more Condition than you would. |\n\n### Level 3: Raw Power\n\n**Raw Power:** once per Scene, a Spell you cast that deals ᴅᴍɢ deals +2 ᴅᴍɢ.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Deep Well** | Apply up to 3 Minor Arts to a Spell instead of 2. |\n| **Second Source** | Gain a second Source with 2 Aspects of its own, and a second Price. |\n| **Counterspell** | Once per Scene, when a #Being within #Field casts a Spell, *Cast a Spell* to unravel it, against Difficulty from its ᴍᴀɢ. It takes no Action. On a success, it does nothing. |\n| **Source Skin** | While you wear no armor, hits deal 1 less ᴅᴍɢ to you. |\n| **Borrowed Art** | Once per Scene, apply a Minor Art you don't know. |\n| **Kin to the Source** | Pick one kind of harm that fits your Source, like fire, cold or poison. It deals you no ᴅᴍɢ and can't make you Suffering. |\n\n### Level 10: Capstone (choose 1)\n\n- **Avatar:** Once per Session, become your Source until the Scene ends: your Casting Limit goes up by 1, and every *Cast a Spell* adds 1 {boost} die.\n- **Limitless:** Once per Session, *Cast a Spell* whose ᴍᴀɢ is above your Casting Limit as if it were equal to it.\n\n### The Conduit from 1 to 10\n\n| Level | The Conduit gains |\n| --- | --- |\n| 1 | Living Power (Source, Aspects, Price) · 2 Minor Arts |\n| 2 | A Feat · 2 Minor Arts |\n| 3 | Raw Power · 2 Minor Arts |\n| 4 | A Feat · 2 Minor Arts |\n| 5 | A Major Art · 2 Minor Arts |\n| 6 | A Feat · 2 Minor Arts |\n| 7 | A Class Feature · a Major Art · 2 Minor Arts |\n| 8 | A Feat · 2 Minor Arts |\n| 9 | A Major Art · 2 Minor Arts |\n| 10 | A Major Art · 2 Minor Arts · Avatar or Limitless |\n| 11 and up | Nothing new from the class: 1 Advancement |\n"
+    },
+    "savant": {
+     "key": "Cunning",
+     "suggested": {
+      "Cunning": 3,
+      "Agility": 2,
+      "Intellect": 2,
+      "Presence": 2,
+      "Brawn": 1,
+      "Willpower": 1
+     },
+     "training": [
+      "Lockpicking",
+      "Stealth",
+      "Investigation",
+      "Deception",
+      "Streetwise",
+      "Climbing",
+      "Traps",
+      "Forgery"
+     ],
+     "levels": [
+      "Tricks of the Trade (3 Cunning Skills)",
+      "A Feat",
+      "Called It · 2 Cunning Skills",
+      "A Feat",
+      "2 Cunning Skills",
+      "A Feat",
+      "A Class Feature · 2 Cunning Skills",
+      "A Feat",
+      "2 Cunning Skills",
+      "Jack of All Trades or Master of One"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Light Fingers",
+       "text": "As a Maneuver, lift, plant or swap a small item on someone who's looking elsewhere, with no roll."
+      },
+      {
+       "name": "Read the Room",
+       "text": "When you enter a Scene, ask the Oracle one: who's in charge here, who's afraid, or what's out of place?"
+      },
+      {
+       "name": "Quick Exit",
+       "text": "Once per fight, *Break Away* as a Maneuver instead of your Action."
+      },
+      {
+       "name": "Tools of the Trade",
+       "text": "Your picks, kits and tools take no slots, and a normal search never finds them on you."
+      },
+      {
+       "name": "Exploit Weakness",
+       "text": "Your hits on a target that's Prone, Pinned or Afraid deal +1 ᴅᴍɢ."
+      },
+      {
+       "name": "Contacts Everywhere",
+       "text": "Once per Session, name someone you know in a place you've just reached. The Oracle says who they are and what they want."
+      },
+      {
+       "name": "New Tricks",
+       "text": "Gain 2 more Cunning Skills."
+      },
+      {
+       "name": "Steady Hands",
+       "text": "Exhausted and Encumbered don't add dice to a Move that a Cunning Skill applies to."
+      }
+     ],
+     "features": [
+      {
+       "name": "Mastermind",
+       "text": "Once per Scene, lay out a plan to your #Companions. Each of them adds 1 {boost} die to their first Move that follows it."
+      },
+      {
+       "name": "Ghost",
+       "text": "While you're Hidden, your first hit in a fight deals +2 ᴅᴍɢ, and you stay Hidden."
+      },
+      {
+       "name": "Silver Tongue",
+       "text": "When a Cunning Skill applies to *Pull Strings* or *Sense Motive*, upgrade 1 more die."
+      },
+      {
+       "name": "Always a Way Out",
+       "text": "Once per Session, get out of any restraint, cell or locked room with no roll. Tell the Oracle how."
+      },
+      {
+       "name": "Borrowed Skill",
+       "text": "Once per Scene, use a #Companion's training word as if it were yours at rank 1."
+      },
+      {
+       "name": "Uncanny Dodge",
+       "text": "Once per fight, when a hit lands on you, take half its ᴅᴍɢ (round down)."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Jack of All Trades",
+       "text": "Once per Session, until the Scene ends, every Move you make counts as having one more Cunning Skill applied, even Moves your Skills don't normally help with."
+      },
+      {
+       "name": "Master of One",
+       "text": "Pick one Cunning Skill. Once per Scene, when it applies and you fail, it's a Success with Threat instead."
+      }
+     ],
+     "signature": {
+      "name": "Called It",
+      "level": 3,
+      "text": "Once per Scene, when a Cunning Skill applies, upgrade 1 more die."
+     },
+     "keepStartingMove": true,
+     "page": "*A specialist for every job. Whatever the problem, the Savant knows a trick for it.*\n\n- **Key Stat:** Cunning.\n- **Suggested Stats:** Cunning 3, Agility 2, Intellect 2, Presence 2, Brawn 1, Willpower 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Lockpicking, Stealth, Investigation, Deception, Streetwise, Climbing, Traps, Forgery.\n- **Suggested Traits:** Curious, Careful, Restless, Sly, Patient, Nosy.\n- **HP:** 8, the Savant's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse.\n\n### Core Move: Tricks of the Trade\n\nYour **Cunning Skills** are short phrases for what you're especially good at, like \"find or disable traps\" or \"read people and social dynamics\". A Skill applies when it clearly helps you *Break Away*, *Face the Odds*, *Pull Strings*, *Recall Lore*, *Sense Motive*, *Sneak Past* or *Unearth Secrets* (the Oracle has the final say).\n- **One Skill applies:** upgrade 1 die in your pool.\n- **Two apply:** upgrade 2 dice.\n\nYou start with **3** Cunning Skills and gain **2** more at Levels 3, 5, 7 and 9.\n\nSome Cunning Skills to start from: notice hidden details, find or disable traps, read people and social dynamics, blend in, create or exploit a distraction, gain access to secured places or objects. Write your own with the Oracle; the full list is on the Tricks of the Trade box.\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Tricks of the Trade (3 Cunning Skills) |\n| 2 | A Feat |\n| 3 | Called It · 2 Cunning Skills |\n| 4 | A Feat |\n| 5 | 2 Cunning Skills |\n| 6 | A Feat |\n| 7 | A Class Feature · 2 Cunning Skills |\n| 8 | A Feat |\n| 9 | 2 Cunning Skills |\n| 10 | Jack of All Trades or Master of One |\n\n**Called It** (Level 3): once per Scene, when a Cunning Skill applies, upgrade 1 more die.\n\n### Feats (Levels 2, 4, 6 and 8)\n\n| Feat | What it does |\n| --- | --- |\n| **Light Fingers** | As a Maneuver, lift, plant or swap a small item on someone who's looking elsewhere, with no roll. |\n| **Read the Room** | When you enter a Scene, ask the Oracle one: who's in charge here, who's afraid, or what's out of place? |\n| **Quick Exit** | Once per fight, *Break Away* as a Maneuver instead of your Action. |\n| **Tools of the Trade** | Your picks, kits and tools take no slots, and a normal search never finds them on you. |\n| **Exploit Weakness** | Your hits on a target that's Prone, Pinned or Afraid deal +1 ᴅᴍɢ. |\n| **Contacts Everywhere** | Once per Session, name someone you know in a place you've just reached. The Oracle says who they are and what they want. |\n| **New Tricks** | Gain 2 more Cunning Skills. |\n| **Steady Hands** | Exhausted and Encumbered don't add dice to a Move that a Cunning Skill applies to. |\n\n### Class Features (Level 7, choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Mastermind** | Once per Scene, lay out a plan to your #Companions. Each of them adds 1 {boost} die to their first Move that follows it. |\n| **Ghost** | While you're Hidden, your first hit in a fight deals +2 ᴅᴍɢ, and you stay Hidden. |\n| **Silver Tongue** | When a Cunning Skill applies to *Pull Strings* or *Sense Motive*, upgrade 1 more die. |\n| **Always a Way Out** | Once per Session, get out of any restraint, cell or locked room with no roll. Tell the Oracle how. |\n| **Borrowed Skill** | Once per Scene, use a #Companion's training word as if it were yours at rank 1. |\n| **Uncanny Dodge** | Once per fight, when a hit lands on you, take half its ᴅᴍɢ (round down). |\n\n### Capstones (Level 10, choose 1)\n\n| Capstone | What it does |\n| --- | --- |\n| **Jack of All Trades** | Once per Session, until the Scene ends, every Move you make counts as having one more Cunning Skill applied, even Moves your Skills don't normally help with. |\n| **Master of One** | Pick one Cunning Skill. Once per Scene, when it applies and you fail, it's a Success with Threat instead. |\n"
+    },
+    "artist": {
+     "key": "Presence",
+     "suggested": {
+      "Presence": 3,
+      "Agility": 2,
+      "Cunning": 2,
+      "Willpower": 2,
+      "Brawn": 1,
+      "Intellect": 1
+     },
+     "training": [
+      "Music",
+      "Painting",
+      "Poetry",
+      "Dance",
+      "Cooking",
+      "Acting",
+      "Etiquette",
+      "Persuasion"
+     ],
+     "levels": [
+      "Perform Your Art (2 options)",
+      "A Feat",
+      "Showstopper",
+      "A Feat",
+      "Perform Your Art (3 options)",
+      "A Feat",
+      "A Class Feature",
+      "A Feat",
+      "Perform Your Art (4 options)",
+      "Magnum Opus or Legend of the Stage"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Captive Audience",
+       "text": "While you perform, #Nonplayers in your audience won't start a fight unless they're attacked or ordered to."
+      },
+      {
+       "name": "Second Art",
+       "text": "Name a second Artistic Skill. It counts as a Trait, and you can *Perform Your Art* with it."
+      },
+      {
+       "name": "Patron",
+       "text": "Someone wealthy admires your work. Once per Session, ask them for a favour, Coin or a way in; the Oracle says what they want back."
+      },
+      {
+       "name": "Battle Hymn",
+       "text": "Once per fight, *Perform Your Art* as your Action. Only #Players within #Room can be your audience."
+      },
+      {
+       "name": "Critic's Eye",
+       "text": "When you study a work of art, craft or performance, ask the Oracle one: who made it, what they meant, or what it hides."
+      },
+      {
+       "name": "Practiced",
+       "text": "Your *Perform Your Art* rolls add 1 {boost} die when you perform somewhere you've performed before."
+      },
+      {
+       "name": "Muse",
+       "text": "Once per Session, name a #Companion as your muse. Until the Session ends, they add 1 {boost} die to their first Move in each Scene where you've performed."
+      },
+      {
+       "name": "Thick Skin",
+       "text": "Ashamed doesn't add dice to your *Perform Your Art*."
+      }
+     ],
+     "features": [
+      {
+       "name": "Virtuoso",
+       "text": "Choose 1 more option on a Success."
+      },
+      {
+       "name": "Standing Ovation",
+       "text": "Your audience can include #Players within #Field, not only those watching up close."
+      },
+      {
+       "name": "Unforgettable",
+       "text": "A #Nonplayer who sees you perform remembers you kindly. Your *Pull Strings* against them adds 1 {boost} die until they have reason to change their mind."
+      },
+      {
+       "name": "Stagecraft",
+       "text": "After you perform, every #Player in your audience may take Hidden as you hold every eye in the room."
+      },
+      {
+       "name": "Masterwork",
+       "text": "Once per Session, make a work that lasts: a painting, a song, a dish. Anyone who sees, hears or tastes it gets the Affect option."
+      },
+      {
+       "name": "Encore",
+       "text": "Each #Being can benefit from your art twice per Scene, not once."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Magnum Opus",
+       "text": "Once per Session, perform your greatest work: choose every option, and Enhance each one once."
+      },
+      {
+       "name": "Legend of the Stage",
+       "text": "Your name is known everywhere. In any town, you can find a stage, a meal and a bed for free, and once per Scene, a #Nonplayer who knows your work does you a small favour."
+      }
+     ],
+     "signature": {
+      "name": "Showstopper",
+      "level": 3,
+      "text": "Once per Session, *Perform Your Art* again right away for the same audience, and they can benefit a second time."
+     },
+     "keepStartingMove": true,
+     "page": "*An artist through and through, with ambitions far beyond merely pleasing an audience.*\n\n- **Key Stat:** Presence.\n- **Suggested Stats:** Presence 3, Agility 2, Cunning 2, Willpower 2, Brawn 1, Intellect 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Music, Painting, Poetry, Dance, Cooking, Acting, Etiquette, Persuasion.\n- **Suggested Traits:** Passionate, Vain, Dreamy, Charming, Moody, Bold.\n- **HP:** 8, the Artist's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse.\n\n### Core Move: Perform Your Art\n\n*You express yourself through your art and move those who witness it.*\nWhen you perform your art for an audience, roll your **Key Stat**, adding your **Artistic Skill** if it applies.\n- **Success:** choose **2** options (3 from Level 5, 4 from Level 9).\n- **Success with Threat:** choose your options, then 1 cost: the performance drains you (take Exhausted), someone in the audience takes it the wrong way (the Oracle says who), or choose 1 fewer option.\n- **Failure:** the performance falls flat. The Oracle makes a Move, and you mark 1 Experience.\n- **No repeats:** pick each option only once per performance. You can spend a choice to **Enhance** an option you already picked instead, as many times as you like.\n- **Once per Scene:** each #Being benefits from your art only once per Scene.\n\nYour **Artistic Skill** is the art you perform, like cooking, music, poetry, painting or dance. It counts as a Trait. The options (Affect, Connect, Craft, Soothe, Uplift, Enthrall and Crescendo) are on the Perform Your Art box.\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Perform Your Art (2 options) |\n| 2 | A Feat |\n| 3 | Showstopper |\n| 4 | A Feat |\n| 5 | Perform Your Art (3 options) |\n| 6 | A Feat |\n| 7 | A Class Feature |\n| 8 | A Feat |\n| 9 | Perform Your Art (4 options) |\n| 10 | Magnum Opus or Legend of the Stage |\n\n**Showstopper** (Level 3): once per Session, *Perform Your Art* again right away for the same audience, and they can benefit a second time.\n\n### Feats (Levels 2, 4, 6 and 8)\n\n| Feat | What it does |\n| --- | --- |\n| **Captive Audience** | While you perform, #Nonplayers in your audience won't start a fight unless they're attacked or ordered to. |\n| **Second Art** | Name a second Artistic Skill. It counts as a Trait, and you can *Perform Your Art* with it. |\n| **Patron** | Someone wealthy admires your work. Once per Session, ask them for a favour, Coin or a way in; the Oracle says what they want back. |\n| **Battle Hymn** | Once per fight, *Perform Your Art* as your Action. Only #Players within #Room can be your audience. |\n| **Critic's Eye** | When you study a work of art, craft or performance, ask the Oracle one: who made it, what they meant, or what it hides. |\n| **Practiced** | Your *Perform Your Art* rolls add 1 {boost} die when you perform somewhere you've performed before. |\n| **Muse** | Once per Session, name a #Companion as your muse. Until the Session ends, they add 1 {boost} die to their first Move in each Scene where you've performed. |\n| **Thick Skin** | Ashamed doesn't add dice to your *Perform Your Art*. |\n\n### Class Features (Level 7, choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Virtuoso** | Choose 1 more option on a Success. |\n| **Standing Ovation** | Your audience can include #Players within #Field, not only those watching up close. |\n| **Unforgettable** | A #Nonplayer who sees you perform remembers you kindly. Your *Pull Strings* against them adds 1 {boost} die until they have reason to change their mind. |\n| **Stagecraft** | After you perform, every #Player in your audience may take Hidden as you hold every eye in the room. |\n| **Masterwork** | Once per Session, make a work that lasts: a painting, a song, a dish. Anyone who sees, hears or tastes it gets the Affect option. |\n| **Encore** | Each #Being can benefit from your art twice per Scene, not once. |\n\n### Capstones (Level 10, choose 1)\n\n| Capstone | What it does |\n| --- | --- |\n| **Magnum Opus** | Once per Session, perform your greatest work: choose every option, and Enhance each one once. |\n| **Legend of the Stage** | Your name is known everywhere. In any town, you can find a stage, a meal and a bed for free, and once per Scene, a #Nonplayer who knows your work does you a small favour. |\n"
+    },
+    "weaver": {
+     "key": "Intellect",
+     "suggested": {
+      "Intellect": 3,
+      "Willpower": 2,
+      "Cunning": 2,
+      "Presence": 2,
+      "Agility": 1,
+      "Brawn": 1
+     },
+     "training": [
+      "Arcana",
+      "Spellcraft",
+      "History",
+      "Rituals",
+      "Languages",
+      "Sensing Magic",
+      "Research",
+      "Alchemy"
+     ],
+     "levels": [
+      "Schools of Magic (2 Prepared) · Focus Benefit",
+      "A Feat",
+      "Mental Reserves · 3 Prepared",
+      "A Feat",
+      "4 Prepared",
+      "A Feat",
+      "A Class Feature · 5 Prepared",
+      "A Feat",
+      "6 Prepared",
+      "Master of All Schools or Unbound"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Spellbook",
+       "text": "Your notes are thorough. When you *Make Camp*, you can swap your Focus Benefit and every Prepared School without a roll, even mid-journey."
+      },
+      {
+       "name": "Second Focus",
+       "text": "Keep a second arcane focus with its own Focus Benefit. Cast through whichever is in hand."
+      },
+      {
+       "name": "Quick Study",
+       "text": "Once per Session, read a Spell you've seen cast and add its verb to one of your Schools until the Session ends."
+      },
+      {
+       "name": "Ward Sense",
+       "text": "You see wards, traps and lingering Spells within #Room. Ask the Oracle what one does."
+      },
+      {
+       "name": "Steady Casting",
+       "text": "Pinned and Prone don't add dice to your *Cast a Spell*."
+      },
+      {
+       "name": "Cantrips",
+       "text": "Small magic (a light, a warm cup, a tidy room) needs no roll if it comes from a Prepared School."
+      },
+      {
+       "name": "Overweave",
+       "text": "Once per fight, upgrade 1 die in your *Cast a Spell* pool. If that roll shows a {despair}, you also take Forgotten."
+      },
+      {
+       "name": "Lecturer",
+       "text": "When you *Recall Lore* about magic, add 1 {boost} die, and a #Companion who listens adds 1 {boost} to their next Move about it."
+      }
+     ],
+     "features": [
+      {
+       "name": "Archmage's Focus",
+       "text": "Your focus holds two Focus Benefits at once."
+      },
+      {
+       "name": "Counterspell",
+       "text": "Once per Scene, when a #Being within #Field casts a Spell, *Cast a Spell* to unravel it, against Difficulty from its ᴍᴀɢ. It takes no Action. On a success, it does nothing."
+      },
+      {
+       "name": "Unforgetting",
+       "text": "Forgotten never takes your last Prepared School, and once per Scene you can refuse it as your Success with Threat cost."
+      },
+      {
+       "name": "Threefold Weave",
+       "text": "Once per Scene, combine 2 verbs with 1 substance, or 1 verb with 2 substances."
+      },
+      {
+       "name": "Ritualist",
+       "text": "*Perform a Ritual* from a Prepared School takes half the time and adds 1 {boost} die."
+      },
+      {
+       "name": "Spell Ward",
+       "text": "Once per fight, as a Maneuver, ward a #Companion within #Room: the next hit on them this round deals 2 less ᴅᴍɢ."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Master of All Schools",
+       "text": "All eight Schools are always Prepared, and Forgotten can't take any of them."
+      },
+      {
+       "name": "Unbound",
+       "text": "Once per Session, *Cast a Spell* whose ᴍᴀɢ is above your Casting Limit as if it were equal to it."
+      }
+     ],
+     "signature": {
+      "name": "Mental Reserves",
+      "level": 3,
+      "text": "Once per Scene, Prepare a School right away, swapping one out if you're full."
+     },
+     "mastery": {
+      "name": "Schools of Magic",
+      "text": "*Cast a Spell* with your Key Stat. You're a Fullcaster: Casting Limit 2, plus any bonus you earn."
+     },
+     "keepStartingMove": true,
+     "page": "*A lifetime of study & dedication in exchange for mastering reality.*\n\n- **Key Stat:** Intellect. You're a Fullcaster: your Casting Limit is 2, plus any bonus you earn in play.\n- **Suggested Stats:** Intellect 3, Willpower 2, Cunning 2, Presence 2, Agility 1, Brawn 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Arcana, Spellcraft, History, Rituals, Languages, Sensing Magic, Research, Alchemy.\n- **Suggested Traits:** Curious, Precise, Proud, Absent-minded, Patient, Bookish.\n- **HP:** 6, the Weaver's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier, your arcane focus and your Coin Purse.\n\n### Core Move: Schools of Magic\n\nYou've studied the eight **Schools** below. ***Prepare*** 2 of them at Level 1, and 1 more at Levels 3, 5, 7 and 9. Change them when you finish *Making Camp*. *Cast a Spell* with your **Key Stat** by combining a ***verb*** and a ***substance*** from your Prepared Schools (even mixing them), with your ***arcane focus*** in hand. You're a **Fullcaster**: your **Casting Limit** is 2, raised only by a bonus you earn in play. You also have a ***Focus Benefit*** (below) on every Spell you cast through your focus; change it when you *Make Camp*.\n\n| School | Substance and verbs |\n| --- | --- |\n| **Abjuration** | substance: *magic itself*; verbs: *temporarily disable*; *protect from* |\n| **Conjuration** | substance: *objects or outsiders*; verbs: *briefly create*; *momentarily summon* |\n| **Divination** | substance: *past, present & future visions*; verbs: *convey*; *discern* |\n| **Enchantment** | substance: *sapient beings*; verbs: *modify emotions*; *temporarily charm* |\n| **Evocation** | substance: *elemental energies*; verbs: *lesser sculpt*; *minor channel* |\n| **Illusion** | substance: *sight and/or sounds*; verbs: *cloak*; *disguise* |\n| **Necromancy** | substance: *unlife*; verbs: *briefly bestow*; *radiate* |\n| **Transmutation** | substance: *matter*; verbs: *momentarily alter*; *repair* |\n\n**Forgotten:** when you *Cast a Spell* this way and get a Success with Threat, one cost you can choose is to forget one of your Prepared Schools until you next *Make Camp*.\n\n**Focus Benefit** (pick 1, change it when you *Make Camp*):\n\n- **Amplified:** Spells you cast through it deal +1 ᴅᴍɢ of the same type as the Spell.\n- **Assured:** *once per Scene*, **Cast a Spell** with 1 Boost die.\n- **Expansive:** *once per Scene*, use a verb or substance from a School you haven't Prepared (with all 8 Prepared, invent a new verb for one School instead).\n- **Manifold:** use 1 extra verb in each Spell you cast.\n- **Renewing:** *once per Scene*, after you **Cast a Spell**, clear 1 marked Condition.\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Schools of Magic (2 Prepared) · Focus Benefit |\n| 2 | A Feat |\n| 3 | Mental Reserves · 3 Prepared |\n| 4 | A Feat |\n| 5 | 4 Prepared |\n| 6 | A Feat |\n| 7 | A Class Feature · 5 Prepared |\n| 8 | A Feat |\n| 9 | 6 Prepared |\n| 10 | Master of All Schools or Unbound |\n| 11 and up | Nothing new from the class: 1 Advancement |\n\n**Mental Reserves** (Level 3): once per Scene, Prepare a School right away, swapping one out if you're full.\n\n### Feats (Levels 2, 4, 6 and 8)\n\n| Feat | What it does |\n| --- | --- |\n| **Spellbook** | Your notes are thorough. When you *Make Camp*, you can swap your Focus Benefit and every Prepared School without a roll, even mid-journey. |\n| **Second Focus** | Keep a second arcane focus with its own Focus Benefit. Cast through whichever is in hand. |\n| **Quick Study** | Once per Session, read a Spell you've seen cast and add its verb to one of your Schools until the Session ends. |\n| **Ward Sense** | You see wards, traps and lingering Spells within #Room. Ask the Oracle what one does. |\n| **Steady Casting** | Pinned and Prone don't add dice to your *Cast a Spell*. |\n| **Cantrips** | Small magic (a light, a warm cup, a tidy room) needs no roll if it comes from a Prepared School. |\n| **Overweave** | Once per fight, upgrade 1 die in your *Cast a Spell* pool. If that roll shows a {despair}, you also take Forgotten. |\n| **Lecturer** | When you *Recall Lore* about magic, add 1 {boost} die, and a #Companion who listens adds 1 {boost} to their next Move about it. |\n\n### Class Features (Level 7, choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Archmage's Focus** | Your focus holds two Focus Benefits at once. |\n| **Counterspell** | Once per Scene, when a #Being within #Field casts a Spell, *Cast a Spell* to unravel it, against Difficulty from its ᴍᴀɢ. It takes no Action. On a success, it does nothing. |\n| **Unforgetting** | Forgotten never takes your last Prepared School, and once per Scene you can refuse it as your Success with Threat cost. |\n| **Threefold Weave** | Once per Scene, combine 2 verbs with 1 substance, or 1 verb with 2 substances. |\n| **Ritualist** | *Perform a Ritual* from a Prepared School takes half the time and adds 1 {boost} die. |\n| **Spell Ward** | Once per fight, as a Maneuver, ward a #Companion within #Room: the next hit on them this round deals 2 less ᴅᴍɢ. |\n\n### Capstones (Level 10, choose 1)\n\n| Capstone | What it does |\n| --- | --- |\n| **Master of All Schools** | All eight Schools are always Prepared, and Forgotten can't take any of them. |\n| **Unbound** | Once per Session, *Cast a Spell* whose ᴍᴀɢ is above your Casting Limit as if it were equal to it. |\n"
+    },
+    "gadgeteer": {
+     "key": "Intellect",
+     "suggested": {
+      "Intellect": 3,
+      "Agility": 2,
+      "Cunning": 2,
+      "Willpower": 2,
+      "Brawn": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Tinkering",
+      "Engineering",
+      "Clockwork",
+      "Alchemy",
+      "Locks",
+      "Traps",
+      "Salvage",
+      "Repair"
+     ],
+     "levels": [
+      "Gadgets (3, 2 Features each) · Always Prepared",
+      "A Feat",
+      "Overclock · 3 Features each",
+      "A Feat",
+      "Retool is free once per Session",
+      "A Feat · 4 Features each",
+      "A Class Feature",
+      "A Feat",
+      "5 Features each",
+      "Grand Invention or Infinite Toolbox"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Spare Parts",
+       "text": "*Always Prepared* has 1 more box."
+      },
+      {
+       "name": "Field Repairs",
+       "text": "Once per Scene, as a Maneuver, repair 1 Broken Gadget."
+      },
+      {
+       "name": "Tinker's Eye",
+       "text": "When you study a machine, lock or trap, ask the Oracle one: how does it work, how can it break, or who made it?"
+      },
+      {
+       "name": "Fourth Gadget",
+       "text": "Carry 1 more Gadget. Build it like the others."
+      },
+      {
+       "name": "Reinforced",
+       "text": "The first time each Scene the Oracle would Break one of your Gadgets, it doesn't."
+      },
+      {
+       "name": "Quick Draw",
+       "text": "Swapping which Gadget you hold costs nothing in a fight."
+      },
+      {
+       "name": "Jury-Rig",
+       "text": "Once per Session, build a one-use Gadget from scraps with 2 Features of your choice. It Breaks after the Scene."
+      },
+      {
+       "name": "Steady Hands",
+       "text": "Pinned and Prone don't add dice to Moves made through a Gadget."
+      }
+     ],
+     "features": [
+      {
+       "name": "Masterwork Gadget",
+       "text": "Pick one Gadget: it holds 1 more Feature and never Breaks from a Failure."
+      },
+      {
+       "name": "Golem Friend",
+       "text": "Your Self-Driven Gadgets add 1 {boost} die to a #Companion's Move once per Scene when they help."
+      },
+      {
+       "name": "Long-Range Kit",
+       "text": "Each of your Gadgets has Long Reach for free (it doesn't take a Feature)."
+      },
+      {
+       "name": "Overbuilt",
+       "text": "Each Feature gives 1 more choice, at any Reach."
+      },
+      {
+       "name": "Workshop on Wheels",
+       "text": "*Retool* takes no Downtime: do it whenever you *Make Camp*."
+      },
+      {
+       "name": "Contingency",
+       "text": "Once per Session, say you built something for exactly this: one Gadget gains any Feature until the Scene ends, and your next Move through it adds 2 {boost} dice."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Grand Invention",
+       "text": "Build one Large Gadget with 6 Features. It never Breaks while you're within #Room of it."
+      },
+      {
+       "name": "Infinite Toolbox",
+       "text": "Once per Session, until the Scene ends, rebuild any Gadget as a Maneuver, as often as you like."
+      }
+     ],
+     "signature": {
+      "name": "Overclock",
+      "level": 3,
+      "text": "Once per Scene, add any Feature to a Gadget, or use a Broken one, until the Scene ends."
+     },
+     "mastery": {
+      "name": "Quick Retool",
+      "text": "From Level 5, once per Session, *Retool* without spending Downtime."
+     },
+     "keepStartingMove": true,
+     "page": "*An inventor who never leaves home without a belt full of contraptions, each built for the job at hand.*\n\n- **Key Stat:** Intellect. A Move done through a Gadget, or that a Gadget meaningfully helps, can use your Key Stat.\n- **Suggested Stats:** Intellect 3, Agility 2, Cunning 2, Willpower 2, Brawn 1, Presence 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Tinkering, Engineering, Clockwork, Alchemy, Locks, Traps, Salvage, Repair.\n- **Suggested Traits:** Inventive, Scatterbrained, Curious, Stubborn, Cheerful, Restless.\n- **HP:** 8, the Gadgeteer's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier, your free Gadget Belt and your Coin Purse.\n\n### Core Move: Gadgets\n\nYou carry **3 Gadgets**. Build them on the **Class Options** tab, under **Gadgets**. You start with a free **Gadget Belt** to hold them (it holds 4, so there's room for 1 more Gadget or a Tool), and a carried Gadget always takes **1 slot**. Each Gadget has:\n- **Form:** what it is: a glove, goggles, boots, a golem... or one you invent.\n- **Reach:** Self, #Touch, #Step, or #Room. The closer it works, the more it can do: each Feature gives **3 choices** at Self or #Touch, **2** at #Step, and **1** at #Room.\n- **Features:** what it does. ***Each Gadget holds 2 Features*** at Level 1, and every Gadget gains one more at Levels 3, 6 and 9. Put any Feature on any Gadget, and take the same one again for more choices.\n\nA Gadget can only do what its Form and Features reasonably allow. When a Move is done through a Gadget, or a Gadget meaningfully helps, you can use your **Key Stat** for it.\n\n**Broken:** push a Gadget past its limits (roll a Failure with it, pull off something incredible, or expose it to real danger) and the Oracle can **Break** it. Tick Broken on it: it can't be used until it's repaired. When you **Make Camp**, repair every Broken Gadget.\n\nBuild your Gadgets on the Class Options tab, under **Gadgets**, where every Feature and #tag is explained.\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Gadgets (3, 2 Features each) · Always Prepared |\n| 2 | A Feat |\n| 3 | Overclock · 3 Features each |\n| 4 | A Feat |\n| 5 | Retool is free once per Session |\n| 6 | A Feat · 4 Features each |\n| 7 | A Class Feature |\n| 8 | A Feat |\n| 9 | 5 Features each |\n| 10 | Grand Invention or Infinite Toolbox |\n| 11 and up | Nothing new from the class: 1 Advancement |\n\n**Overclock** (Level 3): once per Scene, add any Feature to a Gadget, or use a Broken one, until the Scene ends.\n\n**Level 5:** once per Session, *Retool* without spending Downtime.\n\n### Feats (Levels 2, 4, 6 and 8)\n\n| Feat | What it does |\n| --- | --- |\n| **Spare Parts** | *Always Prepared* has 1 more box. |\n| **Field Repairs** | Once per Scene, as a Maneuver, repair 1 Broken Gadget. |\n| **Tinker's Eye** | When you study a machine, lock or trap, ask the Oracle one: how does it work, how can it break, or who made it? |\n| **Fourth Gadget** | Carry 1 more Gadget. Build it like the others. |\n| **Reinforced** | The first time each Scene the Oracle would Break one of your Gadgets, it doesn't. |\n| **Quick Draw** | Swapping which Gadget you hold costs nothing in a fight. |\n| **Jury-Rig** | Once per Session, build a one-use Gadget from scraps with 2 Features of your choice. It Breaks after the Scene. |\n| **Steady Hands** | Pinned and Prone don't add dice to Moves made through a Gadget. |\n\n### Class Features (Level 7, choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Masterwork Gadget** | Pick one Gadget: it holds 1 more Feature and never Breaks from a Failure. |\n| **Golem Friend** | Your Self-Driven Gadgets add 1 {boost} die to a #Companion's Move once per Scene when they help. |\n| **Long-Range Kit** | Each of your Gadgets has Long Reach for free (it doesn't take a Feature). |\n| **Overbuilt** | Each Feature gives 1 more choice, at any Reach. |\n| **Workshop on Wheels** | *Retool* takes no Downtime: do it whenever you *Make Camp*. |\n| **Contingency** | Once per Session, say you built something for exactly this: one Gadget gains any Feature until the Scene ends, and your next Move through it adds 2 {boost} dice. |\n\n### Capstones (Level 10, choose 1)\n\n| Capstone | What it does |\n| --- | --- |\n| **Grand Invention** | Build one Large Gadget with 6 Features. It never Breaks while you're within #Room of it. |\n| **Infinite Toolbox** | Once per Session, until the Scene ends, rebuild any Gadget as a Maneuver, as often as you like. |\n"
     }
    },
    "pages": [
