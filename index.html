@@ -2281,6 +2281,11 @@ body.compact .section-body{padding-top:6px;padding-bottom:6px}body.compact .rule
 .np-fight { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 12px; }
 .np-fcard { border: 1px solid var(--rule); border-radius: 12px; padding: 8px; }
 .np-fcard .np-card { margin-top: 6px; }
+.n2-use { width: 16px; height: 16px; border: 2px solid #5b6b7a; border-radius: 4px 4px 8px 8px; display: inline-block; cursor: default; }
+.n2-use.on { background: #5b6b7a; } .n2-use[role=button] { cursor: pointer; }
+.n2-conds { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+.n2-cond { border: 1px dashed var(--rule); background: none; border-radius: 999px; padding: 1px 8px; font: inherit; font-size: 12px; cursor: pointer; color: var(--ink); }
+.n2-cond.on { background: #7a1f1f; color: #fff; border-style: solid; border-color: #7a1f1f; }
 .tier-num { background: var(--highlight); color: #2a1d00; border-radius: 5px; padding: 0 5px; }
 .cls-move-ref { margin: 6px 0; border: 1px dashed var(--rule); border-radius: 8px; padding: 4px 10px; background: var(--tint, transparent); }
 .cls-move-ref > summary { cursor: pointer; font-size: 13.5px; }
@@ -3927,8 +3932,8 @@ function drawOracleTab() {
         ${notes}<button class="add-btn" data-action="gm-note-add">＋ Add a note</button></div>
       <div class="o-card o-wide"><h3>Finished &amp; unfinished content</h3>${wipHtml()}</div>
       <div class="o-card o-wide"><h3>The party</h3>${party}</div>
-      <div class="o-card o-wide"><h3>The fight <span class="hint">UNFINISHED: these stat blocks still use first-edition HP, Stress and Fear until the #Nonplayer builder gets Ranks, Wounds and Tricks.</span></h3>${npFightHtml()}</div>
-      <div class="o-card o-wide"><h3>#Nonplayer builder</h3>${npbHtml({ oracle: true })}</div>
+      <div class="o-card o-wide"><h3>The fight</h3>${n2FightHtml()}</div>
+      <div class="o-card o-wide"><h3>#Nonplayer builder</h3>${n2bHtml({ oracle: true })}</div>
       ${(E2R().pages || []).filter(p => /^(Enemies|Combat)$/.test(p.title)).map(p => `<details class="o-card o-wide"><summary><h3 style="display:inline">${escapeHtml(p.title)}</h3></summary><div class="rules e2-rules">${e2md(p.md)}</div></details>`).join("")}
     </div></div></section>`;
 }
@@ -5124,6 +5129,227 @@ function npAction(a, el) {
     case "np-f-stress": { const f = fight(); if (!f) break; const b = +f.stress || 0; f.stress = +el.dataset.n; save(); redrawOracle(); npEscalate(f, b, f.stress); break; }
     case "np-f-sf": { const f = fight(); if (!f) break; const x = f.np.stressF[+el.dataset.i], b = +f.stress || 0, c = npCalc(f.np); f.stress = Math.min(c.stress, b + (+x.cost || 1)); save(); redrawOracle(); setStatus(`${f.label}: ${x.name}. ${stripMarks(x.text || "")}`); npEscalate(f, b, f.stress); break; }
     case "np-f-fear": { const f = fight(); if (!f) break; const x = f.np.fearF[+el.dataset.i], cost = +x.cost || 1; if ((+g.fear || 0) < cost) { setStatus("Not enough Fear."); break; } g.fear -= cost; g.spent = (+g.spent || 0) + cost; save(); redrawOracle(); setStatus(`Spent ${cost} Fear: ${f.label} uses ${x.name}. ${stripMarks(x.text || "")}`); break; }
+  }
+}
+
+/* ============================================================================
+   #Nonplayer builder and fight tracker for the second edition (Rank, armor Uses,
+   HP, ᴅᴍɢ, Tricks). The first-edition builder above stays for old saved stat blocks.
+   ============================================================================ */
+const N2_RANKS = {
+  mob: { name: "Mob", up: 0, warn: "1 for the whole group", uses: 0, block: 0, dmg: 1, tricks: "0 to 1", hp: 1 },
+  foe: { name: "Foe", up: 0, warn: "1", uses: 1, block: 1, dmg: 2, tricks: "1", hp: 8 },
+  elite: { name: "Elite", up: 1, warn: "1", uses: 2, block: 1, dmg: 2, tricks: "2", hp: 20 },
+  boss: { name: "#Boss", up: 2, warn: "2", uses: 3, block: 2, dmg: 3, tricks: "3", hp: 30 },
+};
+const N2_REACH = ["#Touch", "#Step", "#Room", "#Field", "#Horizon"];
+const N2_KINDS = [["always", "Always on"], ["threat", "Costs Threat"], ["once", "Once per fight"], ["warn", "A warning"]];
+const n2Types = () => { const d = E2R().dmgTypes || {}; return ["All", ...Object.values(d.families || {}).flat()]; };
+const n2Blank = () => ({ v: 2, id: npId(), name: "", pronouns: "", desc: "", tags: "#Nonplayer #Foe", want: "", rank: "foe", group: 5, hp: "", uses: "", block: "", blockType: "All", dmg: "",
+  attacks: [{ name: "Attack", dmg: "", reach: "#Touch", type: "Cutting", extra: "" }], tricks: [], weak: "", resists: "", morale: "", phase2: "", notes: "" });
+const n2Num = (v, d) => v === "" || v == null || isNaN(+v) ? d : Math.max(0, +v);
+/** The numbers a stat block works out from its Rank, unless the Oracle typed their own. */
+function n2Calc(n) {
+  const R2 = N2_RANKS[n.rank] || N2_RANKS.foe, mob = n.rank === "mob";
+  return { R: R2, mob, boss: n.rank === "boss", hp: mob ? 1 : n2Num(n.hp, R2.hp), uses: n2Num(n.uses, R2.uses), block: n2Num(n.block, R2.block || 1), dmg: n2Num(n.dmg, R2.dmg), group: Math.max(2, +n.group || 5) };
+}
+const n2Up = c => c.R.up ? `your rolls against it upgrade ${c.R.up} {difficulty} ${c.R.up === 1 ? "die" : "dice"}` : "your rolls against it as normal";
+const n2TrickHead = t => t.kind === "threat" ? `costs ${Math.max(1, +t.cost || 2)} Threat` : t.kind === "once" ? "once per fight" : t.kind === "warn" ? "a warning" : "always on";
+/** The stat block as game text (copy-friendly; the card renders from it). */
+function n2Text(n) {
+  const c = n2Calc(n), L = [];
+  L.push(`**${n.name || "Unnamed"}**${n.pronouns ? ` (${n.pronouns})` : ""}`);
+  L.push(`${n.tags}${c.mob && !/#Minion/.test(n.tags) ? " #Minion" : ""} · **${c.R.name}** (${n2Up(c)}) · warnings a round: ${c.R.warn}`);
+  if (n.desc) L.push(`*${n.desc}*`);
+  if (n.want) L.push(`**Want:** ${n.want}`);
+  L.push(c.mob ? `**HP** 1 each · ${c.group} of them · a hit drops one, +1 more for every Success left over`
+    : `**HP** ${c.hp}${c.boss ? " each phase" : ""} · **Armor** ${c.uses ? `${c.uses} Use${c.uses === 1 ? "" : "s"} (#Block (${c.block} ${n.blockType || "All"}))` : "none"} · **ᴅᴍɢ** ${c.dmg}`);
+  (n.attacks || []).forEach(a => L.push(`**${a.name || "Attack"}:** ${n2Num(a.dmg, c.dmg)} ${a.type || "Cutting"} ᴅᴍɢ, reaches ${a.reach || "#Touch"}${a.extra ? `. ${a.extra}` : ""}`));
+  (n.tricks || []).forEach(t => L.push(`✦ ***${t.name || "Trick"}*** (${n2TrickHead(t)}): ${t.text || ""}`));
+  if (n.weak) L.push(`**Weak to:** ${n.weak}`);
+  if (n.resists) L.push(`**Resists:** ${n.resists}`);
+  if (c.boss) L.push(`**Phase two:** ${n.phase2 || "when its HP reaches 0 the first time, it changes: a new form, a new weapon, or its lair turns on you. Restore its HP."}`);
+  L.push(`**Morale:** ${n.morale || "flees or surrenders when half its side is down"}.`);
+  return L.join("\n");
+}
+/** A first-edition stat block read as a second-edition one (the original stays in .e1). */
+function n2From1(o) {
+  if (o && o.v === 2) return o;
+  const boss = /#Boss\b/.test(o.tags || ""), horde = o.kind === "horde";
+  const rank = horde ? "mob" : boss || +o.menace >= 4 ? "boss" : +o.menace === 3 ? "elite" : "foe";
+  const tricks = [...(o.features || []).map(f => ({ name: f.name, kind: "always", text: f.text })), ...(o.stressF || []).map(f => ({ name: f.name, kind: "threat", cost: 2, text: f.text })),
+    ...(o.fearF || []).map(f => ({ name: f.name, kind: "once", text: f.text })), ...(o.esc || []).map(f => ({ name: f.name, kind: "once", text: f.text }))];
+  return { ...n2Blank(), id: o.id || npId(), name: o.name || "", pronouns: o.pronouns || "", desc: o.desc || "", tags: o.tags || "#Nonplayer", want: o.want || "", rank, group: o.group || 5,
+    attacks: (o.attacks || []).map(a => ({ name: a.name, dmg: "", reach: a.reach || (o.traits?.ranged ? "#Field" : "#Touch"), type: a.type === "Magical" ? "Force" : "Cutting", extra: a.extra || "" })),
+    tricks, weak: o.vul || "", resists: o.res || "", notes: [o.means ? `Means: ${o.means}` : "", o.notes || ""].filter(Boolean).join("\n"), e1: o };
+}
+
+/* ---------- Examples ---------- */
+const N2_EXAMPLES = [
+  { name: "Bandit Captain", pronouns: "he/him", desc: "A scarred veteran who keeps his gang in line with a loud voice and a heavy axe.", tags: "#Nonplayer #Foe #Humanoid #Intelligent", want: "Keep the gang paid and feared", rank: "elite", hp: 20, blockType: "Cutting",
+    attacks: [{ name: "Greataxe", dmg: 2, reach: "#Touch", type: "Cutting", extra: "" }],
+    tricks: [{ name: "Rally the Gang", kind: "threat", cost: 2, text: "Every fallen Mob member near him gets back up." }, { name: "Dirty Fighter", kind: "once", text: "He throws sand: a #Player within #Touch takes Angry." }],
+    weak: "fire (the barrels of oil behind him)", morale: "surrenders when his gang is gone, and offers a cut of the loot" },
+  { name: "Bandit Lookout", pronouns: "she/her", desc: "Bored, underpaid, and very good with a whistle.", tags: "#Nonplayer #Foe #Humanoid", want: "Get paid and get out alive", rank: "foe", hp: 6,
+    attacks: [{ name: "Crossbow", dmg: 2, reach: "#Field", type: "Piercing", extra: "" }],
+    tricks: [{ name: "Whistle", kind: "warn", text: "Unless someone stops her, the rest of the gang comes running at the end of the round." }], weak: "a bribe", morale: "bolts for the camp, screaming a warning" },
+  { name: "Grey Wolves", desc: "A lean pack that circles, tests, and waits for someone to fall behind.", tags: "#Nonplayer #Foe #Beast", want: "Bring down the weakest and feed the pack", rank: "mob", group: 5,
+    attacks: [{ name: "Bite", dmg: 1, reach: "#Touch", type: "Piercing", extra: "The target takes Prone if another wolf is within #Step of them." }],
+    tricks: [{ name: "Pack Tactics", kind: "always", text: "+1 ᴅᴍɢ when another wolf is within #Touch of the target." }], weak: "fire and loud noise", morale: "scatters into the trees once half the pack is down" },
+  { name: "Restless Dead", desc: "A shambling crowd of corpses, called up by something that wants the living gone.", tags: "#Nonplayer #Foe #Undead #Minion", want: "Drag the living down with them", rank: "mob", group: 8,
+    attacks: [{ name: "Grasping Hands", dmg: 1, reach: "#Touch", type: "Crushing", extra: "Three or more on one #Player: they take Pinned." }],
+    tricks: [{ name: "Endless", kind: "threat", cost: 2, text: "1d4 more claw out of the ground." }], weak: "Radiant and Fire", resists: "Venom, Bleed and Dread", morale: "never breaks; when whatever raised them falls, they fall too" },
+  { name: "Clockwork Sentinel", desc: "A brass guardian with a lantern for a face, still obeying orders from a master long dead.", tags: "#Nonplayer #Foe #Construct", want: "Let no one pass without the old password", rank: "foe", hp: 10, block: 1, blockType: "All",
+    attacks: [{ name: "Halberd Arm", dmg: 2, reach: "#Step", type: "Cutting", extra: "#Sweep" }],
+    tricks: [{ name: "Searchlight", kind: "always", text: "Nothing within #Room can take Hidden from it while its eye is lit." }], weak: "Shock, and water in its gears", resists: "Venom, Bleed and Dread", morale: "never flees; halts and asks for the password again when badly hurt" },
+  { name: "Cult Fanatic", pronouns: "they/them", desc: "A true believer in a stained robe, sure that their god is watching.", tags: "#Nonplayer #Foe #Humanoid #Intelligent", want: "Prove their devotion, even if it kills them", rank: "foe", hp: 6,
+    attacks: [{ name: "Ritual Knife", dmg: 2, reach: "#Touch", type: "Bleed", extra: "" }, { name: "Dark Prayer", dmg: 1, reach: "#Room", type: "Wither", extra: "Direct: armor can't Block it." }],
+    tricks: [{ name: "Martyr", kind: "always", text: "When they drop, every other fanatic within #Room deals +1 ᴅᴍɢ until the Scene ends." }], resists: "Dread", weak: "proof that their god has abandoned them", morale: "never flees while their leader stands" },
+  { name: "Web-Weaver Spider", desc: "A spider the size of a cart, patient as a stone and quick as a dropped knife.", tags: "#Nonplayer #Foe #Beast", want: "Wrap up something warm and save it for later", rank: "elite", hp: 16, blockType: "Cutting",
+    attacks: [{ name: "Venomous Bite", dmg: 2, reach: "#Touch", type: "Venom", extra: "The target takes Suffering (Venom)." }, { name: "Web Shot", dmg: 1, reach: "#Room", type: "Crushing", extra: "The target takes Pinned." }],
+    tricks: [{ name: "Drop from Above", kind: "threat", cost: 2, text: "It vanishes into the dark and lands beside any #Player within #Room." }, { name: "Cocoon", kind: "warn", text: "A Pinned #Player is being wrapped up; unless someone frees them, they're hauled into the ceiling at the end of the round." }],
+    weak: "Fire", resists: "Venom", morale: "retreats into its web when badly hurt" },
+  { name: "Bog Troll", desc: "A moss-covered giant that sleeps under the causeway and wakes up hungry.", tags: "#Nonplayer #Foe #Giant", want: "Eat well and be left alone", rank: "elite", hp: 24, blockType: "Crushing",
+    attacks: [{ name: "Bog-Oak Club", dmg: 3, reach: "#Step", type: "Crushing", extra: "#Knockback" }],
+    tricks: [{ name: "Regrowth", kind: "always", text: "At the end of each round it regains 2 HP, unless it took Fire or Acid ᴅᴍɢ that round." }, { name: "Swallow Whole", kind: "warn", text: "It grabs a #Player within #Step: unless they break free, they take Pinned and 2 ᴅᴍɢ at the end of each round." }],
+    weak: "Fire and Acid", resists: "Bleed and Venom", morale: "drags itself back under the causeway at a quarter HP; it bargains for a good meal before that" },
+  { name: "Mother Brine", pronouns: "she/her", desc: "A swamp hag who trades in names, years, and drowned things.", tags: "#Nonplayer #Fey #Intelligent", want: "Collect a debt from everyone who crosses her water", rank: "elite", hp: 18, uses: 2, block: 1, blockType: "All",
+    attacks: [{ name: "Curse", dmg: 2, reach: "#Room", type: "Wither", extra: "The target takes Torn." }],
+    tricks: [{ name: "The Mud Grabs", kind: "threat", cost: 2, text: "One #Player takes Pinned." }, { name: "Not Here, Dearie", kind: "once", text: "She steps into the water and out of another pool within #Horizon." }],
+    weak: "iron, and her true name", resists: "Frost and Psychic", morale: "offers a bargain to stop the fight: something precious for her life" },
+  { name: "Grave Knight", pronouns: "he/him", desc: "A dead champion in rusted plate, still fighting the last battle he lost.", tags: "#Nonplayer #Foe #Undead #Intelligent", want: "Win the battle that killed him, at any cost", rank: "elite", hp: 22, block: 2, blockType: "Cutting",
+    attacks: [{ name: "Cursed Greatsword", dmg: 3, reach: "#Step", type: "Wither", extra: "" }],
+    tricks: [{ name: "Challenge", kind: "once", text: "He names one #Player. Until one of them falls he attacks no one else, and their Moves against anyone else add 1 {setback} die." }, { name: "Unyielding", kind: "once", text: "The first time he would drop to 0 HP, he stays at 1 HP instead." }],
+    weak: "Radiant, and anyone who carries his old banner", resists: "Dread, Wither and Bleed", morale: "never flees; a #Player who talks to him about his last battle can end the fight" },
+  { name: "Ember Wisps", desc: "Floating coals that giggle like children and set everything they touch alight.", tags: "#Nonplayer #Foe #Elemental", want: "Find something new to burn", rank: "mob", group: 6,
+    attacks: [{ name: "Scorching Touch", dmg: 1, reach: "#Touch", type: "Fire", extra: "The target takes Suffering (Fire)." }],
+    tricks: [{ name: "Flare Up", kind: "once", text: "Every wisp bursts at once: every #Player within #Step of one takes 1 Fire ᴅᴍɢ and Suffering (Fire)." }], weak: "Frost, and water", resists: "Fire", morale: "drift off to burn something else when half are out" },
+  { name: "Arcane Keeper", pronouns: "he/him", desc: "A patient, bookish wizard who has read everything twice and remembers it all.", tags: "#Nonplayer #Humanoid #Intelligent", want: "Understand how every kind of magic works, and pass that on", rank: "elite", hp: 16, uses: 2, block: 2, blockType: "Force",
+    attacks: [{ name: "Keeper's Staff", dmg: 2, reach: "#Field", type: "Force", extra: "#Reliable" }],
+    tricks: [{ name: "Counterspell", kind: "threat", cost: 2, text: "Cancel a Spell as it's cast. The caster still pays its cost." }, { name: "Blink", kind: "once", text: "He teleports anywhere within #Room before an attack lands. It misses." }],
+    weak: "being goaded through his pride", resists: "Psychic", morale: "opens a portal and bows out, taking one thing with him" },
+  { name: "Adult Red Dragon", desc: "A flying, titanic lizard who breathes fire and seems impervious to everything.", tags: "#Nonplayer #Foe #Dragon #Boss", want: "Destroy all who threaten its lair", rank: "boss", hp: 32, block: 2, blockType: "All",
+    attacks: [{ name: "Bite and Claws", dmg: 3, reach: "#Step", type: "Cutting", extra: "" }, { name: "Fire Breath", dmg: 3, reach: "#Field", type: "Fire", extra: "Hits everyone in a line or cone, and they take Suffering (Fire)." }],
+    tricks: [{ name: "Tail Sweep", kind: "threat", cost: 2, text: "Everyone within #Step takes Prone." }, { name: "Take to the Air", kind: "warn", text: "It rises out of reach; at the end of the round it breathes fire from above unless someone grounds it." }, { name: "Terrifying Roar", kind: "once", text: "Every #Player who hears it takes Afraid." }],
+    weak: "Frost", resists: "Fire", phase2: "when its HP reaches 0 the first time, the lair catches fire: every #Player takes Suffering (Fire) and the room fills with smoke. Restore its HP; it fights on the ground, wings torn", morale: "offers treasure or a secret for its life once phase two is half done" },
+].map(e => ({ ...n2Blank(), ...e, id: "ex2-" + (e.name || "").toLowerCase().replace(/[^a-z]+/g, "-") }));
+
+let NP2 = n2Blank();
+const n2Book = () => { const g = gmData(); g.bestiary = g.bestiary || []; g.fight2 = g.fight2 || []; return g; };
+const n2In = (k, lab, ph, { area = false, w = "", type = "text" } = {}) => { const v = escapeHtml(NP2[k] ?? ""); return `<label class="stack"${w ? ` style="grid-column:span ${w}"` : ""}><span class="label">${lab}</span>${area ? `<textarea class="write" rows="2" data-n2="${k}" placeholder="${escapeHtml(ph)}">${v}</textarea>` : `<input class="write" type="${type}"${type === "number" ? ' min="0"' : ""} data-n2="${k}" value="${v}" placeholder="${escapeHtml(ph)}">`}</label>`; };
+const n2Sel = (k, lab, opts, tip = "") => `<label class="stack"><span class="label">${tip ? withTip(lab, tip) : lab}</span><select class="write" data-n2="${k}">${opts.map(([v, t]) => `<option value="${escapeHtml(v)}"${String(NP2[k]) === String(v) ? " selected" : ""}>${escapeHtml(t)}</option>`).join("")}</select></label>`;
+function n2List(key, cols, addLabel) {
+  const field = (x, i, [f, ph, w, kind]) => Array.isArray(kind) ? `<select class="write" data-n2-list="${key}" data-i="${i}" data-f="${f}" style="flex:${w}" aria-label="${escapeHtml(ph)}">${kind.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${escapeHtml(v)}"${String(x[f] ?? "") === String(v) ? " selected" : ""}>${escapeHtml(t)}</option>`; }).join("")}</select>`
+    : kind === "num" ? `<label class="np-num"><span>${escapeHtml(ph)}</span><input class="write" type="number" min="0" data-n2-list="${key}" data-i="${i}" data-f="${f}" value="${escapeHtml(x[f] ?? "")}"></label>`
+    : kind === "area" ? `<textarea class="write np-long" rows="2" data-n2-list="${key}" data-i="${i}" data-f="${f}" placeholder="${escapeHtml(ph)}">${escapeHtml(x[f] ?? "")}</textarea>`
+    : `<input class="write" data-n2-list="${key}" data-i="${i}" data-f="${f}" value="${escapeHtml(x[f] ?? "")}" placeholder="${escapeHtml(ph)}" style="flex:${w}">`;
+  return (NP2[key] || []).map((x, i) => `<div class="np-li"><div class="np-li-top">${cols.filter(c => c[3] !== "area").map(c => field(x, i, c)).join("")}<button class="remove" data-action="n2-li-del" data-k="${key}" data-i="${i}" aria-label="Remove">×</button></div>${cols.filter(c => c[3] === "area").map(c => field(x, i, c)).join("")}</div>`).join("")
+    + `<button class="add-btn" data-action="n2-li-add" data-k="${key}">＋ ${addLabel}</button>`;
+}
+/** The stat block card. In a fight it also tracks HP (or members left), armor Uses, Conditions and the #Boss phase. */
+function n2Card(n, { fight = null } = {}) {
+  const c = n2Calc(n);
+  const body = formatRules(n2Text(n).split("\n").slice(2).filter(l => !/^\*\*HP\*\* /.test(l)).join("\n"));
+  const f = fight;
+  const usesLeft = f ? Math.max(0, c.uses - (+f.used || 0)) : c.uses;
+  const useBoxes = c.uses ? Array.from({ length: c.uses }, (_, i) => `<span class="n2-use${i < usesLeft ? " on" : ""}"${f ? ` data-action="n2-f-use" data-f="${f.fid}" data-n="${i < usesLeft ? c.uses - i : c.uses - i - 1}" role="button" tabindex="0"` : ""} title="Armor Use ${i + 1}"></span>`).join("") : "";
+  const conds = f ? `<div class="n2-conds">${(E2R().conditions || []).filter(x => !/Encumbered/.test(x.name)).map(x => `<button class="n2-cond${f.conds?.[x.name] ? " on" : ""}" data-action="n2-f-cond" data-f="${f.fid}" data-c="${escapeHtml(x.name)}" aria-pressed="${!!f.conds?.[x.name]}">${escapeHtml(x.name)}</button>`).join("")}</div>` : "";
+  return `<div class="np-card n2-card">
+    <div class="np-head"><div><b class="np-name">${escapeHtml(n.name || "Unnamed")}</b>${n.pronouns ? ` <span class="hint">(${escapeHtml(n.pronouns)})</span>` : ""}<div class="np-tags">${formatRules(n.tags + (c.mob && !/#Minion/.test(n.tags) ? " #Minion" : "")).replace(/^<p>|<\/p>$/g, "")}</div></div>
+    <span class="np-rank" title="${escapeHtml(stripMarks(n2Up(c)).replace(/\{difficulty\}/g, "Difficulty"))}">${escapeHtml(stripMarks(c.R.name))}${c.R.up ? ` · ▲${c.R.up}` : ""}${c.boss && f ? ` · phase ${f.phase || 1}` : ""}</span></div>
+    <div class="np-stats">${c.mob ? `<span><b>Left</b> ${f ? `${f.hp}/` : ""}${c.group}</span>` : `<span><b>HP</b> ${f ? `${f.hp}/` : ""}${c.hp}</span>`}<span><b>Armor</b> ${c.uses ? `${f ? `${usesLeft}/` : ""}${c.uses} Uses · #Block ${c.block} ${escapeHtml(n.blockType || "All")}` : "none"}</span><span><b>ᴅᴍɢ</b> ${c.dmg}</span><span><b>Warnings</b> ${escapeHtml(c.R.warn)}</span></div>
+    ${f && useBoxes ? `<div class="np-track"><span class="np-tl">Armor</span>${useBoxes}</div>` : ""}${conds}
+    <div class="rules np-body">${body}</div></div>`;
+}
+function n2bHtml({ oracle = false } = {}) {
+  const c = n2Calc(NP2), book = oracle ? n2Book() : null, types = n2Types();
+  const ex = `<div class="np-ex"><span class="label">Start from an example:</span> ${N2_EXAMPLES.map((e, i) => `<button class="fchip" data-action="n2-example" data-i="${i}">${escapeHtml(e.name)}</button>`).join("")} <button class="fchip" data-action="n2-new">✚ Blank</button></div>`;
+  const saved = oracle ? `<div class="np-saved"><span class="label">Your #Nonplayers (private):</span> ${book.bestiary.map(n => `<button class="fchip${n.id === NP2.id ? " on" : ""}" data-action="n2-open" data-id="${escapeHtml(n.id)}">${escapeHtml(n.name || "Unnamed")}</button>`).join("") || `<span class="hint">none yet. Build one and press Save.</span>`}</div>` : "";
+  const ranks = Object.entries(N2_RANKS).map(([k, r]) => [k, `${stripMarks(r.name)}${r.up ? ` (▲${r.up})` : ""}`]);
+  return `<div id="n2Root" class="np-builder" data-oracle="${oracle ? 1 : 0}">
+    ${ex}${saved}
+    <div class="np-cols"><div class="np-form">
+      <h4>1. Who they are</h4>
+      <div class="np-grid">${n2In("name", "Name", "Bandit Lookout")}${n2In("pronouns", "Pronouns", "she/her")}${n2In("tags", "#Tags", "#Nonplayer #Foe #Humanoid", { w: 2 })}${n2In("desc", "Description", "Who they are and how they look, in a line or two", { area: true, w: 2 })}${n2In("want", "Want", "The one thing they chase", { area: true, w: 2 })}</div>
+      <h4>2. Rank and numbers</h4>
+      <div class="hint">${escapeHtml(stripMarks(c.R.name))}: ${formatRules(n2Up(c)).replace(/^<p>|<\/p>$/g, "")}; warnings a round: ${escapeHtml(c.R.warn)}; Tricks: ${c.R.tricks}. Leave a number blank to use the Rank's.</div>
+      <div class="np-grid">${n2Sel("rank", "Rank", ranks, "Sets how hard the #Players' rolls are, warnings a round, armor Uses, ᴅᴍɢ and how many Tricks.")}
+        ${c.mob ? n2In("group", "How many", "5", { type: "number" }) : `<label class="stack"><span class="label">HP</span><input class="write" type="number" min="1" data-n2="hp" value="${escapeHtml(NP2.hp ?? "")}" placeholder="${c.R.hp}"></label>`}
+        <label class="stack"><span class="label">Armor Uses</span><input class="write" type="number" min="0" data-n2="uses" value="${escapeHtml(NP2.uses ?? "")}" placeholder="${c.R.uses}"></label>
+        <label class="stack"><span class="label">${withTip("#Block", "Mark a Use: it takes this much less ᴅᴍɢ from one hit of the chosen type.")}</span><input class="write" type="number" min="0" data-n2="block" value="${escapeHtml(NP2.block ?? "")}" placeholder="${c.R.block || 1}"></label>
+        ${n2Sel("blockType", "Blocks", types.map(t => [t, t === "All" ? "All ᴅᴍɢ" : t]))}
+        <label class="stack"><span class="label">ᴅᴍɢ</span><input class="write" type="number" min="0" data-n2="dmg" value="${escapeHtml(NP2.dmg ?? "")}" placeholder="${c.R.dmg}"></label></div>
+      <div class="label">Attacks <span class="hint">(blank ᴅᴍɢ = ${c.dmg})</span></div>
+      ${n2List("attacks", [["name", "Name", 2], ["dmg", "ᴅᴍɢ", 1, "num"], ["reach", "Reach", 1, N2_REACH], ["type", "Type", 1, types.filter(t => t !== "All")], ["extra", "What else a hit does: tags, a Condition (name it), pushing, grabbing…", 3, "area"]], "Add an attack")}
+      <h4>3. Tricks</h4>
+      <div class="hint">One line each. A Trick can be always on, cost Threat from a #Player's roll, happen once per fight, or be a warning that lands at the end of the round unless the #Players stop it.</div>
+      ${n2List("tricks", [["name", "Name", 2], ["kind", "When", 1.4, N2_KINDS], ["cost", "Threat", 0.5, "num"], ["text", "What it does", 3, "area"]], "Add a Trick")}
+      <h4>4. Weak spots and morale</h4>
+      <div class="np-grid">${n2In("weak", "Weak to", "Fire, holy light, a bribe…")}${n2In("resists", "Resists", "Venom, Dread…")}${n2In("morale", "Morale", "flees or surrenders when half its side is down", { w: 2 })}${c.boss ? n2In("phase2", "Phase two", "What changes when its HP first reaches 0", { area: true, w: 2 }) : ""}${n2In("notes", "Oracle notes", "Tactics, lair, what they know, how to run them", { area: true, w: 2 })}</div>
+    </div>
+    <div class="np-side"><div id="n2Card">${n2Card(NP2)}</div>
+      <div class="row wrap" style="gap:6px;margin-top:8px">
+        ${oracle ? `<button class="btn" data-action="n2-save">💾 Save</button><button class="btn outline" data-action="n2-fight">⚔ Add to fight</button>` : ""}
+        <button class="btn outline small" data-action="n2-copy">Copy stat block</button>
+        ${oracle && book.bestiary.some(x => x.id === NP2.id) ? `<button class="btn outline small" data-action="n2-del">Delete</button>` : ""}
+      </div>
+      ${NP2.e1 ? `<div class="hint" style="margin-top:6px">Read from an older stat block. Check the Rank, numbers and Tricks, then Save.</div>` : ""}
+    </div></div></div>`;
+}
+function n2Redraw(full = true) {
+  const root = document.getElementById("n2Root"); if (!root) return;
+  if (full) root.outerHTML = n2bHtml({ oracle: root.dataset.oracle === "1" });
+  else { const c = document.getElementById("n2Card"); if (c) c.innerHTML = n2Card(NP2); }
+}
+function drawNp2Builder() {
+  return section("n2b", "#Nonplayer Builder", `<div class="hint">Build a #Nonplayer step by step; the stat block on the right updates as you go. The Oracle can save them and run fights from the 🔮 Oracle tab.</div>` + n2bHtml({ oracle: false }), { notes: false, onBoard: false });
+}
+/** The fight tracker: every #Nonplayer in the current fight. */
+function n2FightHtml() {
+  const g = n2Book();
+  if (!g.fight2.length) return `<div class="hint">Nobody in the fight yet. Build or open a #Nonplayer and press ⚔ Add to fight.</div>`;
+  return `<div class="np-fight-bar row wrap" style="gap:6px;margin-bottom:8px"><button class="btn small outline" data-action="n2-f-end" data-tip="The fight is over: armor Uses, once-per-fight Tricks and Conditions reset.">🏁 Fight ends: reset</button><button class="btn small outline" data-action="n2-f-clear">Clear the fight</button></div><div class="np-fight">${g.fight2.map(f => {
+    const n = f.np, c = n2Calc(n);
+    const tricks = (n.tricks || []).filter(t => t.kind !== "always").map((t, i0) => { const i = n.tricks.indexOf(t), used = t.kind === "once" && f.once?.[i]; return `<button class="btn small${t.kind === "threat" ? "" : " outline"}" data-action="n2-f-trick" data-f="${f.fid}" data-i="${i}"${used ? " disabled" : ""} title="${escapeHtml(stripMarks(t.text || ""))}">${t.kind === "threat" ? `▲${Math.max(1, +t.cost || 2)} ` : t.kind === "warn" ? "⚠ " : "① "}${escapeHtml(t.name || "Trick")}</button>`; }).join("");
+    const blk = c.uses ? `<button class="btn small outline" data-action="n2-f-block" data-f="${f.fid}"${c.uses - (+f.used || 0) > 0 ? "" : " disabled"} title="Mark a Use: take ${c.block} less from a ${escapeHtml(n.blockType || "All")} hit">🛡 Block ${c.block}</button>` : "";
+    return `<div class="np-fcard"><div class="row wrap" style="gap:6px;align-items:center"><b>${escapeHtml(f.label)}</b>
+      <span class="hint">${c.mob ? "left" : "HP"}</span><button class="btn small outline" data-action="n2-f-hp" data-f="${f.fid}" data-d="-1" aria-label="Lower">−</button><b>${f.hp}/${c.mob ? c.group : c.hp}</b><button class="btn small outline" data-action="n2-f-hp" data-f="${f.fid}" data-d="1" aria-label="Raise">＋</button>
+      ${c.mob ? "" : `<input class="write n2-hit" type="number" min="0" id="n2hit-${f.fid}" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:62px">${blk}<button class="btn small" data-action="n2-f-hit" data-f="${f.fid}">Take hit</button>`}
+      <button class="remove" data-action="n2-f-del" data-f="${f.fid}" aria-label="Remove from fight" style="margin-left:auto">×</button></div>
+      ${n2Card(n, { fight: f })}
+      ${tricks ? `<div class="row wrap" style="gap:6px;margin-top:6px">${tricks}</div>` : ""}</div>`;
+  }).join("")}</div>`;
+}
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset?.n2 != null) { NP2[t.dataset.n2] = t.value; n2Redraw(t.tagName === "SELECT"); }
+  else if (t.dataset?.n2List) { const it = NP2[t.dataset.n2List]?.[+t.dataset.i]; if (it) { it[t.dataset.f] = t.value; n2Redraw(false); } }
+});
+function n2Action(a, el) {
+  const g = typeof gmData === "function" ? n2Book() : null;
+  const save = () => { if (g) gmSave(); };
+  const fight = () => g.fight2.find(x => x.fid === el.dataset.f);
+  const redraw = () => { if (tab === "oracle") render(); else n2Redraw(); };
+  const down = f => { const c = n2Calc(f.np); if (f.hp > 0) return; if (c.boss && (f.phase || 1) === 1) { f.phase = 2; f.hp = c.hp; setStatus(`${f.label} reaches phase two: ${stripMarks(f.np.phase2 || "it changes, and its HP is restored")}.`); } else setStatus(c.mob ? `${f.label}: the whole group is down.` : `${f.label} is down.`); };
+  switch (a) {
+    case "n2-example": NP2 = JSON.parse(JSON.stringify(N2_EXAMPLES[+el.dataset.i])); NP2.id = npId(); n2Redraw(); setStatus(`Loaded the ${NP2.name} example. Change anything, then Save it as your own.`); break;
+    case "n2-new": NP2 = n2Blank(); n2Redraw(); break;
+    case "n2-open": { const n = g.bestiary.find(x => x.id === el.dataset.id); if (n) { NP2 = JSON.parse(JSON.stringify(n2From1(n))); n2Redraw(); } break; }
+    case "n2-save": { const i = g.bestiary.findIndex(x => x.id === NP2.id); const copy = JSON.parse(JSON.stringify(NP2)); if (i >= 0) g.bestiary[i] = copy; else g.bestiary.push(copy); save(); n2Redraw(); setStatus(`Saved ${NP2.name || "this #Nonplayer"}.`); break; }
+    case "n2-del": { if (!confirm(`Delete ${NP2.name || "this #Nonplayer"} from your saved #Nonplayers?`)) break; g.bestiary = g.bestiary.filter(x => x.id !== NP2.id); save(); NP2 = n2Blank(); n2Redraw(); break; }
+    case "n2-fight": { const c = n2Calc(NP2), same = g.fight2.filter(x => x.np.name === NP2.name).length; g.fight2.push({ fid: npId(), label: (NP2.name || "Unnamed") + (same ? ` ${same + 1}` : ""), np: JSON.parse(JSON.stringify(NP2)), hp: c.mob ? c.group : c.hp, used: 0, conds: {}, once: {}, phase: 1 }); save(); redraw(); setStatus(`${NP2.name || "It"} joins the fight.`); break; }
+    case "n2-copy": navigator.clipboard?.writeText(stripMarks(n2Text(NP2)).replace(/\{difficulty\}/g, "Difficulty")); setStatus("Stat block copied."); break;
+    case "n2-li-add": { const k = el.dataset.k; NP2[k] = NP2[k] || []; NP2[k].push(k === "attacks" ? { name: "", dmg: "", reach: "#Touch", type: "Cutting", extra: "" } : { name: "", kind: "always", cost: 2, text: "" }); n2Redraw(); break; }
+    case "n2-li-del": NP2[el.dataset.k].splice(+el.dataset.i, 1); n2Redraw(); break;
+    case "n2-f-del": g.fight2 = g.fight2.filter(x => x.fid !== el.dataset.f); save(); redraw(); break;
+    case "n2-f-clear": if (!confirm("Take everyone out of the fight?")) break; g.fight2 = []; save(); redraw(); break;
+    case "n2-f-end": g.fight2.forEach(f => { f.used = 0; f.once = {}; f.conds = {}; }); save(); redraw(); setStatus("Fight over: armor Uses, once-per-fight Tricks and Conditions reset."); break;
+    case "n2-f-hp": { const f = fight(); if (!f) break; const c = n2Calc(f.np); f.hp = Math.max(0, Math.min(c.mob ? c.group : c.hp, f.hp + +el.dataset.d)); down(f); save(); redraw(); break; }
+    case "n2-f-block": { const f = fight(); if (!f) break; const c = n2Calc(f.np); if (c.uses - (+f.used || 0) <= 0) break; f.used = (+f.used || 0) + 1; const inp = document.getElementById("n2hit-" + f.fid), v = Math.max(0, Math.floor(+inp?.value || 0)); save(); redraw(); const i2 = document.getElementById("n2hit-" + f.fid); if (i2 && v) i2.value = Math.max(0, v - c.block); setStatus(`${f.label} marks an armor Use (${c.uses - f.used} left)${v ? `: the hit drops from ${v} to ${Math.max(0, v - c.block)} ᴅᴍɢ` : ""}.`); break; }
+    case "n2-f-hit": { const f = fight(); if (!f) break; const inp = document.getElementById("n2hit-" + f.fid), v = Math.max(0, Math.floor(+inp?.value || 0)); if (!v) { setStatus("Type the ᴅᴍɢ first."); break; } f.hp = Math.max(0, f.hp - v); setStatus(`${f.label} takes ${v} ᴅᴍɢ (${f.hp} HP left).`); down(f); save(); redraw(); break; }
+    case "n2-f-use": { const f = fight(); if (!f) break; const c = n2Calc(f.np); f.used = Math.max(0, Math.min(c.uses, +el.dataset.n)); save(); redraw(); break; }
+    case "n2-f-cond": { const f = fight(); if (!f) break; f.conds = f.conds || {}; f.conds[el.dataset.c] = !f.conds[el.dataset.c]; save(); redraw(); break; }
+    case "n2-f-trick": { const f = fight(); if (!f) break; const t = f.np.tricks[+el.dataset.i]; if (!t) break; if (t.kind === "once") { f.once = f.once || {}; f.once[+el.dataset.i] = true; save(); redraw(); } setStatus(`${f.label}: ${t.name}${t.kind === "threat" ? ` (${Math.max(1, +t.cost || 2)} Threat)` : ""}. ${stripMarks(t.text || "")}`); break; }
   }
 }
 
@@ -8806,6 +9032,7 @@ function drawRulesTab() {
 
   if (rulesTab === "core") {
     body = e2RulesHtml();
+    { const ps = E2R().pages || [], p = ps[Math.min(+rulesSel.e2 || 0, ps.length - 1)]; if (p && p.title === "Enemies") body += drawNp2Builder(); }
   } else if (rulesTab === "classes") {
     body = (R.pathsIntro ? `<details class="cvp-box"><summary><b>Class or Path? How to tell them apart</b></summary><div class="rules">${formatRules(R.pathsIntro)}</div></details>` : "") + masterDetail("classes", R.classes.map((k, i) => {
       const unfinished = !k.move?.name || /^new|todo/i.test(k.move.name) || k.unfinished || k.done === false;
@@ -8952,9 +9179,9 @@ function drawRulesTab() {
     ["How to play", [["e2:How Brightheart plays", "How it plays"], ["e2:The dice", "The dice"], ["e2:Stats", "Stats"], ["e2:Ancestry, Traits and training", "Ancestry, Traits & training"], ["e2:HP and Debilities", "HP & Debilities"], ["e2:Damage types", "Damage types"], ["e2:Conditions", "Conditions"], ["e2:Combat", "Combat"], ["moves", "Moves"], ["e2:Reading ❮10+❯ on cards", "Reading ❮10+❯ on cards"], ["e2:Levels 1 to 10", "Levels"], ["e2:Talismans", "Talismans"], ["pg:Ranges", "Ranges"], ["pg:Game Terms", "Game Terms"], ["pg:PvP", "PvP"], ["group", "Group & Specialties"]]],
     ["Character", [["e2:Making a character", "Making a character"], ["classes", "Classes"], ["paths", "Paths"], ["bonds", "Bonds"], ["struggles", "Struggles"], ["talents", "Talents"], ["drives", "Drives"], ["quirks", "Flaws"], ["domainsGlance", "Domains at a glance"], ["domainCards", "Domain cards"]]],
     ["Gear", [["pg:Items", "Items"], ["pg:Armor", "Armor"], ["pg:Weapons", "Weapons"], ["pg:Magic Items", "Magic Items & Artifacts"], ["tags", "Tags"]]],
-    ["Oracle", [["e2:Enemies", "Enemies"], ["e2:The Oracle's Moves", "The Oracle's Moves"], ["pg:#Nonplayers", "#Nonplayers & Builder"], ["pg:Magnitude", "Magnitude"]]],
+    ["Oracle", [["e2:Enemies", "Enemies & Builder"], ["e2:The Oracle's Moves", "The Oracle's Moves"], ["pg:Magnitude", "Magnitude"]]],
     ["Optional", [["variants", "Variant rules"], ["wild", "Wild magic"]]],
-    ...(canOracle() ? [["Archive", [["pg:Hope", "Hope & Fear"], ["pg:Knacks", "Knacks"], ["pg:Initiative", "Initiative"], ["pg:Quests", "Quests"], ["pg:Menace", "Menace & Ranks"], ["other", "Conditions & Afflictions"], ["pg:Burdens", "Burdens & Banes"], ["pg:Afflictions", "Afflictions"], ["creation", "Old character creation"]]]] : []),
+    ...(canOracle() ? [["Archive", [["pg:Hope", "Hope & Fear"], ["pg:Knacks", "Knacks"], ["pg:Initiative", "Initiative"], ["pg:Quests", "Quests"], ["pg:Menace", "Menace & Ranks"], ["pg:#Nonplayers", "Old #Nonplayers"], ["other", "Conditions & Afflictions"], ["pg:Burdens", "Burdens & Banes"], ["pg:Afflictions", "Afflictions"], ["creation", "Old character creation"]]]] : []),
   ];
   const e2Idx = title => (E2R().pages || []).findIndex(p => p.title === title);
   const curKey = rulesTab === "pages" ? "pg:" + stripMarks((R.pages || [])[rulesSel.pages ?? 0]?.title || "") : rulesTab;
@@ -10670,6 +10897,7 @@ document.addEventListener("click", e => {
   const a = el.dataset.action;
   const s = sheet();
   if (a.startsWith("np-")) { npAction(a, el); return; }
+  if (a.startsWith("n2-")) { n2Action(a, el); return; }
 
   if (a === "dialog-close") {
     if (el.tagName === "BUTTON") closeDialog();
