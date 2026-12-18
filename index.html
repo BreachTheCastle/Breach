@@ -1358,8 +1358,8 @@ textarea.grow { resize: none; overflow: hidden; min-height: 34px; display: block
 .sd-jump { position: sticky; top: calc(var(--tbh, 90px) + 4px); z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--paper, #fbf6ec) 92%, transparent); box-shadow: 0 2px 8px rgba(0,0,0,.12); backdrop-filter: blur(4px); }
 .sd-jump .chip { cursor: pointer; font-weight: 700; }
 .sd-jump .sd-add { margin-left: auto; font-weight: 500; opacity: .8; }
-#tabs .tab-sep { align-self: center; padding: 0 6px 0 12px; margin-left: 8px; border-left: 1px solid rgba(255,255,255,.35); font: 700 9.5px/1 var(--caps, serif); letter-spacing: .12em; text-transform: uppercase; opacity: .6; white-space: nowrap; pointer-events: none; }
-#tabs .tab-sep.first { border-left: none; margin-left: 0; padding-left: 0; }
+#tabs .tab-sep { align-self: stretch; width: 0; margin: 6px 8px; border-left: 2px solid rgba(255,255,255,.4); pointer-events: none; }
+#tabs .tab-sep.first { display: none; }
 #tabs [data-grp="Reference"] { font-style: italic; }
 .adv-opt.many { flex-direction: row; align-items: center; gap: 10px; }
 .advb-ticks.grid { display: grid; grid-template-columns: repeat(var(--cols, 5), auto); gap: 3px; padding-top: 0; }
@@ -1854,7 +1854,8 @@ select.dd-open { outline: 2px solid var(--gold); outline-offset: 1px; }
    and "Jump to" lives in the empty space left of the sheet. ---------- */
 @media (min-width: 701px) { .topbar-row { flex-wrap: nowrap; } }
 @media (max-width: 700px) { .topbar-row { flex-wrap: wrap; } .top-end { margin-left: auto; } }
-.top-group .tl { display: none; }
+@media (min-width: 701px) { .top-group .tl { display: inline; font-size: 13px; } }
+@media (max-width: 700px) { .top-group .tl { display: none; } }
 .top-group > .top-btn { padding: 4px 9px; font-size: 15px; }
 .top-more > summary { padding: 4px 10px; }
 .top-menu .ver-tag { display: block; font-size: 12px; opacity: .8; padding: 2px 6px 6px; border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
@@ -2450,8 +2451,8 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
     <div class="brand">Brightheart</div>
     <div class="top-controls">
       <span class="top-group top-who"><select class="top-select" id="charSel" aria-label="Character"></select><button class="top-btn" id="newChar" title="Make a new character">＋<span class="tl"> New</span></button></span>
-      <span class="top-group" role="group" aria-label="Undo and redo"><button class="top-btn ico" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button><button class="top-btn ico" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷</button></span>
-      <span class="top-group" role="group" aria-label="Tools"><button class="top-btn" id="rollBtn" title="Dice roller: narrative dice pools, and any other dice">🎲<span class="tl"> Roll</span></button><button class="top-btn" id="searchBtn" title="Search everything (Ctrl+K)">🔍<span class="tl"> Search</span></button><button class="top-btn" id="readBtn" title="Hide empty boxes, buttons, hints and unchosen options, so you only read what's written">📖<span class="tl"> Reading</span></button><button class="top-btn ico" id="musicBtn" title="Music on or off" aria-label="Music" aria-pressed="false">♪</button></span>
+      <span class="top-group" role="group" aria-label="Undo and redo"><button class="top-btn ico" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶<span class="tl"> Undo</span></button><button class="top-btn ico" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷<span class="tl"> Redo</span></button></span>
+      <span class="top-group" role="group" aria-label="Tools"><button class="top-btn" id="rollBtn" title="Dice roller: narrative dice pools, and any other dice">🎲<span class="tl"> Roll</span></button><button class="top-btn" id="searchBtn" title="Search everything (Ctrl+K)">🔍<span class="tl"> Search</span></button><button class="top-btn" id="readBtn" title="Hide empty boxes, buttons, hints and unchosen options, so you only read what's written">📖<span class="tl"> Reading</span></button><button class="top-btn ico" id="musicBtn" title="Music on or off" aria-label="Music" aria-pressed="false">♪<span class="tl"> Music</span></button></span>
     </div>
     <div class="save-status" id="status" role="status">Loading…</div>
     <div class="top-controls top-end">
@@ -9641,7 +9642,7 @@ function drawTabs() {
   if (!Array.isArray(order)) { const rank = { Character: 0, Table: 1, Reference: 2 }; all.sort((a, b) => rank[grp(a[0])] - rank[grp(b[0])]); }
   let last = null; const seen = new Set();
   $("#tabs").innerHTML = all
-    .map(([k, n]) => { const g = grp(k), sep = g !== last ? `<span class="tab-sep${last ? "" : " first"}" aria-hidden="true">${seen.has(g) ? "" : g}</span>` : ""; last = g; seen.add(g); return sep + `<button role="tab" draggable="true" data-tab="${escapeHtml(k)}" data-grp="${g}" aria-selected="${k === tab}" title="Drag to reorder">${escapeHtml(n)}</button>`; })
+    .map(([k, n]) => { const g = grp(k), sep = g !== last ? `<span class="tab-sep${last ? "" : " first"}" aria-hidden="true"></span>` : ""; last = g; seen.add(g); return sep + `<button role="tab" draggable="true" data-tab="${escapeHtml(k)}" data-grp="${g}" aria-selected="${k === tab}" title="Drag to reorder">${escapeHtml(n)}</button>`; })
     .join("")
     + `<button role="tab" class="tab-add" data-tab-add="1" title="Add a tab of your own" aria-label="Add a tab">＋</button>`;
 }
@@ -13145,7 +13146,7 @@ function applyUi() {
 $("#txtUp").onclick = () => { prefs.zoom = Math.min(1.6, Math.round(((+prefs.zoom || 1) + 0.1) * 10) / 10); store.set("bh-ui", prefs); applyUi(); };
 $("#txtDown").onclick = () => { prefs.zoom = Math.max(0.8, Math.round(((+prefs.zoom || 1) - 0.1) * 10) / 10); store.set("bh-ui", prefs); applyUi(); };
 $("#themeBtn").onclick = () => { prefs.theme = prefs.theme === "light" ? "dark" : prefs.theme === "dark" ? "" : "light"; store.set("bh-ui", prefs); applyUi(); };
-function drawMusicBtn() { const b = $("#musicBtn"); if (!b) return; const on = !!BHBook.get("music"); b.setAttribute("aria-pressed", on); b.textContent = on ? "♪" : "♪̸"; b.title = on ? "Music is on: tap to mute" : "Music is off: tap to play"; b.classList.toggle("muted", !on); }
+function drawMusicBtn() { const b = $("#musicBtn"); if (!b) return; const on = !!BHBook.get("music"); b.setAttribute("aria-pressed", on); b.innerHTML = (on ? "♪" : "♪̸") + '<span class="tl"> Music</span>'; b.title = on ? "Music is on: tap to mute" : "Music is off: tap to play"; b.classList.toggle("muted", !on); }
 $("#musicBtn").onclick = () => { BHBook.set("music", !BHBook.get("music")); drawMusicBtn(); };
 drawMusicBtn();
 function bookDialog() {

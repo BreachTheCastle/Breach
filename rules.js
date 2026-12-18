@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797590546721,
-  "version": "v2.25",
-  "vname": "Clean Slate"
+  "stamp": 1797592540761,
+  "version": "v2.26",
+  "vname": "Plain Labels"
  },
  "ref": {
   "notes": {
