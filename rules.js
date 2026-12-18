@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797592540761,
-  "version": "v2.26",
-  "vname": "Plain Labels"
+  "stamp": 1797637865276,
+  "version": "v2.28",
+  "vname": "Back to Bare"
  },
  "ref": {
   "notes": {
@@ -30252,13 +30252,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "Free",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI — #Quick",
+   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI",
    "brief": "1 Phys · Pri\nMelee Touch · BRA/AGI",
    "base": "Unarmed Strike",
-   "sec": "WEAPONS · FISTS & GLOVES",
-   "tags": [
-    "#Quick"
-   ]
+   "sec": "WEAPONS · FISTS & GLOVES"
   },
   {
    "name": "Improved Unarmed Strike",
@@ -30266,13 +30263,10 @@ window.BH_RULES = {
    "cat": "Fists & Gloves",
    "slots": 1,
    "tier": 2,
-   "details": "Improved · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI — #Quick",
+   "details": "Improved · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI",
    "brief": "1 Phys · Pri\nMelee Touch · BRA/AGI",
    "base": "Unarmed Strike",
-   "sec": "WEAPONS · FISTS & GLOVES",
-   "tags": [
-    "#Quick"
-   ]
+   "sec": "WEAPONS · FISTS & GLOVES"
   },
   {
    "name": "Advanced Unarmed Strike",
@@ -30280,13 +30274,10 @@ window.BH_RULES = {
    "cat": "Fists & Gloves",
    "slots": 1,
    "tier": 3,
-   "details": "Advanced · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI — #Quick",
+   "details": "Advanced · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI",
    "brief": "1 Phys · Pri\nMelee Touch · BRA/AGI",
    "base": "Unarmed Strike",
-   "sec": "WEAPONS · FISTS & GLOVES",
-   "tags": [
-    "#Quick"
-   ]
+   "sec": "WEAPONS · FISTS & GLOVES"
   },
   {
    "name": "Legendary Unarmed Strike",
@@ -30294,13 +30285,10 @@ window.BH_RULES = {
    "cat": "Fists & Gloves",
    "slots": 1,
    "tier": 4,
-   "details": "Legendary · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI — #Quick",
+   "details": "Legendary · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI",
    "brief": "1 Phys · Pri\nMelee Touch · BRA/AGI",
    "base": "Unarmed Strike",
-   "sec": "WEAPONS · FISTS & GLOVES",
-   "tags": [
-    "#Quick"
-   ]
+   "sec": "WEAPONS · FISTS & GLOVES"
   },
   {
    "name": "Bladed Star",
@@ -31604,13 +31592,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Parry",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)",
    "brief": "2 Phys · Pri\nMelee Touch · PRE",
    "base": "Cutlass",
-   "sec": "WEAPONS · SWORDS",
-   "tags": [
-    "#Parry"
-   ]
+   "sec": "WEAPONS · SWORDS"
   },
   {
    "name": "Improved Cutlass",
@@ -31619,13 +31604,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Parry",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)",
    "brief": "3 Phys · Pri\nMelee Touch · PRE",
    "base": "Cutlass",
-   "sec": "WEAPONS · SWORDS",
-   "tags": [
-    "#Parry"
-   ]
+   "sec": "WEAPONS · SWORDS"
   },
   {
    "name": "Advanced Cutlass",
@@ -31634,13 +31616,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Parry",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)",
    "brief": "4 Phys · Pri\nMelee Touch · PRE",
    "base": "Cutlass",
-   "sec": "WEAPONS · SWORDS",
-   "tags": [
-    "#Parry"
-   ]
+   "sec": "WEAPONS · SWORDS"
   },
   {
    "name": "Legendary Cutlass",
@@ -32530,13 +32509,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Sweep",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)",
    "brief": "2 Phys · Pri\nMelee Touch · PRE",
    "base": "Scimitar",
-   "sec": "WEAPONS · SWORDS",
-   "tags": [
-    "#Sweep"
-   ]
+   "sec": "WEAPONS · SWORDS"
   },
   {
    "name": "Improved Scimitar",
@@ -32545,13 +32521,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Sweep",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)",
    "brief": "3 Phys · Pri\nMelee Touch · PRE",
    "base": "Scimitar",
-   "sec": "WEAPONS · SWORDS",
-   "tags": [
-    "#Sweep"
-   ]
+   "sec": "WEAPONS · SWORDS"
   },
   {
    "name": "Advanced Scimitar",
@@ -32560,13 +32533,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Sweep",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)",
    "brief": "4 Phys · Pri\nMelee Touch · PRE",
    "base": "Scimitar",
-   "sec": "WEAPONS · SWORDS",
-   "tags": [
-    "#Sweep"
-   ]
+   "sec": "WEAPONS · SWORDS"
   },
   {
    "name": "Legendary Scimitar",
@@ -33888,14 +33858,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive #Guard",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "2 Phys · Pri\nMelee Touch · BRA",
    "base": "Iron Skillet",
-   "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
-   "tags": [
-    "#Concussive",
-    "#Guard"
-   ]
+   "sec": "WEAPONS · CLUBS, HAMMERS & MACES"
   },
   {
    "name": "Improved Iron Skillet",
@@ -33904,14 +33870,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive #Guard",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "3 Phys · Pri\nMelee Touch · BRA",
    "base": "Iron Skillet",
-   "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
-   "tags": [
-    "#Concussive",
-    "#Guard"
-   ]
+   "sec": "WEAPONS · CLUBS, HAMMERS & MACES"
   },
   {
    "name": "Advanced Iron Skillet",
@@ -33920,14 +33882,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive #Guard",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "4 Phys · Pri\nMelee Touch · BRA",
    "base": "Iron Skillet",
-   "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
-   "tags": [
-    "#Concussive",
-    "#Guard"
-   ]
+   "sec": "WEAPONS · CLUBS, HAMMERS & MACES"
   },
   {
    "name": "Legendary Iron Skillet",
@@ -34276,14 +34234,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash) — #Nonlethal #Concussive",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash)",
    "brief": "2 Phys · Pri\nMelee Touch · PRE",
    "base": "Rolling Pin",
-   "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
-   "tags": [
-    "#Nonlethal",
-    "#Concussive"
-   ]
+   "sec": "WEAPONS · CLUBS, HAMMERS & MACES"
   },
   {
    "name": "Improved Rolling Pin",
@@ -34292,14 +34246,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash) — #Nonlethal #Concussive",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash)",
    "brief": "3 Phys · Pri\nMelee Touch · PRE",
    "base": "Rolling Pin",
-   "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
-   "tags": [
-    "#Nonlethal",
-    "#Concussive"
-   ]
+   "sec": "WEAPONS · CLUBS, HAMMERS & MACES"
   },
   {
    "name": "Advanced Rolling Pin",
@@ -34308,14 +34258,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash) — #Nonlethal #Concussive",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash)",
    "brief": "4 Phys · Pri\nMelee Touch · PRE",
    "base": "Rolling Pin",
-   "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
-   "tags": [
-    "#Nonlethal",
-    "#Concussive"
-   ]
+   "sec": "WEAPONS · CLUBS, HAMMERS & MACES"
   },
   {
    "name": "Legendary Rolling Pin",
@@ -36428,13 +36374,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Sweep",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
    "brief": "2 Phys · Pri\nMelee Step · AGI",
    "base": "Crop Scythe",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Sweep"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Improved Crop Scythe",
@@ -36443,13 +36386,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Sweep",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
    "brief": "3 Phys · Pri\nMelee Step · AGI",
    "base": "Crop Scythe",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Sweep"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Advanced Crop Scythe",
@@ -36458,13 +36398,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Sweep",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
    "brief": "4 Phys · Pri\nMelee Step · AGI",
    "base": "Crop Scythe",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Sweep"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Legendary Crop Scythe",
@@ -36564,14 +36501,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Hook #Roped",
+   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash)",
    "brief": "1 Phys · Pri\nRanged Field · AGI",
    "base": "Fishing Rod",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Hook",
-    "#Roped"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Improved Fishing Rod",
@@ -36580,14 +36513,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Hook #Roped",
+   "details": "Improved · 2 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash)",
    "brief": "2 Phys · Pri\nRanged Field · AGI",
    "base": "Fishing Rod",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Hook",
-    "#Roped"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Advanced Fishing Rod",
@@ -36596,14 +36525,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Hook #Roped",
+   "details": "Advanced · 3 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash)",
    "brief": "3 Phys · Pri\nRanged Field · AGI",
    "base": "Fishing Rod",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Hook",
-    "#Roped"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Legendary Fishing Rod",
@@ -36627,13 +36552,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Brutal",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)",
    "brief": "2 Phys · Pri\nMelee Step · BRA",
    "base": "Forge Poker",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Brutal"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Improved Forge Poker",
@@ -36642,13 +36564,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Brutal",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)",
    "brief": "3 Phys · Pri\nMelee Step · BRA",
    "base": "Forge Poker",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Brutal"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Advanced Forge Poker",
@@ -36657,13 +36576,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Brutal",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)",
    "brief": "4 Phys · Pri\nMelee Step · BRA",
    "base": "Forge Poker",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Brutal"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Legendary Forge Poker",
@@ -37059,13 +36975,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Reach",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)",
    "brief": "2 Phys · Pri\nMelee Touch · BRA",
    "base": "Pitchfork",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Reach"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Improved Pitchfork",
@@ -37074,13 +36987,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Reach",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)",
    "brief": "3 Phys · Pri\nMelee Touch · BRA",
    "base": "Pitchfork",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Reach"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Advanced Pitchfork",
@@ -37089,13 +36999,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Reach",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)",
    "brief": "4 Phys · Pri\nMelee Touch · BRA",
    "base": "Pitchfork",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Reach"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Legendary Pitchfork",
@@ -37192,13 +37099,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Parry",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
    "brief": "2 Phys · Pri\nMelee Touch · CUN",
    "base": "Quarterstaff",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Parry"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Improved Quarterstaff",
@@ -37207,13 +37111,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Parry",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
    "brief": "3 Phys · Pri\nMelee Touch · CUN",
    "base": "Quarterstaff",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Parry"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Advanced Quarterstaff",
@@ -37222,13 +37123,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Parry",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
    "brief": "4 Phys · Pri\nMelee Touch · CUN",
    "base": "Quarterstaff",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Parry"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Legendary Quarterstaff",
@@ -37436,13 +37334,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash) — #Hook",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)",
    "brief": "2 Phys · Pri\nMelee Touch · AGI",
    "base": "Sharpened Rake",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Hook"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Improved Sharpened Rake",
@@ -37451,13 +37346,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash) — #Hook",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)",
    "brief": "3 Phys · Pri\nMelee Touch · AGI",
    "base": "Sharpened Rake",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Hook"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Advanced Sharpened Rake",
@@ -37466,13 +37358,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash) — #Hook",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)",
    "brief": "4 Phys · Pri\nMelee Touch · AGI",
    "base": "Sharpened Rake",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Hook"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Legendary Sharpened Rake",
@@ -37592,14 +37481,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Reach #Thrown",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
    "brief": "2 Phys · Pri\nMelee Step · AGI",
    "base": "Spear",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Reach",
-    "#Thrown"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Improved Spear",
@@ -37608,14 +37493,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Reach #Thrown",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
    "brief": "3 Phys · Pri\nMelee Step · AGI",
    "base": "Spear",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Reach",
-    "#Thrown"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Advanced Spear",
@@ -37624,14 +37505,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Reach #Thrown",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
    "brief": "4 Phys · Pri\nMelee Step · AGI",
    "base": "Spear",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Reach",
-    "#Thrown"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Legendary Spear",
@@ -37835,13 +37712,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Parry",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
    "brief": "2 Phys · Pri\nMelee Touch · CUN",
    "base": "Walking Staff",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Parry"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Improved Walking Staff",
@@ -37850,13 +37724,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Parry",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
    "brief": "3 Phys · Pri\nMelee Touch · CUN",
    "base": "Walking Staff",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Parry"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Advanced Walking Staff",
@@ -37865,13 +37736,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Parry",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
    "brief": "4 Phys · Pri\nMelee Touch · CUN",
    "base": "Walking Staff",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
-   "tags": [
-    "#Parry"
-   ]
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
   },
   {
    "name": "Legendary Walking Staff",
@@ -38315,13 +38183,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "60",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows — #Aimed",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows",
    "brief": "2 Phys · Pri\nRanged Room, Field · CUN",
    "base": "Hunting Bow",
-   "sec": "WEAPONS · BOWS",
-   "tags": [
-    "#Aimed"
-   ]
+   "sec": "WEAPONS · BOWS"
   },
   {
    "name": "Improved Hunting Bow",
@@ -38330,13 +38195,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "240",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows — #Aimed",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows",
    "brief": "3 Phys · Pri\nRanged Room, Field · CUN",
    "base": "Hunting Bow",
-   "sec": "WEAPONS · BOWS",
-   "tags": [
-    "#Aimed"
-   ]
+   "sec": "WEAPONS · BOWS"
   },
   {
    "name": "Advanced Hunting Bow",
@@ -38345,13 +38207,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "960",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows — #Aimed",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows",
    "brief": "4 Phys · Pri\nRanged Room, Field · CUN",
    "base": "Hunting Bow",
-   "sec": "WEAPONS · BOWS",
-   "tags": [
-    "#Aimed"
-   ]
+   "sec": "WEAPONS · BOWS"
   },
   {
    "name": "Legendary Hunting Bow",
@@ -38436,13 +38295,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "100",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows — #Quick",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows",
    "brief": "2 Phys · Pri\nRanged Room, Field · BRA",
    "base": "Shortbow",
-   "sec": "WEAPONS · BOWS",
-   "tags": [
-    "#Quick"
-   ]
+   "sec": "WEAPONS · BOWS"
   },
   {
    "name": "Improved Shortbow",
@@ -38451,13 +38307,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows — #Quick",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows",
    "brief": "3 Phys · Pri\nRanged Room, Field · BRA",
    "base": "Shortbow",
-   "sec": "WEAPONS · BOWS",
-   "tags": [
-    "#Quick"
-   ]
+   "sec": "WEAPONS · BOWS"
   },
   {
    "name": "Advanced Shortbow",
@@ -38466,13 +38319,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows — #Quick",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows",
    "brief": "4 Phys · Pri\nRanged Room, Field · BRA",
    "base": "Shortbow",
-   "sec": "WEAPONS · BOWS",
-   "tags": [
-    "#Quick"
-   ]
+   "sec": "WEAPONS · BOWS"
   },
   {
    "name": "Legendary Shortbow",
@@ -42624,14 +42474,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Quick #Concussive",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "2 Mag · Pri\nMelee Touch · BRA",
    "base": "Blessed Brass Knuckles",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Quick",
-    "#Concussive"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Improved Blessed Brass Knuckles",
@@ -42640,14 +42486,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Quick #Concussive",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "3 Mag · Pri\nMelee Touch · BRA",
    "base": "Blessed Brass Knuckles",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Quick",
-    "#Concussive"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Advanced Blessed Brass Knuckles",
@@ -42656,14 +42498,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Quick #Concussive",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "4 Mag · Pri\nMelee Touch · BRA",
    "base": "Blessed Brass Knuckles",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Quick",
-    "#Concussive"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Legendary Blessed Brass Knuckles",
@@ -42687,14 +42525,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Illuminating #Guard",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)",
    "brief": "2 Mag · Pri\nMelee Touch · BRA",
    "base": "Brightsword",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Illuminating",
-    "#Guard"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Improved Brightsword",
@@ -42703,14 +42537,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Illuminating #Guard",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)",
    "brief": "3 Mag · Pri\nMelee Touch · BRA",
    "base": "Brightsword",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Illuminating",
-    "#Guard"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Advanced Brightsword",
@@ -42719,14 +42549,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Illuminating #Guard",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)",
    "brief": "4 Mag · Pri\nMelee Touch · BRA",
    "base": "Brightsword",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Illuminating",
-    "#Guard"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Legendary Brightsword",
@@ -43283,13 +43109,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "2 Mag · Pri\nMelee Touch · BRA",
    "base": "Enchanted Hammer",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Concussive"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Improved Enchanted Hammer",
@@ -43298,13 +43121,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "3 Mag · Pri\nMelee Touch · BRA",
    "base": "Enchanted Hammer",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Concussive"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Advanced Enchanted Hammer",
@@ -43313,13 +43133,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "4 Mag · Pri\nMelee Touch · BRA",
    "base": "Enchanted Hammer",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Concussive"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Legendary Enchanted Hammer",
@@ -43404,13 +43221,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Quick",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron)",
    "brief": "2 Mag · Pri\nMelee Touch · AGI",
    "base": "Enchanted Scissors",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Quick"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Improved Enchanted Scissors",
@@ -43419,13 +43233,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Quick",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron)",
    "brief": "3 Mag · Pri\nMelee Touch · AGI",
    "base": "Enchanted Scissors",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Quick"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Advanced Enchanted Scissors",
@@ -43434,13 +43245,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Quick",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron)",
    "brief": "4 Mag · Pri\nMelee Touch · AGI",
    "base": "Enchanted Scissors",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Quick"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Legendary Enchanted Scissors",
@@ -43640,13 +43448,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Illuminating",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)",
    "brief": "2 Mag · Pri\nMelee Step · AGI",
    "base": "Glowing Rings",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Illuminating"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Improved Glowing Rings",
@@ -43655,13 +43460,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Illuminating",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)",
    "brief": "3 Mag · Pri\nMelee Step · AGI",
    "base": "Glowing Rings",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Illuminating"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Advanced Glowing Rings",
@@ -43670,13 +43472,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Illuminating",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)",
    "brief": "4 Mag · Pri\nMelee Step · AGI",
    "base": "Glowing Rings",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Illuminating"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Legendary Glowing Rings",
@@ -43776,13 +43575,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Brutal",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "2 Mag · Pri\nMelee Touch · BRA",
    "base": "Hallowed Axe",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Brutal"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Improved Hallowed Axe",
@@ -43791,13 +43587,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Brutal",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "3 Mag · Pri\nMelee Touch · BRA",
    "base": "Hallowed Axe",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Brutal"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Advanced Hallowed Axe",
@@ -43806,13 +43599,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Brutal",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "4 Mag · Pri\nMelee Touch · BRA",
    "base": "Hallowed Axe",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Brutal"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Legendary Hallowed Axe",
@@ -44408,13 +44198,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "350",
    "tier": 2,
-   "details": "Improved · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: INT · Metal (Iron) — #Spellconduit",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: INT · Metal (Iron)",
    "brief": "4 Mag · Pri\nMelee Touch · INT",
    "base": "Spellbound Bangles",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Spellconduit"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Advanced Spellbound Bangles",
@@ -44423,13 +44210,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1400",
    "tier": 3,
-   "details": "Advanced · 5 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: INT · Metal (Iron) — #Spellconduit",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: INT · Metal (Iron)",
    "brief": "5 Mag · Pri\nMelee Touch · INT",
    "base": "Spellbound Bangles",
-   "sec": "WEAPONS · ENCHANTED WEAPONS",
-   "tags": [
-    "#Spellconduit"
-   ]
+   "sec": "WEAPONS · ENCHANTED WEAPONS"
   },
   {
    "name": "Legendary Spellbound Bangles",

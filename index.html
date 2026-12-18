@@ -2572,7 +2572,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
     s = s.replace(/\*\*\*([^*]+?)\*\*\*/g, "<b><i>$1</i></b>");
     s = s.replace(/\*\*([^*]+?)\*\*/g, "<b>$1</b>");
     s = s.replace(/(^|[^\w*])\*([^*\n]+?)\*(?!\w)/g, "$1<i>$2</i>");
-    s = s.replace(/(^|[\s(])#([A-Z][A-Za-z-]+)/g, '$1<span class="tag">#$2</span>');
+    s = s.replace(/(^|[\s(>])#([A-Z][A-Za-z-]+)/g, (m, pre, name) => { const tip = window.bhTagTip ? window.bhTagTip(name) : ""; return tip ? `${pre}<span class="tag tip" data-tip="${tip.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/\n/g, "&#10;")}">#${name}</span>` : `${pre}<span class="tag">#${name}</span>`; });
     return s;
   }
 
@@ -3269,7 +3269,12 @@ function useClassColour() {
 /** Looks a tag up in the glossary. Accepts "#Deadly (3)", "Deadly" or "Companions". */
 function tagInfo(raw) {
   const base = String(raw).replace(/^#/, "").replace(/\s*\(.*$/, "").trim().toLowerCase();
-  return tagIndex[base] || tagIndex[base.replace(/s$/, "")] || null;
+  return tagIndex[base] || tagIndex[base.replace(/'s$|s'$|s$/, "")] || tagIndex[base + "s"] || tagIndex[base.replace(/'s$|s'$/, "") + "s"] || null;
+}
+
+/** Gives every #Tag in already-escaped plain text its hover text. */
+function tipTags(html) {
+  return html.replace(/(^|[\s(,])#([A-Z][\w-]*(?: \([^)\n]{1,24}\))?)/g, (m, pre, name) => { const tip = tagTip(name); return tip ? `${pre}<span class="tip" data-tip="${escapeHtml(tip)}">#${name}</span>` : m; });
 }
 
 /** Hover text for a tag: its name, what kind it is, and what it does. */
@@ -3279,6 +3284,7 @@ function tagTip(raw) {
   const kind = t.kind === "Character" ? "character tag" : t.kind.toLowerCase() + " tag";
   return `**#${t.name}** · ${kind}\n${t.text}`;
 }
+window.bhTagTip = tagTip;   // the Markdown renderer above lives outside this script
 
 const SIZE_CLASS = { small: "sz-s", large: "sz-l", huge: "sz-xl" };
 
@@ -6331,7 +6337,7 @@ function drawBondsCard() {
     `<details class="callout"><summary><b>How Bonds work</b></summary>${ruleText("ref.bondRules.establish")}${ruleText("ref.bondRules.limit")}</details>
     ${s.bonds.length ? `<div class="bond-glance">${s.bonds.map((b, bi) => { const rs = b.types.map(resolveBond).filter(Boolean); const n = rs.reduce((c, r) => c + r.bond.moves.filter((m, mi) => b.moves[bondMoveKey(r.ref, m, mi)]).length, 0); return `<div class="bg-row" style="--bc:${b.color || CAT_HUES[bi % CAT_HUES.length]}"><b>${escapeHtml(b.with || "Unnamed")}</b><span>${rs.map(r => escapeHtml(r.bond.name)).join(" + ") || "no type yet"}</span><span class="chip ${n > bondLimit(b) ? "bad" : "strong"}">${n} / ${bondLimit(b)}</span></div>`; }).join("")}</div>` : ""}
     <div class="row"><span class="label">${withTip("Extra Bond Moves with everyone", "Some Moves and abilities raise the limit of 4 Bond Moves. Add it here for every Bond. For one person only, use the box on their Bond.")}</span>${stepper("bondExtra", 0, 10, signed, "Extra Bond Moves with everyone")}</div>
-    ${list || '<div class="callout">No Bonds yet. Make one with another #Player when your story ties you together.</div>'}
+    ${list || `<div class="callout">${formatRules("No Bonds yet. Make one with another #Player when your story ties you together.")}</div>`}
     <div class="row"><button class="btn" data-action="bond-new">＋ New Bond with someone</button>${editingRules ? '<button class="btn small outline" data-action="bond-new-rules">＋ New shared Bond type</button>' : ""}</div>`,
     { extra: `<b>${s.bonds.length}</b> held`, notes: false, onBoard: false }
   );
@@ -8247,7 +8253,7 @@ function drawItemCard(p, inGrid) {
   }
   return `<div class="item-card${kind}${selectedItem === p.uid ? " selected" : ""}" data-item="${escapeHtml(p.uid)}" style="${gridStyle}${col}" tabindex="0" aria-label="${escapeHtml(info.name)}">`
     + `<span class="item-name">${escapeHtml(p.custom?.name || info.name)}</span>`
-    + `<span class="item-brief">${escapeHtml(stripMarks(brief))}</span>`
+    + `<span class="item-brief">${tipTags(escapeHtml(stripMarks(brief)))}</span>`
     + `${badge}</div>`;
 }
 
@@ -8652,7 +8658,7 @@ function drawItemList(beside) {
 
   const rows = shown.map(x => {
     const gear = x.type === "Armor" || x.type === "Weapon";
-    const tg = gear ? (x.tags || []).slice(0, 5).map(t => `<span class="tg">${escapeHtml(t)}</span>`).join("") : "";
+    const tg = gear ? (x.tags || []).slice(0, 5).map(t => { const tip = tagTip(t); return `<span class="tg${tip ? " tip" : ""}"${tip ? ` data-tip="${escapeHtml(tip)}"` : ""}>${escapeHtml(t)}</span>`; }).join("") : "";
     const btn = `<button class="library-item" data-open-item="${escapeHtml(x.name)}">`
       + `<span class="n">${escapeHtml(x.name)}</span>`
       + `<span class="chip">${escapeHtml(typeof x.tier === "number" ? TIER_NAMES[x.tier] : x.type)}</span>`
@@ -8668,7 +8674,7 @@ function drawItemList(beside) {
       <select class="write" id="itemType" aria-label="Type">${typeOpts}</select>
       <select class="write" id="itemTier" aria-label="Grade">${tierOpts}</select>
     </div>
-    <div class="item-chips">${chipSet.map(c => `<button class="fchip${library.chips.includes(c) ? " on" : ""}" data-action="item-chip" data-c="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("")}${library.chips.length || library.cat ? `<button class="fchip" data-action="item-chip" data-c="">Clear</button>` : ""}</div>
+    <div class="item-chips">${chipSet.map(c => `<button class="fchip${library.chips.includes(c) ? " on" : ""}" data-action="item-chip" data-c="${escapeHtml(c)}"${tagTip(c) ? ` data-tip="${escapeHtml(tagTip(c))}"` : ""}>${escapeHtml(c)}</button>`).join("")}${library.chips.length || library.cat ? `<button class="fchip" data-action="item-chip" data-c="">Clear</button>` : ""}</div>
     ${[...new Set(RULES.items.filter(x => !x.hidden && (!library.type || x.type === library.type)).map(x => x.cat).filter(Boolean))].length < 60 ? `<select class="write" id="itemCat" aria-label="Weapon or item kind"><option value="">All kinds (Swords, Bows, Firearms…)</option>${[...new Set(RULES.items.filter(x => !x.hidden && (!library.type || x.type === library.type)).map(x => x.cat).filter(Boolean))].sort().map(c => `<option${library.cat === c ? " selected" : ""}>${escapeHtml(c)}</option>`).join("")}</select>` : ""}
     ${sheet() ? `<div><button class="btn small" data-action="item-create">✦ Create my own item</button></div>` : ""}
     ${editingRules ? `<div><button class="gm-btn" data-action="item-rule-new">＋ New item</button></div>` : ""}
