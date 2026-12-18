@@ -1345,6 +1345,9 @@ textarea.grow { resize: none; overflow: hidden; min-height: 34px; display: block
 /* ---- batch 3 ---- */
 .adv-opt { display: flex; align-items: flex-start; gap: 8px; padding: 3px 4px; border-radius: 6px; min-width: 0; }
 .advb-ticks { display: flex; gap: 3px; flex: none; flex-wrap: nowrap; padding-top: 2px; }
+.advb-ticks.stack { display: grid; grid-template-columns: repeat(var(--tc), auto); gap: 3px; }
+.adv-opt .btn { white-space: nowrap; flex: none; align-self: center; }
+.adv-opt { align-items: center; }
 .adv-text { flex: 1 1 auto; min-width: 0; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
 .adv-count { flex: none; margin-left: 4px; }
 .adv-opt.part { background: color-mix(in srgb, var(--accent) 8%, transparent); }
@@ -2084,8 +2087,15 @@ body.compact .section-body{padding-top:6px;padding-bottom:6px}body.compact .rule
 .pin-btn { margin-left: auto; border: 0; background: none; cursor: pointer; font-size: 15px; opacity: .35; filter: grayscale(1); padding: 0 4px; }
 .pin-btn[aria-pressed="true"] { opacity: 1; filter: none; }
 .pin-btn:hover { opacity: .8; }
-.pm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); gap: 10px; align-items: start; }
-.pm-card { margin: 0; }
+.pm-grid { columns: 3 300px; column-gap: 12px; }
+.pm-card { margin: 0 0 12px; display: block; break-inside: avoid; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.pm-card > summary { padding: 2px 0; }
+.pm-card .rc-name { font-size: 17px; }
+.pm-card[open] > summary { border-bottom: 1px solid color-mix(in srgb, var(--cc) 35%, transparent); padding-bottom: 6px; margin-bottom: 6px; }
+.pm-body { font-size: 14.5px; }
+.pm-body .res { display: block; }
+.pm-body .res-k { display: inline-flex; margin-right: 6px; }
+.pm-body ul { padding-left: 18px; margin: 4px 0; }
 .pm-card > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; }
 .pm-card > summary::-webkit-details-marker { display: none; }
 .pm-card > summary::before { content: "▸"; color: var(--cc); }
@@ -4188,7 +4198,8 @@ function section(id, title, body, { extra = "", notes = true, cls = "", onBoard 
 
   // Default second-edition layout: the right-hand boxes start at a fixed column, so the two columns never mix.
   const rightCol = cols && cols < 12 && E2_RIGHT.has(id) && !(layout?.order || []).length && typeof layout?.width?.[id] !== "number";
-  const style = (cols ? (rightCol ? `grid-column:${13 - cols} / span ${cols};` : `grid-column:span ${cols};`) : "") + extraStyle;
+  const leftCol = cols && cols < 12 && !rightCol && E2_LEFT.has(id) && !(layout?.order || []).length && typeof layout?.width?.[id] !== "number";
+  const style = (cols ? (rightCol ? `grid-column:${13 - cols} / span ${cols};` : leftCol ? `grid-column:1 / span ${cols};` : `grid-column:span ${cols};`) : "") + extraStyle;
   const bodyStyle = onBoard ? sectionBodyStyle(height) : "";
 
   return `<section class="section ${cls} ${closed ? "closed" : ""}" data-section="${escapeHtml(id)}" style="${style}">`
@@ -6167,7 +6178,7 @@ const SHEET_SECTIONS = {
 
         const state = ticked >= boxes ? "done" : ticked ? "part" : "";
         return `<div class="adv-opt ${state}">`
-          + `<div class="advb-ticks">${ticks}</div>`
+          + `<div class="advb-ticks${boxes > 3 ? " stack" : ""}" style="--tc:${boxes > 3 ? Math.ceil(boxes / 2) : boxes}">${ticks}</div>`
           + `<span class="adv-text">${escapeHtml(text.trim())}</span>`
           + (ticked ? `<span class="adv-count">${state === "done" ? "✓ taken" : ticked + " / " + boxes}</span>` : "")
           + `</div>`;
@@ -6501,7 +6512,7 @@ const SHEET_SECTIONS = {
   pinnedMoves() {
     const s = sheet();
     const list = (s.pinMoves || []).map(findMove).filter(Boolean);
-    const cards = list.map(m => `<details class="rcard pm-card" style="--cc:${m.hue}"${pinMoveOpen[m.key] ? " open" : ""} data-move="${escapeHtml(m.key)}"><summary class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(m.cat)}${/^(path|cls|strug|bond|tal|flaw):/.test(m.key) ? ` · <i>${escapeHtml(s.name || "this character")}'s</i>` : ""}</span><button class="remove" data-action="move-pin" data-n="${escapeHtml(m.key)}" aria-label="Unpin ${escapeHtml(m.name)}" title="Unpin">×</button></summary>${m.html || formatRules(m.body)}</details>`).join("");
+    const cards = list.map(m => `<details class="rcard pm-card" style="--cc:${m.hue}"${pinMoveOpen[m.key] ? " open" : ""} data-move="${escapeHtml(m.key)}"><summary class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(m.cat)}${/^(path|cls|strug|bond|tal|flaw):/.test(m.key) ? ` · <i>${escapeHtml(s.name || "this character")}'s</i>` : ""}</span><button class="remove" data-action="move-pin" data-n="${escapeHtml(m.key)}" aria-label="Unpin ${escapeHtml(m.name)}" title="Unpin">×</button></summary><div class="rules e2-rules pm-body">${m.html || formatRules(m.body)}</div></details>`).join("");
     return section("pinnedMoves", label("secPinnedMoves", "Pinned Moves"),
       (cards ? `<div class="pm-grid">${cards}</div>` : `<div class="hint">Pin the Moves you use most with 📌 on the Moves tab, the Paths tab, the Class Options tab, or beside your Struggle, Bond, Talent and Flaw Moves, and they show up here with where they come from and what they do. Click a Stat inside one to roll it.</div>`)
       + `<div class="row" style="margin-top:6px"><select class="write" id="pinMoveSel" aria-label="Pin a Move" style="flex:1;min-width:0"><option value="">＋ Pin a Move…</option>${s.e2 && E2R().moves ? (E2R().groups || []).map(g => `<optgroup label="${escapeHtml(g.name)}">${E2R().moves.filter(m => m.group === g.id && !(s.pinMoves || []).includes(m.name)).map(m => `<option>${escapeHtml(m.name)}</option>`).join("")}</optgroup>`).join("") : (R.moves || []).map(g => `<optgroup label="${escapeHtml(g.name)}">${g.cards.filter(c => !(s.pinMoves || []).includes(c.name)).map(c => `<option>${escapeHtml(c.name)}</option>`).join("")}</optgroup>`).join("")}</select></div>`,
@@ -6558,7 +6569,7 @@ const SHEET_SECTIONS = {
       ["habit", "Habit", ["Hums when nervous", "Taps their weapon", "Never sits with their back to a door", "Chews things", "Counts everything", "Talks to their gear", "Cracks knuckles", "Bites their nails", "Whistles", "Collects small stones", "Always eating", "Prays before every meal", "Sharpens blades when thinking", "Flips a coin", "Quotes old sayings", "Sketches everyone they meet", "Keeps a tally of debts", "Pets every animal", "Laughs at the wrong time", "Fidgets with a ring", "Names their weapons", "Writes everything down"], "A small thing they always do."],
     ];
     return section("appearance", label("secAppearance", "Appearance"),
-      `<div class="hint">Write as much or as little as you like, alongside or instead of a picture. Hover a name for ideas.</div><div class="callout keep">${withTip("<b>Appearance can be a Trait.</b>", "**Appearance.** Something you fill in (Body, Face, Voice, Habit and so on) can count as a Trait: when it clearly fits how you go about a roll, like a Lanky body squeezing through a gap or a Gravelly voice intimidating someone, add 1 {boost} die. Still only one Boost from your Ancestry and Traits per roll.")} A trait that fits how you act adds 1 ${e2Die("boost")} Boost die.</div>`
+      `<div class="hint">Write as much or as little as you like, alongside or instead of a picture. Hover a name for ideas.</div>`
       + `<div class="look-grid">${F.map(f => field(...f)).join("")}</div>`
       + `<label class="stack"><span class="label">More details</span>${textBox("look", 'placeholder="Anything else: a smell, a habit, what changes when they\'re angry…"')}</label>`,
       { notes: false });
@@ -6607,8 +6618,9 @@ const E2_ORDER = ["proficiency", "ability", "boost", "challenge", "difficulty", 
 const e2Die = k => window.BHMD ? BHMD.die(k) : k;
 const e2Sym = k => window.BHMD ? BHMD.sym(k) : k;
 // Short Stats are swapped out before the rules formatter runs (it only knows the old Stats), then coloured.
-const e2fmt = t => formatRules(String(t || "").replace(/(^|[\s(\/,+−-])(\+?)(BRA|AGI|INT|CUN|WIL|PRE)\b/g, "$1\u0001$2$3\u0002")).replace(/^<p>|<\/p>$/g, "")
-  .replace(/\u0001(\+?)(BRA|AGI|INT|CUN|WIL|PRE)\u0002/g, (m, plus, st) => `<span class="statw st-${st} tip" data-tip="${escapeHtml(`**${E2_FROM_SHORT[st]}.** ` + ((E2R().stats || []).find(x => x.name === E2_FROM_SHORT[st])?.use || ""))}">${plus}${st}</span>`);
+const E2_TOK = ["BRA", "AGI", "INT", "CUN", "WIL", "PRE"];
+const e2fmt = t => formatRules(String(t || "").replace(/(^|[\s(\/,+−-])(\+?)(BRA|AGI|INT|CUN|WIL|PRE)\b/g, (m, pre, plus, st) => `${pre}\u0001${plus ? "p" : "q"}${"abcdef"[E2_TOK.indexOf(st)]}\u0002`)).replace(/^<p>|<\/p>$/g, "")
+  .replace(/\u0001([pq])([a-f])\u0002/g, (m, pl, n) => { const st = E2_TOK["abcdef".indexOf(n)]; return `<span class="statw st-${st} tip" data-tip="${escapeHtml(`**${E2_FROM_SHORT[st]}.** ` + ((E2R().stats || []).find(x => x.name === E2_FROM_SHORT[st])?.use || ""))}">${pl === "p" ? "+" : ""}${st}</span>`; });
 /** Second-edition Stats written short (+BRA, AGI…) get their colour and a hover tip, as Stats do everywhere on the site. */
 const e2StatWords = h => h.replace(/(^|[\s(\/,>+−-])(\+?)(BRA|AGI|INT|CUN|WIL|PRE)\b(?![^<]*>)/g, (m, pre, plus, st) => `${pre}<span class="statw st-${st} tip" data-tip="${escapeHtml(`**${E2_FROM_SHORT[st]}.** ` + ((E2R().stats || []).find(x => x.name === E2_FROM_SHORT[st])?.use || ""))}">${plus}${st}</span>`);
 const e2md = t => e2StatWords(window.BHMD ? BHMD.render(String(t || ""), { symbols: true }) : formatRules(t));
@@ -6967,7 +6979,7 @@ function e2WoundsSection() {
   }).join("");
   const nDeb = e2DebOn().length;
   return section("wounds", label("secHp", "HP & Debilities"),
-    `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wound thresholds:** at ${thr.map(x => `${x.name} (${x.n})`).join(", ")} you take a Wound. You take it again each time you drop past one after healing above it. At 0 HP, *Face Death*.`)}<span class="e2-hp-adj">${withTip('<span class="label">Max HP</span>', `**Max HP.** Your class's Starting HP is ${+k?.hpBase || 8}. If something raises or lowers your max HP (a curse, a blessing, an old wound), change it here. Leveling up never does.`)} ${stepper("e2.hpAdj", -30, 30, v => (v > 0 ? "+" : "") + v, "Change max HP")}</span></div>
+    `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wound thresholds:** at ${thr.map(x => `${x.name} (${x.n})`).join(", ")} you take a Wound. You take it again each time you drop past one after healing above it. At 0 HP, *Face Death*.`)}<span class="e2-hp-adj">${withTip('<span class="label">Max HP change</span>', `**Max HP change.** Your class's Starting HP is ${+k?.hpBase || 8}. If something raises or lowers your max HP (a curse, a blessing, an old wound), change it here. Leveling up never does.`)} ${stepper("e2.hpAdj", -30, 30, v => (v > 0 ? "+" : "") + v, "Change max HP")}</span></div>
     <div class="e2-hp-track" role="group" aria-label="HP track">${track}</div>
     <div class="e2-hp-key hint keep">${thr.map(x => `<span class="thr-key">${x.mark}</span> Wound at ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
     <div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
@@ -7083,6 +7095,7 @@ Object.assign(SECTION_NAMES, { stats: "Stats", turn: "Your turn", training: "Anc
 DEFAULT_SHEET_ORDER.splice(0, DEFAULT_SHEET_ORDER.length, "stats", "wounds", "training", "conditions", "turn", "levels", "advancements", "pinned", "trackers", "camping", "startingMove",
   "pinnedMoves", "loadout", "quirksDrive", "appearance", "relationships", "notes");
 var E2_RIGHT = new Set(["wounds", "conditions", "levels", "pinned", "trackers", "startingMove"]);
+var E2_LEFT = new Set(["stats", "training", "turn", "advancements"]);
 Object.assign(SECTION_DEFAULTS, { trackers: 7, stats: 5, wounds: 7, training: 5, conditions: 7, turn: 5, levels: 7, advancements: 5, pinned: 7, camping: 7, startingMove: 7 });
 
 function sheetOrder() {
