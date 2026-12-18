@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797557572259,
-  "version": "v2.11",
-  "vname": "Earned Training"
+  "stamp": 1797558170212,
+  "version": "v2.12",
+  "vname": "Living Pages"
  },
  "ref": {
   "notes": {
@@ -23006,7 +23006,7 @@ window.BH_RULES = {
      "group": "personal",
      "name": "End the Session",
      "roll": "No roll",
-     "md": "This is a Move: make it every time you **reach the end of a session**. #Players answer these questions together:\n\n- **#Players:** did any of us add **Depth** to a Relationship?\n- **#Players:** did we defeat a dangerous threat, explore a new and important location, or find a memorable treasure?\n- **#Players:** did we learn something new and important about the world or a #Nonplayer?\n\nFor each \"Yes\", every #Player marks 1 **Experience** (5 boxes fill a Level). Then the #Players answer the Group Playbook questions together:\n\n- **#Players:** did our group win a fight, finish a job, or survive a danger that needed every one of us to pull it off?\n- **#Players:** did our group act on what it stands for, or change because of it?\n\nFor each \"Yes\", the Oracle ticks 1 Progress on the Group Playbook. Then each #Player answers these alone:\n\n- **Each #Player:** did one of your Flaws influence your actions or choices?\n- **Each #Player:** did you act on your Drive?\n- **Each #Player:** did you confront, deepen, or reveal something about your Struggle?\n\nIf you answer \"Yes\" to any of these, regain 2 HP.\n\n*What's the image everyone takes home from tonight? What's left hanging for next time?*",
+     "md": "This is a Move: make it every time you **reach the end of a session**. #Players answer these questions together:\n\n- **#Players:** did any of us add **Depth** to a Relationship?\n- **#Players:** did we defeat a dangerous threat, explore a new and important location, or find a memorable treasure?\n- **#Players:** did we learn something new and important about the world or a #Nonplayer?\n\nFor each \"Yes\", every #Player marks 1 **Experience** (5 boxes fill a Level). Then the #Players answer the Group Playbook questions together:\n\n- **#Players:** did our group win a fight, finish a job, or survive a danger that needed every one of us to pull it off?\n- **#Players:** did our group act on what it stands for, or change because of it?\n\nFor each \"Yes\", the Oracle ticks 1 Progress on the Group Playbook. Then each #Player answers these alone:\n\n- **Each #Player:** did one of your Flaws influence your actions or choices?\n- **Each #Player:** did you act on your Drive?\n- **Each #Player:** did you confront, deepen, or reveal something about your Struggle?\n\nIf you answer \"Yes\" to any of these, choose one: clear 1 Condition, or regain 2 HP.\n\n*What's the image everyone takes home from tonight? What's left hanging for next time?*",
      "was": "End the Session",
      "turn": "Not in a fight"
     },

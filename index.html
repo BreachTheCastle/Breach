@@ -1899,8 +1899,12 @@ body.compact .section-body{padding-top:6px;padding-bottom:6px}body.compact .rule
 #musicBtn { min-width: 34px; }
 .bk-ink { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #1d1424, #0d0a12); }
 .bk-strip { position: absolute; overflow: hidden; will-change: transform; box-shadow: 2px 0 6px rgba(0,0,0,.25); }
-.bk-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-.bk-candle { position: fixed; inset: 0; z-index: 18; pointer-events: none; background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(255,150,40,.10) 75%, rgba(60,25,5,.35) 100%); mix-blend-mode: multiply; }
+.bk-bg { position: fixed; inset: 0; z-index: 17; pointer-events: none; }
+#bk-fx { position: fixed; inset: 0; z-index: 9600; pointer-events: none; overflow: hidden; }
+.bk-bit { position: absolute; display: block; pointer-events: none; transform: translate(-50%,-50%); will-change: transform, opacity; }
+.bk-candle { position: fixed; inset: 0; z-index: 17; pointer-events: none; background: radial-gradient(ellipse 120% 90% at 50% 45%, rgba(255,190,90,.07) 0%, rgba(255,150,40,.10) 55%, rgba(70,30,5,calc(.42 * var(--k, 1))) 100%); }
+.bk-candle i { position: absolute; bottom: -120px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,110,calc(.38 * var(--k, 1))) 0%, rgba(255,140,40,calc(.18 * var(--k, 1))) 40%, rgba(255,120,30,0) 70%); }
+.bk-candle i:first-child { left: -160px; } .bk-candle i:last-child { right: -160px; }
 .bk-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 1px solid rgba(255,255,255,.6); }
 .e2-combo { border-collapse: collapse; margin: 4px 0 8px; width: 100%; } .e2-combo td, .e2-combo th { border: 1px solid var(--rule); padding: 4px 8px; text-align: left; vertical-align: top; }
 .book-grid { display: grid; grid-template-columns: max-content minmax(140px, 1fr) max-content; gap: 10px 12px; align-items: center; }
@@ -3586,7 +3590,8 @@ function endSessionDialog() {
   openDialog("End the Session", `<div class="eos">
     <h4>Together: each "Yes" marks 1 Experience</h4>${xpQ.map((q, i) => ck("xp", i, q)).join("")}
     <h4>Your Group: each "Yes" ticks 1 Progress</h4><p class="hint">This is the GM's job: they mark Group Progress for the whole group.</p><ul class="eos-gm">${grpQ.map(q => `<li>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ul>
-    <h4>On your own: if any is "Yes", regain 2 HP</h4>${ownQ.map((q, i) => ck("own", i, q)).join("")}
+    <h4>On your own: if any is "Yes", clear 1 Condition or regain 2 HP</h4>${ownQ.map((q, i) => ck("own", i, q)).join("")}
+    <div class="row" style="gap:6px;margin:4px 0 0 24px"><span class="hint keep">If yes:</span><select class="write" id="eosOwn" aria-label="Clear a Condition or regain HP"><option value="hp">Regain 2 HP</option>${Object.keys(e2().conds || {}).filter(c => e2().conds[c]).map(c => `<option value="c:${escapeHtml(c)}">Clear ${escapeHtml(c)}</option>`).join("")}</select></div>
     <p class="hint">Applying also clears every once-per-Scene, Camp and Session box.</p>
     <div class="toolbar"><button class="btn" data-action="eos-apply">End the Session</button><button class="btn outline" data-action="dialog-close">Cancel</button></div></div>`, null, { wide: true });
 }
@@ -3594,7 +3599,11 @@ function applyEndSession() {
   const s = sheet(), e = e2(), box = $("#modal"), yes = g => [...box.querySelectorAll(`input[data-eos="${g}"]:checked`)], done = [];
   const xp = yes("xp").length;
   if (xp) { const b = +e.xp || 0; e.xp = Math.min(5, b + xp); done.push(`+${xp} Experience`); if (b + xp >= 5) done.push("Experience full: press Level Up"); }
-  if (yes("own").length) { const h = e2HealHp(2); if (h) done.push(`+${h} HP`); }
+  if (yes("own").length) {
+    const pick = $("#eosOwn")?.value || "hp";
+    if (pick.startsWith("c:")) { const c = pick.slice(2); if (e.conds?.[c]) { e.conds[c] = 0; done.push(`${c} cleared`); } }
+    else { const h = e2HealHp(2); if (h) done.push(`+${h} HP`); }
+  }
   const n = resetUsed(2); if (n) done.push(`${n} used box${n === 1 ? "" : "es"} cleared`);
   closeDialog(); changed(true);
   setStatus("Session ended: " + (done.join(", ") || "nothing marked"));
@@ -9176,7 +9185,7 @@ function drawVersion() {
    Every sound and every note of music is made here in the browser, so there
    are no sound files and nothing to license. Settings stay on this device.
    ============================================================================ */
-const BOOK_DEF = { turn: "fade", bg: "none", sfx: true, sfxVol: 0.6, music: true, musicVol: 0.35 };
+const BOOK_DEF = { turn: "fade", bg: "none", bgAmt: 1, mark: "ink", markOn: "marks", box: "unfold", sfx: true, sfxVol: 0.6, music: true, musicVol: 0.35, musicStyle: "calm" };
 const BHBook = (() => {
   let cfg = { ...BOOK_DEF };
   try { Object.assign(cfg, JSON.parse(localStorage.getItem("bh-book") || "{}")); } catch (e) {}
@@ -9217,12 +9226,29 @@ const BHBook = (() => {
     o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05);
     return o;
   }
+  const R2 = (a, b) => a + Math.random() * (b - a);
   const SFX = {
     page() { const t = now(); burst(t, 0.32, { f0: 700, f1: 2600, q: 0.7, peak: 0.28, attack: 0.05 }); burst(t + 0.2, 0.35, { f0: 2400, f1: 900, q: 0.6, peak: 0.18, attack: 0.04 }); burst(t + 0.5, 0.09, { type: "lowpass", f0: 260, peak: 0.25 }); },
     burn() { const t = now(); burst(t, 1.1, { type: "lowpass", f0: 300, f1: 1600, peak: 0.3, attack: 0.35 });
       for (let i = 0; i < 26; i++) burst(t + Math.random() * 1.1, 0.012 + Math.random() * 0.02, { type: "highpass", f0: 1800 + Math.random() * 2500, peak: 0.12 + Math.random() * 0.2, attack: 0.002 }); },
     fade() { const t = now(); burst(t, 0.3, { f0: 1500, f1: 3200, q: 0.5, peak: 0.12, attack: 0.08 }); },
-    ink() { const t = now(); for (let i = 0; i < 3; i++) burst(t + i * 0.045, 0.05, { f0: 3800 + i * 300, q: 2.5, peak: 0.16, attack: 0.004 }); },
+    quill() { const t = now(); for (let i = 0; i < 3; i++) burst(t + i * 0.045, 0.05, { f0: 3800 + i * 300, q: 2.5, peak: 0.16, attack: 0.004 }); },
+    chime() { const t = now(); tone(t, 1318.5, 0.7, { peak: 0.07 }); tone(t + 0.06, 1975.5, 0.6, { peak: 0.05 }); },
+    zap() { const t = now(); const o = tone(t, 1800, 0.18, { type: "sawtooth", peak: 0.05 }); o.frequency.exponentialRampToValueAtTime(180, t + 0.16); burst(t, 0.15, { type: "highpass", f0: 3000, peak: 0.12, attack: 0.002 }); },
+    frost() { const t = now(); [2637, 3136, 3951].forEach((f, i) => tone(t + i * 0.05, f, 0.35, { peak: 0.035 })); burst(t, 0.3, { type: "highpass", f0: 6000, peak: 0.05, attack: 0.02 }); },
+    mystic() { const t = now(); const o = tone(t, 220, 0.9, { type: "triangle", peak: 0.08, attack: 0.08 }); o.frequency.exponentialRampToValueAtTime(330, t + 0.8); tone(t + 0.1, 880, 0.8, { peak: 0.03, attack: 0.1 }); },
+    drip() { const t = now(); const o = tone(t, 900, 0.12, { peak: 0.12 }); o.frequency.exponentialRampToValueAtTime(300, t + 0.1); },
+    rustle() { const t = now(); burst(t, 0.3, { f0: 2500, f1: 4000, q: 0.5, peak: 0.08, attack: 0.05 }); },
+    coin() { const t = now(); [[2093, 0], [2637, 0.07], [2093, 0.16]].forEach(([f, d]) => { tone(t + d, f, 0.3, { type: "square", peak: 0.025 }); tone(t + d, f * 1.5, 0.25, { peak: 0.02 }); }); },
+    bloop() { const t = now(); const o = tone(t, 300, 0.15, { peak: 0.12 }); o.frequency.exponentialRampToValueAtTime(900, t + 0.12); },
+    puff() { const t = now(); burst(t, 0.35, { type: "lowpass", f0: 900, f1: 200, peak: 0.16, attack: 0.03 }); },
+    holy() { const t = now(); [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(t + i * 0.03, f, 1.1, { peak: 0.035, attack: 0.08 })); },
+    pluck() { const t = now(); tone(t, 784, 0.4, { type: "triangle", peak: 0.08 }); tone(t + 0.08, 1046.5, 0.4, { type: "triangle", peak: 0.06 }); },
+    blip() { const t = now(); tone(t, 880, 0.06, { type: "square", peak: 0.04 }); tone(t + 0.06, 1320, 0.08, { type: "square", peak: 0.04 }); },
+    pop() { const t = now(); burst(t, 0.06, { f0: 1200, q: 1, peak: 0.25, attack: 0.002 }); },
+    open() { const t = now(); burst(t, 0.22, { f0: 600, f1: 1800, q: 0.7, peak: 0.08, attack: 0.04 }); },
+    close() { const t = now(); burst(t, 0.18, { f0: 1600, f1: 500, q: 0.7, peak: 0.08, attack: 0.02 }); burst(t + 0.15, 0.06, { type: "lowpass", f0: 250, peak: 0.12 }); },
+    glitch() { const t = now(); for (let i = 0; i < 5; i++) tone(t + i * 0.05, R2(200, 1600), 0.04, { type: "square", peak: 0.04 }); },
     glow() { const t = now(); tone(t, 1318.5, 0.7, { peak: 0.07 }); tone(t + 0.06, 1975.5, 0.6, { peak: 0.05 }); },
     stamp() { const t = now(); const o = tone(t, 140, 0.18, { peak: 0.35 }); o.frequency.exponentialRampToValueAtTime(60, t + 0.15); burst(t, 0.04, { type: "lowpass", f0: 900, peak: 0.2, attack: 0.002 }); },
     ink() { const t = now(); burst(t, 0.7, { type: "lowpass", f0: 180, f1: 700, peak: 0.25, attack: 0.25 }); burst(t + 0.05, 0.5, { f0: 500, f1: 300, q: 3, peak: 0.08, attack: 0.2 }); },
@@ -9237,12 +9263,23 @@ const BHBook = (() => {
     try { SFX[name](); } catch (e) {}
   }
 
-  /* ---------- Music: a slow, soft piece in D Dorian, made fresh each time ---------- */
+  /* ---------- Music: four styles, each made fresh as it plays ---------- */
   const NOTE = n => 440 * Math.pow(2, (n - 69) / 12);
-  // Chords as MIDI notes (root, fifth, octave, third...). Dm, C, G, Am, Dm, F, C, Dm.
-  const PROG = [[50, 57, 62, 65, 69], [48, 55, 60, 64, 67], [43, 50, 55, 59, 62], [45, 52, 57, 60, 64], [50, 57, 62, 65, 69], [41, 48, 53, 57, 60], [48, 55, 60, 64, 67], [50, 57, 62, 65, 69]];
-  const SCALE = [62, 64, 65, 67, 69, 71, 72, 74, 76];
-  const BEAT = 60 / 62;
+  const STYLES = {
+    // D Dorian, slow and soft: lute, pad and flute.
+    calm: { prog: [[50, 57, 62, 65, 69], [48, 55, 60, 64, 67], [43, 50, 55, 59, 62], [45, 52, 57, 60, 64], [50, 57, 62, 65, 69], [41, 48, 53, 57, 60], [48, 55, 60, 64, 67], [50, 57, 62, 65, 69]],
+      scale: [62, 64, 65, 67, 69, 71, 72, 74, 76], bpm: 62, pat: [0, 1, 2, 3, 4, 3, 2, 1], step: 0.5, oct: 0, pad: 0.05, flute: 0.25, skip: 0.18 },
+    // G major, a lively tavern jig with a soft drum.
+    tavern: { prog: [[43, 50, 55, 59, 62], [48, 55, 60, 64, 67], [50, 57, 62, 66, 69], [43, 50, 55, 59, 62], [40, 47, 52, 55, 59], [48, 55, 60, 64, 67], [50, 57, 62, 66, 69], [43, 50, 55, 59, 62]],
+      scale: [67, 69, 71, 72, 74, 76, 78, 79, 81], bpm: 100, pat: [0, 2, 3, 2, 1, 2, 3, 4], step: 0.5, oct: 12, pad: 0.0, flute: 0.7, skip: 0.05, drum: true },
+    // A Phrygian, slow and low: a dungeon drone with a distant bell.
+    dungeon: { prog: [[45, 52, 57, 60, 64], [46, 53, 58, 62, 65], [45, 52, 57, 60, 64], [43, 50, 55, 59, 62], [45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [40, 47, 52, 56, 59], [45, 52, 57, 60, 64]],
+      scale: [57, 58, 60, 62, 64, 65, 67, 69], bpm: 46, pat: [0, null, 2, null, 1, null, null, 3], step: 0.5, oct: -12, pad: 0.08, flute: 0.15, skip: 0.3, bell: true },
+    // E Lydian, bright and dreamy: a shimmering harp.
+    mystic: { prog: [[40, 47, 56, 59, 63], [42, 49, 54, 58, 61], [40, 47, 56, 59, 63], [37, 44, 49, 52, 56], [40, 47, 56, 59, 63], [45, 52, 57, 61, 64], [42, 49, 54, 58, 61], [40, 47, 56, 59, 63]],
+      scale: [64, 66, 68, 70, 71, 73, 75, 76, 78], bpm: 56, pat: [0, 2, 4, 3, 1, 3, 4, 2, 0, 2, 4, 3, 1, 3, 4, 2], step: 0.25, oct: 12, pad: 0.05, flute: 0.3, skip: 0.25 },
+  };
+  const ST = () => STYLES[cfg.musicStyle] || STYLES.calm;
   let mTimer = null, mBar = 0, mNext = 0, mel = 4;
   function pluck(t, n, vel) {
     const o = ac.createOscillator(); o.type = "triangle"; o.frequency.value = NOTE(n);
@@ -9253,11 +9290,12 @@ const BHBook = (() => {
     o.connect(f); o2.connect(g2); g2.connect(f); f.connect(g); g.connect(musBus); g.connect(verb);
     o.start(t); o2.start(t); o.stop(t + 2.3); o2.stop(t + 2.3);
   }
-  function pad(t, notes, dur) {
+  function pad(t, notes, dur, vol) {
+    if (!vol) return;
     notes.forEach((n, i) => {
       const o = ac.createOscillator(); o.type = "sine"; o.frequency.value = NOTE(n - 12);
       o.detune.value = (i % 2 ? 4 : -4);
-      const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.05, t + dur * 0.4); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.6);
+      const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + dur * 0.4); g.gain.linearRampToValueAtTime(0.0001, t + dur + 0.6);
       o.connect(g); g.connect(musBus); g.connect(verb); o.start(t); o.stop(t + dur + 0.7);
     });
   }
@@ -9265,23 +9303,29 @@ const BHBook = (() => {
     const o = ac.createOscillator(); o.type = "sine"; o.frequency.value = NOTE(n);
     const lfo = ac.createOscillator(); lfo.frequency.value = 5; const lg = ac.createGain(); lg.gain.value = NOTE(n) * 0.004;
     lfo.connect(lg); lg.connect(o.frequency);
-    const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.06, t + 0.12); g.gain.setValueAtTime(0.06, t + dur - 0.15); g.gain.linearRampToValueAtTime(0.0001, t + dur);
+    const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.06, t + 0.12); g.gain.setValueAtTime(0.06, t + Math.max(0.13, dur - 0.15)); g.gain.linearRampToValueAtTime(0.0001, t + dur);
     const b = ac.createBufferSource(); b.buffer = noise; b.loop = true; const bf = ac.createBiquadFilter(); bf.type = "bandpass"; bf.frequency.value = NOTE(n) * 2; bf.Q.value = 8; const bg = ac.createGain(); bg.gain.value = 0.15;
     b.connect(bf); bf.connect(bg); bg.connect(g);
     o.connect(g); g.connect(musBus); g.connect(verb);
     o.start(t); lfo.start(t); b.start(t, Math.random()); o.stop(t + dur + 0.05); lfo.stop(t + dur + 0.05); b.stop(t + dur + 0.05);
   }
+  function drum(t, low) {
+    if (low) { const o = ac.createOscillator(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(50, t + 0.12); const g = ac.createGain(); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2); o.connect(g); g.connect(musBus); o.start(t); o.stop(t + 0.25); }
+    else burst(t, 0.05, { type: "highpass", f0: 5000, peak: 0.03, attack: 0.002, out: musBus });
+  }
+  function bell(t, n) { [1, 2.76, 5.4].forEach((m, i) => { const o = ac.createOscillator(); o.frequency.value = NOTE(n) * m; const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.03 / (i + 1), t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 4); o.connect(g); g.connect(verb); g.connect(musBus); o.start(t); o.stop(t + 4.1); }); }
   function scheduleBar(t) {
-    const ch = PROG[mBar % PROG.length];
-    pad(t, [ch[0], ch[1]], BEAT * 4);
-    const pat = [0, 1, 2, 3, 4, 3, 2, 1];
-    pat.forEach((k, i) => { if (i && Math.random() < 0.18) return; pluck(t + i * BEAT / 2 + Math.random() * 0.015, ch[k], i ? 0.07 : 0.1); });
-    if (mBar % 8 >= 4 || Math.random() < 0.25) {
+    const S = ST(), BEAT = 60 / S.bpm, ch = S.prog[mBar % S.prog.length];
+    pad(t, [ch[0], ch[1]], BEAT * 4, S.pad);
+    S.pat.forEach((k, i) => { if (k == null || (i && Math.random() < S.skip)) return; pluck(t + i * BEAT * S.step + Math.random() * 0.015, ch[k] + S.oct, i ? 0.07 : 0.1); });
+    if (S.drum) for (let b = 0; b < 4; b++) drum(t + b * BEAT, b % 2 === 0);
+    if (S.bell && Math.random() < 0.35) bell(t + BEAT * Math.floor(Math.random() * 4), ch[0] + 24);
+    if (mBar % 8 >= 4 || Math.random() < S.flute) {
       let at = 0;
       while (at < 4) {
         const len = [1, 1, 2, 1.5][Math.floor(Math.random() * 4)];
-        mel = Math.max(0, Math.min(SCALE.length - 1, mel + [-2, -1, -1, 0, 1, 1, 2][Math.floor(Math.random() * 7)]));
-        const n = at === 0 ? (ch.find(x => x % 12 === SCALE[mel] % 12) ? SCALE[mel] : ch[2] + 12) : SCALE[mel];
+        mel = Math.max(0, Math.min(S.scale.length - 1, mel + [-2, -1, -1, 0, 1, 1, 2][Math.floor(Math.random() * 7)]));
+        const n = S.scale[mel];
         if (Math.random() > 0.2) flute(t + at * BEAT, n, Math.min(len, 4 - at) * BEAT);
         at += len;
       }
@@ -9289,7 +9333,7 @@ const BHBook = (() => {
     mBar++;
   }
   function musicTick() {
-    while (mNext < now() + 1.2) { scheduleBar(mNext); mNext += BEAT * 4; }
+    while (mNext < now() + 1.2) { const B = 60 / ST().bpm; scheduleBar(mNext); mNext += B * 4; }
   }
   function musicStart() {
     if (!cfg.music || mTimer || !audio()) return;
@@ -9409,6 +9453,30 @@ const BHBook = (() => {
         strip.animate([{ transform: "translateY(0) rotate(0)" }, { transform: `translateY(${innerHeight * 1.2}px) rotate(${(Math.random() - 0.5) * 24}deg)` }], { duration: 750 + Math.random() * 250, delay: k * 45 + Math.random() * 60, easing: "cubic-bezier(.55,0,1,.45)", fill: "both" });
       }
       play("tear"); setTimeout(done, 1300);
+    } else if (kind === "zoom") {
+      place(c, r, top); L.appendChild(c);
+      c.animate([{ transform: "scale(1)", opacity: 1, filter: "blur(0)" }, { transform: "scale(1.6)", opacity: 0, filter: "blur(6px)" }], { duration: 550, easing: "ease-in", fill: "forwards" }).onfinish = done;
+      main && main.animate([{ transform: "scale(.9)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }], { duration: 550, easing: "ease-out" });
+      play("whoosh"); setTimeout(done, 900);
+    } else if (kind === "curtain") {
+      const half = (side) => { const w = document.createElement("div"); w.className = "bk-strip"; Object.assign(w.style, { left: (side ? r.left + r.width / 2 : r.left) + "px", top: (r.top - top) + "px", width: (r.width / 2 + 1) + "px", height: Math.max(r.height, innerHeight) + "px" }); const cc = side ? c.cloneNode(true) : c; place(cc, r, top); cc.style.left = (side ? -r.width / 2 : 0) + "px"; cc.style.top = "0px"; w.appendChild(cc); L.appendChild(w); return w; };
+      const l = half(0), rt = half(1);
+      l.animate([{ transform: "translateX(0)" }, { transform: "translateX(-105%)" }], { duration: 700, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" });
+      rt.animate([{ transform: "translateX(0)" }, { transform: "translateX(105%)" }], { duration: 700, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }).onfinish = done;
+      play("whoosh"); setTimeout(done, 1100);
+    } else if (kind === "swirl") {
+      place(c, r, top); L.appendChild(c); c.style.transformOrigin = `50% ${Math.min(innerHeight / 2, r.height / 2)}px`;
+      c.animate([{ transform: "rotate(0) scale(1)", opacity: 1 }, { transform: "rotate(-200deg) scale(0)", opacity: 0 }], { duration: 700, easing: "cubic-bezier(.5,0,.8,.4)", fill: "forwards" }).onfinish = done;
+      play("mystic"); setTimeout(done, 1100);
+    } else if (kind === "drop") {
+      place(c, r, top); L.appendChild(c); c.style.transformOrigin = `${dir > 0 ? 0 : 100}% 0`;
+      c.animate([{ transform: "rotate(0) translateY(0)" }, { transform: `rotate(${dir * 8}deg) translateY(0)`, offset: 0.3 }, { transform: `rotate(${dir * 14}deg) translateY(${innerHeight * 1.2}px)` }], { duration: 800, easing: "cubic-bezier(.5,0,1,.5)", fill: "forwards" }).onfinish = done;
+      play("close"); setTimeout(done, 1200);
+    } else if (kind === "glitch") {
+      place(c, r, top); L.appendChild(c);
+      const kf = []; for (let i = 0; i < 8; i++) kf.push({ transform: `translate(${(Math.random() - 0.5) * 30}px, ${(Math.random() - 0.5) * 8}px)`, filter: `hue-rotate(${Math.random() * 360}deg) contrast(1.5)`, clipPath: `inset(${Math.random() * 60}% 0 ${Math.random() * 30}% 0)`, opacity: 1 - i / 8 });
+      kf.push({ opacity: 0 }); c.animate(kf, { duration: 450, easing: "steps(9)", fill: "forwards" }).onfinish = done;
+      play("glitch"); setTimeout(done, 800);
     } else {
       place(c, r, top); L.appendChild(c);
       c.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-10px)" }], { duration: 400, easing: "ease", fill: "forwards" }).onfinish = done;
@@ -9417,22 +9485,117 @@ const BHBook = (() => {
     }
   }
 
-  /* ---------- Background: dust, embers, snow and more drifting behind the pages ---------- */
+  /* ---------- Click effects ---------- */
+  const FXL = () => { let l = document.getElementById("bk-fx"); if (!l) { l = document.createElement("div"); l.id = "bk-fx"; document.body.appendChild(l); } return l; };
+  function bit(x, y, css, html = "") {
+    const e = document.createElement("i"); e.className = "bk-bit"; e.innerHTML = html;
+    Object.assign(e.style, { left: x + "px", top: y + "px" }, css); FXL().appendChild(e); return e;
+  }
+  const R_ = (a, b) => a + Math.random() * (b - a);
+  function fly(e, dx, dy, { dur = 600, delay = 0, rot = 0, s0 = 1, s1 = 0.3, o0 = 1, mid = null, ease = "cubic-bezier(.2,.7,.3,1)" } = {}) {
+    const kf = [{ transform: `translate(-50%,-50%) scale(${s0}) rotate(0deg)`, opacity: o0 }];
+    if (mid) kf.push(mid);
+    kf.push({ transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(${s1}) rotate(${rot}deg)`, opacity: 0 });
+    e.animate(kf, { duration: dur, delay, easing: ease, fill: "both" }).onfinish = () => e.remove();
+  }
+  const ring = (x, y, col, { size = 14, grow = 4, dur = 600, width = 2, glow = true } = {}) => {
+    const e = bit(x, y, { width: size + "px", height: size + "px", borderRadius: "50%", border: `${width}px solid ${col}`, boxShadow: glow ? `0 0 12px 2px ${col}` : "none" });
+    e.animate([{ transform: "translate(-50%,-50%) scale(1)", opacity: 1 }, { transform: `translate(-50%,-50%) scale(${grow})`, opacity: 0 }], { duration: dur, easing: "ease-out", fill: "both" }).onfinish = () => e.remove();
+  };
+  const dot = (x, y, size, bg, extra = {}) => bit(x, y, Object.assign({ width: size + "px", height: size + "px", borderRadius: "50%", background: bg }, extra));
+  const glyph = (x, y, ch, col, size, extra = {}) => bit(x, y, Object.assign({ color: col, fontSize: size + "px", lineHeight: 1, fontStyle: "normal" }, extra), ch);
+  const FX = {
+    ink(x, y) { const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2a1a3a";
+      const b = dot(x, y, 20, ink, { borderRadius: "47% 53% 45% 55%" }); fly(b, 0, 0, { s0: 0.2, s1: 1.25, mid: { transform: "translate(-50%,-50%) scale(1.15)", opacity: 0.75, offset: 0.35 }, dur: 700 });
+      for (let i = 0; i < 6; i++) { const a = R_(0, 6.28), r = R_(12, 26); fly(dot(x, y, R_(4, 9), ink), Math.cos(a) * r, Math.sin(a) * r, { s1: 0.8, dur: 700 }); } },
+    glow(x, y) { ring(x, y, "#f3c64b"); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28; fly(dot(x, y, 5, "#ffe08a", { boxShadow: "0 0 6px #f3c64b" }), Math.cos(a) * 26, Math.sin(a) * 26, { dur: 650 }); } },
+    stamp(x, y) { const e = bit(x, y, { width: "34px", height: "34px", borderRadius: "47% 53% 50% 50%", background: "radial-gradient(circle at 40% 35%, #c9343c, #7a1218 70%)", boxShadow: "0 2px 5px rgba(0,0,0,.4)", color: "#f6d48a", font: "700 16px/34px serif", textAlign: "center" }, "✦");
+      e.animate([{ transform: "translate(-50%,-50%) scale(1.9)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(.92)", opacity: 1, offset: 0.25 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 1, offset: 0.75 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 0 }], { duration: 900, fill: "both" }).onfinish = () => e.remove(); },
+    sparks(x, y) { for (let i = 0; i < 14; i++) { const a = R_(-3.0, -0.1), r = R_(20, 55); fly(dot(x, y, R_(2, 4), "#ffcf6a", { boxShadow: "0 0 6px 2px #ff7b00" }), Math.cos(a) * r, Math.sin(a) * r + 30, { dur: R_(450, 750), ease: "cubic-bezier(.1,.6,.6,1)" }); } },
+    frost(x, y) { ring(x, y, "#9fe3ff", { size: 10, grow: 5 }); for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28; fly(glyph(x, y, "❄", "#cdf3ff", R_(10, 16), { textShadow: "0 0 6px #6fd3ff" }), Math.cos(a) * 30, Math.sin(a) * 30, { rot: 120, s1: 0.6, dur: 800 }); } },
+    rune(x, y) { const e = bit(x, y, { width: "54px", height: "54px" }, `<svg viewBox="0 0 54 54" width="54" height="54"><circle cx="27" cy="27" r="24" fill="none" stroke="#b98cff" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="27" cy="27" r="16" fill="none" stroke="#d6b8ff" stroke-width="1"/><text x="27" y="32" text-anchor="middle" font-size="15" fill="#e7d6ff">ᚱ</text><text x="27" y="10" text-anchor="middle" font-size="8" fill="#d6b8ff">ᚠ</text><text x="27" y="51" text-anchor="middle" font-size="8" fill="#d6b8ff">ᛟ</text><text x="5" y="30" text-anchor="middle" font-size="8" fill="#d6b8ff">ᚦ</text><text x="49" y="30" text-anchor="middle" font-size="8" fill="#d6b8ff">ᛉ</text></svg>`);
+      e.style.filter = "drop-shadow(0 0 6px #9b6bff)"; e.animate([{ transform: "translate(-50%,-50%) scale(.3) rotate(0deg)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1) rotate(90deg)", opacity: 1, offset: 0.4 }, { transform: "translate(-50%,-50%) scale(1.3) rotate(180deg)", opacity: 0 }], { duration: 1000, easing: "ease-out", fill: "both" }).onfinish = () => e.remove(); },
+    blood(x, y) { for (let i = 0; i < 7; i++) { const dx = R_(-22, 22); fly(dot(x, y, R_(4, 8), "#8b0d14", { borderRadius: "50% 50% 50% 50% / 60% 60% 40% 40%" }), dx, R_(30, 60), { s1: 0.9, dur: R_(600, 900), ease: "cubic-bezier(.5,0,1,.6)", mid: { transform: `translate(calc(-50% + ${dx / 3}px), -60%) scale(1)`, opacity: 1, offset: 0.2 } }); } fly(dot(x, y, 14, "#6d0a10"), 0, 0, { s0: 0.3, s1: 1.3, o0: 0.9, dur: 800 }); },
+    leaves(x, y) { for (let i = 0; i < 6; i++) { const c = ["#5d8a2f", "#7aa83a", "#a0522d", "#c46b1f"][i % 4]; fly(bit(x, y, { width: "10px", height: "5px", borderRadius: "50%", background: c }), R_(-40, 40), R_(10, 50), { rot: R_(-300, 300), s1: 0.8, dur: R_(800, 1100), ease: "ease-out" }); } },
+    petals(x, y) { for (let i = 0; i < 8; i++) fly(bit(x, y, { width: "9px", height: "7px", borderRadius: "70% 0 70% 0", background: ["#ffb7c9", "#ffd3de", "#ff9fb8"][i % 3] }), R_(-45, 45), R_(-30, 40), { rot: R_(-360, 360), s1: 0.7, dur: R_(800, 1200), ease: "ease-out" }); },
+    coins(x, y) { for (let i = 0; i < 7; i++) { const dx = R_(-30, 30); fly(dot(x, y, 10, "radial-gradient(circle at 35% 35%, #ffe9a0, #d4a017 60%, #8a6508)", { border: "1px solid #8a6508" }), dx, R_(10, 40), { s1: 0.9, dur: R_(700, 900), ease: "cubic-bezier(.3,0,.8,.6)", mid: { transform: `translate(calc(-50% + ${dx / 2}px), calc(-50% - ${R_(25, 45)}px)) scale(1)`, opacity: 1, offset: 0.4 } }); } },
+    lightning(x, y) { for (let i = 0; i < 3; i++) { const a = R_(0, 360); const e = bit(x, y, { width: "60px", height: "60px", transformOrigin: "0 0" }, `<svg viewBox="0 0 60 60" width="60" height="60"><polyline points="0,0 14,6 10,16 26,22 22,32 40,40" fill="none" stroke="#bff3ff" stroke-width="2.2" stroke-linejoin="round"/></svg>`);
+      e.style.filter = "drop-shadow(0 0 4px #4fd2ff)"; e.animate([{ transform: `rotate(${a}deg) scale(.4)`, opacity: 1 }, { transform: `rotate(${a}deg) scale(1)`, opacity: 1, offset: 0.3 }, { transform: `rotate(${a}deg) scale(1.1)`, opacity: 0 }], { duration: 380, easing: "steps(6)", fill: "both" }).onfinish = () => e.remove(); } ring(x, y, "#7fe0ff", { size: 8, grow: 4, dur: 300 }); },
+    bubbles(x, y) { for (let i = 0; i < 8; i++) { const s = R_(5, 12); fly(dot(x, y, s, "radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(140,210,255,.25) 60%, rgba(140,210,255,.05))", { border: "1px solid rgba(160,220,255,.7)" }), R_(-20, 20), R_(-60, -25), { s0: 0.4, s1: 1.2, dur: R_(700, 1100), ease: "ease-out" }); } },
+    smoke(x, y) { for (let i = 0; i < 6; i++) fly(dot(x, y, R_(14, 24), "radial-gradient(circle, rgba(120,110,100,.55), rgba(120,110,100,0) 70%)"), R_(-25, 25), R_(-45, -15), { s0: 0.5, s1: 2.2, dur: R_(800, 1200), ease: "ease-out" }); },
+    stars(x, y) { for (let i = 0; i < 7; i++) { const a = R_(0, 6.28), r = R_(18, 40); fly(glyph(x, y, "★", ["#fff3a6", "#ffd84a", "#ffffff"][i % 3], R_(8, 15), { textShadow: "0 0 6px #ffd84a" }), Math.cos(a) * r, Math.sin(a) * r, { rot: R_(-180, 180), s1: 0.2, dur: 750 }); } },
+    holy(x, y) { const e = bit(x, y, { width: "26px", height: "160px", background: "linear-gradient(to top, rgba(255,240,180,.0), rgba(255,240,180,.85) 70%, rgba(255,255,255,0))", filter: "blur(2px)" });
+      e.animate([{ transform: "translate(-50%,-92%) scaleX(.2)", opacity: 0 }, { transform: "translate(-50%,-92%) scaleX(1)", opacity: 1, offset: 0.3 }, { transform: "translate(-50%,-92%) scaleX(1.4)", opacity: 0 }], { duration: 900, fill: "both" }).onfinish = () => e.remove(); ring(x, y, "#fff1b8", { size: 12, grow: 5, dur: 800 }); },
+    hearts(x, y) { for (let i = 0; i < 5; i++) fly(glyph(x, y, "♥", ["#ff5d7a", "#ff8aa0", "#e8304f"][i % 3], R_(11, 17)), R_(-25, 25), R_(-60, -30), { s0: 0.5, s1: 1, dur: R_(800, 1100), ease: "ease-out" }); },
+    pixels(x, y) { for (let i = 0; i < 12; i++) { const a = R_(0, 6.28), r = R_(15, 40); fly(bit(x, y, { width: "5px", height: "5px", background: ["#00e5ff", "#39ff14", "#ff2bd6"][i % 3], boxShadow: "0 0 4px currentColor" }), Math.round(Math.cos(a) * r / 5) * 5, Math.round(Math.sin(a) * r / 5) * 5, { s1: 1, dur: 500, ease: "steps(5)" }); } },
+    confetti(x, y) { for (let i = 0; i < 14; i++) { const dx = R_(-50, 50); fly(bit(x, y, { width: "6px", height: "3px", background: `hsl(${R_(0, 360)},85%,60%)` }), dx, R_(20, 60), { rot: R_(-540, 540), s1: 1, dur: R_(800, 1200), ease: "cubic-bezier(.2,0,.8,.8)", mid: { transform: `translate(calc(-50% + ${dx / 2}px), calc(-50% - ${R_(30, 60)}px)) scale(1) rotate(90deg)`, opacity: 1, offset: 0.35 } }); } },
+    poison(x, y) { for (let i = 0; i < 7; i++) fly(dot(x, y, R_(5, 11), "radial-gradient(circle at 35% 35%, #d8ff8a, #5fbf1a 60%, #2c5a0a)"), R_(-18, 18), R_(-50, -20), { s0: 0.4, s1: 1.3, dur: R_(600, 1000), ease: "ease-out" }); ring(x, y, "#7ddc2c", { size: 10, grow: 3, glow: false }); },
+    shadow(x, y) { for (let i = 0; i < 9; i++) { const a = R_(0, 6.28), r = R_(15, 40); fly(dot(x, y, R_(8, 16), "radial-gradient(circle, rgba(40,0,60,.8), rgba(40,0,60,0) 70%)"), Math.cos(a) * r, Math.sin(a) * r, { s0: 0.6, s1: 1.6, dur: R_(600, 900) }); } ring(x, y, "#5b2a86", { size: 30, grow: 0.2, dur: 500, glow: false }); },
+    flame(x, y) { for (let i = 0; i < 10; i++) fly(dot(x, y, R_(6, 12), `radial-gradient(circle, ${["#fff1a8", "#ffb030", "#ff5a1a"][i % 3]}, rgba(255,80,0,0) 70%)`), R_(-12, 12), R_(-55, -25), { s0: 1, s1: 0.2, dur: R_(500, 800), ease: "ease-out" }); },
+  };
+  const FX_SND = { ink: "quill", glow: "chime", stamp: "stamp", sparks: "zap", frost: "frost", rune: "mystic", blood: "drip", leaves: "rustle", petals: "rustle", coins: "coin", lightning: "zap", bubbles: "bloop", smoke: "puff", stars: "chime", holy: "holy", hearts: "pluck", pixels: "blip", confetti: "pop", poison: "bloop", shadow: "mystic", flame: "puff" };
+  function markFx(x, y, on) {
+    if (!on) { play("unmark"); return; }
+    const k = cfg.mark; if (!k || k === "none" || !FX[k]) return;
+    play(FX_SND[k]); try { FX[k](x, y); } catch (e) {}
+  }
+  document.addEventListener("click", e => {
+    const mk = e.target.closest?.(".tick, .pip, .o-fear, input[type=checkbox]");
+    const any = cfg.markOn === "all" ? e.target.closest?.("button, a, summary, [data-action], input, select, label") : null;
+    const el = mk || any; if (!el || el.disabled) return;
+    const on = mk ? (mk.matches("input") ? !mk.checked : mk.getAttribute("aria-pressed") !== "true" && !mk.classList.contains("on")) : true;
+    const r = el.getBoundingClientRect(), x = mk ? r.left + r.width / 2 : e.clientX || r.left + r.width / 2, y = mk ? r.top + r.height / 2 : e.clientY || r.top + r.height / 2;
+    markFx(x, y, on);
+  }, true);
+
+  /* ---------- Opening and closing boxes ---------- */
+  function fold(sec, closing, apply) {
+    const body = sec?.querySelector(":scope > .section-body"), kind = cfg.box || "unfold";
+    if (!body || kind === "none") { apply(); return; }
+    play(closing ? "close" : "open");
+    const h = () => body.getBoundingClientRect().height;
+    const frames = kind === "fade" ? (H => [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }])
+      : kind === "scroll" ? (H => [{ transform: "scaleY(0)", transformOrigin: "top", opacity: 0.4, filter: "sepia(.6)" }, { transform: "scaleY(1)", transformOrigin: "top", opacity: 1, filter: "none" }])
+      : kind === "pop" ? (H => [{ transform: "scale(.85)", opacity: 0 }, { transform: "scale(1.02)", opacity: 1, offset: 0.7 }, { transform: "scale(1)", opacity: 1 }])
+      : (H => [{ height: "0px", opacity: 0, overflow: "hidden" }, { height: H + "px", opacity: 1, overflow: "hidden" }]);
+    if (closing) {
+      const H = h(); const a = body.animate(frames(H).slice().reverse().map(f => { const { offset, ...r } = f; return r; }), { duration: 260, easing: "ease-in" });
+      a.onfinish = apply; setTimeout(() => { if (a.playState !== "finished") apply(); }, 500);
+    } else { apply(); const H = h(); body.animate(frames(H), { duration: 340, easing: "cubic-bezier(.2,.8,.3,1)" }); }
+  }
+  // <details> boxes: animate their content as they open.
+  document.addEventListener("toggle", e => {
+    const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.open || (cfg.box || "unfold") === "none" || d.closest(".top-more")) return;
+    const kids = [...d.children].filter(k => k.tagName !== "SUMMARY");
+    kids.forEach(k => k.animate([{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }], { duration: 280, easing: "ease-out" }));
+    play("open");
+  }, true);
+
+  /* ---------- Background: dust, embers, snow and more drifting over the pages ---------- */
   let bgCv = null, bgRaf = 0, bgParts = [], bgLast = 0, bgGlow = null;
   const BG = {
-    dust:     { n: 45, col: () => `rgba(230,200,140,${0.25 + Math.random() * 0.4})`, size: [1, 2.6], vx: [-0.08, 0.08], vy: [-0.12, 0.05], twinkle: true },
-    embers:   { n: 40, col: () => `rgba(255,${120 + Math.random() * 90 | 0},40,${0.5 + Math.random() * 0.4})`, size: [1.2, 3], vx: [-0.15, 0.15], vy: [-0.9, -0.35], glow: "#ff7b00", wobble: 0.6 },
-    snow:     { n: 70, col: () => `rgba(255,255,255,${0.55 + Math.random() * 0.4})`, size: [1.5, 4], vx: [-0.2, 0.2], vy: [0.35, 1.1], wobble: 0.5 },
-    rain:     { n: 90, col: () => "rgba(150,170,200,.45)", size: [1, 1.5], vx: [-0.6, -0.4], vy: [7, 10], streak: true },
-    fireflies:{ n: 22, col: () => "rgba(215,255,120,.9)", size: [1.8, 3], vx: [-0.25, 0.25], vy: [-0.25, 0.25], glow: "#c6ff5a", twinkle: true, wander: true },
-    leaves:   { n: 18, col: () => ["#a0522d", "#c46b1f", "#8b6b23", "#b33a1a"][Math.random() * 4 | 0], size: [5, 9], vx: [0.2, 0.8], vy: [0.5, 1.2], leaf: true, wobble: 1.4 },
+    dust:     { n: 70, col: () => `rgba(240,210,150,${0.45 + Math.random() * 0.5})`, size: [1.2, 3.2], vx: [-0.12, 0.12], vy: [-0.18, 0.08], twinkle: true, glow: "#f3d28a" },
+    embers:   { n: 70, col: () => `rgba(255,${120 + Math.random() * 90 | 0},40,${0.7 + Math.random() * 0.3})`, size: [1.6, 3.6], vx: [-0.2, 0.2], vy: [-1.3, -0.5], glow: "#ff7b00", wobble: 0.8 },
+    snow:     { n: 110, col: () => `rgba(255,255,255,${0.75 + Math.random() * 0.25})`, size: [1.8, 4.5], vx: [-0.3, 0.3], vy: [0.5, 1.5], wobble: 0.6, glow: "rgba(60,75,100,.7)" },
+    rain:     { n: 160, col: () => "rgba(130,160,210,.6)", size: [1, 1.8], vx: [-0.8, -0.5], vy: [9, 13], streak: true },
+    fireflies:{ n: 40, col: () => "rgba(215,255,120,1)", size: [2, 3.4], vx: [-0.35, 0.35], vy: [-0.35, 0.35], glow: "#c6ff5a", twinkle: true, wander: true },
+    leaves:   { n: 30, col: () => ["#a0522d", "#c46b1f", "#8b6b23", "#b33a1a", "#6b8e23"][Math.random() * 5 | 0], size: [6, 11], vx: [0.3, 1.1], vy: [0.7, 1.6], leaf: true, wobble: 1.6 },
+    petals:   { n: 40, col: () => ["#ffb7c9", "#ffd3de", "#ff9fb8", "#fff0f4"][Math.random() * 4 | 0], size: [4, 7], vx: [0.4, 1.2], vy: [0.5, 1.2], leaf: true, wobble: 1.8 },
+    ash:      { n: 90, col: () => `rgba(${90 + Math.random() * 60 | 0},${85 + Math.random() * 50 | 0},${80 + Math.random() * 40 | 0},${0.5 + Math.random() * 0.4})`, size: [1.5, 3.5], vx: [-0.25, 0.25], vy: [0.3, 0.9], wobble: 0.9 },
+    stars:    { n: 90, col: () => ["#fff6cf", "#ffe28a", "#e8f0ff"][Math.random() * 3 | 0], size: [1, 2.8], vx: [0, 0], vy: [0, 0], twinkle: true, glow: "rgba(150,110,20,.9)", still: true, star: true },
+    bubbles:  { n: 45, col: () => "rgba(170,225,255,.7)", size: [3, 9], vx: [-0.15, 0.15], vy: [-1.2, -0.4], wobble: 0.7, bubble: true },
+    sparkles: { n: 55, col: () => ["#ffe58a", "#ffffff", "#c9a7ff", "#8ae0ff"][Math.random() * 4 | 0], size: [3, 7], vx: [-0.2, 0.2], vy: [-0.3, 0.3], twinkle: true, glow: "#fff2b0", star: true, wander: true },
+    runes:    { n: 30, col: () => `rgba(130,80,210,${0.65 + Math.random() * 0.35})`, size: [14, 26], vx: [-0.15, 0.15], vy: [-0.5, -0.15], glow: "#9b6bff", rune: true, twinkle: true },
+    fog:      { n: 16, col: () => "rgba(140,135,130,.30)", size: [140, 300], vx: [0.15, 0.45], vy: [-0.05, 0.05], fog: true },
     candle:   { n: 0 },
   };
+  const RUNES = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ";
   const rnd = ([a, b]) => a + Math.random() * (b - a);
   function bgSpawn(d, anyY) {
     const W = innerWidth, H = innerHeight;
     const y = anyY ? Math.random() * H : d.vy[0] < 0 ? H + 10 : -10;
-    return { x: Math.random() * W, y, vx: rnd(d.vx), vy: rnd(d.vy), s: rnd(d.size), c: d.col(), ph: Math.random() * 6.28, rot: Math.random() * 6.28 };
+    const k = +cfg.bgAmt || 1;
+    return { x: d.fog && !anyY ? -300 : Math.random() * W, y: anyY || d.still || d.fog ? Math.random() * H : y, vx: rnd(d.vx), vy: rnd(d.vy), s: rnd(d.size) * (k > 1.5 ? 1.25 : 1), c: d.col(), ph: Math.random() * 6.28, rot: Math.random() * 6.28, ch: RUNES[Math.random() * RUNES.length | 0] };
   }
   function bgFrame(ts) {
     bgRaf = requestAnimationFrame(bgFrame);
@@ -9443,11 +9606,16 @@ const BHBook = (() => {
       p.ph += 0.03 * dt;
       p.x += (p.vx + (d.wobble ? Math.sin(p.ph) * d.wobble * 0.3 : 0)) * dt; p.y += p.vy * dt;
       if (d.wander && Math.random() < 0.02) { p.vx = rnd(d.vx); p.vy = rnd(d.vy); }
-      if (p.y < -20 || p.y > H + 20 || p.x < -20 || p.x > W + 20) Object.assign(p, bgSpawn(d, !!d.wander || d.twinkle && !d.wander));
+      const m = d.fog ? 300 : 30;
+      if (p.y < -m || p.y > H + m || p.x < -m || p.x > W + m) Object.assign(p, bgSpawn(d, !!d.wander));
       g.globalAlpha = d.twinkle ? 0.35 + 0.65 * Math.abs(Math.sin(p.ph * 1.7)) : 1;
       g.fillStyle = p.c; g.strokeStyle = p.c;
       if (d.glow) { g.shadowColor = d.glow; g.shadowBlur = 8; } else g.shadowBlur = 0;
       if (d.streak) { g.lineWidth = p.s; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + p.vx * 2, p.y + p.vy * 2); g.stroke(); }
+      else if (d.fog) { const gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s); gr.addColorStop(0, p.c); gr.addColorStop(1, "rgba(140,135,130,0)"); g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, p.s, 0, 6.28); g.fill(); }
+      else if (d.rune) { g.font = `${p.s}px serif`; g.fillText(p.ch, p.x, p.y); }
+      else if (d.bubble) { g.lineWidth = 1.2; g.beginPath(); g.arc(p.x, p.y, p.s, 0, 6.28); g.stroke(); g.globalAlpha *= 0.6; g.beginPath(); g.arc(p.x - p.s * 0.35, p.y - p.s * 0.35, p.s * 0.25, 0, 6.28); g.fillStyle = "#fff"; g.fill(); }
+      else if (d.star) { g.save(); g.translate(p.x, p.y); g.rotate(p.ph * 0.3); g.beginPath(); for (let q = 0; q < 8; q++) { const rr = q % 2 ? p.s * 0.3 : p.s; g.lineTo(Math.cos(q * 0.785) * rr, Math.sin(q * 0.785) * rr); } g.closePath(); g.fill(); g.restore(); }
       else if (d.leaf) { p.rot += 0.03 * dt; g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.beginPath(); g.ellipse(0, 0, p.s, p.s * 0.45, 0, 0, 6.28); g.fill(); g.restore(); }
       else { g.beginPath(); g.arc(p.x, p.y, p.s, 0, 6.28); g.fill(); }
     }
@@ -9457,14 +9625,17 @@ const BHBook = (() => {
     cancelAnimationFrame(bgRaf); bgRaf = 0; bgCv?.remove(); bgCv = null; bgGlow?.remove(); bgGlow = null; bgParts = [];
     const d = BG[cfg.bg]; if (!d) return;
     if (cfg.bg === "candle") {
-      bgGlow = document.createElement("div"); bgGlow.className = "bk-candle"; document.body.appendChild(bgGlow);
-      bgGlow.animate([{ opacity: 0.85 }, { opacity: 1 }, { opacity: 0.8 }, { opacity: 0.95 }, { opacity: 0.85 }], { duration: 2600, iterations: Infinity, easing: "ease-in-out" });
+      bgGlow = document.createElement("div"); bgGlow.className = "bk-candle"; bgGlow.innerHTML = "<i></i><i></i>"; document.body.appendChild(bgGlow);
+      bgGlow.style.setProperty("--k", Math.min(1.6, +cfg.bgAmt || 1));
+      const fl = [{ opacity: 0.8 }, { opacity: 1 }, { opacity: 0.7 }, { opacity: 0.95 }, { opacity: 0.75 }, { opacity: 1 }, { opacity: 0.8 }];
+      bgGlow.animate(fl, { duration: 1900, iterations: Infinity, easing: "ease-in-out" });
+      [...bgGlow.children].forEach((f, i) => f.animate([{ transform: "scale(1)", opacity: 0.85 }, { transform: "scale(1.08)", opacity: 1 }, { transform: "scale(.96)", opacity: 0.8 }, { transform: "scale(1.04)", opacity: 0.95 }, { transform: "scale(1)", opacity: 0.85 }], { duration: 1300 + i * 470, iterations: Infinity }));
       return;
     }
     bgCv = document.createElement("canvas"); bgCv.className = "bk-bg"; document.body.prepend(bgCv);
     const size = () => { if (bgCv) { bgCv.width = innerWidth; bgCv.height = innerHeight; } };
     size(); addEventListener("resize", size);
-    bgParts = Array.from({ length: d.n }, () => bgSpawn(d, true));
+    bgParts = Array.from({ length: Math.round(d.n * (+cfg.bgAmt || 1)) }, () => bgSpawn(d, true));
     bgRaf = requestAnimationFrame(bgFrame);
   }
   document.addEventListener("visibilitychange", () => { if (document.hidden) { cancelAnimationFrame(bgRaf); bgRaf = 0; } else if (bgCv && !bgRaf) bgRaf = requestAnimationFrame(bgFrame); });
@@ -9475,15 +9646,15 @@ const BHBook = (() => {
     set(k, v) {
       cfg[k] = v; save();
       if (k === "music") v ? musicStart() : musicStop();
-      if (k === "bg") bgApply();
+      if (k === "bg" || k === "bgAmt") bgApply();
+      if (k === "musicStyle") mBar = 0;
       if (k === "musicVol" && ac && mTimer) musBus.gain.setTargetAtTime(+v, now(), 0.2);
       if (k === "sfxVol" && ac) sfxBus.gain.setTargetAtTime(+v, now(), 0.05);
     },
-    before, after, play,
-    preview() { const key = lastKey; lastKey = "__old"; before("__preview", () => 1); lastKey = key; snap && after(); },
+    before, after, play, fold, markFx,
+    preview(k) { if (k === "mark") { const was = cfg.mark; markFx(innerWidth / 2, innerHeight / 2, true); return; } const key = lastKey; lastKey = "__old"; before("__preview", () => 1); lastKey = key; snap && after(); },
   };
 })();
-
 window.BHBook = BHBook;
 const bookKey = () => (currentId || "") + "|" + tab;
 const bookOrder = k => [...document.querySelectorAll("#tabs [data-tab]")].map(x => x.dataset.tab).indexOf(k.split("|")[1]);
@@ -10141,11 +10312,11 @@ document.addEventListener("click", e => {
     case "fold":
       // Ignore synthetic click right after dragging a section header.
       if (justDropped) return;
-      prefs.closed[el.dataset.id] = !prefs.closed[el.dataset.id];
-      store.set("bh-ui", prefs);
-      el.closest(".section").classList.toggle("closed", !!prefs.closed[el.dataset.id]);
-      el.setAttribute("aria-expanded", !prefs.closed[el.dataset.id]);
-      packBoard();
+      {
+        const id = el.dataset.id, sec = el.closest(".section"), closing = !prefs.closed[id];
+        prefs.closed[id] = closing; store.set("bh-ui", prefs); el.setAttribute("aria-expanded", !closing);
+        BHBook.fold(sec, closing, () => { sec.classList.toggle("closed", closing); packBoard(); });
+      }
       break;
     case "arrange":
       arranging = !arranging;
@@ -11981,16 +12152,21 @@ function drawMusicBtn() { const b = $("#musicBtn"); if (!b) return; const on = !
 $("#musicBtn").onclick = () => { BHBook.set("music", !BHBook.get("music")); drawMusicBtn(); };
 drawMusicBtn();
 function bookDialog() {
-  const sel = (k, opts) => `<select class="write" data-book="${k}">${opts.map(([v, l]) => `<option value="${v}"${BHBook.get(k) === v ? " selected" : ""}>${l}</option>`).join("")}</select>`;
+  const sel = (k, opts) => `<select class="write" data-book="${k}">${opts.map(([v, l]) => `<option value="${v}"${String(BHBook.get(k)) === String(v) ? " selected" : ""}>${l}</option>`).join("")}</select>`;
   const chk = (k, l) => `<label class="book-chk"><input type="checkbox" data-book="${k}"${BHBook.get(k) ? " checked" : ""}> <b>${l}</b></label>`;
   const vol = k => `<input type="range" min="0" max="1" step="0.05" value="${BHBook.get(k)}" data-book="${k}" aria-label="Volume">`;
   openDialog("Book effects", `<div class="stack book-set">
     <p class="hint keep">These are saved on this device only. Every sound and all the music are made by the site itself.</p>
     <div class="book-grid">
-    <b>Changing a page</b>${sel("turn", [["fade", "Fade"], ["page", "Page turn"], ["burn", "Burn away"], ["slide", "Slide away"], ["fold", "Fold up"], ["mist", "Mist"], ["ink", "Ink wash"], ["tear", "Tear into strips"], ["none", "None"]])}<button class="btn small outline" data-book-try="turn">Try it</button>
-    <b>Background</b>${sel("bg", [["none", "None"], ["dust", "Drifting dust"], ["embers", "Rising embers"], ["candle", "Candlelight"], ["fireflies", "Fireflies"], ["snow", "Snow"], ["rain", "Rain"], ["leaves", "Falling leaves"]])}<span></span>
+    <b>Changing a page</b>${sel("turn", [["fade", "Fade"], ["page", "Page turn"], ["burn", "Burn away"], ["slide", "Slide away"], ["fold", "Fold up"], ["mist", "Mist"], ["ink", "Ink wash"], ["tear", "Tear into strips"], ["curtain", "Curtains part"], ["zoom", "Zoom through"], ["swirl", "Swirl into a portal"], ["drop", "Drop away"], ["glitch", "Glitch"], ["none", "None"]])}<button class="btn small outline" data-book-try="turn">Try it</button>
+    <b>Clicking</b>${sel("mark", [["none", "None"], ["ink", "Ink blot"], ["glow", "Golden glow"], ["stamp", "Wax seal"], ["sparks", "Forge sparks"], ["flame", "Flame"], ["frost", "Frost"], ["rune", "Arcane rune"], ["lightning", "Lightning"], ["holy", "Holy light"], ["shadow", "Shadow"], ["blood", "Blood drops"], ["poison", "Poison bubbles"], ["leaves", "Leaves"], ["petals", "Petals"], ["coins", "Coins"], ["stars", "Stars"], ["hearts", "Hearts"], ["bubbles", "Bubbles"], ["smoke", "Smoke puff"], ["confetti", "Confetti"], ["pixels", "Pixels"]])}<button class="btn small outline" data-book-try="mark">Try it</button>
+    <b>Click effect on</b>${sel("markOn", [["marks", "Ticking boxes and pips"], ["all", "Every click"]])}<span></span>
+    <b>Opening boxes</b>${sel("box", [["unfold", "Unfold"], ["scroll", "Unroll like a scroll"], ["pop", "Pop open"], ["fade", "Fade in"], ["none", "None"]])}<span></span>
+    <b>Background</b>${sel("bg", [["none", "None"], ["dust", "Drifting dust"], ["embers", "Rising embers"], ["candle", "Candlelight"], ["fog", "Rolling fog"], ["fireflies", "Fireflies"], ["sparkles", "Sparkles"], ["runes", "Floating runes"], ["stars", "Night stars"], ["snow", "Snow"], ["rain", "Rain"], ["ash", "Falling ash"], ["leaves", "Falling leaves"], ["petals", "Cherry petals"], ["bubbles", "Bubbles"]])}<span></span>
+    <b>Background strength</b>${sel("bgAmt", [["0.5", "Light"], ["1", "Normal"], ["2", "Heavy"]].map(([v, l]) => [v, l]))}<span></span>
     ${chk("sfx", "Sound effects")}${vol("sfxVol")}<span></span>
     ${chk("music", "Music")}${vol("musicVol")}<span></span>
+    <b>Music style</b>${sel("musicStyle", [["calm", "Calm road (lute and flute)"], ["tavern", "Tavern (lively jig)"], ["dungeon", "Dungeon (dark and slow)"], ["mystic", "Mystic (bright harp)"]])}<span></span>
     </div>
     ${sheet() ? `<h4 style="margin:12px 0 4px">This character's colour</h4>
     <p class="hint keep">Saved with the character. The class colour is used until you pick another.</p>
@@ -11999,11 +12175,11 @@ function bookDialog() {
     <div class="toolbar"><button class="btn" data-action="dialog-close">Done</button></div></div>`);
 }
 $("#bookBtn").onclick = () => { $(".top-more")?.removeAttribute("open"); bookDialog(); };
-document.addEventListener("input", e => { const el = e.target.closest?.("[data-book]"); if (!el) return; const k = el.dataset.book; BHBook.set(k, el.type === "checkbox" ? el.checked : el.type === "range" ? +el.value : el.value); if (k === "music") drawMusicBtn(); });
+document.addEventListener("input", e => { const el = e.target.closest?.("[data-book]"); if (!el) return; const k = el.dataset.book; BHBook.set(k, el.type === "checkbox" ? el.checked : el.type === "range" || k === "bgAmt" ? +el.value : el.value); if (k === "music") drawMusicBtn(); });
 function setSheetColour(c) { const s = sheet(); if (!s) return; s.custom = s.custom || {}; if (c) s.custom.colour = c; else delete s.custom.colour; useClassColour(); changed(true); }
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-book-colour]"); if (!b) return; setSheetColour(b.dataset.bookColour); bookDialog(); });
 document.addEventListener("change", e => { const el = e.target.closest?.("[data-book-colour-pick]"); if (el) { setSheetColour(el.value); bookDialog(); } });
-document.addEventListener("click", e => { const b = e.target.closest?.("[data-book-try]"); if (!b) return; const k = b.dataset.bookTry; closeDialog(); setTimeout(() => BHBook.preview(), 50); });
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-book-try]"); if (!b) return; const k = b.dataset.bookTry; if (k === "mark") { BHBook.preview("mark"); return; } closeDialog(); setTimeout(() => BHBook.preview(), 50); });
 $("#compactBtn").onclick = () => { prefs.compact = !prefs.compact; store.set("bh-ui", prefs); applyUi(); };
 applyUi();
 $("#rollBtn").onclick = () => { rollerState.open = !rollerState.open; drawRoller(); };
