@@ -1345,7 +1345,25 @@ textarea.grow { resize: none; overflow: hidden; min-height: 34px; display: block
 /* ---- batch 3 ---- */
 .adv-opt { display: flex; align-items: flex-start; gap: 8px; padding: 3px 4px; border-radius: 6px; min-width: 0; }
 .advb-ticks { display: flex; gap: 3px; flex: none; flex-wrap: nowrap; padding-top: 2px; }
-.advb-ticks.stack { display: grid; grid-template-columns: repeat(var(--tc), auto); gap: 3px; }
+.board.has-dividers { grid-auto-flow: row; }
+.sheet-divider { background: none !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin-top: 14px; scroll-margin-top: calc(var(--tbh, 90px) + 56px); }
+.sheet-divider .sd-line { display: flex; align-items: center; gap: 10px; border-bottom: 3px double color-mix(in srgb, var(--accent) 70%, transparent); padding-bottom: 4px; }
+.sheet-divider .sd-line::before { content: "❧"; color: var(--accent); font-size: 22px; order: 1; }
+.sheet-divider .drag-handle { order: 0; opacity: .5; cursor: grab; }
+.sheet-divider .sd-name { order: 2; flex: 1; min-width: 120px; font: 700 22px/1.2 var(--caps, serif); letter-spacing: .06em; color: var(--accent); background: transparent !important; border: none !important; box-shadow: none !important; padding: 2px 0; resize: none; }
+.sheet-divider .sd-move { order: 3; max-width: 210px; font-size: 13px; opacity: .75; }
+.sheet-divider .sd-move:hover, .sheet-divider .sd-move:focus { opacity: 1; }
+.sheet-divider .remove { order: 4; }
+.sheet-divider .sd-desc { display: block; width: 100%; margin-top: 3px; font-style: italic; font-size: 14px; color: var(--muted, #7a6a55); background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 0 0 34px; resize: none; }
+.sd-jump { position: sticky; top: calc(var(--tbh, 90px) + 4px); z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; padding: 6px 10px; border-radius: 10px; background: color-mix(in srgb, var(--paper, #fbf6ec) 92%, transparent); box-shadow: 0 2px 8px rgba(0,0,0,.12); backdrop-filter: blur(4px); }
+.sd-jump .chip { cursor: pointer; font-weight: 700; }
+.sd-jump .sd-add { margin-left: auto; font-weight: 500; opacity: .8; }
+#tabs .tab-sep { align-self: center; padding: 0 6px 0 12px; margin-left: 8px; border-left: 1px solid rgba(255,255,255,.35); font: 700 9.5px/1 var(--caps, serif); letter-spacing: .12em; text-transform: uppercase; opacity: .6; white-space: nowrap; pointer-events: none; }
+#tabs .tab-sep.first { border-left: none; margin-left: 0; padding-left: 0; }
+#tabs [data-grp="Reference"] { font-style: italic; }
+.adv-opt.many { flex-direction: column; align-items: stretch; gap: 3px; }
+.adv-many-head { display: flex; align-items: baseline; gap: 8px; }
+.advb-ticks.wrap { flex-wrap: wrap; padding-left: 0; }
 .adv-opt .btn { white-space: nowrap; flex: none; align-self: center; }
 .adv-opt { align-items: center; }
 .adv-text { flex: 1 1 auto; min-width: 0; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
@@ -4246,7 +4264,7 @@ function packBoard() {
  */
 function balanceE2Sides(board) {
   const s = sheet();
-  if (!s?.e2 || (s.custom.layout.order || []).length || prefs.play || !board.querySelector(':scope > [data-section="stats"]')) return false;
+  if (!s?.e2 || (s.custom.layout.order || []).length || prefs.play || (s.custom.dividers || []).length || !board.querySelector(':scope > [data-section="stats"]')) return false;
   const bw = board.getBoundingClientRect();
   if (bw.width < 900) return false;
   const band = [...board.children].filter(el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.width < bw.width - 4; });
@@ -6177,8 +6195,12 @@ const SHEET_SECTIONS = {
         }).join("");
 
         const state = ticked >= boxes ? "done" : ticked ? "part" : "";
+        // Many boxes: the words go first and the boxes fill the line under them, so no empty corner is left.
+        if (boxes > 3) return `<div class="adv-opt many ${state}">`
+          + `<div class="adv-many-head"><span class="adv-text">${escapeHtml(text.trim())}</span>${ticked ? `<span class="adv-count">${state === "done" ? "✓ taken" : ticked + " / " + boxes}</span>` : ""}</div>`
+          + `<div class="advb-ticks wrap">${ticks}</div></div>`;
         return `<div class="adv-opt ${state}">`
-          + `<div class="advb-ticks${boxes > 3 ? " stack" : ""}" style="--tc:${boxes > 3 ? Math.ceil(boxes / 2) : boxes}">${ticks}</div>`
+          + `<div class="advb-ticks">${ticks}</div>`
           + `<span class="adv-text">${escapeHtml(text.trim())}</span>`
           + (ticked ? `<span class="adv-count">${state === "done" ? "✓ taken" : ticked + " / " + boxes}</span>` : "")
           + `</div>`;
@@ -6952,6 +6974,16 @@ function e2TrainingSection() {
 }
 
 /** The armor you wear, from your Inventory: what it does is on its tags. */
+/** One button per #Block on your worn armor: it marks a Use and takes its X off the ᴅᴍɢ you typed. */
+function e2Blocks() {
+  const a = equippedArmor(); if (!a) return [];
+  return (itemInfo(a).tags || []).map(g => /^#Block \((\d+) ([^)]+)\)/.exec(g)).filter(Boolean).map(m => ({ x: +m[1], type: m[2] }));
+}
+function e2BlockButtons() {
+  const a = equippedArmor(), b = e2Blocks(); if (!a || !b.length) return "";
+  const left = +a.uses || 0;
+  return b.map(k => `<button class="btn small outline" data-action="e2-block" data-x="${k.x}" data-type="${escapeHtml(k.type)}"${left ? "" : " disabled"} title="Mark a Use of your armor: take ${k.x} less ᴅᴍɢ from a ${escapeHtml(k.type)} hit">🛡 Block ${k.x} ${escapeHtml(k.type)}</button>`).join("");
+}
 function e2ArmorHtml() {
   const list = bodyArmors(), a = equippedArmor();
   if (!list.length) return `<div class="hint">You aren't wearing armor. Add some on the Inventory tab.</div>`;
@@ -6984,12 +7016,12 @@ function e2WoundsSection() {
     <div class="e2-hp-key hint keep">${thr.map(x => `<span class="thr-key">${x.mark}</span> Wound at ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
     <div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
       <input class="write" id="e2HealAmt" type="number" min="0" inputmode="numeric" placeholder="HP" aria-label="HP regained" style="width:56px"><button class="btn small outline" data-action="e2-heal">Heal</button>
-      <button class="btn small outline" data-action="e2-wound" title="A Critical on you gives a Wound">Take a Wound</button></div>
+      ${e2BlockButtons()}<button class="btn small outline" data-action="e2-wound" title="A Critical on you gives a Wound">Take a Wound</button></div>
     ${cur <= 0 ? `<div class="callout bad">You're at <b>0 HP</b>: make the <b>Face Death</b> Move.${nDeb >= 3 ? " Afterwards, clear 1 Debility." : ""}</div>` : ""}
     <div class="e2-hp-cols"><div>
     <div class="move-heading">${withTip("Debilities", "A **Wound** is a Debility: mark 1 of the 3. Each adds 1 {challenge} die to rolls with its two Stats. If you mark your **last** box, you drop to 0 HP and *Face Death*, then clear 1 box. They clear with *Treat a Debility*, *Seek Treatment* or anything that says so, never by resting alone.", "label")}</div>
     <div class="e2-debs">${debs}</div></div>
-    <div><div class="move-heading">${withTip("Armor", "**Armor does what its tags say.** Not every armor stops ᴅᴍɢ, and each does it its own way. The common one is **#Block (X)**: mark a Use to stop X ᴅᴍɢ of a hit. **#Toughness** takes some ᴅᴍɢ off every hit of its type. Hover a tag to read it. Brawn adds nothing. Use your armor before you press Take hit.", "label")}</div>
+    <div><div class="move-heading">${withTip("Armor", "**Armor does what its tags say.** Most armor has **#Block (X Type)**: mark a Use to take X less ᴅᴍɢ from one hit of that type. Type the ᴅᴍɢ, press 🛡 Block, then Take hit. Other tags add {boost} dice, guard against hazards, or do something of their own. Hover a tag to read it.", "label")}</div>
     ${e2ArmorHtml()}</div></div>`);
 }
 
@@ -7092,11 +7124,60 @@ const e2TalentsHtml = () => `<div class="move-heading">${withTip("Talents", "Two
 Object.assign(SECTION_NAMES, { stats: "Stats", turn: "Your turn", training: "Ancestry, Traits & Training", wounds: "HP & Debilities", conditions: "Conditions", levels: "Levels & Class Features" });
 // Layout on 12 columns: Stats (5) beside HP (7); Ancestry, Traits & Training (6) with Your turn under it, beside Conditions (6);
 // Levels (7) with Talents and Pinned items under it, beside Advancements (5); then full-width boxes.
-DEFAULT_SHEET_ORDER.splice(0, DEFAULT_SHEET_ORDER.length, "stats", "wounds", "training", "conditions", "turn", "levels", "advancements", "pinned", "trackers", "camping", "startingMove",
-  "pinnedMoves", "loadout", "quirksDrive", "appearance", "relationships", "notes");
-var E2_RIGHT = new Set(["wounds", "conditions", "levels", "pinned", "trackers", "startingMove"]);
+DEFAULT_SHEET_ORDER.splice(0, DEFAULT_SHEET_ORDER.length,
+  "div:core", "stats", "wounds", "training", "conditions", "turn",
+  "div:growth", "levels", "advancements", "startingMove",
+  "div:play", "pinnedMoves", "storyMoves", "loadout", "pinned", "trackers", "camping",
+  "div:story", "quirksDrive", "appearance", "relationships", "notes");
+var E2_RIGHT = new Set(["wounds", "conditions", "levels", "startingMove"]);
 var E2_LEFT = new Set(["stats", "training", "turn", "advancements"]);
-Object.assign(SECTION_DEFAULTS, { trackers: 7, stats: 5, wounds: 7, training: 5, conditions: 7, turn: 5, levels: 7, advancements: 5, pinned: 7, camping: 7, startingMove: 7 });
+Object.assign(SECTION_DEFAULTS, { trackers: 6, stats: 5, wounds: 7, training: 5, conditions: 7, turn: 5, levels: 7, advancements: 5, pinned: 6, camping: 6, startingMove: 7, storyMoves: "F" });
+SECTION_NAMES.storyMoves = "Struggle & Bond Moves";
+
+/* ---------- Dividers: named parts of the sheet you can jump to ---------- */
+const DIV_DEFAULTS = [
+  { id: "core", name: "Your character", desc: "Stats, HP, training and Conditions: what you check on every roll." },
+  { id: "growth", name: "Growing", desc: "Levels, Advancements and Talents." },
+  { id: "play", name: "In play", desc: "Your pinned Moves, Struggle and Bond Moves, loadout cards, items and trackers." },
+  { id: "story", name: "Your story", desc: "Flaws, Drive, appearance, relationships and notes." },
+];
+function sheetDividers() {
+  const s = sheet();
+  if (s.e2 && !s.custom.divSeeded) { if (!Array.isArray(s.custom.dividers) || !s.custom.dividers.length) s.custom.dividers = DIV_DEFAULTS.map(d => ({ ...d })); s.custom.divSeeded = 1; }
+  if (!Array.isArray(s.custom.dividers)) return [];
+  return s.custom.dividers;
+}
+function drawDivider(id) {
+  const s = sheet(), list = sheetDividers(), i = list.findIndex(d => "div:" + d.id === id);
+  if (i < 0) return "";
+  const d = list[i], order = sheetOrder(), hidden = s.custom.layout.hidden || {};
+  const boxes = order.filter(x => !x.startsWith("div:") && !hidden[x]);
+  return `<section class="section sheet-divider" data-section="${escapeHtml(id)}" id="sd-${escapeHtml(d.id)}" style="grid-column:1 / -1">`
+    + `<div class="sd-line" data-drag-section="${escapeHtml(id)}"><span class="drag-handle" data-drag-section="${escapeHtml(id)}" title="Drag to move this divider">⠿</span>`
+    + textBox(`custom.dividers.${i}.name`, 'placeholder="Name this part" aria-label="Divider name"', "write sd-name")
+    + `<select class="write sd-move" data-div="${escapeHtml(id)}" aria-label="Move a box under this divider"><option value="">＋ Move a box here…</option>${boxes.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(sectionDisplayName(b))}</option>`).join("")}</select>`
+    + `<button class="remove" data-action="div-del" data-i="${i}" title="Remove this divider (its boxes stay)" aria-label="Remove this divider">×</button></div>`
+    + textBox(`custom.dividers.${i}.desc`, 'placeholder="What this part is for (optional)" aria-label="Divider description"', "write sd-desc")
+    + `</section>`;
+}
+function dividerJumpBar() {
+  const list = sheetDividers();
+  return `<nav class="sd-jump" aria-label="Jump to a part of the sheet"><span class="label">Jump to</span>`
+    + list.map(d => `<button class="chip" data-action="div-jump" data-id="${escapeHtml(d.id)}" title="${escapeHtml(d.desc || "")}">${escapeHtml(d.name || "Unnamed")}</button>`).join("")
+    + `<button class="chip sd-add" data-action="div-add" title="Add a divider: a named part of your sheet">＋ Divider</button></nav>`;
+}
+
+/** A Struggle's Moves and the Bond Moves you've taken, right on the sheet, so they aren't forgotten. */
+SHEET_SECTIONS.storyMoves = () => {
+  const s = sheet(), keys = [];
+  for (const sc of [s.sc, ...(s.moreSc || [])]) { const st = sc?.type && R.struggles.find(x => x.name === sc.type); if (st) st.moves.forEach(m => keys.push(`strug:${st.name}|${m.name}`)); }
+  (s.bonds || []).forEach(b => (b.types || []).forEach(ref => { const r = resolveBond(ref); if (r) r.bond.moves.forEach((m, mi) => { if (b.moves?.[bondMoveKey(ref, m, mi)]) keys.push(`bond:${ref}|${m.name}`); }); }));
+  const list = keys.map(findMove).filter(Boolean);
+  const cards = list.map(m => `<details class="rcard pm-card" style="--cc:${m.hue}"${pinMoveOpen[m.key] ? " open" : ""} data-move="${escapeHtml(m.key)}"><summary class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(m.cat)}</span></summary><div class="rules e2-rules pm-body">${m.html || formatRules(m.body)}</div></details>`).join("");
+  return section("storyMoves", label("secStoryMoves", "Struggle & Bond Moves"),
+    cards ? `<div class="pm-grid">${cards}</div>` : `<div class="hint">No Struggle or Bond Moves yet. Reveal your Struggle and build your Bonds on the Bonds &amp; Struggles tab, and their Moves show up here.</div>`,
+    { extra: list.length ? `<b>${list.length}</b>` : "", notes: false });
+};
 
 function sheetOrder() {
   const s = sheet();
@@ -7107,6 +7188,7 @@ function sheetOrder() {
   const all = [
     ...Object.keys(SHEET_SECTIONS),
     ...ownIds,
+    ...sheetDividers().map(d => "div:" + d.id),
   ];
 
   // Migrate legacy saved layout keys ("extras", split "quirks"/"drive", and banner-moved "ancestry").
@@ -7130,7 +7212,7 @@ function sheetOrder() {
     if (!all.includes(id) || order.includes(id)) continue;
     const di = DEFAULT_SHEET_ORDER.indexOf(id);
     const prev = di > 0 ? [...DEFAULT_SHEET_ORDER.slice(0, di)].reverse().find(x => order.includes(x)) : null;
-    if (prev) order.splice(order.indexOf(prev) + 1, 0, id); else order.push(id);
+    if (prev) order.splice(order.indexOf(prev) + 1, 0, id); else if (id.startsWith("div:") && di === 0) order.unshift(id); else order.push(id);
   }
   // Quests always sit right under Burdens & Banes.
   if (order.includes("quests") && order.includes("burdens")) { order.splice(order.indexOf("quests"), 1); order.splice(order.indexOf("burdens") + 1, 0, "quests"); }
@@ -7181,10 +7263,11 @@ function creationGuide() {
 function drawSheet() {
   const s = sheet();
   const hidden = s.custom.layout.hidden || {};
-  const PLAY = ["stats", "wounds", "training", "conditions", "turn", "levels", "loadout", "pinned", "pinnedMoves", "startingMove", "trackers"];
+  const PLAY = ["stats", "wounds", "training", "conditions", "turn", "levels", "loadout", "pinned", "pinnedMoves", "storyMoves", "startingMove", "trackers"];
   const visibleIds = sheetOrder().filter(id => !hidden[id] && (!prefs.play || PLAY.includes(id)));
 
   const sectionsHtml = visibleIds.map(id => {
+    if (id.startsWith("div:"))  return drawDivider(id);
     if (id.startsWith("own"))   return drawOwnSection(+id.slice(3));
     if (id.startsWith("extra")) return drawExtraSection(+id.slice(5));
     return SHEET_SECTIONS[id]?.() || "";
@@ -7211,7 +7294,7 @@ function drawSheet() {
     ${hiddenChips}
   </div>`;
 
-  return (prefs.play ? "" : creationGuide()) + drawBanner() + (prefs.hideGlance ? "" : `<div class="glance" data-calc="glance">${glanceHtml()}</div>`) + toolbar + `<div class="board ${arranging ? "arranging" : ""}">${sectionsHtml}</div>`;
+  return (prefs.play ? "" : creationGuide()) + drawBanner() + (prefs.hideGlance ? "" : `<div class="glance" data-calc="glance">${glanceHtml()}</div>`) + toolbar + (prefs.play ? "" : dividerJumpBar()) + `<div class="board ${arranging ? "arranging" : ""}${visibleIds.some(id => id.startsWith("div:")) ? " has-dividers" : ""}">${sectionsHtml}</div>`;
 }
 
 /* ============================================================================
@@ -9105,8 +9188,12 @@ function drawTabs() {
   const all = [...FIXED_TABS, ...(cloud ? [["table", cloud.tabLabel()]] : []), ...(canOracle() ? [["oracle", "🔮 Oracle"]] : []), ...(editingRules ? [["editor", "⚙ Data editor"]] : []), ...mine];
   const order = sheet()?.custom.tabOrder;
   if (Array.isArray(order)) all.sort((a, b) => (order.indexOf(a[0]) + 1 || 999) - (order.indexOf(b[0]) + 1 || 999));
+  // Tabs fall into three groups: your character, the table, and the rules you look things up in.
+  const grp = k => ["moves", "library", "rules", "editor"].includes(k) ? "Reference" : ["group", "table", "oracle"].includes(k) ? "Table" : "Character";
+  if (!Array.isArray(order)) { const rank = { Character: 0, Table: 1, Reference: 2 }; all.sort((a, b) => rank[grp(a[0])] - rank[grp(b[0])]); }
+  let last = null; const seen = new Set();
   $("#tabs").innerHTML = all
-    .map(([k, n]) => `<button role="tab" draggable="true" data-tab="${escapeHtml(k)}" aria-selected="${k === tab}" title="Drag to reorder">${escapeHtml(n)}</button>`)
+    .map(([k, n]) => { const g = grp(k), sep = g !== last ? `<span class="tab-sep${last ? "" : " first"}" aria-hidden="true">${seen.has(g) ? "" : g}</span>` : ""; last = g; seen.add(g); return sep + `<button role="tab" draggable="true" data-tab="${escapeHtml(k)}" data-grp="${g}" aria-selected="${k === tab}" title="Drag to reorder">${escapeHtml(n)}</button>`; })
     .join("")
     + `<button role="tab" class="tab-add" data-tab-add="1" title="Add a tab of your own" aria-label="Add a tab">＋</button>`;
 }
@@ -9298,38 +9385,82 @@ const BHBook = (() => {
 
   /* ---------- Music: four styles, each made fresh as it plays ---------- */
   const NOTE = n => 440 * Math.pow(2, (n - 69) / 12);
+  /* Nine composed tunes. Each has its own key, metre, tempo, band and drums, so no two sound alike.
+     Melodies: "note:beats", r = rest. Every bar adds up to the tune's beats. */
   const STYLES = {
-    // D Dorian, slow and soft: lute, pad and flute.
-    calm: { prog: [[50, 57, 62, 65, 69], [48, 55, 60, 64, 67], [43, 50, 55, 59, 62], [45, 52, 57, 60, 64], [50, 57, 62, 65, 69], [41, 48, 53, 57, 60], [48, 55, 60, 64, 67], [50, 57, 62, 65, 69]],
-      scale: [62, 64, 65, 67, 69, 71, 72, 74, 76], bpm: 62, pat: [0, 1, 2, 3, 4, 3, 2, 1], step: 0.5, oct: 0, pad: 0.05, flute: 0.25, skip: 0.18 },
-    // G major, a lively tavern jig with a soft drum.
-    tavern: { prog: [[43, 50, 55, 59, 62], [48, 55, 60, 64, 67], [50, 57, 62, 66, 69], [43, 50, 55, 59, 62], [40, 47, 52, 55, 59], [48, 55, 60, 64, 67], [50, 57, 62, 66, 69], [43, 50, 55, 59, 62]],
-      scale: [67, 69, 71, 72, 74, 76, 78, 79, 81], bpm: 100, pat: [0, 2, 3, 2, 1, 2, 3, 4], step: 0.5, oct: 12, pad: 0.0, flute: 0.7, skip: 0.05, drum: true },
-    // A Phrygian, slow and low: a dungeon drone with a distant bell.
-    dungeon: { prog: [[45, 52, 57, 60, 64], [46, 53, 58, 62, 65], [45, 52, 57, 60, 64], [43, 50, 55, 59, 62], [45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [40, 47, 52, 56, 59], [45, 52, 57, 60, 64]],
-      scale: [57, 58, 60, 62, 64, 65, 67, 69], bpm: 46, pat: [0, null, 2, null, 1, null, null, 3], step: 0.5, oct: -12, pad: 0.08, flute: 0.15, skip: 0.3, bell: true },
-    // E Lydian, bright and dreamy: a shimmering harp.
-    mystic: { prog: [[40, 47, 56, 59, 63], [42, 49, 54, 58, 61], [40, 47, 56, 59, 63], [37, 44, 49, 52, 56], [40, 47, 56, 59, 63], [45, 52, 57, 61, 64], [42, 49, 54, 58, 61], [40, 47, 56, 59, 63]],
-      scale: [64, 66, 68, 70, 71, 73, 75, 76, 78], bpm: 56, pat: [0, 2, 4, 3, 1, 3, 4, 2, 0, 2, 4, 3, 1, 3, 4, 2], step: 0.25, oct: 12, pad: 0.05, flute: 0.3, skip: 0.25 },
-    // E minor at a gallop: a battle march with double drums.
-    battle: { prog: [[40, 47, 52, 55, 59], [36, 43, 48, 52, 55], [38, 45, 50, 54, 57], [40, 47, 52, 55, 59], [40, 47, 52, 55, 59], [36, 43, 48, 52, 55], [38, 45, 50, 54, 57], [35, 42, 47, 51, 54]],
-      scale: [64, 66, 67, 69, 71, 72, 74, 76, 78], bpm: 118, pat: [0, 1, 2, 1, 0, 1, 2, 3], step: 0.5, oct: 0, pad: 0.04, flute: 0.6, skip: 0.05, drum: 2 },
-    // D minor in a rolling six: a sea shanty.
-    sea: { prog: [[38, 45, 50, 53, 57], [38, 45, 50, 53, 57], [36, 43, 48, 52, 55], [36, 43, 48, 52, 55], [34, 41, 46, 50, 53], [41, 48, 53, 57, 60], [36, 43, 48, 52, 55], [38, 45, 50, 53, 57]],
-      scale: [62, 64, 65, 67, 69, 70, 72, 74, 76], bpm: 84, pat: [0, 2, 3, 1, 2, 3], step: 0.667, oct: 12, pad: 0.03, flute: 0.6, skip: 0.06, drum: true },
-    // D Phrygian dominant: a desert caravan.
-    desert: { prog: [[38, 45, 50, 54, 57], [39, 46, 51, 55, 58], [38, 45, 50, 54, 57], [38, 45, 50, 54, 57], [36, 43, 48, 51, 55], [39, 46, 51, 55, 58], [38, 45, 50, 54, 57], [38, 45, 50, 54, 57]],
-      scale: [62, 63, 66, 67, 69, 70, 72, 74, 75], bpm: 76, pat: [0, null, 2, 3, null, 2, 1, null], step: 0.5, oct: 0, pad: 0.04, flute: 0.7, skip: 0.1, drum: true },
-    // C major, high and sparse: a winter night with bells.
-    winter: { prog: [[36, 43, 48, 52, 55], [40, 47, 52, 55, 59], [33, 40, 45, 48, 52], [41, 48, 53, 57, 60], [36, 43, 48, 52, 55], [43, 50, 55, 59, 62], [41, 48, 53, 57, 60], [36, 43, 48, 52, 55]],
-      scale: [72, 74, 76, 79, 81, 84, 86], bpm: 50, pat: [0, null, 3, null, 4, null, 2, null], step: 0.5, oct: 12, pad: 0.06, flute: 0.15, skip: 0.3, bell: true, bellP: 0.7 },
-    // A minor, eerie: a haunted crypt with a wobbling ghost voice.
-    haunted: { prog: [[45, 52, 57, 60, 64], [44, 52, 56, 59, 64], [45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [45, 52, 57, 60, 64], [38, 45, 50, 53, 57], [40, 47, 52, 56, 59], [45, 52, 57, 60, 64]],
-      scale: [69, 71, 72, 74, 75, 76, 77, 80, 81], bpm: 54, pat: [0, 3, 4, 3, 0, 3, 4, 2], step: 0.5, oct: 0, pad: 0.07, flute: 0.5, skip: 0.15, bell: true, bellP: 0.25 },
+    // Calm road: D Dorian waltz, lute arpeggios under a wooden flute.
+    calm: { bpm: 76, beats: 3, pl: "lute", lead: "flute", acc: "arp3", kit: null, pad: 0.04,
+      chords: "Dm G Dm C Dm G Am Dm F C G Dm Bb C Dm Dm",
+      mel: "A4:2 D5:1|B4:1.5 A4:.5 G4:1|F4:1 E4:1 D4:1|E4:2 C4:1|D4:1 F4:1 A4:1|B4:2 D5:1|C5:1 A4:1 E4:1|D4:3|F5:2 E5:1|D5:1 C5:1 E5:1|D5:1.5 B4:.5 G4:1|A4:3|Bb4:1 A4:1 G4:1|E4:1.5 F4:.5 G4:1|A4:1 F4:1 E4:1|D4:3" },
+    // Tavern: a quick G major jig in six, fiddle over a hammered dulcimer and a bodhrán.
+    tavern: { bpm: 320, beats: 6, pl: "dulcimer", lead: "fiddle", acc: "jig", kit: "jig",
+      chords: "G G C D G G C D Em Em C D G C D G",
+      mel: "G4:1 B4:1 D5:1 G5:1 D5:1 B4:1|A4:1 B4:1 C5:1 D5:2 B4:1|C5:1 E5:1 C5:1 G4:1 C5:1 E5:1|D5:1 F#5:1 A5:1 F#5:1 D5:1 A4:1|G5:1 F#5:1 G5:1 D5:1 B4:1 G4:1|A4:1 G4:1 A4:1 B4:2 D5:1|E5:1 D5:1 C5:1 B4:1 C5:1 A4:1|G4:3 G4:2 D4:1|E5:1 G5:1 E5:1 B4:1 E5:1 G5:1|F#5:1 E5:1 D#5:1 E5:2 B4:1|C5:1 E5:1 G5:1 E5:1 C5:1 A4:1|D5:1 E5:1 F#5:1 A5:2 F#5:1|G5:1 A5:1 G5:1 D5:1 B4:1 G4:1|C5:1 D5:1 E5:1 G5:1 E5:1 C5:1|D5:1 C5:1 B4:1 A4:1 F#4:1 A4:1|G4:3 G5:3" },
+    // Dungeon: A Phrygian, very slow. A low organ drone, a far-off voice and one deep drum.
+    dungeon: { bpm: 50, beats: 4, pl: "organ", lead: "voice", acc: "drone", kit: "doom", bell: 0.3,
+      chords: "Am Am Bb Am Am Gm Bb Am Dm Dm Bb Bb Am Bb Am Am",
+      mel: "r:2 E5:2|F5:3 E5:1|D5:2 C5:2|E5:4|r:1 A4:1 Bb4:2|C5:2 Bb4:2|A4:2 G4:1 Bb4:1|A4:4|r:2 D5:2|F5:2 E5:1 D5:1|Bb4:4|C5:2 D5:2|E5:3 F5:1|E5:2 D5:2|C5:2 Bb4:2|A4:4" },
+    // Mystic: E Lydian. Rippling harp under a glass bell melody.
+    mystic: { bpm: 64, beats: 4, pl: "harp", lead: "glass", acc: "harp16", kit: null, pad: 0.04,
+      chords: "E F# E C#m E A F# E C#m F# A B E F# A E",
+      mel: "B5:1.5 G#5:.5 A#5:2|C#6:2 B5:2|G#5:1 F#5:1 E5:2|G#5:4|E5:1 F#5:1 G#5:1 B5:1|C#6:1.5 B5:.5 A5:2|A#5:2 F#5:2|E5:4|G#5:2 C#6:2|A#5:2 F#5:2|A5:1 B5:1 C#6:1 E6:1|D#6:4|E6:1.5 B5:.5 G#5:2|A#5:1 C#6:1 A#5:2|C#6:1 B5:1 A5:1 G#5:1|E5:4" },
+    // Battle: E minor march. Brass over galloping bass and war drums.
+    battle: { bpm: 122, beats: 4, pl: "dulcimer", lead: "horn", acc: "gallop", kit: "war",
+      chords: "Em Em C D Em Em C B Am C D Em C D B Em",
+      mel: "E4:.75 E4:.25 G4:1 B4:1 E5:1|D5:1.5 B4:.5 G4:2|C5:.75 C5:.25 E5:1 G5:1 E5:1|F#5:2 D5:2|E5:.75 E5:.25 B4:1 G4:1 B4:1|E5:1.5 F#5:.5 G5:2|G5:1 E5:1 C5:1 E5:1|D#5:4|A4:.75 A4:.25 C5:1 E5:1 A5:1|G5:1.5 E5:.5 C5:2|D5:1 F#5:1 A5:1 F#5:1|G5:2 E5:2|E5:1 G5:1 C6:2|B5:1 A5:1 F#5:2|D#5:1 F#5:1 B5:2|E5:4" },
+    // Sea shanty: D minor call and answer. Squeezebox lead, stomp and clap, oom-pah bass; the crew joins the chorus.
+    sea: { bpm: 104, beats: 4, pl: "accordion", lead: "accordion", acc: "oompah", kit: "stomp", crew: true,
+      chords: "Dm Dm C C Dm Dm C Dm F F C C Dm Bb C Dm",
+      mel: "A4:1 A4:.5 A4:.5 A4:1 D5:1|F5:1 E5:1 D5:2|G4:1 G4:.5 G4:.5 G4:1 C5:1|E5:1 D5:1 C5:2|A4:1 A4:.5 A4:.5 A4:1 D5:1|F5:1 G5:1 A5:2|G5:1 E5:1 C5:1 E5:1|D5:3 r:1|A5:2 A5:1 F5:1|C5:1 F5:1 A5:2|G5:2 G5:1 E5:1|C5:1 E5:1 G5:2|A5:1 F5:1 D5:1 F5:1|Bb4:1 D5:1 F5:1 D5:1|E5:1 C5:1 E5:1 G5:1|D5:3 r:1" },
+    // Desert caravan: D Phrygian dominant. An oud with turns and trills, a drone and hand drums.
+    desert: { bpm: 84, beats: 4, pl: "oud", lead: "oud", acc: "drone2", kit: "maqsum", ornament: 0.35,
+      chords: "D D Eb D D Cm Eb D Gm Gm Eb D Cm Eb D D",
+      mel: "D5:1 Eb5:.5 F#5:.5 G5:1 F#5:1|Eb5:1 D5:1 C5:.5 D5:1.5|Eb5:1 G5:1 A5:.5 G5:.5 F#5:1|G5:.5 F#5:.5 Eb5:1 D5:2|A5:1.5 G5:.5 F#5:1 G5:1|Bb5:1 A5:.5 G5:.5 F#5:1 Eb5:1|F#5:.5 G5:.5 F#5:.5 Eb5:.5 D5:1 C5:1|D5:4|G5:1 Bb5:1 A5:.5 G5:.5 F#5:1|G5:2 D5:2|Eb5:1 F#5:1 G5:1 Bb5:1|A5:1.5 G5:.5 F#5:2|C6:1 Bb5:1 A5:1 G5:1|F#5:1 G5:.5 F#5:.5 Eb5:2|D5:.5 Eb5:.5 F#5:.5 G5:.5 F#5:.5 Eb5:.5 D5:1|D5:4" },
+    // Winter night: C major waltz on a music box, soft sleigh bells.
+    winter: { bpm: 60, beats: 3, pl: "harp", lead: "musicbox", acc: "waltz", kit: "sleigh", pad: 0.05,
+      chords: "C Am F G C Em F C Am Em F C Dm G C C",
+      mel: "E5:1 G5:1 C6:1|A5:2 G5:1|F5:1 A5:1 C6:1|B5:2 D5:1|E5:1 G5:1 E6:1|D6:2 B5:1|C6:1 A5:1 F5:1|G5:3|A5:1 C6:1 E6:1|D6:2 B5:1|C6:1 A5:1 F5:1|E5:3|F5:1 A5:1 D6:1|B5:2 G5:1|C6:1 G5:1 E5:1|C5:3" },
+    // Haunted crypt: A minor waltz on a broken, out-of-tune music box, an organ and a ghostly wail.
+    haunted: { bpm: 56, beats: 3, pl: "organ", lead: "broken", acc: "waltz", kit: null, wail: true, pad: 0.05,
+      chords: "Am E Am Dm Am F E E Dm Am E Am F Dm E Am",
+      mel: "E5:1 A5:1 C6:1|B5:2 G#5:1|A5:1 E5:1 C5:1|D5:2 F5:1|E5:1 C5:1 A4:1|F5:1 A5:1 C6:1|B5:1 G#5:1 E5:1|B4:3|D5:1 F5:1 A5:1|C6:2 A5:1|G#5:1 B5:1 D6:1|C6:3|A5:1 F5:1 D5:1|F5:1 D5:1 B4:1|G#4:1 B4:1 E5:1|A4:3" },
   };
+  const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const midi = s => { const m = /^([A-G])(#|b)?(-?\d)$/.exec(s); return m ? 12 * (+m[3] + 1) + PC[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) : null; };
+  // A chord name to its notes around octave 3: Dm, F#, Bb, C#m.
+  const chordNotes = c => { const m = /^([A-G](?:#|b)?)(m?)/.exec(c); const r = midi(m[1] + "3"); return [r, r + (m[2] ? 3 : 4), r + 7]; };
+  const parsed = {};
+  function song(k) {
+    if (parsed[k]) return parsed[k];
+    const S = STYLES[k];
+    return parsed[k] = { chords: S.chords.split(" ").map(chordNotes), bars: S.mel.split("|").map(bar => bar.trim().split(/\s+/).map(tok => { const [n, d] = tok.split(":"); return [n === "r" ? null : midi(n), +d]; })) };
+  }
   const ST = () => STYLES[cfg.musicStyle] || STYLES.calm;
   let mTimer = null, mBar = 0, mNext = 0, mel = 4;
+  // Each style has its own plucked instrument, lead voice and drums, so they sound like different bands.
+  function voice(t, n, dur, vel, kind, out) {
+    const f0 = NOTE(n), o = ac.createOscillator(), g = ac.createGain(), f = ac.createBiquadFilter(); f.type = "lowpass";
+    const env = (a, d, s) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vel, t + a); if (s) { g.gain.setValueAtTime(vel, t + Math.max(a + 0.01, dur - 0.12)); g.gain.linearRampToValueAtTime(0.0001, t + dur); } else g.gain.exponentialRampToValueAtTime(0.0001, t + d); };
+    let end = dur, lfoAmt = 0, lfoRate = 5;
+    if (kind === "harp") { o.type = "sine"; f.frequency.value = 5000; env(0.004, 3); end = 3; }
+    else if (kind === "dulcimer") { o.type = "square"; f.frequency.setValueAtTime(3500, t); f.frequency.exponentialRampToValueAtTime(700, t + 0.4); env(0.003, 0.9); vel *= 0.5; end = 1; }
+    else if (kind === "oud") { o.type = "sawtooth"; f.frequency.setValueAtTime(2200, t); f.frequency.exponentialRampToValueAtTime(400, t + 0.5); env(0.004, 1.1); vel *= 0.6; end = 1.2; }
+    else if (kind === "organ") { o.type = "triangle"; f.frequency.value = 1400; env(0.08, 0, true); vel *= 0.7; }
+    else if (kind === "fiddle") { o.type = "sawtooth"; f.frequency.value = 2400; f.Q.value = 2; env(0.06, 0, true); vel *= 0.45; lfoAmt = 0.006; lfoRate = 5.5; }
+    else if (kind === "horn") { o.type = "square"; f.frequency.setValueAtTime(600, t); f.frequency.linearRampToValueAtTime(1800, t + 0.12); env(0.04, 0, true); vel *= 0.4; }
+    else if (kind === "ney") { o.type = "sine"; f.frequency.value = 3000; env(0.15, 0, true); lfoAmt = 0.012; lfoRate = 4; }
+    else if (kind === "voice") { o.type = "sawtooth"; f.type = "bandpass"; f.frequency.value = 700; f.Q.value = 5; env(0.35, 0, true); vel *= 1.6; lfoAmt = 0.01; lfoRate = 3.5; }
+    else if (kind === "accordion") { o.type = "sawtooth"; f.frequency.value = 1700; env(0.05, 0, true); vel *= 0.45; lfoAmt = 0.003; lfoRate = 6.5;
+      const o2 = ac.createOscillator(); o2.type = "square"; o2.frequency.value = f0 * 1.004; const g2 = ac.createGain(); g2.gain.value = 0.35; o2.connect(g2); g2.connect(f); o2.start(t); o2.stop(t + dur + 0.1); }
+    else if (kind === "musicbox" || kind === "broken") { o.type = "sine"; f.frequency.value = 9000; env(0.002, 1.8); end = 1.8; if (kind === "broken") o.detune.value = (Math.random() - 0.5) * 60;
+      const o2 = ac.createOscillator(); o2.frequency.value = f0 * 4.02; const g2 = ac.createGain(); g2.gain.setValueAtTime(vel * 0.25, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.4); o2.connect(g2); g2.connect(out); g2.connect(verb); o2.start(t); o2.stop(t + 0.5); }
+    else if (kind === "glass") { o.type = "sine"; f.frequency.value = 8000; env(0.002, 2.5); end = 2.5; const o2 = ac.createOscillator(); o2.frequency.value = f0 * 3.01; const g2 = ac.createGain(); g2.gain.setValueAtTime(vel * 0.3, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + 1); o2.connect(g2); g2.connect(out); g2.connect(verb); o2.start(t); o2.stop(t + 1.1); }
+    o.frequency.value = f0;
+    if (lfoAmt) { const l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = lfoRate; lg.gain.value = f0 * lfoAmt; l.connect(lg); lg.connect(o.frequency); l.start(t); l.stop(t + end + 0.1); }
+    o.connect(f); f.connect(g); g.connect(out); g.connect(verb); o.start(t); o.stop(t + end + 0.1);
+  }
   function pluck(t, n, vel) {
+
     const o = ac.createOscillator(); o.type = "triangle"; o.frequency.value = NOTE(n);
     const o2 = ac.createOscillator(); o2.type = "sine"; o2.frequency.value = NOTE(n) * 2.003;
     const f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.setValueAtTime(2600, t); f.frequency.exponentialRampToValueAtTime(500, t + 0.9);
@@ -9348,6 +9479,7 @@ const BHBook = (() => {
     });
   }
   function flute(t, n, dur) {
+
     const o = ac.createOscillator(); o.type = "sine"; o.frequency.value = NOTE(n);
     const lfo = ac.createOscillator(); lfo.frequency.value = 5; const lg = ac.createGain(); lg.gain.value = NOTE(n) * 0.004;
     lfo.connect(lg); lg.connect(o.frequency);
@@ -9361,34 +9493,57 @@ const BHBook = (() => {
     if (low) { const o = ac.createOscillator(); o.frequency.setValueAtTime(110, t); o.frequency.exponentialRampToValueAtTime(50, t + 0.12); const g = ac.createGain(); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2); o.connect(g); g.connect(musBus); o.start(t); o.stop(t + 0.25); }
     else burst(t, 0.05, { type: "highpass", f0: 5000, peak: 0.03, attack: 0.002, out: musBus });
   }
+  function tom(t, f, v, len = 0.35) { const o = ac.createOscillator(); o.frequency.setValueAtTime(f * 1.6, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.05); const g = ac.createGain(); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(g); g.connect(musBus); o.start(t); o.stop(t + len + 0.05); }
   function bell(t, n) { [1, 2.76, 5.4].forEach((m, i) => { const o = ac.createOscillator(); o.frequency.value = NOTE(n) * m; const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.03 / (i + 1), t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 4); o.connect(g); g.connect(verb); g.connect(musBus); o.start(t); o.stop(t + 4.1); }); }
+  function clap(t, v = 0.12) { burst(t, 0.1, { f0: 1400, q: 0.9, peak: v, attack: 0.002, out: musBus }); burst(t + 0.012, 0.08, { f0: 1800, q: 1, peak: v * 0.7, attack: 0.002, out: musBus }); }
+  function jingle(t, v = 0.03) { for (let i = 0; i < 3; i++) burst(t + i * 0.02, 0.12, { type: "highpass", f0: 6500, peak: v, attack: 0.003, out: musBus }); }
+  function kit(name, t, B, n) {
+    if (name === "jig") for (let b = 0; b < n; b++) b % 3 === 0 ? tom(t + b * B, b ? 85 : 65, 0.16, 0.25) : drum(t + b * B, false);
+    else if (name === "war") for (let b = 0; b < 8; b++) { if (b % 2 === 0 || Math.random() < 0.45) tom(t + b * B / 2, b % 4 === 0 ? 62 : 90, b % 4 === 0 ? 0.24 : 0.12); if (b % 2) drum(t + b * B / 2, false); }
+    else if (name === "doom") { tom(t, 48, 0.24, 0.9); if (Math.random() < 0.4) tom(t + B * 2.5, 52, 0.1, 0.6); }
+    else if (name === "stomp") for (let b = 0; b < 4; b++) b % 2 === 0 ? tom(t + b * B, 55, 0.25, 0.25) : clap(t + b * B);
+    else if (name === "maqsum") [[0, "D"], [0.5, "T"], [1.5, "T"], [2, "D"], [3, "T"], [3.5, "k"]].forEach(([b, s]) => s === "D" ? tom(t + b * B, 110, 0.16, 0.3) : tom(t + b * B, s === "T" ? 420 : 520, 0.07, 0.08));
+    else if (name === "sleigh") for (let b = 0; b < n; b++) jingle(t + b * B, b ? 0.018 : 0.03);
+  }
   function scheduleBar(t) {
-    const S = ST(), BEAT = 60 / S.bpm, ch = S.prog[mBar % S.prog.length];
-    pad(t, [ch[0], ch[1]], BEAT * 4, S.pad);
-    S.pat.forEach((k, i) => { if (k == null || (i && Math.random() < S.skip)) return; pluck(t + i * BEAT * S.step + Math.random() * 0.015, ch[k] + S.oct, i ? 0.07 : 0.1); });
-    if (S.drum === 2) for (let b = 0; b < 8; b++) drum(t + b * BEAT / 2, b % 2 === 0);
-    else if (S.drum) for (let b = 0; b < 4; b++) drum(t + b * BEAT, b % 2 === 0);
-    if (S.bell && Math.random() < (S.bellP || 0.35)) bell(t + BEAT * Math.floor(Math.random() * 4), ch[0] + 24);
-    if (mBar % 8 >= 4 || Math.random() < S.flute) {
-      let at = 0;
-      while (at < 4) {
-        const len = [1, 1, 2, 1.5][Math.floor(Math.random() * 4)];
-        mel = Math.max(0, Math.min(S.scale.length - 1, mel + [-2, -1, -1, 0, 1, 1, 2][Math.floor(Math.random() * 7)]));
-        const n = S.scale[mel];
-        if (Math.random() > 0.2) flute(t + at * BEAT, n, Math.min(len, 4 - at) * BEAT);
-        at += len;
+    const S = ST(), key = STYLES[cfg.musicStyle] ? cfg.musicStyle : "calm", P = song(key), B = 60 / S.bpm, n = S.beats;
+    const bar = mBar % P.bars.length, ch = P.chords[bar % P.chords.length], len = B * n;
+    if (S.pad) pad(t, [ch[0] + 12, ch[2] + 12], len, S.pad);
+    const pl = (at, note, v, d) => S.pl === "lute" ? pluck(t + at, note, v) : voice(t + at, note, d || B * 1.5, v, S.pl, musBus);
+    // The band under the tune
+    if (S.acc === "arp3") [0, 2, 12, 4, 7, 4].forEach((iv, i) => pl(i * B / 2, ch[0] + (iv === 2 ? 7 : iv === 4 ? ch[1] - ch[0] + 12 : iv), i ? 0.06 : 0.09));
+    else if (S.acc === "jig") { [0, 3].forEach(b => ch.forEach((nn, i) => pl(b * B + i * 0.012, nn + 12, 0.05, B * 2))); voice(t, ch[0] - 12, B * 2.5, 0.08, "oud", musBus); voice(t + 3 * B, ch[2] - 12, B * 2.5, 0.06, "oud", musBus); }
+    else if (S.acc === "drone") { voice(t, ch[0] - 12, len, 0.07, "organ", musBus); voice(t, ch[2] - 12, len, 0.05, "organ", musBus); }
+    else if (S.acc === "harp16") { const up = [ch[0], ch[1], ch[2], ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[0] + 24, ch[2] + 12]; for (let i = 0; i < 16; i++) voice(t + i * B / 4, up[i < 8 ? i : 15 - i] + 12, 2, i % 4 ? 0.035 : 0.055, "harp", musBus); }
+    else if (S.acc === "gallop") { for (let i = 0; i < 8; i++) voice(t + i * B / 2, ch[0] - 12, B * 0.45, i % 2 ? 0.06 : 0.09, "oud", musBus); [0, 2].forEach(b => ch.forEach(nn => voice(t + b * B, nn + 12, B * 0.4, 0.035, "dulcimer", musBus))); }
+    else if (S.acc === "oompah") { voice(t, ch[0] - 12, B * 0.8, 0.11, "oud", musBus); voice(t + 2 * B, ch[2] - 24, B * 0.8, 0.1, "oud", musBus); [1, 3].forEach(b => ch.forEach(nn => voice(t + b * B, nn + 12, B * 0.45, 0.035, "accordion", musBus))); }
+    else if (S.acc === "drone2") { voice(t, 38, len, 0.05, "organ", musBus); voice(t, 45, len, 0.035, "organ", musBus); [0, 2.5].forEach(b => voice(t + b * B, ch[0], B, 0.07, "oud", musBus)); }
+    else if (S.acc === "waltz") { pl(0, ch[0] - 12, 0.09, B); [1, 2].forEach(b => ch.forEach((nn, i) => pl(b * B + i * 0.01, nn + 12, 0.035, B * 0.9))); }
+    if (S.kit) kit(S.kit, t, B, n);
+    if (S.bell && Math.random() < S.bell) bell(t + B * Math.floor(Math.random() * n), ch[0] + 24);
+    if (S.wail && bar % 8 === 0) voice(t, ch[1] + 24, len * 1.8, 0.05, "voice", musBus);
+    // The tune itself
+    let at = 0;
+    for (const [note, d] of P.bars[bar]) {
+      if (note != null) {
+        const tt = t + at * B, dd = d * B * 0.95;
+        if (S.ornament && d >= 1 && Math.random() < S.ornament) { const g = S.lead === "flute" ? flute : (tm, nn, du) => voice(tm, nn, du, 0.055, S.lead, musBus); g(tt, note + 1, B * 0.12); g(tt + B * 0.12, note, dd - B * 0.12); }
+        else if (S.lead === "flute") flute(tt, note, dd);
+        else voice(tt, note, dd, S.lead === "voice" ? 0.05 : 0.065, S.lead, musBus);
+        if (S.crew && bar >= 8) voice(tt, note - 12, dd, 0.04, "voice", musBus);
       }
+      at += d;
     }
     mBar++;
   }
   function musicTick() {
-    while (mNext < now() + 1.2) { const B = 60 / ST().bpm; scheduleBar(mNext); mNext += B * 4; }
+    while (mNext < now() + 1.2) { const S = ST(); scheduleBar(mNext); mNext += 60 / S.bpm * (S.beats || 4); }
   }
   function musicStart() {
     if (!cfg.music || mTimer || !audio()) return;
     if (ac.state === "suspended") ac.resume();
     musBus.gain.cancelScheduledValues(now()); musBus.gain.setValueAtTime(musBus.gain.value, now()); musBus.gain.linearRampToValueAtTime(cfg.musicVol, now() + 3);
-    mNext = now() + 0.2; musicTick(); mTimer = setInterval(musicTick, 300);
+    mNext = now() + 0.2; if (!mBar) mBar = Math.random() < 0.5 ? 0 : 8; musicTick(); mTimer = setInterval(musicTick, 300);
   }
   function musicStop() {
     if (!mTimer) return; clearInterval(mTimer); mTimer = null;
@@ -9860,7 +10015,11 @@ const BHBook = (() => {
       cfg[k] = v; save();
       if (k === "music") v ? musicStart() : musicStop();
       if (k === "bg" || k === "bgAmt" || k === "bgPos") bgApply();
-      if (k === "musicStyle") mBar = 0;
+      if (k === "musicStyle" && ac && mTimer) {
+        musBus.gain.cancelScheduledValues(now()); musBus.gain.setValueAtTime(musBus.gain.value, now()); musBus.gain.linearRampToValueAtTime(0, now() + 0.4);
+        clearInterval(mTimer); mTimer = null;
+        setTimeout(() => { mBar = 0; musicStart(); }, 450);
+      }
       if (k === "musicVol" && ac && mTimer) musBus.gain.setTargetAtTime(+v, now(), 0.2);
       if (k === "sfxVol" && ac) sfxBus.gain.setTargetAtTime(+v, now(), 0.05);
     },
@@ -10276,6 +10435,16 @@ document.addEventListener("click", e => {
     case "e2-train-new": { closeDialog(); e2().train.push({ w: "", r: 1 }); changed(true); setStatus("New training word at rank 1: write it in Training on the sheet."); break; }
     case "e2-train-del": e2().train.splice(+el.dataset.i, 1); changed(true); break;
     case "e2-hit": { const n = Math.max(0, Math.floor(+$("#e2HitAmt")?.value || 0)); if (!n) { setStatus("Type how much ᴅᴍɢ first"); break; } e2Damage(n); break; }
+    case "e2-block": {
+      const a = equippedArmor(), inp = $("#e2HitAmt"); if (!a || !(+a.uses > 0)) { setStatus("Your armor has no Uses left"); break; }
+      const x = +el.dataset.x, before = Math.max(0, Math.floor(+inp?.value || 0));
+      a.uses = +a.uses - 1;
+      if (inp && before) inp.value = Math.max(0, before - x);
+      changed(true);
+      setTimeout(() => { const i2 = $("#e2HitAmt"); if (i2 && before) i2.value = Math.max(0, before - x); }, 0);
+      setStatus(`Marked a Use of your armor (${a.uses} left)${before ? `: the hit drops from ${before} to ${Math.max(0, before - x)} ᴅᴍɢ` : `: take ${x} less ᴅᴍɢ from this ${el.dataset.type} hit`}. Then press Take hit.`);
+      break;
+    }
     case "e2-heal": {
       const n = Math.max(0, Math.floor(+$("#e2HealAmt")?.value || 0)); if (!n) { setStatus("Type how much HP first"); break; }
       const got = e2HealHp(n); changed(true);
@@ -10548,6 +10717,22 @@ document.addEventListener("click", e => {
     }
     case "hide":
       s.custom.layout.hidden[el.dataset.id] = 1;
+      changed(true);
+      break;
+    case "div-jump": {
+      const d = document.getElementById("sd-" + el.dataset.id);
+      if (d) { d.scrollIntoView({ behavior: "smooth", block: "start" }); d.animate([{ boxShadow: "0 0 0 3px var(--accent)" }, { boxShadow: "0 0 0 0 transparent" }], { duration: 1200 }); }
+      return;
+    }
+    case "div-add": {
+      const list = sheetDividers(), id = "d" + Date.now().toString(36);
+      list.push({ id, name: "New part", desc: "" });
+      changed(true); setStatus("Divider added at the bottom. Drag it, or use its “Move a box here” list.");
+      setTimeout(() => document.getElementById("sd-" + id)?.scrollIntoView({ behavior: "smooth", block: "center" }), 120);
+      return;
+    }
+    case "div-del":
+      sheetDividers().splice(+el.dataset.i, 1);
       changed(true);
       break;
     case "unhide":
@@ -11562,6 +11747,15 @@ document.addEventListener("change", e => {
     return;
   }
 
+  if (t.classList.contains("sd-move") && t.value) {
+    const order = sheetOrder().filter(x => x !== t.value), at = order.indexOf(t.dataset.div);
+    let end = order.findIndex((x, k) => k > at && x.startsWith("div:")); if (end < 0) end = order.length;
+    order.splice(end, 0, t.value);
+    s.custom.layout.order = order;
+    changed(true); setStatus(`Moved ${sectionDisplayName(t.value)}.`);
+    return;
+  }
+
   if (t.id === "pinMoveSel" && t.value) {
     s.pinMoves = s.pinMoves || [];
     if (!s.pinMoves.includes(t.value)) s.pinMoves.push(t.value);
@@ -11870,7 +12064,7 @@ document.addEventListener("pointerdown", e => {
   // 2. Direct drag-to-move on any board section header (ignores interactive controls inside the header)
   const sectionDrag = e.target.closest("[data-drag-section]");
   if (sectionDrag) {
-    const insideInteractive = e.target.closest(".arrange-tools, .pip, [data-edit], input, select, a");
+    const insideInteractive = e.target.closest(".arrange-tools, .pip, [data-edit], input, select, textarea, button, a");
     if (!insideInteractive) {
       dragging = {
         kind: "section",

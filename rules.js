@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797559994996,
-  "version": "v2.15",
-  "vname": "Clean Pages"
+  "stamp": 1797567683411,
+  "version": "v2.16",
+  "vname": "Parts & Plate"
  },
  "ref": {
   "notes": {
@@ -17189,10 +17189,10 @@ window.BH_RULES = {
     "text": "An #Undead with no body, only an incorporeal manifestation of a malevolent force: ghosts, shadows, will-o-wisps, wraiths. They usually have a personality, but not always."
    },
    {
-    "name": "Block (X)",
+    "name": "Block (X Type)",
     "kind": "Armor",
     "cat": "Defense",
-    "text": "Mark a Use to reduce an attack's ᴅᴍɢ by X. X can instead be Half or All, which reduces the ᴅᴍɢ by half (round down) or to 0."
+    "text": "Mark a Use to take X less ᴅᴍɢ from one hit of the named type: Physical, Magical, All, or a kind like Fire, Frost or Acid. Mark it after the Oracle says the ᴅᴍɢ and before you lose HP. One Use per hit."
    },
    {
     "name": "Brittle (X)",
@@ -17209,7 +17209,7 @@ window.BH_RULES = {
    {
     "name": "Spiked (X)",
     "kind": "Armor",
-    "cat": "Defense",
+    "cat": "Special Features",
     "text": "Deal X ᴅᴍɢ to a creature that hits you with a melee attack."
    },
    {
@@ -17231,16 +17231,16 @@ window.BH_RULES = {
     "text": "Can't be harmed or degraded by ordinary rust, corrosion, rot, extreme weather, or exposure."
    },
    {
-    "name": "Brace (Type)",
+    "name": "Shrug (Hazards)",
     "kind": "Armor",
     "cat": "Afflictions",
-    "text": "Mark a Use to gain none of an Affliction of that Type. Matching: one this armor Wards or Soaks. Magic: from a magical source. Mundane: from a mundane source. Any: any Affliction."
+    "text": "Mark a Use instead of rolling *Weather It* against a named hazard: it does nothing to you. Magic means anything magical, Mundane anything that isn't, All means any hazard."
    },
    {
-    "name": "Insulated (Environments; X)",
+    "name": "Insulated (Environments)",
     "kind": "Armor",
     "cat": "Afflictions",
-    "text": "Name one or more hostile environments, such as extreme heat, extreme cold, toxic air, deep water, or intense pressure. While wearing the armor, you're protected from their ordinary dangers, and you have Ward (X) against the Affliction tied to that environment (add X when you Weather It)."
+    "text": "Name hostile environments, like extreme heat, extreme cold, toxic air or deep water. While you wear it, their ordinary dangers don't harm you, and you add 1 Boost die when you *Weather It* against them."
    },
    {
     "name": "Soak (Afflictions; X)",
@@ -17249,10 +17249,10 @@ window.BH_RULES = {
     "text": "Whenever a named Affliction would deal you ᴅᴍɢ, take X less. Against a named Affliction that deals no ᴅᴍɢ, it works like Ward (X) instead (add X when you Weather It). X can be All."
    },
    {
-    "name": "Ward (Afflictions; X)",
+    "name": "Ward (Hazards)",
     "kind": "Armor",
     "cat": "Afflictions",
-    "text": "Add X when you Weather It against a named Affliction."
+    "text": "Add 1 Boost die when you *Weather It* against a named hazard, like Frost, Fire or Acid. All means every hazard."
    },
    {
     "name": "Ward All (X)",
@@ -17261,46 +17261,46 @@ window.BH_RULES = {
     "text": "Ward (X) against every Affliction: add X whenever you Weather It."
    },
    {
-    "name": "Camouflage (Environments; X)",
+    "name": "Camouflage (Environments)",
     "kind": "Armor",
     "cat": "Movement & Stealth",
-    "text": "+X to the roll when you Face the Odds, Sneak Past, or Break Away while hiding in a named environment, such as Forest, Snow, or Urban."
+    "text": "Add 1 Boost die when you *Face the Odds*, *Sneak Past* or *Break Away* while hiding in a named environment, like Forest, Snow or Urban."
    },
    {
-    "name": "Climber (X)",
+    "name": "Climber",
     "kind": "Armor",
     "cat": "Movement & Stealth",
-    "text": "+X to your roll total when you Face the Odds by climbing, jumping, or holding your position."
+    "text": "Add 1 Boost die when you *Face the Odds* by climbing, jumping or holding on."
    },
    {
     "name": "Disguised",
     "kind": "Armor",
     "cat": "Movement & Stealth",
-    "text": "Looks like ordinary clothing. Roll with ᴀᴅᴠ to hide the armor and any weapons under it."
+    "text": "Looks like ordinary clothing. Add 1 Boost die to hide the armor and any weapons under it."
    },
    {
-    "name": "Fearsome (X)",
+    "name": "Fearsome",
     "kind": "Armor",
-    "cat": "Movement & Stealth",
-    "text": "+X to your roll total when you Pull Strings using fear or intimidation."
+    "cat": "Special Features",
+    "text": "Add 1 Boost die when you *Pull Strings* through fear or intimidation."
    },
    {
-    "name": "Nimble (X)",
+    "name": "Nimble",
     "kind": "Armor",
     "cat": "Movement & Stealth",
-    "text": "+X to your roll total when you Face the Odds using AGI or FIN."
+    "text": "Add 1 Boost die when you *Face the Odds* with Agility."
    },
    {
-    "name": "Quiet (X)",
+    "name": "Quiet",
     "kind": "Armor",
     "cat": "Movement & Stealth",
-    "text": "+X to the roll when you Sneak Past."
+    "text": "Add 1 Boost die when you *Sneak Past*."
    },
    {
     "name": "Bulky",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "ᴅɪꜱ to STR."
+    "text": "Add 1 Setback die to Brawn rolls."
    },
    {
     "name": "Burdened",
@@ -17318,13 +17318,13 @@ window.BH_RULES = {
     "name": "Heavier (X)",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "+X STR requirement."
+    "text": "Raise the armor's Brawn requirement by X."
    },
    {
     "name": "Lighter (X)",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "-X STR requirement."
+    "text": "Lower the armor's Brawn requirement by X (never below 1)."
    },
    {
     "name": "Medium",
@@ -17342,13 +17342,13 @@ window.BH_RULES = {
     "name": "Restrictive",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "ᴅɪꜱ to AGI and FIN."
+    "text": "Add 1 Setback die to Agility rolls."
    },
    {
     "name": "Unburdened",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "Ignore the armor's STR requirement."
+    "text": "Ignore the armor's Brawn requirement."
    },
    {
     "name": "Underlayer",
@@ -17366,43 +17366,43 @@ window.BH_RULES = {
     "name": "Accursed",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you lose HP from an attack, roll a d4. On a 4, the attacker takes 1 Condition (Exhausted or Afraid)."
+    "text": "Once per Scene, when you lose HP from a melee attack, the attacker takes Afraid."
    },
    {
     "name": "Aquatic",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "You can breathe underwater and have ᴀᴅᴠ on AGI rolls while submerged."
+    "text": "You can breathe underwater, and you add 1 Boost die to Agility rolls while submerged."
    },
    {
     "name": "Attuned",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "The maximum number of domain cards in your loadout is reduced by two, but you gain Toughness (+X All) equal to your armor's tier."
+    "text": "Your loadout holds 2 fewer Domain Cards, but this armor's Block is 1 higher."
    },
    {
     "name": "Blessed",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Once per Make Camp, before a roll to cheat death, spend any number of Hope. Gain +1 to the roll for each Hope spent."
+    "text": "Once per Make Camp, when you *Face Death*, add 2 Boost dice."
    },
    {
-    "name": "Bloodthirsty (X)",
+    "name": "Bloodthirsty",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you roll a ❮12+❯ on an Attack Move within Touch range, restore X HP."
+    "text": "When you land a Critical within #Touch, regain 1 HP."
    },
    {
     "name": "Channeling",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "+1 to your roll total on Cast a Spell rolls."
+    "text": "Add 1 Boost die when you *Cast a Spell*."
    },
    {
     "name": "Cumbersome (Stat)",
     "kind": "Armor",
-    "cat": "Special Features",
-    "text": "-1 to your roll total on rolls using that stat."
+    "cat": "Fit & Penalties",
+    "text": "Add 1 Setback die to rolls with the named Stat."
    },
    {
     "name": "Deflecting",
@@ -17414,19 +17414,19 @@ window.BH_RULES = {
     "name": "Difficult",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "-1 to all your rolls."
+    "text": "Add 1 Setback die to all your rolls."
    },
    {
     "name": "Divine",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you mark a Use of this armor, gain a Hope."
+    "text": "When you mark a Use of this armor, clear 1 Condition (Afraid or Ashamed)."
    },
    {
     "name": "Enchanted",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Gain Toughness (+X All) equal to your casting stat."
+    "text": "Gain extra Uses equal to your Casting Limit."
    },
    {
     "name": "Flattening",
@@ -17435,10 +17435,10 @@ window.BH_RULES = {
     "text": "Mark a Use to become paper-thin, along with your gear. You can slip through narrow gaps and lie flush against surfaces, but you can't attack. Lasts until the Scene ends or you end it."
    },
    {
-    "name": "Flexible (X)",
+    "name": "Flexible",
     "kind": "Armor",
-    "cat": "Special Features",
-    "text": "+X to your roll total when you **Face the Odds+AGI** or **Face the Odds+FIN**: dodging, tumbling, squeezing through, slipping free."
+    "cat": "Movement & Stealth",
+    "text": "Add 1 Boost die when you dodge, tumble, squeeze through or slip free."
    },
    {
     "name": "Fortified",
@@ -17450,7 +17450,7 @@ window.BH_RULES = {
     "name": "Fortune-Favored",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Once per Scene, turn a ❮6-❯ into a ❮7-9❯, and the Oracle gains 1 Fear."
+    "text": "Once per Scene, after you roll, reroll one die of your choice."
    },
    {
     "name": "Ghostwalker",
@@ -17462,7 +17462,7 @@ window.BH_RULES = {
     "name": "Gilded",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Mark a Use of this armor to add +1 to the total of a PRE roll."
+    "text": "Mark a Use of this armor to add 1 Boost die to a Presence roll."
    },
    {
     "name": "Gliding",
@@ -17480,7 +17480,7 @@ window.BH_RULES = {
     "name": "Hopeful",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you would spend a Hope, you can mark a Use of this armor instead."
+    "text": "When you would take a Condition, you can mark a Use of this armor instead."
    },
    {
     "name": "Impenetrable",
@@ -17504,7 +17504,7 @@ window.BH_RULES = {
     "name": "Lined",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Take 1 Condition (Exhausted or Angry) to ignore ᴅᴍɢ from an attack that deals 4 or less."
+    "text": "Take 1 Condition (Exhausted or Angry) to take 1 less ᴅᴍɢ from a hit."
    },
    {
     "name": "Magic-Only",
@@ -17516,7 +17516,7 @@ window.BH_RULES = {
     "name": "Magnificent",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Gain Uses equal to your PRE."
+    "text": "Gain extra Uses equal to your Presence."
    },
    {
     "name": "Mnemonic",
@@ -17531,10 +17531,10 @@ window.BH_RULES = {
     "text": "You can't mark a Use of this armor to reduce Magical ᴅᴍɢ."
    },
    {
-    "name": "Ponderous (X)",
+    "name": "Ponderous",
     "kind": "Armor",
-    "cat": "Special Features",
-    "text": "-X to your roll total when you Face the Odds."
+    "cat": "Fit & Penalties",
+    "text": "Add 1 Setback die when you *Face the Odds* with Agility."
    },
    {
     "name": "Quick-Striding",
@@ -17546,19 +17546,19 @@ window.BH_RULES = {
     "name": "Reinforced",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you spend your last Use, gain Toughness (+2 All) until you restore a Use."
+    "text": "When you mark your last Use, the next hit you take before you restore a Use deals 1 less ᴅᴍɢ."
    },
    {
     "name": "Resilient",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you would spend your last Use, roll a d6. On a 6, don't spend it."
+    "text": "Once per Make Camp, when you would mark your last Use, don't."
    },
    {
     "name": "Resplendent",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Once per Scene, when you spend Hope, restore 1 Use of this armor."
+    "text": "Once per Scene, when you clear a Condition, restore 1 Use of this armor."
    },
    {
     "name": "Scorching",
@@ -17573,28 +17573,28 @@ window.BH_RULES = {
     "text": "Once per Scene, restore 1 Use of this armor."
    },
    {
-    "name": "Sharp (Die)",
+    "name": "Sharp",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "On a ❮7+❯ Attack Move within Touch range, add one extra die of the listed size to your ᴅᴍɢ, of the same type (Physical or Magical) as the attack."
+    "text": "Once per Scene, when you hit a creature within #Touch, deal +1 ᴅᴍɢ."
    },
    {
     "name": "Shifting",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you Face the Odds against an attack, mark a Use to gain ᴀᴅᴠ."
+    "text": "When you *Face the Odds* against an attack, mark a Use to add 1 Boost die."
    },
    {
     "name": "Splintering",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Gain Toughness (+X All) equal to your unmarked Uses of this armor."
+    "text": "When you mark a Use of this armor, a creature within #Touch takes 1 ᴅᴍɢ from the splinters."
    },
    {
     "name": "Stellar",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Take 1 Condition (Exhausted or Torn) to gain ᴀᴅᴠ on a Cast a Spell roll."
+    "text": "Take 1 Condition (Exhausted or Torn) to add 1 Boost die to *Cast a Spell*."
    },
    {
     "name": "Taxing",
@@ -17606,7 +17606,7 @@ window.BH_RULES = {
     "name": "Timeslowing",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you Face the Odds against an attack, mark a Use to roll a d4 and add it to your roll total."
+    "text": "When you *Face the Odds* against an attack, mark a Use to add 2 Boost dice."
    },
    {
     "name": "Truthseeking",
@@ -17618,7 +17618,7 @@ window.BH_RULES = {
     "name": "Vitreous",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you would take a hit of 10 or more ᴅᴍɢ, mark 2 Uses to negate it. Until you repair the armor when you Enjoy Downtime, your Toughness (All) is 2 lower."
+    "text": "When one hit would deal you 4 or more ᴅᴍɢ, mark 2 Uses to take none of it. Then the armor is cracked: its Block is 1 lower until you repair it during Downtime."
    },
    {
     "name": "Wall-Crawling",
@@ -17636,19 +17636,19 @@ window.BH_RULES = {
     "name": "Adamantine",
     "kind": "Armor",
     "cat": "Protection",
-    "text": "Whenever a ᴅᴍɢ die rolled against you shows its maximum number, it counts as 1 instead. Doesn't apply to True ᴅᴍɢ."
+    "text": "A Critical on you deals its ᴅᴍɢ but gives you no Wound."
    },
    {
-    "name": "Retaliate (Afflictions; X)",
+    "name": "Retaliate (Hazards)",
     "kind": "Armor",
-    "cat": "Affliction tags",
-    "text": "When a creature hits you with a melee weapon, it gains X of each named Affliction. A #Player can Weather It; a #Nonplayer can spend a Resist token."
+    "cat": "Special Features",
+    "text": "When a creature hits you with a melee attack, it takes Suffering of the named kind (burning, freezing and so on)."
    },
    {
-    "name": "Shrug Off (Afflictions)",
+    "name": "Shrug Off (Hazards)",
     "kind": "Armor",
-    "cat": "Affliction tags",
-    "text": "When you would gain a named Affliction, take 1 Condition (Exhausted or Torn) to gain none instead."
+    "cat": "Special Features",
+    "text": "When a named hazard would give you a Condition, take Exhausted or Torn instead."
    },
    {
     "name": "Focus",
@@ -22527,7 +22527,7 @@ window.BH_RULES = {
    "pages": [
     {
      "title": "How Brightheart plays",
-     "md": "Brightheart runs on narrative dice: you build a pool from your Stat and training, the Oracle adds danger dice, and the symbols left over tell you if you succeed and what else happens. Your personal tracks are **HP**, **Debilities** and **Conditions**.\n\n- **One roll for everything:** Stat dice + training upgrades + Trait help, against the Oracle's {difficulty} dice. You either succeed or fail.\n- **Side effects come from the dice:** Advantage and Triumph are good for you. Threat and Despair are what the Oracle spends to make things worse, so everyone can see when a soft or hard Move happens.\n- **#Players roll, enemies don't:** each round the Oracle warns what every enemy is about to do. The #Players plan and act in any order, and whatever they didn't stop lands at the end of the round. Dangers that run on time, like a collapsing bridge, get a **Clock**.\n- **HP and Debilities:** your HP comes from your class and doesn't grow with Levels. Dropping to three-quarters, half or a quarter of it gives you a Wound: you mark a Debility (Weakened, Dazed or Confused), which adds a {challenge} die to two Stats. At 0 HP you *Face Death*. Other troubles are Conditions, all in one list.\n- **ᴅᴍɢ:** your hit deals the weapon's ᴅᴍɢ +1 for each extra Success. Enemies deal flat ᴅᴍɢ. Armor does what its tags say, like #Block (X): mark a Use to stop X ᴅᴍɢ.\n- **Turns:** 1 Action and 1 Maneuver each round.\n- **Levels 1 to 10:** every level gives your class something of its own.\n"
+     "md": "Brightheart runs on narrative dice: you build a pool from your Stat and training, the Oracle adds danger dice, and the symbols left over tell you if you succeed and what else happens. Your personal tracks are **HP**, **Debilities** and **Conditions**.\n\n- **One roll for everything:** Stat dice + training upgrades + Trait help, against the Oracle's {difficulty} dice. You either succeed or fail.\n- **Side effects come from the dice:** Advantage and Triumph are good for you. Threat and Despair are what the Oracle spends to make things worse, so everyone can see when a soft or hard Move happens.\n- **#Players roll, enemies don't:** each round the Oracle warns what every enemy is about to do. The #Players plan and act in any order, and whatever they didn't stop lands at the end of the round. Dangers that run on time, like a collapsing bridge, get a **Clock**.\n- **HP and Debilities:** your HP comes from your class and doesn't grow with Levels. Dropping to three-quarters, half or a quarter of it gives you a Wound: you mark a Debility (Weakened, Dazed or Confused), which adds a {challenge} die to two Stats. At 0 HP you *Face Death*. Other troubles are Conditions, all in one list.\n- **ᴅᴍɢ:** your hit deals the weapon's ᴅᴍɢ +1 for each extra Success. Enemies deal flat ᴅᴍɢ. Armor blocks a little: #Block (X Type) means mark a Use to take X less ᴅᴍɢ from one hit of that type.\n- **Turns:** 1 Action and 1 Maneuver each round.\n- **Levels 1 to 10:** every level gives your class something of its own.\n"
     },
     {
      "title": "The dice",
@@ -22547,7 +22547,7 @@ window.BH_RULES = {
     },
     {
      "title": "HP and Debilities",
-     "md": "Your **HP** is how much more you can take before you go down. Your max HP is your class's **Starting HP** (6 to 10). Leveling up doesn't raise it, and nothing else does either: Brawn doesn't, and there's no HP Limit.\n\n### Taking ᴅᴍɢ\n\n- **Your hits:** a hit deals the weapon's ᴅᴍɢ (light weapons 1, most weapons 2, heavy weapons 3) **+1 for each Success left over beyond the first**.\n- **Enemy hits:** enemies never roll, so an enemy's hit deals its flat ᴅᴍɢ.\n- **Armor does what its tags say.** Not every armor stops ᴅᴍɢ, and each does it its own way. The common one is **#Block (X)**: mark a Use to stop X ᴅᴍɢ of a hit (Half or All stop half or all of it). **#Toughness (+X)** takes X less ᴅᴍɢ from the named type. Other tags work as written on the armor. Brawn adds nothing. UNFINISHED: armor's numbers aren't converted to the new ᴅᴍɢ yet.\n- **Criticals:** on a hit, spend Advantage equal to the weapon's **Crit rating**, or a Triumph, to land a **Critical**. Until the weapon list is reworked, every weapon's Crit rating is **3**. A Critical on an enemy deals **2 more ᴅᴍɢ**. A Critical on a #Player gives them a **Wound**. Enemies don't roll, so the Oracle can spend a Despair on your roll as a Critical on you.\n- **A Condition you already have:** if you'd take it again, you *Face Desolation*.\n\n### Wounds: three-quarters, half and a quarter\n\nYour HP track has three **Wound thresholds**, one for each Debility: **three-quarters** of your max HP (round up), **half** (round down), and **a quarter** (round down, at least 1). When your HP drops to a threshold or lower, you take a **Wound**. You take it again each time you drop past it after healing above it.\n\n| Max HP | Three-quarters | Half | Quarter |\n| --- | --- | --- | --- |\n| 6 | 5 | 3 | 1 |\n| 8 | 6 | 4 | 2 |\n| 10 | 8 | 5 | 2 |\n| 12 | 9 | 6 | 3 |\n\nAt **0 HP** you make the *Face Death* Move.\n\n### Debilities\n\nA **Wound is a Debility.** When you take one, mark 1 of the 3 Debilities. Each one hits two Stats, and a marked Debility adds **1 {challenge} die** to rolls with them.\n\n| Debility | Stats | What it feels like |\n| --- | --- | --- |\n| **Weakened** | Brawn, Agility | You're battered and worn down, running on willpower alone. |\n| **Dazed** | Cunning, Willpower | Your head is ringing and your hands won't cooperate. |\n| **Confused** | Intellect, Presence | Your thoughts won't line up and the right words slip away. |\n\n- **Your last box:** if you mark the last of the three, you drop to 0 HP and *Face Death*. Afterwards, clear 1 Debility.\n- **Resting doesn't clear them.** A Debility clears with *Treat a Debility*, *Seek Treatment*, or anything else that says it clears one.\n- **A Debility holds your HP down:** while you have a Debility that isn't healed or treated with Medicine, you can't heal above **half** your max HP.\n\n### Patch Up and Medicine\n\n- **Patch Up** (a Maneuver, on a #Companion within #Touch; on yourself it takes your Action): bind it, splint it, cauterize it. That Debility's {challenge} die becomes a {difficulty} die. No roll.\n- **Medicine** (*Treat a Debility*, 1 Use): that Debility's die becomes a {setback} die instead, it no longer holds your HP down, and it heals the next time you *Make Camp*.\n\n### Healing HP\n\n| How | You regain |\n| --- | --- |\n| *Tend Wounds* (1 Use of Medicine, roll Intellect against Average) | 2 HP, +1 for each Success beyond the first |\n| A Bond: once per Session, someone you share a Bond with looks after you | 2 HP |\n| *Make Camp* with Provisions / a Hearty Feast | half your max HP / all of it |\n| *Enjoy Downtime* | all your HP |\n\n### Face Death\n\nAt **0 HP**, choose 1:\n\n- **Go down:** you're Helpless and out until the Scene ends, or until an ally *Recovers* you. Gain a Flaw that fits.\n- **Gamble with Death:** roll Willpower against Hard. On a success, regain half your max HP and keep acting. On a failure you go down, and on a Despair you die before the Scene ends.\n- **Bargain with Death:** regain 1 HP and keep acting, and you owe Death something it will collect.\n- **Blaze of Glory:** take control of the Scene for one last deed, then die."
+     "md": "Your **HP** is how much more you can take before you go down. Your max HP is your class's **Starting HP** (6 to 10). Leveling up doesn't raise it, and nothing else does either: Brawn doesn't, and there's no HP Limit.\n\n### Taking ᴅᴍɢ\n\n- **Your hits:** a hit deals the weapon's ᴅᴍɢ (light weapons 1, most weapons 2, heavy weapons 3) **+1 for each Success left over beyond the first**.\n- **Enemy hits:** enemies never roll, so an enemy's hit deals its flat ᴅᴍɢ.\n- **Armor blocks a little, and it costs Uses.** Most armor has **#Block (X Type)**: after the Oracle says a hit's ᴅᴍɢ, mark a Use to take X less of it, if the hit is of that type (Physical, Magical, All, or a kind like Fire or Frost). One Use per hit. Light armor blocks 1, heavy armor 2. When the Uses run out, it blocks nothing until it's repaired.\n- **Every armor has a purpose.** Heavy armor blocks more but asks for Brawn and slows you. Light armor blocks less and stays out of your way. Others guard against one kind of harm (#Block (1 Frost)), help you against hazards (#Ward, #Shrug), or add {boost} dice to what they're made for. Brawn adds nothing to ᴅᴍɢ you take.\n- **Criticals:** on a hit, spend Advantage equal to the weapon's **Crit rating**, or a Triumph, to land a **Critical**. Until the weapon list is reworked, every weapon's Crit rating is **3**. A Critical on an enemy deals **2 more ᴅᴍɢ**. A Critical on a #Player gives them a **Wound**. Enemies don't roll, so the Oracle can spend a Despair on your roll as a Critical on you.\n- **A Condition you already have:** if you'd take it again, you *Face Desolation*.\n\n### Wounds: three-quarters, half and a quarter\n\nYour HP track has three **Wound thresholds**, one for each Debility: **three-quarters** of your max HP (round up), **half** (round down), and **a quarter** (round down, at least 1). When your HP drops to a threshold or lower, you take a **Wound**. You take it again each time you drop past it after healing above it.\n\n| Max HP | Three-quarters | Half | Quarter |\n| --- | --- | --- | --- |\n| 6 | 5 | 3 | 1 |\n| 8 | 6 | 4 | 2 |\n| 10 | 8 | 5 | 2 |\n| 12 | 9 | 6 | 3 |\n\nAt **0 HP** you make the *Face Death* Move.\n\n### Debilities\n\nA **Wound is a Debility.** When you take one, mark 1 of the 3 Debilities. Each one hits two Stats, and a marked Debility adds **1 {challenge} die** to rolls with them.\n\n| Debility | Stats | What it feels like |\n| --- | --- | --- |\n| **Weakened** | Brawn, Agility | You're battered and worn down, running on willpower alone. |\n| **Dazed** | Cunning, Willpower | Your head is ringing and your hands won't cooperate. |\n| **Confused** | Intellect, Presence | Your thoughts won't line up and the right words slip away. |\n\n- **Your last box:** if you mark the last of the three, you drop to 0 HP and *Face Death*. Afterwards, clear 1 Debility.\n- **Resting doesn't clear them.** A Debility clears with *Treat a Debility*, *Seek Treatment*, or anything else that says it clears one.\n- **A Debility holds your HP down:** while you have a Debility that isn't healed or treated with Medicine, you can't heal above **half** your max HP.\n\n### Patch Up and Medicine\n\n- **Patch Up** (a Maneuver, on a #Companion within #Touch; on yourself it takes your Action): bind it, splint it, cauterize it. That Debility's {challenge} die becomes a {difficulty} die. No roll.\n- **Medicine** (*Treat a Debility*, 1 Use): that Debility's die becomes a {setback} die instead, it no longer holds your HP down, and it heals the next time you *Make Camp*.\n\n### Healing HP\n\n| How | You regain |\n| --- | --- |\n| *Tend Wounds* (1 Use of Medicine, roll Intellect against Average) | 2 HP, +1 for each Success beyond the first |\n| A Bond: once per Session, someone you share a Bond with looks after you | 2 HP |\n| *Make Camp* with Provisions / a Hearty Feast | half your max HP / all of it |\n| *Enjoy Downtime* | all your HP |\n\n### Face Death\n\nAt **0 HP**, choose 1:\n\n- **Go down:** you're Helpless and out until the Scene ends, or until an ally *Recovers* you. Gain a Flaw that fits.\n- **Gamble with Death:** roll Willpower against Hard. On a success, regain half your max HP and keep acting. On a failure you go down, and on a Despair you die before the Scene ends.\n- **Bargain with Death:** regain 1 HP and keep acting, and you owe Death something it will collect.\n- **Blaze of Glory:** take control of the Scene for one last deed, then die."
     },
     {
      "title": "Conditions",
@@ -23171,7 +23171,7 @@ window.BH_RULES = {
      "group": "reference",
      "name": "ᴅᴍɢ and Armor",
      "roll": "Reference",
-     "md": "- **Your hit** deals the weapon's ᴅᴍɢ (light 1, most 2, heavy 3) **+1 for each Success beyond the first**. An enemy's hit deals its flat ᴅᴍɢ.\n- **Armor** does what its tags say, like #Block (X): mark a Use to stop X ᴅᴍɢ. Not every armor blocks.\n- **Critical:** Advantage equal to the Crit rating (3 for now), or a {triumph}: +2 ᴅᴍɢ on an enemy. On a #Player it's a Wound.",
+     "md": "- **Your hit** deals the weapon's ᴅᴍɢ (light 1, most 2, heavy 3) **+1 for each Success beyond the first**. An enemy's hit deals its flat ᴅᴍɢ.\n- **Armor:** #Block (X Type): mark a Use to take X less ᴅᴍɢ from one hit of that type. One Use per hit.\n- **Critical:** Advantage equal to the Crit rating (3 for now), or a {triumph}: +2 ᴅᴍɢ on an enemy. On a #Player it's a Wound.",
      "was": "ᴅᴍɢ, Toughness & Mitigation"
     },
     {
@@ -23491,8 +23491,8 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "2150",
    "tier": 3,
-   "details": "Advanced · 7 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Stellar",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Stellar",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Stellar"
@@ -23508,8 +23508,8 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "8600",
    "tier": 4,
-   "details": "Legendary · 7 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Stellar #Weatherproof",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Stellar #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Stellar",
@@ -23526,8 +23526,8 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "2150",
    "tier": 3,
-   "details": "Advanced · 7 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Gilded",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Gilded",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Gilded"
@@ -23543,8 +23543,8 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "8600",
    "tier": 4,
-   "details": "Legendary · 7 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Gilded #Weatherproof",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Gilded #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Gilded",
@@ -23561,12 +23561,11 @@ window.BH_RULES = {
    "uses": "2",
    "cost": "100",
    "tier": 1,
-   "details": "Common · 2 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Toughness (+1 All) #Block (1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 2 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)",
+   "brief": "Featherweight",
    "tags": [
-    "#Brittle (1)",
-    "#Toughness (+1 All)",
-    "#Block (1)"
+    "#Block (1 All)",
+    "#Brittle (1)"
    ],
    "base": "Boiled Leather",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -23579,12 +23578,11 @@ window.BH_RULES = {
    "uses": "2",
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 2 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Toughness (+2 All) #Block (1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 2 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)",
+   "brief": "Featherweight",
    "tags": [
-    "#Brittle (1)",
-    "#Toughness (+2 All)",
-    "#Block (1)"
+    "#Block (1 All)",
+    "#Brittle (1)"
    ],
    "base": "Boiled Leather",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -23597,12 +23595,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 4 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Toughness (+2 All) #Block (1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 4 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)",
+   "brief": "Featherweight",
    "tags": [
-    "#Brittle (1)",
-    "#Toughness (+2 All)",
-    "#Block (1)"
+    "#Block (1 All)",
+    "#Brittle (1)"
    ],
    "base": "Boiled Leather",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -23615,12 +23612,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 4 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Toughness (+2 All) #Block (2)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 4 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)",
+   "brief": "Featherweight",
    "tags": [
-    "#Brittle (1)",
-    "#Toughness (+2 All)",
-    "#Block (2)"
+    "#Block (1 All)",
+    "#Brittle (1)"
    ],
    "base": "Boiled Leather",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -23633,8 +23629,8 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "8650",
    "tier": 4,
-   "details": "Legendary · 8 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Channeling",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 8 Uses — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Channeling",
+   "brief": "Featherweight",
    "tags": [
     "#Brittle (1)",
     "#Unburdened",
@@ -23651,14 +23647,14 @@ window.BH_RULES = {
    "uses": "2",
    "cost": "150",
    "tier": 1,
-   "details": "Common · 2 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Ward All (+1) #Brace (Magic) #Toughness (+1 Magical) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Ward (All) #Shrug (Magic) #Brittle (1) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Magical)",
+    "#Ward (All)",
+    "#Shrug (Magic)",
     "#Brittle (1)",
     "#Unburdened",
-    "#Ward All (+1)",
-    "#Brace (Magic)",
-    "#Toughness (+1 Magical)",
     "#Overlayer"
    ],
    "base": "Clerical Vestments",
@@ -23672,14 +23668,14 @@ window.BH_RULES = {
    "uses": "2",
    "cost": "600",
    "tier": 2,
-   "details": "Improved · 2 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Ward All (+2) #Brace (Magic) #Toughness (+1 Magical) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Ward (All) #Shrug (Magic) #Brittle (1) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Magical)",
+    "#Ward (All)",
+    "#Shrug (Magic)",
     "#Brittle (1)",
     "#Unburdened",
-    "#Ward All (+2)",
-    "#Brace (Magic)",
-    "#Toughness (+1 Magical)",
     "#Overlayer"
    ],
    "base": "Clerical Vestments",
@@ -23693,14 +23689,14 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "2400",
    "tier": 3,
-   "details": "Advanced · 4 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Ward All (+2) #Brace (Magic) #Toughness (+1 Magical) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 4 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Ward (All) #Shrug (Magic) #Brittle (1) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Magical)",
+    "#Ward (All)",
+    "#Shrug (Magic)",
     "#Brittle (1)",
     "#Unburdened",
-    "#Ward All (+2)",
-    "#Brace (Magic)",
-    "#Toughness (+1 Magical)",
     "#Overlayer"
    ],
    "base": "Clerical Vestments",
@@ -23714,14 +23710,14 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "9600",
    "tier": 4,
-   "details": "Legendary · 4 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Ward All (+2) #Brace (Magic) #Toughness (+2 Magical) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 4 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Ward (All) #Shrug (Magic) #Brittle (1) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Magical)",
+    "#Ward (All)",
+    "#Shrug (Magic)",
     "#Brittle (1)",
     "#Unburdened",
-    "#Ward All (+2)",
-    "#Brace (Magic)",
-    "#Toughness (+2 Magical)",
     "#Overlayer"
    ],
    "base": "Clerical Vestments",
@@ -23735,8 +23731,8 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "2150",
    "tier": 3,
-   "details": "Advanced · 7 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Fortune-Favored",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Fortune-Favored",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Fortune-Favored"
@@ -23752,8 +23748,8 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "8600",
    "tier": 4,
-   "details": "Legendary · 7 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Fortune-Favored #Weatherproof",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Fortune-Favored #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Fortune-Favored",
@@ -23770,8 +23766,8 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "125",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Flattening",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Flattening",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Flattening"
@@ -23787,8 +23783,8 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "500",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Flattening",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Flattening",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Flattening"
@@ -23804,8 +23800,8 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "2000",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Flattening #Weatherproof",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Flattening #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Flattening",
@@ -23822,13 +23818,13 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "8000",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Flattening #Weatherproof #Nimble (1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Flattening #Weatherproof #Nimble",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Flattening",
     "#Weatherproof",
-    "#Nimble (1)"
+    "#Nimble"
    ],
    "base": "Creasecoat",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -23841,8 +23837,8 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "8650",
    "tier": 4,
-   "details": "Legendary · 8 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Ghostwalker",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 8 Uses — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Ghostwalker",
+   "brief": "Featherweight",
    "tags": [
     "#Brittle (1)",
     "#Unburdened",
@@ -23859,12 +23855,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "150",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Disguised #Toughness (+1 All)",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Unburdened #Disguised",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 All)",
     "#Unburdened",
-    "#Disguised",
-    "#Toughness (+1 All)"
+    "#Disguised"
    ],
    "base": "Dueling Doublet",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -23877,12 +23873,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "600",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Disguised #Toughness (+2 All)",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Unburdened #Disguised",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 All)",
     "#Unburdened",
-    "#Disguised",
-    "#Toughness (+2 All)"
+    "#Disguised"
    ],
    "base": "Dueling Doublet",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -23895,12 +23891,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "2400",
    "tier": 3,
-   "details": "Advanced · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Disguised #Toughness (+3 All)",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Unburdened #Disguised",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 All)",
     "#Unburdened",
-    "#Disguised",
-    "#Toughness (+3 All)"
+    "#Disguised"
    ],
    "base": "Dueling Doublet",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -23913,12 +23909,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "9600",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Disguised #Toughness (+3 All)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Unburdened #Disguised",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 All)",
     "#Unburdened",
-    "#Disguised",
-    "#Toughness (+3 All)"
+    "#Disguised"
    ],
    "base": "Dueling Doublet",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -23931,11 +23927,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "100",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Nimble (1) #Weatherproof #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Nimble #Weatherproof #Overlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Nimble (1)",
+    "#Nimble",
     "#Weatherproof",
     "#Overlayer"
    ],
@@ -23950,11 +23946,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Nimble (1) #Weatherproof #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Nimble #Weatherproof #Overlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Nimble (1)",
+    "#Nimble",
     "#Weatherproof",
     "#Overlayer"
    ],
@@ -23969,11 +23965,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Nimble (2) #Weatherproof #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Nimble #Weatherproof #Overlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Nimble (2)",
+    "#Nimble",
     "#Weatherproof",
     "#Overlayer"
    ],
@@ -23988,11 +23984,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Nimble (3) #Weatherproof #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Nimble #Weatherproof #Overlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Nimble (3)",
+    "#Nimble",
     "#Weatherproof",
     "#Overlayer"
    ],
@@ -24007,8 +24003,8 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "550",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Mnemonic",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Mnemonic",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Mnemonic"
@@ -24024,8 +24020,8 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "2200",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Mnemonic #Weatherproof",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Mnemonic #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Mnemonic",
@@ -24042,13 +24038,13 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "8800",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Mnemonic #Weatherproof #Nimble (1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Mnemonic #Weatherproof #Nimble",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Mnemonic",
     "#Weatherproof",
-    "#Nimble (1)"
+    "#Nimble"
    ],
    "base": "Enchanter's Robes",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24061,12 +24057,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "75",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Frost]]; +1) #Soak ([[Frost]]; 2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Frost)",
+    "#Ward (Frost)",
     "#Unburdened",
-    "#Ward (Frost; +1)",
-    "#Soak (Frost; 2)",
     "#Overlayer"
    ],
    "base": "Fur Cloak",
@@ -24080,12 +24076,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Frost]]; +1) #Soak ([[Frost]]; 2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Frost)",
+    "#Ward (Frost)",
     "#Unburdened",
-    "#Ward (Frost; +1)",
-    "#Soak (Frost; 2)",
     "#Overlayer"
    ],
    "base": "Fur Cloak",
@@ -24099,12 +24095,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Frost]]; +2) #Soak ([[Frost]]; 2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Frost)",
+    "#Ward (Frost)",
     "#Unburdened",
-    "#Ward (Frost; +2)",
-    "#Soak (Frost; 2)",
     "#Overlayer"
    ],
    "base": "Fur Cloak",
@@ -24118,12 +24114,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Frost]]; +2) #Soak ([[Frost]]; 3) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Frost)",
+    "#Ward (Frost)",
     "#Unburdened",
-    "#Ward (Frost; +2)",
-    "#Soak (Frost; 3)",
     "#Overlayer"
    ],
    "base": "Fur Cloak",
@@ -24137,11 +24133,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "100",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Toughness (+1 All) #Insulated (Extreme Cold; +2) #Underlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer",
+   "brief": "Featherweight",
    "tags": [
-    "#Toughness (+1 All)",
-    "#Insulated (Extreme Cold; +2)",
+    "#Block (1 All)",
+    "#Insulated (Extreme Cold)",
     "#Underlayer"
    ],
    "base": "Gambeson",
@@ -24155,11 +24151,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Toughness (+2 All) #Insulated (Extreme Cold; +2) #Underlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer",
+   "brief": "Featherweight",
    "tags": [
-    "#Toughness (+2 All)",
-    "#Insulated (Extreme Cold; +2)",
+    "#Block (1 All)",
+    "#Insulated (Extreme Cold)",
     "#Underlayer"
    ],
    "base": "Gambeson",
@@ -24173,11 +24169,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Toughness (+2 All) #Insulated (Extreme Cold; +3) #Underlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer",
+   "brief": "Featherweight",
    "tags": [
-    "#Toughness (+2 All)",
-    "#Insulated (Extreme Cold; +3)",
+    "#Block (1 All)",
+    "#Insulated (Extreme Cold)",
     "#Underlayer"
    ],
    "base": "Gambeson",
@@ -24191,11 +24187,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Toughness (+2 All) #Insulated (Extreme Cold; +3) #Underlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer",
+   "brief": "Featherweight",
    "tags": [
-    "#Toughness (+2 All)",
-    "#Insulated (Extreme Cold; +3)",
+    "#Block (1 All)",
+    "#Insulated (Extreme Cold)",
     "#Underlayer"
    ],
    "base": "Gambeson",
@@ -24209,8 +24205,8 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "2150",
    "tier": 3,
-   "details": "Advanced · 4 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (3) #Unburdened #Magnificent",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 4 Uses — Featherweight · Hide (Leather) — #Brittle (3) #Unburdened #Magnificent",
+   "brief": "Featherweight",
    "tags": [
     "#Brittle (3)",
     "#Unburdened",
@@ -24227,8 +24223,8 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "8600",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (3) #Unburdened #Magnificent",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 6 Uses — Featherweight · Hide (Leather) — #Brittle (3) #Unburdened #Magnificent",
+   "brief": "Featherweight",
    "tags": [
     "#Brittle (3)",
     "#Unburdened",
@@ -24245,8 +24241,8 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "550",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Gliding",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Gliding",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Gliding"
@@ -24262,8 +24258,8 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "2200",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Gliding #Weatherproof",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Gliding #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Gliding",
@@ -24280,13 +24276,13 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "8800",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Gliding #Weatherproof #Nimble (1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Gliding #Weatherproof #Nimble",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Gliding",
     "#Weatherproof",
-    "#Nimble (1)"
+    "#Nimble"
    ],
    "base": "Hawkguard's Mantle",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24299,12 +24295,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "50",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Quiet (1) #Camouflage (Shadow; 1) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Camouflage (Shadow) #Overlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Quiet (1)",
-    "#Camouflage (Shadow; 1)",
+    "#Quiet",
+    "#Camouflage (Shadow)",
     "#Overlayer"
    ],
    "base": "Hooded Cloak",
@@ -24318,12 +24314,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "200",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Quiet (1) #Camouflage (Shadow; 1) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Camouflage (Shadow) #Overlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Quiet (1)",
-    "#Camouflage (Shadow; 1)",
+    "#Quiet",
+    "#Camouflage (Shadow)",
     "#Overlayer"
    ],
    "base": "Hooded Cloak",
@@ -24337,12 +24333,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Quiet (2) #Camouflage (Shadow; 1) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Camouflage (Shadow) #Overlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Quiet (2)",
-    "#Camouflage (Shadow; 1)",
+    "#Quiet",
+    "#Camouflage (Shadow)",
     "#Overlayer"
    ],
    "base": "Hooded Cloak",
@@ -24356,12 +24352,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Quiet (2) #Camouflage (Shadow; 2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Camouflage (Shadow) #Overlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Quiet (2)",
-    "#Camouflage (Shadow; 2)",
+    "#Quiet",
+    "#Camouflage (Shadow)",
     "#Overlayer"
    ],
    "base": "Hooded Cloak",
@@ -24375,12 +24371,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "100",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Camouflage (Forest; 1) #Climber (1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Camouflage (Forest) #Climber",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Camouflage (Forest; 1)",
-    "#Climber (1)"
+    "#Camouflage (Forest)",
+    "#Climber"
    ],
    "base": "Hunter's Leathers",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24393,12 +24389,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Camouflage (Forest; 2) #Climber (1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Camouflage (Forest) #Climber",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Camouflage (Forest; 2)",
-    "#Climber (1)"
+    "#Camouflage (Forest)",
+    "#Climber"
    ],
    "base": "Hunter's Leathers",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24411,12 +24407,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Camouflage (Forest; 2) #Climber (2)",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Camouflage (Forest) #Climber",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Camouflage (Forest; 2)",
-    "#Climber (2)"
+    "#Camouflage (Forest)",
+    "#Climber"
    ],
    "base": "Hunter's Leathers",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24429,12 +24425,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Camouflage (Forest; 2) #Climber (2)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Camouflage (Forest) #Climber",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Camouflage (Forest; 2)",
-    "#Climber (2)"
+    "#Camouflage (Forest)",
+    "#Climber"
    ],
    "base": "Hunter's Leathers",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24447,13 +24443,13 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "75",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Overlayer #Ward ([[Acid]]; +1) #Soak ([[Acid]]; 2)",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
     "#Unburdened",
-    "#Overlayer",
-    "#Ward ([[Acid]]; +1)",
-    "#Soak ([[Acid]]; 2)"
+    "#Overlayer"
    ],
    "base": "Leather Apron",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24466,14 +24462,14 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Overlayer #Weatherproof #Ward ([[Acid]]; +1) #Soak ([[Acid]]; 2)",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Unburdened #Overlayer #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
     "#Unburdened",
     "#Overlayer",
-    "#Weatherproof",
-    "#Ward ([[Acid]]; +1)",
-    "#Soak ([[Acid]]; 2)"
+    "#Weatherproof"
    ],
    "base": "Leather Apron",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24486,15 +24482,15 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Overlayer #Weatherproof #Nimble (1) #Ward ([[Acid]]; +1) #Soak ([[Acid]]; 2)",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Unburdened #Overlayer #Weatherproof #Nimble",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
     "#Unburdened",
     "#Overlayer",
     "#Weatherproof",
-    "#Nimble (1)",
-    "#Ward ([[Acid]]; +1)",
-    "#Soak ([[Acid]]; 2)"
+    "#Nimble"
    ],
    "base": "Leather Apron",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24507,15 +24503,15 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Overlayer #Weatherproof #Nimble (1) #Ward ([[Acid]]; +1) #Soak ([[Acid]]; 2)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Unburdened #Overlayer #Weatherproof #Nimble",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
     "#Unburdened",
     "#Overlayer",
     "#Weatherproof",
-    "#Nimble (1)",
-    "#Ward ([[Acid]]; +1)",
-    "#Soak ([[Acid]]; 2)"
+    "#Nimble"
    ],
    "base": "Leather Apron",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24528,11 +24524,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "75",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Toughness (+1 Physical)",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Physical) #Unburdened",
+   "brief": "Featherweight",
    "tags": [
-    "#Unburdened",
-    "#Toughness (+1 Physical)"
+    "#Block (1 Physical)",
+    "#Unburdened"
    ],
    "base": "Leather Armor",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24545,12 +24541,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Weatherproof #Toughness (+1 Physical)",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Physical) #Unburdened #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Physical)",
     "#Unburdened",
-    "#Weatherproof",
-    "#Toughness (+1 Physical)"
+    "#Weatherproof"
    ],
    "base": "Leather Armor",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24563,12 +24559,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Weatherproof #Toughness (+1 Physical)",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Physical) #Unburdened #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Physical)",
     "#Unburdened",
-    "#Weatherproof",
-    "#Toughness (+1 Physical)"
+    "#Weatherproof"
    ],
    "base": "Leather Armor",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24581,13 +24577,13 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Weatherproof #Nimble (1) #Toughness (+1 Physical)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Physical) #Unburdened #Weatherproof #Nimble",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Physical)",
     "#Unburdened",
     "#Weatherproof",
-    "#Nimble (1)",
-    "#Toughness (+1 Physical)"
+    "#Nimble"
    ],
    "base": "Leather Armor",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24600,12 +24596,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "100",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Bleed]]; +1) #Soak ([[Bleed]]; 2)",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Bleed) #Ward (Bleed) #Unburdened",
+   "brief": "Featherweight",
    "tags": [
-    "#Unburdened",
-    "#Ward (Bleed; +1)",
-    "#Soak (Bleed; 2)"
+    "#Block (1 Bleed)",
+    "#Ward (Bleed)",
+    "#Unburdened"
    ],
    "base": "Leather Jerkin",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24618,12 +24614,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Bleed]]; +2) #Soak ([[Bleed]]; 2)",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Bleed) #Ward (Bleed) #Unburdened",
+   "brief": "Featherweight",
    "tags": [
-    "#Unburdened",
-    "#Ward (Bleed; +2)",
-    "#Soak (Bleed; 2)"
+    "#Block (1 Bleed)",
+    "#Ward (Bleed)",
+    "#Unburdened"
    ],
    "base": "Leather Jerkin",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24636,12 +24632,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Bleed]]; +2) #Soak ([[Bleed]]; 3)",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Bleed) #Ward (Bleed) #Unburdened",
+   "brief": "Featherweight",
    "tags": [
-    "#Unburdened",
-    "#Ward (Bleed; +2)",
-    "#Soak (Bleed; 3)"
+    "#Block (1 Bleed)",
+    "#Ward (Bleed)",
+    "#Unburdened"
    ],
    "base": "Leather Jerkin",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24654,12 +24650,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Bleed]]; +2) #Soak ([[Bleed]]; 3)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Bleed) #Ward (Bleed) #Unburdened",
+   "brief": "Featherweight",
    "tags": [
-    "#Unburdened",
-    "#Ward (Bleed; +2)",
-    "#Soak (Bleed; 3)"
+    "#Block (1 Bleed)",
+    "#Ward (Bleed)",
+    "#Unburdened"
    ],
    "base": "Leather Jerkin",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24672,11 +24668,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "125",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Quiet (2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Overlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Quiet (2)",
+    "#Quiet",
     "#Overlayer"
    ],
    "base": "Leather Longcoat",
@@ -24690,11 +24686,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "500",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Quiet (2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Overlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Quiet (2)",
+    "#Quiet",
     "#Overlayer"
    ],
    "base": "Leather Longcoat",
@@ -24708,11 +24704,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "2000",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Quiet (3) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Overlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Quiet (3)",
+    "#Quiet",
     "#Overlayer"
    ],
    "base": "Leather Longcoat",
@@ -24726,11 +24722,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "8000",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Quiet (3) #Overlayer #Weatherproof",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Overlayer #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Quiet (3)",
+    "#Quiet",
     "#Overlayer",
     "#Weatherproof"
    ],
@@ -24745,14 +24741,14 @@ window.BH_RULES = {
    "uses": "2",
    "cost": "125",
    "tier": 1,
-   "details": "Common · 2 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Enchanted #Overlayer #Toughness (+1 Magical)",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Brittle (1) #Unburdened #Enchanted #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Magical)",
     "#Brittle (1)",
     "#Unburdened",
     "#Enchanted",
-    "#Overlayer",
-    "#Toughness (+1 Magical)"
+    "#Overlayer"
    ],
    "base": "Mage Robes",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24765,14 +24761,14 @@ window.BH_RULES = {
    "uses": "2",
    "cost": "500",
    "tier": 2,
-   "details": "Improved · 2 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Enchanted #Overlayer #Toughness (+1 Magical)",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Brittle (1) #Unburdened #Enchanted #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Magical)",
     "#Brittle (1)",
     "#Unburdened",
     "#Enchanted",
-    "#Overlayer",
-    "#Toughness (+1 Magical)"
+    "#Overlayer"
    ],
    "base": "Mage Robes",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24785,15 +24781,15 @@ window.BH_RULES = {
    "uses": "2",
    "cost": "2000",
    "tier": 3,
-   "details": "Advanced · 2 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Enchanted #Overlayer #Weatherproof #Toughness (+1 Magical)",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Brittle (1) #Unburdened #Enchanted #Overlayer #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Magical)",
     "#Brittle (1)",
     "#Unburdened",
     "#Enchanted",
     "#Overlayer",
-    "#Weatherproof",
-    "#Toughness (+1 Magical)"
+    "#Weatherproof"
    ],
    "base": "Mage Robes",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24806,15 +24802,15 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "8000",
    "tier": 4,
-   "details": "Legendary · 4 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Enchanted #Overlayer #Weatherproof #Toughness (+1 Magical)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 4 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Brittle (1) #Unburdened #Enchanted #Overlayer #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Magical)",
     "#Brittle (1)",
     "#Unburdened",
     "#Enchanted",
     "#Overlayer",
-    "#Weatherproof",
-    "#Toughness (+1 Magical)"
+    "#Weatherproof"
    ],
    "base": "Mage Robes",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -24827,12 +24823,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "100",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Wither]]; +1) #Soak ([[Wither]]; 2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Wither) #Ward (Wither) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Wither)",
+    "#Ward (Wither)",
     "#Unburdened",
-    "#Ward (Wither; +1)",
-    "#Soak (Wither; 2)",
     "#Overlayer"
    ],
    "base": "Monk's Habit",
@@ -24846,12 +24842,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Wither]]; +2) #Soak ([[Wither]]; 2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Wither) #Ward (Wither) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Wither)",
+    "#Ward (Wither)",
     "#Unburdened",
-    "#Ward (Wither; +2)",
-    "#Soak (Wither; 2)",
     "#Overlayer"
    ],
    "base": "Monk's Habit",
@@ -24865,12 +24861,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Wither]]; +2) #Soak ([[Wither]]; 3) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Wither) #Ward (Wither) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Wither)",
+    "#Ward (Wither)",
     "#Unburdened",
-    "#Ward (Wither; +2)",
-    "#Soak (Wither; 3)",
     "#Overlayer"
    ],
    "base": "Monk's Habit",
@@ -24884,12 +24880,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Wither]]; +2) #Soak ([[Wither]]; 3) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Wither) #Ward (Wither) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Wither)",
+    "#Ward (Wither)",
     "#Unburdened",
-    "#Ward (Wither; +2)",
-    "#Soak (Wither; 3)",
     "#Overlayer"
    ],
    "base": "Monk's Habit",
@@ -24903,12 +24899,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "100",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Shock]]; +1) #Soak ([[Shock]]; 2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Shock) #Ward (Shock) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Shock)",
+    "#Ward (Shock)",
     "#Unburdened",
-    "#Ward (Shock; +1)",
-    "#Soak (Shock; 2)",
     "#Overlayer"
    ],
    "base": "Oilskin Coat",
@@ -24922,12 +24918,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Shock]]; +2) #Soak ([[Shock]]; 2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Shock) #Ward (Shock) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Shock)",
+    "#Ward (Shock)",
     "#Unburdened",
-    "#Ward (Shock; +2)",
-    "#Soak (Shock; 2)",
     "#Overlayer"
    ],
    "base": "Oilskin Coat",
@@ -24941,12 +24937,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Shock]]; +2) #Soak ([[Shock]]; 2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Shock) #Ward (Shock) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Shock)",
+    "#Ward (Shock)",
     "#Unburdened",
-    "#Ward (Shock; +2)",
-    "#Soak (Shock; 2)",
     "#Overlayer"
    ],
    "base": "Oilskin Coat",
@@ -24960,12 +24956,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Shock]]; +2) #Soak ([[Shock]]; 3) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Shock) #Ward (Shock) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Shock)",
+    "#Ward (Shock)",
     "#Unburdened",
-    "#Ward (Shock; +2)",
-    "#Soak (Shock; 3)",
     "#Overlayer"
    ],
    "base": "Oilskin Coat",
@@ -24979,11 +24975,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "100",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Flexible (1) #Underlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Underlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Flexible (1)",
+    "#Flexible",
     "#Underlayer"
    ],
    "base": "Quilted Clothing",
@@ -24997,11 +24993,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Flexible (2) #Underlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Underlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Flexible (2)",
+    "#Flexible",
     "#Underlayer"
    ],
    "base": "Quilted Clothing",
@@ -25015,11 +25011,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Flexible (2) #Underlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Underlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Flexible (2)",
+    "#Flexible",
     "#Underlayer"
    ],
    "base": "Quilted Clothing",
@@ -25033,11 +25029,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Flexible (3) #Underlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Underlayer",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Flexible (3)",
+    "#Flexible",
     "#Underlayer"
    ],
    "base": "Quilted Clothing",
@@ -25051,13 +25047,13 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "125",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Metal (Silver) — #Unburdened #Toughness (+2 Magical) #Absorbing #Ward ([[Hex]]; +1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Metal (Silver) — #Block (1 Magical) #Ward (Hex) #Unburdened #Absorbing",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Magical)",
+    "#Ward (Hex)",
     "#Unburdened",
-    "#Toughness (+2 Magical)",
-    "#Absorbing",
-    "#Ward ([[Hex]]; +1)"
+    "#Absorbing"
    ],
    "base": "Silverweave Armor",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -25070,13 +25066,13 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "500",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Featherweight · Metal (Silver) — #Unburdened #Toughness (+3 Magical) #Absorbing #Ward ([[Hex]]; +1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 3 Uses — Featherweight · Metal (Silver) — #Block (1 Magical) #Ward (Hex) #Unburdened #Absorbing",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Magical)",
+    "#Ward (Hex)",
     "#Unburdened",
-    "#Toughness (+3 Magical)",
-    "#Absorbing",
-    "#Ward ([[Hex]]; +1)"
+    "#Absorbing"
    ],
    "base": "Silverweave Armor",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -25089,13 +25085,13 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "2000",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Metal (Silver) — #Unburdened #Toughness (+3 Magical) #Absorbing #Ward ([[Hex]]; +1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Metal (Silver) — #Block (1 Magical) #Ward (Hex) #Unburdened #Absorbing",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Magical)",
+    "#Ward (Hex)",
     "#Unburdened",
-    "#Toughness (+3 Magical)",
-    "#Absorbing",
-    "#Ward ([[Hex]]; +1)"
+    "#Absorbing"
    ],
    "base": "Silverweave Armor",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -25108,14 +25104,14 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "8000",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Metal (Silver) — #Unburdened #Toughness (+3 Magical) #Weatherproof #Absorbing #Ward ([[Hex]]; +1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Metal (Silver) — #Block (1 Magical) #Ward (Hex) #Unburdened #Weatherproof #Absorbing",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Magical)",
+    "#Ward (Hex)",
     "#Unburdened",
-    "#Toughness (+3 Magical)",
     "#Weatherproof",
-    "#Absorbing",
-    "#Ward ([[Hex]]; +1)"
+    "#Absorbing"
    ],
    "base": "Silverweave Armor",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -25128,12 +25124,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "100",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Burn]]; +1) #Soak ([[Burn]]; 2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Burn) #Ward (Burn) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Burn)",
+    "#Ward (Burn)",
     "#Unburdened",
-    "#Ward (Burn; +1)",
-    "#Soak (Burn; 2)",
     "#Overlayer"
    ],
    "base": "Smith's Apron",
@@ -25147,12 +25143,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Burn]]; +2) #Soak ([[Burn]]; 2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Burn) #Ward (Burn) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Burn)",
+    "#Ward (Burn)",
     "#Unburdened",
-    "#Ward (Burn; +2)",
-    "#Soak (Burn; 2)",
     "#Overlayer"
    ],
    "base": "Smith's Apron",
@@ -25166,12 +25162,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Burn]]; +2) #Soak ([[Burn]]; 2) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Burn) #Ward (Burn) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Burn)",
+    "#Ward (Burn)",
     "#Unburdened",
-    "#Ward (Burn; +2)",
-    "#Soak (Burn; 2)",
     "#Overlayer"
    ],
    "base": "Smith's Apron",
@@ -25185,12 +25181,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Ward ([[Burn]]; +2) #Soak ([[Burn]]; 3) #Overlayer",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Burn) #Ward (Burn) #Unburdened #Overlayer",
+   "brief": "Featherweight",
    "tags": [
+    "#Block (1 Burn)",
+    "#Ward (Burn)",
     "#Unburdened",
-    "#Ward (Burn; +2)",
-    "#Soak (Burn; 3)",
     "#Overlayer"
    ],
    "base": "Smith's Apron",
@@ -25204,11 +25200,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "625",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Flexible (1) #Wall-Crawling",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Wall-Crawling",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Flexible (1)",
+    "#Flexible",
     "#Wall-Crawling"
    ],
    "base": "Spidersilk Tunic",
@@ -25222,11 +25218,11 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "2500",
    "tier": 3,
-   "details": "Advanced · 7 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Flexible (1) #Wall-Crawling",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Wall-Crawling",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Flexible (1)",
+    "#Flexible",
     "#Wall-Crawling"
    ],
    "base": "Spidersilk Tunic",
@@ -25240,11 +25236,11 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "10000",
    "tier": 4,
-   "details": "Legendary · 7 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Flexible (2) #Wall-Crawling",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Wall-Crawling",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
-    "#Flexible (2)",
+    "#Flexible",
     "#Wall-Crawling"
    ],
    "base": "Spidersilk Tunic",
@@ -25258,8 +25254,8 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "550",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Absorbing",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Absorbing",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Absorbing"
@@ -25275,8 +25271,8 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "2200",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Absorbing #Weatherproof",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Absorbing #Weatherproof",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Absorbing",
@@ -25293,13 +25289,13 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "8800",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Unburdened #Absorbing #Weatherproof #Nimble (1)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Absorbing #Weatherproof #Nimble",
+   "brief": "Featherweight",
    "tags": [
     "#Unburdened",
     "#Absorbing",
     "#Weatherproof",
-    "#Nimble (1)"
+    "#Nimble"
    ],
    "base": "Stormthread Habit",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -25312,11 +25308,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "150",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Ward ([[Acid]]; +2) #Soak ([[Acid]]; 2) #Restrictive",
-   "brief": "Featherweight · STR 1",
+   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive",
+   "brief": "Featherweight",
    "tags": [
-    "#Ward (Acid; +2)",
-    "#Soak (Acid; 2)",
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
     "#Restrictive"
    ],
    "base": "Studded Leather",
@@ -25330,11 +25326,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "600",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Ward ([[Acid]]; +3) #Soak ([[Acid]]; 2) #Restrictive",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive",
+   "brief": "Featherweight",
    "tags": [
-    "#Ward (Acid; +3)",
-    "#Soak (Acid; 2)",
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
     "#Restrictive"
    ],
    "base": "Studded Leather",
@@ -25348,11 +25344,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "2400",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Ward ([[Acid]]; +3) #Soak ([[Acid]]; 2) #Restrictive",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive",
+   "brief": "Featherweight",
    "tags": [
-    "#Ward (Acid; +3)",
-    "#Soak (Acid; 2)",
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
     "#Restrictive"
    ],
    "base": "Studded Leather",
@@ -25366,11 +25362,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "9600",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Ward ([[Acid]]; +3) #Soak ([[Acid]]; 3) #Restrictive",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 5 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive",
+   "brief": "Featherweight",
    "tags": [
-    "#Ward (Acid; +3)",
-    "#Soak (Acid; 3)",
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
     "#Restrictive"
    ],
    "base": "Studded Leather",
@@ -25384,12 +25380,12 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "550",
    "tier": 2,
-   "details": "Improved · 6 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Sturdy (1) #Unburdened #Quiet (2)",
-   "brief": "Featherweight · STR 1",
+   "details": "Improved · 6 Uses — Featherweight · Hide (Leather) — #Sturdy (1) #Unburdened #Quiet",
+   "brief": "Featherweight",
    "tags": [
     "#Sturdy (1)",
     "#Unburdened",
-    "#Quiet (2)"
+    "#Quiet"
    ],
    "base": "Tyris Soft Armor",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -25402,12 +25398,12 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "2200",
    "tier": 3,
-   "details": "Advanced · 8 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Sturdy (1) #Unburdened #Quiet (2)",
-   "brief": "Featherweight · STR 1",
+   "details": "Advanced · 8 Uses — Featherweight · Hide (Leather) — #Sturdy (1) #Unburdened #Quiet",
+   "brief": "Featherweight",
    "tags": [
     "#Sturdy (1)",
     "#Unburdened",
-    "#Quiet (2)"
+    "#Quiet"
    ],
    "base": "Tyris Soft Armor",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -25420,12 +25416,12 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "8800",
    "tier": 4,
-   "details": "Legendary · 8 Uses · Burdened if STR<1 — Featherweight · Hide (Leather) — #Sturdy (1) #Unburdened #Quiet (3)",
-   "brief": "Featherweight · STR 1",
+   "details": "Legendary · 8 Uses — Featherweight · Hide (Leather) — #Sturdy (1) #Unburdened #Quiet",
+   "brief": "Featherweight",
    "tags": [
     "#Sturdy (1)",
     "#Unburdened",
-    "#Quiet (3)"
+    "#Quiet"
    ],
    "base": "Tyris Soft Armor",
    "sec": "ARMOR · FEATHERWEIGHT"
@@ -25438,11 +25434,10 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "350",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Toughness (+1 All) #Block (2)",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All)",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+1 All)",
-    "#Block (2)"
+    "#Block (1 All)"
    ],
    "base": "Breastplate",
    "sec": "ARMOR · MEDIUM"
@@ -25455,11 +25450,10 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "1400",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Toughness (+2 All) #Block (2)",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All)",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+2 All)",
-    "#Block (2)"
+    "#Block (1 All)"
    ],
    "base": "Breastplate",
    "sec": "ARMOR · MEDIUM"
@@ -25472,11 +25466,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "5600",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Toughness (+2 All) #Block (2)",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 All)",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+2 All)",
-    "#Block (2)"
+    "#Block (2 All)"
    ],
    "base": "Breastplate",
    "sec": "ARMOR · MEDIUM"
@@ -25489,11 +25482,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "22400",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Toughness (+2 All) #Block (3)",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 All)",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+2 All)",
-    "#Block (3)"
+    "#Block (2 All)"
    ],
    "base": "Breastplate",
    "sec": "ARMOR · MEDIUM"
@@ -25506,11 +25498,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "300",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Toughness (+1 All) #Nimble (1) #Lined",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Nimble #Lined",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+1 All)",
-    "#Nimble (1)",
+    "#Block (1 All)",
+    "#Nimble",
     "#Lined"
    ],
    "base": "Brigandine",
@@ -25524,11 +25516,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "1200",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Toughness (+2 All) #Nimble (1) #Lined",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Nimble #Lined",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+2 All)",
-    "#Nimble (1)",
+    "#Block (1 All)",
+    "#Nimble",
     "#Lined"
    ],
    "base": "Brigandine",
@@ -25542,11 +25534,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "4800",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Toughness (+2 All) #Nimble (1) #Lined",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 All) #Nimble #Lined",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+2 All)",
-    "#Nimble (1)",
+    "#Block (2 All)",
+    "#Nimble",
     "#Lined"
    ],
    "base": "Brigandine",
@@ -25560,11 +25552,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "19200",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Toughness (+2 All) #Nimble (2) #Lined",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 All) #Nimble #Lined",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+2 All)",
-    "#Nimble (2)",
+    "#Block (2 All)",
+    "#Nimble",
     "#Lined"
    ],
    "base": "Brigandine",
@@ -25578,11 +25570,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "250",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward All (+1) #Toughness (+1 All) #Underlayer",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Ward (All) #Underlayer",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward All (+1)",
-    "#Toughness (+1 All)",
+    "#Block (1 All)",
+    "#Ward (All)",
     "#Underlayer"
    ],
    "base": "Chainmail",
@@ -25596,11 +25588,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "1000",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward All (+2) #Toughness (+1 All) #Underlayer",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Ward (All) #Underlayer",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward All (+2)",
-    "#Toughness (+1 All)",
+    "#Block (1 All)",
+    "#Ward (All)",
     "#Underlayer"
    ],
    "base": "Chainmail",
@@ -25614,11 +25606,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "4000",
    "tier": 3,
-   "details": "Advanced · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward All (+2) #Toughness (+2 All) #Underlayer",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 All) #Ward (All) #Underlayer",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward All (+2)",
-    "#Toughness (+2 All)",
+    "#Block (2 All)",
+    "#Ward (All)",
     "#Underlayer"
    ],
    "base": "Chainmail",
@@ -25632,11 +25624,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "16000",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward All (+2) #Toughness (+2 All) #Underlayer",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 All) #Ward (All) #Underlayer",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward All (+2)",
-    "#Toughness (+2 All)",
+    "#Block (2 All)",
+    "#Ward (All)",
     "#Underlayer"
    ],
    "base": "Chainmail",
@@ -25650,11 +25642,10 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "300",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Toughness (+1 All) #Block (3) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+1 All)",
-    "#Block (3)",
+    "#Block (1 All)",
     "#Restrictive"
    ],
    "base": "Coat of Plates",
@@ -25668,11 +25659,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1200",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Toughness (+1 All) #Block (3) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+1 All)",
-    "#Block (3)",
+    "#Block (1 All)",
     "#Restrictive"
    ],
    "base": "Coat of Plates",
@@ -25686,11 +25676,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "4800",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Toughness (+2 All) #Block (3) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 All) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+2 All)",
-    "#Block (3)",
+    "#Block (2 All)",
     "#Restrictive"
    ],
    "base": "Coat of Plates",
@@ -25704,11 +25693,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "19200",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Toughness (+2 All) #Block (3)",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 All)",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+2 All)",
-    "#Block (3)"
+    "#Block (2 All)"
    ],
    "base": "Coat of Plates",
    "sec": "ARMOR · MEDIUM"
@@ -25721,9 +25709,10 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "275",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Wood (Oak) — #Splintering",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (1 Physical) #Splintering",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (1 Physical)",
     "#Splintering"
    ],
    "base": "Coffinwood Armor",
@@ -25737,9 +25726,10 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "1100",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<2 — Medium · Wood (Oak) — #Splintering #Weatherproof",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 3 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (1 Physical) #Splintering #Weatherproof",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (1 Physical)",
     "#Splintering",
     "#Weatherproof"
    ],
@@ -25754,12 +25744,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "4400",
    "tier": 3,
-   "details": "Advanced · 3 Uses · Burdened if STR<2 — Medium · Wood (Oak) — #Splintering #Weatherproof #Block (1)",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 3 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (2 All) #Splintering #Weatherproof",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Splintering",
-    "#Weatherproof",
-    "#Block (1)"
+    "#Weatherproof"
    ],
    "base": "Coffinwood Armor",
    "sec": "ARMOR · MEDIUM"
@@ -25772,12 +25762,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "17600",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Wood (Oak) — #Splintering #Weatherproof #Block (1)",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (2 All) #Splintering #Weatherproof",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Splintering",
-    "#Weatherproof",
-    "#Block (1)"
+    "#Weatherproof"
    ],
    "base": "Coffinwood Armor",
    "sec": "ARMOR · MEDIUM"
@@ -25790,9 +25780,10 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "4325",
    "tier": 3,
-   "details": "Advanced · 7 Uses · Burdened if STR<2 — Medium · Hide (Dragon Scale) — #Impenetrable",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 7 Uses · Encumbered if Brawn < 2 — Medium · Hide (Dragon Scale) — #Block (2 Physical) #Impenetrable",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Impenetrable"
    ],
    "base": "Dragonscale Armor",
@@ -25806,9 +25797,10 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "17300",
    "tier": 4,
-   "details": "Legendary · 7 Uses · Burdened if STR<2 — Medium · Hide (Dragon Scale) — #Impenetrable #Weatherproof",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 7 Uses · Encumbered if Brawn < 2 — Medium · Hide (Dragon Scale) — #Block (2 Physical) #Impenetrable #Weatherproof",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Impenetrable",
     "#Weatherproof"
    ],
@@ -25823,9 +25815,10 @@ window.BH_RULES = {
    "uses": "10",
    "cost": "17275",
    "tier": 4,
-   "details": "Legendary · 10 Uses · Burdened if STR<2 — Medium · Metal (Silver) — #Sturdy (1) #Timeslowing",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 10 Uses · Encumbered if Brawn < 2 — Medium · Metal (Silver) — #Block (2 Physical) #Sturdy (1) #Timeslowing",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Sturdy (1)",
     "#Timeslowing"
    ],
@@ -25840,10 +25833,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1075",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<2 — Medium · Metal (Steel) — #Toughness (+2 Magical)",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (1 Magical)",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+2 Magical)"
+    "#Block (1 Magical)"
    ],
    "base": "Elvenweave Chain",
    "sec": "ARMOR · MEDIUM"
@@ -25856,10 +25849,10 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "4300",
    "tier": 3,
-   "details": "Advanced · 7 Uses · Burdened if STR<2 — Medium · Metal (Steel) — #Toughness (+2 Magical)",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 7 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (2 Magical)",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+2 Magical)"
+    "#Block (2 Magical)"
    ],
    "base": "Elvenweave Chain",
    "sec": "ARMOR · MEDIUM"
@@ -25872,10 +25865,10 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "17200",
    "tier": 4,
-   "details": "Legendary · 7 Uses · Burdened if STR<2 — Medium · Metal (Steel) — #Toughness (+3 Magical)",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 7 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (2 Magical)",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+3 Magical)"
+    "#Block (2 Magical)"
    ],
    "base": "Elvenweave Chain",
    "sec": "ARMOR · MEDIUM"
@@ -25888,9 +25881,10 @@ window.BH_RULES = {
    "uses": "9",
    "cost": "17275",
    "tier": 4,
-   "details": "Legendary · 9 Uses · Burdened if STR<2 — Medium · Hide (Leather) — #Scorching",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 9 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Physical) #Scorching",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Scorching"
    ],
    "base": "Emberwoven Armor",
@@ -25904,11 +25898,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "300",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Burn]]; +2) #Insulated (Extreme Heat; +2) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Burn) #Insulated (Extreme Heat) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Burn; +2)",
-    "#Insulated (Extreme Heat; +2)",
+    "#Block (1 Physical)",
+    "#Ward (Burn)",
+    "#Insulated (Extreme Heat)",
     "#Restrictive"
    ],
    "base": "Foundry Mail",
@@ -25922,11 +25917,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1200",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Burn]]; +2) #Insulated (Extreme Heat; +2) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Burn) #Insulated (Extreme Heat) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Burn; +2)",
-    "#Insulated (Extreme Heat; +2)",
+    "#Block (1 Physical)",
+    "#Ward (Burn)",
+    "#Insulated (Extreme Heat)",
     "#Restrictive"
    ],
    "base": "Foundry Mail",
@@ -25940,11 +25936,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "4800",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Burn]]; +3) #Insulated (Extreme Heat; +2) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 Physical) #Ward (Burn) #Insulated (Extreme Heat) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Burn; +3)",
-    "#Insulated (Extreme Heat; +2)",
+    "#Block (2 Physical)",
+    "#Ward (Burn)",
+    "#Insulated (Extreme Heat)",
     "#Restrictive"
    ],
    "base": "Foundry Mail",
@@ -25958,11 +25955,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "19200",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Burn]]; +3) #Insulated (Extreme Heat; +2)",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 Physical) #Ward (Burn) #Insulated (Extreme Heat)",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Burn; +3)",
-    "#Insulated (Extreme Heat; +2)"
+    "#Block (2 Physical)",
+    "#Ward (Burn)",
+    "#Insulated (Extreme Heat)"
    ],
    "base": "Foundry Mail",
    "sec": "ARMOR · MEDIUM"
@@ -25975,9 +25973,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1075",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<2 — Medium · Hide (Bone) — #Resilient",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Bone) — #Block (1 Physical) #Resilient",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (1 Physical)",
     "#Resilient"
    ],
    "base": "Harrowbone Armor",
@@ -25991,9 +25990,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "4300",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Medium · Hide (Bone) — #Resilient #Weatherproof",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Bone) — #Block (2 Physical) #Resilient #Weatherproof",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Resilient",
     "#Weatherproof"
    ],
@@ -26008,12 +26008,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "17200",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Hide (Bone) — #Resilient #Weatherproof #Block (1)",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Bone) — #Block (2 All) #Resilient #Weatherproof",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Resilient",
-    "#Weatherproof",
-    "#Block (1)"
+    "#Weatherproof"
    ],
    "base": "Harrowbone Armor",
    "sec": "ARMOR · MEDIUM"
@@ -26026,10 +26026,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "200",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward All (+2) #Underlayer",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (All) #Underlayer",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward All (+2)",
+    "#Block (1 Physical)",
+    "#Ward (All)",
     "#Underlayer"
    ],
    "base": "Hauberk",
@@ -26043,10 +26044,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "800",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward All (+2) #Underlayer",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (All) #Underlayer",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward All (+2)",
+    "#Block (1 Physical)",
+    "#Ward (All)",
     "#Underlayer"
    ],
    "base": "Hauberk",
@@ -26060,10 +26062,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "3200",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward All (+3) #Underlayer",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 Physical) #Ward (All) #Underlayer",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward All (+3)",
+    "#Block (2 Physical)",
+    "#Ward (All)",
     "#Underlayer"
    ],
    "base": "Hauberk",
@@ -26077,10 +26080,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "12800",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward All (+3) #Underlayer #Weatherproof",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 Physical) #Ward (All) #Underlayer #Weatherproof",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward All (+3)",
+    "#Block (2 Physical)",
+    "#Ward (All)",
     "#Underlayer",
     "#Weatherproof"
    ],
@@ -26095,9 +26099,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1075",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<2 — Medium · Wood (Oak) — #Reinforced",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 5 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (1 Physical) #Reinforced",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (1 Physical)",
     "#Reinforced"
    ],
    "base": "Irontree Breastplate Armor",
@@ -26111,9 +26116,10 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "4300",
    "tier": 3,
-   "details": "Advanced · 7 Uses · Burdened if STR<2 — Medium · Wood (Oak) — #Reinforced",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 7 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (2 Physical) #Reinforced",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Reinforced"
    ],
    "base": "Irontree Breastplate Armor",
@@ -26127,9 +26133,10 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "17200",
    "tier": 4,
-   "details": "Legendary · 7 Uses · Burdened if STR<2 — Medium · Wood (Oak) — #Reinforced #Weatherproof",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 7 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (2 Physical) #Reinforced #Weatherproof",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Reinforced",
     "#Weatherproof"
    ],
@@ -26144,12 +26151,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "300",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<1 — Medium · Metal (Iron) — #Lighter (1) #Ward ([[Acid]]; +2) #Soak ([[Acid]]; 2)",
-   "brief": "Medium · STR 1",
+   "details": "Common · 3 Uses — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)",
+   "brief": "Medium",
    "tags": [
-    "#Lighter (1)",
-    "#Ward (Acid; +2)",
-    "#Soak (Acid; 2)"
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
+    "#Lighter (1)"
    ],
    "base": "Lacquered Lamellar",
    "sec": "ARMOR · MEDIUM"
@@ -26162,12 +26169,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "1200",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<1 — Medium · Metal (Iron) — #Lighter (1) #Ward ([[Acid]]; +3) #Soak ([[Acid]]; 2)",
-   "brief": "Medium · STR 1",
+   "details": "Improved · 3 Uses — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)",
+   "brief": "Medium",
    "tags": [
-    "#Lighter (1)",
-    "#Ward (Acid; +3)",
-    "#Soak (Acid; 2)"
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
+    "#Lighter (1)"
    ],
    "base": "Lacquered Lamellar",
    "sec": "ARMOR · MEDIUM"
@@ -26180,12 +26187,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "4800",
    "tier": 3,
-   "details": "Advanced · 3 Uses · Burdened if STR<1 — Medium · Metal (Iron) — #Lighter (1) #Ward ([[Acid]]; +3) #Soak ([[Acid]]; 3)",
-   "brief": "Medium · STR 1",
+   "details": "Advanced · 3 Uses — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)",
+   "brief": "Medium",
    "tags": [
-    "#Lighter (1)",
-    "#Ward (Acid; +3)",
-    "#Soak (Acid; 3)"
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
+    "#Lighter (1)"
    ],
    "base": "Lacquered Lamellar",
    "sec": "ARMOR · MEDIUM"
@@ -26198,12 +26205,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "19200",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<1 — Medium · Metal (Iron) — #Lighter (1) #Ward ([[Acid]]; +3) #Soak ([[Acid]]; 3)",
-   "brief": "Medium · STR 1",
+   "details": "Legendary · 5 Uses — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)",
+   "brief": "Medium",
    "tags": [
-    "#Lighter (1)",
-    "#Ward (Acid; +3)",
-    "#Soak (Acid; 3)"
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
+    "#Lighter (1)"
    ],
    "base": "Lacquered Lamellar",
    "sec": "ARMOR · MEDIUM"
@@ -26216,10 +26223,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "200",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Bleed]]; +1) #Immovable",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Bleed) #Immovable",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Bleed; +1)",
+    "#Block (1 Physical)",
+    "#Ward (Bleed)",
     "#Immovable"
    ],
    "base": "Lamellar",
@@ -26233,10 +26241,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "800",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Bleed]]; +2) #Immovable",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Bleed) #Immovable",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Bleed; +2)",
+    "#Block (1 Physical)",
+    "#Ward (Bleed)",
     "#Immovable"
    ],
    "base": "Lamellar",
@@ -26250,10 +26259,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "3200",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Bleed]]; +2) #Immovable",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 Physical) #Ward (Bleed) #Immovable",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Bleed; +2)",
+    "#Block (2 Physical)",
+    "#Ward (Bleed)",
     "#Immovable"
    ],
    "base": "Lamellar",
@@ -26267,10 +26277,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "12800",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Bleed]]; +3) #Immovable",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 Physical) #Ward (Bleed) #Immovable",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Bleed; +3)",
+    "#Block (2 Physical)",
+    "#Ward (Bleed)",
     "#Immovable"
    ],
    "base": "Lamellar",
@@ -26284,11 +26295,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "200",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Unburdened #Ward ([[Bleed]]; +2) #Underlayer",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Bleed) #Unburdened #Underlayer",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (1 Physical)",
+    "#Ward (Bleed)",
     "#Unburdened",
-    "#Ward (Bleed; +2)",
     "#Underlayer"
    ],
    "base": "Mail Shirt",
@@ -26302,11 +26314,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "800",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Unburdened #Ward ([[Bleed]]; +3) #Underlayer",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Bleed) #Unburdened #Underlayer",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (1 Physical)",
+    "#Ward (Bleed)",
     "#Unburdened",
-    "#Ward (Bleed; +3)",
     "#Underlayer"
    ],
    "base": "Mail Shirt",
@@ -26320,11 +26333,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "3200",
    "tier": 3,
-   "details": "Advanced · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Unburdened #Ward ([[Bleed]]; +4) #Underlayer",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 Physical) #Ward (Bleed) #Unburdened #Underlayer",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
+    "#Ward (Bleed)",
     "#Unburdened",
-    "#Ward (Bleed; +4)",
     "#Underlayer"
    ],
    "base": "Mail Shirt",
@@ -26338,11 +26352,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "12800",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Unburdened #Ward ([[Bleed]]; +4) #Underlayer",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 Physical) #Ward (Bleed) #Unburdened #Underlayer",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
+    "#Ward (Bleed)",
     "#Unburdened",
-    "#Ward (Bleed; +4)",
     "#Underlayer"
    ],
    "base": "Mail Shirt",
@@ -26356,11 +26371,11 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "5050",
    "tier": 3,
-   "details": "Advanced · 8 Uses · Burdened if STR<2 — Medium · Hide (Leather) — #Sturdy (1) #Toughness (+2 Magical) #Magic-Only",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 8 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Magical) #Sturdy (1) #Magic-Only",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Magical)",
     "#Sturdy (1)",
-    "#Toughness (+2 Magical)",
     "#Magic-Only"
    ],
    "base": "Trickster's Cloak",
@@ -26374,11 +26389,11 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "20200",
    "tier": 4,
-   "details": "Legendary · 8 Uses · Burdened if STR<2 — Medium · Hide (Leather) — #Sturdy (1) #Toughness (+3 Magical) #Magic-Only",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 8 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Magical) #Sturdy (1) #Magic-Only",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Magical)",
     "#Sturdy (1)",
-    "#Toughness (+3 Magical)",
     "#Magic-Only"
    ],
    "base": "Trickster's Cloak",
@@ -26392,11 +26407,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "300",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Shock]]; +2) #Soak ([[Shock]]; 2) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Shock) #Ward (Shock) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Shock; +2)",
-    "#Soak (Shock; 2)",
+    "#Block (1 Shock)",
+    "#Ward (Shock)",
     "#Restrictive"
    ],
    "base": "Oiled Mail",
@@ -26410,11 +26425,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "1200",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Shock]]; +3) #Soak ([[Shock]]; 2) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Shock) #Ward (Shock) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Shock; +3)",
-    "#Soak (Shock; 2)",
+    "#Block (1 Shock)",
+    "#Ward (Shock)",
     "#Restrictive"
    ],
    "base": "Oiled Mail",
@@ -26428,11 +26443,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "4800",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Shock]]; +3) #Soak ([[Shock]]; 2) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Shock) #Ward (Shock) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Shock; +3)",
-    "#Soak (Shock; 2)",
+    "#Block (1 Shock)",
+    "#Ward (Shock)",
     "#Restrictive"
    ],
    "base": "Oiled Mail",
@@ -26446,11 +26461,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "19200",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Shock]]; +3) #Soak ([[Shock]]; 3) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Shock) #Ward (Shock) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Shock; +3)",
-    "#Soak (Shock; 3)",
+    "#Block (1 Shock)",
+    "#Ward (Shock)",
     "#Restrictive"
    ],
    "base": "Oiled Mail",
@@ -26464,12 +26479,12 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "300",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Wither]]; +2) #Restrictive #Soak ([[Wither]]; 2)",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Wither) #Ward (Wither) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Wither; +2)",
-    "#Restrictive",
-    "#Soak (Wither; 2)"
+    "#Block (1 Wither)",
+    "#Ward (Wither)",
+    "#Restrictive"
    ],
    "base": "Pilgrim's Mail",
    "sec": "ARMOR · MEDIUM"
@@ -26482,12 +26497,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1200",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Wither]]; +2) #Restrictive #Soak ([[Wither]]; 2)",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Wither) #Ward (Wither) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Wither; +2)",
-    "#Restrictive",
-    "#Soak (Wither; 2)"
+    "#Block (1 Wither)",
+    "#Ward (Wither)",
+    "#Restrictive"
    ],
    "base": "Pilgrim's Mail",
    "sec": "ARMOR · MEDIUM"
@@ -26500,12 +26515,12 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "4800",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Wither]]; +3) #Restrictive #Soak ([[Wither]]; 2)",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Wither) #Ward (Wither) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Wither; +3)",
-    "#Restrictive",
-    "#Soak (Wither; 2)"
+    "#Block (1 Wither)",
+    "#Ward (Wither)",
+    "#Restrictive"
    ],
    "base": "Pilgrim's Mail",
    "sec": "ARMOR · MEDIUM"
@@ -26518,11 +26533,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "19200",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Ward ([[Wither]]; +3) #Soak ([[Wither]]; 2)",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Wither) #Ward (Wither)",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Wither; +3)",
-    "#Soak (Wither; 2)"
+    "#Block (1 Wither)",
+    "#Ward (Wither)"
    ],
    "base": "Pilgrim's Mail",
    "sec": "ARMOR · MEDIUM"
@@ -26535,10 +26550,10 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "200",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Hide (Rawhide) — #Toughness (+1 All) #Weatherproof #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Hide (Rawhide) — #Block (1 All) #Weatherproof #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+1 All)",
+    "#Block (1 All)",
     "#Weatherproof",
     "#Restrictive"
    ],
@@ -26553,10 +26568,10 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "800",
    "tier": 2,
-   "details": "Improved · 3 Uses · Burdened if STR<2 — Medium · Hide (Rawhide) — #Toughness (+2 All) #Weatherproof #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 3 Uses · Encumbered if Brawn < 2 — Medium · Hide (Rawhide) — #Block (1 All) #Weatherproof #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+2 All)",
+    "#Block (1 All)",
     "#Weatherproof",
     "#Restrictive"
    ],
@@ -26571,10 +26586,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "3200",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Medium · Hide (Rawhide) — #Toughness (+2 All) #Weatherproof #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Rawhide) — #Block (2 All) #Weatherproof #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+2 All)",
+    "#Block (2 All)",
     "#Weatherproof",
     "#Restrictive"
    ],
@@ -26589,10 +26604,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "12800",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Hide (Rawhide) — #Toughness (+3 All) #Weatherproof #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Rawhide) — #Block (2 All) #Weatherproof #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Toughness (+3 All)",
+    "#Block (2 All)",
     "#Weatherproof",
     "#Restrictive"
    ],
@@ -26607,11 +26622,11 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "5050",
    "tier": 3,
-   "details": "Advanced · 8 Uses · Burdened if STR<2 — Medium · Stone (Crystal) — #Sturdy (1) #Toughness (+2 All) #Taxing",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 8 Uses · Encumbered if Brawn < 2 — Medium · Stone (Crystal) — #Block (2 All) #Sturdy (1) #Taxing",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Sturdy (1)",
-    "#Toughness (+2 All)",
     "#Taxing"
    ],
    "base": "Runes of Fortification",
@@ -26625,11 +26640,11 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "20200",
    "tier": 4,
-   "details": "Legendary · 8 Uses · Burdened if STR<2 — Medium · Stone (Crystal) — #Sturdy (1) #Toughness (+3 All) #Taxing",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 8 Uses · Encumbered if Brawn < 2 — Medium · Stone (Crystal) — #Block (2 All) #Sturdy (1) #Taxing",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Sturdy (1)",
-    "#Toughness (+3 All)",
     "#Taxing"
    ],
    "base": "Runes of Fortification",
@@ -26643,9 +26658,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1075",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<2 — Medium · Hide (Leather) — #Shifting",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Physical) #Shifting",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (1 Physical)",
     "#Shifting"
    ],
    "base": "Runetan Floating Armor",
@@ -26659,9 +26675,10 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "4300",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Medium · Hide (Leather) — #Shifting #Weatherproof",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Physical) #Shifting #Weatherproof",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Shifting",
     "#Weatherproof"
    ],
@@ -26676,9 +26693,10 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "17200",
    "tier": 4,
-   "details": "Legendary · 7 Uses · Burdened if STR<2 — Medium · Hide (Leather) — #Shifting #Weatherproof",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 7 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Physical) #Shifting #Weatherproof",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Shifting",
     "#Weatherproof"
    ],
@@ -26693,11 +26711,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "250",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Medium · Hide (Leather) — #Ward ([[Frost]]; +2) #Soak ([[Frost]]; All) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Frost; +2)",
-    "#Soak (Frost; All)",
+    "#Block (1 Frost)",
+    "#Ward (Frost)",
     "#Restrictive"
    ],
    "base": "Scale Armor",
@@ -26711,11 +26729,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1000",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<2 — Medium · Hide (Leather) — #Ward ([[Frost]]; +2) #Soak ([[Frost]]; All) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Frost; +2)",
-    "#Soak (Frost; All)",
+    "#Block (1 Frost)",
+    "#Ward (Frost)",
     "#Restrictive"
    ],
    "base": "Scale Armor",
@@ -26729,11 +26747,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "4000",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Medium · Hide (Leather) — #Ward ([[Frost]]; +3) #Soak ([[Frost]]; All) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Frost; +3)",
-    "#Soak (Frost; All)",
+    "#Block (1 Frost)",
+    "#Ward (Frost)",
     "#Restrictive"
    ],
    "base": "Scale Armor",
@@ -26747,11 +26765,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "16000",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Medium · Hide (Leather) — #Ward ([[Frost]]; +3) #Soak ([[Frost]]; All)",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Frost) #Ward (Frost)",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Ward (Frost; +3)",
-    "#Soak (Frost; All)"
+    "#Block (1 Frost)",
+    "#Ward (Frost)"
    ],
    "base": "Scale Armor",
    "sec": "ARMOR · MEDIUM"
@@ -26764,10 +26782,11 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "4325",
    "tier": 3,
-   "details": "Advanced · 7 Uses · Burdened if STR<2 — Medium · Metal (Steel) — #Flexible (2)",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 7 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (2 Physical) #Flexible",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Flexible (2)"
+    "#Block (2 Physical)",
+    "#Flexible"
    ],
    "base": "Skywarden's Lamellar",
    "sec": "ARMOR · MEDIUM"
@@ -26780,10 +26799,11 @@ window.BH_RULES = {
    "uses": "9",
    "cost": "17300",
    "tier": 4,
-   "details": "Legendary · 9 Uses · Burdened if STR<2 — Medium · Metal (Steel) — #Flexible (2)",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 9 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (2 Physical) #Flexible",
+   "brief": "Medium · Brawn 2",
    "tags": [
-    "#Flexible (2)"
+    "#Block (2 Physical)",
+    "#Flexible"
    ],
    "base": "Skywarden's Lamellar",
    "sec": "ARMOR · MEDIUM"
@@ -26796,12 +26816,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "400",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Sturdy (1) #Toughness (+1 All) #Block (2) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Sturdy (1) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (1 All)",
     "#Sturdy (1)",
-    "#Toughness (+1 All)",
-    "#Block (2)",
     "#Restrictive"
    ],
    "base": "Splint Armor",
@@ -26815,12 +26834,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "1600",
    "tier": 2,
-   "details": "Improved · 4 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Sturdy (1) #Toughness (+2 All) #Block (2) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Sturdy (1) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (1 All)",
     "#Sturdy (1)",
-    "#Toughness (+2 All)",
-    "#Block (2)",
     "#Restrictive"
    ],
    "base": "Splint Armor",
@@ -26834,12 +26852,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "6400",
    "tier": 3,
-   "details": "Advanced · 6 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Sturdy (1) #Toughness (+2 All) #Block (2) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 All) #Sturdy (1) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Sturdy (1)",
-    "#Toughness (+2 All)",
-    "#Block (2)",
     "#Restrictive"
    ],
    "base": "Splint Armor",
@@ -26853,12 +26870,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "25600",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<2 — Medium · Metal (Iron) — #Sturdy (1) #Toughness (+2 All) #Block (3) #Restrictive",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (2 All) #Sturdy (1) #Restrictive",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Sturdy (1)",
-    "#Toughness (+2 All)",
-    "#Block (3)",
     "#Restrictive"
    ],
    "base": "Splint Armor",
@@ -26872,9 +26888,10 @@ window.BH_RULES = {
    "uses": "9",
    "cost": "17275",
    "tier": 4,
-   "details": "Legendary · 9 Uses · Burdened if STR<2 — Medium · Stone (Crystal) — #Truthseeking",
-   "brief": "Medium · STR 2",
+   "details": "Legendary · 9 Uses · Encumbered if Brawn < 2 — Medium · Stone (Crystal) — #Block (2 Physical) #Truthseeking",
+   "brief": "Medium · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Truthseeking"
    ],
    "base": "Veritas Opal Armor",
@@ -26888,11 +26905,12 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "150",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Ponderous (2) #Cumbersome (AGI)",
-   "brief": "Heavy · STR 2",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 Physical) #Ponderous #Cumbersome (Agility)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ponderous (2)",
-    "#Cumbersome (AGI)"
+    "#Block (2 Physical)",
+    "#Ponderous",
+    "#Cumbersome (Agility)"
    ],
    "base": "Baking Tray Breastplate",
    "sec": "ARMOR · HEAVY"
@@ -26905,11 +26923,12 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "600",
    "tier": 2,
-   "details": "Improved · 4 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Ponderous (1) #Cumbersome (AGI)",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 Physical) #Ponderous #Cumbersome (Agility)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ponderous (1)",
-    "#Cumbersome (AGI)"
+    "#Block (2 Physical)",
+    "#Ponderous",
+    "#Cumbersome (Agility)"
    ],
    "base": "Baking Tray Breastplate",
    "sec": "ARMOR · HEAVY"
@@ -26922,11 +26941,12 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "2400",
    "tier": 3,
-   "details": "Advanced · 6 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Ponderous (1) #Cumbersome (AGI)",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 Physical) #Ponderous #Cumbersome (Agility)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ponderous (1)",
-    "#Cumbersome (AGI)"
+    "#Block (2 Physical)",
+    "#Ponderous",
+    "#Cumbersome (Agility)"
    ],
    "base": "Baking Tray Breastplate",
    "sec": "ARMOR · HEAVY"
@@ -26939,10 +26959,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "9600",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Cumbersome (AGI)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 Physical) #Cumbersome (Agility)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Cumbersome (AGI)"
+    "#Block (2 Physical)",
+    "#Cumbersome (Agility)"
    ],
    "base": "Baking Tray Breastplate",
    "sec": "ARMOR · HEAVY"
@@ -26955,12 +26976,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "525",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Ponderous (1) #Toughness (+2 Physical) #Block (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 Physical) #Ponderous",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ponderous (1)",
-    "#Toughness (+2 Physical)",
-    "#Block (2)"
+    "#Block (2 Physical)",
+    "#Ponderous"
    ],
    "base": "Banded Armor",
    "sec": "ARMOR · HEAVY"
@@ -26973,11 +26993,10 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "2100",
    "tier": 2,
-   "details": "Improved · 4 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Toughness (+2 Physical) #Block (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 Physical)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Toughness (+2 Physical)",
-    "#Block (2)"
+    "#Block (2 Physical)"
    ],
    "base": "Banded Armor",
    "sec": "ARMOR · HEAVY"
@@ -26990,11 +27009,10 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "8400",
    "tier": 3,
-   "details": "Advanced · 6 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Toughness (+2 Physical) #Block (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 Physical)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Toughness (+2 Physical)",
-    "#Block (2)"
+    "#Block (2 Physical)"
    ],
    "base": "Banded Armor",
    "sec": "ARMOR · HEAVY"
@@ -27007,13 +27025,12 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "33600",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Toughness (+2 Physical) #Block (3)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 Physical)",
+   "brief": "Heavy · Brawn 2",
    "base": "Banded Armor",
    "sec": "ARMOR · HEAVY",
    "tags": [
-    "#Toughness (+2 Physical)",
-    "#Block (3)"
+    "#Block (2 Physical)"
    ]
   },
   {
@@ -27024,10 +27041,10 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "8400",
    "tier": 3,
-   "details": "Advanced · 8 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Toughness (+2 Physical) #Physical-Only",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 8 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 Physical) #Physical-Only",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Toughness (+2 Physical)",
+    "#Block (2 Physical)",
     "#Physical-Only"
    ],
    "base": "Bladefare Armor",
@@ -27041,10 +27058,10 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "33600",
    "tier": 4,
-   "details": "Legendary · 8 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Toughness (+3 Physical) #Physical-Only",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 8 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 Physical) #Physical-Only",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Toughness (+3 Physical)",
+    "#Block (2 Physical)",
     "#Physical-Only"
    ],
    "base": "Bladefare Armor",
@@ -27058,10 +27075,11 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "7200",
    "tier": 3,
-   "details": "Advanced · 8 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Bloodthirsty (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 8 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 Physical) #Bloodthirsty",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Bloodthirsty (2)"
+    "#Block (2 Physical)",
+    "#Bloodthirsty"
    ],
    "base": "Bloodstone Plate Armor",
    "sec": "ARMOR · HEAVY"
@@ -27074,10 +27092,11 @@ window.BH_RULES = {
    "uses": "10",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 10 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Bloodthirsty (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 10 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 Physical) #Bloodthirsty",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Bloodthirsty (2)"
+    "#Block (2 Physical)",
+    "#Bloodthirsty"
    ],
    "base": "Bloodstone Plate Armor",
    "sec": "ARMOR · HEAVY"
@@ -27090,9 +27109,10 @@ window.BH_RULES = {
    "uses": "9",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 9 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Brittle (1) #Accursed",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 9 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 Physical) #Brittle (1) #Accursed",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Brittle (1)",
     "#Accursed"
    ],
@@ -27107,11 +27127,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "900",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Ward ([[Wither]]; +3) #Block (2) #Restrictive",
-   "brief": "Heavy · STR 2",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Ward (Wither) #Restrictive",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ward (Wither; +3)",
-    "#Block (2)",
+    "#Block (2 All)",
+    "#Ward (Wither)",
     "#Restrictive"
    ],
    "base": "Crusader Plate",
@@ -27125,11 +27145,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "3600",
    "tier": 2,
-   "details": "Improved · 4 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Ward ([[Wither]]; +4) #Block (2) #Restrictive",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Ward (Wither) #Restrictive",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ward (Wither; +4)",
-    "#Block (2)",
+    "#Block (2 All)",
+    "#Ward (Wither)",
     "#Restrictive"
    ],
    "base": "Crusader Plate",
@@ -27143,11 +27163,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "14400",
    "tier": 3,
-   "details": "Advanced · 6 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Ward ([[Wither]]; +4) #Block (2) #Restrictive",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Ward (Wither) #Restrictive",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ward (Wither; +4)",
-    "#Block (2)",
+    "#Block (2 All)",
+    "#Ward (Wither)",
     "#Restrictive"
    ],
    "base": "Crusader Plate",
@@ -27161,11 +27181,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "57600",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Ward ([[Wither]]; +4) #Block (3) #Restrictive",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Ward (Wither) #Restrictive",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ward (Wither; +4)",
-    "#Block (3)",
+    "#Block (2 All)",
+    "#Ward (Wither)",
     "#Restrictive"
    ],
    "base": "Crusader Plate",
@@ -27179,12 +27199,12 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "700",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Ward ([[Bleed]]; +3) #Soak ([[Bleed]]; 2) #Block (2) #Restrictive",
-   "brief": "Heavy · STR 2",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Bleed) #Ward (Bleed) #Restrictive",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ward (Bleed; +3)",
-    "#Soak (Bleed; 2)",
-    "#Block (2)",
+    "#Block (2 All)",
+    "#Block (1 Bleed)",
+    "#Ward (Bleed)",
     "#Restrictive"
    ],
    "base": "Cuirassier Armor",
@@ -27198,12 +27218,12 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "2800",
    "tier": 2,
-   "details": "Improved · 4 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Ward ([[Bleed]]; +4) #Soak ([[Bleed]]; 2) #Block (2) #Restrictive",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Bleed) #Ward (Bleed) #Restrictive",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ward (Bleed; +4)",
-    "#Soak (Bleed; 2)",
-    "#Block (2)",
+    "#Block (2 All)",
+    "#Block (1 Bleed)",
+    "#Ward (Bleed)",
     "#Restrictive"
    ],
    "base": "Cuirassier Armor",
@@ -27217,12 +27237,12 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "11200",
    "tier": 3,
-   "details": "Advanced · 4 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Ward ([[Bleed]]; +4) #Soak ([[Bleed]]; 2) #Block (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Bleed) #Ward (Bleed)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ward (Bleed; +4)",
-    "#Soak (Bleed; 2)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Block (1 Bleed)",
+    "#Ward (Bleed)"
    ],
    "base": "Cuirassier Armor",
    "sec": "ARMOR · HEAVY"
@@ -27235,12 +27255,12 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "44800",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Ward ([[Bleed]]; +4) #Soak ([[Bleed]]; 2) #Block (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Bleed) #Ward (Bleed)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ward (Bleed; +4)",
-    "#Soak (Bleed; 2)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Block (1 Bleed)",
+    "#Ward (Bleed)"
    ],
    "base": "Cuirassier Armor",
    "sec": "ARMOR · HEAVY"
@@ -27253,9 +27273,10 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "525",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Glowing #Last Light",
-   "brief": "Heavy · STR 2",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 Physical) #Glowing #Last Light",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Glowing",
     "#Last Light"
    ],
@@ -27270,9 +27291,10 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "2100",
    "tier": 2,
-   "details": "Improved · 6 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Glowing #Last Light",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 Physical) #Glowing #Last Light",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Glowing",
     "#Last Light"
    ],
@@ -27287,12 +27309,12 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "8400",
    "tier": 3,
-   "details": "Advanced · 6 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Glowing #Last Light #Block (1)",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Glowing #Last Light",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Glowing",
-    "#Last Light",
-    "#Block (1)"
+    "#Last Light"
    ],
    "base": "Dawn Plate",
    "sec": "ARMOR · HEAVY"
@@ -27305,12 +27327,12 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "33600",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Glowing #Last Light #Block (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Glowing #Last Light",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Glowing",
-    "#Last Light",
-    "#Block (2)"
+    "#Last Light"
    ],
    "base": "Dawn Plate",
    "sec": "ARMOR · HEAVY"
@@ -27323,9 +27345,10 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "7200",
    "tier": 3,
-   "details": "Advanced · 8 Uses · Burdened if STR<2 — Heavy · Stone (Crystal) — #Aquatic",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 8 Uses · Encumbered if Brawn < 2 — Heavy · Stone (Crystal) — #Block (2 Physical) #Aquatic",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Aquatic"
    ],
    "base": "Deep-Forged Coral Armor",
@@ -27339,11 +27362,11 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 8 Uses · Burdened if STR<2 — Heavy · Stone (Crystal) — #Aquatic #Block (1)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 8 Uses · Encumbered if Brawn < 2 — Heavy · Stone (Crystal) — #Block (2 All) #Aquatic",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Aquatic",
-    "#Block (1)"
+    "#Block (2 All)",
+    "#Aquatic"
    ],
    "base": "Deep-Forged Coral Armor",
    "sec": "ARMOR · HEAVY"
@@ -27356,13 +27379,13 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "800",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<3 — Heavy · Metal (Steel) — #Heavier (1) #Ward ([[Acid]]; +3) #Soak ([[Acid]]; 2) #Block (2)",
-   "brief": "Heavy · STR 3",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Acid) #Ward (Acid) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Ward (Acid; +3)",
-    "#Soak (Acid; 2)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
+    "#Heavier (1)"
    ],
    "base": "Enameled Plate",
    "sec": "ARMOR · HEAVY"
@@ -27375,13 +27398,13 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "3200",
    "tier": 2,
-   "details": "Improved · 4 Uses · Burdened if STR<3 — Heavy · Metal (Steel) — #Heavier (1) #Ward ([[Acid]]; +4) #Soak ([[Acid]]; 2) #Block (2)",
-   "brief": "Heavy · STR 3",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Acid) #Ward (Acid) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Ward (Acid; +4)",
-    "#Soak (Acid; 2)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
+    "#Heavier (1)"
    ],
    "base": "Enameled Plate",
    "sec": "ARMOR · HEAVY"
@@ -27394,13 +27417,13 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "12800",
    "tier": 3,
-   "details": "Advanced · 6 Uses · Burdened if STR<3 — Heavy · Metal (Steel) — #Heavier (1) #Ward ([[Acid]]; +4) #Soak ([[Acid]]; 2) #Block (2)",
-   "brief": "Heavy · STR 3",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Acid) #Ward (Acid) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Ward (Acid; +4)",
-    "#Soak (Acid; 2)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
+    "#Heavier (1)"
    ],
    "base": "Enameled Plate",
    "sec": "ARMOR · HEAVY"
@@ -27413,13 +27436,13 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "51200",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<3 — Heavy · Metal (Steel) — #Heavier (1) #Ward ([[Acid]]; +4) #Soak ([[Acid]]; 2) #Block (3)",
-   "brief": "Heavy · STR 3",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Acid) #Ward (Acid) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Ward (Acid; +4)",
-    "#Soak (Acid; 2)",
-    "#Block (3)"
+    "#Block (2 All)",
+    "#Block (1 Acid)",
+    "#Ward (Acid)",
+    "#Heavier (1)"
    ],
    "base": "Enameled Plate",
    "sec": "ARMOR · HEAVY"
@@ -27432,13 +27455,13 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "800",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<3 — Heavy · Metal (Iron) — #Heavier (1) #Ward ([[Burn]]; +3) #Insulated (Extreme Heat; +2) #Block (2) #Bulky",
-   "brief": "Heavy · STR 3",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Ward (Burn) #Heavier (1) #Insulated (Extreme Heat) #Bulky",
+   "brief": "Heavy · Brawn 3",
    "tags": [
+    "#Block (2 All)",
+    "#Ward (Burn)",
     "#Heavier (1)",
-    "#Ward (Burn; +3)",
-    "#Insulated (Extreme Heat; +2)",
-    "#Block (2)",
+    "#Insulated (Extreme Heat)",
     "#Bulky"
    ],
    "base": "Foundry Plate",
@@ -27452,13 +27475,13 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "3200",
    "tier": 2,
-   "details": "Improved · 4 Uses · Burdened if STR<3 — Heavy · Metal (Iron) — #Heavier (1) #Ward ([[Burn]]; +4) #Insulated (Extreme Heat; +2) #Block (2) #Bulky",
-   "brief": "Heavy · STR 3",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Ward (Burn) #Heavier (1) #Insulated (Extreme Heat) #Bulky",
+   "brief": "Heavy · Brawn 3",
    "tags": [
+    "#Block (2 All)",
+    "#Ward (Burn)",
     "#Heavier (1)",
-    "#Ward (Burn; +4)",
-    "#Insulated (Extreme Heat; +2)",
-    "#Block (2)",
+    "#Insulated (Extreme Heat)",
     "#Bulky"
    ],
    "base": "Foundry Plate",
@@ -27472,13 +27495,13 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "12800",
    "tier": 3,
-   "details": "Advanced · 4 Uses · Burdened if STR<3 — Heavy · Metal (Iron) — #Heavier (1) #Ward ([[Burn]]; +4) #Insulated (Extreme Heat; +2) #Block (2)",
-   "brief": "Heavy · STR 3",
+   "details": "Advanced · 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Ward (Burn) #Heavier (1) #Insulated (Extreme Heat)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
+    "#Block (2 All)",
+    "#Ward (Burn)",
     "#Heavier (1)",
-    "#Ward (Burn; +4)",
-    "#Insulated (Extreme Heat; +2)",
-    "#Block (2)"
+    "#Insulated (Extreme Heat)"
    ],
    "base": "Foundry Plate",
    "sec": "ARMOR · HEAVY"
@@ -27491,13 +27514,13 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "51200",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<3 — Heavy · Metal (Iron) — #Heavier (1) #Ward ([[Burn]]; +4) #Insulated (Extreme Heat; +2) #Block (2)",
-   "brief": "Heavy · STR 3",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Ward (Burn) #Heavier (1) #Insulated (Extreme Heat)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
+    "#Block (2 All)",
+    "#Ward (Burn)",
     "#Heavier (1)",
-    "#Ward (Burn; +4)",
-    "#Insulated (Extreme Heat; +2)",
-    "#Block (2)"
+    "#Insulated (Extreme Heat)"
    ],
    "base": "Foundry Plate",
    "sec": "ARMOR · HEAVY"
@@ -27510,11 +27533,11 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "33600",
    "tier": 4,
-   "details": "Legendary · 7 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Brittle (3) #Toughness (+3 All) #Fortified",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 7 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Brittle (3) #Fortified",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Brittle (3)",
-    "#Toughness (+3 All)",
     "#Fortified"
    ],
    "base": "Full Fortified Armor",
@@ -27528,12 +27551,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "1000",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<3 — Heavy · Metal (Iron) — #Heavier (1) #Toughness (+2 All) #Block (3) #Restrictive",
-   "brief": "Heavy · STR 3",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1) #Restrictive",
+   "brief": "Heavy · Brawn 3",
    "tags": [
+    "#Block (2 All)",
     "#Heavier (1)",
-    "#Toughness (+2 All)",
-    "#Block (3)",
     "#Restrictive"
    ],
    "base": "Full Plate",
@@ -27547,12 +27569,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "4000",
    "tier": 2,
-   "details": "Improved · 6 Uses · Burdened if STR<3 — Heavy · Metal (Iron) — #Heavier (1) #Toughness (+2 All) #Block (3) #Restrictive",
-   "brief": "Heavy · STR 3",
+   "details": "Improved · 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1) #Restrictive",
+   "brief": "Heavy · Brawn 3",
    "tags": [
+    "#Block (2 All)",
     "#Heavier (1)",
-    "#Toughness (+2 All)",
-    "#Block (3)",
     "#Restrictive"
    ],
    "base": "Full Plate",
@@ -27566,12 +27587,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "16000",
    "tier": 3,
-   "details": "Advanced · 6 Uses · Burdened if STR<3 — Heavy · Metal (Iron) — #Heavier (1) #Toughness (+3 All) #Block (3) #Restrictive",
-   "brief": "Heavy · STR 3",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1) #Restrictive",
+   "brief": "Heavy · Brawn 3",
    "tags": [
+    "#Block (2 All)",
     "#Heavier (1)",
-    "#Toughness (+3 All)",
-    "#Block (3)",
     "#Restrictive"
    ],
    "base": "Full Plate",
@@ -27585,12 +27605,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "64000",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<3 — Heavy · Metal (Iron) — #Heavier (1) #Toughness (+3 All) #Block (3) #Adamantine",
-   "brief": "Heavy · STR 3",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1) #Adamantine",
+   "brief": "Heavy · Brawn 3",
    "tags": [
+    "#Block (2 All)",
     "#Heavier (1)",
-    "#Toughness (+3 All)",
-    "#Block (3)",
     "#Adamantine"
    ],
    "base": "Full Plate",
@@ -27604,13 +27623,13 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "750",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<3 — Heavy · Metal (Steel) — #Heavier (1) #Ward ([[Frost]]; +3) #Soak ([[Frost]]; 2) #Block (2)",
-   "brief": "Heavy · STR 3",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Frost) #Ward (Frost) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Ward (Frost; +3)",
-    "#Soak (Frost; 2)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Block (1 Frost)",
+    "#Ward (Frost)",
+    "#Heavier (1)"
    ],
    "base": "Fur-Lined Plate",
    "sec": "ARMOR · HEAVY"
@@ -27623,13 +27642,13 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "3000",
    "tier": 2,
-   "details": "Improved · 6 Uses · Burdened if STR<3 — Heavy · Metal (Steel) — #Heavier (1) #Ward ([[Frost]]; +3) #Soak ([[Frost]]; 2) #Block (2)",
-   "brief": "Heavy · STR 3",
+   "details": "Improved · 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Frost) #Ward (Frost) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Ward (Frost; +3)",
-    "#Soak (Frost; 2)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Block (1 Frost)",
+    "#Ward (Frost)",
+    "#Heavier (1)"
    ],
    "base": "Fur-Lined Plate",
    "sec": "ARMOR · HEAVY"
@@ -27642,13 +27661,13 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "12000",
    "tier": 3,
-   "details": "Advanced · 6 Uses · Burdened if STR<3 — Heavy · Metal (Steel) — #Heavier (1) #Ward ([[Frost]]; +4) #Soak ([[Frost]]; 2) #Block (2)",
-   "brief": "Heavy · STR 3",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Frost) #Ward (Frost) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Ward (Frost; +4)",
-    "#Soak (Frost; 2)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Block (1 Frost)",
+    "#Ward (Frost)",
+    "#Heavier (1)"
    ],
    "base": "Fur-Lined Plate",
    "sec": "ARMOR · HEAVY"
@@ -27661,13 +27680,13 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "48000",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Heavier (1) #Ward ([[Frost]]; +4) #Soak ([[Frost]]; 2) #Block (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Frost) #Ward (Frost) #Heavier (1)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Heavier (1)",
-    "#Ward (Frost; +4)",
-    "#Soak (Frost; 2)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Block (1 Frost)",
+    "#Ward (Frost)",
+    "#Heavier (1)"
    ],
    "base": "Fur-Lined Plate",
    "sec": "ARMOR · HEAVY"
@@ -27680,9 +27699,10 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "450",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<2 — Heavy · Stone (Granite) — #Winged",
-   "brief": "Heavy · STR 2",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 2 — Heavy · Stone (Granite) — #Block (2 Physical) #Winged",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Winged"
    ],
    "base": "Gargoyle's Carapace",
@@ -27696,11 +27716,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "1800",
    "tier": 2,
-   "details": "Improved · 4 Uses · Burdened if STR<2 — Heavy · Stone (Granite) — #Winged #Block (1)",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 2 — Heavy · Stone (Granite) — #Block (2 All) #Winged",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Winged",
-    "#Block (1)"
+    "#Block (2 All)",
+    "#Winged"
    ],
    "base": "Gargoyle's Carapace",
    "sec": "ARMOR · HEAVY"
@@ -27713,11 +27733,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "7200",
    "tier": 3,
-   "details": "Advanced · 4 Uses · Burdened if STR<2 — Heavy · Stone (Granite) — #Winged #Block (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 4 Uses · Encumbered if Brawn < 2 — Heavy · Stone (Granite) — #Block (2 All) #Winged",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Winged",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Winged"
    ],
    "base": "Gargoyle's Carapace",
    "sec": "ARMOR · HEAVY"
@@ -27730,11 +27750,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<2 — Heavy · Stone (Granite) — #Winged #Block (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 2 — Heavy · Stone (Granite) — #Block (2 All) #Winged",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Winged",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Winged"
    ],
    "base": "Gargoyle's Carapace",
    "sec": "ARMOR · HEAVY"
@@ -27747,9 +27767,10 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "1800",
    "tier": 2,
-   "details": "Improved · 6 Uses · Burdened if STR<2 — Heavy · Metal (Gold) — #Resplendent",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Gold) — #Block (2 Physical) #Resplendent",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Resplendent"
    ],
    "base": "Gilded Sunplate",
@@ -27763,11 +27784,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "7200",
    "tier": 3,
-   "details": "Advanced · 6 Uses · Burdened if STR<2 — Heavy · Metal (Gold) — #Resplendent #Block (1)",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Gold) — #Block (2 All) #Resplendent",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Resplendent",
-    "#Block (1)"
+    "#Block (2 All)",
+    "#Resplendent"
    ],
    "base": "Gilded Sunplate",
    "sec": "ARMOR · HEAVY"
@@ -27780,11 +27801,11 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 8 Uses · Burdened if STR<2 — Heavy · Metal (Gold) — #Resplendent #Block (1)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 8 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Gold) — #Block (2 All) #Resplendent",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Resplendent",
-    "#Block (1)"
+    "#Block (2 All)",
+    "#Resplendent"
    ],
    "base": "Gilded Sunplate",
    "sec": "ARMOR · HEAVY"
@@ -27797,9 +27818,10 @@ window.BH_RULES = {
    "uses": "9",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 9 Uses · Burdened if STR<2 — Heavy · Metal (Gold) — #Brittle (1) #Divine",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 9 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Gold) — #Block (2 Physical) #Brittle (1) #Divine",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Brittle (1)",
     "#Divine"
    ],
@@ -27814,12 +27836,11 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "600",
    "tier": 1,
-   "details": "Common · 3 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Brittle (1) #Toughness (+1 All) #Block (3) #Restrictive",
-   "brief": "Heavy · STR 2",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 All) #Brittle (1) #Restrictive",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Brittle (1)",
-    "#Toughness (+1 All)",
-    "#Block (3)",
     "#Restrictive"
    ],
    "base": "Half Plate",
@@ -27833,12 +27854,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "2400",
    "tier": 2,
-   "details": "Improved · 5 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Brittle (1) #Toughness (+1 All) #Block (3) #Restrictive",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 5 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 All) #Brittle (1) #Restrictive",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Brittle (1)",
-    "#Toughness (+1 All)",
-    "#Block (3)",
     "#Restrictive"
    ],
    "base": "Half Plate",
@@ -27852,12 +27872,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "9600",
    "tier": 3,
-   "details": "Advanced · 5 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Brittle (1) #Toughness (+2 All) #Block (3) #Restrictive",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 All) #Brittle (1) #Restrictive",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 All)",
     "#Brittle (1)",
-    "#Toughness (+2 All)",
-    "#Block (3)",
     "#Restrictive"
    ],
    "base": "Half Plate",
@@ -27871,12 +27890,11 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "38400",
    "tier": 4,
-   "details": "Legendary · 5 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Brittle (1) #Toughness (+2 All) #Block (3)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 5 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 All) #Brittle (1)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Brittle (1)",
-    "#Toughness (+2 All)",
-    "#Block (3)"
+    "#Block (2 All)",
+    "#Brittle (1)"
    ],
    "base": "Half Plate",
    "sec": "ARMOR · HEAVY"
@@ -27889,9 +27907,10 @@ window.BH_RULES = {
    "uses": "10",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 10 Uses · Burdened if STR<2 — Heavy · Metal (Gold) — #Blessed",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 10 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Gold) — #Block (2 Physical) #Blessed",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Blessed"
    ],
    "base": "Hallowed Heroplate",
@@ -27905,12 +27924,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "500",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<3 — Heavy · Metal (Iron) — #Heavier (1) #Toughness (+1 All) #Block (3)",
-   "brief": "Heavy · STR 3",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Toughness (+1 All)",
-    "#Block (3)"
+    "#Block (2 All)",
+    "#Heavier (1)"
    ],
    "base": "Iron Plate",
    "sec": "ARMOR · HEAVY"
@@ -27923,12 +27941,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "2000",
    "tier": 2,
-   "details": "Improved · 4 Uses · Burdened if STR<3 — Heavy · Metal (Iron) — #Heavier (1) #Toughness (+2 All) #Block (3)",
-   "brief": "Heavy · STR 3",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Toughness (+2 All)",
-    "#Block (3)"
+    "#Block (2 All)",
+    "#Heavier (1)"
    ],
    "base": "Iron Plate",
    "sec": "ARMOR · HEAVY"
@@ -27941,12 +27958,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "8000",
    "tier": 3,
-   "details": "Advanced · 6 Uses · Burdened if STR<3 — Heavy · Metal (Iron) — #Heavier (1) #Toughness (+2 All) #Block (3)",
-   "brief": "Heavy · STR 3",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Toughness (+2 All)",
-    "#Block (3)"
+    "#Block (2 All)",
+    "#Heavier (1)"
    ],
    "base": "Iron Plate",
    "sec": "ARMOR · HEAVY"
@@ -27959,12 +27975,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "32000",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<3 — Heavy · Metal (Iron) — #Heavier (1) #Toughness (+2 All) #Block (4)",
-   "brief": "Heavy · STR 3",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Toughness (+2 All)",
-    "#Block (4)"
+    "#Block (2 All)",
+    "#Heavier (1)"
    ],
    "base": "Iron Plate",
    "sec": "ARMOR · HEAVY"
@@ -27977,9 +27992,10 @@ window.BH_RULES = {
    "uses": "10",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 10 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Vitreous",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 10 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 Physical) #Vitreous",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Vitreous"
    ],
    "base": "Resonant Harness",
@@ -27993,9 +28009,10 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "1800",
    "tier": 2,
-   "details": "Improved · 6 Uses · Burdened if STR<2 — Heavy · Wood (Oak) — #Hopeful",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 6 Uses · Encumbered if Brawn < 2 — Heavy · Wood (Oak) — #Block (2 Physical) #Hopeful",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Hopeful"
    ],
    "base": "Rosewild Armor",
@@ -28009,11 +28026,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "7200",
    "tier": 3,
-   "details": "Advanced · 6 Uses · Burdened if STR<2 — Heavy · Wood (Oak) — #Hopeful #Block (1)",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 2 — Heavy · Wood (Oak) — #Block (2 All) #Hopeful",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Hopeful",
-    "#Block (1)"
+    "#Block (2 All)",
+    "#Hopeful"
    ],
    "base": "Rosewild Armor",
    "sec": "ARMOR · HEAVY"
@@ -28026,11 +28043,11 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 8 Uses · Burdened if STR<2 — Heavy · Wood (Oak) — #Hopeful #Block (1)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 8 Uses · Encumbered if Brawn < 2 — Heavy · Wood (Oak) — #Block (2 All) #Hopeful",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Hopeful",
-    "#Block (1)"
+    "#Block (2 All)",
+    "#Hopeful"
    ],
    "base": "Rosewild Armor",
    "sec": "ARMOR · HEAVY"
@@ -28043,9 +28060,10 @@ window.BH_RULES = {
    "uses": "10",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 10 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Attuned",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 10 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 Physical) #Attuned",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Attuned"
    ],
    "base": "Rune-Forged Exosuit",
@@ -28059,9 +28077,10 @@ window.BH_RULES = {
    "uses": "11",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 11 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Sturdy (1) #Difficult #Shrug Off ([[Venom]], [[Wither]])",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 11 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 Physical) #Sturdy (1) #Difficult #Shrug Off (Venom, Wither)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Sturdy (1)",
     "#Difficult",
     "#Shrug Off (Venom, Wither)"
@@ -28077,14 +28096,14 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "650",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Block (2) #Spiked (2) #Fearsome (1) #Sharp (d4) #Retaliate ([[Bleed]]; 1)",
-   "brief": "Heavy · STR 2",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 All) #Spiked (1) #Fearsome #Sharp #Retaliate (Bleed)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Block (2)",
-    "#Spiked (2)",
-    "#Fearsome (1)",
-    "#Sharp (d4)",
-    "#Retaliate (Bleed; 1)"
+    "#Block (2 All)",
+    "#Spiked (1)",
+    "#Fearsome",
+    "#Sharp",
+    "#Retaliate (Bleed)"
    ],
    "base": "Spiked Plate",
    "sec": "ARMOR · HEAVY"
@@ -28097,14 +28116,14 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "2600",
    "tier": 2,
-   "details": "Improved · 4 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Block (3) #Spiked (2) #Fearsome (1) #Sharp (d4) #Retaliate ([[Bleed]]; 1)",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 All) #Spiked (1) #Fearsome #Sharp #Retaliate (Bleed)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Block (3)",
-    "#Spiked (2)",
-    "#Fearsome (1)",
-    "#Sharp (d4)",
-    "#Retaliate (Bleed; 1)"
+    "#Block (2 All)",
+    "#Spiked (1)",
+    "#Fearsome",
+    "#Sharp",
+    "#Retaliate (Bleed)"
    ],
    "base": "Spiked Plate",
    "sec": "ARMOR · HEAVY"
@@ -28117,14 +28136,14 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "10400",
    "tier": 3,
-   "details": "Advanced · 4 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Block (3) #Spiked (3) #Fearsome (1) #Sharp (d4) #Retaliate ([[Bleed]]; 1)",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 All) #Spiked (1) #Fearsome #Sharp #Retaliate (Bleed)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Block (3)",
-    "#Spiked (3)",
-    "#Fearsome (1)",
-    "#Sharp (d4)",
-    "#Retaliate (Bleed; 1)"
+    "#Block (2 All)",
+    "#Spiked (1)",
+    "#Fearsome",
+    "#Sharp",
+    "#Retaliate (Bleed)"
    ],
    "base": "Spiked Plate",
    "sec": "ARMOR · HEAVY"
@@ -28137,14 +28156,14 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "41600",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<2 — Heavy · Metal (Iron) — #Block (3) #Spiked (3) #Fearsome (1) #Sharp (d4) #Retaliate ([[Bleed]]; 1)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Iron) — #Block (2 All) #Spiked (1) #Fearsome #Sharp #Retaliate (Bleed)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Block (3)",
-    "#Spiked (3)",
-    "#Fearsome (1)",
-    "#Sharp (d4)",
-    "#Retaliate (Bleed; 1)"
+    "#Block (2 All)",
+    "#Spiked (1)",
+    "#Fearsome",
+    "#Sharp",
+    "#Retaliate (Bleed)"
    ],
    "base": "Spiked Plate",
    "sec": "ARMOR · HEAVY"
@@ -28157,12 +28176,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "750",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<3 — Heavy · Metal (Steel) — #Heavier (1) #Toughness (+2 All) #Block (2)",
-   "brief": "Heavy · STR 3",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Toughness (+2 All)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Heavier (1)"
    ],
    "base": "Steel Plate",
    "sec": "ARMOR · HEAVY"
@@ -28175,12 +28193,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "3000",
    "tier": 2,
-   "details": "Improved · 4 Uses · Burdened if STR<3 — Heavy · Metal (Steel) — #Heavier (1) #Toughness (+3 All) #Block (2)",
-   "brief": "Heavy · STR 3",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Heavier (1)",
+   "brief": "Heavy · Brawn 3",
    "tags": [
-    "#Heavier (1)",
-    "#Toughness (+3 All)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Heavier (1)"
    ],
    "base": "Steel Plate",
    "sec": "ARMOR · HEAVY"
@@ -28193,12 +28210,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "12000",
    "tier": 3,
-   "details": "Advanced · 4 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Heavier (1) #Toughness (+3 All) #Block (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 4 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Heavier (1)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Heavier (1)",
-    "#Toughness (+3 All)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Heavier (1)"
    ],
    "base": "Steel Plate",
    "sec": "ARMOR · HEAVY"
@@ -28211,12 +28227,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "48000",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<2 — Heavy · Metal (Steel) — #Heavier (1) #Toughness (+3 All) #Block (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 2 — Heavy · Metal (Steel) — #Block (2 All) #Heavier (1)",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Heavier (1)",
-    "#Toughness (+3 All)",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Heavier (1)"
    ],
    "base": "Steel Plate",
    "sec": "ARMOR · HEAVY"
@@ -28229,11 +28244,12 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "450",
    "tier": 1,
-   "details": "Common · 4 Uses · Burdened if STR<2 — Heavy · Wood (Oak) — #Ponderous (1) #Camouflage (Forest; 2) #Self-Repairing",
-   "brief": "Heavy · STR 2",
+   "details": "Common · 4 Uses · Encumbered if Brawn < 2 — Heavy · Wood (Oak) — #Block (2 Physical) #Ponderous #Camouflage (Forest) #Self-Repairing",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Ponderous (1)",
-    "#Camouflage (Forest; 2)",
+    "#Block (2 Physical)",
+    "#Ponderous",
+    "#Camouflage (Forest)",
     "#Self-Repairing"
    ],
    "base": "Tree Bark Armor",
@@ -28247,12 +28263,13 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "1800",
    "tier": 2,
-   "details": "Improved · 4 Uses · Burdened if STR<2 — Heavy · Wood (Oak) — #Camouflage (Forest; 2) #Self-Repairing",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 2 — Heavy · Wood (Oak) — #Block (2 Physical) #Camouflage (Forest) #Self-Repairing",
+   "brief": "Heavy · Brawn 2",
    "base": "Tree Bark Armor",
    "sec": "ARMOR · HEAVY",
    "tags": [
-    "#Camouflage (Forest; 2)",
+    "#Block (2 Physical)",
+    "#Camouflage (Forest)",
     "#Self-Repairing"
    ]
   },
@@ -28264,11 +28281,11 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "7200",
    "tier": 3,
-   "details": "Advanced · 4 Uses · Burdened if STR<2 — Heavy · Wood (Oak) — #Block (1) #Camouflage (Forest; 2) #Self-Repairing",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 4 Uses · Encumbered if Brawn < 2 — Heavy · Wood (Oak) — #Block (2 All) #Camouflage (Forest) #Self-Repairing",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Block (1)",
-    "#Camouflage (Forest; 2)",
+    "#Block (2 All)",
+    "#Camouflage (Forest)",
     "#Self-Repairing"
    ],
    "base": "Tree Bark Armor",
@@ -28282,11 +28299,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<2 — Heavy · Wood (Oak) — #Block (1) #Camouflage (Forest; 2) #Self-Repairing",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 2 — Heavy · Wood (Oak) — #Block (2 All) #Camouflage (Forest) #Self-Repairing",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Block (1)",
-    "#Camouflage (Forest; 2)",
+    "#Block (2 All)",
+    "#Camouflage (Forest)",
     "#Self-Repairing"
    ],
    "base": "Tree Bark Armor",
@@ -28300,9 +28317,10 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "1800",
    "tier": 2,
-   "details": "Improved · 6 Uses · Burdened if STR<2 — Heavy · Hide (Rawhide) — #Self-Repairing",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 6 Uses · Encumbered if Brawn < 2 — Heavy · Hide (Rawhide) — #Block (2 Physical) #Self-Repairing",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Self-Repairing"
    ],
    "base": "Trollhide Cuirass",
@@ -28316,11 +28334,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "7200",
    "tier": 3,
-   "details": "Advanced · 6 Uses · Burdened if STR<2 — Heavy · Hide (Rawhide) — #Self-Repairing #Block (1)",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 2 — Heavy · Hide (Rawhide) — #Block (2 All) #Self-Repairing",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Self-Repairing",
-    "#Block (1)"
+    "#Block (2 All)",
+    "#Self-Repairing"
    ],
    "base": "Trollhide Cuirass",
    "sec": "ARMOR · HEAVY"
@@ -28333,11 +28351,11 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 6 Uses · Burdened if STR<2 — Heavy · Hide (Rawhide) — #Self-Repairing #Block (2)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 2 — Heavy · Hide (Rawhide) — #Block (2 All) #Self-Repairing",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Self-Repairing",
-    "#Block (2)"
+    "#Block (2 All)",
+    "#Self-Repairing"
    ],
    "base": "Trollhide Cuirass",
    "sec": "ARMOR · HEAVY"
@@ -28350,9 +28368,10 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "1800",
    "tier": 2,
-   "details": "Improved · 6 Uses · Burdened if STR<2 — Heavy · Wood (Ash) — #Quick-Striding",
-   "brief": "Heavy · STR 2",
+   "details": "Improved · 6 Uses · Encumbered if Brawn < 2 — Heavy · Wood (Ash) — #Block (2 Physical) #Quick-Striding",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Quick-Striding"
    ],
    "base": "Wyrdwood Splint Armor",
@@ -28366,9 +28385,10 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "7200",
    "tier": 3,
-   "details": "Advanced · 8 Uses · Burdened if STR<2 — Heavy · Wood (Ash) — #Quick-Striding",
-   "brief": "Heavy · STR 2",
+   "details": "Advanced · 8 Uses · Encumbered if Brawn < 2 — Heavy · Wood (Ash) — #Block (2 Physical) #Quick-Striding",
+   "brief": "Heavy · Brawn 2",
    "tags": [
+    "#Block (2 Physical)",
     "#Quick-Striding"
    ],
    "base": "Wyrdwood Splint Armor",
@@ -28382,11 +28402,11 @@ window.BH_RULES = {
    "uses": "8",
    "cost": "28800",
    "tier": 4,
-   "details": "Legendary · 8 Uses · Burdened if STR<2 — Heavy · Wood (Ash) — #Quick-Striding #Block (1)",
-   "brief": "Heavy · STR 2",
+   "details": "Legendary · 8 Uses · Encumbered if Brawn < 2 — Heavy · Wood (Ash) — #Block (2 All) #Quick-Striding",
+   "brief": "Heavy · Brawn 2",
    "tags": [
-    "#Quick-Striding",
-    "#Block (1)"
+    "#Block (2 All)",
+    "#Quick-Striding"
    ],
    "base": "Wyrdwood Splint Armor",
    "sec": "ARMOR · HEAVY"
