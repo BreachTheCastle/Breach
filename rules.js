@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797558170212,
-  "version": "v2.12",
-  "vname": "Living Pages"
+  "stamp": 1797558618614,
+  "version": "v2.13",
+  "vname": "Back or Front"
  },
  "ref": {
   "notes": {

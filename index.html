@@ -9185,7 +9185,7 @@ function drawVersion() {
    Every sound and every note of music is made here in the browser, so there
    are no sound files and nothing to license. Settings stay on this device.
    ============================================================================ */
-const BOOK_DEF = { turn: "fade", bg: "none", bgAmt: 1, mark: "ink", markOn: "marks", box: "unfold", sfx: true, sfxVol: 0.6, music: true, musicVol: 0.35, musicStyle: "calm" };
+const BOOK_DEF = { turn: "fade", bg: "none", bgAmt: 1, bgPos: "back", mark: "ink", markOn: "marks", box: "unfold", sfx: true, sfxVol: 0.6, music: true, musicVol: 0.35, musicStyle: "calm" };
 const BHBook = (() => {
   let cfg = { ...BOOK_DEF };
   try { Object.assign(cfg, JSON.parse(localStorage.getItem("bh-book") || "{}")); } catch (e) {}
@@ -9625,14 +9625,14 @@ const BHBook = (() => {
     cancelAnimationFrame(bgRaf); bgRaf = 0; bgCv?.remove(); bgCv = null; bgGlow?.remove(); bgGlow = null; bgParts = [];
     const d = BG[cfg.bg]; if (!d) return;
     if (cfg.bg === "candle") {
-      bgGlow = document.createElement("div"); bgGlow.className = "bk-candle"; bgGlow.innerHTML = "<i></i><i></i>"; document.body.appendChild(bgGlow);
+      bgGlow = document.createElement("div"); bgGlow.className = "bk-candle"; bgGlow.style.zIndex = cfg.bgPos === "front" ? 17 : -1; bgGlow.innerHTML = "<i></i><i></i>"; document.body.appendChild(bgGlow);
       bgGlow.style.setProperty("--k", Math.min(1.6, +cfg.bgAmt || 1));
       const fl = [{ opacity: 0.8 }, { opacity: 1 }, { opacity: 0.7 }, { opacity: 0.95 }, { opacity: 0.75 }, { opacity: 1 }, { opacity: 0.8 }];
       bgGlow.animate(fl, { duration: 1900, iterations: Infinity, easing: "ease-in-out" });
       [...bgGlow.children].forEach((f, i) => f.animate([{ transform: "scale(1)", opacity: 0.85 }, { transform: "scale(1.08)", opacity: 1 }, { transform: "scale(.96)", opacity: 0.8 }, { transform: "scale(1.04)", opacity: 0.95 }, { transform: "scale(1)", opacity: 0.85 }], { duration: 1300 + i * 470, iterations: Infinity }));
       return;
     }
-    bgCv = document.createElement("canvas"); bgCv.className = "bk-bg"; document.body.prepend(bgCv);
+    bgCv = document.createElement("canvas"); bgCv.className = "bk-bg"; bgCv.style.zIndex = cfg.bgPos === "front" ? 17 : -1; document.body.prepend(bgCv);
     const size = () => { if (bgCv) { bgCv.width = innerWidth; bgCv.height = innerHeight; } };
     size(); addEventListener("resize", size);
     bgParts = Array.from({ length: Math.round(d.n * (+cfg.bgAmt || 1)) }, () => bgSpawn(d, true));
@@ -9646,7 +9646,7 @@ const BHBook = (() => {
     set(k, v) {
       cfg[k] = v; save();
       if (k === "music") v ? musicStart() : musicStop();
-      if (k === "bg" || k === "bgAmt") bgApply();
+      if (k === "bg" || k === "bgAmt" || k === "bgPos") bgApply();
       if (k === "musicStyle") mBar = 0;
       if (k === "musicVol" && ac && mTimer) musBus.gain.setTargetAtTime(+v, now(), 0.2);
       if (k === "sfxVol" && ac) sfxBus.gain.setTargetAtTime(+v, now(), 0.05);
@@ -12163,6 +12163,7 @@ function bookDialog() {
     <b>Click effect on</b>${sel("markOn", [["marks", "Ticking boxes and pips"], ["all", "Every click"]])}<span></span>
     <b>Opening boxes</b>${sel("box", [["unfold", "Unfold"], ["scroll", "Unroll like a scroll"], ["pop", "Pop open"], ["fade", "Fade in"], ["none", "None"]])}<span></span>
     <b>Background</b>${sel("bg", [["none", "None"], ["dust", "Drifting dust"], ["embers", "Rising embers"], ["candle", "Candlelight"], ["fog", "Rolling fog"], ["fireflies", "Fireflies"], ["sparkles", "Sparkles"], ["runes", "Floating runes"], ["stars", "Night stars"], ["snow", "Snow"], ["rain", "Rain"], ["ash", "Falling ash"], ["leaves", "Falling leaves"], ["petals", "Cherry petals"], ["bubbles", "Bubbles"]])}<span></span>
+    <b>Background sits</b>${sel("bgPos", [["back", "Behind the pages"], ["front", "In front of the pages"]])}<span></span>
     <b>Background strength</b>${sel("bgAmt", [["0.5", "Light"], ["1", "Normal"], ["2", "Heavy"]].map(([v, l]) => [v, l]))}<span></span>
     ${chk("sfx", "Sound effects")}${vol("sfxVol")}<span></span>
     ${chk("music", "Music")}${vol("musicVol")}<span></span>
