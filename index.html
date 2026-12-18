@@ -1755,7 +1755,7 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .res { display: flex; gap: 8px; margin: 4px 0; } .res-k { font-weight: 700; white-space: nowrap; display: inline-flex; gap: 3px; align-items: center; }
 
 /* Drawn dropdown lists (see "Dropdowns" in the script). */
-.bh-dd { position: fixed; z-index: 4000; overflow-y: auto; padding: 4px; background: var(--paper); color: var(--ink);
+.bh-dd { position: fixed; z-index: 10050; overflow-y: auto; padding: 4px; background: var(--paper); color: var(--ink);
   border: 1px solid var(--gold); border-radius: 8px; box-shadow: 0 8px 26px rgba(30, 12, 6, .28), 0 0 0 3px color-mix(in srgb, var(--gold) 18%, transparent);
   font-family: var(--serif); font-size: 15px; max-width: min(92vw, 520px); }
 .bh-dd-opt { display: block; width: 100%; text-align: left; padding: 6px 10px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; cursor: pointer; line-height: 1.25; }
@@ -1849,6 +1849,33 @@ select.dd-open { outline: 2px solid var(--gold); outline-offset: 1px; }
 .tv-word { border-radius: 6px; padding: 2px 8px; background: var(--tint2); font-size: 14px; } .tv-word.anc { font-style: italic; } .tv-word.train { background: var(--write); }
 .tv-feat { margin-bottom: 5px; } .tv-kind { font: 700 10px var(--caps); letter-spacing: .06em; color: var(--muted); }
 .tv-moves > .section { margin-bottom: 10px; }
+
+/* ---------- Minimal top bar (Cooper): one short row of icons, tabs wrap instead of scrolling sideways,
+   and "Jump to" lives in the empty space left of the sheet. ---------- */
+@media (min-width: 701px) { .topbar-row { flex-wrap: nowrap; } }
+@media (max-width: 700px) { .topbar-row { flex-wrap: wrap; } .top-end { margin-left: auto; } }
+.top-group .tl { display: none; }
+.top-group > .top-btn { padding: 4px 9px; font-size: 15px; }
+.top-more > summary { padding: 4px 10px; }
+.top-menu .ver-tag { display: block; font-size: 12px; opacity: .8; padding: 2px 6px 6px; border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
+.top-menu .ver-tag:empty { display: none; }
+.top-menu #dlBtn { color: inherit; background: none; font-weight: 700; }
+@media (min-width: 701px) { .tabs { flex-wrap: wrap; overflow: visible; row-gap: 2px; } }
+.jump-rail { position: fixed; left: 10px; top: 120px; z-index: 18; display: block; max-width: none; margin: 0; padding: 0; border: 0; overflow: visible; }
+.jump-rail .jr-list { display: flex; flex-direction: column; align-items: stretch; gap: 6px; width: min(200px, calc((100vw - 1240px) / 2 - 22px)); }
+.jump-rail .jr-label { color: var(--muted); margin: 0 0 2px 4px; }
+.jump-rail .jr-chip { justify-content: flex-start; padding: 4px 12px 4px 4px; white-space: nowrap; overflow: hidden; }
+.jump-rail .jr-name { overflow: hidden; text-overflow: ellipsis; }
+.jump-rail .jr-top, .jump-rail .jr-add { color: var(--ink); border-color: var(--rule); background: var(--paper); text-align: left; margin: 0; }
+.jump-rail .jr-toggle { display: none; }
+/* Not enough room beside the sheet: a small button at the bottom left opens the list. */
+@media (max-width: 1520px) {
+  .jump-rail { top: auto !important; bottom: 14px; left: 12px; }
+  .jump-rail .jr-toggle { display: inline-flex; align-items: center; gap: 4px; background: var(--class); color: var(--on-class); border: 2px solid var(--gold); border-radius: 999px; padding: 7px 13px; font: 700 13px var(--caps); box-shadow: 0 3px 10px rgba(0,0,0,.3); cursor: pointer; }
+  .jump-rail .jr-list { display: none; position: absolute; bottom: calc(100% + 8px); left: 0; width: 220px; background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 8px; box-shadow: 0 6px 22px rgba(0,0,0,.3); }
+  .jump-rail.open .jr-list { display: flex; }
+}
+@media (max-width: 700px) { .jump-rail { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); } .jump-rail .jr-tl { display: none; } .jump-rail .jr-chip { font-size: 13px; } }
 </style>
 <style>
 .sb-big{font-size:15px;margin:4px 0}.sb-now{font-size:22px;color:var(--accent)}
@@ -2420,7 +2447,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <body>
 <header class="topbar">
   <div class="topbar-row">
-    <div class="brand">Brightheart</div><div id="verTag" class="ver-tag"></div>
+    <div class="brand">Brightheart</div>
     <div class="top-controls">
       <span class="top-group top-who"><select class="top-select" id="charSel" aria-label="Character"></select><button class="top-btn" id="newChar" title="Make a new character">＋<span class="tl"> New</span></button></span>
       <span class="top-group" role="group" aria-label="Undo and redo"><button class="top-btn ico" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶</button><button class="top-btn ico" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷</button></span>
@@ -2428,9 +2455,10 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
     </div>
     <div class="save-status" id="status" role="status">Loading…</div>
     <div class="top-controls top-end">
-      <button class="top-btn" id="dlBtn" title="Download the newest version of the sheet and your characters">⬇ Download</button>
-      <details class="top-more"><summary class="top-btn" title="Files, display and editing">⋯ More</summary>
+      <details class="top-more"><summary class="top-btn" title="Files, display, editing and downloads">⋯ More</summary>
         <div class="top-menu">
+          <div id="verTag" class="ver-tag"></div>
+      <button class="top-btn" id="dlBtn" title="Download the newest version of the sheet and your characters">⬇ Download</button>
           <div class="top-menu-h">Character</div>
       <button class="top-btn" id="expChar" title="Save your character as a file">Export</button>
       <label class="top-btn" for="impFile" title="Load a character file">Import</label>
@@ -2462,8 +2490,8 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
     <button role="tab" data-tab="library" aria-selected="false">Items</button>
     <button role="tab" data-tab="rules" aria-selected="false">Rules</button>
   </nav>
-  <nav class="jump-row" id="jumpRow" aria-label="Jump to a part of the sheet" hidden></nav>
 </header>
+<nav class="jump-row jump-rail" id="jumpRow" aria-label="Jump to a part of the sheet" hidden></nav>
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
@@ -3342,12 +3370,17 @@ function gearCards(par, opts) {
 }
 
 /** Rules text with the dice and result icons: {challenge} draws the die and its name, {die:challenge} just the die, {sym:success} a result. */
+/** Plain "1 Boost die" or "2 Advantage" in rules text gets its dice or result symbol, like the tokens do. */
+const autoSymbols = s => String(s).replace(/\b(Boost|Setback|Challenge|Difficulty|Proficiency|Ability) (die|dice)\b/g, (m, w, d) => `{${w.toLowerCase()}} ${d}`)
+  .replace(/\b(\d+) (Advantage|Threat|Triumph|Despair)\b/g, (m, n, w) => `${n} {${w.toLowerCase()}}`);
 function formatRules(text, opts = {}) {
+  if (typeof text === "string" && opts.symbols !== false) text = autoSymbols(text);
   const h = formatRulesBase(text, opts);
   if (!window.BHMD || !/\{(?:die:|sym:)?[a-z]+\}/.test(h)) return h;
   return h.replace(/\{die:([a-z]+)\}/g, (m, k) => BHMD.die(k) || m)
     .replace(/\{sym:([a-z]+)\}/g, (m, k) => BHMD.sym(k) || m)
-    .replace(/\{(ability|proficiency|boost|difficulty|challenge|setback|darkness)\}/g, (m, k) => BHMD.die(k) + " " + k.charAt(0).toUpperCase() + k.slice(1));
+    .replace(/\{(ability|proficiency|boost|difficulty|challenge|setback|darkness)\}/g, (m, k) => BHMD.die(k) + " " + k.charAt(0).toUpperCase() + k.slice(1))
+    .replace(/\{(success|failure|advantage|threat|triumph|despair)\}/g, (m, k) => (BHMD.sym(k) || "") + " " + k.charAt(0).toUpperCase() + k.slice(1));
 }
 function formatRulesBase(text, opts = {}) {
   if (text == null || text === "") return "";
@@ -3721,8 +3754,8 @@ function endSessionDialog() {
   openDialog("End the Session", `<div class="eos">
     <h4>Together: each "Yes" marks 1 Experience</h4>${xpQ.map((q, i) => ck("xp", i, q)).join("")}
     <h4>Your Group: each "Yes" ticks 1 Progress</h4><p class="hint">This is the GM's job: they mark Group Progress for the whole group.</p><ul class="eos-gm">${grpQ.map(q => `<li>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ul>
-    <h4>On your own: if any is "Yes", clear 1 Condition or regain 2 HP</h4>${ownQ.map((q, i) => ck("own", i, q)).join("")}
-    <div class="row" style="gap:6px;margin:4px 0 0 24px"><span class="hint keep">If yes:</span><select class="write" id="eosOwn" aria-label="Clear a Condition or regain HP"><option value="hp">Regain 2 HP</option>${Object.keys(e2().conds || {}).filter(c => e2().conds[c]).map(c => `<option value="c:${escapeHtml(c)}">Clear ${escapeHtml(c)}</option>`).join("")}</select></div>
+    <h4>On your own: if any is "Yes", clear 1 Condition (Angry, Exhausted, Ashamed, Afraid or Torn) or regain 2 HP</h4>${ownQ.map((q, i) => ck("own", i, q)).join("")}
+    <div class="row" style="gap:6px;margin:4px 0 0 24px"><span class="hint keep">If yes:</span><select class="write" id="eosOwn" aria-label="Clear a Condition or regain HP"><option value="hp">Regain 2 HP</option>${Object.keys(e2().conds || {}).filter(c => e2().conds[c] && E2_CLEARABLE.includes(c)).map(c => `<option value="c:${escapeHtml(c)}">Clear ${escapeHtml(c)}</option>`).join("")}</select></div>
     <p class="hint">Applying also clears every once-per-Scene, Camp and Session box.</p>
     <div class="toolbar"><button class="btn" data-action="eos-apply">End the Session</button><button class="btn outline" data-action="dialog-close">Cancel</button></div></div>`, null, { wide: true });
 }
@@ -6269,7 +6302,7 @@ function drawBondCard(b, bi) {
       <label class="row"><span class="label">${withTip("Bond name", R.bondRules?.mix || "")}</span>${textBox(`bonds.${bi}.name`, `style="flex:1" placeholder="${escapeHtml(autoName || "Name your Bond")}"`)}</label>
       ${mix ? `<div class="row" style="gap:6px"><span class="hint">Name for ${res.length} types:</span><button class="chip strong name-pick" data-action="bond-name" data-bi="${bi}" data-v="${escapeHtml(mix.name)}" title="Use this name">${escapeHtml(mix.name)}</button></div>`
         + (mix.others.length ? `<details class="mix-more"><summary class="hint">Other names from these types</summary><div class="row" style="gap:6px">${mix.others.map(o => `<button class="chip name-pick" data-action="bond-name" data-bi="${bi}" data-v="${escapeHtml(o.name)}" title="From ${escapeHtml(o.pair)}">${escapeHtml(o.name)} <small>(${escapeHtml(o.pair)})</small></button>`).join("")}</div></details>` : "")
-        : (res.length === 1 ? `<div class="row" style="gap:6px"><span class="hint">A Bond with one type:</span><button class="chip strong name-pick" data-action="bond-name" data-bi="${bi}" data-v="Comrades in Arms">Comrades in Arms</button><span class="hint">Add a second type to get a mixed name.</span></div>` : "")}
+        : (res.length === 1 ? `<div class="row" style="gap:6px"><span class="hint">A Bond with one type:</span><button class="chip strong name-pick" data-action="bond-name" data-bi="${bi}" data-v="${escapeHtml(res[0].bond.name)}">${escapeHtml(res[0].bond.name)}</button><span class="hint">Add a second type to get a mixed name.</span></div>` : "")}
     </div>` : "";
 
   return `<div class="entry bondmate" style="--bc:${b.color || CAT_HUES[bi % CAT_HUES.length]}">
@@ -6530,7 +6563,11 @@ const SHEET_SECTIONS = {
     const body = tiers.map(tier => {
       const open = lv >= tier.from;
       const head = tier.from === 1 ? "" : `<div class="move-heading">From Level ${tier.from}${open ? "" : " · locked"}</div>`;
-      const opts = tier.opts.map((opt, oi) => {
+      // Ticks are saved by each option's place in the list, so the order on screen is changed here instead:
+      // "Change your Class" always comes last.
+      const order = tier.opts.map((o, oi) => oi).sort((x, y) => (/Change your Class/i.test(tier.opts[x][0]) ? 1 : 0) - (/Change your Class/i.test(tier.opts[y][0]) ? 1 : 0));
+      const opts = order.map(oi => {
+        const opt = tier.opts[oi];
         const [text, boxes] = opt;
         const key = `${tier.from}-${oi}`;
         if (boxes === 0) {
@@ -6546,7 +6583,7 @@ const SHEET_SECTIONS = {
         const state = ticked >= boxes ? "done" : ticked ? "part" : "";
         // Many boxes: the words go first and the boxes fill the line under them, so no empty corner is left.
         // Many boxes: two even rows of boxes, with the words to their right, centred between the rows.
-        if (boxes > 3) return `<div class="adv-opt many ${state}">`
+        if (boxes > 5) return `<div class="adv-opt many ${state}">`
           + `<div class="advb-ticks grid" style="--cols:${Math.min(5, Math.ceil(boxes / 2))}">${ticks}</div>`
           + `<span class="adv-text">${escapeHtml(text.trim())}</span>`
           + (ticked ? `<span class="adv-count">${state === "done" ? "✓ taken" : ticked + " / " + boxes}</span>` : "")
@@ -6997,8 +7034,8 @@ const e2fmt = t => formatRules(String(t || "").replace(/(^|[\s(\/,+−-])(\+?)(B
   .replace(/\u0001([pq])([a-f])\u0002/g, (m, pl, n) => { const st = E2_TOK["abcdef".indexOf(n)]; return `<span class="statw st-${st} tip" data-tip="${escapeHtml(`**${E2_FROM_SHORT[st]}.** ` + ((E2R().stats || []).find(x => x.name === E2_FROM_SHORT[st])?.use || ""))}">${pl === "p" ? "+" : ""}${st}</span>`; });
 /** Second-edition Stats written short (+BRA, AGI…) get their colour and a hover tip, as Stats do everywhere on the site. */
 const e2StatWords = h => h.replace(/(^|[\s(\/,>+−-])(\+?)(BRA|AGI|INT|CUN|WIL|PRE)\b(?![^<]*>)/g, (m, pre, plus, st) => `${pre}<span class="statw st-${st} tip" data-tip="${escapeHtml(`**${E2_FROM_SHORT[st]}.** ` + ((E2R().stats || []).find(x => x.name === E2_FROM_SHORT[st])?.use || ""))}">${plus}${st}</span>`);
-const e2md = t => e2StatWords(window.BHMD ? BHMD.render(String(t || ""), { symbols: true }) : formatRules(t));
-const e2inline = t => e2StatWords(window.BHMD ? BHMD.inline(escapeHtml(String(t || ""))) : escapeHtml(String(t || "")));
+const e2md = t => e2StatWords(window.BHMD ? BHMD.render(autoSymbols(String(t || "")), { symbols: true }) : formatRules(t));
+const e2inline = t => e2StatWords(window.BHMD ? BHMD.inline(escapeHtml(autoSymbols(String(t || "")))) : escapeHtml(String(t || "")));
 function e2Rand(n) { const a = new Uint32Array(1), lim = Math.floor(0x100000000 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; }
 const e2RollDie = k => { const f = e2Rand(E2_FACES[k].length); return { kind: k, face: f + 1, syms: E2_FACES[k][f] }; };
 function e2RollPool(pool) {
@@ -7271,7 +7308,7 @@ function e2StatsSection() {
   const sb = e2StatBuilder();
   return section("stats", label("secStats", "Stats"),
     `${sb}<table class="table e2-stats"><tbody>${rows}</tbody></table>
-    ${sb ? "" : `<div class="row">${withTip(label("keyStat", "Key Stat"), "Your class's Key Stat starts at 3. Put 2, 2, 2, 1 and 1 in the other five. No Stat starts above 3, and the most any Stat can reach is 5.", "label")}${dropdown("e2.key", E2_STATS, "Pick one")}<button class="btn small outline" data-action="e2-sb-open">Stat builder</button></div>`}
+    ${sb ? "" : `<div class="row">${withTip(label("keyStat", "Key Stat"), "Pick any Stat as your Key Stat: every core Move of your class rolls it. It starts at 3. Put 2, 2, 2, 1 and 1 in the other five. No Stat starts above 3, and the most any Stat can reach is 5.", "label")}${dropdown("e2.key", E2_STATS, "Pick one")}<button class="btn small outline" data-action="e2-sb-open">Stat builder</button></div>`}
     <div class="hint">Each point is one ${e2Die("ability")} Ability die. The dice beside a Stat are what you roll before training and the Difficulty, with your Debilities and Conditions in.</div>`);
 }
 
@@ -7523,10 +7560,15 @@ function drawJumpRow() {
   row.hidden = !show;
   if (!show) { row.innerHTML = ""; return; }
   const list = sheetDividers();
-  row.innerHTML = `<span class="jr-label">Jump to</span><button class="jr-top" data-action="div-top" title="Back to the top of the sheet">▲ Top</button>`
-    + list.map(d => { const lk = divLook(d); return `<button class="jr-chip" data-action="div-jump" data-id="${escapeHtml(d.id)}" style="--dc:${escapeHtml(lk.color || "var(--class)")}" title="${escapeHtml(d.desc || "")}"><span class="jr-ico">${escapeHtml(lk.icon)}</span>${escapeHtml(d.name || "Unnamed")}</button>`; }).join("")
-    + `<button class="jr-add" data-action="div-add" title="Add a divider: a named part of your sheet">＋ Divider</button>`;
+  const open = row.classList.contains("open");
+  row.innerHTML = `<button class="jr-toggle" data-action="jr-toggle" aria-expanded="${open}" data-tip="**Jump to** a part of your sheet">☰<span class="jr-tl"> Jump to</span></button><div class="jr-list"><span class="jr-label">Jump to</span><button class="jr-top" data-action="div-top" data-tip="Back to the top of the sheet">▲ Top</button>`
+    + list.map(d => { const lk = divLook(d); return `<button class="jr-chip" data-action="div-jump" data-id="${escapeHtml(d.id)}" style="--dc:${escapeHtml(lk.color || "var(--class)")}" data-tip="${escapeHtml(`**${d.name || "Unnamed"}**${d.desc ? "\n" + d.desc : ""}`)}"><span class="jr-ico">${escapeHtml(lk.icon)}</span><span class="jr-name">${escapeHtml(d.name || "Unnamed")}</span></button>`; }).join("")
+    + `<button class="jr-add" data-action="div-add" data-tip="Add a divider: a named part of your sheet">＋ Divider</button></div>`;
+  jrPlace();
 }
+/** The Jump to rail sits just under the top bar, in the empty space left of the sheet. */
+function jrPlace() { const row = $("#jumpRow"), h = $(".topbar"); if (row && h) row.style.top = Math.round(h.getBoundingClientRect().bottom + 10) + "px"; }
+addEventListener("resize", () => jrPlace());
 function dividerJumpBar() { return ""; }
 
 /** A Struggle's Moves and the Bond Moves you've taken, right on the sheet, so they aren't forgotten. */
@@ -9103,10 +9145,14 @@ function drawRulesTab() {
       name: x.name, search: `${x.name} ${x.desc || ""}`,
       html: card("rs-" + i, escapeHtml(x.name),
         (x.desc ? `<i class="hint">${escapeHtml(x.desc)}</i>` : "")
-        + (x.track ? `<div class="hint"><b>${escapeHtml(x.track.label)}</b>${x.track.boxes ? ` · ${x.track.boxes} boxes` : ` · ${x.track.min} to ${x.track.max}`}</div>` : "")
+        // What it looks like on the sheet: its tracker, checkboxes and Benefit / Drawback chips (fill them in on Bonds & Struggles).
+        + (x.track ? `<div class="row"><span class="label">${escapeHtml(x.track.label)}</span>${x.track.boxes ? `<div class="pips">${Array.from({ length: x.track.boxes }, () => `<button class="pip" disabled aria-pressed="false" tabindex="-1"></button>`).join("")}</div>` : `<select class="write" disabled aria-label="${escapeHtml(x.track.label)}"><option>${x.track.min}</option></select><span class="hint">${x.track.min} to ${x.track.max}</span>`}</div>` : "")
         + `<div class="sub-name">Questions</div>${ruleText(`ref.struggles.${i}.questions`)}`
         + x.moves.map((m, mi) =>
-            `<div class="sub-move"><span></span><div class="stack"><span class="sub-name">${escapeHtml(m.name)} (${m.kind === "-" ? "−" : m.kind})</span>${ruleText(`ref.struggles.${i}.moves.${mi}.text`)}</div></div>`).join("")
+            `<div class="sub-move"><span></span><div class="stack"><div class="row"><span class="sub-name">${escapeHtml(m.name)}</span>${m.kind === "+" ? '<span class="chip strong">Benefit (+)</span>' : m.kind === "-" ? '<span class="chip">Drawback (−)</span>' : '<span class="chip">Benefit &amp; Drawback (+/−)</span>'}</div>${ruleText(`ref.struggles.${i}.moves.${mi}.text`)}`
+            + (m.name === "Old Life" && (x.checks || []).length ? `<div class="row" style="flex-wrap:wrap;gap:6px 14px">${x.checks.map(c => `<label class="row" style="gap:4px"><input type="checkbox" disabled><span>${escapeHtml(c)}</span></label>`).join("")}</div>` : "")
+            + `</div></div>`).join("")
+        + `<div class="hint">Take it and fill it in on the Bonds &amp; Struggles tab.</div>`
         + (x.note ? ruleText(`ref.struggles.${i}.note`) : "")),
     })));
   } else if (rulesTab === "talents") {
@@ -11260,9 +11306,10 @@ document.addEventListener("click", e => {
       s.custom.layout.hidden[el.dataset.id] = 1;
       changed(true);
       break;
-    case "div-top": scrollTo({ top: 0, behavior: "smooth" }); return;
+    case "jr-toggle": { const row = $("#jumpRow"); const o = !row.classList.contains("open"); row.classList.toggle("open", o); el.setAttribute("aria-expanded", o); return; }
+    case "div-top": scrollTo({ top: 0, behavior: "smooth" }); $("#jumpRow")?.classList.remove("open"); return;
     case "div-jump": {
-      const d = document.getElementById("sd-" + el.dataset.id);
+      const d = document.getElementById("sd-" + el.dataset.id); $("#jumpRow")?.classList.remove("open");
       if (d) { d.scrollIntoView({ behavior: "smooth", block: "start" }); d.animate([{ boxShadow: "0 0 0 3px var(--accent)" }, { boxShadow: "0 0 0 0 transparent" }], { duration: 1200 }); }
       return;
     }

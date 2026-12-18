@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797579778669,
-  "version": "v2.24",
-  "vname": "Spare Parts"
+  "stamp": 1797590546721,
+  "version": "v2.25",
+  "vname": "Clean Slate"
  },
  "ref": {
   "notes": {
@@ -16364,10 +16364,7 @@ window.BH_RULES = {
    {
     "name": "Troublemakers",
     "desc": "You two are a terrible influence on each other, and proud of it",
-    "fields": [
-     "Identity",
-     "Name"
-    ],
+    "fields": [],
     "moves": [
      {
       "name": "Pull a Prank",
@@ -22402,7 +22399,7 @@ window.BH_RULES = {
       "level": 3,
       "text": "Once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene."
      },
-     "page": "*An expert in arms. Sharpen your weapons with precision.*\n\n- **Key Stat:** Brawn.\n- **Suggested Stats:** Brawn 3, Agility 2, Willpower 2, Cunning 2, Intellect 1, Presence 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Swordplay, Axes and Hammers, Spears, Archery, Brawling, Shields, Soldiering, Tactics, Intimidation.\n- **Suggested Traits:** Stubborn, Loyal, Hot-headed, Grim, Proud, Steady.\n- **HP:** 10, the Warrior's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse. A light weapon is ᴅᴍɢ 1, most are ᴅᴍɢ 2 and a heavy one is ᴅᴍɢ 3, every Crit rating is 3, and your armor works by its tags.\n\n### Core Move: Fighting Styles\n\n**Styles:** learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both. That's the whole core Move: no ranks to track, no tables of tags.\n\n| Style | Learned | Mastered |\n| --- | --- | --- |\n| **Archer** | Your ranged attacks add 1 {boost} die. | Spend 2 Advantage on a ranged hit to hit a second target within #Step of the first. |\n| **Brawler** | Your unarmed strikes deal ᴅᴍɢ 1, and 2 Advantage knocks the target Prone. | Your unarmed strikes deal ᴅᴍɢ 2. |\n| **Dualwielder** | With a weapon in each hand, upgrade 1 die on your melee attacks. | Spend 2 Advantage on a hit to strike a second foe within #Touch. |\n| **Duelist** | With a one-handed weapon and your other hand empty, a foe only hits you back on *Trade Blows* when 2 Threat show, not 1. | Once per fight, when a warned melee attack would land on you, it misses and you make a free attack back. |\n| **Heavyhitter** | Ignore #Clumsy. With a #Two-Handed weapon, spend 2 Advantage on a hit to deal +1 ᴅᴍɢ. | That costs only 1 Advantage. |\n| **Thrower** | Any weapon you hold can be thrown up to #Room, and it comes back to your hand at the end of your turn. | Throw two weapons as one Action: one roll, and each deals its ᴅᴍɢ. |\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Weapon Mastery** | When you make a battle Move with a weapon you're trained in (one of your training words fits it), you can roll your Key Stat instead of the Stat the Move lists. |\n| **Armor Drill** | Once per fight, stop 1 ᴅᴍɢ with your armor without spending a Use. |\n| **Shield Bash** | With a shield, spend 2 Advantage on a melee hit to knock the foe Prone. |\n| **Battle Cry** | Once per fight, as a Maneuver, give every #Companion within #Room 1 {boost} die on their next attack. |\n| **Read the Fight** | At the start of a fight, ask the Oracle which foe is most dangerous. Your first attack on it adds 1 {boost} die. |\n| **Hard to Kill** | The first time each fight you'd take a Wound from a threshold, you don't. |\n| **Weapon Care** | When you Make Camp, restore 1 Use to a weapon or armor. |\n| **Quick Feet** | When you leave melee, the foe's warned attack doesn't follow you. |\n| **Stand Firm** | You can't be knocked Prone while you're on your feet and holding a weapon. |\n\n### Level 3: No Mercy\n\n**No Mercy:** once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Iron Wall** | Your Take Cover Maneuver also covers a #Companion within #Touch. |\n| **Cleave** | When a hit drops a foe, make a free attack on another foe within #Touch. |\n| **Single Combat** | Against a single foe, add 1 {boost} die to your attacks. |\n| **Grit Teeth** | Once per fight, regain 3 HP as a Maneuver. |\n| **Bodyguard** | When you Protect Another, every attack you take for them deals 1 less ᴅᴍɢ. |\n| **Weapon Focus** | Choose a weapon group. Your Attacks with it upgrade 1 extra die. |\n\n### Level 10: Capstone (choose 1)\n\n- **Unbroken:** the first time you'd Face Death each fight, you drop to 1 HP instead.\n- **Warlord:** each round, give every #Companion 1 {boost} die.\n\n### The Warrior from 1 to 10\n\n| Level | The Warrior gains |\n| --- | --- |\n| 1 | Fighting Styles (1 Style) |\n| 2 | A Feat |\n| 3 | No Mercy · learn or Master a Style |\n| 4 | A Feat |\n| 5 | Learn or Master a Style |\n| 6 | A Feat |\n| 7 | A Class Feature · learn or Master a Style |\n| 8 | A Feat |\n| 9 | Learn or Master a Style |\n| 10 | Learn or Master a Style · Unbroken or Warlord |\n| 11 and up | Nothing new from the class: 1 Advancement |\n"
+     "page": "*An expert in arms. Sharpen your weapons with precision.*\n\n- **Key Stat:** your choice; you pick it in the Stat builder, and every core Move of yours rolls it. Most Warriors pick Brawn.\n- **Suggested Stats:** Brawn 3, Agility 2, Willpower 2, Cunning 2, Intellect 1, Presence 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Swordplay, Axes and Hammers, Spears, Archery, Brawling, Shields, Soldiering, Tactics, Intimidation.\n- **Suggested Traits:** Stubborn, Loyal, Hot-headed, Grim, Proud, Steady.\n- **HP:** 10, the Warrior's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse. A light weapon is ᴅᴍɢ 1, most are ᴅᴍɢ 2 and a heavy one is ᴅᴍɢ 3, every Crit rating is 3, and your armor works by its tags.\n\n### Core Move: Fighting Styles\n\n**Styles:** learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both. That's the whole core Move: no ranks to track, no tables of tags.\n\n| Style | Learned | Mastered |\n| --- | --- | --- |\n| **Archer** | Your ranged attacks add 1 {boost} die. | Spend 2 Advantage on a ranged hit to hit a second target within #Step of the first. |\n| **Brawler** | Your unarmed strikes deal ᴅᴍɢ 1, and 2 Advantage knocks the target Prone. | Your unarmed strikes deal ᴅᴍɢ 2. |\n| **Dualwielder** | With a weapon in each hand, upgrade 1 die on your melee attacks. | Spend 2 Advantage on a hit to strike a second foe within #Touch. |\n| **Duelist** | With a one-handed weapon and your other hand empty, a foe only hits you back on *Trade Blows* when 2 Threat show, not 1. | Once per fight, when a warned melee attack would land on you, it misses and you make a free attack back. |\n| **Heavyhitter** | Ignore #Clumsy. With a #Two-Handed weapon, spend 2 Advantage on a hit to deal +1 ᴅᴍɢ. | That costs only 1 Advantage. |\n| **Thrower** | Any weapon you hold can be thrown up to #Room, and it comes back to your hand at the end of your turn. | Throw two weapons as one Action: one roll, and each deals its ᴅᴍɢ. |\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Weapon Mastery** | When you make a battle Move with a weapon you're trained in (one of your training words fits it), you can roll your Key Stat instead of the Stat the Move lists. |\n| **Armor Drill** | Once per fight, stop 1 ᴅᴍɢ with your armor without spending a Use. |\n| **Shield Bash** | With a shield, spend 2 Advantage on a melee hit to knock the foe Prone. |\n| **Battle Cry** | Once per fight, as a Maneuver, give every #Companion within #Room 1 {boost} die on their next attack. |\n| **Read the Fight** | At the start of a fight, ask the Oracle which foe is most dangerous. Your first attack on it adds 1 {boost} die. |\n| **Hard to Kill** | The first time each fight you'd take a Wound from a threshold, you don't. |\n| **Weapon Care** | When you Make Camp, restore 1 Use to a weapon or armor. |\n| **Quick Feet** | When you leave melee, the foe's warned attack doesn't follow you. |\n| **Stand Firm** | You can't be knocked Prone while you're on your feet and holding a weapon. |\n\n### Level 3: No Mercy\n\n**No Mercy:** once per Scene, upgrade 2 dice in an Attack's pool. If that hit drops the foe, you can use No Mercy again this Scene.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Iron Wall** | Your Take Cover Maneuver also covers a #Companion within #Touch. |\n| **Cleave** | When a hit drops a foe, make a free attack on another foe within #Touch. |\n| **Single Combat** | Against a single foe, add 1 {boost} die to your attacks. |\n| **Grit Teeth** | Once per fight, regain 3 HP as a Maneuver. |\n| **Bodyguard** | When you Protect Another, every attack you take for them deals 1 less ᴅᴍɢ. |\n| **Weapon Focus** | Choose a weapon group. Your Attacks with it upgrade 1 extra die. |\n\n### Level 10: Capstone (choose 1)\n\n- **Unbroken:** the first time you'd Face Death each fight, you drop to 1 HP instead.\n- **Warlord:** each round, give every #Companion 1 {boost} die.\n\n### The Warrior from 1 to 10\n\n| Level | The Warrior gains |\n| --- | --- |\n| 1 | Fighting Styles (1 Style) |\n| 2 | A Feat |\n| 3 | No Mercy · learn or Master a Style |\n| 4 | A Feat |\n| 5 | Learn or Master a Style |\n| 6 | A Feat |\n| 7 | A Class Feature · learn or Master a Style |\n| 8 | A Feat |\n| 9 | Learn or Master a Style |\n| 10 | Learn or Master a Style · Unbroken or Warlord |\n| 11 and up | Nothing new from the class: 1 Advancement |\n"
     },
     "conduit": {
      "key": "Willpower",
@@ -22531,7 +22528,7 @@ window.BH_RULES = {
       ]
      },
      "keepStartingMove": true,
-     "page": "*Your magic comes from a Source, and you are a master at shaping it.*\n\n- **Key Stat:** Willpower. Living Power rolls your Key Stat. You're a Fullcaster: your Casting Limit is 2, plus any bonus you earn in play.\n- **Suggested Stats:** Willpower 3, Presence 2, Intellect 2, Agility 2, Brawn 1, Cunning 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Channeling, Spellshaping, Arcana, Dragon Lore (or your Source's lore), Sensing Magic, Rituals, Intimidation, Etiquette.\n- **Suggested Traits:** Proud, Restless, Curious, Reckless, Calm, Ambitious.\n- **HP:** 6, the Conduit's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse.\n\n### Core Move: Living Power\n\nYour magic comes from a **Source**, like a bloodline, an object, or a blessing. Wherever it came from, it lives in you now, and you've mastered it. When you invoke magic that fits your **Source** and follows your **Aspects**, you can *Cast a Spell* with your **Key Stat** and a casting training word. You're a **Fullcaster**: your **Casting Limit** is 2, raised only by a bonus you earn in play. Your body is your arcane focus: it can't be taken, removed, or dispelled without doing something to your body.\n\n- **Your Source:** where your magic came from: a bloodline, an object, a blessing or pact, a place or event.\n- **Aspects:** name 3 things your magic does, like fire, wings and terror for dragon blood. Any ability that fits an Aspect is something you can do with your power.\n- **How it shows:** how others can tell you're using it.\n- **Your Price:** when you *Cast a Spell* and get a Success with Threat left, your Price is one of the options you can choose. Pick one; you may swap it when you *Make Camp*.\n\n| Price | What it does |\n| --- | --- |\n| **Recoil** | The power tears through you on its way out: lose 1 HP. |\n| **Spent** | Your next *Cast a Spell* before the Scene ends adds 1 {setback} die. |\n| **Temptation** | The Oracle names something selfish your power wants. Do it before the Scene ends and clear 1 Condition, or refuse and take Torn. |\n| **Laid Bare** | Your magic gives away a secret about you or your Source. The Oracle says who learns it. |\n| **Untamed** | The magic also hits something you didn't aim at. The Oracle says what. |\n| **Numbed** | One of your senses goes dead until the Scene ends. The Oracle picks which. |\n| **Mutation** | Your Source marks your body until you *Make Camp*. The third time, the mark stays for good. |\n| **Flare-Up** | Until the Scene ends, your Spells deal +1 ᴅᴍɢ, but each also catches one extra target the Oracle picks. |\n| **Custom** | Write your own with the Oracle, costing about as much as these. |\n\n### Arcane Arts\n\n- **Minor Arts:** you know 2 at Level 1 and learn 2 more each Level. Apply up to 2 to a Spell of ᴍᴀɢ 1 or higher.\n- **Major Arts:** you learn one at Levels 5, 7, 9 and 10. A Major Art is both of your Arts on its Spell, and you take Conditions equal to half the Spell's ᴍᴀɢ (rounded down).\n\nEvery Art is listed on the Class Options tab, where you tick the ones you know.\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Source Sense** | You feel magic within #Room. Ask the Oracle what it is and where it came from. |\n| **Quickened** | Once per fight, *Cast a Spell* of ᴍᴀɢ 0 as a Maneuver instead of your Action. |\n| **Spell Shield** | Once per fight, as a Maneuver, ward a #Companion within #Room: the next hit on them this round deals 2 less ᴅᴍɢ. |\n| **Unbound Voice** | You can *Cast a Spell* while Pinned, gagged or bound. |\n| **Resonance** | When a #Companion within #Room casts a Spell, spend your Maneuver to give them 1 {boost} die. |\n| **Fourth Aspect** | Name a fourth Aspect for your Source. |\n| **Overchannel** | Once per fight, upgrade 1 die in your *Cast a Spell* pool. If that roll shows a {despair}, lose 2 HP as well. |\n| **Wellspring** | When you *Make Camp*, clear 1 more Condition than you would. |\n\n### Level 3: Raw Power\n\n**Raw Power:** once per Scene, a Spell you cast that deals ᴅᴍɢ deals +2 ᴅᴍɢ.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Deep Well** | Apply up to 3 Minor Arts to a Spell instead of 2. |\n| **Second Source** | Gain a second Source with 2 Aspects of its own, and a second Price. |\n| **Counterspell** | Once per Scene, when a #Being within #Field casts a Spell, *Cast a Spell* to unravel it, against Difficulty from its ᴍᴀɢ. It takes no Action. On a success, it does nothing. |\n| **Source Skin** | While you wear no armor, hits deal 1 less ᴅᴍɢ to you. |\n| **Borrowed Art** | Once per Scene, apply a Minor Art you don't know. |\n| **Kin to the Source** | Pick one kind of harm that fits your Source, like fire, cold or poison. It deals you no ᴅᴍɢ and can't make you Suffering. |\n\n### Level 10: Capstone (choose 1)\n\n- **Avatar:** Once per Session, become your Source until the Scene ends: your Casting Limit goes up by 1, and every *Cast a Spell* adds 1 {boost} die.\n- **Limitless:** Once per Session, *Cast a Spell* whose ᴍᴀɢ is above your Casting Limit as if it were equal to it.\n\n### The Conduit from 1 to 10\n\n| Level | The Conduit gains |\n| --- | --- |\n| 1 | Living Power (Source, Aspects, Price) · 2 Minor Arts |\n| 2 | A Feat · 2 Minor Arts |\n| 3 | Raw Power · 2 Minor Arts |\n| 4 | A Feat · 2 Minor Arts |\n| 5 | A Major Art · 2 Minor Arts |\n| 6 | A Feat · 2 Minor Arts |\n| 7 | A Class Feature · a Major Art · 2 Minor Arts |\n| 8 | A Feat · 2 Minor Arts |\n| 9 | A Major Art · 2 Minor Arts |\n| 10 | A Major Art · 2 Minor Arts · Avatar or Limitless |\n| 11 and up | Nothing new from the class: 1 Advancement |\n"
+     "page": "*Your magic comes from a Source, and you are a master at shaping it.*\n\n- **Key Stat:** your choice; you pick it in the Stat builder, and every core Move of yours rolls it. Most Conduits pick Willpower. Living Power rolls your Key Stat. You're a Fullcaster: your Casting Limit is 2, plus any bonus you earn in play.\n- **Suggested Stats:** Willpower 3, Presence 2, Intellect 2, Agility 2, Brawn 1, Cunning 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Channeling, Spellshaping, Arcana, Dragon Lore (or your Source's lore), Sensing Magic, Rituals, Intimidation, Etiquette.\n- **Suggested Traits:** Proud, Restless, Curious, Reckless, Calm, Ambitious.\n- **HP:** 6, the Conduit's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse.\n\n### Core Move: Living Power\n\nYour magic comes from a **Source**, like a bloodline, an object, or a blessing. Wherever it came from, it lives in you now, and you've mastered it. When you invoke magic that fits your **Source** and follows your **Aspects**, you can *Cast a Spell* with your **Key Stat** and a casting training word. You're a **Fullcaster**: your **Casting Limit** is 2, raised only by a bonus you earn in play. Your body is your arcane focus: it can't be taken, removed, or dispelled without doing something to your body.\n\n- **Your Source:** where your magic came from: a bloodline, an object, a blessing or pact, a place or event.\n- **Aspects:** name 3 things your magic does, like fire, wings and terror for dragon blood. Any ability that fits an Aspect is something you can do with your power.\n- **How it shows:** how others can tell you're using it.\n- **Your Price:** when you *Cast a Spell* and get a Success with Threat left, your Price is one of the options you can choose. Pick one; you may swap it when you *Make Camp*.\n\n| Price | What it does |\n| --- | --- |\n| **Recoil** | The power tears through you on its way out: lose 1 HP. |\n| **Spent** | Your next *Cast a Spell* before the Scene ends adds 1 {setback} die. |\n| **Temptation** | The Oracle names something selfish your power wants. Do it before the Scene ends and clear 1 Condition, or refuse and take Torn. |\n| **Laid Bare** | Your magic gives away a secret about you or your Source. The Oracle says who learns it. |\n| **Untamed** | The magic also hits something you didn't aim at. The Oracle says what. |\n| **Numbed** | One of your senses goes dead until the Scene ends. The Oracle picks which. |\n| **Mutation** | Your Source marks your body until you *Make Camp*. The third time, the mark stays for good. |\n| **Flare-Up** | Until the Scene ends, your Spells deal +1 ᴅᴍɢ, but each also catches one extra target the Oracle picks. |\n| **Custom** | Write your own with the Oracle, costing about as much as these. |\n\n### Arcane Arts\n\n- **Minor Arts:** you know 2 at Level 1 and learn 2 more each Level. Apply up to 2 to a Spell of ᴍᴀɢ 1 or higher.\n- **Major Arts:** you learn one at Levels 5, 7, 9 and 10. A Major Art is both of your Arts on its Spell, and you take Conditions equal to half the Spell's ᴍᴀɢ (rounded down).\n\nEvery Art is listed on the Class Options tab, where you tick the ones you know.\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Source Sense** | You feel magic within #Room. Ask the Oracle what it is and where it came from. |\n| **Quickened** | Once per fight, *Cast a Spell* of ᴍᴀɢ 0 as a Maneuver instead of your Action. |\n| **Spell Shield** | Once per fight, as a Maneuver, ward a #Companion within #Room: the next hit on them this round deals 2 less ᴅᴍɢ. |\n| **Unbound Voice** | You can *Cast a Spell* while Pinned, gagged or bound. |\n| **Resonance** | When a #Companion within #Room casts a Spell, spend your Maneuver to give them 1 {boost} die. |\n| **Fourth Aspect** | Name a fourth Aspect for your Source. |\n| **Overchannel** | Once per fight, upgrade 1 die in your *Cast a Spell* pool. If that roll shows a {despair}, lose 2 HP as well. |\n| **Wellspring** | When you *Make Camp*, clear 1 more Condition than you would. |\n\n### Level 3: Raw Power\n\n**Raw Power:** once per Scene, a Spell you cast that deals ᴅᴍɢ deals +2 ᴅᴍɢ.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Deep Well** | Apply up to 3 Minor Arts to a Spell instead of 2. |\n| **Second Source** | Gain a second Source with 2 Aspects of its own, and a second Price. |\n| **Counterspell** | Once per Scene, when a #Being within #Field casts a Spell, *Cast a Spell* to unravel it, against Difficulty from its ᴍᴀɢ. It takes no Action. On a success, it does nothing. |\n| **Source Skin** | While you wear no armor, hits deal 1 less ᴅᴍɢ to you. |\n| **Borrowed Art** | Once per Scene, apply a Minor Art you don't know. |\n| **Kin to the Source** | Pick one kind of harm that fits your Source, like fire, cold or poison. It deals you no ᴅᴍɢ and can't make you Suffering. |\n\n### Level 10: Capstone (choose 1)\n\n- **Avatar:** Once per Session, become your Source until the Scene ends: your Casting Limit goes up by 1, and every *Cast a Spell* adds 1 {boost} die.\n- **Limitless:** Once per Session, *Cast a Spell* whose ᴍᴀɢ is above your Casting Limit as if it were equal to it.\n\n### The Conduit from 1 to 10\n\n| Level | The Conduit gains |\n| --- | --- |\n| 1 | Living Power (Source, Aspects, Price) · 2 Minor Arts |\n| 2 | A Feat · 2 Minor Arts |\n| 3 | Raw Power · 2 Minor Arts |\n| 4 | A Feat · 2 Minor Arts |\n| 5 | A Major Art · 2 Minor Arts |\n| 6 | A Feat · 2 Minor Arts |\n| 7 | A Class Feature · a Major Art · 2 Minor Arts |\n| 8 | A Feat · 2 Minor Arts |\n| 9 | A Major Art · 2 Minor Arts |\n| 10 | A Major Art · 2 Minor Arts · Avatar or Limitless |\n| 11 and up | Nothing new from the class: 1 Advancement |\n"
     },
     "savant": {
      "key": "Cunning",
@@ -22647,7 +22644,7 @@ window.BH_RULES = {
       "text": "Once per Scene, when a Cunning Skill applies, upgrade 1 more die."
      },
      "keepStartingMove": true,
-     "page": "*A specialist for every job. Whatever the problem, the Savant knows a trick for it.*\n\n- **Key Stat:** Cunning.\n- **Suggested Stats:** Cunning 3, Agility 2, Intellect 2, Presence 2, Brawn 1, Willpower 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Lockpicking, Stealth, Investigation, Deception, Streetwise, Climbing, Traps, Forgery.\n- **Suggested Traits:** Curious, Careful, Restless, Sly, Patient, Nosy.\n- **HP:** 8, the Savant's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse.\n\n### Core Move: Tricks of the Trade\n\nYour **Cunning Skills** are short phrases for what you're especially good at, like \"find or disable traps\" or \"read people and social dynamics\". A Skill applies when it clearly helps you *Break Away*, *Face the Odds*, *Pull Strings*, *Recall Lore*, *Sense Motive*, *Sneak Past* or *Unearth Secrets* (the Oracle has the final say).\n- **One Skill applies:** upgrade 1 die in your pool.\n- **Two apply:** upgrade 2 dice.\n\nYou start with **3** Cunning Skills and gain **2** more at Levels 3, 5, 7 and 9.\n\nSome Cunning Skills to start from: notice hidden details, find or disable traps, read people and social dynamics, blend in, create or exploit a distraction, gain access to secured places or objects. Write your own with the Oracle; the full list is on the Tricks of the Trade box.\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Tricks of the Trade (3 Cunning Skills) |\n| 2 | A Feat |\n| 3 | Called It · 2 Cunning Skills |\n| 4 | A Feat |\n| 5 | 2 Cunning Skills |\n| 6 | A Feat |\n| 7 | A Class Feature · 2 Cunning Skills |\n| 8 | A Feat |\n| 9 | 2 Cunning Skills |\n| 10 | Jack of All Trades or Master of One |\n\n**Called It** (Level 3): once per Scene, when a Cunning Skill applies, upgrade 1 more die.\n\n### Feats (Levels 2, 4, 6 and 8)\n\n| Feat | What it does |\n| --- | --- |\n| **Light Fingers** | As a Maneuver, lift, plant or swap a small item on someone who's looking elsewhere, with no roll. |\n| **Read the Room** | When you enter a Scene, ask the Oracle one: who's in charge here, who's afraid, or what's out of place? |\n| **Quick Exit** | Once per fight, *Break Away* as a Maneuver instead of your Action. |\n| **Tools of the Trade** | Your picks, kits and tools take no slots, and a normal search never finds them on you. |\n| **Exploit Weakness** | Your hits on a target that's Prone, Pinned or Afraid deal +1 ᴅᴍɢ. |\n| **Contacts Everywhere** | Once per Session, name someone you know in a place you've just reached. The Oracle says who they are and what they want. |\n| **New Tricks** | Gain 2 more Cunning Skills. |\n| **Steady Hands** | Exhausted and Encumbered don't add dice to a Move that a Cunning Skill applies to. |\n\n### Class Features (Level 7, choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Mastermind** | Once per Scene, lay out a plan to your #Companions. Each of them adds 1 {boost} die to their first Move that follows it. |\n| **Ghost** | While you're Hidden, your first hit in a fight deals +2 ᴅᴍɢ, and you stay Hidden. |\n| **Silver Tongue** | When a Cunning Skill applies to *Pull Strings* or *Sense Motive*, upgrade 1 more die. |\n| **Always a Way Out** | Once per Session, get out of any restraint, cell or locked room with no roll. Tell the Oracle how. |\n| **Borrowed Skill** | Once per Scene, use a #Companion's training word as if it were yours at rank 1. |\n| **Uncanny Dodge** | Once per fight, when a hit lands on you, take half its ᴅᴍɢ (round down). |\n\n### Capstones (Level 10, choose 1)\n\n| Capstone | What it does |\n| --- | --- |\n| **Jack of All Trades** | Once per Session, until the Scene ends, every Move you make counts as having one more Cunning Skill applied, even Moves your Skills don't normally help with. |\n| **Master of One** | Pick one Cunning Skill. Once per Scene, when it applies and you fail, it's a Success with Threat instead. |\n"
+     "page": "*A specialist for every job. Whatever the problem, the Savant knows a trick for it.*\n\n- **Key Stat:** your choice; you pick it in the Stat builder, and every core Move of yours rolls it. Most Savants pick Cunning.\n- **Suggested Stats:** Cunning 3, Agility 2, Intellect 2, Presence 2, Brawn 1, Willpower 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Lockpicking, Stealth, Investigation, Deception, Streetwise, Climbing, Traps, Forgery.\n- **Suggested Traits:** Curious, Careful, Restless, Sly, Patient, Nosy.\n- **HP:** 8, the Savant's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse.\n\n### Core Move: Tricks of the Trade\n\nYour **Cunning Skills** are short phrases for what you're especially good at, like \"find or disable traps\" or \"read people and social dynamics\". A Skill applies when it clearly helps you *Break Away*, *Face the Odds*, *Pull Strings*, *Recall Lore*, *Sense Motive*, *Sneak Past* or *Unearth Secrets* (the Oracle has the final say).\n- **One Skill applies:** upgrade 1 die in your pool.\n- **Two apply:** upgrade 2 dice.\n\nYou start with **3** Cunning Skills and gain **2** more at Levels 3, 5, 7 and 9.\n\nSome Cunning Skills to start from: notice hidden details, find or disable traps, read people and social dynamics, blend in, create or exploit a distraction, gain access to secured places or objects. Write your own with the Oracle; the full list is on the Tricks of the Trade box.\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Tricks of the Trade (3 Cunning Skills) |\n| 2 | A Feat |\n| 3 | Called It · 2 Cunning Skills |\n| 4 | A Feat |\n| 5 | 2 Cunning Skills |\n| 6 | A Feat |\n| 7 | A Class Feature · 2 Cunning Skills |\n| 8 | A Feat |\n| 9 | 2 Cunning Skills |\n| 10 | Jack of All Trades or Master of One |\n\n**Called It** (Level 3): once per Scene, when a Cunning Skill applies, upgrade 1 more die.\n\n### Feats (Levels 2, 4, 6 and 8)\n\n| Feat | What it does |\n| --- | --- |\n| **Light Fingers** | As a Maneuver, lift, plant or swap a small item on someone who's looking elsewhere, with no roll. |\n| **Read the Room** | When you enter a Scene, ask the Oracle one: who's in charge here, who's afraid, or what's out of place? |\n| **Quick Exit** | Once per fight, *Break Away* as a Maneuver instead of your Action. |\n| **Tools of the Trade** | Your picks, kits and tools take no slots, and a normal search never finds them on you. |\n| **Exploit Weakness** | Your hits on a target that's Prone, Pinned or Afraid deal +1 ᴅᴍɢ. |\n| **Contacts Everywhere** | Once per Session, name someone you know in a place you've just reached. The Oracle says who they are and what they want. |\n| **New Tricks** | Gain 2 more Cunning Skills. |\n| **Steady Hands** | Exhausted and Encumbered don't add dice to a Move that a Cunning Skill applies to. |\n\n### Class Features (Level 7, choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Mastermind** | Once per Scene, lay out a plan to your #Companions. Each of them adds 1 {boost} die to their first Move that follows it. |\n| **Ghost** | While you're Hidden, your first hit in a fight deals +2 ᴅᴍɢ, and you stay Hidden. |\n| **Silver Tongue** | When a Cunning Skill applies to *Pull Strings* or *Sense Motive*, upgrade 1 more die. |\n| **Always a Way Out** | Once per Session, get out of any restraint, cell or locked room with no roll. Tell the Oracle how. |\n| **Borrowed Skill** | Once per Scene, use a #Companion's training word as if it were yours at rank 1. |\n| **Uncanny Dodge** | Once per fight, when a hit lands on you, take half its ᴅᴍɢ (round down). |\n\n### Capstones (Level 10, choose 1)\n\n| Capstone | What it does |\n| --- | --- |\n| **Jack of All Trades** | Once per Session, until the Scene ends, every Move you make counts as having one more Cunning Skill applied, even Moves your Skills don't normally help with. |\n| **Master of One** | Pick one Cunning Skill. Once per Scene, when it applies and you fail, it's a Success with Threat instead. |\n"
     },
     "artist": {
      "key": "Presence",
@@ -22763,7 +22760,7 @@ window.BH_RULES = {
       "text": "Once per Session, *Perform Your Art* again right away for the same audience, and they can benefit a second time."
      },
      "keepStartingMove": true,
-     "page": "*An artist through and through, with ambitions far beyond merely pleasing an audience.*\n\n- **Key Stat:** Presence.\n- **Suggested Stats:** Presence 3, Agility 2, Cunning 2, Willpower 2, Brawn 1, Intellect 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Music, Painting, Poetry, Dance, Cooking, Acting, Etiquette, Persuasion.\n- **Suggested Traits:** Passionate, Vain, Dreamy, Charming, Moody, Bold.\n- **HP:** 8, the Artist's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse.\n\n### Core Move: Perform Your Art\n\n*You express yourself through your art and move those who witness it.*\nWhen you perform your art for an audience, roll your **Key Stat**, adding your **Artistic Skill** if it applies.\n- **Success:** choose **2** options (3 from Level 5, 4 from Level 9).\n- **Success with Threat:** choose your options, then 1 cost: the performance drains you (take Exhausted), someone in the audience takes it the wrong way (the Oracle says who), or choose 1 fewer option.\n- **Failure:** the performance falls flat. The Oracle makes a Move, and you mark 1 Experience.\n- **No repeats:** pick each option only once per performance. You can spend a choice to **Enhance** an option you already picked instead, as many times as you like.\n- **Once per Scene:** each #Being benefits from your art only once per Scene.\n\nYour **Artistic Skill** is the art you perform, like cooking, music, poetry, painting or dance. It counts as a Trait. The options (Affect, Connect, Craft, Soothe, Uplift, Enthrall and Crescendo) are on the Perform Your Art box.\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Perform Your Art (2 options) |\n| 2 | A Feat |\n| 3 | Showstopper |\n| 4 | A Feat |\n| 5 | Perform Your Art (3 options) |\n| 6 | A Feat |\n| 7 | A Class Feature |\n| 8 | A Feat |\n| 9 | Perform Your Art (4 options) |\n| 10 | Magnum Opus or Legend of the Stage |\n\n**Showstopper** (Level 3): once per Session, *Perform Your Art* again right away for the same audience, and they can benefit a second time.\n\n### Feats (Levels 2, 4, 6 and 8)\n\n| Feat | What it does |\n| --- | --- |\n| **Captive Audience** | While you perform, #Nonplayers in your audience won't start a fight unless they're attacked or ordered to. |\n| **Second Art** | Name a second Artistic Skill. It counts as a Trait, and you can *Perform Your Art* with it. |\n| **Patron** | Someone wealthy admires your work. Once per Session, ask them for a favour, Coin or a way in; the Oracle says what they want back. |\n| **Battle Hymn** | Once per fight, *Perform Your Art* as your Action. Only #Players within #Room can be your audience. |\n| **Critic's Eye** | When you study a work of art, craft or performance, ask the Oracle one: who made it, what they meant, or what it hides. |\n| **Practiced** | Your *Perform Your Art* rolls add 1 {boost} die when you perform somewhere you've performed before. |\n| **Muse** | Once per Session, name a #Companion as your muse. Until the Session ends, they add 1 {boost} die to their first Move in each Scene where you've performed. |\n| **Thick Skin** | Ashamed doesn't add dice to your *Perform Your Art*. |\n\n### Class Features (Level 7, choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Virtuoso** | Choose 1 more option on a Success. |\n| **Standing Ovation** | Your audience can include #Players within #Field, not only those watching up close. |\n| **Unforgettable** | A #Nonplayer who sees you perform remembers you kindly. Your *Pull Strings* against them adds 1 {boost} die until they have reason to change their mind. |\n| **Stagecraft** | After you perform, every #Player in your audience may take Hidden as you hold every eye in the room. |\n| **Masterwork** | Once per Session, make a work that lasts: a painting, a song, a dish. Anyone who sees, hears or tastes it gets the Affect option. |\n| **Encore** | Each #Being can benefit from your art twice per Scene, not once. |\n\n### Capstones (Level 10, choose 1)\n\n| Capstone | What it does |\n| --- | --- |\n| **Magnum Opus** | Once per Session, perform your greatest work: choose every option, and Enhance each one once. |\n| **Legend of the Stage** | Your name is known everywhere. In any town, you can find a stage, a meal and a bed for free, and once per Scene, a #Nonplayer who knows your work does you a small favour. |\n"
+     "page": "*An artist through and through, with ambitions far beyond merely pleasing an audience.*\n\n- **Key Stat:** your choice; you pick it in the Stat builder, and every core Move of yours rolls it. Most Artists pick Presence.\n- **Suggested Stats:** Presence 3, Agility 2, Cunning 2, Willpower 2, Brawn 1, Intellect 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Music, Painting, Poetry, Dance, Cooking, Acting, Etiquette, Persuasion.\n- **Suggested Traits:** Passionate, Vain, Dreamy, Charming, Moody, Bold.\n- **HP:** 8, the Artist's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse.\n\n### Core Move: Perform Your Art\n\n*You express yourself through your art and move those who witness it.*\nWhen you perform your art for an audience, roll your **Key Stat**, adding your **Artistic Skill** if it applies.\n- **Success:** choose **2** options (3 from Level 5, 4 from Level 9).\n- **Success with Threat:** choose your options, then 1 cost: the performance drains you (take Exhausted), someone in the audience takes it the wrong way (the Oracle says who), or choose 1 fewer option.\n- **Failure:** the performance falls flat. The Oracle makes a Move, and you mark 1 Experience.\n- **No repeats:** pick each option only once per performance. You can spend a choice to **Enhance** an option you already picked instead, as many times as you like.\n- **Once per Scene:** each #Being benefits from your art only once per Scene.\n\nYour **Artistic Skill** is the art you perform, like cooking, music, poetry, painting or dance. It counts as a Trait. The options (Affect, Connect, Craft, Soothe, Uplift, Enthrall and Crescendo) are on the Perform Your Art box.\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Perform Your Art (2 options) |\n| 2 | A Feat |\n| 3 | Showstopper |\n| 4 | A Feat |\n| 5 | Perform Your Art (3 options) |\n| 6 | A Feat |\n| 7 | A Class Feature |\n| 8 | A Feat |\n| 9 | Perform Your Art (4 options) |\n| 10 | Magnum Opus or Legend of the Stage |\n\n**Showstopper** (Level 3): once per Session, *Perform Your Art* again right away for the same audience, and they can benefit a second time.\n\n### Feats (Levels 2, 4, 6 and 8)\n\n| Feat | What it does |\n| --- | --- |\n| **Captive Audience** | While you perform, #Nonplayers in your audience won't start a fight unless they're attacked or ordered to. |\n| **Second Art** | Name a second Artistic Skill. It counts as a Trait, and you can *Perform Your Art* with it. |\n| **Patron** | Someone wealthy admires your work. Once per Session, ask them for a favour, Coin or a way in; the Oracle says what they want back. |\n| **Battle Hymn** | Once per fight, *Perform Your Art* as your Action. Only #Players within #Room can be your audience. |\n| **Critic's Eye** | When you study a work of art, craft or performance, ask the Oracle one: who made it, what they meant, or what it hides. |\n| **Practiced** | Your *Perform Your Art* rolls add 1 {boost} die when you perform somewhere you've performed before. |\n| **Muse** | Once per Session, name a #Companion as your muse. Until the Session ends, they add 1 {boost} die to their first Move in each Scene where you've performed. |\n| **Thick Skin** | Ashamed doesn't add dice to your *Perform Your Art*. |\n\n### Class Features (Level 7, choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Virtuoso** | Choose 1 more option on a Success. |\n| **Standing Ovation** | Your audience can include #Players within #Field, not only those watching up close. |\n| **Unforgettable** | A #Nonplayer who sees you perform remembers you kindly. Your *Pull Strings* against them adds 1 {boost} die until they have reason to change their mind. |\n| **Stagecraft** | After you perform, every #Player in your audience may take Hidden as you hold every eye in the room. |\n| **Masterwork** | Once per Session, make a work that lasts: a painting, a song, a dish. Anyone who sees, hears or tastes it gets the Affect option. |\n| **Encore** | Each #Being can benefit from your art twice per Scene, not once. |\n\n### Capstones (Level 10, choose 1)\n\n| Capstone | What it does |\n| --- | --- |\n| **Magnum Opus** | Once per Session, perform your greatest work: choose every option, and Enhance each one once. |\n| **Legend of the Stage** | Your name is known everywhere. In any town, you can find a stage, a meal and a bed for free, and once per Scene, a #Nonplayer who knows your work does you a small favour. |\n"
     },
     "weaver": {
      "key": "Intellect",
@@ -22883,7 +22880,7 @@ window.BH_RULES = {
       "text": "*Cast a Spell* with your Key Stat. You're a Fullcaster: Casting Limit 2, plus any bonus you earn."
      },
      "keepStartingMove": true,
-     "page": "*A lifetime of study & dedication in exchange for mastering reality.*\n\n- **Key Stat:** Intellect. You're a Fullcaster: your Casting Limit is 2, plus any bonus you earn in play.\n- **Suggested Stats:** Intellect 3, Willpower 2, Cunning 2, Presence 2, Agility 1, Brawn 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Arcana, Spellcraft, History, Rituals, Languages, Sensing Magic, Research, Alchemy.\n- **Suggested Traits:** Curious, Precise, Proud, Absent-minded, Patient, Bookish.\n- **HP:** 6, the Weaver's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier, your arcane focus and your Coin Purse.\n\n### Core Move: Schools of Magic\n\nYou've studied the eight **Schools** below. ***Prepare*** 2 of them at Level 1, and 1 more at Levels 3, 5, 7 and 9. Change them when you finish *Making Camp*. *Cast a Spell* with your **Key Stat** by combining a ***verb*** and a ***substance*** from your Prepared Schools (even mixing them), with your ***arcane focus*** in hand. You're a **Fullcaster**: your **Casting Limit** is 2, raised only by a bonus you earn in play. You also have a ***Focus Benefit*** (below) on every Spell you cast through your focus; change it when you *Make Camp*.\n\n| School | Substance and verbs |\n| --- | --- |\n| **Abjuration** | substance: *magic itself*; verbs: *temporarily disable*; *protect from* |\n| **Conjuration** | substance: *objects or outsiders*; verbs: *briefly create*; *momentarily summon* |\n| **Divination** | substance: *past, present & future visions*; verbs: *convey*; *discern* |\n| **Enchantment** | substance: *sapient beings*; verbs: *modify emotions*; *temporarily charm* |\n| **Evocation** | substance: *elemental energies*; verbs: *lesser sculpt*; *minor channel* |\n| **Illusion** | substance: *sight and/or sounds*; verbs: *cloak*; *disguise* |\n| **Necromancy** | substance: *unlife*; verbs: *briefly bestow*; *radiate* |\n| **Transmutation** | substance: *matter*; verbs: *momentarily alter*; *repair* |\n\n**Forgotten:** when you *Cast a Spell* this way and get a Success with Threat, one cost you can choose is to forget one of your Prepared Schools until you next *Make Camp*.\n\n**Focus Benefit** (pick 1, change it when you *Make Camp*):\n\n- **Amplified:** Spells you cast through it deal +1 ᴅᴍɢ of the same type as the Spell.\n- **Assured:** *once per Scene*, **Cast a Spell** with 1 Boost die.\n- **Expansive:** *once per Scene*, use a verb or substance from a School you haven't Prepared (with all 8 Prepared, invent a new verb for one School instead).\n- **Manifold:** use 1 extra verb in each Spell you cast.\n- **Renewing:** *once per Scene*, after you **Cast a Spell**, clear 1 marked Condition.\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Schools of Magic (2 Prepared) · Focus Benefit |\n| 2 | A Feat |\n| 3 | Mental Reserves · 3 Prepared |\n| 4 | A Feat |\n| 5 | 4 Prepared |\n| 6 | A Feat |\n| 7 | A Class Feature · 5 Prepared |\n| 8 | A Feat |\n| 9 | 6 Prepared |\n| 10 | Master of All Schools or Unbound |\n| 11 and up | Nothing new from the class: 1 Advancement |\n\n**Mental Reserves** (Level 3): once per Scene, Prepare a School right away, swapping one out if you're full.\n\n### Feats (Levels 2, 4, 6 and 8)\n\n| Feat | What it does |\n| --- | --- |\n| **Spellbook** | Your notes are thorough. When you *Make Camp*, you can swap your Focus Benefit and every Prepared School without a roll, even mid-journey. |\n| **Second Focus** | Keep a second arcane focus with its own Focus Benefit. Cast through whichever is in hand. |\n| **Quick Study** | Once per Session, read a Spell you've seen cast and add its verb to one of your Schools until the Session ends. |\n| **Ward Sense** | You see wards, traps and lingering Spells within #Room. Ask the Oracle what one does. |\n| **Steady Casting** | Pinned and Prone don't add dice to your *Cast a Spell*. |\n| **Cantrips** | Small magic (a light, a warm cup, a tidy room) needs no roll if it comes from a Prepared School. |\n| **Overweave** | Once per fight, upgrade 1 die in your *Cast a Spell* pool. If that roll shows a {despair}, you also take Forgotten. |\n| **Lecturer** | When you *Recall Lore* about magic, add 1 {boost} die, and a #Companion who listens adds 1 {boost} to their next Move about it. |\n\n### Class Features (Level 7, choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Archmage's Focus** | Your focus holds two Focus Benefits at once. |\n| **Counterspell** | Once per Scene, when a #Being within #Field casts a Spell, *Cast a Spell* to unravel it, against Difficulty from its ᴍᴀɢ. It takes no Action. On a success, it does nothing. |\n| **Unforgetting** | Forgotten never takes your last Prepared School, and once per Scene you can refuse it as your Success with Threat cost. |\n| **Threefold Weave** | Once per Scene, combine 2 verbs with 1 substance, or 1 verb with 2 substances. |\n| **Ritualist** | *Perform a Ritual* from a Prepared School takes half the time and adds 1 {boost} die. |\n| **Spell Ward** | Once per fight, as a Maneuver, ward a #Companion within #Room: the next hit on them this round deals 2 less ᴅᴍɢ. |\n\n### Capstones (Level 10, choose 1)\n\n| Capstone | What it does |\n| --- | --- |\n| **Master of All Schools** | All eight Schools are always Prepared, and Forgotten can't take any of them. |\n| **Unbound** | Once per Session, *Cast a Spell* whose ᴍᴀɢ is above your Casting Limit as if it were equal to it. |\n"
+     "page": "*A lifetime of study & dedication in exchange for mastering reality.*\n\n- **Key Stat:** your choice; you pick it in the Stat builder, and every core Move of yours rolls it. Most Weavers pick Intellect. You're a Fullcaster: your Casting Limit is 2, plus any bonus you earn in play.\n- **Suggested Stats:** Intellect 3, Willpower 2, Cunning 2, Presence 2, Agility 1, Brawn 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Arcana, Spellcraft, History, Rituals, Languages, Sensing Magic, Research, Alchemy.\n- **Suggested Traits:** Curious, Precise, Proud, Absent-minded, Patient, Bookish.\n- **HP:** 6, the Weaver's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier, your arcane focus and your Coin Purse.\n\n### Core Move: Schools of Magic\n\nYou've studied the eight **Schools** below. ***Prepare*** 2 of them at Level 1, and 1 more at Levels 3, 5, 7 and 9. Change them when you finish *Making Camp*. *Cast a Spell* with your **Key Stat** by combining a ***verb*** and a ***substance*** from your Prepared Schools (even mixing them), with your ***arcane focus*** in hand. You're a **Fullcaster**: your **Casting Limit** is 2, raised only by a bonus you earn in play. You also have a ***Focus Benefit*** (below) on every Spell you cast through your focus; change it when you *Make Camp*.\n\n| School | Substance and verbs |\n| --- | --- |\n| **Abjuration** | substance: *magic itself*; verbs: *temporarily disable*; *protect from* |\n| **Conjuration** | substance: *objects or outsiders*; verbs: *briefly create*; *momentarily summon* |\n| **Divination** | substance: *past, present & future visions*; verbs: *convey*; *discern* |\n| **Enchantment** | substance: *sapient beings*; verbs: *modify emotions*; *temporarily charm* |\n| **Evocation** | substance: *elemental energies*; verbs: *lesser sculpt*; *minor channel* |\n| **Illusion** | substance: *sight and/or sounds*; verbs: *cloak*; *disguise* |\n| **Necromancy** | substance: *unlife*; verbs: *briefly bestow*; *radiate* |\n| **Transmutation** | substance: *matter*; verbs: *momentarily alter*; *repair* |\n\n**Forgotten:** when you *Cast a Spell* this way and get a Success with Threat, one cost you can choose is to forget one of your Prepared Schools until you next *Make Camp*.\n\n**Focus Benefit** (pick 1, change it when you *Make Camp*):\n\n- **Amplified:** Spells you cast through it deal +1 ᴅᴍɢ of the same type as the Spell.\n- **Assured:** *once per Scene*, **Cast a Spell** with 1 Boost die.\n- **Expansive:** *once per Scene*, use a verb or substance from a School you haven't Prepared (with all 8 Prepared, invent a new verb for one School instead).\n- **Manifold:** use 1 extra verb in each Spell you cast.\n- **Renewing:** *once per Scene*, after you **Cast a Spell**, clear 1 marked Condition.\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Schools of Magic (2 Prepared) · Focus Benefit |\n| 2 | A Feat |\n| 3 | Mental Reserves · 3 Prepared |\n| 4 | A Feat |\n| 5 | 4 Prepared |\n| 6 | A Feat |\n| 7 | A Class Feature · 5 Prepared |\n| 8 | A Feat |\n| 9 | 6 Prepared |\n| 10 | Master of All Schools or Unbound |\n| 11 and up | Nothing new from the class: 1 Advancement |\n\n**Mental Reserves** (Level 3): once per Scene, Prepare a School right away, swapping one out if you're full.\n\n### Feats (Levels 2, 4, 6 and 8)\n\n| Feat | What it does |\n| --- | --- |\n| **Spellbook** | Your notes are thorough. When you *Make Camp*, you can swap your Focus Benefit and every Prepared School without a roll, even mid-journey. |\n| **Second Focus** | Keep a second arcane focus with its own Focus Benefit. Cast through whichever is in hand. |\n| **Quick Study** | Once per Session, read a Spell you've seen cast and add its verb to one of your Schools until the Session ends. |\n| **Ward Sense** | You see wards, traps and lingering Spells within #Room. Ask the Oracle what one does. |\n| **Steady Casting** | Pinned and Prone don't add dice to your *Cast a Spell*. |\n| **Cantrips** | Small magic (a light, a warm cup, a tidy room) needs no roll if it comes from a Prepared School. |\n| **Overweave** | Once per fight, upgrade 1 die in your *Cast a Spell* pool. If that roll shows a {despair}, you also take Forgotten. |\n| **Lecturer** | When you *Recall Lore* about magic, add 1 {boost} die, and a #Companion who listens adds 1 {boost} to their next Move about it. |\n\n### Class Features (Level 7, choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Archmage's Focus** | Your focus holds two Focus Benefits at once. |\n| **Counterspell** | Once per Scene, when a #Being within #Field casts a Spell, *Cast a Spell* to unravel it, against Difficulty from its ᴍᴀɢ. It takes no Action. On a success, it does nothing. |\n| **Unforgetting** | Forgotten never takes your last Prepared School, and once per Scene you can refuse it as your Success with Threat cost. |\n| **Threefold Weave** | Once per Scene, combine 2 verbs with 1 substance, or 1 verb with 2 substances. |\n| **Ritualist** | *Perform a Ritual* from a Prepared School takes half the time and adds 1 {boost} die. |\n| **Spell Ward** | Once per fight, as a Maneuver, ward a #Companion within #Room: the next hit on them this round deals 2 less ᴅᴍɢ. |\n\n### Capstones (Level 10, choose 1)\n\n| Capstone | What it does |\n| --- | --- |\n| **Master of All Schools** | All eight Schools are always Prepared, and Forgotten can't take any of them. |\n| **Unbound** | Once per Session, *Cast a Spell* whose ᴍᴀɢ is above your Casting Limit as if it were equal to it. |\n"
     },
     "gadgeteer": {
      "key": "Intellect",
@@ -23003,7 +23000,7 @@ window.BH_RULES = {
       "text": "From Level 5, once per Session, *Retool* without spending Downtime."
      },
      "keepStartingMove": true,
-     "page": "*An inventor who never leaves home without a belt full of contraptions, each built for the job at hand.*\n\n- **Key Stat:** Intellect. A Move done through a Gadget, or that a Gadget meaningfully helps, can use your Key Stat.\n- **Suggested Stats:** Intellect 3, Agility 2, Cunning 2, Willpower 2, Brawn 1, Presence 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Tinkering, Engineering, Clockwork, Alchemy, Locks, Traps, Salvage, Repair.\n- **Suggested Traits:** Inventive, Scatterbrained, Curious, Stubborn, Cheerful, Restless.\n- **HP:** 8, the Gadgeteer's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier, your free Gadget Belt and your Coin Purse.\n\n### Core Move: Gadgets\n\nYou carry **3 Gadgets**. Build them on the **Class Options** tab, under **Gadgets**. You start with a free **Gadget Belt** to hold them (it holds 4, so there's room for 1 more Gadget or a Tool), and a carried Gadget always takes **1 slot**. Each Gadget has:\n- **Form:** what it is: a glove, goggles, boots, a golem... or one you invent.\n- **Reach:** Self, #Touch, #Step, or #Room. The closer it works, the more it can do: each Feature gives **3 choices** at Self or #Touch, **2** at #Step, and **1** at #Room.\n- **Features:** what it does. ***Each Gadget holds 2 Features*** at Level 1, and every Gadget gains one more at Levels 3, 6 and 9. Put any Feature on any Gadget, and take the same one again for more choices.\n\nA Gadget can only do what its Form and Features reasonably allow. When a Move is done through a Gadget, or a Gadget meaningfully helps, you can use your **Key Stat** for it.\n\n**Broken:** push a Gadget past its limits (roll a Failure with it, pull off something incredible, or expose it to real danger) and the Oracle can **Break** it. Tick Broken on it: it can't be used until it's repaired. When you **Make Camp**, repair every Broken Gadget.\n\nBuild your Gadgets on the Class Options tab, under **Gadgets**, where every Feature and #tag is explained.\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Gadgets (3, 2 Features each) · Always Prepared |\n| 2 | A Feat |\n| 3 | Overclock · 3 Features each |\n| 4 | A Feat |\n| 5 | Retool is free once per Session |\n| 6 | A Feat · 4 Features each |\n| 7 | A Class Feature |\n| 8 | A Feat |\n| 9 | 5 Features each |\n| 10 | Grand Invention or Infinite Toolbox |\n| 11 and up | Nothing new from the class: 1 Advancement |\n\n**Overclock** (Level 3): once per Scene, add any Feature to a Gadget, or use a Broken one, until the Scene ends.\n\n**Level 5:** once per Session, *Retool* without spending Downtime.\n\n### Feats (Levels 2, 4, 6 and 8)\n\n| Feat | What it does |\n| --- | --- |\n| **Spare Parts** | *Always Prepared* has 1 more box. |\n| **Field Repairs** | Once per Scene, as a Maneuver, repair 1 Broken Gadget. |\n| **Tinker's Eye** | When you study a machine, lock or trap, ask the Oracle one: how does it work, how can it break, or who made it? |\n| **Fourth Gadget** | Carry 1 more Gadget. Build it like the others. |\n| **Reinforced** | The first time each Scene the Oracle would Break one of your Gadgets, it doesn't. |\n| **Quick Draw** | Swapping which Gadget you hold costs nothing in a fight. |\n| **Jury-Rig** | Once per Session, build a one-use Gadget from scraps with 2 Features of your choice. It Breaks after the Scene. |\n| **Steady Hands** | Pinned and Prone don't add dice to Moves made through a Gadget. |\n\n### Class Features (Level 7, choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Masterwork Gadget** | Pick one Gadget: it holds 1 more Feature and never Breaks from a Failure. |\n| **Golem Friend** | Your Self-Driven Gadgets add 1 {boost} die to a #Companion's Move once per Scene when they help. |\n| **Long-Range Kit** | Each of your Gadgets has Long Reach for free (it doesn't take a Feature). |\n| **Overbuilt** | Each Feature gives 1 more choice, at any Reach. |\n| **Workshop on Wheels** | *Retool* takes no Downtime: do it whenever you *Make Camp*. |\n| **Contingency** | Once per Session, say you built something for exactly this: one Gadget gains any Feature until the Scene ends, and your next Move through it adds 2 {boost} dice. |\n\n### Capstones (Level 10, choose 1)\n\n| Capstone | What it does |\n| --- | --- |\n| **Grand Invention** | Build one Large Gadget with 6 Features. It never Breaks while you're within #Room of it. |\n| **Infinite Toolbox** | Once per Session, until the Scene ends, rebuild any Gadget as a Maneuver, as often as you like. |\n"
+     "page": "*An inventor who never leaves home without a belt full of contraptions, each built for the job at hand.*\n\n- **Key Stat:** your choice; you pick it in the Stat builder, and every core Move of yours rolls it. Most Gadgeteers pick Intellect. A Move done through a Gadget, or that a Gadget meaningfully helps, can use your Key Stat.\n- **Suggested Stats:** Intellect 3, Agility 2, Cunning 2, Willpower 2, Brawn 1, Presence 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Tinkering, Engineering, Clockwork, Alchemy, Locks, Traps, Salvage, Repair.\n- **Suggested Traits:** Inventive, Scatterbrained, Curious, Stubborn, Cheerful, Restless.\n- **HP:** 8, the Gadgeteer's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier, your free Gadget Belt and your Coin Purse.\n\n### Core Move: Gadgets\n\nYou carry **3 Gadgets**. Build them on the **Class Options** tab, under **Gadgets**. You start with a free **Gadget Belt** to hold them (it holds 4, so there's room for 1 more Gadget or a Tool), and a carried Gadget always takes **1 slot**. Each Gadget has:\n- **Form:** what it is: a glove, goggles, boots, a golem... or one you invent.\n- **Reach:** Self, #Touch, #Step, or #Room. The closer it works, the more it can do: each Feature gives **3 choices** at Self or #Touch, **2** at #Step, and **1** at #Room.\n- **Features:** what it does. ***Each Gadget holds 2 Features*** at Level 1, and every Gadget gains one more at Levels 3, 6 and 9. Put any Feature on any Gadget, and take the same one again for more choices.\n\nA Gadget can only do what its Form and Features reasonably allow. When a Move is done through a Gadget, or a Gadget meaningfully helps, you can use your **Key Stat** for it.\n\n**Broken:** push a Gadget past its limits (roll a Failure with it, pull off something incredible, or expose it to real danger) and the Oracle can **Break** it. Tick Broken on it: it can't be used until it's repaired. When you **Make Camp**, repair every Broken Gadget.\n\nBuild your Gadgets on the Class Options tab, under **Gadgets**, where every Feature and #tag is explained.\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Gadgets (3, 2 Features each) · Always Prepared |\n| 2 | A Feat |\n| 3 | Overclock · 3 Features each |\n| 4 | A Feat |\n| 5 | Retool is free once per Session |\n| 6 | A Feat · 4 Features each |\n| 7 | A Class Feature |\n| 8 | A Feat |\n| 9 | 5 Features each |\n| 10 | Grand Invention or Infinite Toolbox |\n| 11 and up | Nothing new from the class: 1 Advancement |\n\n**Overclock** (Level 3): once per Scene, add any Feature to a Gadget, or use a Broken one, until the Scene ends.\n\n**Level 5:** once per Session, *Retool* without spending Downtime.\n\n### Feats (Levels 2, 4, 6 and 8)\n\n| Feat | What it does |\n| --- | --- |\n| **Spare Parts** | *Always Prepared* has 1 more box. |\n| **Field Repairs** | Once per Scene, as a Maneuver, repair 1 Broken Gadget. |\n| **Tinker's Eye** | When you study a machine, lock or trap, ask the Oracle one: how does it work, how can it break, or who made it? |\n| **Fourth Gadget** | Carry 1 more Gadget. Build it like the others. |\n| **Reinforced** | The first time each Scene the Oracle would Break one of your Gadgets, it doesn't. |\n| **Quick Draw** | Swapping which Gadget you hold costs nothing in a fight. |\n| **Jury-Rig** | Once per Session, build a one-use Gadget from scraps with 2 Features of your choice. It Breaks after the Scene. |\n| **Steady Hands** | Pinned and Prone don't add dice to Moves made through a Gadget. |\n\n### Class Features (Level 7, choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Masterwork Gadget** | Pick one Gadget: it holds 1 more Feature and never Breaks from a Failure. |\n| **Golem Friend** | Your Self-Driven Gadgets add 1 {boost} die to a #Companion's Move once per Scene when they help. |\n| **Long-Range Kit** | Each of your Gadgets has Long Reach for free (it doesn't take a Feature). |\n| **Overbuilt** | Each Feature gives 1 more choice, at any Reach. |\n| **Workshop on Wheels** | *Retool* takes no Downtime: do it whenever you *Make Camp*. |\n| **Contingency** | Once per Session, say you built something for exactly this: one Gadget gains any Feature until the Scene ends, and your next Move through it adds 2 {boost} dice. |\n\n### Capstones (Level 10, choose 1)\n\n| Capstone | What it does |\n| --- | --- |\n| **Grand Invention** | Build one Large Gadget with 6 Features. It never Breaks while you're within #Room of it. |\n| **Infinite Toolbox** | Once per Session, until the Scene ends, rebuild any Gadget as a Maneuver, as often as you like. |\n"
     }
    },
    "pages": [
@@ -23037,7 +23034,7 @@ window.BH_RULES = {
     },
     {
      "title": "Conditions",
-     "md": "Every lasting trouble is a **Condition**, in one list. Each does one thing, written in one line, and none of them ever locks.\n\n| Condition | Effect | Usually ends |\n| --- | --- | --- |\n| **Angry** | Add 1 {setback} die to Intellect, Agility and Cunning rolls. | Any clear (below). |\n| **Exhausted** | Add 1 {setback} die to Brawn, Willpower and Presence rolls. | Any clear. |\n| **Ashamed** | You can't add {boost} dice from your Ancestry or Traits. | Any clear. |\n| **Afraid** | Your training counts as 0. | Any clear. |\n| **Torn** | Add 1 {setback} die to every roll. | Any clear. |\n| **Prone** | Melee attacks against you add 1 {boost} die; ranged attacks from #Field or farther add 1 {setback} die. You can't move farther than #Touch. Dropping Prone takes a Maneuver. | Stand up with a Maneuver. |\n| **Pinned** | You can't move, and your only Action is to get free. | *Face the Odds* (+BRA or +AGI): a Success or Triumph frees you. Or someone frees you. |\n| **Suffering** | Bleeding, burning, poisoned, freezing, or anything else that hurts over time. Lose 1 HP at the end of each round, or every few minutes outside a fight. The source can say more, like 2 HP for a raging fire. | Deal with the cause: Patch Up a bleeding wound, put out the fire, drink the antidote. |\n| **Hidden** | Attacks against you add 1 {setback} die. Your first attack from hiding adds 1 {boost} die. | You attack, make noise or step into the open. |\n| **Encumbered** | You can barely move: your Move Maneuver only reaches #Touch, and you can't Sneak Past. Add 1 {challenge} die to every roll. | Drop the load. |\n| **Helpless** | Any ᴅᴍɢ you take while Helpless kills you. | Regain any HP, or the Scene ends. |\n\n**Taking them:** the Oracle gives Conditions with Threat and Despair, and some Moves ask you to take one as a cost.\n\n**Taking one you already have:** you *Face Desolation*.\n\n**Clearing them** always takes a Move:\n\n- **Advantage left over:** when you roll any Move and have 2 {advantage} left over, you can spend them to clear 1 Condition from yourself or a #Companion within #Room.\n- **A Move that clears them:** *Recover*, *Take a Breather*, *Make Camp*, and any other Move that says it clears a Condition.\n\n\"Usually ends\" is a guide. Anything that makes sense in the story can end a Condition too, if the Oracle agrees.\n"
+     "md": "Every lasting trouble is a **Condition**, in one list. Each does one thing, written in one line, and none of them ever locks.\n\n| Condition | Effect | Usually ends |\n| --- | --- | --- |\n| **Angry** | Add 1 {setback} die to Intellect, Agility and Cunning rolls. | Any clear (below). |\n| **Exhausted** | Add 1 {setback} die to Brawn, Willpower and Presence rolls. | Any clear. |\n| **Ashamed** | You can't add {boost} dice from your Ancestry or Traits. | Any clear. |\n| **Afraid** | Your training counts as 0. | Any clear. |\n| **Torn** | Add 1 {setback} die to every roll. | Any clear. |\n| **Prone** | Melee attacks against you add 1 {boost} die; ranged attacks from #Field or farther add 1 {setback} die. You can't move farther than #Touch. Dropping Prone takes a Maneuver. | Stand up with a Maneuver. |\n| **Pinned** | You can't move, and your only Action is to get free. | *Face the Odds* (+BRA or +AGI): a Success or Triumph frees you. Or someone frees you. |\n| **Suffering** | Bleeding, burning, poisoned, freezing, or anything else that hurts over time. Lose 1 HP at the end of each round, or every few minutes outside a fight. The source can say more, like 2 HP for a raging fire. | Deal with the cause: Patch Up a bleeding wound, put out the fire, drink the antidote. |\n| **Hidden** | Attacks against you add 1 {setback} die. Your first attack from hiding adds 1 {boost} die. | You attack, make noise or step into the open. |\n| **Encumbered** | You can barely move: your Move Maneuver only reaches #Touch, and you can't Sneak Past. Add 1 {challenge} die to every roll. | Drop the load. |\n| **Helpless** | Any ᴅᴍɢ you take while Helpless kills you. | Regain any HP, or the Scene ends. |\n\n**Taking them:** the Oracle gives Conditions with Threat and Despair, and some Moves ask you to take one as a cost.\n\n**Taking one you already have:** you *Face Desolation*.\n\n**Clearing them** always takes a Move. *Clear 1 Condition* always means one of the five feelings: **Angry, Exhausted, Ashamed, Afraid or Torn**. The others (Prone, Pinned, Suffering, Hidden, Encumbered and Helpless) end only the way their \"Usually ends\" says.\n\n\n- **Advantage left over:** when you roll any Move and have 2 {advantage} left over, you can spend them to clear 1 Condition from yourself or a #Companion within #Room.\n- **A Move that clears them:** *Recover*, *Take a Breather*, *Make Camp*, and any other Move that says it clears a Condition.\n\n\"Usually ends\" is a guide. Anything that makes sense in the story can end a Condition too, if the Oracle agrees.\n"
     },
     {
      "title": "Combat",
@@ -23492,7 +23489,7 @@ window.BH_RULES = {
      "group": "personal",
      "name": "End the Session",
      "roll": "No roll",
-     "md": "This is a Move: make it every time you **reach the end of a session**. #Players answer these questions together:\n\n- **#Players:** did any of us add **Depth** to a Relationship?\n- **#Players:** did we defeat a dangerous threat, explore a new and important location, or find a memorable treasure?\n- **#Players:** did we learn something new and important about the world or a #Nonplayer?\n\nFor each \"Yes\", every #Player marks 1 **Experience** (5 boxes fill a Level). Then the #Players answer the Group Playbook questions together:\n\n- **#Players:** did our group win a fight, finish a job, or survive a danger that needed every one of us to pull it off?\n- **#Players:** did our group act on what it stands for, or change because of it?\n\nFor each \"Yes\", the Oracle ticks 1 Progress on the Group Playbook. Then each #Player answers these alone:\n\n- **Each #Player:** did one of your Flaws influence your actions or choices?\n- **Each #Player:** did you act on your Drive?\n- **Each #Player:** did you confront, deepen, or reveal something about your Struggle?\n\nIf you answer \"Yes\" to any of these, choose one: clear 1 Condition, or regain 2 HP.\n\n*What's the image everyone takes home from tonight? What's left hanging for next time?*",
+     "md": "This is a Move: make it every time you **reach the end of a session**. #Players answer these questions together:\n\n- **#Players:** did any of us add **Depth** to a Relationship?\n- **#Players:** did we defeat a dangerous threat, explore a new and important location, or find a memorable treasure?\n- **#Players:** did we learn something new and important about the world or a #Nonplayer?\n\nFor each \"Yes\", every #Player marks 1 **Experience** (5 boxes fill a Level). Then the #Players answer the Group Playbook questions together:\n\n- **#Players:** did our group win a fight, finish a job, or survive a danger that needed every one of us to pull it off?\n- **#Players:** did our group act on what it stands for, or change because of it?\n\nFor each \"Yes\", the Oracle ticks 1 Progress on the Group Playbook. Then each #Player answers these alone:\n\n- **Each #Player:** did one of your Flaws influence your actions or choices?\n- **Each #Player:** did you act on your Drive?\n- **Each #Player:** did you confront, deepen, or reveal something about your Struggle?\n\nIf you answer \"Yes\" to any of these, choose one: clear 1 Condition (Angry, Exhausted, Ashamed, Afraid or Torn), or regain 2 HP.\n\n*What's the image everyone takes home from tonight? What's left hanging for next time?*",
      "was": "End the Session",
      "turn": "Not in a fight"
     },
@@ -30255,10 +30252,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "Free",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI",
+   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI — #Quick",
    "brief": "1 Phys · Pri\nMelee Touch · BRA/AGI",
    "base": "Unarmed Strike",
-   "sec": "WEAPONS · FISTS & GLOVES"
+   "sec": "WEAPONS · FISTS & GLOVES",
+   "tags": [
+    "#Quick"
+   ]
   },
   {
    "name": "Improved Unarmed Strike",
@@ -30266,10 +30266,13 @@ window.BH_RULES = {
    "cat": "Fists & Gloves",
    "slots": 1,
    "tier": 2,
-   "details": "Improved · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI",
+   "details": "Improved · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI — #Quick",
    "brief": "1 Phys · Pri\nMelee Touch · BRA/AGI",
    "base": "Unarmed Strike",
-   "sec": "WEAPONS · FISTS & GLOVES"
+   "sec": "WEAPONS · FISTS & GLOVES",
+   "tags": [
+    "#Quick"
+   ]
   },
   {
    "name": "Advanced Unarmed Strike",
@@ -30277,10 +30280,13 @@ window.BH_RULES = {
    "cat": "Fists & Gloves",
    "slots": 1,
    "tier": 3,
-   "details": "Advanced · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI",
+   "details": "Advanced · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI — #Quick",
    "brief": "1 Phys · Pri\nMelee Touch · BRA/AGI",
    "base": "Unarmed Strike",
-   "sec": "WEAPONS · FISTS & GLOVES"
+   "sec": "WEAPONS · FISTS & GLOVES",
+   "tags": [
+    "#Quick"
+   ]
   },
   {
    "name": "Legendary Unarmed Strike",
@@ -30288,10 +30294,13 @@ window.BH_RULES = {
    "cat": "Fists & Gloves",
    "slots": 1,
    "tier": 4,
-   "details": "Legendary · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI",
+   "details": "Legendary · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI — #Quick",
    "brief": "1 Phys · Pri\nMelee Touch · BRA/AGI",
    "base": "Unarmed Strike",
-   "sec": "WEAPONS · FISTS & GLOVES"
+   "sec": "WEAPONS · FISTS & GLOVES",
+   "tags": [
+    "#Quick"
+   ]
   },
   {
    "name": "Bladed Star",
@@ -31595,10 +31604,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Parry",
    "brief": "2 Phys · Pri\nMelee Touch · PRE",
    "base": "Cutlass",
-   "sec": "WEAPONS · SWORDS"
+   "sec": "WEAPONS · SWORDS",
+   "tags": [
+    "#Parry"
+   ]
   },
   {
    "name": "Improved Cutlass",
@@ -31607,10 +31619,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Parry",
    "brief": "3 Phys · Pri\nMelee Touch · PRE",
    "base": "Cutlass",
-   "sec": "WEAPONS · SWORDS"
+   "sec": "WEAPONS · SWORDS",
+   "tags": [
+    "#Parry"
+   ]
   },
   {
    "name": "Advanced Cutlass",
@@ -31619,10 +31634,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Parry",
    "brief": "4 Phys · Pri\nMelee Touch · PRE",
    "base": "Cutlass",
-   "sec": "WEAPONS · SWORDS"
+   "sec": "WEAPONS · SWORDS",
+   "tags": [
+    "#Parry"
+   ]
   },
   {
    "name": "Legendary Cutlass",
@@ -32512,10 +32530,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Sweep",
    "brief": "2 Phys · Pri\nMelee Touch · PRE",
    "base": "Scimitar",
-   "sec": "WEAPONS · SWORDS"
+   "sec": "WEAPONS · SWORDS",
+   "tags": [
+    "#Sweep"
+   ]
   },
   {
    "name": "Improved Scimitar",
@@ -32524,10 +32545,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Sweep",
    "brief": "3 Phys · Pri\nMelee Touch · PRE",
    "base": "Scimitar",
-   "sec": "WEAPONS · SWORDS"
+   "sec": "WEAPONS · SWORDS",
+   "tags": [
+    "#Sweep"
+   ]
   },
   {
    "name": "Advanced Scimitar",
@@ -32536,10 +32560,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Sweep",
    "brief": "4 Phys · Pri\nMelee Touch · PRE",
    "base": "Scimitar",
-   "sec": "WEAPONS · SWORDS"
+   "sec": "WEAPONS · SWORDS",
+   "tags": [
+    "#Sweep"
+   ]
   },
   {
    "name": "Legendary Scimitar",
@@ -33861,10 +33888,14 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive #Guard",
    "brief": "2 Phys · Pri\nMelee Touch · BRA",
    "base": "Iron Skillet",
-   "sec": "WEAPONS · CLUBS, HAMMERS & MACES"
+   "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
+   "tags": [
+    "#Concussive",
+    "#Guard"
+   ]
   },
   {
    "name": "Improved Iron Skillet",
@@ -33873,10 +33904,14 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive #Guard",
    "brief": "3 Phys · Pri\nMelee Touch · BRA",
    "base": "Iron Skillet",
-   "sec": "WEAPONS · CLUBS, HAMMERS & MACES"
+   "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
+   "tags": [
+    "#Concussive",
+    "#Guard"
+   ]
   },
   {
    "name": "Advanced Iron Skillet",
@@ -33885,10 +33920,14 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive #Guard",
    "brief": "4 Phys · Pri\nMelee Touch · BRA",
    "base": "Iron Skillet",
-   "sec": "WEAPONS · CLUBS, HAMMERS & MACES"
+   "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
+   "tags": [
+    "#Concussive",
+    "#Guard"
+   ]
   },
   {
    "name": "Legendary Iron Skillet",
@@ -34237,10 +34276,14 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash) — #Nonlethal #Concussive",
    "brief": "2 Phys · Pri\nMelee Touch · PRE",
    "base": "Rolling Pin",
-   "sec": "WEAPONS · CLUBS, HAMMERS & MACES"
+   "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
+   "tags": [
+    "#Nonlethal",
+    "#Concussive"
+   ]
   },
   {
    "name": "Improved Rolling Pin",
@@ -34249,10 +34292,14 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash) — #Nonlethal #Concussive",
    "brief": "3 Phys · Pri\nMelee Touch · PRE",
    "base": "Rolling Pin",
-   "sec": "WEAPONS · CLUBS, HAMMERS & MACES"
+   "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
+   "tags": [
+    "#Nonlethal",
+    "#Concussive"
+   ]
   },
   {
    "name": "Advanced Rolling Pin",
@@ -34261,10 +34308,14 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash) — #Nonlethal #Concussive",
    "brief": "4 Phys · Pri\nMelee Touch · PRE",
    "base": "Rolling Pin",
-   "sec": "WEAPONS · CLUBS, HAMMERS & MACES"
+   "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
+   "tags": [
+    "#Nonlethal",
+    "#Concussive"
+   ]
   },
   {
    "name": "Legendary Rolling Pin",
@@ -36377,10 +36428,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Sweep",
    "brief": "2 Phys · Pri\nMelee Step · AGI",
    "base": "Crop Scythe",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Sweep"
+   ]
   },
   {
    "name": "Improved Crop Scythe",
@@ -36389,10 +36443,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Sweep",
    "brief": "3 Phys · Pri\nMelee Step · AGI",
    "base": "Crop Scythe",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Sweep"
+   ]
   },
   {
    "name": "Advanced Crop Scythe",
@@ -36401,10 +36458,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Sweep",
    "brief": "4 Phys · Pri\nMelee Step · AGI",
    "base": "Crop Scythe",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Sweep"
+   ]
   },
   {
    "name": "Legendary Crop Scythe",
@@ -36504,10 +36564,14 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash)",
+   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Hook #Roped",
    "brief": "1 Phys · Pri\nRanged Field · AGI",
    "base": "Fishing Rod",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Hook",
+    "#Roped"
+   ]
   },
   {
    "name": "Improved Fishing Rod",
@@ -36516,10 +36580,14 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash)",
+   "details": "Improved · 2 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Hook #Roped",
    "brief": "2 Phys · Pri\nRanged Field · AGI",
    "base": "Fishing Rod",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Hook",
+    "#Roped"
+   ]
   },
   {
    "name": "Advanced Fishing Rod",
@@ -36528,10 +36596,14 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash)",
+   "details": "Advanced · 3 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Hook #Roped",
    "brief": "3 Phys · Pri\nRanged Field · AGI",
    "base": "Fishing Rod",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Hook",
+    "#Roped"
+   ]
   },
   {
    "name": "Legendary Fishing Rod",
@@ -36555,10 +36627,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Brutal",
    "brief": "2 Phys · Pri\nMelee Step · BRA",
    "base": "Forge Poker",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Brutal"
+   ]
   },
   {
    "name": "Improved Forge Poker",
@@ -36567,10 +36642,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Brutal",
    "brief": "3 Phys · Pri\nMelee Step · BRA",
    "base": "Forge Poker",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Brutal"
+   ]
   },
   {
    "name": "Advanced Forge Poker",
@@ -36579,10 +36657,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Brutal",
    "brief": "4 Phys · Pri\nMelee Step · BRA",
    "base": "Forge Poker",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Brutal"
+   ]
   },
   {
    "name": "Legendary Forge Poker",
@@ -36978,10 +37059,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Reach",
    "brief": "2 Phys · Pri\nMelee Touch · BRA",
    "base": "Pitchfork",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Reach"
+   ]
   },
   {
    "name": "Improved Pitchfork",
@@ -36990,10 +37074,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Reach",
    "brief": "3 Phys · Pri\nMelee Touch · BRA",
    "base": "Pitchfork",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Reach"
+   ]
   },
   {
    "name": "Advanced Pitchfork",
@@ -37002,10 +37089,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Reach",
    "brief": "4 Phys · Pri\nMelee Touch · BRA",
    "base": "Pitchfork",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Reach"
+   ]
   },
   {
    "name": "Legendary Pitchfork",
@@ -37102,10 +37192,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Parry",
    "brief": "2 Phys · Pri\nMelee Touch · CUN",
    "base": "Quarterstaff",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Parry"
+   ]
   },
   {
    "name": "Improved Quarterstaff",
@@ -37114,10 +37207,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Parry",
    "brief": "3 Phys · Pri\nMelee Touch · CUN",
    "base": "Quarterstaff",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Parry"
+   ]
   },
   {
    "name": "Advanced Quarterstaff",
@@ -37126,10 +37222,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Parry",
    "brief": "4 Phys · Pri\nMelee Touch · CUN",
    "base": "Quarterstaff",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Parry"
+   ]
   },
   {
    "name": "Legendary Quarterstaff",
@@ -37337,10 +37436,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash) — #Hook",
    "brief": "2 Phys · Pri\nMelee Touch · AGI",
    "base": "Sharpened Rake",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Hook"
+   ]
   },
   {
    "name": "Improved Sharpened Rake",
@@ -37349,10 +37451,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash) — #Hook",
    "brief": "3 Phys · Pri\nMelee Touch · AGI",
    "base": "Sharpened Rake",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Hook"
+   ]
   },
   {
    "name": "Advanced Sharpened Rake",
@@ -37361,10 +37466,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash) — #Hook",
    "brief": "4 Phys · Pri\nMelee Touch · AGI",
    "base": "Sharpened Rake",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Hook"
+   ]
   },
   {
    "name": "Legendary Sharpened Rake",
@@ -37484,10 +37592,14 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Reach #Thrown",
    "brief": "2 Phys · Pri\nMelee Step · AGI",
    "base": "Spear",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Reach",
+    "#Thrown"
+   ]
   },
   {
    "name": "Improved Spear",
@@ -37496,10 +37608,14 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Reach #Thrown",
    "brief": "3 Phys · Pri\nMelee Step · AGI",
    "base": "Spear",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Reach",
+    "#Thrown"
+   ]
   },
   {
    "name": "Advanced Spear",
@@ -37508,10 +37624,14 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Reach #Thrown",
    "brief": "4 Phys · Pri\nMelee Step · AGI",
    "base": "Spear",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Reach",
+    "#Thrown"
+   ]
   },
   {
    "name": "Legendary Spear",
@@ -37715,10 +37835,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Parry",
    "brief": "2 Phys · Pri\nMelee Touch · CUN",
    "base": "Walking Staff",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Parry"
+   ]
   },
   {
    "name": "Improved Walking Staff",
@@ -37727,10 +37850,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Parry",
    "brief": "3 Phys · Pri\nMelee Touch · CUN",
    "base": "Walking Staff",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Parry"
+   ]
   },
   {
    "name": "Advanced Walking Staff",
@@ -37739,10 +37865,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Parry",
    "brief": "4 Phys · Pri\nMelee Touch · CUN",
    "base": "Walking Staff",
-   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES"
+   "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
+   "tags": [
+    "#Parry"
+   ]
   },
   {
    "name": "Legendary Walking Staff",
@@ -38186,10 +38315,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "60",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows — #Aimed",
    "brief": "2 Phys · Pri\nRanged Room, Field · CUN",
    "base": "Hunting Bow",
-   "sec": "WEAPONS · BOWS"
+   "sec": "WEAPONS · BOWS",
+   "tags": [
+    "#Aimed"
+   ]
   },
   {
    "name": "Improved Hunting Bow",
@@ -38198,10 +38330,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "240",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows — #Aimed",
    "brief": "3 Phys · Pri\nRanged Room, Field · CUN",
    "base": "Hunting Bow",
-   "sec": "WEAPONS · BOWS"
+   "sec": "WEAPONS · BOWS",
+   "tags": [
+    "#Aimed"
+   ]
   },
   {
    "name": "Advanced Hunting Bow",
@@ -38210,10 +38345,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "960",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows — #Aimed",
    "brief": "4 Phys · Pri\nRanged Room, Field · CUN",
    "base": "Hunting Bow",
-   "sec": "WEAPONS · BOWS"
+   "sec": "WEAPONS · BOWS",
+   "tags": [
+    "#Aimed"
+   ]
   },
   {
    "name": "Legendary Hunting Bow",
@@ -38298,10 +38436,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "100",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows — #Quick",
    "brief": "2 Phys · Pri\nRanged Room, Field · BRA",
    "base": "Shortbow",
-   "sec": "WEAPONS · BOWS"
+   "sec": "WEAPONS · BOWS",
+   "tags": [
+    "#Quick"
+   ]
   },
   {
    "name": "Improved Shortbow",
@@ -38310,10 +38451,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows — #Quick",
    "brief": "3 Phys · Pri\nRanged Room, Field · BRA",
    "base": "Shortbow",
-   "sec": "WEAPONS · BOWS"
+   "sec": "WEAPONS · BOWS",
+   "tags": [
+    "#Quick"
+   ]
   },
   {
    "name": "Advanced Shortbow",
@@ -38322,10 +38466,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows — #Quick",
    "brief": "4 Phys · Pri\nRanged Room, Field · BRA",
    "base": "Shortbow",
-   "sec": "WEAPONS · BOWS"
+   "sec": "WEAPONS · BOWS",
+   "tags": [
+    "#Quick"
+   ]
   },
   {
    "name": "Legendary Shortbow",
@@ -42477,10 +42624,14 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Quick #Concussive",
    "brief": "2 Mag · Pri\nMelee Touch · BRA",
    "base": "Blessed Brass Knuckles",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Quick",
+    "#Concussive"
+   ]
   },
   {
    "name": "Improved Blessed Brass Knuckles",
@@ -42489,10 +42640,14 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Quick #Concussive",
    "brief": "3 Mag · Pri\nMelee Touch · BRA",
    "base": "Blessed Brass Knuckles",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Quick",
+    "#Concussive"
+   ]
   },
   {
    "name": "Advanced Blessed Brass Knuckles",
@@ -42501,10 +42656,14 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Quick #Concussive",
    "brief": "4 Mag · Pri\nMelee Touch · BRA",
    "base": "Blessed Brass Knuckles",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Quick",
+    "#Concussive"
+   ]
   },
   {
    "name": "Legendary Blessed Brass Knuckles",
@@ -42528,10 +42687,14 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Illuminating #Guard",
    "brief": "2 Mag · Pri\nMelee Touch · BRA",
    "base": "Brightsword",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Illuminating",
+    "#Guard"
+   ]
   },
   {
    "name": "Improved Brightsword",
@@ -42540,10 +42703,14 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Illuminating #Guard",
    "brief": "3 Mag · Pri\nMelee Touch · BRA",
    "base": "Brightsword",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Illuminating",
+    "#Guard"
+   ]
   },
   {
    "name": "Advanced Brightsword",
@@ -42552,10 +42719,14 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Illuminating #Guard",
    "brief": "4 Mag · Pri\nMelee Touch · BRA",
    "base": "Brightsword",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Illuminating",
+    "#Guard"
+   ]
   },
   {
    "name": "Legendary Brightsword",
@@ -43112,10 +43283,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive",
    "brief": "2 Mag · Pri\nMelee Touch · BRA",
    "base": "Enchanted Hammer",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Concussive"
+   ]
   },
   {
    "name": "Improved Enchanted Hammer",
@@ -43124,10 +43298,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive",
    "brief": "3 Mag · Pri\nMelee Touch · BRA",
    "base": "Enchanted Hammer",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Concussive"
+   ]
   },
   {
    "name": "Advanced Enchanted Hammer",
@@ -43136,10 +43313,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive",
    "brief": "4 Mag · Pri\nMelee Touch · BRA",
    "base": "Enchanted Hammer",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Concussive"
+   ]
   },
   {
    "name": "Legendary Enchanted Hammer",
@@ -43224,10 +43404,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Quick",
    "brief": "2 Mag · Pri\nMelee Touch · AGI",
    "base": "Enchanted Scissors",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Quick"
+   ]
   },
   {
    "name": "Improved Enchanted Scissors",
@@ -43236,10 +43419,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Quick",
    "brief": "3 Mag · Pri\nMelee Touch · AGI",
    "base": "Enchanted Scissors",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Quick"
+   ]
   },
   {
    "name": "Advanced Enchanted Scissors",
@@ -43248,10 +43434,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Quick",
    "brief": "4 Mag · Pri\nMelee Touch · AGI",
    "base": "Enchanted Scissors",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Quick"
+   ]
   },
   {
    "name": "Legendary Enchanted Scissors",
@@ -43451,10 +43640,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Illuminating",
    "brief": "2 Mag · Pri\nMelee Step · AGI",
    "base": "Glowing Rings",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Illuminating"
+   ]
   },
   {
    "name": "Improved Glowing Rings",
@@ -43463,10 +43655,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Illuminating",
    "brief": "3 Mag · Pri\nMelee Step · AGI",
    "base": "Glowing Rings",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Illuminating"
+   ]
   },
   {
    "name": "Advanced Glowing Rings",
@@ -43475,10 +43670,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Illuminating",
    "brief": "4 Mag · Pri\nMelee Step · AGI",
    "base": "Glowing Rings",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Illuminating"
+   ]
   },
   {
    "name": "Legendary Glowing Rings",
@@ -43578,10 +43776,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "55",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Brutal",
    "brief": "2 Mag · Pri\nMelee Touch · BRA",
    "base": "Hallowed Axe",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Brutal"
+   ]
   },
   {
    "name": "Improved Hallowed Axe",
@@ -43590,10 +43791,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "220",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Brutal",
    "brief": "3 Mag · Pri\nMelee Touch · BRA",
    "base": "Hallowed Axe",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Brutal"
+   ]
   },
   {
    "name": "Advanced Hallowed Axe",
@@ -43602,10 +43806,13 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "880",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Brutal",
    "brief": "4 Mag · Pri\nMelee Touch · BRA",
    "base": "Hallowed Axe",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Brutal"
+   ]
   },
   {
    "name": "Legendary Hallowed Axe",
@@ -44201,10 +44408,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "350",
    "tier": 2,
-   "details": "Improved · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: INT · Metal (Iron)",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: INT · Metal (Iron) — #Spellconduit",
    "brief": "4 Mag · Pri\nMelee Touch · INT",
    "base": "Spellbound Bangles",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Spellconduit"
+   ]
   },
   {
    "name": "Advanced Spellbound Bangles",
@@ -44213,10 +44423,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1400",
    "tier": 3,
-   "details": "Advanced · 5 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: INT · Metal (Iron)",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: INT · Metal (Iron) — #Spellconduit",
    "brief": "5 Mag · Pri\nMelee Touch · INT",
    "base": "Spellbound Bangles",
-   "sec": "WEAPONS · ENCHANTED WEAPONS"
+   "sec": "WEAPONS · ENCHANTED WEAPONS",
+   "tags": [
+    "#Spellconduit"
+   ]
   },
   {
    "name": "Legendary Spellbound Bangles",
