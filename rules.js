@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797558618614,
-  "version": "v2.13",
-  "vname": "Back or Front"
+  "stamp": 1797559529336,
+  "version": "v2.14",
+  "vname": "Bag of Tricks"
  },
  "ref": {
   "notes": {

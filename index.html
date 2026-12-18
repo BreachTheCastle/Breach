@@ -1902,6 +1902,7 @@ body.compact .section-body{padding-top:6px;padding-bottom:6px}body.compact .rule
 .bk-bg { position: fixed; inset: 0; z-index: 17; pointer-events: none; }
 #bk-fx { position: fixed; inset: 0; z-index: 9600; pointer-events: none; overflow: hidden; }
 .bk-bit { position: absolute; display: block; pointer-events: none; transform: translate(-50%,-50%); will-change: transform, opacity; }
+.bk-iris{position:absolute;border-radius:50%;border:3px solid #f3c64b;box-shadow:0 0 0 7px rgba(243,198,75,.25),0 0 30px 6px rgba(243,198,75,.7),inset 0 0 30px 6px rgba(243,198,75,.6);pointer-events:none;z-index:2}.bk-iris i{position:absolute;inset:14px;border-radius:50%;border:2px dashed rgba(180,130,255,.9)}.bk-fly .w1,.bk-fly .w2{transform-origin:9px 7px;animation:bk-flap .16s ease-in-out infinite alternate}@keyframes bk-flap{to{transform:scaleX(.25)}}
 .bk-candle { position: fixed; inset: 0; z-index: 17; pointer-events: none; background: radial-gradient(ellipse 120% 90% at 50% 45%, rgba(255,190,90,.07) 0%, rgba(255,150,40,.10) 55%, rgba(70,30,5,calc(.42 * var(--k, 1))) 100%); }
 .bk-candle i { position: absolute; bottom: -120px; width: 520px; height: 520px; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,110,calc(.38 * var(--k, 1))) 0%, rgba(255,140,40,calc(.18 * var(--k, 1))) 40%, rgba(255,120,30,0) 70%); }
 .bk-candle i:first-child { left: -160px; } .bk-candle i:last-child { right: -160px; }
@@ -9255,6 +9256,25 @@ const BHBook = (() => {
     tear() { const t = now(); for (let i = 0; i < 6; i++) burst(t + i * 0.05 + Math.random() * 0.02, 0.09, { f0: 1800 + Math.random() * 1500, f1: 900, q: 0.8, peak: 0.22, attack: 0.004 }); },
     whoosh() { const t = now(); burst(t, 0.45, { f0: 400, f1: 2200, q: 0.6, peak: 0.16, attack: 0.15 }); },
     unmark() { const t = now(); burst(t, 0.07, { f0: 2200, q: 1.5, peak: 0.07, attack: 0.005 }); },
+    glass() { const t = now(); burst(t, 0.08, { type: "highpass", f0: 3000, peak: 0.3, attack: 0.002 }); for (let i = 0; i < 10; i++) tone(t + R2(0, 0.25), R2(2500, 6000), R2(0.1, 0.35), { peak: 0.03 }); burst(t + 0.15, 0.4, { type: "highpass", f0: 5000, peak: 0.06, attack: 0.01 }); },
+    thunder() { const t = now(); burst(t, 0.12, { type: "highpass", f0: 2000, peak: 0.25, attack: 0.002 }); burst(t + 0.05, 1.6, { type: "lowpass", f0: 400, f1: 60, peak: 0.35, attack: 0.08 }); burst(t + 0.4, 1.2, { type: "lowpass", f0: 200, f1: 50, peak: 0.2, attack: 0.2 }); },
+    rumble() { const t = now(); burst(t, 2.2, { type: "lowpass", f0: 220, f1: 50, peak: 0.1, attack: 0.5 }); },
+    wind() { const t = now(); burst(t, 0.9, { f0: 300, f1: 1400, q: 2, peak: 0.14, attack: 0.3 }); burst(t + 0.1, 0.8, { f0: 600, f1: 2400, q: 3, peak: 0.08, attack: 0.3 }); },
+    splash() { const t = now(); burst(t, 0.35, { type: "lowpass", f0: 2400, f1: 300, peak: 0.25, attack: 0.005 }); for (let i = 0; i < 4; i++) { const o = tone(t + 0.05 + i * 0.06, R2(500, 900), 0.12, { peak: 0.06 }); o.frequency.exponentialRampToValueAtTime(1600, t + 0.15 + i * 0.06); } },
+    tvoff() { const t = now(); const o = tone(t, 4000, 0.5, { peak: 0.03 }); o.frequency.exponentialRampToValueAtTime(200, t + 0.45); burst(t + 0.35, 0.06, { type: "lowpass", f0: 600, peak: 0.2, attack: 0.002 }); },
+    flap() { const t = now(); for (let i = 0; i < 4; i++) burst(t + i * 0.07, 0.05, { type: "lowpass", f0: 700, peak: 0.12, attack: 0.005 }); },
+    boom() { const t = now(); const o = tone(t, 120, 0.5, { peak: 0.25 }); o.frequency.exponentialRampToValueAtTime(40, t + 0.45); burst(t, 0.6, { type: "lowpass", f0: 1500, f1: 200, peak: 0.2, attack: 0.003 }); for (let i = 0; i < 10; i++) burst(t + 0.15 + R2(0, 0.5), 0.02, { type: "highpass", f0: 3000, peak: 0.08, attack: 0.002 }); },
+    whistle() { const t = now(); const o = tone(t, 800, 0.35, { peak: 0.04 }); o.frequency.exponentialRampToValueAtTime(2400, t + 0.32); },
+    notes() { const t = now(); [0, 4, 7, 12].forEach((n, i) => tone(t + i * 0.08, 523.25 * Math.pow(2, n / 12), 0.35, { type: "triangle", peak: 0.06 })); },
+    clang() { const t = now(); [1, 2.4, 3.9, 5.3].forEach((m, i) => tone(t + 0.25, 520 * m, 0.6 / (i + 1) + 0.1, { peak: 0.06 / (i + 1) })); burst(t + 0.25, 0.03, { type: "highpass", f0: 4000, peak: 0.2, attack: 0.001 }); },
+    gem() { const t = now(); [1760, 2217, 2637, 3520].forEach((f, i) => tone(t + i * 0.04, f, 0.4, { peak: 0.03 })); },
+    ghost() { const t = now(); const o = tone(t, 330, 1, { peak: 0.05, attack: 0.2 }); o.frequency.linearRampToValueAtTime(440, t + 0.5); o.frequency.linearRampToValueAtTime(300, t + 1); },
+    rattle() { const t = now(); for (let i = 0; i < 6; i++) burst(t + i * 0.05 + R2(0, 0.02), 0.03, { f0: R2(900, 1500), q: 6, peak: 0.15, attack: 0.002 }); },
+    roar() { const t = now(); burst(t, 0.8, { type: "lowpass", f0: 300, f1: 900, peak: 0.3, attack: 0.1 }); const o = tone(t, 90, 0.8, { type: "sawtooth", peak: 0.05, attack: 0.1 }); o.frequency.linearRampToValueAtTime(60, t + 0.8); },
+    pat() { const t = now(); for (let i = 0; i < 4; i++) burst(t + i * 0.12, 0.05, { type: "lowpass", f0: 500, peak: 0.12, attack: 0.003 }); },
+    blinds() { const t = now(); for (let i = 0; i < 9; i++) burst(t + i * 0.045, 0.03, { f0: 1800, q: 3, peak: 0.08, attack: 0.002 }); },
+    melt() { const t = now(); for (let i = 0; i < 5; i++) { const o = tone(t + i * 0.12, R2(300, 500), 0.2, { peak: 0.07 }); o.frequency.exponentialRampToValueAtTime(120, t + i * 0.12 + 0.18); } },
+    dust() { const t = now(); burst(t, 1.3, { type: "highpass", f0: 2500, f1: 6000, peak: 0.07, attack: 0.4 }); },
     dice() { const t = now(); let at = 0; for (let i = 0; i < 9; i++) { at += 0.03 + i * 0.012 + Math.random() * 0.03; burst(t + at, 0.025, { f0: 1600 + Math.random() * 2200, q: 4, peak: 0.25 - i * 0.02, attack: 0.002 }); } },
   };
   function play(name) {
@@ -9278,6 +9298,21 @@ const BHBook = (() => {
     // E Lydian, bright and dreamy: a shimmering harp.
     mystic: { prog: [[40, 47, 56, 59, 63], [42, 49, 54, 58, 61], [40, 47, 56, 59, 63], [37, 44, 49, 52, 56], [40, 47, 56, 59, 63], [45, 52, 57, 61, 64], [42, 49, 54, 58, 61], [40, 47, 56, 59, 63]],
       scale: [64, 66, 68, 70, 71, 73, 75, 76, 78], bpm: 56, pat: [0, 2, 4, 3, 1, 3, 4, 2, 0, 2, 4, 3, 1, 3, 4, 2], step: 0.25, oct: 12, pad: 0.05, flute: 0.3, skip: 0.25 },
+    // E minor at a gallop: a battle march with double drums.
+    battle: { prog: [[40, 47, 52, 55, 59], [36, 43, 48, 52, 55], [38, 45, 50, 54, 57], [40, 47, 52, 55, 59], [40, 47, 52, 55, 59], [36, 43, 48, 52, 55], [38, 45, 50, 54, 57], [35, 42, 47, 51, 54]],
+      scale: [64, 66, 67, 69, 71, 72, 74, 76, 78], bpm: 118, pat: [0, 1, 2, 1, 0, 1, 2, 3], step: 0.5, oct: 0, pad: 0.04, flute: 0.6, skip: 0.05, drum: 2 },
+    // D minor in a rolling six: a sea shanty.
+    sea: { prog: [[38, 45, 50, 53, 57], [38, 45, 50, 53, 57], [36, 43, 48, 52, 55], [36, 43, 48, 52, 55], [34, 41, 46, 50, 53], [41, 48, 53, 57, 60], [36, 43, 48, 52, 55], [38, 45, 50, 53, 57]],
+      scale: [62, 64, 65, 67, 69, 70, 72, 74, 76], bpm: 84, pat: [0, 2, 3, 1, 2, 3], step: 0.667, oct: 12, pad: 0.03, flute: 0.6, skip: 0.06, drum: true },
+    // D Phrygian dominant: a desert caravan.
+    desert: { prog: [[38, 45, 50, 54, 57], [39, 46, 51, 55, 58], [38, 45, 50, 54, 57], [38, 45, 50, 54, 57], [36, 43, 48, 51, 55], [39, 46, 51, 55, 58], [38, 45, 50, 54, 57], [38, 45, 50, 54, 57]],
+      scale: [62, 63, 66, 67, 69, 70, 72, 74, 75], bpm: 76, pat: [0, null, 2, 3, null, 2, 1, null], step: 0.5, oct: 0, pad: 0.04, flute: 0.7, skip: 0.1, drum: true },
+    // C major, high and sparse: a winter night with bells.
+    winter: { prog: [[36, 43, 48, 52, 55], [40, 47, 52, 55, 59], [33, 40, 45, 48, 52], [41, 48, 53, 57, 60], [36, 43, 48, 52, 55], [43, 50, 55, 59, 62], [41, 48, 53, 57, 60], [36, 43, 48, 52, 55]],
+      scale: [72, 74, 76, 79, 81, 84, 86], bpm: 50, pat: [0, null, 3, null, 4, null, 2, null], step: 0.5, oct: 12, pad: 0.06, flute: 0.15, skip: 0.3, bell: true, bellP: 0.7 },
+    // A minor, eerie: a haunted crypt with a wobbling ghost voice.
+    haunted: { prog: [[45, 52, 57, 60, 64], [44, 52, 56, 59, 64], [45, 52, 57, 60, 64], [41, 48, 53, 57, 60], [45, 52, 57, 60, 64], [38, 45, 50, 53, 57], [40, 47, 52, 56, 59], [45, 52, 57, 60, 64]],
+      scale: [69, 71, 72, 74, 75, 76, 77, 80, 81], bpm: 54, pat: [0, 3, 4, 3, 0, 3, 4, 2], step: 0.5, oct: 0, pad: 0.07, flute: 0.5, skip: 0.15, bell: true, bellP: 0.25 },
   };
   const ST = () => STYLES[cfg.musicStyle] || STYLES.calm;
   let mTimer = null, mBar = 0, mNext = 0, mel = 4;
@@ -9318,8 +9353,9 @@ const BHBook = (() => {
     const S = ST(), BEAT = 60 / S.bpm, ch = S.prog[mBar % S.prog.length];
     pad(t, [ch[0], ch[1]], BEAT * 4, S.pad);
     S.pat.forEach((k, i) => { if (k == null || (i && Math.random() < S.skip)) return; pluck(t + i * BEAT * S.step + Math.random() * 0.015, ch[k] + S.oct, i ? 0.07 : 0.1); });
-    if (S.drum) for (let b = 0; b < 4; b++) drum(t + b * BEAT, b % 2 === 0);
-    if (S.bell && Math.random() < 0.35) bell(t + BEAT * Math.floor(Math.random() * 4), ch[0] + 24);
+    if (S.drum === 2) for (let b = 0; b < 8; b++) drum(t + b * BEAT / 2, b % 2 === 0);
+    else if (S.drum) for (let b = 0; b < 4; b++) drum(t + b * BEAT, b % 2 === 0);
+    if (S.bell && Math.random() < (S.bellP || 0.35)) bell(t + BEAT * Math.floor(Math.random() * 4), ch[0] + 24);
     if (mBar % 8 >= 4 || Math.random() < S.flute) {
       let at = 0;
       while (at < 4) {
@@ -9461,9 +9497,15 @@ const BHBook = (() => {
     } else if (kind === "curtain") {
       const half = (side) => { const w = document.createElement("div"); w.className = "bk-strip"; Object.assign(w.style, { left: (side ? r.left + r.width / 2 : r.left) + "px", top: (r.top - top) + "px", width: (r.width / 2 + 1) + "px", height: Math.max(r.height, innerHeight) + "px" }); const cc = side ? c.cloneNode(true) : c; place(cc, r, top); cc.style.left = (side ? -r.width / 2 : 0) + "px"; cc.style.top = "0px"; w.appendChild(cc); L.appendChild(w); return w; };
       const l = half(0), rt = half(1);
-      l.animate([{ transform: "translateX(0)" }, { transform: "translateX(-105%)" }], { duration: 700, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" });
-      rt.animate([{ transform: "translateX(0)" }, { transform: "translateX(105%)" }], { duration: 700, easing: "cubic-bezier(.6,0,.3,1)", fill: "forwards" }).onfinish = done;
-      play("whoosh"); setTimeout(done, 1100);
+      // Heavy cloth: a soft shadow on the inner edge, a slow start, a gentle sway and a long, eased glide.
+      [l, rt].forEach((w, i) => {
+        const s = i ? 1 : -1, edge = document.createElement("div");
+        Object.assign(edge.style, { position: "absolute", top: 0, bottom: 0, width: "60px", [i ? "left" : "right"]: 0, background: `linear-gradient(to ${i ? "right" : "left"}, rgba(0,0,0,.22), rgba(0,0,0,0))`, pointerEvents: "none" });
+        w.appendChild(edge); w.style.transformOrigin = i ? "100% 0" : "0 0";
+        w.animate([{ transform: "translateX(0) scaleX(1) skewY(0deg)" }, { transform: `translateX(${s * 2}%) scaleX(.99) skewY(${s * 0.4}deg)`, offset: 0.18 }, { transform: `translateX(${s * 60}%) scaleX(.9) skewY(${s * 1.2}deg)`, offset: 0.65 }, { transform: `translateX(${s * 106}%) scaleX(.82) skewY(${s * 1.6}deg)` }], { duration: 1350, easing: "cubic-bezier(.42,0,.25,1)", fill: "forwards" }).onfinish = i ? done : null;
+      });
+      main && main.animate([{ filter: "brightness(.75)", transform: "scale(.985)" }, { filter: "none", transform: "none" }], { duration: 1350, easing: "ease-out" });
+      play("whoosh"); setTimeout(done, 1800);
     } else if (kind === "swirl") {
       place(c, r, top); L.appendChild(c); c.style.transformOrigin = `50% ${Math.min(innerHeight / 2, r.height / 2)}px`;
       c.animate([{ transform: "rotate(0) scale(1)", opacity: 1 }, { transform: "rotate(-200deg) scale(0)", opacity: 0 }], { duration: 700, easing: "cubic-bezier(.5,0,.8,.4)", fill: "forwards" }).onfinish = done;
@@ -9477,6 +9519,101 @@ const BHBook = (() => {
       const kf = []; for (let i = 0; i < 8; i++) kf.push({ transform: `translate(${(Math.random() - 0.5) * 30}px, ${(Math.random() - 0.5) * 8}px)`, filter: `hue-rotate(${Math.random() * 360}deg) contrast(1.5)`, clipPath: `inset(${Math.random() * 60}% 0 ${Math.random() * 30}% 0)`, opacity: 1 - i / 8 });
       kf.push({ opacity: 0 }); c.animate(kf, { duration: 450, easing: "steps(9)", fill: "forwards" }).onfinish = done;
       play("glitch"); setTimeout(done, 800);
+    } else if (["shatter", "crack", "blinds", "melt"].includes(kind)) {
+      // Cut the old page into pieces: each piece is a copy clipped to a shape.
+      const W = r.width, y0 = Math.max(0, top - r.top), y1 = Math.max(y0 + 50, innerHeight - r.top), Hc = y1 - y0;
+      const piece = poly => { const cc = c.cloneNode(true); place(cc, r, top); cc.style.clipPath = `polygon(${poly.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(",")})`; L.appendChild(cc); return cc; };
+      const svgNS = "http://www.w3.org/2000/svg", lines = (paths, col, w, glow) => { const s = document.createElementNS(svgNS, "svg"); Object.assign(s.style, { position: "absolute", left: r.left + "px", top: (r.top - top) + "px", width: W + "px", height: y1 + "px", overflow: "visible", pointerEvents: "none", zIndex: 2, filter: `drop-shadow(0 0 ${glow}px ${col})` }); s.innerHTML = paths.map(d => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>`).join(""); L.appendChild(s); s.querySelectorAll("path").forEach(pa => pa.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }], { duration: 130, fill: "forwards" })); return s; };
+      if (kind === "shatter") {
+        const cx = W * R2(0.35, 0.65), cy = y0 + Hc * R2(0.35, 0.6), P = 2 * (W + Hc);
+        const at = q => { q = ((q % P) + P) % P; return q < W ? [q, y0] : q < W + Hc ? [W, y0 + q - W] : q < 2 * W + Hc ? [W - (q - W - Hc), y1] : [0, y1 - (q - 2 * W - Hc)]; };
+        const corners = [W, W + Hc, 2 * W + Hc, P, P + W, P + W + Hc, P + 2 * W + Hc];
+        const n = 11, ts = Array.from({ length: n }, (_, i) => (i + R2(0.15, 0.85)) / n * P);
+        const cr = lines(ts.map(q => { const [x, y] = at(q), mx = (cx + x) / 2 + R2(-18, 18), my = (cy + y) / 2 + R2(-18, 18); return `M${cx} ${cy} L${mx} ${my} L${x} ${y}`; }), "#fff", 2, 3);
+        ts.forEach((a, i) => {
+          const b = i === n - 1 ? ts[0] + P : ts[i + 1];
+          const poly = [[cx, cy], at(a), ...corners.filter(k => k > a && k < b).map(at), at(b)];
+          const mx = poly.reduce((s, q) => s + q[0], 0) / poly.length, my = poly.reduce((s, q) => s + q[1], 0) / poly.length;
+          const dx = mx - cx, dy = my - cy, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, k = R2(60, 170);
+          const cc = piece(poly); cc.style.transformOrigin = `${mx}px ${my}px`;
+          cc.animate([{ transform: "none" }, { transform: `translate(${ux * 6}px,${uy * 6}px)`, offset: 0.12 }, { transform: `translate(${ux * k}px,${uy * k + innerHeight}px) rotate(${R2(-50, 50)}deg)`, opacity: 0.85 }], { duration: R2(850, 1150), delay: 150, easing: "cubic-bezier(.4,0,1,.6)", fill: "both" });
+        });
+        cr.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, delay: 150, fill: "forwards" });
+        main && main.animate([{ filter: "brightness(1.35)" }, { filter: "none" }], { duration: 700 });
+        play("glass"); setTimeout(done, 1500);
+      } else if (kind === "crack") {
+        const pts = Array.from({ length: 12 }, (_, k) => [W / 2 + R2(-W * 0.07, W * 0.07), y0 + k / 11 * Hc]);
+        const left = piece([[0, y0], ...pts, [0, y1]]), right = piece([[W, y0], ...pts, [W, y1]]);
+        const bolt = lines(["M" + pts.map(([x, y]) => `${x} ${y}`).join(" L")], "#e8f6ff", 3, 8);
+        const fl = document.createElement("div"); Object.assign(fl.style, { position: "absolute", inset: 0, background: "#fff", pointerEvents: "none", zIndex: 3 }); L.appendChild(fl);
+        fl.animate([{ opacity: 0.85 }, { opacity: 0 }], { duration: 260, fill: "forwards" });
+        [[left, -1], [right, 1]].forEach(([el, s]) => { el.style.transformOrigin = `${s < 0 ? 0 : W}px ${y1}px`; el.animate([{ transform: "none" }, { transform: `rotate(${s * 2}deg)`, offset: 0.2 }, { transform: `translate(${s * W * 0.35}px, ${innerHeight * 0.9}px) rotate(${s * 22}deg)`, opacity: 0.9 }], { duration: 950, delay: 160, easing: "cubic-bezier(.45,0,1,.6)", fill: "both" }); });
+        bolt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 120, fill: "forwards" });
+        play("thunder"); setTimeout(done, 1400);
+      } else if (kind === "blinds") {
+        L.style.perspective = "1400px"; const n = 9;
+        for (let i = 0; i < n; i++) { const ya = y0 + Hc * i / n, yb = y0 + Hc * (i + 1) / n + 1; const cc = piece([[0, ya], [W, ya], [W, yb], [0, yb]]); cc.style.transformOrigin = `50% ${(ya + yb) / 2}px`;
+          cc.animate([{ transform: "rotateX(0)", filter: "none" }, { transform: "rotateX(90deg)", filter: "brightness(.6)" }], { duration: 480, delay: i * 50, easing: "cubic-bezier(.5,0,.5,1)", fill: "both" }); }
+        play("blinds"); setTimeout(done, 1100);
+      } else {
+        const n = 12;
+        for (let i = 0; i < n; i++) { const xa = W * i / n, xb = W * (i + 1) / n + 1; const cc = piece([[xa, y0], [xb, y0], [xb, y1], [xa, y1]]); cc.style.transformOrigin = `50% ${y0}px`;
+          cc.animate([{ transform: "none", filter: "none" }, { transform: "translateY(10px) scaleY(1.05)", offset: 0.25 }, { transform: `translateY(${innerHeight}px) scaleY(1.8)`, filter: "blur(3px)", opacity: 0.6 }], { duration: R2(850, 1100), delay: R2(0, 280), easing: "cubic-bezier(.5,0,.9,.6)", fill: "both" }); }
+        main && main.animate([{ filter: "saturate(.4)" }, { filter: "none" }], { duration: 1100 });
+        play("melt"); setTimeout(done, 1600);
+      }
+    } else if (kind === "iris") {
+      place(c, r, top); L.appendChild(c);
+      const cx = r.left + r.width / 2, cy = (innerHeight - top) / 2, R = Math.hypot(innerWidth, innerHeight) * 0.6;
+      const ccx = cx - r.left, ccy = cy - (r.top - top), ease = "cubic-bezier(.6,0,.35,1)";
+      c.animate([{ clipPath: `circle(${R}px at ${ccx}px ${ccy}px)` }, { clipPath: `circle(0px at ${ccx}px ${ccy}px)` }], { duration: 950, easing: ease, fill: "forwards" });
+      const ring = document.createElement("div"); ring.className = "bk-iris"; Object.assign(ring.style, { left: cx + "px", top: cy + "px", width: 2 * R + "px", height: 2 * R + "px" }); ring.innerHTML = "<i></i>"; L.appendChild(ring);
+      ring.animate([{ transform: "translate(-50%,-50%) scale(1) rotate(0deg)" }, { transform: "translate(-50%,-50%) scale(0.001) rotate(260deg)" }], { duration: 950, easing: ease, fill: "forwards" }).onfinish = done;
+      play("mystic"); setTimeout(() => play("chime"), 600); setTimeout(done, 1300);
+    } else if (kind === "dust") {
+      place(c, r, top); L.appendChild(c);
+      const W = innerWidth, H = Math.max(1, innerHeight - top), cv = document.createElement("canvas"); cv.className = "bk-fire"; cv.width = W; cv.height = H; L.appendChild(cv);
+      const g = cv.getContext("2d"), ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2a1a3a";
+      const cols = [ink, "#8a6a4a", "#b89a6a", "#5a4632"], parts = [], T = 1300, t0 = performance.now();
+      const step = ts => {
+        const k = Math.min(1, (ts - t0) / T), edge = -8 + k * 116;
+        c.style.webkitMaskImage = c.style.maskImage = `linear-gradient(to right, transparent ${edge - 5}%, #000 ${edge + 5}%)`;
+        if (k < 1) for (let i = 0; i < 16; i++) parts.push({ x: r.left + r.width * (edge + R2(-4, 4)) / 100, y: R2(0, H), vx: R2(1, 4.5), vy: R2(-2.6, -0.4), s: R2(1, 3), life: 1, c: cols[i % 4] });
+        g.clearRect(0, 0, W, H);
+        for (const q of parts) { q.x += q.vx; q.y += q.vy; q.vy -= 0.02; q.life -= 0.018; if (q.life > 0) { g.globalAlpha = q.life; g.fillStyle = q.c; g.fillRect(q.x, q.y, q.s, q.s); } }
+        if (k < 1 || parts.some(q => q.life > 0) && ts - t0 < T + 900) requestAnimationFrame(step); else done();
+      };
+      requestAnimationFrame(step); play("dust"); setTimeout(done, 2600);
+    } else if (kind === "flip" || kind === "tv") {
+      place(c, r, top); L.appendChild(c);
+      const y0 = Math.max(0, top - r.top), mid = y0 + (innerHeight - Math.max(top, r.top)) / 2;
+      c.style.transformOrigin = `50% ${mid}px`;
+      const mo = main ? `50% ${innerHeight / 2 - main.getBoundingClientRect().top}px` : "50% 50%";
+      if (kind === "flip") {
+        L.style.perspective = "2000px";
+        c.animate([{ transform: "rotateY(0deg)", filter: "none" }, { transform: `rotateY(${dir * 90}deg)`, filter: "brightness(.65)" }], { duration: 380, easing: "cubic-bezier(.5,0,.9,.6)", fill: "forwards" });
+        main && main.animate([{ transform: `perspective(2000px) rotateY(${-dir * 90}deg)`, transformOrigin: mo, opacity: 0 }, { transform: `perspective(2000px) rotateY(${-dir * 90}deg)`, transformOrigin: mo, opacity: 0, offset: 0.5 }, { transform: "perspective(2000px) rotateY(0deg)", transformOrigin: mo, opacity: 1 }], { duration: 780, easing: "cubic-bezier(.2,.6,.3,1)" });
+        play("whoosh"); setTimeout(done, 900);
+      } else {
+        c.animate([{ transform: "scale(1,1)", filter: "brightness(1)" }, { transform: "scale(1,.006)", filter: "brightness(3)", offset: 0.55 }, { transform: "scale(0,.006)", filter: "brightness(5)", offset: 0.88 }, { transform: "scale(0,0)", opacity: 0 }], { duration: 620, easing: "ease-in", fill: "forwards" });
+        const dotEl = document.createElement("div"); Object.assign(dotEl.style, { position: "absolute", left: (r.left + r.width / 2) + "px", top: (r.top - top + mid) + "px", width: "16px", height: "16px", borderRadius: "50%", background: "radial-gradient(circle,#fff,rgba(255,255,255,0) 70%)", transform: "translate(-50%,-50%)", zIndex: 2 }); L.appendChild(dotEl);
+        dotEl.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], { duration: 800, fill: "forwards" });
+        main && main.animate([{ transform: "scale(1,.01)", transformOrigin: mo, filter: "brightness(3)", opacity: 0 }, { transform: "scale(1,.01)", transformOrigin: mo, filter: "brightness(3)", opacity: 0, offset: 0.62 }, { transform: "scale(1,1)", transformOrigin: mo, filter: "none", opacity: 1 }], { duration: 1000, easing: "cubic-bezier(.2,.8,.3,1)" });
+        play("tvoff"); setTimeout(done, 1100);
+      }
+    } else if (kind === "wind") {
+      place(c, r, top); L.appendChild(c); c.style.transformOrigin = "0 50%";
+      c.animate([{ transform: "none", filter: "blur(0)", opacity: 1 }, { transform: `translateX(${-dir * 18}px) skewX(${dir * 3}deg)`, offset: 0.2 }, { transform: `translateX(${dir * 110}vw) skewX(${-dir * 25}deg) rotate(${dir * 3}deg)`, filter: "blur(5px)", opacity: 0 }], { duration: 900, easing: "cubic-bezier(.5,0,.7,.4)", fill: "forwards" }).onfinish = done;
+      for (let i = 0; i < 26; i++) { const sx = dir > 0 ? R_(-40, innerWidth * 0.3) : R_(innerWidth * 0.7, innerWidth + 40), sy = R_(top, innerHeight);
+        fly(bit(sx, sy, { width: R_(4, 9) + "px", height: R_(2, 4) + "px", borderRadius: "70% 0 70% 0", background: ["#b8a07a", "#8a6a4a", "#d6c49a", "#7a8a4a"][i % 4] }), dir * R_(500, 1000), R_(-120, 60), { rot: R_(-720, 720), s1: 1, dur: R_(700, 1100), delay: R_(0, 300), ease: "cubic-bezier(.3,0,.7,1)" }); }
+      play("wind"); setTimeout(done, 1300);
+    } else if (kind === "sink") {
+      place(c, r, top); L.appendChild(c);
+      c.animate([{ transform: "none", filter: "none", opacity: 1 }, { transform: "translateY(10px) scale(.99)", filter: "blur(1px) hue-rotate(60deg)", opacity: 0.9, offset: 0.3 }, { transform: "translateY(60px) scale(.94)", filter: "blur(6px) hue-rotate(170deg) saturate(.5) brightness(.75)", opacity: 0 }], { duration: 1000, easing: "ease-in", fill: "forwards" }).onfinish = done;
+      const cx = r.left + r.width / 2, cy = top + (innerHeight - top) / 2;
+      for (let i = 0; i < 4; i++) setTimeout(() => ring(cx + R_(-40, 40), cy + R_(-30, 30), "rgba(60,130,190,.75)", { size: 24, grow: 14, dur: 1100, width: 2, glow: false }), i * 170);
+      main && main.animate([{ transform: "translateY(-20px)", filter: "blur(6px)", opacity: 0 }, { transform: "none", filter: "none", opacity: 1 }], { duration: 1000, easing: "ease-out" });
+      play("splash"); setTimeout(done, 1400);
     } else {
       place(c, r, top); L.appendChild(c);
       c.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-10px)" }], { duration: 400, easing: "ease", fill: "forwards" }).onfinish = done;
@@ -9532,8 +9669,35 @@ const BHBook = (() => {
     poison(x, y) { for (let i = 0; i < 7; i++) fly(dot(x, y, R_(5, 11), "radial-gradient(circle at 35% 35%, #d8ff8a, #5fbf1a 60%, #2c5a0a)"), R_(-18, 18), R_(-50, -20), { s0: 0.4, s1: 1.3, dur: R_(600, 1000), ease: "ease-out" }); ring(x, y, "#7ddc2c", { size: 10, grow: 3, glow: false }); },
     shadow(x, y) { for (let i = 0; i < 9; i++) { const a = R_(0, 6.28), r = R_(15, 40); fly(dot(x, y, R_(8, 16), "radial-gradient(circle, rgba(40,0,60,.8), rgba(40,0,60,0) 70%)"), Math.cos(a) * r, Math.sin(a) * r, { s0: 0.6, s1: 1.6, dur: R_(600, 900) }); } ring(x, y, "#5b2a86", { size: 30, grow: 0.2, dur: 500, glow: false }); },
     flame(x, y) { for (let i = 0; i < 10; i++) fly(dot(x, y, R_(6, 12), `radial-gradient(circle, ${["#fff1a8", "#ffb030", "#ff5a1a"][i % 3]}, rgba(255,80,0,0) 70%)`), R_(-12, 12), R_(-55, -25), { s0: 1, s1: 0.2, dur: R_(500, 800), ease: "ease-out" }); },
+    notes(x, y) { for (let i = 0; i < 6; i++) fly(glyph(x, y, "♪♫♩♬"[i % 4], ["#6a3fb5", "#2a6fb5", "#b53f7a"][i % 3], R_(13, 20)), R_(-35, 35), R_(-75, -35), { rot: R_(-30, 30), s0: 0.6, s1: 1, dur: R_(900, 1300), delay: i * 60, ease: "ease-out", mid: { transform: `translate(calc(-50% + ${R_(-15, 15)}px), calc(-50% - 20px)) scale(1)`, opacity: 1, offset: 0.4 } }); },
+    skulls(x, y) { fly(glyph(x, y, "☠", "#efe9dc", 26, { textShadow: "0 0 4px #000, 0 0 1px #000" }), 0, -40, { s0: 0.3, s1: 1.3, dur: 1000, mid: { transform: "translate(-50%,calc(-50% - 12px)) scale(1.2)", opacity: 1, offset: 0.3 }, ease: "ease-out" }); FX.smoke(x, y); },
+    swords(x, y) { [-1, 1].forEach(s => { const e = bit(x, y, { width: "4px", height: "40px", background: "linear-gradient(#f2f6ff, #9aa7bb 75%, #c9a23a 75%, #c9a23a 80%, #6b4a1f 80%)", borderRadius: "2px", boxShadow: "0 0 4px rgba(0,0,0,.4)" });
+      e.animate([{ transform: `translate(${-50 + s * 900}%,-50%) rotate(${s * 80}deg)`, opacity: 0 }, { transform: `translate(-50%,-50%) rotate(${s * 40}deg)`, opacity: 1, offset: 0.35 }, { transform: `translate(-50%,-50%) rotate(${s * 40}deg)`, opacity: 1, offset: 0.75 }, { transform: `translate(-50%,-50%) rotate(${s * 40}deg)`, opacity: 0 }], { duration: 850, easing: "cubic-bezier(.3,1.3,.6,1)", fill: "both" }).onfinish = () => e.remove(); });
+      setTimeout(() => { for (let i = 0; i < 9; i++) { const a = R_(0, 6.28), r = R_(12, 32); fly(dot(x, y, 3, "#fff3b0", { boxShadow: "0 0 5px #ffb300" }), Math.cos(a) * r, Math.sin(a) * r, { dur: 420 }); } }, 290); },
+    dice(x, y) { for (let i = 0; i < 3; i++) { const dx = R_(-45, 45); fly(glyph(x, y, "⚀⚁⚂⚃⚄⚅"[R_(0, 6) | 0], "#2a1a3a", 24, { background: "#fffaf0", borderRadius: "5px", lineHeight: "22px", boxShadow: "0 2px 4px rgba(0,0,0,.35)" }), dx, R_(5, 30), { rot: R_(-540, 540), s1: 1, dur: R_(850, 1050), ease: "cubic-bezier(.3,0,.7,1)", mid: { transform: `translate(calc(-50% + ${dx / 2}px), calc(-50% - ${R_(30, 55)}px)) scale(1) rotate(180deg)`, opacity: 1, offset: 0.45 } }); } },
+    feathers(x, y) { for (let i = 0; i < 6; i++) fly(bit(x, y, { width: "5px", height: "18px", borderRadius: "50% 50% 50% 50% / 70% 70% 30% 30%", background: ["#fbfaf5", "#d9d2c3", "#3b3b3b"][i % 3], boxShadow: "0 0 1px rgba(0,0,0,.6)" }), R_(-50, 50), R_(10, 50), { rot: R_(-200, 200), s0: 0.6, s1: 1, dur: R_(1200, 1700), ease: "ease-out", mid: { transform: `translate(calc(-50% + ${R_(-30, 30)}px), calc(-50% - ${R_(15, 30)}px)) scale(1) rotate(${R_(-60, 60)}deg)`, opacity: 1, offset: 0.3 } }); },
+    sunburst(x, y) { for (let i = 0; i < 12; i++) { const a = i * 30; const e = bit(x, y, { width: "3px", height: "16px", background: "linear-gradient(#fff6c0, #ffb300)", borderRadius: "2px", boxShadow: "0 0 6px #ffcf40" });
+      e.animate([{ transform: `translate(-50%,-50%) rotate(${a}deg) translateY(-6px) scaleY(.3)`, opacity: 1 }, { transform: `translate(-50%,-50%) rotate(${a}deg) translateY(-40px) scaleY(1.2)`, opacity: 0 }], { duration: 650, easing: "ease-out", fill: "both" }).onfinish = () => e.remove(); }
+      fly(dot(x, y, 18, "radial-gradient(circle, #fffbe0, #ffd34a 60%, rgba(255,180,0,0))"), 0, 0, { s0: 0.4, s1: 1.8, dur: 600 }); },
+    moon(x, y) { fly(glyph(x, y, "☾", "#e8ecff", 30, { textShadow: "0 0 10px #8aa0ff, 0 0 2px #223" }), 0, -45, { s0: 0.5, s1: 1.1, dur: 1300, ease: "ease-out", mid: { transform: "translate(-50%,calc(-50% - 15px)) scale(1)", opacity: 1, offset: 0.4 } });
+      for (let i = 0; i < 4; i++) fly(glyph(x, y, "✦", "#cfd8ff", R_(7, 11), { textShadow: "0 0 5px #5a70d0" }), R_(-35, 35), R_(-50, -10), { s0: 0, s1: 1, dur: 1100, delay: 150 + i * 90 }); },
+    bats(x, y) { for (let i = 0; i < 5; i++) { const dx = R_(-90, 90), dy = R_(-80, -30); fly(glyph(x, y, "🦇", "#222", R_(14, 20)), dx, dy, { s0: 0.4, s1: 1, dur: R_(800, 1100), ease: "ease-in", mid: { transform: `translate(calc(-50% + ${dx * 0.3 + R_(-20, 20)}px), calc(-50% + ${dy * 0.5}px)) scale(.9)`, opacity: 1, offset: 0.4 } }); } },
+    butterflies(x, y) { for (let i = 0; i < 4; i++) { const col = ["#ff9f43", "#5f9fff", "#c77dff", "#ffd23f"][i]; const e = bit(x, y, { width: "18px", height: "14px" }, `<svg class="bk-fly" viewBox="0 0 18 14" width="18" height="14"><g fill="${col}" stroke="#2a1a1a" stroke-width=".6"><path class="w1" d="M9 7 C4 -1 -1 2 2 7 C-1 12 5 14 9 7Z"/><path class="w2" d="M9 7 C14 -1 19 2 16 7 C19 12 13 14 9 7Z"/></g><rect x="8.4" y="3" width="1.2" height="8" rx=".6" fill="#2a1a1a"/></svg>`);
+      const dx = R_(-70, 70), dy = R_(-90, -40); fly(e, dx, dy, { s0: 0.5, s1: 1, dur: R_(1300, 1800), ease: "ease-in-out", mid: { transform: `translate(calc(-50% + ${-dx * 0.4}px), calc(-50% + ${dy * 0.4}px)) scale(1) rotate(${R_(-20, 20)}deg)`, opacity: 1, offset: 0.45 } }); } },
+    ripple(x, y) { for (let i = 0; i < 3; i++) setTimeout(() => ring(x, y, "rgba(60,130,190,.85)", { size: 10, grow: 6, dur: 900, width: 1.5, glow: false }), i * 160); },
+    fireworks(x, y) { const s = dot(x, y, 4, "#fff6c0", { boxShadow: "0 0 6px #ffd34a" }), h = R_(40, 70);
+      s.animate([{ transform: "translate(-50%,-50%)", opacity: 1 }, { transform: `translate(-50%, calc(-50% - ${h}px))`, opacity: 1 }], { duration: 320, easing: "ease-out", fill: "both" }).onfinish = () => { s.remove(); const hue = R_(0, 360); play("boom");
+        for (let i = 0; i < 18; i++) { const a = i / 18 * 6.28, r = R_(25, 42); fly(dot(x, y - h, 4, `hsl(${hue + R_(-30, 30)},95%,58%)`, { boxShadow: `0 0 6px hsl(${hue},95%,55%)` }), Math.cos(a) * r, Math.sin(a) * r + 12, { s1: 0.4, dur: R_(700, 950), ease: "cubic-bezier(.1,.7,.5,1)" }); } }; },
+    circle(x, y) { const e = bit(x, y, { width: "64px", height: "64px" }, `<svg viewBox="-32 -32 64 64" width="64" height="64" fill="none" stroke="#8a5cff" stroke-width="1.6"><circle r="28" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" to="0" dur=".45s" fill="freeze"/></circle><circle r="22" stroke-dasharray="3 3"/><path d="M0 -22 L19 11 L-19 11Z M0 22 L19 -11 L-19 -11Z" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" to="0" begin=".2s" dur=".45s" fill="freeze"/></path></svg>`);
+      e.style.filter = "drop-shadow(0 0 4px #b48cff)"; e.animate([{ transform: "translate(-50%,-50%) rotate(0deg) scale(.6)", opacity: 1 }, { transform: "translate(-50%,-50%) rotate(90deg) scale(1)", opacity: 1, offset: 0.7 }, { transform: "translate(-50%,-50%) rotate(120deg) scale(1.15)", opacity: 0 }], { duration: 1200, easing: "ease-out", fill: "both" }).onfinish = () => e.remove(); },
+    gems(x, y) { for (let i = 0; i < 6; i++) { const dx = R_(-40, 40); fly(glyph(x, y, "◆", ["#e0115f", "#0f9d58", "#2b6cff", "#9c27b0", "#00bcd4", "#ffc107"][i], R_(11, 16), { textShadow: "0 0 3px #fff, 0 0 8px currentColor" }), dx, R_(10, 35), { rot: R_(-200, 200), s1: 0.9, dur: R_(750, 950), ease: "cubic-bezier(.3,0,.8,.6)", mid: { transform: `translate(calc(-50% + ${dx / 2}px), calc(-50% - ${R_(25, 45)}px)) scale(1)`, opacity: 1, offset: 0.4 } }); } },
+    shockwave(x, y) { ring(x, y, "rgba(255,255,255,.95)", { size: 10, grow: 9, dur: 550, width: 4 }); ring(x, y, "rgba(90,140,230,.85)", { size: 10, grow: 6, dur: 450, width: 2 }); const m = document.getElementById("main"); m && m.animate([{ transform: "translate(0,0)" }, { transform: "translate(-3px,2px)" }, { transform: "translate(3px,-2px)" }, { transform: "translate(-2px,1px)" }, { transform: "translate(0,0)" }], { duration: 260 }); },
+    paws(x, y) { const a = R_(0, 6.28); for (let i = 0; i < 4; i++) { const d = 12 + i * 18, side = i % 2 ? 7 : -7, px = x + Math.cos(a) * d - Math.sin(a) * side, py = y + Math.sin(a) * d + Math.cos(a) * side; setTimeout(() => fly(glyph(px, py, "🐾", "#5a3a22", 14), 0, 0, { s0: 1, s1: 1, dur: 900, ease: "ease-in" }), i * 120); } },
+    ghosts(x, y) { for (let i = 0; i < 3; i++) { const dx = R_(-40, 40); fly(glyph(x, y, "👻", "#fff", R_(16, 22), { filter: "drop-shadow(0 0 4px rgba(120,150,255,.9))" }), dx, R_(-85, -50), { s0: 0.4, s1: 1.1, o0: 0.9, dur: R_(1100, 1500), delay: i * 120, ease: "ease-out", mid: { transform: `translate(calc(-50% + ${-dx * 0.5}px), calc(-50% - 30px)) scale(1)`, opacity: 0.85, offset: 0.5 } }); } },
+    dragon(x, y) { const a = R_(-0.6, 0.6) - 1.57; for (let i = 0; i < 22; i++) { const s = a + R_(-0.35, 0.35), r = R_(40, 90); fly(dot(x, y, R_(7, 14), `radial-gradient(circle, ${["#fff3b0", "#ffb030", "#ff5a1a", "#c22a0a"][i % 4]}, rgba(255,80,0,0) 70%)`), Math.cos(s) * r, Math.sin(s) * r, { s0: 0.4, s1: 1.8, dur: R_(450, 700), delay: i * 12, ease: "cubic-bezier(.1,.8,.4,1)" }); } },
   };
-  const FX_SND = { ink: "quill", glow: "chime", stamp: "stamp", sparks: "zap", frost: "frost", rune: "mystic", blood: "drip", leaves: "rustle", petals: "rustle", coins: "coin", lightning: "zap", bubbles: "bloop", smoke: "puff", stars: "chime", holy: "holy", hearts: "pluck", pixels: "blip", confetti: "pop", poison: "bloop", shadow: "mystic", flame: "puff" };
+  const FX_SND = { ink: "quill", glow: "chime", stamp: "stamp", sparks: "zap", frost: "frost", rune: "mystic", blood: "drip", leaves: "rustle", petals: "rustle", coins: "coin", lightning: "zap", bubbles: "bloop", smoke: "puff", stars: "chime", holy: "holy", hearts: "pluck", pixels: "blip", confetti: "pop", poison: "bloop", shadow: "mystic", flame: "puff",
+    notes: "notes", skulls: "rattle", swords: "clang", dice: "dice", feathers: "rustle", sunburst: "holy", moon: "chime", bats: "flap", butterflies: "rustle", ripple: "splash", fireworks: "whistle", circle: "mystic", gems: "gem", shockwave: "boom", paws: "pat", ghosts: "ghost", dragon: "roar" };
   function markFx(x, y, on) {
     if (!on) { play("unmark"); return; }
     const k = cfg.mark; if (!k || k === "none" || !FX[k]) return;
@@ -9556,6 +9720,11 @@ const BHBook = (() => {
     const h = () => body.getBoundingClientRect().height;
     const frames = kind === "fade" ? (H => [{ opacity: 0, transform: "translateY(-6px)" }, { opacity: 1, transform: "none" }])
       : kind === "scroll" ? (H => [{ transform: "scaleY(0)", transformOrigin: "top", opacity: 0.4, filter: "sepia(.6)" }, { transform: "scaleY(1)", transformOrigin: "top", opacity: 1, filter: "none" }])
+      : kind === "swing" ? (H => [{ transform: "perspective(900px) rotateX(-75deg)", transformOrigin: "top", opacity: 0 }, { transform: "perspective(900px) rotateX(0deg)", transformOrigin: "top", opacity: 1 }])
+      : kind === "blur" ? (H => [{ filter: "blur(8px)", opacity: 0 }, { filter: "blur(0)", opacity: 1 }])
+      : kind === "slide" ? (H => [{ transform: "translateX(-28px)", opacity: 0 }, { transform: "none", opacity: 1 }])
+      : kind === "magic" ? (H => [{ filter: "brightness(1.8) drop-shadow(0 0 10px #f3c64b)", transform: "scale(.97)", opacity: 0 }, { filter: "none", transform: "none", opacity: 1 }])
+      : kind === "zoom" ? (H => [{ transform: "scale(1.12)", opacity: 0 }, { transform: "none", opacity: 1 }])
       : kind === "pop" ? (H => [{ transform: "scale(.85)", opacity: 0 }, { transform: "scale(1.02)", opacity: 1, offset: 0.7 }, { transform: "scale(1)", opacity: 1 }])
       : (H => [{ height: "0px", opacity: 0, overflow: "hidden" }, { height: H + "px", opacity: 1, overflow: "hidden" }]);
     if (closing) {
@@ -9588,22 +9757,50 @@ const BHBook = (() => {
     runes:    { n: 30, col: () => `rgba(130,80,210,${0.65 + Math.random() * 0.35})`, size: [14, 26], vx: [-0.15, 0.15], vy: [-0.5, -0.15], glow: "#9b6bff", rune: true, twinkle: true },
     fog:      { n: 16, col: () => "rgba(140,135,130,.30)", size: [140, 300], vx: [0.15, 0.45], vy: [-0.05, 0.05], fog: true },
     candle:   { n: 0 },
+    lanterns: { n: 18, col: () => ["#ffb347", "#ff9a3c", "#ffcc66"][Math.random() * 3 | 0], size: [5, 9], vx: [-0.15, 0.15], vy: [-0.6, -0.25], wobble: 0.4, glow: "#ff8c1a", lantern: true },
+    wisps:    { n: 22, col: () => `rgba(${60 + Math.random() * 60 | 0},${170 + Math.random() * 40 | 0},255,.95)`, size: [3, 6], vx: [-0.5, 0.5], vy: [-0.5, 0.5], glow: "#1fa8e0", twinkle: true, wander: true, soft: true },
+    motes:    { n: 60, col: () => `rgba(240,${190 + Math.random() * 40 | 0},90,.95)`, size: [1.4, 3.2], vx: [-0.1, 0.1], vy: [-0.7, -0.2], glow: "#c98a10", twinkle: true },
+    aurora:   { n: 4, col: () => ["rgba(30,170,120,.34)", "rgba(50,120,210,.32)", "rgba(140,70,210,.3)", "rgba(30,180,170,.32)"][Math.random() * 4 | 0], size: [40, 90], vx: [0, 0], vy: [0, 0], still: true, aurora: true },
+    shooting: { n: 4, col: () => "#fff6d0", size: [1.6, 2.6], vx: [9, 14], vy: [3, 6], glow: "#e0a020", streak: true, tail: 10, wait: [20, 240] },
+    sand:     { n: 150, col: () => `rgba(${165 + Math.random() * 40 | 0},${125 + Math.random() * 30 | 0},70,.8)`, size: [1, 2.2], vx: [4, 8], vy: [0.3, 1.2], wobble: 0.4 },
+    blizzard: { n: 260, col: () => `rgba(255,255,255,${0.75 + Math.random() * 0.25})`, size: [1.5, 4], vx: [1.5, 3.5], vy: [2, 4.5], wobble: 0.8, glow: "rgba(60,75,100,.7)" },
+    glitch:   { n: 10, col: () => ["rgba(0,229,255,.45)", "rgba(255,43,214,.45)", "rgba(57,255,20,.4)", "rgba(20,20,20,.35)"][Math.random() * 4 | 0], size: [10, 140], vx: [0, 0], vy: [0, 0], still: true, glitch: true },
+    notes:    { n: 26, col: () => ["rgba(90,50,160,.75)", "rgba(40,90,160,.75)", "rgba(150,40,90,.7)"][Math.random() * 3 | 0], size: [14, 24], vx: [-0.2, 0.2], vy: [-0.6, -0.2], wobble: 0.8, rune: true, chars: "♪♫♩♬" },
+    storm:    { n: 180, col: () => "rgba(110,140,190,.6)", size: [1, 1.8], vx: [-1.6, -1], vy: [10, 15], streak: true, flash: true },
+    feathers: { n: 22, col: () => ["#fbfaf5", "#d9d2c3", "#8d8578", "#3b3b3b"][Math.random() * 4 | 0], size: [6, 10], vx: [0.2, 0.8], vy: [0.3, 0.8], leaf: true, thin: 0.22, wobble: 2.2, glow: "rgba(0,0,0,.35)" },
+    void:     { n: 50, col: () => `rgba(${50 + Math.random() * 50 | 0},15,${100 + Math.random() * 80 | 0},.85)`, size: [2, 5], vx: [-0.3, 0.3], vy: [-0.3, 0.3], glow: "#5a1faf", wander: true, twinkle: true, soft: true },
   };
+  let bgFlash = 0;
   const RUNES = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ";
   const rnd = ([a, b]) => a + Math.random() * (b - a);
   function bgSpawn(d, anyY) {
     const W = innerWidth, H = innerHeight;
     const y = anyY ? Math.random() * H : d.vy[0] < 0 ? H + 10 : -10;
     const k = +cfg.bgAmt || 1;
-    return { x: d.fog && !anyY ? -300 : Math.random() * W, y: anyY || d.still || d.fog ? Math.random() * H : y, vx: rnd(d.vx), vy: rnd(d.vy), s: rnd(d.size) * (k > 1.5 ? 1.25 : 1), c: d.col(), ph: Math.random() * 6.28, rot: Math.random() * 6.28, ch: RUNES[Math.random() * RUNES.length | 0] };
+    return { x: d.fog && !anyY ? -300 : Math.random() * W, y: anyY || d.still || d.fog ? Math.random() * H : y, vx: rnd(d.vx), vy: rnd(d.vy), s: rnd(d.size) * (k > 1.5 ? 1.25 : 1), c: d.col(), ph: Math.random() * 6.28, rot: Math.random() * 6.28, ch: (d.chars || RUNES)[Math.random() * (d.chars || RUNES).length | 0], wait: d.wait ? rnd(d.wait) : 0, h: 2 + Math.random() * 14 };
   }
   function bgFrame(ts) {
     bgRaf = requestAnimationFrame(bgFrame);
     if (ts - bgLast < 30) return; const dt = Math.min(3, (ts - bgLast) / 16.7); bgLast = ts;
     const d = BG[cfg.bg]; if (!d || !bgCv) return;
     const g = bgCv.getContext("2d"), W = bgCv.width, H = bgCv.height; g.clearRect(0, 0, W, H);
+    if (d.flash) {
+      if (Math.random() < 0.003 * dt) { bgFlash = 1; play("rumble"); }
+      if (bgFlash > 0) { g.globalAlpha = 1; g.shadowBlur = 0; g.fillStyle = `rgba(255,255,255,${bgFlash * 0.45})`; g.fillRect(0, 0, W, H); bgFlash -= 0.06 * dt; }
+    }
     for (const p of bgParts) {
       p.ph += 0.03 * dt;
+      if (p.wait > 0) { p.wait -= dt; continue; }
+      if (d.glitch) {
+        if (Math.random() < 0.08 * dt) Object.assign(p, { x: Math.random() * W, y: Math.random() * H, s: rnd(d.size), c: d.col(), h: 2 + Math.random() * 14 });
+        g.globalAlpha = Math.random() < 0.15 ? 0 : 1; g.shadowBlur = 0; g.fillStyle = p.c; g.fillRect(p.x, p.y, p.s, p.h); continue;
+      }
+      if (d.aurora) {
+        g.globalAlpha = 1; g.shadowBlur = 0; const base = p.y * 0.45, top = [], bot = [];
+        for (let x = -20; x <= W + 20; x += 20) { const yy = base + Math.sin(x * 0.004 + p.ph * 0.6 + p.rot) * 40 + Math.sin(x * 0.011 - p.ph) * 15; top.push([x, yy]); bot.push([x, yy + p.s * (1 + 0.4 * Math.sin(x * 0.007 + p.ph))]); }
+        const gr = g.createLinearGradient(0, base - 60, 0, base + p.s * 1.6 + 60); gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.35, p.c); gr.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = gr; g.beginPath(); top.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); bot.reverse().forEach(([x, y]) => g.lineTo(x, y)); g.closePath(); g.fill(); continue;
+      }
       p.x += (p.vx + (d.wobble ? Math.sin(p.ph) * d.wobble * 0.3 : 0)) * dt; p.y += p.vy * dt;
       if (d.wander && Math.random() < 0.02) { p.vx = rnd(d.vx); p.vy = rnd(d.vy); }
       const m = d.fog ? 300 : 30;
@@ -9611,12 +9808,15 @@ const BHBook = (() => {
       g.globalAlpha = d.twinkle ? 0.35 + 0.65 * Math.abs(Math.sin(p.ph * 1.7)) : 1;
       g.fillStyle = p.c; g.strokeStyle = p.c;
       if (d.glow) { g.shadowColor = d.glow; g.shadowBlur = 8; } else g.shadowBlur = 0;
-      if (d.streak) { g.lineWidth = p.s; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + p.vx * 2, p.y + p.vy * 2); g.stroke(); }
+      if (d.streak && d.tail) { const tx = p.x - p.vx * d.tail, ty = p.y - p.vy * d.tail, gr = g.createLinearGradient(p.x, p.y, tx, ty); gr.addColorStop(0, p.c); gr.addColorStop(1, "rgba(255,246,208,0)"); g.strokeStyle = gr; g.lineWidth = p.s; g.lineCap = "round"; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(tx, ty); g.stroke(); }
+      else if (d.streak) { g.lineWidth = p.s; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x + p.vx * 2, p.y + p.vy * 2); g.stroke(); }
+      else if (d.lantern) { g.save(); g.translate(p.x, p.y); g.rotate(Math.sin(p.ph) * 0.08); g.beginPath(); g.moveTo(-p.s * 0.7, -p.s); g.lineTo(p.s * 0.7, -p.s); g.lineTo(p.s * 0.55, p.s); g.lineTo(-p.s * 0.55, p.s); g.closePath(); g.fill(); g.shadowBlur = 0; g.globalAlpha = 0.65; g.fillStyle = "#fff3c0"; g.fillRect(-p.s * 0.25, -p.s * 0.2, p.s * 0.5, p.s * 0.8); g.restore(); }
+      else if (d.soft) { const gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s * 2.6); gr.addColorStop(0, p.c); gr.addColorStop(0.35, p.c); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, p.s * 2.6, 0, 6.28); g.fill(); }
       else if (d.fog) { const gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s); gr.addColorStop(0, p.c); gr.addColorStop(1, "rgba(140,135,130,0)"); g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, p.s, 0, 6.28); g.fill(); }
       else if (d.rune) { g.font = `${p.s}px serif`; g.fillText(p.ch, p.x, p.y); }
       else if (d.bubble) { g.lineWidth = 1.2; g.beginPath(); g.arc(p.x, p.y, p.s, 0, 6.28); g.stroke(); g.globalAlpha *= 0.6; g.beginPath(); g.arc(p.x - p.s * 0.35, p.y - p.s * 0.35, p.s * 0.25, 0, 6.28); g.fillStyle = "#fff"; g.fill(); }
       else if (d.star) { g.save(); g.translate(p.x, p.y); g.rotate(p.ph * 0.3); g.beginPath(); for (let q = 0; q < 8; q++) { const rr = q % 2 ? p.s * 0.3 : p.s; g.lineTo(Math.cos(q * 0.785) * rr, Math.sin(q * 0.785) * rr); } g.closePath(); g.fill(); g.restore(); }
-      else if (d.leaf) { p.rot += 0.03 * dt; g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.beginPath(); g.ellipse(0, 0, p.s, p.s * 0.45, 0, 0, 6.28); g.fill(); g.restore(); }
+      else if (d.leaf) { p.rot += 0.03 * dt; g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.beginPath(); g.ellipse(0, 0, p.s, p.s * (d.thin || 0.45), 0, 0, 6.28); g.fill(); g.restore(); }
       else { g.beginPath(); g.arc(p.x, p.y, p.s, 0, 6.28); g.fill(); }
     }
     g.globalAlpha = 1;
@@ -12158,16 +12358,16 @@ function bookDialog() {
   openDialog("Book effects", `<div class="stack book-set">
     <p class="hint keep">These are saved on this device only. Every sound and all the music are made by the site itself.</p>
     <div class="book-grid">
-    <b>Changing a page</b>${sel("turn", [["fade", "Fade"], ["page", "Page turn"], ["burn", "Burn away"], ["slide", "Slide away"], ["fold", "Fold up"], ["mist", "Mist"], ["ink", "Ink wash"], ["tear", "Tear into strips"], ["curtain", "Curtains part"], ["zoom", "Zoom through"], ["swirl", "Swirl into a portal"], ["drop", "Drop away"], ["glitch", "Glitch"], ["none", "None"]])}<button class="btn small outline" data-book-try="turn">Try it</button>
-    <b>Clicking</b>${sel("mark", [["none", "None"], ["ink", "Ink blot"], ["glow", "Golden glow"], ["stamp", "Wax seal"], ["sparks", "Forge sparks"], ["flame", "Flame"], ["frost", "Frost"], ["rune", "Arcane rune"], ["lightning", "Lightning"], ["holy", "Holy light"], ["shadow", "Shadow"], ["blood", "Blood drops"], ["poison", "Poison bubbles"], ["leaves", "Leaves"], ["petals", "Petals"], ["coins", "Coins"], ["stars", "Stars"], ["hearts", "Hearts"], ["bubbles", "Bubbles"], ["smoke", "Smoke puff"], ["confetti", "Confetti"], ["pixels", "Pixels"]])}<button class="btn small outline" data-book-try="mark">Try it</button>
+    <b>Changing a page</b>${sel("turn", [["fade", "Fade"], ["page", "Page turn"], ["burn", "Burn away"], ["slide", "Slide away"], ["fold", "Fold up"], ["mist", "Mist"], ["ink", "Ink wash"], ["tear", "Tear into strips"], ["curtain", "Curtains part"], ["zoom", "Zoom through"], ["swirl", "Swirl into a portal"], ["drop", "Drop away"], ["glitch", "Glitch"], ["shatter", "Shatter like glass"], ["crack", "Lightning split"], ["blinds", "Shutters close"], ["melt", "Melt away"], ["iris", "Magic circle closes"], ["dust", "Crumble to dust"], ["flip", "Flip like a card"], ["tv", "Old screen switches off"], ["wind", "Blown away"], ["sink", "Sink under water"], ["none", "None"]])}<button class="btn small outline" data-book-try="turn">Try it</button>
+    <b>Clicking</b>${sel("mark", [["none", "None"], ["ink", "Ink blot"], ["glow", "Golden glow"], ["stamp", "Wax seal"], ["sparks", "Forge sparks"], ["flame", "Flame"], ["frost", "Frost"], ["rune", "Arcane rune"], ["lightning", "Lightning"], ["holy", "Holy light"], ["shadow", "Shadow"], ["blood", "Blood drops"], ["poison", "Poison bubbles"], ["leaves", "Leaves"], ["petals", "Petals"], ["coins", "Coins"], ["stars", "Stars"], ["hearts", "Hearts"], ["bubbles", "Bubbles"], ["smoke", "Smoke puff"], ["confetti", "Confetti"], ["pixels", "Pixels"], ["notes", "Music notes"], ["skulls", "Skull"], ["swords", "Crossed swords"], ["dice", "Dice"], ["feathers", "Feathers"], ["sunburst", "Sunburst"], ["moon", "Moon and stars"], ["bats", "Bats"], ["butterflies", "Butterflies"], ["ripple", "Water ripple"], ["fireworks", "Fireworks"], ["circle", "Spell circle"], ["gems", "Gems"], ["shockwave", "Shockwave"], ["paws", "Paw prints"], ["ghosts", "Ghosts"], ["dragon", "Dragon breath"]])}<button class="btn small outline" data-book-try="mark">Try it</button>
     <b>Click effect on</b>${sel("markOn", [["marks", "Ticking boxes and pips"], ["all", "Every click"]])}<span></span>
-    <b>Opening boxes</b>${sel("box", [["unfold", "Unfold"], ["scroll", "Unroll like a scroll"], ["pop", "Pop open"], ["fade", "Fade in"], ["none", "None"]])}<span></span>
-    <b>Background</b>${sel("bg", [["none", "None"], ["dust", "Drifting dust"], ["embers", "Rising embers"], ["candle", "Candlelight"], ["fog", "Rolling fog"], ["fireflies", "Fireflies"], ["sparkles", "Sparkles"], ["runes", "Floating runes"], ["stars", "Night stars"], ["snow", "Snow"], ["rain", "Rain"], ["ash", "Falling ash"], ["leaves", "Falling leaves"], ["petals", "Cherry petals"], ["bubbles", "Bubbles"]])}<span></span>
+    <b>Opening boxes</b>${sel("box", [["unfold", "Unfold"], ["scroll", "Unroll like a scroll"], ["pop", "Pop open"], ["fade", "Fade in"], ["swing", "Swing down like a lid"], ["blur", "Come into focus"], ["slide", "Slide in"], ["magic", "Magic glow"], ["zoom", "Zoom in"], ["none", "None"]])}<span></span>
+    <b>Background</b>${sel("bg", [["none", "None"], ["dust", "Drifting dust"], ["embers", "Rising embers"], ["candle", "Candlelight"], ["fog", "Rolling fog"], ["fireflies", "Fireflies"], ["sparkles", "Sparkles"], ["runes", "Floating runes"], ["stars", "Night stars"], ["snow", "Snow"], ["rain", "Rain"], ["ash", "Falling ash"], ["leaves", "Falling leaves"], ["petals", "Cherry petals"], ["bubbles", "Bubbles"], ["lanterns", "Sky lanterns"], ["wisps", "Will-o'-wisps"], ["motes", "Rising light"], ["aurora", "Aurora"], ["shooting", "Shooting stars"], ["sand", "Sandstorm"], ["blizzard", "Blizzard"], ["storm", "Thunderstorm"], ["glitch", "Glitch"], ["notes", "Drifting music notes"], ["feathers", "Falling feathers"], ["void", "Void motes"]])}<span></span>
     <b>Background sits</b>${sel("bgPos", [["back", "Behind the pages"], ["front", "In front of the pages"]])}<span></span>
     <b>Background strength</b>${sel("bgAmt", [["0.5", "Light"], ["1", "Normal"], ["2", "Heavy"]].map(([v, l]) => [v, l]))}<span></span>
     ${chk("sfx", "Sound effects")}${vol("sfxVol")}<span></span>
     ${chk("music", "Music")}${vol("musicVol")}<span></span>
-    <b>Music style</b>${sel("musicStyle", [["calm", "Calm road (lute and flute)"], ["tavern", "Tavern (lively jig)"], ["dungeon", "Dungeon (dark and slow)"], ["mystic", "Mystic (bright harp)"]])}<span></span>
+    <b>Music style</b>${sel("musicStyle", [["calm", "Calm road (lute and flute)"], ["tavern", "Tavern (lively jig)"], ["dungeon", "Dungeon (dark and slow)"], ["mystic", "Mystic (bright harp)"], ["battle", "Battle (driving drums)"], ["sea", "Sea shanty"], ["desert", "Desert caravan"], ["winter", "Winter night (bells)"], ["haunted", "Haunted crypt"]])}<span></span>
     </div>
     ${sheet() ? `<h4 style="margin:12px 0 4px">This character's colour</h4>
     <p class="hint keep">Saved with the character. The class colour is used until you pick another.</p>
