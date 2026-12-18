@@ -1644,6 +1644,28 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-addafter { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; }
 .e2-addafter .btn { padding: 0 4px; }
 .adv-locked > summary { cursor: pointer; }
+.e2-hp-adj { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.e2-pers-i { display: inline-flex; flex: 1; min-width: 90px; align-items: center; } .e2-pers-i .write { flex: 1; min-width: 0; }
+.e2-meaning { font-size: 13px; margin: 4px 0; }
+.e2-why summary { cursor: pointer; font-size: 12.5px; font-weight: 700; }
+.e2-why-steps { margin: 4px 0 4px 18px; padding: 0; font-size: 12.5px; }
+.e2-why-steps li { margin: 2px 0; }
+#roller .rl-row .e2-why-steps b, #roller .rl-row .e2-meaning b { font-size: inherit; min-width: 0; color: inherit; font-family: inherit; }
+.e2-pers { flex-wrap: wrap; }
+.e2-guide h4 { margin: 12px 0 4px; }
+.e2-guide-dice { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.e2-guide-die { border: 1px solid var(--line, #d9cdb5); border-radius: 8px; padding: 8px; }
+.e2-guide-big svg, .e2-guide-big img { width: 34px; height: 34px; }
+.e2-guide-big { display: inline-flex; margin-right: 8px; }
+.e2-guide-faces { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.e2-guide-face { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--line, #d9cdb5); border-radius: 6px; padding: 1px 5px; min-width: 34px; }
+.e2-guide-face small { color: var(--muted, #777); font-size: 10px; margin-right: 2px; }
+.e2-guide-btn { margin-left: 6px; }
+@keyframes e2tumble { 0% { transform: translateY(-14px) rotate(-260deg) scale(.4); opacity: 0; } 70% { transform: translateY(2px) rotate(12deg) scale(1.08); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes e2fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.e2-anim .e2-face { animation: e2tumble .55s cubic-bezier(.2,.8,.3,1.2) both; animation-delay: calc(var(--i, 0) * 70ms); }
+.e2-anim .e2-net, .e2-anim .e2-meaning, .e2-anim > span { animation: e2fade .35s ease-out both; animation-delay: calc(.35s + var(--n, 4) * 70ms); }
+@media (prefers-reduced-motion: reduce) { .e2-anim .e2-face, .e2-anim .e2-net, .e2-anim .e2-meaning, .e2-anim > span { animation: none; } }
 .e2-talents { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 16px; }
 .e2-hp-cols .e2-debs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .e2-armor-tags { font-size: 14px; margin-top: 4px; }
@@ -2364,8 +2386,8 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 
   const RES = {
     success: ["success", "Success"],
-    threat: ["threat", "Success, Threat left"],
-    advantage: ["advantage", "Failure, Advantage left"],
+    threat: ["threat", "Success, with Threat left"],
+    advantage: ["advantage", "Failure, with Advantage left"],
     failure: ["failure", "Failure"],
     triumph: ["triumph", "Triumph"],
     despair: ["despair", "Despair"]
@@ -6554,7 +6576,8 @@ function e2Tally(dice) {
 const e2Class = (s = sheet()) => E2R().classes?.[s?.cls] || null;
 /* HP and Debilities. Max HP is the class's Starting HP +1 per Level; a Wound threshold at half and at a quarter. */
 const E2_ARMOR_TAGS = ["Blunt", "Slash", "Pierce", "Fire", "Cold"];
-const e2HpMax = () => Math.max(1, +charClass()?.hpBase || 8);
+/** Max HP is the class's Starting HP, plus or minus anything that changes it (a curse, a blessing, an old wound). */
+const e2HpMax = () => Math.max(1, (+charClass()?.hpBase || 8) + (+sheet()?.e2?.hpAdj || 0));
 const e2Half = m => Math.floor(m / 2);
 const e2Quarter = m => Math.max(1, Math.floor(m / 4));
 const e2ThreeQ = m => Math.ceil(m * 3 / 4);
@@ -6687,9 +6710,40 @@ function e2PoolHtml(pool, compact) {
   if (compact) return `<span class="e2-pool">${own}${opp ? `<span class="e2-vs">vs</span>${opp}` : ""}</span>`;
   return `<span class="e2-pool">${own || '<span class="hint">no dice</span>'}<span class="hint"> against </span>${opp || '<span class="hint">nothing</span>'}</span>`;
 }
-const e2Word = r => r.success ? (r.net.adv < 0 ? "Success, Threat left" : "Success") : (r.net.adv > 0 ? "Failure, Advantage left" : "Failure");
+/** The result in words: Success or Failure, what's left on the side, and any Triumph or Despair. */
+function e2Word(r) {
+  const n = r.net, side = n.adv > 0 ? ", with Advantage left" : n.adv < 0 ? ", with Threat left" : "";
+  return (r.success ? "Success" : "Failure") + side + (n.triumph ? " + Triumph" : "") + (n.despair ? " + Despair" : "");
+}
+/** What the result means for the player, in plain words. */
+function e2Meaning(r) {
+  const n = r.net, out = [];
+  if (r.success) out.push(n.adv > 0 ? `You do it, and you have ${n.adv} Advantage to spend: the Move says what it buys, or spend 2 to clear a Condition or take a free Maneuver.`
+    : n.adv < 0 ? `You do it, but at a cost: ${-n.adv} Threat is left. Choose from the Move's cost list (with 3 or more Threat, the Oracle chooses a second).`
+    : "You do it, cleanly.");
+  else out.push(n.adv > 0 ? `You don't do it, but something goes your way: ${n.adv} Advantage is left. The Move's Advantage line says what.`
+    : n.adv < 0 ? `You don't do it, and with ${-n.adv} Threat left the Oracle makes a hard Move.`
+    : "You don't do it, and the Oracle makes a Move.");
+  if (n.triumph) out.push(`Triumph: something great happens on top. Read the Move's Triumph line.`);
+  if (n.despair) out.push(`Despair: something terrible happens too. Read the Move's Despair line.`);
+  return out.join(" ");
+}
+/** Step by step: what each die showed, and how the symbols cancelled. */
+function e2Breakdown(r) {
+  const c = { s: 0, f: 0, a: 0, t: 0, T: 0, D: 0 }, kinds = {};
+  r.dice.forEach(d => { d.syms.forEach(x => c[x]++); kinds[d.kind] = (kinds[d.kind] || 0) + 1; });
+  const rolled = E2_ORDER.filter(k => kinds[k]).map(k => `${kinds[k]} ${e2Die(k)} ${E2_DIE_INFO[k].name}`).join(", ");
+  const S = c.s + c.T, Fl = c.f + c.D, n = r.net;
+  return `<ol class="e2-why-steps">
+    <li><b>You rolled</b> ${rolled || "no dice"}.</li>
+    <li><b>Successes against Failures:</b> ${S} ${e2Sym("success")}${c.T ? ` (${c.T} from ${e2Sym("triumph")} Triumph)` : ""} minus ${Fl} ${e2Sym("failure")}${c.D ? ` (${c.D} from ${e2Sym("despair")} Despair)` : ""} = <b>${n.succ}</b>. ${n.succ >= 1 ? "At least 1 is left, so it's a <b>Success</b>." : "None are left, so it's a <b>Failure</b>."}</li>
+    <li><b>Advantage against Threat:</b> ${c.a} ${e2Sym("advantage")} minus ${c.t} ${e2Sym("threat")} = ${n.adv > 0 ? `<b>${n.adv} Advantage</b> left` : n.adv < 0 ? `<b>${-n.adv} Threat</b> left` : "<b>nothing</b> left"}.</li>
+    ${c.T || c.D ? `<li><b>Never cancelled:</b> ${c.T ? `${c.T} ${e2Sym("triumph")} Triumph` : ""}${c.T && c.D ? " and " : ""}${c.D ? `${c.D} ${e2Sym("despair")} Despair` : ""}.</li>` : ""}
+  </ol>`;
+}
 /** A Move roll in the roller history, kept as dice so you can take some away or add more after rolling. */
 function e2LogEntry(r, label) {
+  rollerState.freshAt = Date.now();
   return { e2dice: r.dice, e2label: label, total: r.success ? "✔" : "✘", cls: r.success ? "hit" : "miss", text: `${e2Word(r)}${label ? " · " + label : ""}`, e2: "" };
 }
 function e2LogRefresh(l) {
@@ -6697,7 +6751,7 @@ function e2LogRefresh(l) {
   Object.assign(l, { total: r.success ? "✔" : "✘", cls: r.success ? "hit" : "miss", text: `${e2Word(r)}${l.e2label ? " · " + l.e2label : ""}` });
   return r;
 }
-function e2ResultHtml(r, li) {
+function e2ResultHtml(r, li, open) {
   const n = r.net, parts = [];
   parts.push(n.succ > 0 ? `${e2Sym("success")} ${n.succ} Success${n.succ > 1 ? "es" : ""}` : `${e2Sym("failure")} ${-n.succ || 0} Failure${n.succ < -1 ? "s" : ""} left`);
   if (n.adv > 0) parts.push(`${e2Sym("advantage")} ${n.adv} Advantage`);
@@ -6705,9 +6759,46 @@ function e2ResultHtml(r, li) {
   if (n.triumph) parts.push(`${e2Sym("triumph")} ${n.triumph} Triumph`);
   if (n.despair) parts.push(`${e2Sym("despair")} ${n.despair} Despair`);
   const edit = li != null;
-  const faces = r.dice.map((d, j) => `<span class="e2-face" title="${d.kind} die rolled ${d.face}">${e2Die(d.kind)}${d.syms.length ? d.syms.map(x => e2Sym(E2_CODE[x])).join("") : '<small class="hint">blank</small>'}${edit ? `<button class="remove e2-drop" data-rl="e2drop" data-log="${li}" data-i="${j}" aria-label="Take this ${d.kind} die away" title="Take this die away">×</button>` : ""}</span>`).join("");
+  const faces = r.dice.map((d, j) => `<span class="e2-face" style="--i:${j}" title="${E2_DIE_INFO[d.kind].name} die (${E2_DIE_INFO[d.kind].size}) landed on side ${d.face}">${e2Die(d.kind)}${d.syms.length ? d.syms.map(x => e2Sym(E2_CODE[x])).join("") : '<small class="hint">blank</small>'}${edit ? `<button class="remove e2-drop" data-rl="e2drop" data-log="${li}" data-i="${j}" aria-label="Take this ${d.kind} die away" title="Take this die away">×</button>` : ""}</span>`).join("");
   const add = edit ? `<div class="e2-addafter"><span class="hint">Add a die:</span>${E2_ORDER.map(k => `<button class="btn small outline" data-rl="e2addafter" data-log="${li}" data-k="${k}" aria-label="Roll one more ${k} die" title="Roll one more ${k} die">＋${e2Die(k)}</button>`).join("")}</div>` : "";
-  return `<div class="e2-net">${parts.map(p => `<span>${p}</span>`).join("")}</div><div class="e2-faces">${faces}</div>${add}`;
+  return `<div class="e2-faces">${faces}</div><div class="e2-net">${parts.map(p => `<span>${p}</span>`).join("")}</div>
+    <div class="e2-meaning">${escapeHtml(e2Meaning(r))}</div>
+    <details class="e2-why"${open ? " open" : ""}><summary>What happened in this roll</summary>${e2Breakdown(r)}</details>${add}`;
+}
+
+/** Every die: its colour, size and each of its sides. */
+const E2_DIE_INFO = {
+  ability: { name: "Ability", size: "d8", look: "green diamond", from: "1 for each point in the Stat you roll" },
+  proficiency: { name: "Proficiency", size: "d12", look: "yellow hexagon", from: "an Ability die upgraded by your training" },
+  boost: { name: "Boost", size: "d6", look: "blue square", from: "your Ancestry or a Trait, help, aiming, a good plan" },
+  difficulty: { name: "Difficulty", size: "d8", look: "purple diamond", from: "how hard it is: the Oracle sets it" },
+  challenge: { name: "Challenge", size: "d12", look: "red hexagon", from: "a Difficulty die upgraded by a strong foe, or added by a Debility" },
+  setback: { name: "Setback", size: "d6", look: "black square", from: "cover, Conditions, bad odds" },
+};
+function e2DiceGuide() {
+  const face = f => f.length ? f.map(x => e2Sym(E2_CODE[x])).join("") : '<small class="hint">blank</small>';
+  const die = k => { const I = E2_DIE_INFO[k], faces = E2_FACES[k];
+    return `<div class="e2-guide-die"><div class="row"><span class="e2-guide-big">${e2Die(k)}</span><div><b>${I.name}</b> · ${I.size}, ${I.look}<div class="hint">${escapeHtml(I.from)}</div></div></div>
+      <div class="e2-guide-faces">${faces.map((f, i) => `<span class="e2-guide-face"><small>${i + 1}</small>${face(f)}</span>`).join("")}</div></div>`; };
+  const sym = (k, t) => `<li>${e2Sym(k)} <b>${k.charAt(0).toUpperCase() + k.slice(1)}:</b> ${t}</li>`;
+  openDialog("How the dice work", `<div class="rules e2-guide">
+    <h4>1. Build your pool</h4>
+    <ol><li><b>Stat and training:</b> roll ${e2Die("ability")} dice equal to the higher of your Stat and your training rank, then turn as many of them as the lower number into ${e2Die("proficiency")} dice. <i>Brawn 3 with Swordplay 2 rolls</i> ${e2Die("proficiency")}${e2Die("proficiency")}${e2Die("ability")}.</li>
+    <li><b>Ancestry or a Trait</b> that fits how you act: +1 ${e2Die("boost")}.</li>
+    <li><b>Help and harm:</b> help adds ${e2Die("boost")}; cover and Conditions add ${e2Die("setback")}; a Debility adds ${e2Die("challenge")}.</li>
+    <li><b>Difficulty:</b> the Oracle adds ${e2Die("difficulty")} dice, usually 2 (Average). A strong foe turns some into ${e2Die("challenge")}.</li></ol>
+    <h4>2. Roll and cancel</h4>
+    <ul>${sym("success", "cancels 1 Failure. You need at least 1 left to succeed.")}${sym("failure", "cancels 1 Success.")}${sym("advantage", "cancels 1 Threat. What's left is something good on the side, even on a Failure.")}${sym("threat", "cancels 1 Advantage. What's left is something bad on the side, even on a Success.")}${sym("triumph", "counts as a Success and something great happens. Never cancelled.")}${sym("despair", "counts as a Failure and something terrible happens. Never cancelled.")}</ul>
+    <h4>3. Read the result</h4>
+    <ul><li><b>Success:</b> you do it. Any Advantage left is yours to spend.</li>
+    <li><b>Success, with Threat left:</b> you do it, but at a cost from the Move's list.</li>
+    <li><b>Failure, with Advantage left:</b> you don't, but something goes your way.</li>
+    <li><b>Failure:</b> you don't, and the Oracle makes a Move. With Threat left, it's a hard one.</li>
+    <li><b>Triumph and Despair</b> come on top of any of these. Each Move says what they do.</li></ul>
+    <h4>Every die and every side</h4>
+    <div class="e2-guide-dice">${E2_ORDER.map(die).join("")}</div>
+    <p class="hint">The Roll button opens the roller. After any roll, "What happened in this roll" shows the dice, what cancelled what, and what it means.</p></div>
+    <div class="toolbar"><button class="btn outline" data-action="dialog-close">Close</button></div>`, null, { wide: true });
 }
 
 /* ---------- Sheet sections ---------- */
@@ -6715,7 +6806,7 @@ function e2ResultHtml(r, li) {
 function e2DiceKey() {
   const d = k => `<span class="e2-key-i">${e2Die(k)}${k.charAt(0).toUpperCase() + k.slice(1)}</span>`;
   const y = k => `<span class="e2-key-i">${e2Sym(k)}${k.charAt(0).toUpperCase() + k.slice(1)}</span>`;
-  return `<span class="label">${withTip("Your dice", "**Your dice.** Roll Ability and Proficiency for your Stat and training, add Boost for help, against Difficulty and Challenge for how hard it is, and Setback for what's in your way. Successes cancel Failures, Advantage cancels Threat. Triumph and Despair never cancel.")}</span>
+  return `<span class="label">${withTip("Your dice", "**Your dice.** Roll Ability and Proficiency for your Stat and training, add Boost for help, against Difficulty and Challenge for how hard it is, and Setback for what's in your way. Successes cancel Failures, Advantage cancels Threat. Triumph and Despair never cancel.")}</span> <button class="btn small outline e2-guide-btn" data-action="e2-dice-guide">How the dice work</button>
     <div class="e2-key">${["ability", "proficiency", "boost"].map(d).join("")}</div>
     <div class="e2-key">${["difficulty", "challenge", "setback"].map(d).join("")}</div>
     <div class="e2-key">${["success", "advantage", "triumph"].map(y).join("")}</div>
@@ -6746,7 +6837,7 @@ function e2TrainingSection() {
     <div class="row e2-anc">${textBox("ancestry", 'placeholder="Human, Dwarf, Goat-kin…"')}</div>
     ${noAnc ? `<div class="callout bad e2-need">Choose your Ancestry. Every character has one.</div>` : ""}
     <div class="move-heading">${withTip("Traits", traitTip, "label")}</div>
-    <div class="row e2-pers">${[0, 1, 2].map(i => textBox(`e2.pers.${i}`, `placeholder="${["Stubborn", "Loyal", "Grim"][i]}…"`)).join("")}</div>
+    <div class="row e2-pers">${(e2().pers.length < 3 ? [0, 1, 2] : e2().pers.map((_, i) => i)).map(i => `<span class="e2-pers-i">${textBox(`e2.pers.${i}`, `placeholder="${["Stubborn", "Loyal", "Grim"][i] || "Trait"}…"`)}${i > 2 ? `<button class="remove" data-action="e2-pers-del" data-i="${i}" aria-label="Remove this Trait">×</button>` : ""}</span>`).join("")}<button class="btn small outline" data-action="e2-pers-add" title="Some things give you more Traits">＋ Trait</button></div>
     <div class="hint">Your Ancestry or a Trait fits how you act: +1 ${e2Die("boost")} (one per roll).</div>
     <div class="move-heading">${withTip("Training", trainTip, "label")}</div>
     ${train}
@@ -6782,7 +6873,7 @@ function e2WoundsSection() {
   }).join("");
   const nDeb = e2DebOn().length;
   return section("wounds", label("secHp", "HP & Debilities"),
-    `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wound thresholds:** at ${thr.map(x => `${x.name} (${x.n})`).join(", ")} you take a Wound. You take it again each time you drop past one after healing above it. At 0 HP, *Face Death*.`)}</div>
+    `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wound thresholds:** at ${thr.map(x => `${x.name} (${x.n})`).join(", ")} you take a Wound. You take it again each time you drop past one after healing above it. At 0 HP, *Face Death*.`)}<span class="e2-hp-adj">${withTip('<span class="label">Max HP</span>', `**Max HP.** Your class's Starting HP is ${+k?.hpBase || 8}. If something raises or lowers your max HP (a curse, a blessing, an old wound), change it here. Leveling up never does.`)} ${stepper("e2.hpAdj", -30, 30, v => (v > 0 ? "+" : "") + v, "Change max HP")}</span></div>
     <div class="e2-hp-track" role="group" aria-label="HP track">${track}</div>
     <div class="e2-hp-key hint">${thr.map(x => `<span class="thr-key">${x.mark}</span> Wound at ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
     <div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
@@ -9384,6 +9475,9 @@ document.addEventListener("click", e => {
       return;
     // --- Second edition ---
     case "e2-roll": Object.assign(rollerState, { open: true, e2stat: el.dataset.st }); drawRoller(); break;
+    case "e2-dice-guide": e2DiceGuide(); break;
+    case "e2-pers-add": e2().pers.push(""); changed(true); break;
+    case "e2-pers-del": e2().pers.splice(+el.dataset.i, 1); changed(true); break;
     case "e2-train-add": e2().train.push({ w: "", r: 1 }); changed(true); break;
     case "e2-train-del": e2().train.splice(+el.dataset.i, 1); changed(true); break;
     case "e2-hit": { const n = Math.max(0, Math.floor(+$("#e2HitAmt")?.value || 0)); if (!n) { setStatus("Type how much ᴅᴍɢ first"); break; } e2Damage(n); break; }
@@ -11336,7 +11430,8 @@ function drawRoller() {
   const dStatOpts = `<option value="">No Stat</option>` + [...STATS, "VIG"].map(x => `<option value="${x}" ${R_.dmgStat === x ? "selected" : ""}>${x} ${signed(s ? statTotal(x) : 0)}</option>`).join("");
   const wp = rollerWeapons();
   const wOpts = `<option value="">Pick a weapon…</option>` + wp.map((w, i) => `<option value="${i}" ${R_.weapon === String(i) ? "selected" : ""}>${escapeHtml(w.name)}${w.dmg ? " (" + w.dmg + ")" : ""}</option>`).join("");
-  const log = R_.log.slice(0, 12).map((l, li) => l.e2dice ? `<div class="rl-row e2 ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span>${e2ResultHtml(e2Tally(l.e2dice), li)}</div>` : l.e2 ? `<div class="rl-row e2 ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span>${l.e2}</div>` : `<div class="rl-row ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span></div>`).join("") || `<div class="hint">Nothing rolled yet.</div>`;
+  const fresh = R_.freshAt && Date.now() - R_.freshAt < 1200;
+  const log = R_.log.slice(0, 12).map((l, li) => l.e2dice ? `<div class="rl-row e2 ${l.cls || ""}${li === 0 && fresh ? " e2-anim" : ""}"><b>${l.total}</b> <span>${l.text}</span>${e2ResultHtml(e2Tally(l.e2dice), li, li === 0)}</div>` : l.e2 ? `<div class="rl-row e2 ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span>${l.e2}</div>` : `<div class="rl-row ${l.cls || ""}"><b>${l.total}</b> <span>${l.text}</span></div>`).join("") || `<div class="hint">Nothing rolled yet.</div>`;
   box.innerHTML = `<div class="rl-head"><b>🎲 Dice</b><button class="remove" data-rl="close" aria-label="Close">×</button></div>
   <div class="rl-body">
    ${s ? (() => {
@@ -11354,7 +11449,7 @@ function drawRoller() {
     <div class="rl-dice">${["ability", "proficiency", "boost", "difficulty", "challenge", "setback"].map(dieBtn).join("")}</div>
     <div class="rl-line">${e2PoolHtml(P.pool)}<button class="btn rl-go" data-rl="e2roll">Roll ${E2_SHORT[st] || st}</button>${Object.keys(R_.e2adj || {}).some(k => R_.e2adj[k]) || R_.e2upm || R_.e2upt ? `<button class="btn small outline" data-rl="e2reset">Reset dice</button>` : ""}</div>
     ${P.why.length ? `<div class="hint">${P.why.map(escapeHtml).join(" · ")}</div>` : ""}
-    <div class="hint">Add or take away any die with − and + before you roll. After you roll, × takes a die away and ＋ rolls one more. Need at least 1 Success left after cancelling. Threat on your roll is the Oracle's to spend; Advantage is yours.</div></div>
+    <div class="hint"><button class="btn small outline" data-rl="e2guide">How the dice work</button> Add or take away any die with − and + before you roll. After you roll, × takes a die away and ＋ rolls one more. Need at least 1 Success left after cancelling. Threat on your roll is the Oracle's to spend; Advantage is yours.</div></div>
     <div class="rl-sec"><div class="rl-t">Ask the Oracle</div>
     <div class="rl-line">${[["likely", "Likely"], ["even", "50/50"], ["unlikely", "Unlikely"]].map(([v, l]) => `<button class="btn small outline" data-rl="e2oracle" data-v="${v}">${l}</button>`).join("")}</div>
     <div class="hint">A yes-or-no question. Likely rolls ${e2Die("ability")}${e2Die("ability")} against ${e2Die("difficulty")}, 50/50 ${e2Die("ability")}${e2Die("ability")} against ${e2Die("difficulty")}${e2Die("difficulty")}, Unlikely ${e2Die("ability")} against ${e2Die("difficulty")}${e2Die("difficulty")}.</div></div>`;
@@ -11413,6 +11508,7 @@ document.addEventListener("click", e => {
     l.e2dice = k === "e2drop" ? l.e2dice.filter((_, j) => j !== +b.dataset.i) : [...l.e2dice, e2RollDie(b.dataset.k)];
     e2LogRefresh(l); drawRoller();
   }
+  else if (k === "e2guide") { rollerState.open = false; drawRoller(); e2DiceGuide(); }
   else if (k === "clearlog") { rollerState.log = []; drawRoller(); }
   else if (k === "e2oracle") {
     const v = b.dataset.v, pool = { ability: v === "unlikely" ? 1 : 2, difficulty: v === "likely" ? 1 : 2 };

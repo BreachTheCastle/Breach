@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797551840763,
-  "version": "v2.1",
-  "vname": "The Conduit"
+  "stamp": 1797552330877,
+  "version": "v2.2",
+  "vname": "Dice Explained"
  },
  "ref": {
   "notes": {

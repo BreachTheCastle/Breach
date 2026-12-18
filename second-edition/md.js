@@ -78,8 +78,8 @@
 
   const RES = {
     success: ["success", "Success"],
-    threat: ["threat", "Success, Threat left"],
-    advantage: ["advantage", "Failure, Advantage left"],
+    threat: ["threat", "Success, with Threat left"],
+    advantage: ["advantage", "Failure, with Advantage left"],
     failure: ["failure", "Failure"],
     triumph: ["triumph", "Triumph"],
     despair: ["despair", "Despair"]
