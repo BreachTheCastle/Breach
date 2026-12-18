@@ -1666,6 +1666,8 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-anim .e2-face { animation: e2tumble .55s cubic-bezier(.2,.8,.3,1.2) both; animation-delay: calc(var(--i, 0) * 70ms); }
 .e2-anim .e2-net, .e2-anim .e2-meaning, .e2-anim > span { animation: e2fade .35s ease-out both; animation-delay: calc(.35s + var(--n, 4) * 70ms); }
 @media (prefers-reduced-motion: reduce) { .e2-anim .e2-face, .e2-anim .e2-net, .e2-anim .e2-meaning, .e2-anim > span { animation: none; } }
+.e2-turn { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; margin-left: 6px; white-space: nowrap; border: 1px solid currentColor; }
+.e2-turn-action { color: #8a1c1c; } .e2-turn-maneuver { color: #1f5f8b; } .e2-turn-free { color: #2d6b2d; } .e2-turn-not { color: #6b6257; }
 .e2-talents { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 16px; }
 .e2-hp-cols .e2-debs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .e2-armor-tags { font-size: 14px; margin-top: 4px; }
@@ -6450,7 +6452,7 @@ const SHEET_SECTIONS = {
     const cards = list.map(m => `<details class="rcard pm-card" style="--cc:${m.hue}"${pinMoveOpen[m.key] ? " open" : ""} data-move="${escapeHtml(m.key)}"><summary class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(m.cat)}${/^(path|cls|strug|bond|tal|flaw):/.test(m.key) ? ` · <i>${escapeHtml(s.name || "this character")}'s</i>` : ""}</span><button class="remove" data-action="move-pin" data-n="${escapeHtml(m.key)}" aria-label="Unpin ${escapeHtml(m.name)}" title="Unpin">×</button></summary>${m.html || formatRules(m.body)}</details>`).join("");
     return section("pinnedMoves", label("secPinnedMoves", "Pinned Moves"),
       (cards ? `<div class="pm-grid">${cards}</div>` : `<div class="hint">Pin the Moves you use most with 📌 on the Moves tab, the Paths tab, the Class Options tab, or beside your Struggle, Bond, Talent and Flaw Moves, and they show up here with where they come from and what they do. Click a Stat inside one to roll it.</div>`)
-      + `<div class="row" style="margin-top:6px"><select class="write" id="pinMoveSel" aria-label="Pin a Move" style="flex:1;min-width:0"><option value="">＋ Pin a Move…</option>${(R.moves || []).map(g => `<optgroup label="${escapeHtml(g.name)}">${g.cards.filter(c => !(s.pinMoves || []).includes(c.name)).map(c => `<option>${escapeHtml(c.name)}</option>`).join("")}</optgroup>`).join("")}</select></div>`,
+      + `<div class="row" style="margin-top:6px"><select class="write" id="pinMoveSel" aria-label="Pin a Move" style="flex:1;min-width:0"><option value="">＋ Pin a Move…</option>${s.e2 && E2R().moves ? (E2R().groups || []).map(g => `<optgroup label="${escapeHtml(g.name)}">${E2R().moves.filter(m => m.group === g.id && !(s.pinMoves || []).includes(m.name)).map(m => `<option>${escapeHtml(m.name)}</option>`).join("")}</optgroup>`).join("") : (R.moves || []).map(g => `<optgroup label="${escapeHtml(g.name)}">${g.cards.filter(c => !(s.pinMoves || []).includes(c.name)).map(c => `<option>${escapeHtml(c.name)}</option>`).join("")}</optgroup>`).join("")}</select></div>`,
       { extra: list.length ? `<b>${list.length}</b>` : "", notes: false });
   },
 
@@ -6875,7 +6877,7 @@ function e2WoundsSection() {
   return section("wounds", label("secHp", "HP & Debilities"),
     `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wound thresholds:** at ${thr.map(x => `${x.name} (${x.n})`).join(", ")} you take a Wound. You take it again each time you drop past one after healing above it. At 0 HP, *Face Death*.`)}<span class="e2-hp-adj">${withTip('<span class="label">Max HP</span>', `**Max HP.** Your class's Starting HP is ${+k?.hpBase || 8}. If something raises or lowers your max HP (a curse, a blessing, an old wound), change it here. Leveling up never does.`)} ${stepper("e2.hpAdj", -30, 30, v => (v > 0 ? "+" : "") + v, "Change max HP")}</span></div>
     <div class="e2-hp-track" role="group" aria-label="HP track">${track}</div>
-    <div class="e2-hp-key hint">${thr.map(x => `<span class="thr-key">${x.mark}</span> Wound at ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
+    <div class="e2-hp-key hint keep">${thr.map(x => `<span class="thr-key">${x.mark}</span> Wound at ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
     <div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
       <input class="write" id="e2HealAmt" type="number" min="0" inputmode="numeric" placeholder="HP" aria-label="HP regained" style="width:56px"><button class="btn small outline" data-action="e2-heal">Heal</button>
       <button class="btn small outline" data-action="e2-wound" title="A Critical on you gives a Wound">Take a Wound</button></div>
@@ -6891,7 +6893,7 @@ function e2CondSection() {
   const e = e2(), list = E2R().conditions || [];
   const row = c => {
     const [eff, ends] = String(c.text).split(/\.?\s*Ends:\s*/);
-    return `<div class="e2-cond${e.conds[c.name] ? " on" : ""}">${tickBox(`e2.conds.${c.name}`, false, c.name)}<div><b>${escapeHtml(c.name)}</b> <span class="hint">${e2fmt(eff)}</span>${ends ? `<div class="e2-ends"><span class="e2-ends-k">Usually ends</span> ${e2fmt(ends)}</div>` : ""}</div></div>`;
+    return `<div class="e2-cond${e.conds[c.name] ? " on" : ""}">${tickBox(`e2.conds.${c.name}`, false, c.name)}<div><b>${escapeHtml(c.name)}</b> <span class="hint keep">${e2fmt(eff)}</span>${ends ? `<div class="e2-ends"><span class="e2-ends-k">Usually ends</span> ${e2fmt(ends)}</div>` : ""}</div></div>`;
   };
   return section("conditions", "Conditions", list.map(row).join("")
     + (isHauling() && !e.conds.Encumbered ? `<div class="hint">You're carrying more than you can: mark Encumbered.</div>` : ""));
@@ -6914,7 +6916,7 @@ function e2LevelsSection() {
     <div class="hint">Mark Experience from End the Session. Five boxes fill a Level. Each Level Up: choose 1 Advancement, add 1 training rank, and take your Level's feature.</div>`;
   if (!k) return section("levels", "Levels", head + `<div class="callout">UNFINISHED: ${escapeHtml(charClass().name)}'s Feats and Class Features come with its rework. Until then its Starting Move and Class Options work as they are.</div>` + e2TalentsHtml());
   const table = k.levels.map((t, i) => `<div class="e2-lv${i + 1 <= lv ? " got" : ""}"><b>${i + 1}</b> ${escapeHtml(t)}</div>`).join("");
-  const pick = (path, list, empty) => { const cur = getField(path); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint">${e2fmt(x.text)}</div>` : ""); };
+  const pick = (path, list, empty) => { const cur = getField(path); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint keep">${e2fmt(x.text)}</div>` : ""); };
   const feats = k.featLevels.filter(L => L <= lv).map(L => `<div class="stack"><span class="label">Level ${L} Feat</span>${pick(`e2.feats.${L}`, k.feats.filter(f => f.name === e.feats[L] || !Object.values(e.feats).includes(f.name)), "Choose a Feat…")}</div>`).join("");
   const picks = (k.styleLevels || []).filter(L => L <= lv).length, used = Object.values(e.styles || {}).reduce((n, x) => n + (x?.l ? 1 : 0) + (x?.m ? 1 : 0), 0);
   const artsN = (si) => { const x = charClass().extras?.[si]; return x ? x.blocks.filter((b, bi) => b.ctl === "check" && getField(`extra.${si}.${bi}`)).length : 0; };
@@ -6923,10 +6925,10 @@ function e2LevelsSection() {
   const styles = !k.styles ? arts : `<div class="move-heading">${withTip("Fighting Styles", "Learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both.", "label")} <span class="hint">${used} of ${picks} picks</span></div>
     <div class="e2-styles">${k.styles.map(st => { const x = e.styles?.[st.name] || {}; return `<div class="e2-style${x.l ? " on" : ""}"><div class="row"><b>${escapeHtml(st.name)}</b><label class="row hint">${tickBox(`e2.styles.${st.name}.l`, false, st.name + " learned")} Learned</label><label class="row hint">${tickBox(`e2.styles.${st.name}.m`, !x.l, st.name + " mastered")} Mastered</label></div>
       <div class="e2-style-t${x.l ? " got" : ""}"><span class="e2-ends-k">Learned</span> ${e2fmt(st.learned)}</div><div class="e2-style-t${x.m ? " got" : ""}"><span class="e2-ends-k">Mastered</span> ${e2fmt(st.mastered)}</div></div>`; }).join("")}</div>`;
-  const sig = k.signature ? `<div class="e2-feat"><div class="row"><b>Level ${k.signature.level} · ${escapeHtml(k.signature.name)}</b>${lv >= k.signature.level ? `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this Scene")} used this Scene</label>` : '<span class="chip">locked</span>'}</div><div class="hint">${e2fmt(k.signature.text)}</div></div>` : "";
+  const sig = k.signature ? `<div class="e2-feat"><div class="row"><b>Level ${k.signature.level} · ${escapeHtml(k.signature.name)}</b>${lv >= k.signature.level ? `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this Scene")} used this Scene</label>` : '<span class="chip">locked</span>'}</div><div class="hint keep">${e2fmt(k.signature.text)}</div></div>` : "";
   return section("levels", "Levels & Class Features", head
     + `<details class="e2-table"><summary>${escapeHtml(charClass().name)} levels</summary>${table}</details>`
-    + (k.mastery ? `<div class="e2-feat"><b>${escapeHtml(k.mastery.name)}.</b> <span class="hint">${e2fmt(k.mastery.text)}</span></div>` : "")
+    + (k.mastery ? `<div class="e2-feat"><b>${escapeHtml(k.mastery.name)}.</b> <span class="hint keep">${e2fmt(k.mastery.text)}</span></div>` : "")
     + styles + sig + (feats || `<div class="hint">Levels 2, 4, 6 and 8: a Feat.</div>`)
     + (lv >= 7 ? `<div class="stack"><span class="label">Level 7 Class Feature</span>${pick("e2.feature", k.features, "Choose a Class Feature…")}</div>` : "")
     + (lv >= 10 ? `<div class="stack"><span class="label">Level 10 capstone</span>${pick("e2.capstone", k.capstones, "Choose your capstone…")}</div>` : "")
@@ -6945,8 +6947,10 @@ function e2GlanceHtml() {
 
 /** One second-edition Move as a card, coloured by its group like the site's Moves always were. */
 function e2MoveCard(m, gi, g) {
+  const turnTip = { Action: "In a fight, this takes your Action.", Maneuver: "In a fight, this takes your Maneuver.", Free: "This happens to you, so it costs no Action or Maneuver.", "Not in a fight": "This takes minutes or hours, so you can't do it mid-fight." };
+  const turn = m.turn ? `<span class="e2-turn e2-turn-${m.turn.split(" ")[0].toLowerCase()} tip" data-tip="${escapeHtml(turnTip[m.turn] || "")}">${escapeHtml(m.turn)}</span>` : "";
   const roll = m.roll && !/^(No roll|Reference)$/.test(m.roll) ? `<div class="e2-roll"><span class="e2-ends-k">Roll</span> ${e2inline(m.roll)}</div>` : "";
-  return `<div class="rcard e2-move" style="--cc:${CAT_HUES[gi % CAT_HUES.length]}"><div class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(g?.name || "")}</span>${pinBtn(m.name, m.name)}</div>
+  return `<div class="rcard e2-move" style="--cc:${CAT_HUES[gi % CAT_HUES.length]}"><div class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(g?.name || "")}</span>${turn}${pinBtn(m.name, m.name)}</div>
     ${roll}<div class="rules">${e2md(m.md)}</div></div>`;
 }
 function e2MovesHtml() {
@@ -7136,7 +7140,7 @@ const SLOT_GROUPS = [
     w: 2,
     h: 1,
     cols: ["Trinket 1", "Trinket 2"],
-    tip: "Wear a trinket here to gain its Ward. Swap trinkets for free when you Make Camp or Enjoy Downtime; at any other time, mark 1 Stress to swap one.",
+    tip: "Wear a trinket here to gain its Ward. Swap trinkets for free when you Make Camp or Enjoy Downtime; at any other time, take 1 Condition to swap one.",
     accepts: x => x.type === "Trinket",
   },
   {
@@ -10206,7 +10210,7 @@ document.addEventListener("click", e => {
       if (s.cards[k] === "L") {
         const rc = String(k).split("|"), c = domainByName[rc[0]]?.cards.find(x => x.name === rc[1]);
         const cost = +(c?.recall || 0);
-        setStatus(`${rc[1] || "Card"} is in your loadout.${cost ? ` In a fight, swapping it in costs ${cost} Stress (its Recall)` : ""}${!+s.inControl ? " · You're On the Back Foot: in a fight you can only swap cards while In Control." : ""}`);
+        setStatus(`${rc[1] || "Card"} is in your loadout.${cost ? ` In a fight, swapping it in costs 1 Condition (its Recall)` : ""}${!+s.inControl ? " · You're On the Back Foot: in a fight you can only swap cards while In Control." : ""}`);
       }
       break;
     }
