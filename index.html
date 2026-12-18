@@ -1921,6 +1921,7 @@ body.compact .section-body{padding-top:6px;padding-bottom:6px}body.compact .rule
 .bkm-stamp::before { content: "✦"; position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 47% 53% 50% 50%; background: radial-gradient(circle at 40% 35%, #c9343c, #7a1218 70%); box-shadow: 0 2px 5px rgba(0,0,0,.4), inset 0 0 0 3px rgba(255,255,255,.12); color: #f6d48a; font: 700 16px/34px serif; text-align: center; animation: bk-stamp .9s ease-out forwards; }
 @keyframes bk-stamp { 0% { transform: scale(1.9); opacity: 0; } 25% { transform: scale(.92); opacity: 1; } 35% { transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: scale(1); } }
 #musicBtn { min-width: 34px; }
+.e2-combo { border-collapse: collapse; margin: 4px 0 8px; width: 100%; } .e2-combo td, .e2-combo th { border: 1px solid var(--rule); padding: 4px 8px; text-align: left; vertical-align: top; }
 .book-grid { display: grid; grid-template-columns: max-content minmax(140px, 1fr) max-content; gap: 10px 12px; align-items: center; }
 .book-chk { display: flex !important; flex-direction: row !important; gap: 6px; align-items: center; white-space: nowrap; } .book-chk input { width: auto !important; margin: 0 !important; flex: none; }
 .book-grid input[type=range] { width: 100%; accent-color: var(--class, #5b1a1a); }
@@ -6780,8 +6781,10 @@ function e2Meaning(r) {
   else out.push(n.adv > 0 ? `You don't do it, but something goes your way: ${n.adv} Advantage is left. The Move's Advantage line says what.`
     : n.adv < 0 ? `You don't do it, and with ${-n.adv} Threat left the Oracle makes a hard Move.`
     : "You don't do it, and the Oracle makes a Move.");
-  if (n.triumph) out.push(`Triumph: something great happens on top. Read the Move's Triumph line.`);
-  if (n.despair) out.push(`Despair: something terrible happens too. Read the Move's Despair line.`);
+  if (n.triumph) out.push(r.success ? `Triumph: something great happens on top. Read the Move's Triumph line.`
+    : `Triumph: you still fail, but something great happens anyway, as good as 3 Advantage. It can't turn the Failure into a Success.`);
+  if (n.despair) out.push(r.success ? `Despair: you still succeed, but the Oracle makes a hard Move on top.`
+    : `Despair: something terrible happens too. Read the Move's Despair line.`);
   return out.join(" ");
 }
 /** Step by step: what each die showed, and how the symbols cancelled. */
@@ -6850,7 +6853,13 @@ function e2DiceGuide() {
     <li><b>Success, with Threat left:</b> you do it, but at a cost from the Move's list.</li>
     <li><b>Failure, with Advantage left:</b> you don't, but something goes your way.</li>
     <li><b>Failure:</b> you don't, and the Oracle makes a Move. With Threat left, it's a hard one.</li>
-    <li><b>Triumph and Despair</b> come on top of any of these. Each Move says what they do.</li></ul>
+    <li><b>Triumph and Despair</b> come on top of any of these, and are never cancelled:</li></ul>
+    <table class="e2-combo"><tr><th>You get</th><th>What it means</th></tr>
+    <tr><td><b>Success + Triumph</b></td><td>You do it, and something great happens. Read the Move's Triumph line.</td></tr>
+    <tr><td><b>Failure + Triumph</b></td><td>You still fail, but something great happens anyway, as good as 3 Advantage. It can't be the thing you were trying to do.</td></tr>
+    <tr><td><b>Success + Despair</b></td><td>You do it, but the Oracle makes a hard Move on top.</td></tr>
+    <tr><td><b>Failure + Despair</b></td><td>You fail badly. Read the Move's Despair line.</td></tr>
+    <tr><td><b>Triumph + Despair</b></td><td>Read both: first the Success or Failure, then the great thing, then the terrible thing.</td></tr></table>
     <h4>Every die and every side</h4>
     <div class="e2-guide-dice">${E2_ORDER.map(die).join("")}</div>
     <p class="hint">The Roll button opens the roller. After any roll, "What happened in this roll" shows the dice, what cancelled what, and what it means.</p></div>
