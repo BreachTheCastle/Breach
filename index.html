@@ -1668,6 +1668,12 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .e2-anim .e2-face, .e2-anim .e2-net, .e2-anim .e2-meaning, .e2-anim > span { animation: none; } }
 .e2-turn { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 10px; margin-left: 6px; white-space: nowrap; border: 1px solid currentColor; }
 .e2-turn-action { color: #8a1c1c; } .e2-turn-maneuver { color: #1f5f8b; } .e2-turn-free { color: #2d6b2d; } .e2-turn-not { color: #6b6257; }
+.e2-sb { border: 1px dashed var(--line, #d9cdb5); border-radius: 8px; padding: 6px 8px; margin-bottom: 8px; }
+.e2-sb-row { display: grid; grid-template-columns: 90px 1fr auto auto; gap: 6px; align-items: center; padding: 2px 0; }
+.e2-sb-row.key { grid-template-columns: 90px 1fr; }
+.e2-sb-row .hint { font-size: 11.5px; }
+.e2-sb-status { font-weight: 700; margin: 6px 0; color: #8a1c1c; } .e2-sb-status.ok { color: #2d6b2d; }
+.e2-sb-closed { margin-bottom: 6px; }
 .e2-talents { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 16px; }
 .e2-hp-cols .e2-debs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .e2-armor-tags { font-size: 14px; margin-top: 4px; }
@@ -3391,8 +3397,8 @@ const canCast = () => castMode() !== "none";
 
 function castingLimit() {
   const s = sheet();
-  // Second edition: the Casting Limit is your Key Stat's score (1 to 5).
-  if (s.e2?.key && E2R().classes?.[s.cls]) return (+s.e2.stats?.[s.e2.key] || 0) - (castMode() === "path" ? 1 : 0) + (+s.cast.bonus || 0);
+  // Second edition: a Fullcaster's Casting Limit is 2 and a Pathcaster's is 1. Only a bonus earned in play raises it.
+  if (s.e2) return (castMode() === "path" ? 1 : 2) + (+s.cast.bonus || 0);
   if (!s.keyStat) return null;
   return (+s.stats[s.keyStat] || 0) - (castMode() === "path" ? 1 : 0) + (+s.cast.bonus || 0);
 }
@@ -4281,8 +4287,8 @@ function drawBanner() {
   const castingOn = canCast();
   const cm = castMode();
   const castToggle = `<div class="choice cast-mode" role="group" aria-label="Spellcasting">`
-    + [["full", "Fullcaster", "Your Casting Limit equals your Key Stat. Only a Class can make you a Fullcaster."],
-       ["path", "Pathcaster", "Your Casting Limit equals your Key Stat −1. You're a Pathcaster when a Path or Talent is the first thing that lets you Cast a Spell. Domain Spells never use your Casting Limit, so you can cast them either way."],
+    + [["full", "Fullcaster", (sheet()?.e2 ? "Your Casting Limit is 2. Only a Class can make you a Fullcaster. It goes higher only through a bonus you earn in play (an Advancement, an item, a Feat): add it below." : "Your Casting Limit equals your Key Stat. Only a Class can make you a Fullcaster.")],
+       ["path", "Pathcaster", (sheet()?.e2 ? "Your Casting Limit is 1, plus any bonus you earn in play." : "Your Casting Limit equals your Key Stat −1.") + " You're a Pathcaster when a Path or Talent is the first thing that lets you Cast a Spell. Domain Spells never use your Casting Limit, so you can cast them either way."],
        ["none", "Can't Cast", "You can't Cast a Spell, except Domain Spells from your cards."]]
       .map(([v, n, t]) => `<button data-action="cast-mode" data-v="${v}" aria-pressed="${cm === v}" data-tip="${escapeHtml(t)}">${n}</button>`).join("")
     + `</div>`;
@@ -4292,9 +4298,9 @@ function drawBanner() {
     const lim = castingLimit();
     castingBody = `<div class="casting-value">`
       + `<span class="big-number">${lim == null ? "—" : signed(lim)}</span>`
-      + `<span class="hint">${lim == null ? "pick a Key Stat" : (cm === "path" ? "Key Stat −1 + bonus" : "Key Stat + bonus")}</span>`
+      + `<span class="hint">${lim == null ? "pick a Key Stat" : sheet()?.e2 ? (cm === "path" ? "Pathcaster 1 + bonus" : "Fullcaster 2 + bonus") : (cm === "path" ? "Key Stat −1 + bonus" : "Key Stat + bonus")}</span>`
       + `</div>`
-      + `<div class="row"><span class="hint">Bonus</span>${stepper("cast.bonus", -5, 10, signed, "Casting bonus")}</div>`;
+      + `<div class="row"><span class="hint">Bonus</span>${stepper("cast.bonus", -5, 10, signed, "Casting bonus")}${sheet()?.e2 ? withTip("", "**Casting bonus.** Earned in play: an Advancement, a Feat, an item or a story reward the Oracle gives. A Fullcaster starts at 2 and a Pathcaster at 1.") : ""}</div>`;
   } else {
     castingBody = `<div class="casting-value">`
       + `${ruleText(`ref.classes.${ki}.casting`, { line: true, tag: "b", fallback: "Cannot Cast" })}`
@@ -6821,10 +6827,35 @@ function e2StatsSection() {
     return `<tr><td class="e2-st-name">${withTip(`<b class="st-${E2_SHORT[st]}">${st}</b>`, `**${st}.** ${use[st] || ""}\n\nRolls ${+e.stats[st] || 0} {ability} dice. Click to roll it.`, "stat-name")} <small class="statw st-${E2_SHORT[st]}">${E2_SHORT[st]}</small>${e.key === st ? ' <span class="chip strong">Key</span>' : ""}</td>
     <td class="e2-st-pips">${pips(`e2.stats.${st}`, 5, st)}</td><td class="e2-stat-dice">${e2PoolHtml(pool, true)}</td><td><button class="btn small outline" data-action="e2-roll" data-st="${st}" aria-label="Roll ${st}">🎲</button></td></tr>`;
   }).join("");
+  const sb = e2StatBuilder();
   return section("stats", label("secStats", "Stats"),
-    `<table class="table e2-stats"><tbody>${rows}</tbody></table>
-    <div class="row">${withTip(label("keyStat", "Key Stat"), "Your class's Key Stat starts at 3. Put 2, 2, 2, 1 and 1 in the other five. No Stat starts above 3, and the most any Stat can reach is 5.", "label")}${dropdown("e2.key", E2_STATS, "Pick one")}</div>
+    `${sb}<table class="table e2-stats"><tbody>${rows}</tbody></table>
+    ${sb ? "" : `<div class="row">${withTip(label("keyStat", "Key Stat"), "Your class's Key Stat starts at 3. Put 2, 2, 2, 1 and 1 in the other five. No Stat starts above 3, and the most any Stat can reach is 5.", "label")}${dropdown("e2.key", E2_STATS, "Pick one")}<button class="btn small outline" data-action="e2-sb-open">Stat builder</button></div>`}
     <div class="hint">Each point is one ${e2Die("ability")} Ability die. The dice beside a Stat are what you roll before training and the Difficulty, with your Debilities and Conditions in.</div>`);
+}
+
+/** Setting up Stats: the Key Stat is 3, the other five get 2, 2, 2, 1 and 1. */
+const E2_SPREAD = [2, 2, 2, 1, 1];
+function e2StatCheck() {
+  const e = e2(), others = E2_STATS.filter(x => x !== e.key).map(x => +e.stats[x] || 0);
+  const want = E2_SPREAD.slice().sort().join(), have = others.slice().sort().join();
+  return { ok: !!e.key && +e.stats[e.key] === 3 && want === have, twos: others.filter(v => v === 2).length, ones: others.filter(v => v === 1).length, others };
+}
+function e2StatBuilder() {
+  const e = e2(), k = e2Class(), c = e2StatCheck();
+  if (!(e.sbOpen || (!e.statsDone && e2Lv() <= 1))) return "";
+  const left2 = 3 - c.twos, left1 = 2 - c.ones;
+  const row = st => st === e.key
+    ? `<div class="e2-sb-row key"><b class="st-${E2_SHORT[st]}">${st}</b><span class="chip strong">Key Stat: 3</span></div>`
+    : `<div class="e2-sb-row"><b class="st-${E2_SHORT[st]}">${st}</b><span class="hint">${escapeHtml(((E2R().stats || []).find(x => x.name === st) || {}).use || "")}</span>${[2, 1].map(v => `<button class="btn small${+e.stats[st] === v ? "" : " outline"}" data-action="e2-sb-set" data-st="${st}" data-v="${v}" aria-pressed="${+e.stats[st] === v}">${v}</button>`).join("")}</div>`;
+  return `<div class="e2-sb">
+    <div class="move-heading">${withTip("Stat builder", "**How assigning Stats works.** Pick your Key Stat: it starts at 3, and your class's core Move rolls it. Give the other five Stats 2, 2, 2, 1 and 1, in any order: put the 2s where you want your character to be good. No Stat starts above 3. Later, Advancements raise them: +1 to any Stat (up to 4), and from Level 10, +1 to your Key Stat (up to 5).", "label")}</div>
+    <div class="hint keep">1. Pick your Key Stat (it starts at 3). 2. Give the other five 2, 2, 2, 1 and 1: tap 2 or 1 beside each.</div>
+    <div class="row">${withTip(label("keyStat", "Key Stat"), "Your class's core Move rolls your Key Stat. It starts at 3.", "label")}${dropdown("e2.key", E2_STATS, "Pick one", 'data-redraw="1"')}</div>
+    ${E2_STATS.map(row).join("")}
+    <div class="e2-sb-status ${c.ok ? "ok" : ""}">${c.ok ? "✓ That's the starting spread." : `Still to place: ${Math.max(0, left2)} × 2 and ${Math.max(0, left1)} × 1.${left2 < 0 || left1 < 0 ? " You have too many of one: change one." : ""}`}</div>
+    <div class="row">${k?.suggested ? `<button class="btn small outline" data-action="e2-sb-suggest">Use the ${escapeHtml(charClass().name)}'s suggestion</button>` : ""}<button class="btn small${c.ok ? "" : " outline"}" data-action="e2-sb-done">${c.ok ? "Done" : "Close"}</button></div>
+  </div>`;
 }
 
 function e2TrainingSection() {
@@ -7140,7 +7171,7 @@ const SLOT_GROUPS = [
     w: 2,
     h: 1,
     cols: ["Trinket 1", "Trinket 2"],
-    tip: "Wear a trinket here to gain its Ward. Swap trinkets for free when you Make Camp or Enjoy Downtime; at any other time, take 1 Condition to swap one.",
+    tip: "Wear a trinket here to gain its Ward. Swap trinkets for free when you Make Camp or Enjoy Downtime; at any other time, take 1 Condition (Exhausted or Torn) to swap one.",
     accepts: x => x.type === "Trinket",
   },
   {
@@ -9480,6 +9511,10 @@ document.addEventListener("click", e => {
     // --- Second edition ---
     case "e2-roll": Object.assign(rollerState, { open: true, e2stat: el.dataset.st }); drawRoller(); break;
     case "e2-dice-guide": e2DiceGuide(); break;
+    case "e2-sb-set": { const e = e2(); e.stats[el.dataset.st] = +el.dataset.v; if (e.key && !(+e.stats[e.key] >= 3)) e.stats[e.key] = 3; changed(true); break; }
+    case "e2-sb-suggest": { const e = e2(), k = e2Class(); if (k?.suggested) { e.stats = { ...k.suggested }; e.key = k.key || e.key; } changed(true); break; }
+    case "e2-sb-done": Object.assign(e2(), { statsDone: 1, sbOpen: 0 }); changed(true); break;
+    case "e2-sb-open": e2().sbOpen = 1; changed(true); break;
     case "e2-pers-add": e2().pers.push(""); changed(true); break;
     case "e2-pers-del": e2().pers.splice(+el.dataset.i, 1); changed(true); break;
     case "e2-train-add": e2().train.push({ w: "", r: 1 }); changed(true); break;
@@ -10210,7 +10245,7 @@ document.addEventListener("click", e => {
       if (s.cards[k] === "L") {
         const rc = String(k).split("|"), c = domainByName[rc[0]]?.cards.find(x => x.name === rc[1]);
         const cost = +(c?.recall || 0);
-        setStatus(`${rc[1] || "Card"} is in your loadout.${cost ? ` In a fight, swapping it in costs 1 Condition (its Recall)` : ""}${!+s.inControl ? " · You're On the Back Foot: in a fight you can only swap cards while In Control." : ""}`);
+        setStatus(`${rc[1] || "Card"} is in your loadout.${cost ? ` In a fight, swapping it in costs 1 Condition, Exhausted or Torn (its Recall)` : ""}${!+s.inControl ? " · You're On the Back Foot: in a fight you can only swap cards while In Control." : ""}`);
       }
       break;
     }
