@@ -1674,6 +1674,7 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-sb-row .hint { font-size: 11.5px; }
 .e2-sb-status { font-weight: 700; margin: 6px 0; color: #8a1c1c; } .e2-sb-status.ok { color: #2d6b2d; }
 .e2-sb-closed { margin-bottom: 6px; }
+.e2-tal-x { display: flex; gap: 4px; align-items: flex-start; } .e2-tal-x > .stack { flex: 1; min-width: 0; }
 .e2-talents { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 16px; }
 .e2-hp-cols .e2-debs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .e2-armor-tags { font-size: 14px; margin-top: 4px; }
@@ -6380,7 +6381,9 @@ const SHEET_SECTIONS = {
           + notesBox(`talentNotes.${i}`, "Add notes", { min: 50, placeholder: "What you chose, details, how you use it" }) + `</div>` : "")
         + `</div>`;
     };
-    if (bodyOnly) return `<div class="e2-talents">${slot(0)}${slot(1)}</div>`;
+    const n = Math.max(2, (s.talents || []).length);
+    const idx = [...Array(n).keys()];
+    if (bodyOnly) return `<div class="e2-talents">${idx.map(i => i > 1 ? `<div class="e2-tal-x">${slot(i)}<button class="remove" data-action="tal-del" data-i="${i}" aria-label="Remove this Talent" title="Remove this Talent">×</button></div>` : slot(i)).join("")}</div><button class="btn small outline" data-action="tal-add" title="The Gain a Talent Advancement, or anything else that gives you a Talent">＋ Talent</button>`;
     return section("talents", label("secTalents", "Talents"), slot(0) + '<hr class="divider">' + slot(1));
   },
 
@@ -7009,7 +7012,7 @@ SHEET_SECTIONS.levels = e2LevelsSection;
 // Removed in the second edition (kept word for word on the Archive page). Character data for them is kept.
 // Talents live inside Levels & Class Features, so they're never a short box squeezed in a corner.
 const talentsBody = SHEET_SECTIONS.talents;
-const e2TalentsHtml = () => `<div class="move-heading">${withTip("Talents", "Two Talents to start. The Gain a Talent Advancement adds more.", "label")}</div>${talentsBody(true)}`;
+const e2TalentsHtml = () => `<div class="move-heading">${withTip("Talents", "Two Talents to start. The Gain a Talent Advancement adds more: press ＋ Talent for each one you gain.", "label")}</div>${talentsBody(true)}`;
 ["vigor", "debilities", "burdens", "quests", "growth", "afflictions", "talents"].forEach(k => { delete SHEET_SECTIONS[k]; });
 {
   const startingMove = SHEET_SECTIONS.startingMove;
@@ -9516,6 +9519,10 @@ document.addEventListener("click", e => {
     case "e2-sb-done": Object.assign(e2(), { statsDone: 1, sbOpen: 0 }); changed(true); break;
     case "e2-sb-open": e2().sbOpen = 1; changed(true); break;
     case "e2-pers-add": e2().pers.push(""); changed(true); break;
+    case "tal-add": { const s = sheet(); s.talents = s.talents || ["", ""]; while (s.talents.length < 2) s.talents.push(""); s.talents.push(""); changed(true); break; }
+    case "tal-del": { const s = sheet(), d = +el.dataset.i; s.talents.splice(d, 1);
+      for (const k of ["talentUsed", "talentNotes"]) { const o = s[k] || {}, nw = {}; for (const [i, v] of Object.entries(o)) { if (+i < d) nw[i] = v; else if (+i > d) nw[+i - 1] = v; } s[k] = nw; }
+      changed(true); break; }
     case "e2-pers-del": e2().pers.splice(+el.dataset.i, 1); changed(true); break;
     case "e2-train-add": e2().train.push({ w: "", r: 1 }); changed(true); break;
     case "e2-train-del": e2().train.splice(+el.dataset.i, 1); changed(true); break;

@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797554576946,
-  "version": "v2.5",
-  "vname": "Named Conditions"
+  "stamp": 1797555183521,
+  "version": "v2.6",
+  "vname": "More Talents"
  },
  "ref": {
   "notes": {
