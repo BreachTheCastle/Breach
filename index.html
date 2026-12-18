@@ -1892,34 +1892,10 @@ body.compact .section-body{padding-top:6px;padding-bottom:6px}body.compact .rule
 /* Book feel */
 .bk-layer { position: fixed; left: 0; right: 0; bottom: 0; z-index: 19; pointer-events: none; overflow: hidden; }
 .bk-leaf { position: absolute; inset: 0; transform-style: preserve-3d; backface-visibility: hidden; will-change: transform; }
-.bk-leaf.fwd { animation: bk-turn-f .85s cubic-bezier(.45,.05,.3,1) forwards; }
-.bk-leaf.back { animation: bk-turn-b .85s cubic-bezier(.45,.05,.3,1) forwards; }
-@keyframes bk-turn-f { 0% { transform: rotateY(0); } 15% { transform: rotateY(-8deg); } 100% { transform: rotateY(-180deg); } }
-@keyframes bk-turn-b { 0% { transform: rotateY(0); } 15% { transform: rotateY(8deg); } 100% { transform: rotateY(180deg); } }
-.bk-shade { position: absolute; top: 0; bottom: 0; pointer-events: none; background: linear-gradient(90deg, rgba(60,30,10,.0), rgba(60,30,10,.35)); opacity: 0; animation: bk-shade .85s ease-in forwards; }
+.bk-shade { position: absolute; top: 0; bottom: 0; pointer-events: none; background: linear-gradient(90deg, rgba(60,30,10,.0), rgba(60,30,10,.35)); opacity: 0; }
 .bk-leaf.back .bk-shade { background: linear-gradient(270deg, rgba(60,30,10,.0), rgba(60,30,10,.35)); }
-@keyframes bk-shade { to { opacity: 1; } }
-#main.bk-under { animation: bk-under .85s ease; }
-@keyframes bk-under { from { filter: brightness(.82) sepia(.15); } to { filter: none; } }
-.bk-fadeout { animation: bk-fo .4s ease forwards; }
-@keyframes bk-fo { to { opacity: 0; transform: translateY(-10px); } }
-#main.bk-fadein { animation: bk-fi .4s ease; }
-@keyframes bk-fi { from { opacity: 0; } to { opacity: 1; } }
 .bk-fire { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-.bk-ember { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ffcf7a; box-shadow: 0 0 6px 2px #ff7b00; opacity: 0; animation: bk-ember 1s ease-out forwards; }
-@keyframes bk-ember { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(12px, -70px) scale(.3); } }
-.bk-mark { position: fixed; z-index: 9500; pointer-events: none; width: 0; height: 0; }
-.bkm-ink::before, .bkm-ink i { content: ""; position: absolute; left: 0; top: 0; border-radius: 50% 45% 55% 50%; background: var(--ink, #2a1a3a); }
-.bkm-ink::before { width: 20px; height: 20px; margin: -10px; animation: bk-blot .7s ease-out forwards; }
-.bkm-ink i { width: 12px; height: 12px; margin: -6px; animation: bk-drop .7s ease-out forwards; }
-@keyframes bk-blot { 0% { transform: scale(.2); opacity: .85; } 35% { transform: scale(1.15); opacity: .7; } 100% { transform: scale(1.2); opacity: 0; } }
-@keyframes bk-drop { 0% { transform: translate(0,0) scale(.2); opacity: .9; } 40% { transform: translate(var(--dx), var(--dy)) scale(var(--s)); opacity: .75; } 100% { transform: translate(var(--dx), var(--dy)) scale(var(--s)); opacity: 0; } }
-.bkm-glow::before { content: ""; position: absolute; width: 12px; height: 12px; margin: -6px; border-radius: 50%; border: 2px solid #f3c64b; box-shadow: 0 0 12px 2px #f3c64b; animation: bk-ring .7s ease-out forwards; }
-.bkm-glow i { position: absolute; width: 5px; height: 5px; margin: -2.5px; border-radius: 50%; background: #ffe08a; box-shadow: 0 0 6px #f3c64b; animation: bk-spark .7s ease-out forwards; }
-@keyframes bk-ring { from { transform: scale(1); opacity: 1; } to { transform: scale(4); opacity: 0; } }
-@keyframes bk-spark { from { transform: translate(0,0); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(.4); opacity: 0; } }
-.bkm-stamp::before { content: "✦"; position: absolute; width: 34px; height: 34px; margin: -17px; border-radius: 47% 53% 50% 50%; background: radial-gradient(circle at 40% 35%, #c9343c, #7a1218 70%); box-shadow: 0 2px 5px rgba(0,0,0,.4), inset 0 0 0 3px rgba(255,255,255,.12); color: #f6d48a; font: 700 16px/34px serif; text-align: center; animation: bk-stamp .9s ease-out forwards; }
-@keyframes bk-stamp { 0% { transform: scale(1.9); opacity: 0; } 25% { transform: scale(.92); opacity: 1; } 35% { transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: scale(1); } }
+.bk-ember { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: #ffcf7a; box-shadow: 0 0 6px 2px #ff7b00; opacity: 0; }
 #musicBtn { min-width: 34px; }
 .e2-combo { border-collapse: collapse; margin: 4px 0 8px; width: 100%; } .e2-combo td, .e2-combo th { border: 1px solid var(--rule); padding: 4px 8px; text-align: left; vertical-align: top; }
 .book-grid { display: grid; grid-template-columns: max-content minmax(140px, 1fr) max-content; gap: 10px 12px; align-items: center; }
@@ -9182,12 +9158,11 @@ function drawVersion() {
    Every sound and every note of music is made here in the browser, so there
    are no sound files and nothing to license. Settings stay on this device.
    ============================================================================ */
-const BOOK_DEF = { turn: "page", mark: "ink", sfx: true, sfxVol: 0.6, music: true, musicVol: 0.35 };
+const BOOK_DEF = { turn: "page", sfx: true, sfxVol: 0.6, music: true, musicVol: 0.35 };
 const BHBook = (() => {
   let cfg = { ...BOOK_DEF };
   try { Object.assign(cfg, JSON.parse(localStorage.getItem("bh-book") || "{}")); } catch (e) {}
   const save = () => { try { localStorage.setItem("bh-book", JSON.stringify(cfg)); } catch (e) {} };
-  const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Audio ---------- */
   let ac = null, sfxBus = null, musBus = null, verb = null, noise = null;
@@ -9306,7 +9281,8 @@ const BHBook = (() => {
     musBus.gain.cancelScheduledValues(now()); musBus.gain.setValueAtTime(musBus.gain.value, now()); musBus.gain.linearRampToValueAtTime(0, now() + 0.8);
   }
   // Browsers only allow sound after the first tap or key press.
-  const wake = () => { if (cfg.music) musicStart(); removeEventListener("pointerdown", wake, true); removeEventListener("keydown", wake, true); };
+  // Unlock sound on every tap or key press: sound made outside a tap stays silent until the browser allows it.
+  const wake = () => { if (!audio()) return; if (ac.state === "suspended") ac.resume(); if (cfg.music) musicStart(); };
   addEventListener("pointerdown", wake, true); addEventListener("keydown", wake, true);
   document.addEventListener("visibilitychange", () => { if (!ac) return; if (document.hidden) ac.suspend(); else ac.resume(); });
 
@@ -9314,7 +9290,7 @@ const BHBook = (() => {
   let lastKey = null, snap = null, dir = 1;
   function before(key, order) {
     const main = document.getElementById("main");
-    if (lastKey !== null && key !== lastKey && cfg.turn !== "none" && !calm() && main && main.offsetHeight) {
+    if (lastKey !== null && key !== lastKey && cfg.turn !== "none" && main && main.offsetHeight) {
       const r = main.getBoundingClientRect();
       const c = main.cloneNode(true); c.removeAttribute("id"); c.querySelectorAll("[id]").forEach(x => x.removeAttribute("id"));
       c.querySelectorAll("textarea,input,select").forEach(x => { x.tabIndex = -1; });
@@ -9346,8 +9322,12 @@ const BHBook = (() => {
       place(c, r, top); leaf.appendChild(c);
       const shade = document.createElement("div"); shade.className = "bk-shade"; Object.assign(shade.style, { left: r.left + "px", width: r.width + "px" }); leaf.appendChild(shade);
       L.style.perspective = "2200px"; L.style.perspectiveOrigin = (dir > 0 ? r.left : r.right) + "px 40%";
-      L.appendChild(leaf); main && main.classList.add("bk-under");
-      play("page"); leaf.addEventListener("animationend", done); setTimeout(done, 1400);
+      L.appendChild(leaf);
+      const s = dir > 0 ? -1 : 1, ease = "cubic-bezier(.45,.05,.3,1)";
+      leaf.animate([{ transform: "rotateY(0deg)" }, { transform: `rotateY(${8 * s}deg)`, offset: 0.15 }, { transform: `rotateY(${180 * s}deg)` }], { duration: 850, easing: ease, fill: "forwards" }).onfinish = done;
+      shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 850, easing: "ease-in", fill: "forwards" });
+      main && main.animate([{ filter: "brightness(.82) sepia(.15)" }, { filter: "none" }], { duration: 850, easing: "ease" });
+      play("page"); setTimeout(done, 1400);
     } else if (kind === "burn") {
       place(c, r, top); L.appendChild(c);
       const W = innerWidth, H = Math.max(1, innerHeight - top), dpr = Math.min(2, devicePixelRatio || 1);
@@ -9374,31 +9354,15 @@ const BHBook = (() => {
         g.shadowBlur = 6; g.strokeStyle = "rgba(255,232,170,.95)"; g.lineWidth = 1.6; g.stroke(path);
         if (k < 1) requestAnimationFrame(step); else done();
       };
-      for (let i = 0; i < 22; i++) { const e = document.createElement("i"); e.className = "bk-ember"; e.style.left = (ox + (Math.random() - 0.5) * W * 0.7) + "px"; e.style.top = (oy + (Math.random() - 0.6) * H * 0.7) + "px"; e.style.animationDelay = (Math.random() * 0.8) + "s"; L.appendChild(e); }
+      for (let i = 0; i < 22; i++) { const e = document.createElement("i"); e.className = "bk-ember"; e.style.left = (ox + (Math.random() - 0.5) * W * 0.7) + "px"; e.style.top = (oy + (Math.random() - 0.6) * H * 0.7) + "px"; L.appendChild(e); e.animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 0, transform: "translate(12px,-70px) scale(.3)" }], { duration: 1000, delay: Math.random() * 800, easing: "ease-out", fill: "both" }); }
       requestAnimationFrame(step);
     } else {
-      place(c, r, top); c.classList.add("bk-fadeout"); L.appendChild(c); main && main.classList.add("bk-fadein");
-      play("fade"); setTimeout(() => { done(); main && main.classList.remove("bk-fadein"); }, 450);
+      place(c, r, top); L.appendChild(c);
+      c.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(-10px)" }], { duration: 400, easing: "ease", fill: "forwards" }).onfinish = done;
+      main && main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: "ease" });
+      play("fade"); setTimeout(done, 700);
     }
   }
-
-  /* ---------- Marking things ---------- */
-  function markFx(x, y, on) {
-    if (!on) { play("unmark"); return; }
-    play(cfg.mark === "none" ? "ink" : cfg.mark);
-    if (cfg.mark === "none" || calm()) return;
-    const d = document.createElement("div"); d.className = "bk-mark bkm-" + cfg.mark; d.style.left = x + "px"; d.style.top = y + "px";
-    if (cfg.mark === "ink") for (let i = 0; i < 6; i++) { const b = document.createElement("i"); const a = Math.random() * 6.28, r = 8 + Math.random() * 14; b.style.setProperty("--dx", Math.cos(a) * r + "px"); b.style.setProperty("--dy", Math.sin(a) * r + "px"); b.style.setProperty("--s", (0.3 + Math.random() * 0.5).toFixed(2)); d.appendChild(b); }
-    if (cfg.mark === "glow") for (let i = 0; i < 8; i++) { const b = document.createElement("i"); const a = i / 8 * 6.28; b.style.setProperty("--dx", Math.cos(a) * 22 + "px"); b.style.setProperty("--dy", Math.sin(a) * 22 + "px"); d.appendChild(b); }
-    document.body.appendChild(d); setTimeout(() => d.remove(), 900);
-  }
-  document.addEventListener("click", e => {
-    const el = e.target.closest?.(".tick, .pip, .o-fear, input[type=checkbox]"); if (!el || el.disabled) return;
-    const on = el.matches("input") ? !el.checked : el.getAttribute("aria-pressed") !== "true" && !el.classList.contains("on");
-    const r = el.getBoundingClientRect();
-    // Before the click lands: checkboxes are about to flip, buttons are about to be pressed.
-    markFx(r.left + r.width / 2, r.top + r.height / 2, on);
-  }, true);
 
   return {
     get: k => cfg[k],
@@ -9408,8 +9372,8 @@ const BHBook = (() => {
       if (k === "musicVol" && ac && mTimer) musBus.gain.setTargetAtTime(+v, now(), 0.2);
       if (k === "sfxVol" && ac) sfxBus.gain.setTargetAtTime(+v, now(), 0.05);
     },
-    before, after, play, markFx,
-    preview(k) { if (k === "turn") { const key = lastKey; before("__preview", () => 1); lastKey = key; snap && after(); } else markFx(innerWidth / 2, innerHeight / 2, true); },
+    before, after, play,
+    preview() { const key = lastKey; lastKey = "__old"; before("__preview", () => 1); lastKey = key; snap && after(); },
   };
 })();
 
@@ -11914,16 +11878,14 @@ function bookDialog() {
     <p class="hint keep">These are saved on this device only. Every sound and all the music are made by the site itself.</p>
     <div class="book-grid">
     <b>Changing a page</b>${sel("turn", [["page", "Page turn"], ["burn", "Burn away"], ["fade", "Fade"], ["none", "None"]])}<button class="btn small outline" data-book-try="turn">Try it</button>
-    <b>Marking something</b>${sel("mark", [["ink", "Ink blot"], ["glow", "Golden glow"], ["stamp", "Wax seal"], ["none", "None"]])}<button class="btn small outline" data-book-try="mark">Try it</button>
     ${chk("sfx", "Sound effects")}${vol("sfxVol")}<span></span>
     ${chk("music", "Music")}${vol("musicVol")}<span></span>
     </div>
-    <p class="hint keep">Your device's "reduce motion" setting turns the page and marking effects off.</p>
     <div class="toolbar"><button class="btn" data-action="dialog-close">Done</button></div></div>`);
 }
 $("#bookBtn").onclick = () => { $(".top-more")?.removeAttribute("open"); bookDialog(); };
 document.addEventListener("input", e => { const el = e.target.closest?.("[data-book]"); if (!el) return; const k = el.dataset.book; BHBook.set(k, el.type === "checkbox" ? el.checked : el.type === "range" ? +el.value : el.value); if (k === "music") drawMusicBtn(); });
-document.addEventListener("click", e => { const b = e.target.closest?.("[data-book-try]"); if (!b) return; const k = b.dataset.bookTry; if (k === "turn") { closeDialog(); setTimeout(() => BHBook.preview("turn"), 50); } else BHBook.preview("mark"); });
+document.addEventListener("click", e => { const b = e.target.closest?.("[data-book-try]"); if (!b) return; const k = b.dataset.bookTry; closeDialog(); setTimeout(() => BHBook.preview(), 50); });
 $("#compactBtn").onclick = () => { prefs.compact = !prefs.compact; store.set("bh-ui", prefs); applyUi(); };
 applyUi();
 $("#rollBtn").onclick = () => { rollerState.open = !rollerState.open; drawRoller(); };
