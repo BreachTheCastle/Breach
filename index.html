@@ -1709,6 +1709,9 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-style .row { gap: 10px; margin-bottom: 3px; } .e2-style .row b { margin-right: auto; }
 .e2-style-t { margin: 2px 0; color: var(--muted, #7a6a55); } .e2-style-t.got { color: inherit; }
 .e2-move .e2-roll { margin: 0 0 4px; font-size: 14px; }
+.e2-move .e2-also { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--rule); font-size: 12.5px; }
+.e2-turn-chips { margin-top: -4px; } .e2-turn-chips .label { align-self: center; margin-right: 2px; }
+.e2-thp { gap: 6px; margin: 4px 0 2px; align-items: center; }
 .e2-was { font-size: 12px; margin-top: 4px; }
 .rules .res, .e2-rules .res { margin: 5px 0; padding: 3px 8px 3px 10px; border-left: 3px solid var(--oc, #888); border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--oc, #888) 8%, transparent); }
 .res.res-success, .res.res-triumph { --oc: var(--r-hit); } .res.res-threat, .res.res-advantage { --oc: var(--r-mixed); } .res.res-failure, .res.res-despair { --oc: var(--r-miss); }
@@ -7084,11 +7087,22 @@ const e2DebOn = () => (E2R().debilities || []).filter(d => e2().deb[d.name]?.on)
 /** While a Debility isn't healed or treated with Medicine, HP can't be healed above half. */
 const e2HealCap = () => e2DebOn().some(d => e2().deb[d.name].care !== "medicine") ? e2Half(e2HpMax()) : e2HpMax();
 let e2PendingWounds = 0;
+/** #Toughness (+X) on anything held or worn: every hit deals X less (X is never more than 1). */
+function e2Toughness() {
+  let n = 0;
+  for (const p of sheet().inv || []) if (p.area === "hands" || p.area === "body") for (const tg of itemInfo(p).tags || []) { const m = /#Toughness \(\+?(\d+)/.exec(tg); if (m) n = Math.max(n, +m[1]); }
+  return Math.min(1, n);
+}
 function e2Damage(n) {
   const s = sheet(), e = e2(), m = e2HpMax(), before = +s.hp.cur || 0;
   if (n <= 0) return;
+  const pre = [], tough = e2Toughness();
+  if (tough) { n = Math.max(0, n - tough); pre.push(`Toughness takes ${tough} off`); }
+  const tmp = Math.min(+e.thp || 0, n);
+  if (tmp) { e.thp = (+e.thp || 0) - tmp; n -= tmp; pre.push(`Temp HP soaks ${tmp} (${e.thp} left)`); }
+  if (n <= 0) { changed(true); setStatus((pre.join(". ") || "No ᴅᴍɢ") + ". No HP lost."); return; }
   s.hp.cur = Math.max(0, before - n);
-  const msg = [`Took ${n} ᴅᴍɢ: HP ${before} → ${s.hp.cur}`];
+  const msg = [...pre, `Took ${n} ᴅᴍɢ: HP ${before} → ${s.hp.cur}`];
   let wounds = 0;
   for (const x of e2Thr(m)) if (s.hp.cur <= x.n && !e.thr[x.k]) { e.thr[x.k] = 1; wounds++; }
   if (wounds && e2Has("Hard to Kill") && !e.htk) { e.htk = 1; wounds--; msg.push("Hard to Kill stops a Wound"); }
@@ -7403,6 +7417,7 @@ function e2WoundsSection() {
   return section("wounds", label("secHp", "HP & Debilities"),
     `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wound thresholds:** at ${thr.map(x => `${x.name} (${x.n})`).join(", ")} you take a Wound. You take it again each time you drop past one after healing above it. At 0 HP, *Face Death*.`)}<span class="e2-hp-adj">${withTip('<span class="label">Max HP change</span>', `**Max HP change.** Your class's Starting HP is ${+k?.hpBase || 8}. If something raises or lowers your max HP (a curse, a blessing, an old wound), change it here. Leveling up never does.`)} ${stepper("e2.hpAdj", -30, 30, v => (v > 0 ? "+" : "") + v, "Change max HP")}</span></div>
     <div class="e2-hp-track" role="group" aria-label="HP track">${track}</div>
+    <div class="row e2-thp">${withTip('<span class="label">Temp HP</span>', "**Temp HP.** Extra HP that some rules give you. Hits take it first, and losing it never counts toward a Wound, so it never makes you mark a Debility. It doesn't stack: keep the higher. It's gone when you *Make Camp* unless the rule says otherwise.")}${stepper("e2.thp", 0, 99, null, "Temp HP")}${e2Toughness() ? `<span class="chip tip" data-tip="${escapeHtml("Something you hold or wear has #Toughness: every hit deals 1 less ᴅᴍɢ. Take hit applies it for you.")}">Toughness 1</span>` : ""}</div>
     <div class="e2-hp-key hint keep">${thr.map(x => `<span class="thr-key">${x.mark}</span> Wound at ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
     <div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
       <input class="write" id="e2HealAmt" type="number" min="0" inputmode="numeric" placeholder="HP" aria-label="HP regained" style="width:56px"><button class="btn small outline" data-action="e2-heal">Heal</button>
@@ -7446,12 +7461,12 @@ function e2LevelsSection() {
   const feats = k.featLevels.filter(L => L <= lv).map(L => `<div class="stack"><span class="label">Level ${L} Feat</span>${pick(`e2.feats.${L}`, k.feats.filter(f => f.name === e.feats[L] || !Object.values(e.feats).includes(f.name)), "Choose a Feat…")}</div>`).join("");
   const picks = (k.styleLevels || []).filter(L => L <= lv).length, used = Object.values(e.styles || {}).reduce((n, x) => n + (x?.l ? 1 : 0) + (x?.m ? 1 : 0), 0);
   const artsN = (si) => { const x = charClass().extras?.[si]; return x ? x.blocks.filter((b, bi) => b.ctl === "check" && getField(`extra.${si}.${bi}`)).length : 0; };
-  const arts = k.arts ? `<div class="move-heading">${withTip("Arcane Arts", "Tick the Arts you know on the Class Options tab. Minor Arts: 2 at Level 1 and 2 more each Level. Major Arts: one at Levels 5, 7, 9 and 10.", "label")}</div>
-    <div class="row e2-arts"><span><b>Minor Arts</b> ${artsN(0)} of ${Math.min(20, k.arts.minorPerLevel * lv)} known</span><span><b>Major Arts</b> ${artsN(1)} of ${k.arts.majorLevels.filter(L => L <= lv).length} known</span><button class="btn small outline" data-action="guide-go" data-t="classOptions" data-sec="">Open Class Options</button></div>` : "";
+  const arts = k.arts ? `<div class="move-heading">${withTip("Arcane Arts", "Tick the Arts you know on the Class Options tab. Minor Arts: 3 at Level 1, and 1 more at Levels 3, 5, 7 and 9. Major Arts: only from a Feat, your Class Feature or your capstone (Paths can add more of either).", "label")}</div>
+    <div class="row e2-arts"><span><b>Minor Arts</b> ${artsN(0)} of ${e2MinorArts(k, lv)} known</span><span><b>Major Arts</b> ${artsN(1)} of ${e2MajorArts(k, e)} known</span><button class="btn small outline" data-action="guide-go" data-t="classOptions" data-sec="">Open Class Options</button></div>` : "";
   const styles = !k.styles ? arts : `<div class="move-heading">${withTip("Fighting Styles", "Learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both.", "label")} <span class="hint">${used} of ${picks} picks</span></div>
     <div class="e2-styles">${k.styles.map(st => { const x = e.styles?.[st.name] || {}; return `<div class="e2-style${x.l ? " on" : ""}"><div class="row"><b>${escapeHtml(st.name)}</b><label class="row hint">${tickBox(`e2.styles.${st.name}.l`, false, st.name + " learned")} Learned</label><label class="row hint">${tickBox(`e2.styles.${st.name}.m`, !x.l, st.name + " mastered")} Mastered</label></div>
       <div class="e2-style-t${x.l ? " got" : ""}"><span class="e2-ends-k">Learned</span> ${e2fmt(st.learned)}</div><div class="e2-style-t${x.m ? " got" : ""}"><span class="e2-ends-k">Mastered</span> ${e2fmt(st.mastered)}</div></div>`; }).join("")}</div>`;
-  const sig = k.signature ? `<div class="e2-feat"><div class="row"><b>Level ${k.signature.level} · ${escapeHtml(k.signature.name)}</b>${lv >= k.signature.level ? `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this Scene")} used this Scene</label>` : '<span class="chip">locked</span>'}</div><div class="hint keep">${e2fmt(k.signature.text)}</div></div>` : "";
+  const sig = k.signature?.choice ? e2SigChoiceHtml(k.signature, lv, e) : k.signature ? `<div class="e2-feat"><div class="row"><b>Level ${k.signature.level} · ${escapeHtml(k.signature.name)}</b>${lv >= k.signature.level ? `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this Scene")} used this Scene</label>` : '<span class="chip">locked</span>'}</div><div class="hint keep">${e2fmt(k.signature.text)}</div></div>` : "";
   return section("levels", "Levels & Class Features", head
     + `<details class="e2-table"><summary>${escapeHtml(charClass().name)} levels</summary>${table}</details>`
     + (k.mastery ? `<div class="e2-feat"><b>${escapeHtml(k.mastery.name)}.</b> <span class="hint keep">${e2fmt(k.mastery.text)}</span></div>` : "")
@@ -7461,6 +7476,27 @@ function e2LevelsSection() {
     + e2TalentsHtml());
 }
 
+/** A Level feature you choose between, like the Conduit's Raw Power or Surge. Surge is a pool you mark as you spend it. */
+function e2SigChoiceHtml(g, lv, e) {
+  const got = lv >= g.level, cur = g.choice.find(c => c.name === e.sigPick);
+  const head = `<div class="row"><b>Level ${g.level} · ${escapeHtml(g.name)}</b>${got ? "" : '<span class="chip">locked</span>'}</div>`;
+  if (!got) return `<div class="e2-feat">${head}<div class="hint keep">${g.choice.map(c => `<b>${escapeHtml(c.name)}:</b> ${e2fmt(c.text)}`).join("<br>")}</div></div>`;
+  let body = dropdown("e2.sigPick", g.choice.map(c => c.name), "Choose one…", 'data-redraw="1"');
+  if (cur) {
+    if (cur.scene) body += `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this Scene")} used this Scene</label>`;
+    if (cur.pool) { const max = Math.ceil(lv / 2); body += `<div class="row"><span class="label">${escapeHtml(cur.name)} spent</span>${pips("e2." + cur.pool, max, cur.name + " spent")}<span class="hint">${max} in all. Clear them when you Make Camp.</span></div>`; }
+    body += `<div class="hint keep">${e2fmt(cur.text)}</div>`;
+  } else body += `<div class="hint keep">${g.choice.map(c => `<b>${escapeHtml(c.name)}:</b> ${e2fmt(c.text)}`).join("<br><br>")}</div>`;
+  return `<div class="e2-feat">${head}${body}</div>`;
+}
+/** Arcane Arts a Conduit knows from the class alone (Paths can teach more). */
+function e2MinorArts(k, lv) { const a = k.arts || {}; return a.minorPerLevel ? Math.min(20, a.minorPerLevel * lv) : (+a.minorStart || 0) + (a.minorLevels || []).filter(L => L <= lv).length; }
+function e2MajorArts(k, e) {
+  const a = k.arts || {}; if (a.majorLevels) return a.majorLevels.filter(L => L <= e2Lv()).length;
+  const f = a.majorFrom || {}; let n = 0;
+  for (const x of Object.values(e.feats || {})) n += +(f.feat || {})[x] || 0;
+  n += +(f.feature || {})[e.feature] || 0; n += +(f.capstone || {})[e.capstone] || 0; return n;
+}
 function e2GlanceHtml() {
   const s = sheet(); if (!s) return ""; const e = e2();
   const go = sec => `data-action="guide-go" data-t="sheet" data-sec="${sec}"`;
@@ -7477,17 +7513,19 @@ function e2MoveCard(m, gi, g) {
   const turn = m.turn ? `<span class="e2-turn e2-turn-${m.turn.split(" ")[0].toLowerCase()} tip" data-tip="${escapeHtml(turnTip[m.turn] || "")}">${escapeHtml(m.turn)}</span>` : "";
   const roll = m.roll && !/^(No roll|Reference)$/.test(m.roll) ? `<div class="e2-roll"><span class="e2-ends-k">Roll</span> ${e2inline(m.roll)}</div>` : "";
   return `<div class="rcard e2-move" style="--cc:${CAT_HUES[gi % CAT_HUES.length]}"><div class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(g?.name || "")}</span>${turn}${pinBtn(m.name, m.name)}</div>
-    ${roll}<div class="rules">${e2md(m.md)}</div></div>`;
+    ${roll}<div class="rules">${e2md(m.md)}</div>${/^@success/m.test(m.md) ? `<div class="e2-also hint keep">${e2inline("**On every roll:** {triumph} 1 more pick, or a Critical on an attack · {despair} the Oracle's Move is hard · 2 {advantage} left: 1 more pick or clear 1 Condition · Failure with {advantage} left: the Oracle tells you something useful")}</div>` : ""}</div>`;
 }
 function e2MovesHtml() {
-  const D = E2R(), gs = D.groups || [], q = (listSearch.e2moves || "").trim().toLowerCase(), pick = listSearch.e2group || "";
+  const D = E2R(), gs = D.groups || [], q = (listSearch.e2moves || "").trim().toLowerCase(), pick = listSearch.e2group || "", turnPick = listSearch.e2turn || "";
+  const turns = ["Action", "Maneuver", "Free", "Not in a fight"];
+  const turnChips = `<div class="fchips e2-turn-chips"><span class="label">In a fight:</span> <button class="fchip" data-action="e2-turn" data-g="" aria-pressed="${!turnPick}">Any</button>` + turns.map(x => `<button class="fchip" data-action="e2-turn" data-g="${x}" aria-pressed="${turnPick === x}">${x} <small>${(D.moves || []).filter(m => m.turn === x && (!pick || m.group === pick)).length}</small></button>`).join("") + `</div>`;
   const count = g => (D.moves || []).filter(m => m.group === g.id).length;
   const chips = [`<button class="fchip" data-action="e2-group" data-g="" aria-pressed="${!pick}">All</button>`].concat(gs.map((g, gi) => `<button class="fchip" style="--cc:${CAT_HUES[gi % CAT_HUES.length]}" data-action="e2-group" data-g="${g.id}" aria-pressed="${pick === g.id}">${escapeHtml(g.name)} <small>${count(g)}</small></button>`)).join("");
   const cards = (D.moves || []).map(m => [m, gs.findIndex(g => g.id === m.group)])
-    .filter(([m]) => (!pick || m.group === pick) && (!q || (m.name + " " + m.md + " " + m.roll).toLowerCase().includes(q)))
+    .filter(([m]) => (!pick || m.group === pick) && (!turnPick || m.turn === turnPick) && (!q || (m.name + " " + m.md + " " + m.roll).toLowerCase().includes(q)))
     .map(([m, gi]) => e2MoveCard(m, Math.max(0, gi), gs[gi])).join("");
   const intro = pick ? gs.find(g => g.id === pick)?.intro : "";
-  return `<div class="row" style="margin-bottom:8px"><input class="write" id="e2MoveSearch" data-e2-search="1" placeholder="Search moves" value="${escapeHtml(listSearch.e2moves || "")}" style="flex:1;max-width:360px"></div><div class="fchips">${chips}</div>${intro ? `<p class="hint">${escapeHtml(intro)}</p>` : ""}<div class="masonry rcards">${cards || '<div class="hint">Nothing matches.</div>'}</div>`;
+  return `<div class="row" style="margin-bottom:8px"><input class="write" id="e2MoveSearch" data-e2-search="1" placeholder="Search moves" value="${escapeHtml(listSearch.e2moves || "")}" style="flex:1;max-width:360px"></div><div class="fchips">${chips}</div>${turnChips}${intro ? `<p class="hint">${escapeHtml(intro)}</p>` : ""}<div class="masonry rcards">${cards || '<div class="hint">Nothing matches.</div>'}</div>`;
 }
 
 function e2RulesHtml() {
@@ -9843,6 +9881,26 @@ const BHBook = (() => {
   /* Ten composed tunes. Each has its own key, metre, tempo, band and drums, so no two sound alike.
      Melodies: "note:beats", r = rest. Every bar adds up to the tune's beats. */
   const STYLES = {
+    // Arcane study: D minor, a harp rippling under glass bells, slow and secretive.
+    arcane: { bpm: 70, beats: 4, pl: "harp", lead: "glass", acc: "harp16", kit: null, pad: 0.05, bell: 0.2,
+      chords: "Dm Bb F C Dm Bb Gm A Dm F C Bb Gm Bb A Dm",
+      mel: "D5:1 F5:1 A5:2|G5:1 F5:.5 D5:.5 F5:2|A5:1.5 C6:.5 A5:1 F5:1|E5:2 G5:2|F5:1 E5:1 D5:1 A4:1|Bb4:1 D5:1 F5:2|G5:1.5 F5:.5 D5:1 Bb4:1|C#5:2 E5:2|D6:2 A5:2|C6:1 A5:1 F5:2|G5:1 E5:1 C5:2|D5:1 F5:1 Bb5:2|A5:1 G5:1 D5:2|F5:1.5 G5:.5 F5:1 D5:1|E5:1 C#5:1 A4:2|D5:4" },
+    // War camp: A minor march. Horn over a gallop, war drums and an anvil ringing on the off beats.
+    forge: { bpm: 96, beats: 4, pl: "dulcimer", lead: "horn", acc: "gallop", kit: "anvil",
+      chords: "Am Am F G Am Am Dm E Am C G Am F G E Am",
+      mel: "A4:.75 A4:.25 C5:1 E5:1 A5:1|G5:1.5 E5:.5 C5:2|F5:.75 F5:.25 A5:1 F5:1 C5:1|D5:2 B4:2|A4:.75 A4:.25 E5:1 A5:1 C6:1|B5:1.5 A5:.5 E5:2|D5:1 F5:1 A5:1 F5:1|G#5:4|A5:1 E5:1 C5:1 E5:1|G5:1.5 E5:.5 C5:2|D5:1 G5:1 B5:2|A5:2 E5:2|F5:1 A5:1 C6:2|B5:1 G5:1 D5:2|E5:1 G#5:1 B5:2|A5:4" },
+    // Clockwork workshop: C major, busy dulcimer arpeggios like little gears, a ticking kit.
+    workshop: { bpm: 112, beats: 4, pl: "dulcimer", lead: "glass", acc: "harp16", kit: "tick",
+      chords: "C G Am F C G F G C E Am F Dm G C C",
+      mel: "C5:.5 E5:.5 G5:.5 E5:.5 C6:1 G5:1|B4:.5 D5:.5 G5:.5 D5:.5 B5:1 G5:1|A4:.5 C5:.5 E5:.5 C5:.5 A5:1 E5:1|F5:.5 A5:.5 C6:.5 A5:.5 F5:2|E5:.5 G5:.5 C6:.5 G5:.5 E5:1 C5:1|D5:.5 G5:.5 B5:.5 G5:.5 D5:2|F5:1 A5:.5 F5:.5 C5:2|D5:.5 E5:.5 F5:.5 G5:.5 B5:2|C6:1 G5:1 E5:1 C5:1|B4:.5 E5:.5 G#5:.5 E5:.5 B5:2|A5:.5 E5:.5 C5:.5 E5:.5 A5:2|F5:.5 A5:.5 C6:.5 A5:.5 F5:2|D5:.5 F5:.5 A5:.5 F5:.5 D6:2|G5:.5 B5:.5 D6:.5 B5:.5 G5:2|E5:1 G5:1 C6:2|C6:4" },
+    // Apothecary: an A minor waltz on lute and flute, with bubbling bells.
+    apothecary: { bpm: 84, beats: 3, pl: "lute", lead: "flute", acc: "arp3", kit: null, pad: 0.04, bell: 0.25,
+      chords: "Am E Am G C G Am E F C Dm Am F G E Am",
+      mel: "E5:2 A5:1|G#5:1.5 F#5:.5 E5:1|C5:1 B4:1 A4:1|B4:2 D5:1|E5:1 G5:1 C6:1|B5:2 G5:1|A5:1 E5:1 C5:1|B4:3|A5:2 C6:1|G5:1.5 E5:.5 C5:1|D5:1 F5:1 A5:1|E5:3|F5:1 A5:1 C6:1|B5:1.5 A5:.5 G5:1|G#5:1 B5:1 E5:1|A5:3" },
+    // Chapel: an F major hymn, organ and a single voice, unhurried.
+    chapel: { bpm: 60, beats: 4, pl: "organ", lead: "voice", acc: "drone", kit: null, pad: 0.05, bell: 0.15,
+      chords: "F C Dm Bb F Gm C F Bb F Gm C Dm Bb C F",
+      mel: "A4:2 C5:2|C5:2 G4:2|A4:2 D5:2|D5:2 F5:2|C5:4|Bb4:2 D5:2|C5:2 E5:2|F5:4|F5:2 D5:2|C5:2 A4:2|Bb4:2 G4:2|C5:2 E5:2|F5:2 D5:2|D5:2 Bb4:2|C5:2 E5:2|F5:4" },
     // Calm road: D Dorian waltz, lute arpeggios under a wooden flute.
     calm: { bpm: 76, beats: 3, pl: "lute", lead: "flute", acc: "arp3", kit: null, pad: 0.04,
       chords: "Dm G Dm C Dm G Am Dm F C G Dm Bb C Dm Dm",
@@ -9965,6 +10023,8 @@ const BHBook = (() => {
     else if (name === "doom") { tom(t, 48, 0.24, 0.9); if (Math.random() < 0.4) tom(t + B * 2.5, 52, 0.1, 0.6); }
     else if (name === "stomp") for (let b = 0; b < 4; b++) b % 2 === 0 ? tom(t + b * B, 55, 0.25, 0.25) : clap(t + b * B);
     else if (name === "maqsum") [[0, "D"], [0.5, "T"], [1.5, "T"], [2, "D"], [3, "T"], [3.5, "k"]].forEach(([b, s]) => s === "D" ? tom(t + b * B, 110, 0.16, 0.3) : tom(t + b * B, s === "T" ? 420 : 520, 0.07, 0.08));
+    else if (name === "anvil") for (let b = 0; b < n; b++) { if (b % 2 === 0) tom(t + b * B, b ? 80 : 60, 0.2, 0.3); else bell(t + b * B, 88, 0.03); }
+    else if (name === "tick") for (let h = 0; h < n * 2; h++) burst(t + h * B / 2, 0.03, { type: "highpass", f0: h % 2 ? 5200 : 3800, peak: h % 4 === 0 ? 0.05 : 0.025, attack: 0.001, out: musBus });
     else if (name === "sleigh") for (let b = 0; b < n; b++) jingle(t + b * B, b ? 0.035 : 0.055);
     else if (name === "sleighride") { for (let h = 0; h < n * 2; h++) jingle(t + h * B / 2, h % 4 === 2 ? 0.07 : h % 2 ? 0.03 : 0.05); [1, 3].forEach(b => burst(t + b * B, 0.06, { type: "highpass", f0: 3000, peak: 0.04, attack: 0.002, out: musBus })); }
   }
@@ -10257,6 +10317,96 @@ const BHBook = (() => {
       for (let i = 0; i < 26; i++) { const sx = dir > 0 ? R_(-40, innerWidth * 0.3) : R_(innerWidth * 0.7, innerWidth + 40), sy = R_(top, innerHeight);
         fly(bit(sx, sy, { width: R_(4, 9) + "px", height: R_(2, 4) + "px", borderRadius: "70% 0 70% 0", background: ["#b8a07a", "#8a6a4a", "#d6c49a", "#7a8a4a"][i % 4] }), dir * R_(500, 1000), R_(-120, 60), { rot: R_(-720, 720), s1: 1, dur: R_(700, 1100), delay: R_(0, 300), ease: "cubic-bezier(.3,0,.7,1)" }); }
       play("wind"); setTimeout(done, 1300);
+    } else if (kind === "arcane") {
+      // Spellcasters: the page comes apart into glowing runes that rise away.
+      place(c, r, top); L.appendChild(c);
+      c.animate([{ filter: "none", opacity: 1 }, { filter: "blur(2px) brightness(1.3) hue-rotate(250deg)", opacity: 0.7, offset: 0.4 }, { filter: "blur(10px) brightness(1.8)", opacity: 0 }], { duration: 950, easing: "ease-in", fill: "forwards" });
+      const H = innerHeight - top;
+      for (let i = 0; i < 46; i++) fly(glyph(r.left + R_(0, r.width), top + R_(0, H), RUNES[i % RUNES.length], ["#6a3fb0", "#9b6bff", "#2f6fb0"][i % 3], R_(18, 34), { textShadow: "0 0 8px #9b6bff", fontFamily: "serif" }), R_(-30, 30), -R_(120, 320), { s0: 0.4, s1: 1.1, rot: R_(-60, 60), dur: R_(800, 1200), delay: R_(0, 350), mid: { opacity: 1, offset: 0.3 } });
+      main && main.animate([{ opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "none" }], { duration: 900, delay: 250, easing: "ease-out", fill: "backwards" });
+      play("mystic"); setTimeout(done, 1500);
+    } else if (kind === "slash") {
+      // Fighters: one sword stroke cuts the page, and the halves fall apart.
+      const c2 = c.cloneNode(true); place(c, r, top); place(c2, r, top); L.appendChild(c); L.appendChild(c2);
+      const ch = Math.max(c.offsetHeight, r.height);
+      c.style.clipPath = `polygon(0 0, ${r.width}px 0, ${r.width}px ${ch * 0.2}px, 0 ${ch * 0.75}px)`;
+      c2.style.clipPath = `polygon(0 ${ch * 0.75}px, ${r.width}px ${ch * 0.2}px, ${r.width}px ${ch}px, 0 ${ch}px)`;
+      const line = document.createElement("div"); const ang = Math.atan2(-(ch * 0.55), r.width) * 180 / Math.PI;
+      Object.assign(line.style, { position: "absolute", left: r.left + "px", top: (r.top - top + ch * 0.75) + "px", width: Math.hypot(r.width, ch * 0.55) + "px", height: "3px", background: "linear-gradient(90deg, transparent, #fff 15%, #fff 85%, transparent)", boxShadow: "0 0 14px 4px rgba(255,240,200,.9)", transformOrigin: "0 50%", transform: `rotate(${ang}deg) scaleX(0)` });
+      L.appendChild(line);
+      line.animate([{ transform: `rotate(${ang}deg) scaleX(0)`, opacity: 1 }, { transform: `rotate(${ang}deg) scaleX(1)`, opacity: 1, offset: 0.5 }, { transform: `rotate(${ang}deg) scaleX(1)`, opacity: 0 }], { duration: 420, easing: "ease-out", fill: "forwards" });
+      c.animate([{ transform: "none" }, { transform: "none", offset: 0.3 }, { transform: "translate(-60px,-80px) rotate(-6deg)", opacity: 0 }], { duration: 900, easing: "cubic-bezier(.5,0,.8,.4)", fill: "forwards" });
+      c2.animate([{ transform: "none" }, { transform: "none", offset: 0.3 }, { transform: "translate(60px,140px) rotate(5deg)", opacity: 0 }], { duration: 900, easing: "cubic-bezier(.5,0,.8,.4)", fill: "forwards" }).onfinish = done;
+      play("clang"); setTimeout(done, 1300);
+    } else if (kind === "brew") {
+      // Alchemists: the page dissolves into a bubbling green potion.
+      place(c, r, top); L.appendChild(c);
+      c.animate([{ filter: "none", transform: "none", opacity: 1 }, { filter: "hue-rotate(80deg) saturate(1.6) blur(1px)", transform: "scale(1.01)", opacity: 0.9, offset: 0.35 }, { filter: "hue-rotate(110deg) saturate(2) blur(8px) brightness(1.1)", transform: "translateY(40px) scaleY(.92)", opacity: 0 }], { duration: 1050, easing: "ease-in", fill: "forwards" });
+      const H = innerHeight - top;
+      for (let i = 0; i < 34; i++) { const s = R_(6, 18); fly(dot(r.left + R_(0, r.width), top + H * R_(0.5, 1), s, "radial-gradient(circle at 35% 35%, rgba(255,255,255,.9), rgba(120,220,90,.55) 45%, rgba(40,140,60,.35))", { border: "1px solid rgba(160,255,140,.6)" }), R_(-15, 15), -R_(120, 380), { s0: 0.3, s1: 1.1, dur: R_(700, 1200), delay: R_(0, 400), ease: "ease-out" }); }
+      main && main.animate([{ opacity: 0, filter: "hue-rotate(90deg) blur(4px)" }, { opacity: 1, filter: "none" }], { duration: 900, delay: 300, easing: "ease-out", fill: "backwards" });
+      play("bloop"); setTimeout(() => play("bloop"), 250); setTimeout(done, 1500);
+    } else if (kind === "gears") {
+      // Gadgeteers: the page winds down into the middle like a clockwork shutter, gears spinning round it.
+      place(c, r, top); L.appendChild(c);
+      const cx = r.left + r.width / 2, cy = top + (innerHeight - top) / 2;
+      const oy = cy - r.top, at = `at ${r.width / 2}px ${oy}px`, R0 = Math.hypot(innerWidth, innerHeight);
+      c.style.transformOrigin = `${r.width / 2}px ${oy}px`;
+      c.animate([{ transform: "rotate(0) scale(1)", opacity: 1, clipPath: `circle(${R0}px ${at})` }, { transform: "rotate(25deg) scale(.7)", opacity: 0.9, clipPath: `circle(${R0 * 0.35}px ${at})`, offset: 0.6 }, { transform: "rotate(90deg) scale(.15)", opacity: 0, clipPath: `circle(20px ${at})` }], { duration: 950, easing: "cubic-bezier(.6,0,.4,1)", fill: "forwards" });
+      [[-1, 120, 90], [1, 80, 60], [1, 160, 120], [-1, 60, 46]].forEach(([d, off, sz], i) => { const g = glyph(cx + (i % 2 ? off : -off), cy + (i < 2 ? -off / 2 : off / 2), "⚙", ["#b8860b", "#8a8f99", "#c9a14a", "#6b7280"][i], sz, { textShadow: "0 2px 4px rgba(0,0,0,.4)" });
+        g.animate([{ transform: "translate(-50%,-50%) rotate(0) scale(.4)", opacity: 0 }, { transform: `translate(-50%,-50%) rotate(${d * 180}deg) scale(1)`, opacity: 0.95, offset: 0.4 }, { transform: `translate(-50%,-50%) rotate(${d * 420}deg) scale(.6)`, opacity: 0 }], { duration: 1100, easing: "ease-in-out", fill: "forwards" }).onfinish = () => g.remove(); });
+      main && main.animate([{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 500, easing: "ease-out", fill: "backwards" });
+      play("rattle"); setTimeout(done, 1500);
+    } else if (kind === "scribble") {
+      // Savants: quick ink strokes cross the old page out.
+      place(c, r, top); L.appendChild(c);
+      const ch = Math.min(Math.max(c.offsetHeight, r.height), innerHeight * 1.2), ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2a1a3a";
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("width", r.width); svg.setAttribute("height", ch);
+      Object.assign(svg.style, { position: "absolute", left: r.left + "px", top: (r.top - top) + "px", overflow: "visible" });
+      for (let i = 0; i < 7; i++) { const y = ch * (0.1 + i * 0.13), path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M ${R_(10, 60)} ${y} Q ${r.width / 2} ${y + R_(-40, 40)} ${r.width - R_(10, 60)} ${y + R_(-20, 20)}`); path.setAttribute("fill", "none"); path.setAttribute("stroke", ink); path.setAttribute("stroke-width", R_(3, 6)); path.setAttribute("stroke-linecap", "round");
+        const len = r.width * 1.2; path.style.strokeDasharray = len; path.style.strokeDashoffset = len; svg.appendChild(path);
+        path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 220, delay: i * 70, easing: "ease-in", fill: "forwards" }); }
+      L.appendChild(svg);
+      c.animate([{ opacity: 1 }, { opacity: 1, offset: 0.55 }, { opacity: 0, transform: "translateX(-20px) rotate(-1deg)" }], { duration: 1000, fill: "forwards" });
+      svg.animate([{ opacity: 1 }, { opacity: 1, offset: 0.55 }, { opacity: 0 }], { duration: 1000, fill: "forwards" }).onfinish = done;
+      play("quill"); setTimeout(() => play("quill"), 260); setTimeout(done, 1400);
+    } else if (kind === "radiance") {
+      // The faithful: holy light pours through and the page fades into it.
+      place(c, r, top); L.appendChild(c);
+      const glow = document.createElement("div");
+      Object.assign(glow.style, { position: "absolute", inset: 0, background: "radial-gradient(circle at 50% 30%, rgba(255,255,240,1), rgba(255,236,160,.85) 30%, rgba(255,210,90,.0) 70%), repeating-conic-gradient(from 0deg at 50% 30%, rgba(255,240,180,.35) 0 6deg, transparent 6deg 18deg)", mixBlendMode: "screen", opacity: 0 });
+      L.appendChild(glow);
+      glow.animate([{ opacity: 0, transform: "scale(.6) rotate(0)" }, { opacity: 1, transform: "scale(1.1) rotate(8deg)", offset: 0.45 }, { opacity: 0, transform: "scale(1.4) rotate(14deg)" }], { duration: 1200, easing: "ease-in-out", fill: "forwards" });
+      c.animate([{ filter: "none", opacity: 1 }, { filter: "brightness(1.8) saturate(.4)", opacity: 0.8, offset: 0.45 }, { filter: "brightness(2.5)", opacity: 0 }], { duration: 1000, easing: "ease-in", fill: "forwards" }).onfinish = done;
+      main && main.animate([{ filter: "brightness(1.6)" }, { filter: "none" }], { duration: 900, delay: 300, easing: "ease-out", fill: "backwards" });
+      play("holy"); setTimeout(done, 1500);
+    } else if (kind === "claws") {
+      // The wild: three claw marks rip down the page, and it falls.
+      place(c, r, top); L.appendChild(c);
+      const x0 = r.left + r.width * R_(0.3, 0.55), y0 = top + 40;
+      for (let i = 0; i < 3; i++) { const m = document.createElement("div");
+        Object.assign(m.style, { position: "absolute", left: (x0 + i * 46) + "px", top: (y0 + i * 14) + "px", width: "10px", height: Math.min(560, innerHeight * 0.65) + "px", borderRadius: "50%", background: "linear-gradient(#2b0a0a, #6b1010 40%, #2b0a0a)", boxShadow: "0 0 6px rgba(0,0,0,.6)", transform: "rotate(18deg) scaleY(0)", transformOrigin: "50% 0" });
+        L.appendChild(m); m.animate([{ transform: "rotate(18deg) scaleY(0)" }, { transform: "rotate(18deg) scaleY(1)" }], { duration: 180, delay: i * 60, easing: "ease-in", fill: "forwards" }); }
+      c.animate([{ transform: "none" }, { transform: "translateX(-6px)", offset: 0.25 }, { transform: "translateX(6px)", offset: 0.32 }, { transform: "none", offset: 0.4 }, { transform: "translateY(110vh) rotate(4deg)" }], { duration: 1100, easing: "cubic-bezier(.5,0,.9,.5)", fill: "forwards" });
+      setTimeout(() => L.querySelectorAll("div").forEach(m => m !== c && m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: "forwards" })), 450);
+      play("roar"); setTimeout(done, 1300);
+    } else if (kind === "vanish") {
+      // Rogues: a puff of smoke and the page is gone.
+      place(c, r, top); L.appendChild(c);
+      const cx = r.left + r.width / 2, cy = top + (innerHeight - top) / 2;
+      for (let i = 0; i < 26; i++) { const s = R_(60, 160); fly(dot(cx + R_(-r.width / 2, r.width / 2), cy + R_(-200, 200), s, `radial-gradient(circle, rgba(${70 + i % 3 * 20},${70 + i % 3 * 20},${80 + i % 3 * 20},.75), rgba(60,60,70,0) 70%)`), R_(-80, 80), R_(-120, 20), { s0: 0.3, s1: 1.6, dur: R_(800, 1200), delay: R_(0, 200), ease: "ease-out", mid: { opacity: 0.9, offset: 0.3 } }); }
+      c.animate([{ opacity: 1, filter: "none" }, { opacity: 0, filter: "blur(8px) grayscale(1)" }], { duration: 450, delay: 150, easing: "ease-in", fill: "forwards" });
+      main && main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 500, easing: "ease-out", fill: "backwards" });
+      play("puff"); setTimeout(done, 1400);
+    } else if (kind === "encore") {
+      // Artists: the page sways to a tune and bows out in a shower of notes.
+      place(c, r, top); L.appendChild(c); c.style.transformOrigin = "50% 0";
+      c.animate([{ transform: "none", opacity: 1 }, { transform: "skewX(4deg)", offset: 0.15 }, { transform: "skewX(-4deg)", offset: 0.3 }, { transform: "skewX(3deg)", offset: 0.45 }, { transform: "rotateX(60deg) translateY(30px)", opacity: 0.5, offset: 0.75 }, { transform: "rotateX(85deg) translateY(60px)", opacity: 0 }], { duration: 1100, easing: "ease-in-out", fill: "forwards" }).onfinish = done;
+      L.style.perspective = "1400px";
+      const H = innerHeight - top;
+      for (let i = 0; i < 24; i++) fly(glyph(r.left + R_(0, r.width), top + R_(H * 0.3, H), ["♪", "♫", "♬", "♩"][i % 4], ["#7a3fb0", "#b0306a", "#2f6fb0", "#c9a14a"][i % 4], R_(18, 30)), R_(-40, 40), -R_(100, 260), { rot: R_(-30, 30), dur: R_(800, 1200), delay: R_(100, 500) });
+      play("notes"); setTimeout(done, 1500);
     } else if (kind === "sink") {
       place(c, r, top); L.appendChild(c);
       c.animate([{ transform: "none", filter: "none", opacity: 1 }, { transform: "translateY(10px) scale(.99)", filter: "blur(1px) hue-rotate(60deg)", opacity: 0.9, offset: 0.3 }, { transform: "translateY(60px) scale(.94)", filter: "blur(6px) hue-rotate(170deg) saturate(.5) brightness(.75)", opacity: 0 }], { duration: 1000, easing: "ease-in", fill: "forwards" }).onfinish = done;
@@ -10292,6 +10442,30 @@ const BHBook = (() => {
   const dot = (x, y, size, bg, extra = {}) => bit(x, y, Object.assign({ width: size + "px", height: size + "px", borderRadius: "50%", background: bg }, extra));
   const glyph = (x, y, ch, col, size, extra = {}) => bit(x, y, Object.assign({ color: col, fontSize: size + "px", lineHeight: 1, fontStyle: "normal" }, extra), ch);
   const FX = {
+    slash(x, y) { const e = bit(x, y, { width: "70px", height: "3px", background: "linear-gradient(90deg, transparent, #fff, transparent)", boxShadow: "0 0 10px 3px rgba(255,235,190,.9)", borderRadius: "2px" });
+      e.animate([{ transform: "translate(-50%,-50%) rotate(-35deg) scaleX(0)", opacity: 1 }, { transform: "translate(-50%,-50%) rotate(-35deg) scaleX(1.2)", opacity: 1, offset: 0.4 }, { transform: "translate(-50%,-50%) rotate(-35deg) scaleX(1.4)", opacity: 0 }], { duration: 420, easing: "ease-out", fill: "both" }).onfinish = () => e.remove();
+      for (let i = 0; i < 6; i++) fly(dot(x, y, 3, "#ffe7b0", { boxShadow: "0 0 5px #ffb347" }), R_(-30, 30), R_(-30, 30), { dur: 400 }); },
+    arrow(x, y) { const e = glyph(x - 70, y - 30, "➶", "#6b4a1f", 26, { textShadow: "0 1px 2px rgba(0,0,0,.3)" });
+      e.animate([{ transform: "translate(-50%,-50%)", opacity: 1 }, { transform: "translate(calc(-50% + 70px), calc(-50% + 30px))", opacity: 1, offset: 0.35 }, { transform: "translate(calc(-50% + 70px), calc(-50% + 30px))", opacity: 0 }], { duration: 650, easing: "ease-in", fill: "both" }).onfinish = () => e.remove();
+      setTimeout(() => ring(x, y, "#8a6a3a", { size: 8, grow: 4, dur: 400, glow: false }), 220); },
+    shield(x, y) { const e = glyph(x, y, "🛡", "#9aa4b2", 30, { filter: "drop-shadow(0 0 6px #cfd8e6)" });
+      e.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1.15)", opacity: 1, offset: 0.35 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 0 }], { duration: 700, fill: "both" }).onfinish = () => e.remove();
+      ring(x, y, "#cfd8e6", { size: 22, grow: 3, dur: 500 }); },
+    potion(x, y) { ring(x, y, "#7ddc5a", { size: 12, grow: 4, glow: true });
+      for (let i = 0; i < 9; i++) fly(dot(x, y, R_(5, 11), "radial-gradient(circle at 35% 35%, #fff, #8be36a 50%, #2f8a3a)"), R_(-30, 30), -R_(20, 60), { s1: 0.5, dur: R_(600, 900), ease: "ease-out" }); },
+    gear(x, y) { const e = glyph(x, y, "⚙", "#a07a2a", 30, { textShadow: "0 1px 3px rgba(0,0,0,.4)" });
+      e.animate([{ transform: "translate(-50%,-50%) rotate(0) scale(.4)", opacity: 0 }, { transform: "translate(-50%,-50%) rotate(120deg) scale(1)", opacity: 1, offset: 0.4 }, { transform: "translate(-50%,-50%) rotate(300deg) scale(.8)", opacity: 0 }], { duration: 800, easing: "ease-out", fill: "both" }).onfinish = () => e.remove();
+      const g2 = glyph(x + 18, y - 14, "⚙", "#7d8694", 16); g2.animate([{ transform: "translate(-50%,-50%) rotate(0)", opacity: 1 }, { transform: "translate(-50%,-50%) rotate(-360deg)", opacity: 0 }], { duration: 800, fill: "both" }).onfinish = () => g2.remove(); },
+    quill(x, y) { const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2a1a3a";
+      const e = bit(x, y, { width: "46px", height: "3px", background: ink, borderRadius: "3px" });
+      e.animate([{ transform: "translate(-50%,-50%) rotate(-8deg) scaleX(0)", transformOrigin: "0 50%" }, { transform: "translate(-50%,-50%) rotate(-8deg) scaleX(1)", offset: 0.4 }, { transform: "translate(-50%,-50%) rotate(-8deg) scaleX(1)", opacity: 0 }], { duration: 700, fill: "both" }).onfinish = () => e.remove();
+      fly(glyph(x + 20, y - 10, "✒", ink, 20), 6, -6, { s1: 1, dur: 700 });
+      ["∑", "π", "∴", "✓"].forEach((ch, i) => fly(glyph(x, y, ch, ink, 13), R_(-30, 30), -R_(15, 40), { dur: 800, delay: i * 50 })); },
+    eye(x, y) { const e = bit(x, y, { width: "40px", height: "22px", borderRadius: "50%", border: "2px solid #6a3fb0", background: "radial-gradient(circle, #2a1a3a 0 5px, #b98cff 6px 9px, #f6f0ff 10px)", boxShadow: "0 0 10px #9b6bff" });
+      e.animate([{ transform: "translate(-50%,-50%) scaleY(0)", opacity: 1 }, { transform: "translate(-50%,-50%) scaleY(1)", offset: 0.3 }, { transform: "translate(-50%,-50%) scaleY(1)", offset: 0.7 }, { transform: "translate(-50%,-50%) scaleY(0)", opacity: 0.6 }], { duration: 900, fill: "both" }).onfinish = () => e.remove(); },
+    chains(x, y) { for (let i = 0; i < 5; i++) { const a = i / 5 * 6.28; fly(glyph(x, y, "⛓", "#8a8f99", 16, { textShadow: "0 1px 2px rgba(0,0,0,.5)" }), Math.cos(a) * 30, Math.sin(a) * 30, { rot: 90, s1: 0.9, dur: 650 }); } ring(x, y, "#8a8f99", { glow: false, width: 3 }); },
+    crystal(x, y) { for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28; fly(bit(x, y, { width: "6px", height: "14px", background: ["#8ae0ff", "#c9a7ff", "#ffffff"][i % 3], clipPath: "polygon(50% 0, 100% 50%, 50% 100%, 0 50%)", boxShadow: "0 0 8px #8ae0ff" }), Math.cos(a) * 34, Math.sin(a) * 34, { rot: a * 57, s1: 0.5, dur: 700 }); } ring(x, y, "#c9f1ff", { size: 10 }); },
+    soul(x, y) { for (let i = 0; i < 4; i++) fly(dot(x + R_(-8, 8), y, R_(8, 13), "radial-gradient(circle, rgba(200,255,240,.95), rgba(80,200,170,.0) 70%)", { filter: "blur(1px)" }), R_(-20, 20), -R_(40, 80), { s0: 0.6, s1: 1.4, dur: R_(800, 1100), delay: i * 80, ease: "ease-out" }); },
     ink(x, y) { const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2a1a3a";
       const b = dot(x, y, 20, ink, { borderRadius: "47% 53% 45% 55%" }); fly(b, 0, 0, { s0: 0.2, s1: 1.25, mid: { transform: "translate(-50%,-50%) scale(1.15)", opacity: 0.75, offset: 0.35 }, dur: 700 });
       for (let i = 0; i < 6; i++) { const a = R_(0, 6.28), r = R_(12, 26); fly(dot(x, y, R_(4, 9), ink), Math.cos(a) * r, Math.sin(a) * r, { s1: 0.8, dur: 700 }); } },
@@ -10346,7 +10520,7 @@ const BHBook = (() => {
     ghosts(x, y) { for (let i = 0; i < 3; i++) { const dx = R_(-40, 40); fly(glyph(x, y, "👻", "#fff", R_(16, 22), { filter: "drop-shadow(0 0 4px rgba(120,150,255,.9))" }), dx, R_(-85, -50), { s0: 0.4, s1: 1.1, o0: 0.9, dur: R_(1100, 1500), delay: i * 120, ease: "ease-out", mid: { transform: `translate(calc(-50% + ${-dx * 0.5}px), calc(-50% - 30px)) scale(1)`, opacity: 0.85, offset: 0.5 } }); } },
     dragon(x, y) { const a = R_(-0.6, 0.6) - 1.57; for (let i = 0; i < 22; i++) { const s = a + R_(-0.35, 0.35), r = R_(40, 90); fly(dot(x, y, R_(7, 14), `radial-gradient(circle, ${["#fff3b0", "#ffb030", "#ff5a1a", "#c22a0a"][i % 4]}, rgba(255,80,0,0) 70%)`), Math.cos(s) * r, Math.sin(s) * r, { s0: 0.4, s1: 1.8, dur: R_(450, 700), delay: i * 12, ease: "cubic-bezier(.1,.8,.4,1)" }); } },
   };
-  const FX_SND = { ink: "quill", glow: "chime", stamp: "stamp", sparks: "zap", frost: "frost", rune: "mystic", blood: "drip", leaves: "rustle", petals: "rustle", coins: "coin", lightning: "zap", bubbles: "bloop", smoke: "puff", stars: "chime", holy: "holy", hearts: "pluck", pixels: "blip", confetti: "pop", poison: "bloop", shadow: "mystic", flame: "puff",
+  const FX_SND = { slash: "clang", arrow: "whistle", shield: "clang", potion: "bloop", gear: "rattle", quill: "quill", eye: "mystic", chains: "rattle", crystal: "gem", soul: "ghost", ink: "quill", glow: "chime", stamp: "stamp", sparks: "zap", frost: "frost", rune: "mystic", blood: "drip", leaves: "rustle", petals: "rustle", coins: "coin", lightning: "zap", bubbles: "bloop", smoke: "puff", stars: "chime", holy: "holy", hearts: "pluck", pixels: "blip", confetti: "pop", poison: "bloop", shadow: "mystic", flame: "puff",
     notes: "notes", skulls: "rattle", swords: "clang", dice: "dice", feathers: "rustle", sunburst: "holy", moon: "chime", bats: "flap", butterflies: "rustle", ripple: "splash", fireworks: "whistle", circle: "mystic", gems: "gem", shockwave: "boom", paws: "pat", ghosts: "ghost", dragon: "roar" };
   function markFx(x, y, on) {
     if (!on) { play("unmark"); return; }
@@ -10403,6 +10577,15 @@ const BHBook = (() => {
   /* ---------- Background: dust, embers, snow and more drifting over the pages ---------- */
   let bgCv = null, bgRaf = 0, bgParts = [], bgLast = 0, bgGlow = null;
   const BG = {
+    gears:    { n: 18, col: () => ["rgba(160,120,50,.55)", "rgba(110,115,125,.55)", "rgba(190,150,70,.5)"][Math.random() * 3 | 0], size: [18, 46], vx: [-0.12, 0.12], vy: [-0.25, -0.05], rune: true, chars: "⚙⚙⚙⛭" },
+    alchemy:  { n: 26, col: () => ["rgba(90,170,80,.7)", "rgba(200,160,60,.7)", "rgba(150,90,200,.6)"][Math.random() * 3 | 0], size: [14, 24], vx: [-0.15, 0.15], vy: [-0.5, -0.15], glow: "#7ddc5a", rune: true, twinkle: true, chars: "☿♃♄♀♂☉☽△▽🜍🜔" },
+    equations:{ n: 26, col: () => `rgba(60,50,90,${0.35 + Math.random() * 0.3})`, size: [13, 22], vx: [-0.15, 0.15], vy: [-0.35, -0.1], rune: true, chars: "∑∫∂π√∞≈θλΔΩ∴∵≠" },
+    blades:   { n: 18, col: () => ["rgba(190,195,205,.7)", "rgba(160,60,40,.6)", "rgba(210,180,100,.6)"][Math.random() * 3 | 0], size: [16, 30], vx: [-0.1, 0.1], vy: [0.2, 0.6], rune: true, glow: "rgba(60,60,70,.6)", chars: "⚔†✠⚔" },
+    holy:     { n: 30, col: () => `rgba(255,${215 + Math.random() * 30 | 0},120,.85)`, size: [12, 22], vx: [-0.1, 0.1], vy: [-0.45, -0.15], glow: "#ffd34a", rune: true, twinkle: true, chars: "✝✚☩✦✧☀" },
+    sigils:   { n: 26, col: () => ["rgba(185,140,255,.8)", "rgba(138,224,255,.75)", "rgba(255,140,200,.7)"][Math.random() * 3 | 0], size: [14, 26], vx: [-0.2, 0.2], vy: [-0.3, 0.3], glow: "#9b6bff", rune: true, twinkle: true, wander: true, chars: "✶✷✸✹⚝✺❂" },
+    cards:    { n: 22, col: () => ["rgba(150,30,40,.7)", "rgba(30,30,40,.7)"][Math.random() * 2 | 0], size: [16, 28], vx: [0.2, 0.7], vy: [0.4, 1.0], rune: true, wobble: 1.2, chars: "♠♥♦♣" },
+    bones:    { n: 20, col: () => `rgba(${200 + Math.random() * 40 | 0},${200 + Math.random() * 30 | 0},180,.55)`, size: [14, 24], vx: [-0.15, 0.15], vy: [-0.3, -0.08], glow: "rgba(60,200,160,.6)", rune: true, twinkle: true, chars: "☠✝⚰☽" },
+    paws:     { n: 16, col: () => `rgba(110,80,50,${0.35 + Math.random() * 0.3})`, size: [14, 22], vx: [0.3, 0.7], vy: [-0.1, 0.1], rune: true, chars: "🐾" },
     dust:     { n: 70, col: () => `rgba(240,210,150,${0.45 + Math.random() * 0.5})`, size: [1.2, 3.2], vx: [-0.12, 0.12], vy: [-0.18, 0.08], twinkle: true, glow: "#f3d28a" },
     embers:   { n: 70, col: () => `rgba(255,${120 + Math.random() * 90 | 0},40,${0.7 + Math.random() * 0.3})`, size: [1.6, 3.6], vx: [-0.2, 0.2], vy: [-1.3, -0.5], glow: "#ff7b00", wobble: 0.8 },
     snow:     { n: 110, col: () => `rgba(255,255,255,${0.75 + Math.random() * 0.25})`, size: [1.8, 4.5], vx: [-0.3, 0.3], vy: [0.5, 1.5], wobble: 0.6, glow: "rgba(60,75,100,.7)" },
@@ -11054,6 +11237,7 @@ document.addEventListener("click", e => {
     case "e2-levelup": { const e = e2(); if ((+e.xp || 0) < 5) break; s.level = e2Lv() + 1; e.xp = 0; e2SyncHp(); changed(true); setStatus(`Level ${s.level}! Choose 1 Advancement.`); break; }
     case "e2-adv-stat": { const e = e2(), st = el.dataset.st, mx = +el.dataset.max || 4; closeDialog(); if ((+e.stats[st] || 0) >= mx) { setStatus(`${st} is already at its max (${mx}).`); break; } e.stats[st] = (+e.stats[st] || 0) + 1; changed(true); setStatus(`${st} is now ${e.stats[st]}.`); break; }
     case "e2-group": listSearch.e2group = el.dataset.g; render(); break;
+    case "e2-turn": listSearch.e2turn = el.dataset.g; render(); break;
     case "e2-page": rulesSel.e2 = +el.dataset.i; rulesTab = "core"; rulesQuery = ""; render({ top: true }); break;
     // --- Character fields ---
     case "toggle":
@@ -13162,17 +13346,17 @@ function bookDialog() {
   openDialog("Book effects", `<div class="stack book-set">
     <p class="hint keep">These are saved on this device only. Every sound and all the music are made by the site itself.</p>
     <div class="book-grid">
-    <b>Changing a page</b>${sel("turn", [["fade", "Fade"], ["page", "Page turn"], ["burn", "Burn away"], ["slide", "Slide away"], ["fold", "Fold up"], ["mist", "Mist"], ["ink", "Ink wash"], ["tear", "Tear into strips"], ["curtain", "Curtains part"], ["zoom", "Zoom through"], ["swirl", "Swirl into a portal"], ["drop", "Drop away"], ["glitch", "Glitch"], ["shatter", "Shatter like glass"], ["crack", "Lightning split"], ["blinds", "Shutters close"], ["melt", "Melt away"], ["iris", "Magic circle closes"], ["dust", "Crumble to dust"], ["flip", "Flip like a card"], ["tv", "Old screen switches off"], ["wind", "Blown away"], ["sink", "Sink under water"], ["none", "None"]])}<button class="btn small outline" data-book-try="turn">Try it</button>
-    <b>Clicking</b>${sel("mark", [["none", "None"], ["ink", "Ink blot"], ["glow", "Golden glow"], ["stamp", "Wax seal"], ["sparks", "Forge sparks"], ["flame", "Flame"], ["frost", "Frost"], ["rune", "Arcane rune"], ["lightning", "Lightning"], ["holy", "Holy light"], ["shadow", "Shadow"], ["blood", "Blood drops"], ["poison", "Poison bubbles"], ["leaves", "Leaves"], ["petals", "Petals"], ["coins", "Coins"], ["stars", "Stars"], ["hearts", "Hearts"], ["bubbles", "Bubbles"], ["smoke", "Smoke puff"], ["confetti", "Confetti"], ["pixels", "Pixels"], ["notes", "Music notes"], ["skulls", "Skull"], ["swords", "Crossed swords"], ["dice", "Dice"], ["feathers", "Feathers"], ["sunburst", "Sunburst"], ["moon", "Moon and stars"], ["bats", "Bats"], ["butterflies", "Butterflies"], ["ripple", "Water ripple"], ["fireworks", "Fireworks"], ["circle", "Spell circle"], ["gems", "Gems"], ["shockwave", "Shockwave"], ["paws", "Paw prints"], ["ghosts", "Ghosts"], ["dragon", "Dragon breath"]])}<button class="btn small outline" data-book-try="mark">Try it</button>
+    <b>Changing a page</b>${sel("turn", [["fade", "Fade"], ["page", "Page turn"], ["burn", "Burn away"], ["slide", "Slide away"], ["fold", "Fold up"], ["mist", "Mist"], ["ink", "Ink wash"], ["tear", "Tear into strips"], ["curtain", "Curtains part"], ["zoom", "Zoom through"], ["swirl", "Swirl into a portal"], ["drop", "Drop away"], ["glitch", "Glitch"], ["shatter", "Shatter like glass"], ["crack", "Lightning split"], ["blinds", "Shutters close"], ["melt", "Melt away"], ["iris", "Magic circle closes"], ["dust", "Crumble to dust"], ["flip", "Flip like a card"], ["tv", "Old screen switches off"], ["wind", "Blown away"], ["sink", "Sink under water"], ["arcane", "Spellcasters: unravel into runes"], ["slash", "Fighters: sword slash"], ["brew", "Alchemists: dissolve in a potion"], ["gears", "Gadgeteers: clockwork shutter"], ["scribble", "Savants: struck through in ink"], ["radiance", "The faithful: holy light"], ["claws", "The wild: claw marks"], ["vanish", "Rogues: vanish in smoke"], ["encore", "Artists: bow out to a tune"], ["none", "None"]])}<button class="btn small outline" data-book-try="turn">Try it</button>
+    <b>Clicking</b>${sel("mark", [["none", "None"], ["ink", "Ink blot"], ["glow", "Golden glow"], ["stamp", "Wax seal"], ["sparks", "Forge sparks"], ["flame", "Flame"], ["frost", "Frost"], ["rune", "Arcane rune"], ["lightning", "Lightning"], ["holy", "Holy light"], ["shadow", "Shadow"], ["blood", "Blood drops"], ["poison", "Poison bubbles"], ["leaves", "Leaves"], ["petals", "Petals"], ["coins", "Coins"], ["stars", "Stars"], ["hearts", "Hearts"], ["bubbles", "Bubbles"], ["smoke", "Smoke puff"], ["confetti", "Confetti"], ["pixels", "Pixels"], ["notes", "Music notes"], ["skulls", "Skull"], ["swords", "Crossed swords"], ["dice", "Dice"], ["feathers", "Feathers"], ["sunburst", "Sunburst"], ["slash", "Fighters: blade swipe"], ["arrow", "Hunters: arrow strike"], ["shield", "Guardians: shield"], ["potion", "Alchemists: potion splash"], ["gear", "Gadgeteers: spinning gear"], ["quill", "Savants: quill and notes"], ["eye", "Seers: opening eye"], ["chains", "Binders: chains"], ["crystal", "Spellcasters: crystal shards"], ["soul", "Necromancers: rising soul"], ["moon", "Moon and stars"], ["bats", "Bats"], ["butterflies", "Butterflies"], ["ripple", "Water ripple"], ["fireworks", "Fireworks"], ["circle", "Spell circle"], ["gems", "Gems"], ["shockwave", "Shockwave"], ["paws", "Paw prints"], ["ghosts", "Ghosts"], ["dragon", "Dragon breath"]])}<button class="btn small outline" data-book-try="mark">Try it</button>
     <b>Click effect on</b>${sel("markOn", [["marks", "Ticking boxes and pips"], ["all", "Every click"]])}<span></span>
     <b>Opening boxes</b>${sel("box", [["unfold", "Unfold"], ["scroll", "Unroll like a scroll"], ["pop", "Pop open"], ["fade", "Fade in"], ["swing", "Swing down like a lid"], ["blur", "Come into focus"], ["slide", "Slide in"], ["magic", "Magic glow"], ["zoom", "Zoom in"], ["none", "None"]])}<span></span>
     <b>Opening lists</b>${sel("dd", [["drop", "Drop down"], ["unroll", "Unroll"], ["fade", "Fade in"], ["pop", "Pop open"], ["cascade", "Cascade, one by one"], ["swing", "Swing down"], ["glow", "Magic glow"], ["none", "None (plain list)"]])}<span></span>
-    <b>Background</b>${sel("bg", [["none", "None"], ["dust", "Drifting dust"], ["embers", "Rising embers"], ["candle", "Candlelight"], ["fog", "Rolling fog"], ["fireflies", "Fireflies"], ["sparkles", "Sparkles"], ["runes", "Floating runes"], ["stars", "Night stars"], ["snow", "Snow"], ["rain", "Rain"], ["ash", "Falling ash"], ["leaves", "Falling leaves"], ["petals", "Cherry petals"], ["bubbles", "Bubbles"], ["lanterns", "Sky lanterns"], ["wisps", "Will-o'-wisps"], ["motes", "Rising light"], ["aurora", "Aurora"], ["shooting", "Shooting stars"], ["sand", "Sandstorm"], ["blizzard", "Blizzard"], ["storm", "Thunderstorm"], ["glitch", "Glitch"], ["notes", "Drifting music notes"], ["feathers", "Falling feathers"], ["void", "Void motes"]])}<span></span>
+    <b>Background</b>${sel("bg", [["none", "None"], ["dust", "Drifting dust"], ["embers", "Rising embers"], ["candle", "Candlelight"], ["fog", "Rolling fog"], ["fireflies", "Fireflies"], ["sparkles", "Sparkles"], ["runes", "Floating runes"], ["stars", "Night stars"], ["snow", "Snow"], ["rain", "Rain"], ["ash", "Falling ash"], ["leaves", "Falling leaves"], ["petals", "Cherry petals"], ["bubbles", "Bubbles"], ["lanterns", "Sky lanterns"], ["wisps", "Will-o'-wisps"], ["motes", "Rising light"], ["aurora", "Aurora"], ["shooting", "Shooting stars"], ["sand", "Sandstorm"], ["blizzard", "Blizzard"], ["storm", "Thunderstorm"], ["glitch", "Glitch"], ["notes", "Drifting music notes"], ["feathers", "Falling feathers"], ["void", "Void motes"], ["sigils", "Spellcasters: drifting sigils"], ["blades", "Fighters: falling blades"], ["alchemy", "Alchemists: alchemy symbols"], ["gears", "Gadgeteers: turning gears"], ["equations", "Savants: equations"], ["holy", "The faithful: holy symbols"], ["bones", "Necromancers: bones and wisps"], ["cards", "Tricksters: playing cards"], ["paws", "The wild: paw prints"]])}<span></span>
     <b>Background sits</b>${sel("bgPos", [["back", "Behind the pages"], ["front", "In front of the pages"]])}<span></span>
     <b>Background strength</b>${sel("bgAmt", [["0.5", "Light"], ["1", "Normal"], ["2", "Heavy"]].map(([v, l]) => [v, l]))}<span></span>
     ${chk("sfx", "Sound effects")}${vol("sfxVol")}<span></span>
     ${chk("music", "Music")}${vol("musicVol")}<span></span>
-    <b>Music style</b>${sel("musicStyle", [["calm", "Calm road (lute and flute)"], ["tavern", "Tavern (lively jig)"], ["dungeon", "Dungeon (dark and slow)"], ["mystic", "Mystic (bright harp)"], ["battle", "Battle (driving drums)"], ["sea", "Sea shanty"], ["desert", "Desert caravan"], ["winter", "Winter night (music box)"], ["christmas", "Christmas (sleigh bells and carol)"], ["haunted", "Haunted crypt"]])}<span></span>
+    <b>Music style</b>${sel("musicStyle", [["calm", "Calm road (lute and flute)"], ["tavern", "Tavern (lively jig)"], ["dungeon", "Dungeon (dark and slow)"], ["mystic", "Mystic (bright harp)"], ["battle", "Battle (driving drums)"], ["sea", "Sea shanty"], ["desert", "Desert caravan"], ["winter", "Winter night (music box)"], ["christmas", "Christmas (sleigh bells and carol)"], ["haunted", "Haunted crypt"], ["arcane", "Spellcasters: arcane study (harp and glass)"], ["forge", "Fighters: war camp (horn and anvil)"], ["workshop", "Gadgeteers: clockwork workshop"], ["apothecary", "Alchemists: apothecary waltz"], ["chapel", "The faithful: chapel hymn"]])}<span></span>
     </div>
     ${sheet() ? `<h4 style="margin:12px 0 4px">This character's colour</h4>
     <p class="hint keep">Saved with the character. The class colour is used until you pick another.</p>
