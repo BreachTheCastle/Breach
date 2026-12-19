@@ -1712,6 +1712,7 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-move .e2-also { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--rule); font-size: 12.5px; }
 .e2-turn-chips { margin-top: -4px; } .e2-turn-chips .label { align-self: center; margin-right: 2px; }
 .e2-thp { gap: 6px; margin: 4px 0 2px; align-items: center; }
+.e2-strain { gap: 6px; margin: 0 0 6px; align-items: center; }
 .e2-was { font-size: 12px; margin-top: 4px; }
 .rules .res, .e2-rules .res { margin: 5px 0; padding: 3px 8px 3px 10px; border-left: 3px solid var(--oc, #888); border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--oc, #888) 8%, transparent); }
 .res.res-success, .res.res-triumph { --oc: var(--r-hit); } .res.res-threat, .res.res-advantage { --oc: var(--r-mixed); } .res.res-failure, .res.res-despair { --oc: var(--r-miss); }
@@ -3738,7 +3739,7 @@ const E2_CLEARABLE = ["Angry", "Exhausted", "Ashamed", "Afraid", "Torn"];
 function makeCampDialog() {
   const s = sheet(); if (!s) return;
   const meals = [["prov", "Provisions", "Regain half your max HP."], ["feast", "Hearty Feast", "Regain all your HP."], ["none", "Neither", "Clear nothing at all, not even Conditions, and take Exhausted."], ["skip", "I don't need food", "Skip the meal without penalty."]];
-  openDialog("Make Camp", `<div class="rules"><p>Rest a few hours. When you finish, clear all your Conditions and eat. Any Debility treated with Medicine heals. Once-per-Camp and once-per-Scene boxes clear. You can also Kindle a Talisman.</p></div>
+  openDialog("Make Camp", `<div class="rules"><p>Rest a few hours. When you finish, clear all your Conditions and Strain, and eat. Any Debility treated with Medicine heals. Once-per-Camp and once-per-Scene boxes clear. You can also Kindle a Talisman.</p></div>
     <div class="stack" style="gap:6px">${meals.map(([v, n, d], i) => `<label class="camp-opt"><input type="radio" name="campMeal" value="${v}"${i === 0 ? " checked" : ""}> <b>${n}</b> <span class="hint">${d}</span></label>`).join("")}</div>
     <div class="toolbar"><button class="btn" data-action="camp-apply">Make Camp</button><button class="btn outline" data-action="dialog-close">Cancel</button></div>`);
 }
@@ -3751,6 +3752,7 @@ function applyCamp() {
     const med = e2DebOn().filter(d => e.deb[d.name].care === "medicine"); med.forEach(d => { e.deb[d.name] = { on: 0, care: "" }; }); if (med.length) done.push(med.map(d => d.name).join(", ") + " healed");
     const h = e2HealHp(meal === "feast" ? e2HpMax() : meal === "prov" ? Math.floor(e2HpMax() / 2) : 0); if (h) done.push(`+${h} HP`);
   }
+  if (+e.strain) { e.strain = 0; done.push("Strain cleared"); }
   const n = resetUsed(1); if (n) done.push(`${n} used box${n === 1 ? "" : "es"} cleared`);
   closeDialog(); changed(true);
   setStatus("Made Camp: " + (done.join(", ") || "nothing changed"));
@@ -7198,7 +7200,7 @@ function e2Pool(st, o = {}) {
   if (e.conds.Exhausted && ["Brawn", "Willpower", "Presence"].includes(st)) { setback++; why.push("Exhausted: +1 Setback"); }
   if (e.conds.Torn) { setback++; why.push("Torn: +1 Setback"); }
   let diff = Math.max(0, +o.diff || 0), chal = 0;
-  if (e.conds.Encumbered || isHauling()) { chal++; why.push("Encumbered: +1 Challenge"); }
+  if (e.conds.Encumbered || isHauling() || armorTooHeavy()) { chal++; why.push(!e.conds.Encumbered && !isHauling() ? "Encumbered (armor too heavy): +1 Challenge" : "Encumbered: +1 Challenge"); }
   for (let i = 0; i < (+o.upTheirs || 0); i++) { if (diff > 0) { diff--; chal++; } else diff++; }
   for (const d of e2DebOn()) {
     if (!d.stats.includes(st)) continue;
@@ -7388,6 +7390,19 @@ function e2BlockButtons() {
   const left = +a.uses || 0;
   return b.map(k => `<button class="btn small outline" data-action="e2-block" data-x="${k.x}" data-type="${escapeHtml(k.type)}"${left ? "" : " disabled"} title="Mark a Use of your armor: take ${k.x} less ᴅᴍɢ from a ${escapeHtml(k.type)} hit">🛡 Block ${k.x} ${escapeHtml(k.type)}</button>`).join("");
 }
+/** Brawn an armor needs: its written "Encumbered if Brawn < N", else its category (Featherweight 1, Medium and Heavy 2; #Unburdened needs none). */
+function armorBrawn(info) {
+  const m = /Brawn < (\d+)/.exec(info?.details || "");
+  if (m) return +m[1];
+  if ((info?.tags || []).includes("#Unburdened")) return 0;
+  return { Featherweight: 1, Medium: 2, Heavy: 2 }[info?.cat] ?? 0;
+}
+/** True while the armor you wear needs more Brawn than you have. */
+function armorTooHeavy() {
+  const s = sheet(); if (!s?.e2) return false;
+  const a = equippedArmor(); if (!a) return false;
+  return (+e2().stats?.Brawn || 0) < armorBrawn(itemInfo(a));
+}
 function e2ArmorHtml() {
   const list = bodyArmors(), a = equippedArmor();
   if (!list.length) return `<div class="hint">You aren't wearing armor. Add some on the Inventory tab.</div>`;
@@ -7396,7 +7411,8 @@ function e2ArmorHtml() {
   const info = itemInfo(a), max = a.usesMax ?? info.uses; if (a.uses == null) a.uses = max != null ? +max : 0;
   const i = sheet().inv.indexOf(a), tags = (info.tags || []).join(" ");
   return `<div class="row armor-pick">${sel}<span class="row" style="gap:4px"><span class="label">Uses</span>${stepper(`inv.${i}.uses`, 0, max != null ? +max : 99, null, "Armor Uses")}${max != null ? `<span class="hint">of ${escapeHtml(max)}</span>` : ""}</span></div>
-    ${tags ? `<div class="rules e2-armor-tags">${formatRules(tags)}</div>` : `<div class="hint">This armor has no tags: it doesn't stop ᴅᴍɢ.</div>`}`;
+    ${tags ? `<div class="rules e2-armor-tags">${formatRules(tags)}</div>` : `<div class="hint">This armor has no tags: it doesn't stop ᴅᴍɢ.</div>`}
+    ${(() => { const need = armorBrawn(info), have = +e2().stats?.Brawn || 0; return need ? (have < need ? `<div class="callout bad">Needs Brawn ${need}; yours is ${have}. You're <b>Encumbered</b> while you wear it.</div>` : `<div class="hint keep">Needs Brawn ${need}; yours is ${have}.</div>`) : `<div class="hint keep">Needs no Brawn.</div>`; })()}`;
 }
 
 function e2WoundsSection() {
@@ -7430,14 +7446,20 @@ function e2WoundsSection() {
     ${e2ArmorHtml()}</div></div>`);
 }
 
+/** Strain: 3 boxes that some rules spend instead of a Condition. */
+function e2StrainHtml() {
+  const n = Math.max(0, Math.min(3, +e2().strain || 0));
+  return `<div class="row e2-strain">${withTip('<span class="label">Strain</span>', E2R().strainTip || "**Strain.** Some rules cost Strain instead of a Condition.")}${pips("e2.strain", 3, "Strain")}<span class="hint keep">${n} / 3${n >= 3 ? ": full, you can't pay a Strain cost" : ""}</span></div>`;
+}
 function e2CondSection() {
   const e = e2(), list = E2R().conditions || [];
   const row = c => {
     const [eff, ends] = String(c.text).split(/\.?\s*Ends:\s*/);
     return `<div class="e2-cond${e.conds[c.name] ? " on" : ""}">${tickBox(`e2.conds.${c.name}`, false, c.name)}<div><b>${escapeHtml(c.name)}</b> <span class="hint keep">${e2fmt(eff)}</span>${ends ? `<div class="e2-ends"><span class="e2-ends-k">Usually ends</span> ${e2fmt(ends)}</div>` : ""}</div></div>`;
   };
-  return section("conditions", "Conditions", list.map(row).join("")
-    + (isHauling() && !e.conds.Encumbered ? `<div class="hint">You're carrying more than you can: mark Encumbered.</div>` : ""));
+  return section("conditions", "Conditions", e2StrainHtml() + list.map(row).join("")
+    + (isHauling() && !e.conds.Encumbered ? `<div class="hint">You're carrying more than you can: mark Encumbered.</div>` : "")
+    + (armorTooHeavy() && !e.conds.Encumbered ? `<div class="hint">Your armor needs more Brawn than you have: you're Encumbered while you wear it.</div>` : ""));
 }
 
 /** Your turn, with every Maneuver spelled out. */

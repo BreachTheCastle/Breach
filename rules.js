@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797645702035,
-  "version": "v2.31",
-  "vname": "Flat Numbers"
+  "stamp": 1797647409504,
+  "version": "v2.32",
+  "vname": "Strain"
  },
  "ref": {
   "notes": {
@@ -275,13 +275,13 @@ window.BH_RULES = {
    {
     "name": "Cast-Iron Gut",
     "cat": "BODY & ENDURANCE",
-    "rules": "You add 1 Boost die to **Face the Odds** against poison, disease, rot, and bad food. *Once per Scene*, take **1 Condition** (Exhausted or Angry) to shrug off a single poison or disease effect completely.",
+    "rules": "You add 1 Boost die to **Face the Odds** against poison, disease, rot, and bad food. *Once per Scene*, mark **1 Strain** to shrug off a single poison or disease effect completely.",
     "fits": "Fits:  Dwarf  ·  Reptilian  ·  Ratfolk"
    },
    {
     "name": "Charging Stride",
     "cat": "MOVEMENT & REFLEXES",
-    "rules": "When you charge, take **1 Condition** to add 2 Boost dice on the **attack** made as part of that charge. You lose this bonus if you are stopped or have no room to keep moving.",
+    "rules": "When you charge, mark **1 Strain** to add 2 Boost dice on the **attack** made as part of that charge. You lose this bonus if you are stopped or have no room to keep moving.",
     "fits": "Fits:  Centaur  ·  Minotaur  ·  Knight"
    },
    {
@@ -347,7 +347,7 @@ window.BH_RULES = {
    {
     "name": "Fade",
     "cat": "MAGIC & ELEMENTS",
-    "rules": "*Once per Scene*, take **1 Condition** (Exhausted or Torn) to turn invisible. It ends if you take ᴅᴍɢ, deal ᴅᴍɢ, cast a spell, or choose to end it.",
+    "rules": "*Once per Scene*, mark **1 Strain** to turn invisible. It ends if you take ᴅᴍɢ, deal ᴅᴍɢ, cast a spell, or choose to end it.",
     "fits": "Fits:  Gnome  ·  Faerie  ·  Illusionist"
    },
    {
@@ -377,7 +377,7 @@ window.BH_RULES = {
    {
     "name": "Fortitude",
     "cat": "BODY & ENDURANCE",
-    "rules": "Spend **4 Advantage** to halve incoming physical ᴅᴍɢ, rounded down.",
+    "rules": "**Reaction.** *Once per Scene*, when a Wound would make you mark a Debility, mark **2 Strain** to shrug it off: you don't mark it.",
     "fits": "Fits:  Dwarf  ·  Gladiator  ·  Famine survivor"
    },
    {
@@ -413,13 +413,13 @@ window.BH_RULES = {
    {
     "name": "Ignite Weapon",
     "cat": "MAGIC & ELEMENTS",
-    "rules": "Take **1 Condition** (Exhausted or Angry) to wreath your Primary weapon in flame until the Scene ends. It gains #Infused ([[Suffering]] (burning); 3) and #Illuminating.",
+    "rules": "Mark **1 Strain** to wreath your Primary weapon in flame until the Scene ends. Its hits deal Fire ᴅᴍɢ and give [[Suffering]] (burning), and it gains #Illuminating.",
     "fits": "Fits:  Flamekin  ·  Battle mage  ·  Duelist"
    },
    {
     "name": "Inner Compass",
     "cat": "MOVEMENT & REFLEXES",
-    "rules": "When either die of your roll shows a 1, you can take **1 Condition** (Exhausted or Torn) to reroll that die.",
+    "rules": "When an Ability, Proficiency or Boost die you rolled shows a blank face, you can take **1 Condition** (Exhausted or Torn) to turn that die to any face it has.",
     "fits": "Fits:  Halfling  ·  Navigator  ·  Born lucky"
    },
    {
@@ -449,7 +449,7 @@ window.BH_RULES = {
    {
     "name": "Listening Crystal",
     "cat": "MAGIC & ELEMENTS",
-    "rules": "*Once per Camp*, take **1 Condition** (Exhausted or Torn) to grow a small crystal that records every sound near it for a few minutes. When cracked or melted, it replays them once.",
+    "rules": "*Once per Camp*, mark **1 Strain** to grow a small crystal that records every sound near it for a few minutes. When cracked or melted, it replays them once.",
     "fits": "Fits:  Gnome  ·  Court scribe  ·  Bard"
    },
    {
@@ -479,7 +479,7 @@ window.BH_RULES = {
    {
     "name": "Mist Step",
     "cat": "MOVEMENT & REFLEXES",
-    "rules": "*Once per Scene*, take **1 Condition** (Afraid or Torn) to step through shadow, mist, or branches and appear anywhere within #Step you could reasonably reach.",
+    "rules": "*Once per Scene*, mark **1 Strain** to step through shadow, mist, or branches and appear anywhere within #Step you could reasonably reach.",
     "fits": "Fits:  Elf  ·  Faerie  ·  Shadow dancer"
    },
    {
@@ -545,7 +545,7 @@ window.BH_RULES = {
    {
     "name": "Quick Reflexes",
     "cat": "MOVEMENT & REFLEXES",
-    "rules": "Take **1 Condition** (Exhausted or Torn) to add 1 Boost die to a **Face the Odds** roll.",
+    "rules": "Mark **1 Strain** to add 1 Boost die to a **Face the Odds** roll.",
     "fits": "Fits:  Elf  ·  Bodyguard  ·  Trained dodger"
    },
    {
@@ -575,7 +575,7 @@ window.BH_RULES = {
    {
     "name": "Shell",
     "cat": "BODY & ENDURANCE",
-    "rules": "Take **1 Condition** (Exhausted or Angry) to retract into your shell or armor. Until you emerge, gain #Block (1 All), but you can't move, and any move that needs your body adds 1 Setback die.",
+    "rules": "Mark **1 Strain** to retract into your shell or armor. Until you emerge, gain #Block (1 All), but you can't move, and any move that needs your body adds 1 Setback die.",
     "fits": "Fits:  Turtlefolk  ·  Insectfolk  ·  Hermit"
    },
    {
@@ -611,7 +611,7 @@ window.BH_RULES = {
    {
     "name": "Thick Skin",
     "cat": "BODY & ENDURANCE",
-    "rules": "When you take ᴅᴍɢ, take **1 Condition** to lose 2 fewer HP from that hit.",
+    "rules": "**Reaction.** When you take ᴅᴍɢ, mark **1 Strain** to lose 2 fewer HP from that hit.",
     "fits": "Fits:  Dwarf  ·  Pit fighter  ·  Tavern brawler"
    },
    {
@@ -653,7 +653,7 @@ window.BH_RULES = {
    {
     "name": "Wriggle Free",
     "cat": "MOVEMENT & REFLEXES",
-    "rules": "When you **Sneak Past** or **Break Away**, you may take **1 Condition** (Exhausted or Torn) after rolling to improve the result one step (Failure to Success with Threat, or Success with Threat to Success). The fiction must explain how your size, speed, or flexibility helps.",
+    "rules": "When you **Sneak Past** or **Break Away**, you may mark **1 Strain** after rolling to improve the result one step (Failure to Success with Threat, or Success with Threat to Success). The fiction must explain how your size, speed, or flexibility helps.",
     "fits": "Fits:  Goblin  ·  Kobold  ·  Street urchin"
    }
   ],
@@ -3699,7 +3699,7 @@ window.BH_RULES = {
       "Where your magic came from. Examples:\n✦ A bloodline: dragon, fey, fiend, celestial, giant.\n✦ An object: a star shard, a cursed ring, an old crown.\n✦ A blessing or pact: a god, a spirit, a patron.\n✦ A place or event: a ley line, a lightning strike, a failed experiment.",
       "Name 3 things your magic does. Examples:\n✦ Dragon blood: fire, wings, terror.\n✦ Fey blessing: illusions, charm, dreams.\n✦ Star shard: light, gravity, visions.\n✦ Sea spirit's pact: water, storms, sea creatures.",
       "How others can tell you're using it. Examples: your eyes glow, frost spreads from your feet, your shadow moves on its own, you smell of brimstone.",
-      "Picked Custom? Write your own Price here, worked out with the Oracle."
+      "Wrote your own Price with the Oracle? Write it here."
      ],
      "tierMax": 6,
      "blocks": [
@@ -3759,25 +3759,17 @@ window.BH_RULES = {
          "text": "One of your senses goes dead until the Scene ends. The Oracle picks which."
         },
         {
-         "name": "Mutation",
-         "text": "Your Source leaves a visible mark on your body that fits How It Shows, like scales, glowing veins or frost-white hair. It changes nothing in play, but people notice it and remember. It fades when you *Make Camp*; the third time, it stays for good."
-        },
-        {
          "name": "Flare-Up",
-         "text": "Until the Scene ends, your Spells deal +1 ᴅᴍɢ, but each also catches one extra target the Oracle picks."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own with the Oracle, costing about as much as these."
+         "text": "Until the Scene ends, your Spells deal +1 ᴅᴍɢ, but each also catches one extra target the Oracle picks. Once per Scene: it doesn't stack."
         }
        ]
       },
       {
        "t": "row",
-       "label": "Custom Option",
+       "label": "Your Own Price",
        "md": "",
        "ctl": "write",
-       "tip": "Picked Custom? Write your own Price here, worked out with the Oracle."
+       "tip": "Wrote your own Price with the Oracle? Write it here."
       },
       {
        "t": "text",
@@ -5448,7 +5440,7 @@ window.BH_RULES = {
     "title": "The Esper",
     "blurb": "Your mind reaches beyond your skull. You read, move, and break the world by thinking hard enough.",
     "namesHint": "e.g. Ari, Calder, Echo, Juno, Kirra, Nix, Sable, Theron",
-    "hopeFeature": "**Overclock:** Spend 4 Advantage to clear all your Strain.",
+    "hopeFeature": "**Overclock:** Spend 4 Advantage to clear all your Overload.",
     "casting": "",
     "castMode": "key",
     "vig": -1,
@@ -5462,14 +5454,14 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You can **Cast a Spell+Key** to do anything your **Disciplines** allow, with no words, gestures, or focus. No one can see you cast unless the effect is visible.\n\n**Strain:** each Spell you cast before you next Make Camp gives 1 **Strain** (max your Tier + 3). Each point of Strain is 1 Setback die on your next Cast a Spell. At max Strain, you can't cast until you Make Camp, and you take a nosebleed's worth of ᴅᴍɢ that armor can't reduce (1).\n\nYour unique Success with Threat option:\n✦ ***Feedback;*** gain 2 Strain instead of 1.\n\nYou know **2 Disciplines**, and learn 1 more each time your Tier rises."
+       "md": "You can **Cast a Spell+Key** to do anything your **Disciplines** allow, with no words, gestures, or focus. No one can see you cast unless the effect is visible.\n\n**Overload:** each Spell you cast before you next Make Camp gives 1 **Overload** (max your Tier + 3). Each point of Overload is 1 Setback die on your next Cast a Spell. At max Overload, you can't cast until you Make Camp, and you take a nosebleed's worth of ᴅᴍɢ that armor can't reduce (1).\n\nYour unique Success with Threat option:\n✦ ***Feedback;*** gain 2 Overload instead of 1.\n\nYou know **2 Disciplines**, and learn 1 more each time your Tier rises."
       },
       {
        "t": "row",
-       "label": "Strain",
+       "label": "Overload",
        "ctl": "write",
        "md": "",
-       "tip": "Track your Strain here."
+       "tip": "Track your Overload here."
       },
       {
        "t": "row",
@@ -5772,7 +5764,7 @@ window.BH_RULES = {
      "triggers": [
       "✦ Mind Over Matter: Did you use your mind to do something impossible for a body?",
       "✦ Too Far In: Did you see something in someone's mind you can't forget?",
-      "✦ Breaking Point: Did you push to max Strain and keep going?"
+      "✦ Breaking Point: Did you push to max Overload and keep going?"
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
@@ -22461,7 +22453,7 @@ window.BH_RULES = {
       },
       {
        "name": "Unbound Voice",
-       "text": "You can *Cast a Spell* while gagged or bound, and while Pinned (as your one Action, if it doesn't try to free you)."
+       "text": "You can *Cast a Spell* while gagged or bound, and while Pinned."
       },
       {
        "name": "Resonance",
@@ -22568,7 +22560,7 @@ window.BH_RULES = {
       }
      },
      "keepStartingMove": true,
-     "page": "*Your magic comes from a Source, and you are a master at shaping it.*\n\n- **Key Stat:** your choice; you pick it in the Stat builder, and every core Move of yours rolls it. Most Conduits pick Willpower. Living Power rolls your Key Stat. You're a Fullcaster: your Casting Limit is 2, plus any bonus you earn in play.\n- **Suggested Stats:** Willpower 3, Presence 2, Intellect 2, Agility 2, Brawn 1, Cunning 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Channeling, Spellshaping, Arcana, Dragon Lore (or your Source's lore), Sensing Magic, Rituals, Intimidation, Etiquette.\n- **Suggested Traits:** Proud, Restless, Curious, Reckless, Calm, Ambitious.\n- **HP:** 6, the Conduit's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse.\n\n### Core Move: Living Power\n\nYour magic comes from a **Source**, like a bloodline, an object, or a blessing. Wherever it came from, it lives in you now, and you've mastered it. When you invoke magic that fits your **Source** and follows your **Aspects**, you can *Cast a Spell* with your **Key Stat** and a casting training word. You're a **Fullcaster**: your **Casting Limit** is 2, raised only by a bonus you earn in play. Your body is your arcane focus: it can't be taken, removed, or dispelled without doing something to your body.\n\n- **Your Source:** where your magic came from: a bloodline, an object, a blessing or pact, a place or event.\n- **Aspects:** name 3 things your magic does, like fire, wings and terror for dragon blood. Any ability that fits an Aspect is something you can do with your power.\n- **How it shows:** how others can tell you're using it.\n- **Your Price:** when you *Cast a Spell* and get a Success with Threat left, your Price is one of the options you can choose. Pick one; you may swap it when you *Make Camp*.\n\n| Price | What it does |\n| --- | --- |\n| **Recoil** | The power tears through you on its way out: lose 1 HP. |\n| **Spent** | Your next *Cast a Spell* before the Scene ends adds 1 {setback} die. |\n| **Temptation** | The Oracle names something selfish your power wants. Do it before the Scene ends and clear 1 Condition, or refuse and take Torn. |\n| **Laid Bare** | Your magic gives away a secret about you or your Source. The Oracle says who learns it. |\n| **Untamed** | The magic lingers where it struck: spreading flames, slick frost, a ringing in the air. It stays in that area until the Scene ends, and the Oracle says what it does to anyone there, you included. |\n| **Numbed** | One of your senses goes dead until the Scene ends. The Oracle picks which. |\n| **Mutation** | Your Source leaves a visible mark on your body that fits How It Shows, like scales, glowing veins or frost-white hair. It changes nothing in play, but people notice it and remember. It fades when you *Make Camp*; the third time, it stays for good. |\n| **Flare-Up** | Until the Scene ends, your Spells deal +1 ᴅᴍɢ, but each also catches one extra target the Oracle picks. |\n| **Custom** | Write your own with the Oracle, costing about as much as these. |\n\n### Arcane Arts\n\n- **Minor Arts:** you know 3 at Level 1 and learn 1 more at Levels 3, 5, 7 and 9. Apply up to 2 to a Spell of ᴍᴀɢ 1 or higher.\n- **Major Arts:** only from the Greater Art and Grander Art Feats, the Arcane Mastery Class Feature, the Master of Arts capstone, or a Path that says so. A Major Art is both of your Arts on its Spell, and you take Conditions equal to half the Spell's ᴍᴀɢ (rounded down, at least 1), each one Exhausted or Torn.\n\nEvery Art is listed on the Class Options tab, where you tick the ones you know.\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Greater Art** | Learn 1 Major Art. |\n| **Grander Art** | Learn 1 more Major Art. You need Greater Art first. |\n| **Quickened** | Once per fight, *Cast a Spell* of ᴍᴀɢ 0 as a Maneuver instead of your Action. |\n| **Spell Shield** | Once per fight, as a Maneuver, ward a #Companion within #Room: the next hit on them this round deals 2 less ᴅᴍɢ. |\n| **Unbound Voice** | You can *Cast a Spell* while gagged or bound, and while Pinned (as your one Action, if it doesn't try to free you). |\n| **Resonance** | When a #Companion within #Room casts a Spell, spend your Maneuver to give them 1 {boost} die. |\n| **Fourth Aspect** | Name a fourth Aspect for one Source you have. It doesn't spread to your other Sources. |\n| **Overchannel** | Once per fight, upgrade 1 {ability} die in your *Cast a Spell* pool to {proficiency}, and the Oracle upgrades 1 {difficulty} die to {challenge}. |\n| **Wellspring** | When you *Make Camp*, clear 1 more Condition than you would. |\n\n### Level 3: Raw Power or Overflow (choose 1)\n\n**Raw Power:** Once per Scene, add **+2 ᴅᴍɢ** of the same type to a *Cast a Spell* or battle Move that deals Magical ᴅᴍɢ.\n\n**Overflow.** You have Surge points equal to half your Level, rounded up. They all come back when you *Make Camp*.\n\n- **Pay the Price** · Maneuver · Surge equal to the Spell's ᴍᴀɢ (at least 1). Your *Cast a Spell* got a Success with Threat: choose no cost.\n- **Lend Power** · Maneuver · 1 to 3 Surge. You or a #Player within #Step adds that many {boost} dice to a Move this round.\n- **Imbue** · Maneuver · 1 Surge. An item within #Touch that lacks #Magical gains #Magical until the Scene ends.\n- **Mantle** · Action · 1 to 3 Surge. Roll that many {boost} dice and nothing else. Gain Temp HP equal to {advantage} × {success} (no {success} counts as 1) until you *Make Camp*.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Arcane Mastery** | Learn 2 Major Arts. |\n| **Deep Well** | Apply up to 3 Minor Arts to a Spell instead of 2. |\n| **Second Source** | Gain a second Source with 2 Aspects of its own, and a second Price. |\n| **Counterspell** | Once per Scene, when a #Being within #Field casts a Spell, *Cast a Spell* to unravel it, against Difficulty from its ᴍᴀɢ. It takes no Action. On a success, it does nothing. |\n| **Source Skin** | While you wear no armor, hits deal 1 less ᴅᴍɢ to you. |\n| **Borrowed Art** | Once per Scene, apply a Minor Art you don't know. |\n| **Kin to the Source** | Pick one kind of harm that fits your Source, like fire, cold or poison. It deals you no ᴅᴍɢ and can't make you Suffering. |\n\n### Level 10: Capstone (choose 1)\n\n- **Avatar:** Once per Session, become your Source until the Scene ends: your Casting Limit goes up by 1, and every *Cast a Spell* adds 1 {boost} die.\n- **Limitless:** Once per Session, *Cast a Spell* whose ᴍᴀɢ is above your Casting Limit as if it were equal to it.\n- **Master of Arts:** Learn 2 Major Arts. Once per Session, use a Major Art without taking its Conditions.\n\n### The Conduit from 1 to 10\n\n| Level | The Conduit gains |\n| --- | --- |\n| 1 | Living Power (Source, Aspects, Price) · 3 Minor Arts |\n| 2 | A Feat |\n| 3 | Raw Power or Overflow · 1 Minor Art |\n| 4 | A Feat |\n| 5 | 1 Minor Art |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 Minor Art |\n| 8 | A Feat |\n| 9 | 1 Minor Art |\n| 10 | Avatar, Limitless or Master of Arts |\n| 11 and up | Nothing new from the class: 1 Advancement |\n"
+     "page": "*Your magic comes from a Source, and you are a master at shaping it.*\n\n- **Key Stat:** your choice; you pick it in the Stat builder, and every core Move of yours rolls it. Most Conduits pick Willpower. Living Power rolls your Key Stat. You're a Fullcaster: your Casting Limit is 2, plus any bonus you earn in play.\n- **Suggested Stats:** Willpower 3, Presence 2, Intellect 2, Agility 2, Brawn 1, Cunning 1.\n- **Suggested training** (pick 3, ranks 2, 1, 1): Channeling, Spellshaping, Arcana, Dragon Lore (or your Source's lore), Sensing Magic, Rituals, Intimidation, Etiquette.\n- **Suggested Traits:** Proud, Restless, Curious, Reckless, Calm, Ambitious.\n- **HP:** 6, the Conduit's Starting HP. Leveling up doesn't change it. Starting gear: two Common weapons, one Common armor, one carrier and your Coin Purse.\n\n### Core Move: Living Power\n\nYour magic comes from a **Source**, like a bloodline, an object, or a blessing. Wherever it came from, it lives in you now, and you've mastered it. When you invoke magic that fits your **Source** and follows your **Aspects**, you can *Cast a Spell* with your **Key Stat** and a casting training word. You're a **Fullcaster**: your **Casting Limit** is 2, raised only by a bonus you earn in play. Your body is your arcane focus: it can't be taken, removed, or dispelled without doing something to your body.\n\n- **Your Source:** where your magic came from: a bloodline, an object, a blessing or pact, a place or event.\n- **Aspects:** name 3 things your magic does, like fire, wings and terror for dragon blood. Any ability that fits an Aspect is something you can do with your power.\n- **How it shows:** how others can tell you're using it.\n- **Your Price:** when you *Cast a Spell* and get a Success with Threat left, your Price is one of the options you can choose. Pick one; you may swap it when you *Make Camp*.\n\n| Price | What it does |\n| --- | --- |\n| **Recoil** | The power tears through you on its way out: lose 1 HP. |\n| **Spent** | Your next *Cast a Spell* before the Scene ends adds 1 {setback} die. |\n| **Temptation** | The Oracle names something selfish your power wants. Do it before the Scene ends and clear 1 Condition, or refuse and take Torn. |\n| **Laid Bare** | Your magic gives away a secret about you or your Source. The Oracle says who learns it. |\n| **Untamed** | The magic lingers where it struck: spreading flames, slick frost, a ringing in the air. It stays in that area until the Scene ends, and the Oracle says what it does to anyone there, you included. |\n| **Numbed** | One of your senses goes dead until the Scene ends. The Oracle picks which. |\n| **Flare-Up** | Until the Scene ends, your Spells deal +1 ᴅᴍɢ, but each also catches one extra target the Oracle picks. Once per Scene: it doesn't stack. |\n\n### Arcane Arts\n\n- **Minor Arts:** you know 3 at Level 1 and learn 1 more at Levels 3, 5, 7 and 9. Apply up to 2 to a Spell of ᴍᴀɢ 1 or higher.\n- **Major Arts:** only from the Greater Art and Grander Art Feats, the Arcane Mastery Class Feature, the Master of Arts capstone, or a Path that says so. A Major Art is both of your Arts on its Spell, and you take Conditions equal to half the Spell's ᴍᴀɢ (rounded down, at least 1), each one Exhausted or Torn.\n\nEvery Art is listed on the Class Options tab, where you tick the ones you know.\n\n### Feats (Levels 2, 4, 6 and 8)\n\nPick one at each of those Levels. Each Feat can be taken once.\n\n| Feat | What it does |\n| --- | --- |\n| **Greater Art** | Learn 1 Major Art. |\n| **Grander Art** | Learn 1 more Major Art. You need Greater Art first. |\n| **Quickened** | Once per fight, *Cast a Spell* of ᴍᴀɢ 0 as a Maneuver instead of your Action. |\n| **Spell Shield** | Once per fight, as a Maneuver, ward a #Companion within #Room: the next hit on them this round deals 2 less ᴅᴍɢ. |\n| **Unbound Voice** | You can *Cast a Spell* while gagged or bound, and while Pinned. |\n| **Resonance** | When a #Companion within #Room casts a Spell, spend your Maneuver to give them 1 {boost} die. |\n| **Fourth Aspect** | Name a fourth Aspect for one Source you have. It doesn't spread to your other Sources. |\n| **Overchannel** | Once per fight, upgrade 1 {ability} die in your *Cast a Spell* pool to {proficiency}, and the Oracle upgrades 1 {difficulty} die to {challenge}. |\n| **Wellspring** | When you *Make Camp*, clear 1 more Condition than you would. |\n\n### Level 3: Raw Power or Overflow (choose 1)\n\n**Raw Power:** Once per Scene, add **+2 ᴅᴍɢ** of the same type to a *Cast a Spell* or battle Move that deals Magical ᴅᴍɢ.\n\n**Overflow.** You have Surge points equal to half your Level, rounded up. They all come back when you *Make Camp*.\n\n- **Pay the Price** · Maneuver · Surge equal to the Spell's ᴍᴀɢ (at least 1). Your *Cast a Spell* got a Success with Threat: choose no cost.\n- **Lend Power** · Maneuver · 1 to 3 Surge. You or a #Player within #Step adds that many {boost} dice to a Move this round.\n- **Imbue** · Maneuver · 1 Surge. An item within #Touch that lacks #Magical gains #Magical until the Scene ends.\n- **Mantle** · Action · 1 to 3 Surge. Roll that many {boost} dice and nothing else. Gain Temp HP equal to {advantage} × {success} (no {success} counts as 1) until you *Make Camp*.\n\n### Level 7: Class Feature (choose 1)\n\n| Feature | What it does |\n| --- | --- |\n| **Arcane Mastery** | Learn 2 Major Arts. |\n| **Deep Well** | Apply up to 3 Minor Arts to a Spell instead of 2. |\n| **Second Source** | Gain a second Source with 2 Aspects of its own, and a second Price. |\n| **Counterspell** | Once per Scene, when a #Being within #Field casts a Spell, *Cast a Spell* to unravel it, against Difficulty from its ᴍᴀɢ. It takes no Action. On a success, it does nothing. |\n| **Source Skin** | While you wear no armor, hits deal 1 less ᴅᴍɢ to you. |\n| **Borrowed Art** | Once per Scene, apply a Minor Art you don't know. |\n| **Kin to the Source** | Pick one kind of harm that fits your Source, like fire, cold or poison. It deals you no ᴅᴍɢ and can't make you Suffering. |\n\n### Level 10: Capstone (choose 1)\n\n- **Avatar:** Once per Session, become your Source until the Scene ends: your Casting Limit goes up by 1, and every *Cast a Spell* adds 1 {boost} die.\n- **Limitless:** Once per Session, *Cast a Spell* whose ᴍᴀɢ is above your Casting Limit as if it were equal to it.\n- **Master of Arts:** Learn 2 Major Arts. Once per Session, use a Major Art without taking its Conditions.\n\n### The Conduit from 1 to 10\n\n| Level | The Conduit gains |\n| --- | --- |\n| 1 | Living Power (Source, Aspects, Price) · 3 Minor Arts |\n| 2 | A Feat |\n| 3 | Raw Power or Overflow · 1 Minor Art |\n| 4 | A Feat |\n| 5 | 1 Minor Art |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 Minor Art |\n| 8 | A Feat |\n| 9 | 1 Minor Art |\n| 10 | Avatar, Limitless or Master of Arts |\n| 11 and up | Nothing new from the class: 1 Advancement |\n"
     },
     "savant": {
      "key": "Cunning",
@@ -23074,7 +23066,7 @@ window.BH_RULES = {
     },
     {
      "title": "Conditions",
-     "md": "Every lasting trouble is a **Condition**, in one list. Each does one thing, written in one line, and none of them ever locks.\n\n| Condition | Effect | Usually ends |\n| --- | --- | --- |\n| **Angry** | Add 1 {setback} die to Intellect, Agility and Cunning rolls. | Any clear (below). |\n| **Exhausted** | Add 1 {setback} die to Brawn, Willpower and Presence rolls. | Any clear. |\n| **Ashamed** | You can't add {boost} dice from your Ancestry or Traits. | Any clear. |\n| **Afraid** | Your training counts as 0. | Any clear. |\n| **Torn** | Add 1 {setback} die to every roll. | Any clear. |\n| **Prone** | Melee attacks against you add 1 {boost} die; ranged attacks from #Field or farther add 1 {setback} die. You can't move farther than #Touch. Dropping Prone takes a Maneuver. | Stand up with a Maneuver. |\n| **Pinned** | You can't move, and your only Action is to get free. | *Face the Odds* (+BRA or +AGI): a Success or Triumph frees you. Or someone frees you. |\n| **Suffering** | Bleeding, burning, poisoned, freezing, or anything else that hurts over time. Lose 1 HP at the end of each round, or every few minutes outside a fight. The source can say more, like 2 HP for a raging fire. | Deal with the cause: Patch Up a bleeding wound, put out the fire, drink the antidote. |\n| **Hidden** | Attacks against you add 1 {setback} die. Your first attack from hiding adds 1 {boost} die. | You attack, make noise or step into the open. |\n| **Encumbered** | You can barely move: your Move Maneuver only reaches #Touch, and you can't Sneak Past. Add 1 {challenge} die to every roll. | Drop the load. |\n| **Helpless** | Any ᴅᴍɢ you take while Helpless kills you. | Regain any HP, or the Scene ends. |\n\n**Taking them:** the Oracle gives Conditions with Threat and Despair, and some Moves ask you to take one as a cost.\n\n**Taking one you already have:** you *Face Desolation*.\n\n**Clearing them** always takes a Move. *Clear 1 Condition* always means one of the five feelings: **Angry, Exhausted, Ashamed, Afraid or Torn**. The others (Prone, Pinned, Suffering, Hidden, Encumbered and Helpless) end only the way their \"Usually ends\" says.\n\n\n- **Advantage left over:** when you roll any Move and have 2 {advantage} left over, you can spend them to clear 1 Condition from yourself or a #Companion within #Room.\n- **A Move that clears them:** *Recover*, *Take a Breather*, *Make Camp*, and any other Move that says it clears a Condition.\n\n\"Usually ends\" is a guide. Anything that makes sense in the story can end a Condition too, if the Oracle agrees.\n"
+     "md": "Every lasting trouble is a **Condition**, in one list. Each does one thing, written in one line, and none of them ever locks.\n\n| Condition | Effect | Usually ends |\n| --- | --- | --- |\n| **Angry** | Add 1 {setback} die to Intellect, Agility and Cunning rolls. | Any clear (below). |\n| **Exhausted** | Add 1 {setback} die to Brawn, Willpower and Presence rolls. | Any clear. |\n| **Ashamed** | You can't add {boost} dice from your Ancestry or Traits. | Any clear. |\n| **Afraid** | Your training counts as 0. | Any clear. |\n| **Torn** | Add 1 {setback} die to every roll. | Any clear. |\n| **Prone** | Melee attacks against you add 1 {boost} die; ranged attacks from #Field or farther add 1 {setback} die. You can't move farther than #Touch. Dropping Prone takes a Maneuver. | Stand up with a Maneuver. |\n| **Pinned** | You can't move, and your only Action is to get free. | *Face the Odds* (+BRA or +AGI): a Success or Triumph frees you. Or someone frees you. |\n| **Suffering** | Bleeding, burning, poisoned, freezing, or anything else that hurts over time. Lose 1 HP at the end of each round, or every few minutes outside a fight. The source can say more, like 2 HP for a raging fire. | Deal with the cause: Patch Up a bleeding wound, put out the fire, drink the antidote. |\n| **Hidden** | Attacks against you add 1 {setback} die. Your first attack from hiding adds 1 {boost} die. | You attack, make noise or step into the open. |\n| **Encumbered** | You can barely move: your Move Maneuver only reaches #Touch, and you can't Sneak Past. Add 1 {challenge} die to every roll. | Drop the load. |\n| **Helpless** | Any ᴅᴍɢ you take while Helpless kills you. | Regain any HP, or the Scene ends. |\n\n**Taking them:** the Oracle gives Conditions with Threat and Despair, and some Moves ask you to take one as a cost.\n\n**Taking one you already have:** you *Face Desolation*.\n\n**Clearing them** always takes a Move. *Clear 1 Condition* always means one of the five feelings: **Angry, Exhausted, Ashamed, Afraid or Torn**. The others (Prone, Pinned, Suffering, Hidden, Encumbered and Helpless) end only the way their \"Usually ends\" says.\n\n\n- **Advantage left over:** when you roll any Move and have 2 {advantage} left over, you can spend them to clear 1 Condition from yourself or a #Companion within #Room.\n- **A Move that clears them:** *Recover*, *Take a Breather*, *Make Camp*, and any other Move that says it clears a Condition.\n\n\"Usually ends\" is a guide. Anything that makes sense in the story can end a Condition too, if the Oracle agrees.\n\n## Strain\n\nEvery #Player has **3 Strain** boxes, on the sheet above the Conditions. Strain is effort a short rest fixes: bracing, sprinting, a quick trick.\n\n- Some rules cost **Strain** instead of a Condition: mark that many boxes.\n- With all 3 marked, you can't pay a Strain cost.\n- Strain does nothing else: no dice, no penalty.\n- *Take a Breather* clears 1 Strain. *Make Camp* clears all of it."
     },
     {
      "title": "Combat",
@@ -23441,7 +23433,7 @@ window.BH_RULES = {
      "group": "camp",
      "name": "Make Camp",
      "roll": "No roll",
-     "md": "Once per session, you may spend a few hours resting and describe what each #Player does. You can use all Camp Moves, but the world may worsen each time you *Make Camp*. This is also when you can **Kindle** a Talisman.\n\nWhen you **finish**, clear all your Conditions, and each #Companion eats:\n\n- *Provisions:* regain half your max HP\n- *Hearty Feast:* regain all your HP\n- *Neither:* clear nothing at all, not even Conditions, and take Exhausted\n\nIf you don't need food, you skip the meal without penalty. Any Debility treated with Medicine heals now.\n\n*Describe your camp: where you sleep, what you eat, what you talk about by the fire. What sound in the dark makes everyone go quiet?*",
+     "md": "Once per session, you may spend a few hours resting and describe what each #Player does. You can use all Camp Moves, but the world may worsen each time you *Make Camp*. This is also when you can **Kindle** a Talisman.\n\nWhen you **finish**, clear all your Conditions and Strain, and each #Companion eats:\n\n- *Provisions:* regain half your max HP\n- *Hearty Feast:* regain all your HP\n- *Neither:* clear nothing at all, not even Conditions, and take Exhausted\n\nIf you don't need food, you skip the meal without penalty. Any Debility treated with Medicine heals now.\n\n*Describe your camp: where you sleep, what you eat, what you talk about by the fire. What sound in the dark makes everyone go quiet?*",
      "was": "Make Camp",
      "turn": "Not in a fight"
     },
@@ -23497,7 +23489,7 @@ window.BH_RULES = {
      "group": "hardship",
      "name": "Take a Breather",
      "roll": "No roll",
-     "md": "When you **spend a few minutes resting quietly in a safe spot**, choose 1:\n\n- *Collect yourself;* clear 1 Condition\n- *Something of your own;* choose a unique option granted by something you have, like a Path, an item, a Domain card, or a class\n\nYou can also **Kindle** a Talisman you hold. You can't benefit from this Move again until things meaningfully worsen or change.\n\n*Where do you sit, and what do you do with your hands while you rest?*",
+     "md": "When you **spend a few minutes resting quietly in a safe spot**, clear 1 Strain and choose 1:\n\n- *Collect yourself;* clear 1 Condition\n- *Something of your own;* choose a unique option granted by something you have, like a Path, an item, a Domain card, or a class\n\nYou can also **Kindle** a Talisman you hold. You can't benefit from this Move again until things meaningfully worsen or change.\n\n*Where do you sit, and what do you do with your hands while you rest?*",
      "was": "Take a Breather",
      "turn": "Not in a fight"
     },
@@ -23986,7 +23978,8 @@ window.BH_RULES = {
       "Force"
      ]
     }
-   }
+   },
+   "strainTip": "**Strain.** Effort a short rest fixes. You have **3 Strain** boxes. Some rules cost **Strain** instead of a Condition: mark that many. With all 3 marked, you can't pay a Strain cost. Strain does nothing else. *Take a Breather* clears 1; *Make Camp* clears all."
   }
  },
  "items": [
@@ -24174,8 +24167,8 @@ window.BH_RULES = {
    "uses": "2",
    "cost": "100",
    "tier": 1,
-   "details": "Common · 2 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)",
-   "brief": "Featherweight",
+   "details": "Common · 2 Uses · Encumbered if Brawn < 1 — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)",
+   "brief": "Featherweight · Brawn 1",
    "tags": [
     "#Block (1 All)",
     "#Brittle (1)"
@@ -24191,8 +24184,8 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)",
-   "brief": "Featherweight",
+   "details": "Improved · 3 Uses · Encumbered if Brawn < 1 — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)",
+   "brief": "Featherweight · Brawn 1",
    "tags": [
     "#Block (1 All)",
     "#Brittle (1)"
@@ -24208,8 +24201,8 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)",
-   "brief": "Featherweight",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 1 — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)",
+   "brief": "Featherweight · Brawn 1",
    "tags": [
     "#Block (1 All)",
     "#Brittle (1)"
@@ -24225,8 +24218,8 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 6 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)",
-   "brief": "Featherweight",
+   "details": "Legendary · 6 Uses · Encumbered if Brawn < 1 — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)",
+   "brief": "Featherweight · Brawn 1",
    "tags": [
     "#Block (1 All)",
     "#Brittle (1)"
@@ -24746,8 +24739,8 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "100",
    "tier": 1,
-   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer",
-   "brief": "Featherweight",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 1 — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer",
+   "brief": "Featherweight · Brawn 1",
    "tags": [
     "#Block (1 All)",
     "#Insulated (Extreme Cold)",
@@ -24764,8 +24757,8 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 4 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer",
-   "brief": "Featherweight",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 1 — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer",
+   "brief": "Featherweight · Brawn 1",
    "tags": [
     "#Block (1 All)",
     "#Insulated (Extreme Cold)",
@@ -24782,8 +24775,8 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 5 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer",
-   "brief": "Featherweight",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 1 — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer",
+   "brief": "Featherweight · Brawn 1",
    "tags": [
     "#Block (1 All)",
     "#Insulated (Extreme Cold)",
@@ -24800,8 +24793,8 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 7 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer",
-   "brief": "Featherweight",
+   "details": "Legendary · 7 Uses · Encumbered if Brawn < 1 — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer",
+   "brief": "Featherweight · Brawn 1",
    "tags": [
     "#Block (1 All)",
     "#Insulated (Extreme Cold)",
@@ -25921,8 +25914,8 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "150",
    "tier": 1,
-   "details": "Common · 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive",
-   "brief": "Featherweight",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 1 — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive",
+   "brief": "Featherweight · Brawn 1",
    "tags": [
     "#Block (1 Acid)",
     "#Ward (Acid)",
@@ -25939,8 +25932,8 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "600",
    "tier": 2,
-   "details": "Improved · 4 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive",
-   "brief": "Featherweight",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 1 — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive",
+   "brief": "Featherweight · Brawn 1",
    "tags": [
     "#Block (1 Acid)",
     "#Ward (Acid)",
@@ -25957,8 +25950,8 @@ window.BH_RULES = {
    "uses": "6",
    "cost": "2400",
    "tier": 3,
-   "details": "Advanced · 6 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive",
-   "brief": "Featherweight",
+   "details": "Advanced · 6 Uses · Encumbered if Brawn < 1 — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive",
+   "brief": "Featherweight · Brawn 1",
    "tags": [
     "#Block (1 Acid)",
     "#Ward (Acid)",
@@ -25975,8 +25968,8 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "9600",
    "tier": 4,
-   "details": "Legendary · 7 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive",
-   "brief": "Featherweight",
+   "details": "Legendary · 7 Uses · Encumbered if Brawn < 1 — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive",
+   "brief": "Featherweight · Brawn 1",
    "tags": [
     "#Block (1 Acid)",
     "#Ward (Acid)",
@@ -26764,8 +26757,8 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "300",
    "tier": 1,
-   "details": "Common · 3 Uses — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)",
-   "brief": "Medium",
+   "details": "Common · 3 Uses · Encumbered if Brawn < 1 — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)",
+   "brief": "Medium · Brawn 1",
    "tags": [
     "#Block (1 Acid)",
     "#Ward (Acid)",
@@ -26782,8 +26775,8 @@ window.BH_RULES = {
    "uses": "4",
    "cost": "1200",
    "tier": 2,
-   "details": "Improved · 4 Uses — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)",
-   "brief": "Medium",
+   "details": "Improved · 4 Uses · Encumbered if Brawn < 1 — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)",
+   "brief": "Medium · Brawn 1",
    "tags": [
     "#Block (1 Acid)",
     "#Ward (Acid)",
@@ -26800,8 +26793,8 @@ window.BH_RULES = {
    "uses": "5",
    "cost": "4800",
    "tier": 3,
-   "details": "Advanced · 5 Uses — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)",
-   "brief": "Medium",
+   "details": "Advanced · 5 Uses · Encumbered if Brawn < 1 — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)",
+   "brief": "Medium · Brawn 1",
    "tags": [
     "#Block (1 Acid)",
     "#Ward (Acid)",
@@ -26818,8 +26811,8 @@ window.BH_RULES = {
    "uses": "7",
    "cost": "19200",
    "tier": 4,
-   "details": "Legendary · 7 Uses — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)",
-   "brief": "Medium",
+   "details": "Legendary · 7 Uses · Encumbered if Brawn < 1 — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)",
+   "brief": "Medium · Brawn 1",
    "tags": [
     "#Block (1 Acid)",
     "#Ward (Acid)",
@@ -46629,7 +46622,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to reduce incoming physical ᴅᴍɢ by your [[Fortitude]] until your next Move."
+     "text": "Mark **1 Strain** to reduce incoming physical ᴅᴍɢ by your [[Fortitude]] until your next Move."
     },
     {
      "name": "Counter Carapace",
@@ -46643,14 +46636,14 @@ window.BH_RULES = {
      "lv": 2,
      "type": "Ability",
      "recall": "3",
-     "text": "Take 1 Condition (Exhausted or Angry) to brace against a single incoming attack, reducing its ᴅᴍɢ by double your [[Fortitude]]. You must use this before ᴅᴍɢ is rolled."
+     "text": "Mark **1 Strain** to brace against a single incoming attack, reducing its ᴅᴍɢ by double your [[Fortitude]]. You must use this before ᴅᴍɢ is rolled."
     },
     {
      "name": "Ward the Line",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) to extend your Fortitude's protection to a #Companion within #Room, reducing the physical ᴅᴍɢ they take by half your [[Fortitude]] (rounded up, min 1) until your next Move."
+     "text": "Mark **1 Strain** to extend your Fortitude's protection to a #Companion within #Room, reducing the physical ᴅᴍɢ they take by half your [[Fortitude]] (rounded up, min 1) until your next Move."
     },
     {
      "name": "Thorned Hide",
@@ -46664,7 +46657,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Extend your Fortitude's protection to every #Companion within #Room, reducing the physical ᴅᴍɢ each takes by half your [[Fortitude]] (rounded up, min 1) until your next Move. Take 1 Condition per person."
+     "text": "Extend your Fortitude's protection to every #Companion within #Room, reducing the physical ᴅᴍɢ each takes by half your [[Fortitude]] (rounded up, min 1) until your next Move. Mark **1 Strain** per person."
     },
     {
      "name": "Stone Reprisal",
@@ -46699,7 +46692,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) to harden your [[Fortitude]] against magical energy until your next Move. Reduce magical ᴅᴍɢ you take (spells and other magical attacks) by your [[Fortitude]]. It doesn't apply to physical ᴅᴍɢ."
+     "text": "Mark **1 Strain** to harden your [[Fortitude]] against magical energy until your next Move. Reduce magical ᴅᴍɢ you take (spells and other magical attacks) by your [[Fortitude]]. It doesn't apply to physical ᴅᴍɢ."
     },
     {
      "name": "Haul to Safety",
