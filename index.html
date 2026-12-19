@@ -5241,7 +5241,7 @@ const N2_EXAMPLES = [
     tricks: [{ name: "Pack Tactics", kind: "always", text: "+1 ᴅᴍɢ when another wolf is within #Touch of the target." }], weak: "fire and loud noise", morale: "scatters into the trees once half the pack is down" },
   { name: "Restless Dead", desc: "A shambling crowd of corpses, called up by something that wants the living gone.", tags: "#Nonplayer #Foe #Undead #Minion", want: "Drag the living down with them", rank: "mob", group: 8,
     attacks: [{ name: "Grasping Hands", dmg: 1, reach: "#Touch", type: "Crushing", extra: "Three or more on one #Player: they take Pinned." }],
-    tricks: [{ name: "Endless", kind: "threat", cost: 2, text: "1d4 more claw out of the ground." }], weak: "Radiant and Fire", resists: "Venom, Bleed and Dread", morale: "never breaks; when whatever raised them falls, they fall too" },
+    tricks: [{ name: "Endless", kind: "threat", cost: 2, text: "2 more claw out of the ground." }], weak: "Radiant and Fire", resists: "Venom, Bleed and Dread", morale: "never breaks; when whatever raised them falls, they fall too" },
   { name: "Clockwork Sentinel", desc: "A brass guardian with a lantern for a face, still obeying orders from a master long dead.", tags: "#Nonplayer #Foe #Construct", want: "Let no one pass without the old password", rank: "foe", hp: 10, block: 1, blockType: "All",
     attacks: [{ name: "Halberd Arm", dmg: 2, reach: "#Step", type: "Cutting", extra: "#Sweep" }],
     tricks: [{ name: "Searchlight", kind: "always", text: "Nothing within #Room can take Hidden from it while its eye is lit." }], weak: "Shock, and water in its gears", resists: "Venom, Bleed and Dread", morale: "never flees; halts and asks for the password again when badly hurt" },
@@ -5785,7 +5785,7 @@ function sigWeaponBuilder(path, st, pre) {
   return `<div class="sw-wrap"><div class="move-heading">Build your Signature Weapon</div>
     <div class="sw-grid">
       ${field("Name", textBox(`${P}.name`, 'placeholder="Name it. It\'s yours alone."'))}
-      ${field("Grip", sel("grip", [["One-Handed", "One-Handed (1d8)"], ["Two-Handed", "Two-Handed (1d10)"]], "Grip", w.grip || "One-Handed"))}
+      ${field("Grip", sel("grip", [["One-Handed", "One-Handed (2 ᴅᴍɢ)"], ["Two-Handed", "Two-Handed (3 ᴅᴍɢ)"]], "Grip", w.grip || "One-Handed"))}
       ${field("Reach", sel("reach", [["Touch", "#Touch (Melee): full ᴅᴍɢ"], ["Step", "#Step (Melee): 1 less ᴅᴍɢ"], ["Room", "#Room (Ranged): 1 less ᴅᴍɢ"], ["Field", "#Field (Ranged): 1 less ᴅᴍɢ, 2 for Two-Handed"]].map(([v, t]) => [v, t.replace(/#/g, "")]), "Reach", w.reach || "Touch"), "Farther reach means less ᴅᴍɢ. Ranged weapons need Ammunition (or a #Thrown Feature) and add 1 Setback die within Touch.")}
       ${field("Stat", sel("stat", SW_STATS, "Stat", swStat(w.stat)))}
       ${field("ᴅᴍɢ type", sel("type", ["Physical", "Magical"], "ᴅᴍɢ type", w.type || "Physical"))}
@@ -6097,7 +6097,7 @@ function creatureBuilder(m, pre, ms) {
         ${calls.includes("Demonologist") ? `<select class="write" data-path="${cp}.fiend" data-redraw="1" aria-label="Devil or Demon"><option value="">Devil or Demon?</option>${["Devil", "Demon"].map(o => `<option${c.fiend === o ? " selected" : ""}>${o}</option>`).join("")}</select>` : ""}
         ${planar ? `<select class="write" data-path="${cp}.plane" data-redraw="1" aria-label="Outsider type"><option value="">Which plane?</option>${["Celestial", "Fey", "Etheric", "Shadow", "Fiend", "Elemental"].map(o => `<option${c.plane === o ? " selected" : ""}>${o}</option>`).join("")}</select>` : ""}
         <input class="write" data-path="${cp}.xtags" value="${escapeHtml(c.xtags || "")}" placeholder="+ more tags" aria-label="More tags" style="min-width:150px;flex:1"></div>
-      <div class="cre-stats"><span><b>HP</b> ${hpMax}</span><span><b>Stress</b> ${stressMax}</span><span><b>Attack</b> 1d6+${mag} ᴅᴍɢ, #Touch${has("Mighty") ? ", #Deadly (2)" : ""}</span><span><b>Want</b> carry out your command</span></div>
+      <div class="cre-stats"><span><b>HP</b> ${hpMax}</span><span><b>Stress</b> ${stressMax}</span><span><b>Attack</b> ${1 + (+mag || 0)} ᴅᴍɢ, #Touch${has("Mighty") ? ", #Deadly (2)" : ""}</span><span><b>Want</b> carry out your command</span></div>
       <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><span class="label">HP lost</span>${pips(`${cp}.hp`, hpMax, "HP lost")}
         <span class="label" data-tip="It marks Stress when it suffers a real setback (Oracle's call). You can mark 1 to push it: it acts right away, or does something beyond what it would normally manage. When its Stress fills, it breaks and vanishes back to where it came from.">Stress ⓘ</span>${pips(`${cp}.st`, stressMax, "Stress")}
         ${has("Armored") ? `<span class="label">Armor Uses</span>${pips(`${cp}.armor`, 2, "Armor Uses spent")}` : ""}</div>
@@ -7007,7 +7007,7 @@ const SHEET_SECTIONS = {
     return section("notes", label("secNotes", "Notes"),
       `<div class="row wrap" style="gap:10px">
         <label class="stack" style="flex:1;min-width:200px"><span class="label">${withTip("Resiliences", R.notes.resiliences || "Sources of harm you take no ᴅᴍɢ or effect from, like fire, falling, or poison. Resilience also stops that source's Affliction.")}</span>${textBox("resiliences", 'placeholder="Fire, falling, poison…"')}</label>
-        <label class="stack" style="flex:1;min-width:200px"><span class="label">${withTip("Vulnerabilities", R.notes.vulnerabilities || "Sources that hurt you more: +1d6 ᴅᴍɢ and 1 extra stack of their Affliction.")}</span>${textBox("vulnerabilities", 'placeholder="Silver, radiance…"')}</label>
+        <label class="stack" style="flex:1;min-width:200px"><span class="label">${withTip("Vulnerabilities", R.notes.vulnerabilities || "Sources that hurt you more: +1 ᴅᴍɢ and 1 extra stack of their Affliction.")}</span>${textBox("vulnerabilities", 'placeholder="Silver, radiance…"')}</label>
       </div>`
       + richBox("notes", { min: 120, placeholder: "Click here to write your notes. You can use bold, italic, colors and sizes." })
       + pages

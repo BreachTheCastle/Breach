@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1797644466417,
-  "version": "v2.30",
-  "vname": "Second Pass"
+  "stamp": 1797645702035,
+  "version": "v2.31",
+  "vname": "Flat Numbers"
  },
  "ref": {
   "notes": {
@@ -34,7 +34,7 @@ window.BH_RULES = {
    "hopeName": "Name your Hope: what keeps you going. It still works exactly like Hope everywhere the rules say Hope. Examples: Faith, Nerve, Luck, Grit, Spark, Momentum, My God's Favor, Confidence, Fire, Resolve, Swagger.",
    "hpName": "Name your HP: what you lose when you're hurt. It still works exactly like HP and still comes from VIG. Examples: Endurance, Grit, Thick Skin, Luck, Dodges Left, Stamina, Willpower, Blood, Morale.",
    "resiliences": "Sources of harm you take no ᴅᴍɢ or effect from, like fire, falling, or poison. Resilience also stops that source's Affliction.",
-   "vulnerabilities": "Sources that hurt you more: you take +1d6 ᴅᴍɢ from them and 1 extra stack of their Affliction. Rare, and usually from a curse, a form, or your nature.",
+   "vulnerabilities": "Sources that hurt you more: you take +1 ᴅᴍɢ from them and 1 extra stack of their Affliction. Rare, and usually from a curse, a form, or your nature.",
    "magTough": "Reduces incoming magical ᴅᴍɢ by this value (to a minimum of 1). It can't go below 0. Raise it with the bonus from armor, items, or Moves.",
    "initiative": "Tick this while you have the upper hand in a fight.\n\n✦ [[In Control]]: you can All Out Attack and swap Domain cards in.\n✦ [[On the Back Foot]]: you can't.\n✦ You lose it on a ❮6-❯ on a Battle Move, or when the Oracle spends 1 Fear.\n✦ The only way back: Secure an Edge and choose Find a flaw."
   },
@@ -521,7 +521,7 @@ window.BH_RULES = {
    {
     "name": "Pain Fuel",
     "cat": "COMBAT & STEALTH",
-    "rules": "When you mark 1 Condition, your next successful **attack** deals +1 ᴅᴍɢ. *Once per Scene*, you may freely take **1 Condition** (Exhausted or Angry) to give it +1d8 instead.",
+    "rules": "When you mark 1 Condition, your next successful **attack** deals +1 ᴅᴍɢ. *Once per Scene*, you may freely take **1 Condition** (Exhausted or Angry) to give it +2 ᴅᴍɢ instead.",
     "fits": "Fits:  Orc  ·  Brawler  ·  Gladiator"
    },
    {
@@ -1532,7 +1532,7 @@ window.BH_RULES = {
         },
         {
          "name": "Iron Body",
-         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1d6 + your Key Stat."
+         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1 + your Key Stat."
         },
         {
          "name": "Thousand Hands",
@@ -1573,7 +1573,7 @@ window.BH_RULES = {
         },
         {
          "name": "Iron Body",
-         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1d6 + your Key Stat."
+         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1 + your Key Stat."
         },
         {
          "name": "Thousand Hands",
@@ -1614,7 +1614,7 @@ window.BH_RULES = {
         },
         {
          "name": "Iron Body",
-         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1d6 + your Key Stat."
+         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1 + your Key Stat."
         },
         {
          "name": "Thousand Hands",
@@ -1655,7 +1655,7 @@ window.BH_RULES = {
         },
         {
          "name": "Iron Body",
-         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1d6 + your Key Stat."
+         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1 + your Key Stat."
         },
         {
          "name": "Thousand Hands",
@@ -1696,7 +1696,7 @@ window.BH_RULES = {
         },
         {
          "name": "Iron Body",
-         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1d6 + your Key Stat."
+         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1 + your Key Stat."
         },
         {
          "name": "Thousand Hands",
@@ -1737,7 +1737,7 @@ window.BH_RULES = {
         },
         {
          "name": "Iron Body",
-         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1d6 + your Key Stat."
+         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1 + your Key Stat."
         },
         {
          "name": "Thousand Hands",
@@ -1778,7 +1778,7 @@ window.BH_RULES = {
         },
         {
          "name": "Iron Body",
-         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1d6 + your Key Stat."
+         "text": "Spend 1 Ki when you take ᴅᴍɢ: reduce it by 1 + your Key Stat."
         },
         {
          "name": "Thousand Hands",
@@ -2446,7 +2446,7 @@ window.BH_RULES = {
         },
         {
          "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1d4."
+         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
         },
         {
          "name": "Thrown Weight",
@@ -2487,7 +2487,7 @@ window.BH_RULES = {
         },
         {
          "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1d4."
+         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
         },
         {
          "name": "Thrown Weight",
@@ -2528,7 +2528,7 @@ window.BH_RULES = {
         },
         {
          "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1d4."
+         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
         },
         {
          "name": "Thrown Weight",
@@ -2569,7 +2569,7 @@ window.BH_RULES = {
         },
         {
          "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1d4."
+         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
         },
         {
          "name": "Thrown Weight",
@@ -2610,7 +2610,7 @@ window.BH_RULES = {
         },
         {
          "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1d4."
+         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
         },
         {
          "name": "Thrown Weight",
@@ -2651,7 +2651,7 @@ window.BH_RULES = {
         },
         {
          "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1d4."
+         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
         },
         {
          "name": "Thrown Weight",
@@ -2692,7 +2692,7 @@ window.BH_RULES = {
         },
         {
          "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1d4."
+         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
         },
         {
          "name": "Thrown Weight",
@@ -3096,7 +3096,7 @@ window.BH_RULES = {
         },
         {
          "name": "Oath of Vengeance",
-         "text": "**Tenets:** punish the guilty, never let a wrong stand. **Blessing:** name a #Foe that did a great wrong; your Smites against it add 1d8."
+         "text": "**Tenets:** punish the guilty, never let a wrong stand. **Blessing:** name a #Foe that did a great wrong; your Smites against it deal +1 ᴅᴍɢ."
         },
         {
          "name": "Oath of the Shield",
@@ -3144,7 +3144,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shining Shield",
-         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1d8."
+         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1."
         },
         {
          "name": "Holy Mount",
@@ -3177,7 +3177,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shining Shield",
-         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1d8."
+         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1."
         },
         {
          "name": "Holy Mount",
@@ -3210,7 +3210,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shining Shield",
-         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1d8."
+         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1."
         },
         {
          "name": "Holy Mount",
@@ -3243,7 +3243,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shining Shield",
-         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1d8."
+         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1."
         },
         {
          "name": "Holy Mount",
@@ -3276,7 +3276,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shining Shield",
-         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1d8."
+         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1."
         },
         {
          "name": "Holy Mount",
@@ -3309,7 +3309,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shining Shield",
-         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1d8."
+         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1."
         },
         {
          "name": "Holy Mount",
@@ -4050,7 +4050,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1d6, #Hideable)."
+         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
         },
         {
          "name": "Pistol Whip",
@@ -4091,7 +4091,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1d6, #Hideable)."
+         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
         },
         {
          "name": "Pistol Whip",
@@ -4132,7 +4132,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1d6, #Hideable)."
+         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
         },
         {
          "name": "Pistol Whip",
@@ -4173,7 +4173,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1d6, #Hideable)."
+         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
         },
         {
          "name": "Pistol Whip",
@@ -4214,7 +4214,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1d6, #Hideable)."
+         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
         },
         {
          "name": "Pistol Whip",
@@ -4255,7 +4255,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1d6, #Hideable)."
+         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
         },
         {
          "name": "Pistol Whip",
@@ -4296,7 +4296,7 @@ window.BH_RULES = {
         },
         {
          "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1d6, #Hideable)."
+         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
         },
         {
          "name": "Pistol Whip",
@@ -5338,7 +5338,7 @@ window.BH_RULES = {
         },
         {
          "name": "Effigy Mastery",
-         "text": "Once per Make Camp, when a bound #Being deals or takes ᴅᴍɢ within your effigy range, break its effigy: raise or lower that ᴅᴍɢ by 1d6 per Tier."
+         "text": "Once per Make Camp, when a bound #Being deals or takes ᴅᴍɢ within your effigy range, break its effigy: raise or lower that ᴅᴍɢ by 1 per Tier."
         },
         {
          "name": "Custom",
@@ -5375,7 +5375,7 @@ window.BH_RULES = {
         },
         {
          "name": "Effigy Mastery",
-         "text": "Once per Make Camp, when a bound #Being deals or takes ᴅᴍɢ within your effigy range, break its effigy: raise or lower that ᴅᴍɢ by 1d6 per Tier."
+         "text": "Once per Make Camp, when a bound #Being deals or takes ᴅᴍɢ within your effigy range, break its effigy: raise or lower that ᴅᴍɢ by 1 per Tier."
         },
         {
          "name": "Custom",
@@ -5412,7 +5412,7 @@ window.BH_RULES = {
         },
         {
          "name": "Effigy Mastery",
-         "text": "Once per Make Camp, when a bound #Being deals or takes ᴅᴍɢ within your effigy range, break its effigy: raise or lower that ᴅᴍɢ by 1d6 per Tier."
+         "text": "Once per Make Camp, when a bound #Being deals or takes ᴅᴍɢ within your effigy range, break its effigy: raise or lower that ᴅᴍɢ by 1 per Tier."
         },
         {
          "name": "Custom",
@@ -5462,7 +5462,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You can **Cast a Spell+Key** to do anything your **Disciplines** allow, with no words, gestures, or focus. No one can see you cast unless the effect is visible.\n\n**Strain:** each Spell you cast before you next Make Camp gives 1 **Strain** (max your Tier + 3). Each point of Strain is 1 Setback die on your next Cast a Spell. At max Strain, you can't cast until you Make Camp, and you take a nosebleed's worth of ᴅᴍɢ that armor can't reduce (1d4).\n\nYour unique Success with Threat option:\n✦ ***Feedback;*** gain 2 Strain instead of 1.\n\nYou know **2 Disciplines**, and learn 1 more each time your Tier rises."
+       "md": "You can **Cast a Spell+Key** to do anything your **Disciplines** allow, with no words, gestures, or focus. No one can see you cast unless the effect is visible.\n\n**Strain:** each Spell you cast before you next Make Camp gives 1 **Strain** (max your Tier + 3). Each point of Strain is 1 Setback die on your next Cast a Spell. At max Strain, you can't cast until you Make Camp, and you take a nosebleed's worth of ᴅᴍɢ that armor can't reduce (1).\n\nYour unique Success with Threat option:\n✦ ***Feedback;*** gain 2 Strain instead of 1.\n\nYou know **2 Disciplines**, and learn 1 more each time your Tier rises."
       },
       {
        "t": "row",
@@ -6531,7 +6531,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "Choose someone to **Guard**: a #Companion within #Step. You can change who you Guard at any time, but not more than once per Scene.\n\nWhile you Guard them, **Protect Another** on them adds 1 Boost die, and when they'd take ᴅᴍɢ you can take it instead with no roll. When you take ᴅᴍɢ for them, gain **1 Resolve** (max your Tier + 1). Spend Resolve to add +1 to a ᴅᴍɢ, or to reduce ᴅᴍɢ you take by 1d6.\n\nYou know **2 Guardian Techniques**, and learn 1 more each time your Tier rises."
+       "md": "Choose someone to **Guard**: a #Companion within #Step. You can change who you Guard at any time, but not more than once per Scene.\n\nWhile you Guard them, **Protect Another** on them adds 1 Boost die, and when they'd take ᴅᴍɢ you can take it instead with no roll. When you take ᴅᴍɢ for them, gain **1 Resolve** (max your Tier + 1). Spend Resolve to add +1 to a ᴅᴍɢ, or to reduce ᴅᴍɢ you take by 1.\n\nYou know **2 Guardian Techniques**, and learn 1 more each time your Tier rises."
       },
       {
        "t": "row",
@@ -6564,7 +6564,7 @@ window.BH_RULES = {
         },
         {
          "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and adds 1d6."
+         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Hold the Gate",
@@ -6605,7 +6605,7 @@ window.BH_RULES = {
         },
         {
          "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and adds 1d6."
+         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Hold the Gate",
@@ -6646,7 +6646,7 @@ window.BH_RULES = {
         },
         {
          "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and adds 1d6."
+         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Hold the Gate",
@@ -6687,7 +6687,7 @@ window.BH_RULES = {
         },
         {
          "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and adds 1d6."
+         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Hold the Gate",
@@ -6728,7 +6728,7 @@ window.BH_RULES = {
         },
         {
          "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and adds 1d6."
+         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Hold the Gate",
@@ -6769,7 +6769,7 @@ window.BH_RULES = {
         },
         {
          "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and adds 1d6."
+         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Hold the Gate",
@@ -6810,7 +6810,7 @@ window.BH_RULES = {
         },
         {
          "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and adds 1d6."
+         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Hold the Gate",
@@ -9055,7 +9055,7 @@ window.BH_RULES = {
        "opts": [
         {
          "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and adds 1d6."
+         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Vow of Poverty",
@@ -9096,7 +9096,7 @@ window.BH_RULES = {
        "opts": [
         {
          "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and adds 1d6."
+         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Vow of Poverty",
@@ -9137,7 +9137,7 @@ window.BH_RULES = {
        "opts": [
         {
          "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and adds 1d6."
+         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Vow of Poverty",
@@ -9178,7 +9178,7 @@ window.BH_RULES = {
        "opts": [
         {
          "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and adds 1d6."
+         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Vow of Poverty",
@@ -9219,7 +9219,7 @@ window.BH_RULES = {
        "opts": [
         {
          "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and adds 1d6."
+         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Vow of Poverty",
@@ -9260,7 +9260,7 @@ window.BH_RULES = {
        "opts": [
         {
          "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and adds 1d6."
+         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Vow of Poverty",
@@ -9301,7 +9301,7 @@ window.BH_RULES = {
        "opts": [
         {
          "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and adds 1d6."
+         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
         },
         {
          "name": "Vow of Poverty",
@@ -11385,7 +11385,7 @@ window.BH_RULES = {
         },
         {
          "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells add 1d6."
+         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
         },
         {
          "name": "Spirit of Beasts",
@@ -11426,7 +11426,7 @@ window.BH_RULES = {
         },
         {
          "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells add 1d6."
+         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
         },
         {
          "name": "Spirit of Beasts",
@@ -11467,7 +11467,7 @@ window.BH_RULES = {
         },
         {
          "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells add 1d6."
+         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
         },
         {
          "name": "Spirit of Beasts",
@@ -11508,7 +11508,7 @@ window.BH_RULES = {
         },
         {
          "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells add 1d6."
+         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
         },
         {
          "name": "Spirit of Beasts",
@@ -11549,7 +11549,7 @@ window.BH_RULES = {
         },
         {
          "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells add 1d6."
+         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
         },
         {
          "name": "Spirit of Beasts",
@@ -11590,7 +11590,7 @@ window.BH_RULES = {
         },
         {
          "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells add 1d6."
+         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
         },
         {
          "name": "Spirit of Beasts",
@@ -11631,7 +11631,7 @@ window.BH_RULES = {
         },
         {
          "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells add 1d6."
+         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
         },
         {
          "name": "Spirit of Beasts",
@@ -15245,7 +15245,7 @@ window.BH_RULES = {
       "used": false,
       "adv": 1,
       "text": "If you **are not a #Savant**, you gain the Savant's Starting Move, **Tricks of the Trade**, with these changes:\n✦ You have only 1 **Cunning Skill**, and you learn no more as your Tier rises.\n✦ When it applies, add 1 Boost die. You never upgrade a die from this Move.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n✦ Your Cunning Skill still counts as a Trait.\n\nIf you **are a #Savant**, gain 2 more Cunning Skills instead.",
-      "advText": "Advance this Move:\n**Second Speciality.** Gain 1 more Cunning Skill. When both apply, you still roll 1d8+1d6.",
+      "advText": "Advance this Move:\n**Second Speciality.** Gain 1 more Cunning Skill. When both apply, you still upgrade only 2 dice.",
       "fields": [
        "Cunning Skill||A short phrase for what you're especially good at, like \"find or disable traps\"."
       ]
@@ -18726,7 +18726,7 @@ window.BH_RULES = {
    },
    {
     "title": "Magic Items & Artifacts",
-    "text": "Every entry here is an example, not a limit. The Oracle can change an item's look, history, or material to fit the world, and the same rules can sit on a different object. Artifacts work the same way.\n\n## Magic Item Rules\n\n✦ **Attachments:** Weapon, shield, armor, and ammunition entries are magic properties you apply to a fitting piece of normal gear. The gear keeps its own **ᴅᴍɢ**, tags, and rules unless the entry says otherwise. Putting several Attachments on one object needs the Oracle's approval.\n✦ **Uses:** Mark 1 Use when you activate an item, before its effect resolves. The Use stays marked even if the effect fails, is resisted, or is interrupted. At 0 Uses, the item can't make that effect until the entry restores it. Magic item Uses don't come back when you Enjoy Downtime, unless the entry says so.\n✦ **Single-use:** The item is used up when you use it: drunk, broken, thrown, or spent. A potion leaves your belongings when you drink it. An item with several Uses or doses isn't single-use.\n✦ **Identifying:** At first, you only know what you can see or what the item shows off by itself. To learn more, use it, ask an expert, find its past owners, or Recall Lore or Find an Answer. Once you've clearly discovered a property, the Oracle tells you its rule so you don't have to guess it again.\n✦ **Curses:** A cursed item follows its curse exactly as written. Learning an item is cursed doesn't reveal every part of the curse. A curse should create a danger, a temptation, or a hard trade, but still leave you real choices.\n\n### Grades\n\nMagic items have a **grade** that shows how strong they are. It isn't price, rarity, or looks, and it isn't the same as armor and weapon tiers.\n\n| **Grade** | **What it means** |\n| **Lesser** | Convenient or narrow magic. A good tool in the right situation, but not a solution to everything. |\n| **Fine** | Reliable magic that meaningfully widens what you can do. The strongest grade you can choose with Level Up. |\n| **Grand** | Strong, flexible, or encounter-changing magic. Found or earned, never chosen with Level Up. |\n| **Wondrous** | Extraordinary magic that can transform a major encounter or skip a major obstacle. Found or earned, never chosen with Level Up. |\n\n### Magic Items from Level Up\n\n✦ **Levels 0-4:** You can't pick a Magic Item with Level Up.\n✦ **Level 5+:** You can pick one **Lesser** or **Fine** Magic Item.\n✦ **Single-use bundles:** Instead of one single-use item, take 3 Lesser single-use items, or 2 Fine single-use items. All items in a bundle must be the same grade.\n✦ **Not chosen with Level Up:** Grand and Wondrous items, Artifacts, and anything marked **Special**. Cursed items only if the Oracle and player agree. **Hazard** items are Oracle traps, not rewards.\n\n## Attachments\n\nApply these to a fitting weapon, shield, armor, quiver, or piece of ammunition.\n\n| **Item** | **Grade** | **Details** |\n| **Animated Shield** | Fine | **(Shield, 1 Use).** The shield floats near you and protects you on its own, without you needing to hold or wear it. It's sometimes overzealous in its duty. Mark its Use to ignore all **ᴅᴍɢ** from one attack. |\n| **Armor of Vulnerability** | Fine · Cursed | **(Armor, Reusable).** Choose Physical or Magical. While you wear it, you take only half of the **ᴅᴍɢ** of the chosen type (round down). / **Curse:** You can't take this armor off until its curse is lifted. While you wear it, you take double the **ᴅᴍɢ** of the type you didn't choose. |\n| **Arrow of ___ Slaying** | Grand | **(Ammunition, Single-use).** This arrow is made to slay one kind of creature, chosen when it's made: an angel, demon, devil, dragon, or giant, for example. Against that kind of creature, the arrow has #Piercing, and on a **Triumph** Attack Move it kills the creature immediately. Then the arrow's magic is gone. |\n| **Arrows of the Underworld** | Lesser | **(Ammunition, 3 Uses).** Mark a Use. Until the end of the Scene, your arrows ignore all darkness, blindness, and concealment. These arrows disintegrate if they are ever touched by sunlight. |\n| **Berserker Axe** | Fine · Cursed | **(Axe, Reusable).** While you wield it, deal +1 **ᴅᴍɢ** and increase your max HP by your Brawn (minimum 1). / **Curse:** You can't wield any other weapon or let go of the axe until its curse is lifted. / **Curse:** Whenever you deal **ᴅᴍɢ** with it, you or one of your #Companions (your choice) takes the same amount of **ᴅᴍɢ**. |\n| **Dancing Sword** | Grand | **(Sword, Reusable).** Toss it into the air and it begins to sing, flying around within Room and attacking your foes until the end of the Scene. If it fights alone, it deals 1 **ᴅᴍɢ** and becomes [[Helpless]] if attacked. If you fight alongside it, add 1 to your **ᴅᴍɢ**. |\n| **Efficient Quiver** | Fine | **(Quiver, Reusable).** The quiver connects to an extradimensional space that holds numerous items and never weighs more than 2 pounds. While you wear it, any weapon you wield with #Ammo (Type) loses that tag. |\n| **Mithral Armor** | Fine | **(Armor, Reusable).** Apply it to a medium or heavy metallic armor. The armor gains #Unburdened. A mithral chain shirt or breastplate can be worn under normal clothes. |\n| **Staff of the Adder** | Fine | **(Staff, Reusable).** When you wield and command the staff, it turns into a venomous snake that understands and follows your commands until the end of the Scene, then turns back into a staff. The snake has 3 HP, Toughness (+1 All) from its bark-like skin, and a bite that deals 1 **ᴅᴍɢ**. Any #Player it bites must roll +BRA: / **Success with Threat:** Take 1 extra **ᴅᴍɢ** from the poison. / **Failure:** Take 1 extra **ᴅᴍɢ** from the poison. |\n| **Sword of Life Stealing** | Grand | **(Sword, Reusable).** On a **Triumph** Attack Move with it against a target that isn't a #Construct or #Undead, deal +1 **ᴅᴍɢ** and recover HP equal to the total **ᴅᴍɢ** you dealt. |\n| **Trident of Fish Command** | Fine | **(Trident, 3 Uses).** While you wield it, mark a Use and roll +CUN to telepathically connect with a #Beast native to water: / **Success:** Take total control of the creature's actions until the end of the Scene. / **Success with Threat:** Give the creature a single, simple command that it follows to the best of its ability. / **Failure:** The creature sees you as a menace; the Oracle makes a Move. |\n| **Vicious Weapon** | Fine | **(Weapon, Reusable).** On a **Triumph** Attack Move with it, deal +1 **ᴅᴍɢ**. |\n\n## Potions & Consumables\n\nUnless an entry says otherwise, these are single-use.\n\n| **Item** | **Grade** | **Details** |\n| **Barb of the Black Gate** | Fine | **(Single-use).** A nail or spike, twisted and forever cold, said to have been pried from the Gates of Death themselves. Embed it into a corpse. The barb disappears, and that corpse can never be raised again. No one and nothing but Death himself can reignite the flame of life (or unlife) in the body. |\n| **Bead of Force** | Grand | **(1d4+4 Uses).** Beads of force are found together, and each bead is 1 Use. Throw one up to Room. It explodes on impact and is destroyed. Everyone within Step of the explosion is trapped inside a sphere of transparent force that fills the area until the end of the Scene. The sphere can be picked up, and its magic makes it weigh only 1 pound, regardless of the weight of the creatures inside. |\n| **Dust of Disappearance** | Fine | **(Single-use).** Throw the dust into the air. You and each creature and object within Step of you become invisible until the end of the Scene. If someone under the dust's effect makes an Attack Move or Casts a Spell, their invisibility ends. |\n| **Dust of Dryness** | Fine | **(1d6+4 Uses).** Each Use is one pinch. Sprinkle a pinch over a cube of water to turn it into a marble-sized pellet that weighs almost nothing. Smash the pellet against a hard surface to release the water. When you expose a creature mostly made of water to a pinch, make an Attack Move using Agility: / **Triumph:** The creature is destroyed. / **Success:** Deal 2 True **ᴅᴍɢ**. / **Success with Threat:** Deal 1 True **ᴅᴍɢ**. |\n| **Dust of Sneezing and Choking** | Lesser · Cursed · Hazard | **(Single-use).** Looks like Dust of Disappearance. It is an Oracle trap. Throw it into the air. You and each creature within Step that needs to breathe can't breathe and sneeze uncontrollably. Roll with Agility for everyone involved: / **Success:** Everyone escapes quickly, each taking only 1 True **ᴅᴍɢ**. / **Success with Threat:** The escape takes longer. Everyone takes 2 True **ᴅᴍɢ**. / **Failure:** Everyone drops to 1 HP and falls unconscious; the Oracle makes a Move. |\n| **Earworm Wax** | Grand | **(3 Uses).** A yellowish candle that never burns out, with a strange, weak light. Its wax is always cool. Drip the wax into someone's ear and mark a Use to ask them a question. They must answer with the whole truth, despite themselves. |\n| **Elemental Gem** | Grand | **(Single-use).** This gem holds a mote of trapped elemental energy. Break it to summon an elemental from its home dimension, which fights for you until the end of the Scene. The gem's magic is then lost. The type of gem decides the elemental: Blue Sapphire is Air, Emerald is Water, Red Corundum is Fire, and Yellow Diamond is Earth. |\n| **Forget-Me-Naught** | Fine | **(Single-use).** A highly secretive and illegal smoky liquid, made by magic rather than harvested. When you or another creature drinks it and focuses on a specific memory, the drinker forgets that memory forever. |\n| **Oil of Slipperiness** | Fine | **(Single-use).** Pick one. Coat a human-sized or smaller creature, along with the gear they wear and carry. Until they next Make Camp, they can't be slowed down, paralyzed, or [[Restrained]]. Or pour the oil on the ground to cover up to Step. Anyone inside the area, or who enters it, falls prone. This lasts until the end of the Scene. |\n| **Philter of Love** | Fine | **(Single-use).** When someone drinks it, the next time they see someone, they become charmed until the end of the Scene. If the drinker is alloromantic, they regard that person as their true love while the effect lasts. |\n| **Potion of ___ Resistance** | Fine | **(Single-use).** Choose a type when it's made: Physical or Magical **ᴅᴍɢ**, or one Affliction ([[Suffering]] (acid), [[Suffering]] (bleeding), [[Suffering]] (burning), [[Suffering]] (freezing), [[Suffering]] (a curse), **[[Afraid]]**, [[Suffering]] (shock), [[Suffering]] (poison), or [[Suffering]] (withering)). Until the end of the Scene, **ᴅᴍɢ** rolls of the chosen type add **1 Setback die** against you, or you can't gain the chosen Affliction. |\n| **Potion of Animal Friendship** | Lesser | **(Single-use).** Drink it to charm one #Beast you can see until the end of the Scene. While charmed, the beast tries to fulfill your commands to the best of its ability. |\n| **Potion of Clairvoyance** | Fine | **(Single-use).** Choose seeing or hearing. Until the end of the Scene, you can see or hear (the one you chose) in a location you're familiar with, or in an obvious location unfamiliar to you. |\n| **Potion of Climbing** | Lesser | **(Single-use).** Until the end of the Scene, you can climb any surface at the same speed you usually walk. |\n| **Potion of Diminution** | Fine | **(Single-use).** Your size is halved in all dimensions, and your weight is reduced to one-eighth until you next Make Camp. You add **1 Boost die** to Sneak Past while this lasts. Everything you wear and carry changes size with you, and returns to normal when you drop it. |\n| **Potion of Enlargement** | Grand | **(Single-use).** Your size doubles in all dimensions, and your weight is multiplied by 8 until you next Make Camp. You deal +1 **ᴅᴍɢ** while this lasts. Everything you wear and carry changes size with you, and returns to normal when you drop it. |\n| **Potion of Flying** | Fine | **(Single-use).** Until the end of the Scene, you can fly and hover at the same speed you usually walk. |\n| **Potion of Gaseous Form** | Grand | **(Single-use).** You and everything you wear and carry turn into an #Incorporeal misty cloud until the end of the Scene. |\n| **Potion of Healing** | Fine | **(Single-use).** Recover half your lost HP (round down) or clear one locked Condition. |\n| **Potion of Heroism** | Fine | **(Single-use).** Gain +1d4 to your next Move roll and +1 to your next **ᴅᴍɢ** roll. The next time you Face Death, if you choose to Gamble with Death, you add **1 Boost die**. |\n| **Potion of Invisibility** | Fine | **(Single-use).** You become invisible until you Cast a Spell, make an Attack Move, deal **ᴅᴍɢ**, or the Scene ends. Anything you wear or carry is invisible with you. |\n| **Potion of Poison** | Lesser · Cursed · Hazard | **(Single-use).** Looks, smells, and tastes like a Potion of Healing or another helpful potion. It is an Oracle trap. When you drink it, roll +BRA: / **Success:** You withstand most of the poison and take only 1 True **ᴅᴍɢ**. / **Success with Threat:** Take 2 True **ᴅᴍɢ** and become poisoned. You add **1 Setback die** to all rolls until you stop being poisoned. / **Failure:** You need to Face Death; the Oracle makes a Move. |\n| **Potion of Speed** | Fine | **(Single-use).** Until the end of the Scene, you move twice as quickly, gain Toughness (+1 All), and add **1 Boost die** to Agility rolls. When the effect ends, mark Exhausted. |\n| **Potion of Water Breathing** | Lesser | **(Single-use).** Until the end of the Scene, you can breathe underwater. |\n| **Restorative Ointment** | Fine | **(1d4+1 Uses).** A 3 inch glass jar of thick, aloe-scented mixture, with 1d4+1 doses. Each Use is one dose. Apply a dose to your skin or swallow it to recover 1 HP, stop being poisoned, and be cured of any disease. |\n| **Sovereign Glue** | Grand | **(1d6+1 Uses).** A viscous, milky-white substance that forms a permanent adhesive bond between any two objects. One Use covers a 1-foot square surface, and it takes 1 minute to set. Once it has set, the bond can only be broken by Universal Solvent or oil of etherealness. |\n| **Spell Scroll (Minor)** | Lesser to Fine | **(Single-use).** Read it to use up its magic and Cast a Spell with Intellect, with an effect of ᴍᴀɢ 0 or 1. A ᴍᴀɢ 0 scroll is Lesser, and a ᴍᴀɢ 1 scroll is Fine. The scroll counts as a magic item you can use, and on a **Success with Threat** it doesn't grant you a unique option. |\n| **Tears of the Saint** | Grand | **(A pair, Single-use).** Cloudy red gemstones the size of a thumbnail, always found in pairs. When you and another #Player each swallow a tear, you can feel each other's strong emotions, especially sadness, loss, fear, or desire. Whenever one of you marks 1 Condition, the other may mark one instead. The effects last until one of you spills the other's blood. |\n| **Universal Solvent** | Lesser | **(Single-use).** Mark the Use and pour the tube's contents onto a surface within reach. The liquid instantly dissolves up to 1 square foot of any adhesive it touches, including Sovereign Glue. |\n\n## Tools & Wonders\n\nThese are reusable. They never run out unless the entry gives Uses.\n\n| **Item** | **Grade** | **Details** |\n| **Alchemy Jug** | Fine | **(Reusable).** A seemingly ordinary 1 gallon ceramic jug. When you speak its magic word, it fills with one of these liquids (your choice): acid, basic poison, beer, fresh water, mayonnaise, oil, saltwater, vinegar, or wine. |\n| **Animated Rope** | Lesser | **(Reusable).** A rope that listens, and sometimes wags one of its ends like a tail. When you command it to perform a simple action within its abilities, it does. Example orders: coil, come here, go slack. |\n| **Bag of Holding** | Fine | **(Reusable).** An ordinary-looking belt pouch that smells faintly of ozone. It can hold a cart's worth of volume and weight, while still weighing and measuring as if it were empty. |\n| **Eversmoking Bottle** | Fine | **(Reusable).** Smoke leaks from the lead-stoppered mouth of this brass bottle, which weighs 1 pound. When you remove the stopper, thick smoke pours out of the bottle and fills everything within Room, heavily obscuring the area. As long as the bottle stays open and within the cloud, the area grows to cover up to Field. The cloud lasts as long as the bottle is open. Closing the bottle needs someone to speak a command word. Once it's closed, the cloud disperses. |\n| **Helm of Comprehending Languages** | Lesser | **(Reusable).** While you wear it, take 1 Condition (Exhausted or Torn) to understand the literal meaning of any spoken language you hear until the end of the Scene. You also understand any written language you see, but you must be touching the surface it's written on. |\n| **Horn of Blasting** | Grand | **(Reusable).** Speak a command word, blow the horn, mark 1 Condition, and roll +PRE. It emits a thunderous blast: / **Success:** Both effects below happen. / **Success with Threat:** Choose 1 effect. / **Failure:** Both happen, but the horn explodes. You take the same **ᴅᴍɢ** as your enemies, it permanently loses all its magic, you; the Oracle makes a Move. / **Thunderous Blast:** #Foes within Room take 1 True **ᴅᴍɢ** and are deafened until the end of the Scene. / **Rallying Call:** #Companions within Room clear a Condition. |\n| **Immovable Rod** | Fine | **(1 Use).** A funny metal rod with a small button on it. Mark its Use and press the button to freeze the rod in place, in midair, standing up or lying down. It can't be moved. Pull it, push it, try as hard as you like, the rod stays. Maybe it can be destroyed, maybe it can't. Press the button again and the rod is free to move once more. The Use is then restored. |\n| **Magic Wand** | Fine | **(1 Use).** Works like a Spell Scroll (Minor), but isn't used up. When you first receive the wand, you learn which Spell it can Cast. When you unleash the magic within it, choose 1: / **Drain the Wand:** Mark its Use. It can't be used again until you next successfully Make Camp. / **Drain Yourself:** Mark 1 Condition. |\n| **Marvelous Pigments** | Wondrous | **(1d4 Uses).** Typically found as 1d4 pots inside a fine wooden box with a brush, weighing 1 pound in total. Each pot is 1 Use. The pigments let you create three-dimensional objects by painting them in two dimensions. When you complete the painting, mark a Use. The object or terrain feature you painted becomes a permanent, nonmagical part of reality. |\n| **Phylactery** | Wondrous · Special | **(Reusable). Special:** This item can only be gained through Shed This Mortal Coil from the Weaver's Necromancer Path. You've bound your soul to a **[[Hidden]]** Warded vessel and escaped the grasp of true death. While your phylactery is intact, you gain these: / After you die, you return from death in a newly reformed body, and rejoin your #Companions the next time they Make Camp. You still lock a Condition from Facing Death. / When you Cast a Spell using both a substance and a verb from the Necromancy School, treat the ᴍᴀɢ as 1 lower when comparing it to your Casting Limit. / If your phylactery is ever destroyed, you can spend 100 Coins for each Necromancer Move you haven't gained (out of 8) to create a new one when you Enjoy Downtime. |\n| **Portable Hole** | Grand | **(Reusable).** A silky black cloth, folded like a handkerchief, that can unfold to 6 feet across. When you spread the whole cloth across a surface, like a wall or floor, it becomes a 10 ft deep extradimensional pit. Fold it up again, and anyone or anything still inside is trapped if they don't escape in time. |\n| **Ring of Warmth** | Lesser | **(Reusable).** While you wear it, you don't mark Conditions or take **ᴅᴍɢ** from extremely cold environments. Everything you wear and carry is also unharmed by low temperatures. |\n| **Sending Stones** | Fine | **(A pair, Reusable).** Two identical marbles with matching symbols carved into them. When you speak into one stone, the other emits your voice. |\n\n## Artifacts\n\nArtifacts are one-of-a-kind magic items built from Moves. They aren't graded and are never picked with Level Up.\n\n✦ Each Artifact has a **track** of 5 boxes and one **Starting Move**. Its other Moves are **Advanced Moves**, and you can't use them until you unlock them.\n✦ When you mark the fifth box of an Artifact's track, clear the track and unlock one of its Advanced Moves that you don't have, unless the entry says otherwise.\n✦ Artifact Moves don't count against your Class or Path Move limits.\n\n### Soulstealer Blade\n\n*An obsidian, rune-engraved weapon rumored to be more than a mere instrument of destruction.*\n\n**Trapped Souls:** ☐ ☐ ☐ ☐ ☐\n\n| **Move** | **What it does** |\n| **Starting Move: Devourer of Souls** | When you take a person's life with Soulstealer, it absorbs their soul. Mark a box in the Trapped Souls track. While you wield it, you can replace your Brawn with the number of Soulstealer Moves you have unlocked (minimum 1, maximum 4). |\n| **Gravity-Defying Menace** | Clear 1 Trapped Soul to have Soulstealer fight on its own or fly to your hand from afar. |\n| **Reality Rifter** | When you use Soulstealer to open a rift in reality, connecting the world you're in with another you know of, treat it as Perform a Ritual with the blade as the font of magical power. After the Oracle tells you the requirements, you may clear Trapped Souls, 1-for-1, to profanely fulfill them. |\n| **The Great Banisher** | When you make an Attack Move with Soulstealer against an #Outsider at half HP or less, on a **Success** you can banish it from the Material world permanently. Mark a box in the Trapped Souls track. It can't manifest again until you die or that box is cleared. |\n\n### Caliburnus, The Sword That Heals\n\n*A legendary sword that can only be wielded by those the weapon deems worthy.*\n\n**Ruin:** ☐ ☐ ☐ ☐ ☐\n\n| **Move** | **What it does** |\n| **Starting Move: Rightful Touch** | When you touch someone you deem worthy with Caliburnus' flat side, mark Ruin so they recover Xd6 HP, where X equals your Presence. Caliburnus is virtually indestructible. While you wield it, you can replace your Presence with the number of Caliburnus Moves you have unlocked (minimum 1, maximum 4). |\n| **A New Dawn** | When you raise Caliburnus towards the sky and cry out for light, the blade lights up with the radiance of thirty torches. Mark Ruin and roll +PRE. On a **Success**, choose 2. On a **Success with Threat**, choose 1. On a **Failure**, the light draws the ire of evil forces; the Oracle makes a Move. / The shining light illuminates a secret, treasure, or opportunity. / You and all your #Companions up to Field clear a Condition. / Each evildoer up to Field takes 1 True **ᴅᴍɢ**. |\n| **Bright Eyes** | Mark Ruin to see through any concealment, deception, or illusion, and to feel the presence of magic all around you. |\n| **Promised Victory** | When you would Face Death, you can mark Ruin equal to your Presence and remain at 1 HP instead. |\n| **Your Ruin** | If you ever reach 5 Ruin and have no further Moves to take, your ruin has finally come. Your character must leave the Material world, and Caliburnus must be returned to its keeper. |\n\n### Circlet of Supreme Mesmerism\n\n*An apparently simple silver circlet with a blue jewel at its center.*\n\n**Stone Heart:** ☐ ☐ ☐ ☐ ☐\n\n| **Move** | **What it does** |\n| **Starting Move: Awakened Mind** | You can read sapient beings' superficial thoughts, and you can focus on someone within Room to delve into their deeper mind. For the purposes of Sense Motive on someone within Room, this focus counts as intimate or prying conversation. You no longer mark Conditions. When instructed to, you can either mark Stone Heart or lock a Condition. |\n| **Master of Puppets** | When you touch someone skin-to-skin and force your mind on them, roll +CUN. On a **Success**, choose 1. On a **Success with Threat**, mark Stone Heart due to the effort. On a **Failure**, and they choose one for you instead. / They answer two of your questions as if you Sensed their Motive. / They follow a simple command until the Scene ends. / They forget a memory. |\n| **Spy the World's Mind Web** | When you expand your mind to sense all of the Material world's minds, roll +CUN. On a **Success**, the Oracle tells you one detail of a Threat. On a **Success with Threat**, also choose 1 below. On a **Failure**, something or someone is blocking you; the Oracle makes a Move. / Somebody unwelcome knows of your spying. / You suffer psychic whiplash. Mark 2 Stone Heart boxes. |\n| **Willbreaker** | When you unleash your mind's power upon someone within Room, roll +CUN. On a **Success**, choose 2. On a **Success with Threat**, choose 1. On a **Failure**, they were somehow ready for you; the Oracle makes a Move. / They can't act until they're harmed or the Scene ends. / They take 2 True **ᴅᴍɢ** from mental overload. / You can use this again this Scene (otherwise you can't). |\n| **Transcendence** | If you would ever mark the fifth box and you have no further Moves to take, you lose your character, as you become a #Nonplayer who has transcended the mortal condition. |\n\n### Indelible Dragon Mark\n\n*A gleaming draconic scale made of an unknown, indestructible metal, forever searching for a new worthy host.*\n\n**Spreading Scales:** ☐ ☐ ☐ ☐ ☐\n\n| **Move** | **What it does** |\n| **Starting Move: Draconic Desires** | After you get the Mark embedded in your body (willingly or unwillingly), you feel its influence. You mark Spreading Scales when any of these is true: you End the Session without having spent or gained Depth; you Reach Your Limit; or you refuse Comfort or Support. You get extra HP equal to the number of Mark Moves you have unlocked (minimum 1, maximum 4). You can clear a marked Spreading Scales to reduce the **ᴅᴍɢ** you take from an attack to its minimum (even if it was the maximum). |\n| **Claws Like Steel** | Reptilian, razor-sharp talons replace your usual hands and feet. When you make an Attack Move with them, you can clear a marked Spreading Scales to deal 1 True **ᴅᴍɢ** (and roll **ᴅᴍɢ** with **1 Boost die** if you attack with both). |\n| **Fire Tongue** | You now know the ancient tongue of dragons. You can clear a marked Spreading Scales to spew flames at a target within Step, dealing 2 True **ᴅᴍɢ**. |\n| **Sinewy Wings** | Additional draconic appendages materialize on your back. You can clear a marked Spreading Scales to fly freely until the end of the Scene. |\n| **Dragon at Last** | If you would ever mark the fifth box and you have no further Moves to take, you lose your character. They become a dragon #Nonplayer under the Oracle's control. |\n\n### Branch of the Green\n\n*An ever-changing, seemingly innocuous tree branch that holds the unbound power of Nature.*\n\n**Sap:** ☐ ☐ ☐ ☐ ☐\n\n| **Move** | **What it does** |\n| **Starting Move: Spring's Saplings** | While holding this youthful wand, you can mark Sap to take a Full Form (as per the Metamorph's Starting Move, **Metamorphosis**) as if you rolled a **Success**. If you are a #Metamorph, you can now transform into a hybrid form between mortal and beast that grants you both the benefits of the chosen adaptation and all your normal capacities. |\n| **Summer's Blooms** | While holding this now-robust staff, you can mark Sap to intervene and miraculously save someone who shouldn't die yet, who is Facing Death within Step of you. They regain 1 HP. |\n| **Autumn's Fruits** | While holding this now-diminished rod, you can mark Sap to Cast a Spell by entreating the natural spirits for aid (as per the Anima Mundi in the Animist Path). Once per session, you can also ignore the questions and treat the result as if you rolled a **Success** with ᴍᴀɢ up to your Cunning. |\n| **Winter's Solace** | While holding this now-withered wand, you can mark Sap to end the life of an unnatural creature that is at half HP or less. When you mark the fifth Sap box, the Branch crumbles to ashes until only a seedling remains. You need to plant the seed so someone else can have access to a new Branch in the future. |\n| **The Cycle** | When you mark the fifth Sap box, clear the track and unlock the next Move in order, from top to bottom, instead of choosing. Clear the previous Move the Branch had. The cycle is eternal. |\n\n### Lazurite Dragon Orb\n\n*An etched crystal globe with blue mist whirling inside.*\n\n**Mastery:** ☐ ☐ ☐ ☐ ☐\n\n| **Move** | **What it does** |\n| **Starting Move: Confront the Dragon** | Once per session, when you confront the blue dragon trapped in the Orb, roll +INT. On a **Success**, mark 3 Mastery over them. On a **Success with Threat**, mark 2. On a **Failure**, mark 1, but the dragon clouds your mind. Lock Angry. As long as you have any Mastery marked, you're [[In Control]]. |\n| **Draconic Might** | As long as you're [[In Control]], you can clear Mastery to improve a Face the Odds or Attack Move by a number of steps equal to the number of boxes cleared (minimum 1, maximum 2). You can also clear Mastery to ignore all **ᴅᴍɢ** from a draconic source. |\n| **Draconic Magic** | As long as you're [[In Control]], you can Cast a Spell with Intellect by changing reality through words of draconic power. Clear Mastery equal to the spell's ᴍᴀɢ (minimum 1, maximum 4). |\n| **Draconic Power** | As long as you're [[In Control]], you can unleash a jumping lightning bolt that deals Xd6 True **ᴅᴍɢ** to each of up to X creatures within Field, where X is the number of Mastery boxes you clear. You can also clear a Mastery box to ignore all **ᴅᴍɢ** from a dragon's breath. |\n| **Draconic Sway** | As long as you're [[In Control]], you can give an undeniable order to a dragon within Field. To do so, clear a number of Mastery boxes equal to the dragon's power (minimum 1, maximum 4). Then it must follow the order. You can also clear a Mastery box to know whether there are any dragons up to 10 miles away. |"
+    "text": "Every entry here is an example, not a limit. The Oracle can change an item's look, history, or material to fit the world, and the same rules can sit on a different object. Artifacts work the same way.\n\n## Magic Item Rules\n\n✦ **Attachments:** Weapon, shield, armor, and ammunition entries are magic properties you apply to a fitting piece of normal gear. The gear keeps its own **ᴅᴍɢ**, tags, and rules unless the entry says otherwise. Putting several Attachments on one object needs the Oracle's approval.\n✦ **Uses:** Mark 1 Use when you activate an item, before its effect resolves. The Use stays marked even if the effect fails, is resisted, or is interrupted. At 0 Uses, the item can't make that effect until the entry restores it. Magic item Uses don't come back when you Enjoy Downtime, unless the entry says so.\n✦ **Single-use:** The item is used up when you use it: drunk, broken, thrown, or spent. A potion leaves your belongings when you drink it. An item with several Uses or doses isn't single-use.\n✦ **Identifying:** At first, you only know what you can see or what the item shows off by itself. To learn more, use it, ask an expert, find its past owners, or Recall Lore or Find an Answer. Once you've clearly discovered a property, the Oracle tells you its rule so you don't have to guess it again.\n✦ **Curses:** A cursed item follows its curse exactly as written. Learning an item is cursed doesn't reveal every part of the curse. A curse should create a danger, a temptation, or a hard trade, but still leave you real choices.\n\n### Grades\n\nMagic items have a **grade** that shows how strong they are. It isn't price, rarity, or looks, and it isn't the same as armor and weapon tiers.\n\n| **Grade** | **What it means** |\n| **Lesser** | Convenient or narrow magic. A good tool in the right situation, but not a solution to everything. |\n| **Fine** | Reliable magic that meaningfully widens what you can do. The strongest grade you can choose with Level Up. |\n| **Grand** | Strong, flexible, or encounter-changing magic. Found or earned, never chosen with Level Up. |\n| **Wondrous** | Extraordinary magic that can transform a major encounter or skip a major obstacle. Found or earned, never chosen with Level Up. |\n\n### Magic Items from Level Up\n\n✦ **Levels 0-4:** You can't pick a Magic Item with Level Up.\n✦ **Level 5+:** You can pick one **Lesser** or **Fine** Magic Item.\n✦ **Single-use bundles:** Instead of one single-use item, take 3 Lesser single-use items, or 2 Fine single-use items. All items in a bundle must be the same grade.\n✦ **Not chosen with Level Up:** Grand and Wondrous items, Artifacts, and anything marked **Special**. Cursed items only if the Oracle and player agree. **Hazard** items are Oracle traps, not rewards.\n\n## Attachments\n\nApply these to a fitting weapon, shield, armor, quiver, or piece of ammunition.\n\n| **Item** | **Grade** | **Details** |\n| **Animated Shield** | Fine | **(Shield, 1 Use).** The shield floats near you and protects you on its own, without you needing to hold or wear it. It's sometimes overzealous in its duty. Mark its Use to ignore all **ᴅᴍɢ** from one attack. |\n| **Armor of Vulnerability** | Fine · Cursed | **(Armor, Reusable).** Choose Physical or Magical. While you wear it, you take only half of the **ᴅᴍɢ** of the chosen type (round down). / **Curse:** You can't take this armor off until its curse is lifted. While you wear it, you take double the **ᴅᴍɢ** of the type you didn't choose. |\n| **Arrow of ___ Slaying** | Grand | **(Ammunition, Single-use).** This arrow is made to slay one kind of creature, chosen when it's made: an angel, demon, devil, dragon, or giant, for example. Against that kind of creature, the arrow has #Piercing, and on a **Triumph** Attack Move it kills the creature immediately. Then the arrow's magic is gone. |\n| **Arrows of the Underworld** | Lesser | **(Ammunition, 3 Uses).** Mark a Use. Until the end of the Scene, your arrows ignore all darkness, blindness, and concealment. These arrows disintegrate if they are ever touched by sunlight. |\n| **Berserker Axe** | Fine · Cursed | **(Axe, Reusable).** While you wield it, deal +1 **ᴅᴍɢ** and increase your max HP by your Brawn (minimum 1). / **Curse:** You can't wield any other weapon or let go of the axe until its curse is lifted. / **Curse:** Whenever you deal **ᴅᴍɢ** with it, you or one of your #Companions (your choice) takes the same amount of **ᴅᴍɢ**. |\n| **Dancing Sword** | Grand | **(Sword, Reusable).** Toss it into the air and it begins to sing, flying around within Room and attacking your foes until the end of the Scene. If it fights alone, it deals 1 **ᴅᴍɢ** and becomes [[Helpless]] if attacked. If you fight alongside it, add 1 to your **ᴅᴍɢ**. |\n| **Efficient Quiver** | Fine | **(Quiver, Reusable).** The quiver connects to an extradimensional space that holds numerous items and never weighs more than 2 pounds. While you wear it, any weapon you wield with #Ammo (Type) loses that tag. |\n| **Mithral Armor** | Fine | **(Armor, Reusable).** Apply it to a medium or heavy metallic armor. The armor gains #Unburdened. A mithral chain shirt or breastplate can be worn under normal clothes. |\n| **Staff of the Adder** | Fine | **(Staff, Reusable).** When you wield and command the staff, it turns into a venomous snake that understands and follows your commands until the end of the Scene, then turns back into a staff. The snake has 3 HP, Toughness (+1 All) from its bark-like skin, and a bite that deals 1 **ᴅᴍɢ**. Any #Player it bites must roll +BRA: / **Success with Threat:** Take 1 extra **ᴅᴍɢ** from the poison. / **Failure:** Take 1 extra **ᴅᴍɢ** from the poison. |\n| **Sword of Life Stealing** | Grand | **(Sword, Reusable).** On a **Triumph** Attack Move with it against a target that isn't a #Construct or #Undead, deal +1 **ᴅᴍɢ** and recover HP equal to the total **ᴅᴍɢ** you dealt. |\n| **Trident of Fish Command** | Fine | **(Trident, 3 Uses).** While you wield it, mark a Use and roll +CUN to telepathically connect with a #Beast native to water: / **Success:** Take total control of the creature's actions until the end of the Scene. / **Success with Threat:** Give the creature a single, simple command that it follows to the best of its ability. / **Failure:** The creature sees you as a menace; the Oracle makes a Move. |\n| **Vicious Weapon** | Fine | **(Weapon, Reusable).** On a **Triumph** Attack Move with it, deal +1 **ᴅᴍɢ**. |\n\n## Potions & Consumables\n\nUnless an entry says otherwise, these are single-use.\n\n| **Item** | **Grade** | **Details** |\n| **Barb of the Black Gate** | Fine | **(Single-use).** A nail or spike, twisted and forever cold, said to have been pried from the Gates of Death themselves. Embed it into a corpse. The barb disappears, and that corpse can never be raised again. No one and nothing but Death himself can reignite the flame of life (or unlife) in the body. |\n| **Bead of Force** | Grand | **(6 Uses).** Beads of force are found together, and each bead is 1 Use. Throw one up to Room. It explodes on impact and is destroyed. Everyone within Step of the explosion is trapped inside a sphere of transparent force that fills the area until the end of the Scene. The sphere can be picked up, and its magic makes it weigh only 1 pound, regardless of the weight of the creatures inside. |\n| **Dust of Disappearance** | Fine | **(Single-use).** Throw the dust into the air. You and each creature and object within Step of you become invisible until the end of the Scene. If someone under the dust's effect makes an Attack Move or Casts a Spell, their invisibility ends. |\n| **Dust of Dryness** | Fine | **(7 Uses).** Each Use is one pinch. Sprinkle a pinch over a cube of water to turn it into a marble-sized pellet that weighs almost nothing. Smash the pellet against a hard surface to release the water. When you expose a creature mostly made of water to a pinch, make an Attack Move using Agility: / **Triumph:** The creature is destroyed. / **Success:** Deal 2 True **ᴅᴍɢ**. / **Success with Threat:** Deal 1 True **ᴅᴍɢ**. |\n| **Dust of Sneezing and Choking** | Lesser · Cursed · Hazard | **(Single-use).** Looks like Dust of Disappearance. It is an Oracle trap. Throw it into the air. You and each creature within Step that needs to breathe can't breathe and sneeze uncontrollably. Roll with Agility for everyone involved: / **Success:** Everyone escapes quickly, each taking only 1 True **ᴅᴍɢ**. / **Success with Threat:** The escape takes longer. Everyone takes 2 True **ᴅᴍɢ**. / **Failure:** Everyone drops to 1 HP and falls unconscious; the Oracle makes a Move. |\n| **Earworm Wax** | Grand | **(3 Uses).** A yellowish candle that never burns out, with a strange, weak light. Its wax is always cool. Drip the wax into someone's ear and mark a Use to ask them a question. They must answer with the whole truth, despite themselves. |\n| **Elemental Gem** | Grand | **(Single-use).** This gem holds a mote of trapped elemental energy. Break it to summon an elemental from its home dimension, which fights for you until the end of the Scene. The gem's magic is then lost. The type of gem decides the elemental: Blue Sapphire is Air, Emerald is Water, Red Corundum is Fire, and Yellow Diamond is Earth. |\n| **Forget-Me-Naught** | Fine | **(Single-use).** A highly secretive and illegal smoky liquid, made by magic rather than harvested. When you or another creature drinks it and focuses on a specific memory, the drinker forgets that memory forever. |\n| **Oil of Slipperiness** | Fine | **(Single-use).** Pick one. Coat a human-sized or smaller creature, along with the gear they wear and carry. Until they next Make Camp, they can't be slowed down, paralyzed, or [[Restrained]]. Or pour the oil on the ground to cover up to Step. Anyone inside the area, or who enters it, falls prone. This lasts until the end of the Scene. |\n| **Philter of Love** | Fine | **(Single-use).** When someone drinks it, the next time they see someone, they become charmed until the end of the Scene. If the drinker is alloromantic, they regard that person as their true love while the effect lasts. |\n| **Potion of ___ Resistance** | Fine | **(Single-use).** Choose a type when it's made: Physical or Magical **ᴅᴍɢ**, or one Affliction ([[Suffering]] (acid), [[Suffering]] (bleeding), [[Suffering]] (burning), [[Suffering]] (freezing), [[Suffering]] (a curse), **[[Afraid]]**, [[Suffering]] (shock), [[Suffering]] (poison), or [[Suffering]] (withering)). Until the end of the Scene, **ᴅᴍɢ** rolls of the chosen type add **1 Setback die** against you, or you can't gain the chosen Affliction. |\n| **Potion of Animal Friendship** | Lesser | **(Single-use).** Drink it to charm one #Beast you can see until the end of the Scene. While charmed, the beast tries to fulfill your commands to the best of its ability. |\n| **Potion of Clairvoyance** | Fine | **(Single-use).** Choose seeing or hearing. Until the end of the Scene, you can see or hear (the one you chose) in a location you're familiar with, or in an obvious location unfamiliar to you. |\n| **Potion of Climbing** | Lesser | **(Single-use).** Until the end of the Scene, you can climb any surface at the same speed you usually walk. |\n| **Potion of Diminution** | Fine | **(Single-use).** Your size is halved in all dimensions, and your weight is reduced to one-eighth until you next Make Camp. You add **1 Boost die** to Sneak Past while this lasts. Everything you wear and carry changes size with you, and returns to normal when you drop it. |\n| **Potion of Enlargement** | Grand | **(Single-use).** Your size doubles in all dimensions, and your weight is multiplied by 8 until you next Make Camp. You deal +1 **ᴅᴍɢ** while this lasts. Everything you wear and carry changes size with you, and returns to normal when you drop it. |\n| **Potion of Flying** | Fine | **(Single-use).** Until the end of the Scene, you can fly and hover at the same speed you usually walk. |\n| **Potion of Gaseous Form** | Grand | **(Single-use).** You and everything you wear and carry turn into an #Incorporeal misty cloud until the end of the Scene. |\n| **Potion of Healing** | Fine | **(Single-use).** Recover half your lost HP (round down) or clear one locked Condition. |\n| **Potion of Heroism** | Fine | **(Single-use).** Add 1 Boost die to your next Move, and your next hit deals +1 **ᴅᴍɢ**. The next time you Face Death, if you choose to Gamble with Death, you add **1 Boost die**. |\n| **Potion of Invisibility** | Fine | **(Single-use).** You become invisible until you Cast a Spell, make an Attack Move, deal **ᴅᴍɢ**, or the Scene ends. Anything you wear or carry is invisible with you. |\n| **Potion of Poison** | Lesser · Cursed · Hazard | **(Single-use).** Looks, smells, and tastes like a Potion of Healing or another helpful potion. It is an Oracle trap. When you drink it, roll +BRA: / **Success:** You withstand most of the poison and take only 1 True **ᴅᴍɢ**. / **Success with Threat:** Take 2 True **ᴅᴍɢ** and become poisoned. You add **1 Setback die** to all rolls until you stop being poisoned. / **Failure:** You need to Face Death; the Oracle makes a Move. |\n| **Potion of Speed** | Fine | **(Single-use).** Until the end of the Scene, you move twice as quickly, gain Toughness (+1 All), and add **1 Boost die** to Agility rolls. When the effect ends, mark Exhausted. |\n| **Potion of Water Breathing** | Lesser | **(Single-use).** Until the end of the Scene, you can breathe underwater. |\n| **Restorative Ointment** | Fine | **(3 Uses).** A 3 inch glass jar of thick, aloe-scented mixture, with 3 doses. Each Use is one dose. Apply a dose to your skin or swallow it to recover 1 HP, stop being poisoned, and be cured of any disease. |\n| **Sovereign Glue** | Grand | **(4 Uses).** A viscous, milky-white substance that forms a permanent adhesive bond between any two objects. One Use covers a 1-foot square surface, and it takes 1 minute to set. Once it has set, the bond can only be broken by Universal Solvent or oil of etherealness. |\n| **Spell Scroll (Minor)** | Lesser to Fine | **(Single-use).** Read it to use up its magic and Cast a Spell with Intellect, with an effect of ᴍᴀɢ 0 or 1. A ᴍᴀɢ 0 scroll is Lesser, and a ᴍᴀɢ 1 scroll is Fine. The scroll counts as a magic item you can use, and on a **Success with Threat** it doesn't grant you a unique option. |\n| **Tears of the Saint** | Grand | **(A pair, Single-use).** Cloudy red gemstones the size of a thumbnail, always found in pairs. When you and another #Player each swallow a tear, you can feel each other's strong emotions, especially sadness, loss, fear, or desire. Whenever one of you marks 1 Condition, the other may mark one instead. The effects last until one of you spills the other's blood. |\n| **Universal Solvent** | Lesser | **(Single-use).** Mark the Use and pour the tube's contents onto a surface within reach. The liquid instantly dissolves up to 1 square foot of any adhesive it touches, including Sovereign Glue. |\n\n## Tools & Wonders\n\nThese are reusable. They never run out unless the entry gives Uses.\n\n| **Item** | **Grade** | **Details** |\n| **Alchemy Jug** | Fine | **(Reusable).** A seemingly ordinary 1 gallon ceramic jug. When you speak its magic word, it fills with one of these liquids (your choice): acid, basic poison, beer, fresh water, mayonnaise, oil, saltwater, vinegar, or wine. |\n| **Animated Rope** | Lesser | **(Reusable).** A rope that listens, and sometimes wags one of its ends like a tail. When you command it to perform a simple action within its abilities, it does. Example orders: coil, come here, go slack. |\n| **Bag of Holding** | Fine | **(Reusable).** An ordinary-looking belt pouch that smells faintly of ozone. It can hold a cart's worth of volume and weight, while still weighing and measuring as if it were empty. |\n| **Eversmoking Bottle** | Fine | **(Reusable).** Smoke leaks from the lead-stoppered mouth of this brass bottle, which weighs 1 pound. When you remove the stopper, thick smoke pours out of the bottle and fills everything within Room, heavily obscuring the area. As long as the bottle stays open and within the cloud, the area grows to cover up to Field. The cloud lasts as long as the bottle is open. Closing the bottle needs someone to speak a command word. Once it's closed, the cloud disperses. |\n| **Helm of Comprehending Languages** | Lesser | **(Reusable).** While you wear it, take 1 Condition (Exhausted or Torn) to understand the literal meaning of any spoken language you hear until the end of the Scene. You also understand any written language you see, but you must be touching the surface it's written on. |\n| **Horn of Blasting** | Grand | **(Reusable).** Speak a command word, blow the horn, mark 1 Condition, and roll +PRE. It emits a thunderous blast: / **Success:** Both effects below happen. / **Success with Threat:** Choose 1 effect. / **Failure:** Both happen, but the horn explodes. You take the same **ᴅᴍɢ** as your enemies, it permanently loses all its magic, you; the Oracle makes a Move. / **Thunderous Blast:** #Foes within Room take 1 True **ᴅᴍɢ** and are deafened until the end of the Scene. / **Rallying Call:** #Companions within Room clear a Condition. |\n| **Immovable Rod** | Fine | **(1 Use).** A funny metal rod with a small button on it. Mark its Use and press the button to freeze the rod in place, in midair, standing up or lying down. It can't be moved. Pull it, push it, try as hard as you like, the rod stays. Maybe it can be destroyed, maybe it can't. Press the button again and the rod is free to move once more. The Use is then restored. |\n| **Magic Wand** | Fine | **(1 Use).** Works like a Spell Scroll (Minor), but isn't used up. When you first receive the wand, you learn which Spell it can Cast. When you unleash the magic within it, choose 1: / **Drain the Wand:** Mark its Use. It can't be used again until you next successfully Make Camp. / **Drain Yourself:** Mark 1 Condition. |\n| **Marvelous Pigments** | Wondrous | **(2 Uses).** Typically found as 2 pots inside a fine wooden box with a brush, weighing 1 pound in total. Each pot is 1 Use. The pigments let you create three-dimensional objects by painting them in two dimensions. When you complete the painting, mark a Use. The object or terrain feature you painted becomes a permanent, nonmagical part of reality. |\n| **Phylactery** | Wondrous · Special | **(Reusable). Special:** This item can only be gained through Shed This Mortal Coil from the Weaver's Necromancer Path. You've bound your soul to a **[[Hidden]]** Warded vessel and escaped the grasp of true death. While your phylactery is intact, you gain these: / After you die, you return from death in a newly reformed body, and rejoin your #Companions the next time they Make Camp. You still lock a Condition from Facing Death. / When you Cast a Spell using both a substance and a verb from the Necromancy School, treat the ᴍᴀɢ as 1 lower when comparing it to your Casting Limit. / If your phylactery is ever destroyed, you can spend 100 Coins for each Necromancer Move you haven't gained (out of 8) to create a new one when you Enjoy Downtime. |\n| **Portable Hole** | Grand | **(Reusable).** A silky black cloth, folded like a handkerchief, that can unfold to 6 feet across. When you spread the whole cloth across a surface, like a wall or floor, it becomes a 10 ft deep extradimensional pit. Fold it up again, and anyone or anything still inside is trapped if they don't escape in time. |\n| **Ring of Warmth** | Lesser | **(Reusable).** While you wear it, you don't mark Conditions or take **ᴅᴍɢ** from extremely cold environments. Everything you wear and carry is also unharmed by low temperatures. |\n| **Sending Stones** | Fine | **(A pair, Reusable).** Two identical marbles with matching symbols carved into them. When you speak into one stone, the other emits your voice. |\n\n## Artifacts\n\nArtifacts are one-of-a-kind magic items built from Moves. They aren't graded and are never picked with Level Up.\n\n✦ Each Artifact has a **track** of 5 boxes and one **Starting Move**. Its other Moves are **Advanced Moves**, and you can't use them until you unlock them.\n✦ When you mark the fifth box of an Artifact's track, clear the track and unlock one of its Advanced Moves that you don't have, unless the entry says otherwise.\n✦ Artifact Moves don't count against your Class or Path Move limits.\n\n### Soulstealer Blade\n\n*An obsidian, rune-engraved weapon rumored to be more than a mere instrument of destruction.*\n\n**Trapped Souls:** ☐ ☐ ☐ ☐ ☐\n\n| **Move** | **What it does** |\n| **Starting Move: Devourer of Souls** | When you take a person's life with Soulstealer, it absorbs their soul. Mark a box in the Trapped Souls track. While you wield it, you can replace your Brawn with the number of Soulstealer Moves you have unlocked (minimum 1, maximum 4). |\n| **Gravity-Defying Menace** | Clear 1 Trapped Soul to have Soulstealer fight on its own or fly to your hand from afar. |\n| **Reality Rifter** | When you use Soulstealer to open a rift in reality, connecting the world you're in with another you know of, treat it as Perform a Ritual with the blade as the font of magical power. After the Oracle tells you the requirements, you may clear Trapped Souls, 1-for-1, to profanely fulfill them. |\n| **The Great Banisher** | When you make an Attack Move with Soulstealer against an #Outsider at half HP or less, on a **Success** you can banish it from the Material world permanently. Mark a box in the Trapped Souls track. It can't manifest again until you die or that box is cleared. |\n\n### Caliburnus, The Sword That Heals\n\n*A legendary sword that can only be wielded by those the weapon deems worthy.*\n\n**Ruin:** ☐ ☐ ☐ ☐ ☐\n\n| **Move** | **What it does** |\n| **Starting Move: Rightful Touch** | When you touch someone you deem worthy with Caliburnus' flat side, mark Ruin so they recover Xd6 HP, where X equals your Presence. Caliburnus is virtually indestructible. While you wield it, you can replace your Presence with the number of Caliburnus Moves you have unlocked (minimum 1, maximum 4). |\n| **A New Dawn** | When you raise Caliburnus towards the sky and cry out for light, the blade lights up with the radiance of thirty torches. Mark Ruin and roll +PRE. On a **Success**, choose 2. On a **Success with Threat**, choose 1. On a **Failure**, the light draws the ire of evil forces; the Oracle makes a Move. / The shining light illuminates a secret, treasure, or opportunity. / You and all your #Companions up to Field clear a Condition. / Each evildoer up to Field takes 1 True **ᴅᴍɢ**. |\n| **Bright Eyes** | Mark Ruin to see through any concealment, deception, or illusion, and to feel the presence of magic all around you. |\n| **Promised Victory** | When you would Face Death, you can mark Ruin equal to your Presence and remain at 1 HP instead. |\n| **Your Ruin** | If you ever reach 5 Ruin and have no further Moves to take, your ruin has finally come. Your character must leave the Material world, and Caliburnus must be returned to its keeper. |\n\n### Circlet of Supreme Mesmerism\n\n*An apparently simple silver circlet with a blue jewel at its center.*\n\n**Stone Heart:** ☐ ☐ ☐ ☐ ☐\n\n| **Move** | **What it does** |\n| **Starting Move: Awakened Mind** | You can read sapient beings' superficial thoughts, and you can focus on someone within Room to delve into their deeper mind. For the purposes of Sense Motive on someone within Room, this focus counts as intimate or prying conversation. You no longer mark Conditions. When instructed to, you can either mark Stone Heart or lock a Condition. |\n| **Master of Puppets** | When you touch someone skin-to-skin and force your mind on them, roll +CUN. On a **Success**, choose 1. On a **Success with Threat**, mark Stone Heart due to the effort. On a **Failure**, and they choose one for you instead. / They answer two of your questions as if you Sensed their Motive. / They follow a simple command until the Scene ends. / They forget a memory. |\n| **Spy the World's Mind Web** | When you expand your mind to sense all of the Material world's minds, roll +CUN. On a **Success**, the Oracle tells you one detail of a Threat. On a **Success with Threat**, also choose 1 below. On a **Failure**, something or someone is blocking you; the Oracle makes a Move. / Somebody unwelcome knows of your spying. / You suffer psychic whiplash. Mark 2 Stone Heart boxes. |\n| **Willbreaker** | When you unleash your mind's power upon someone within Room, roll +CUN. On a **Success**, choose 2. On a **Success with Threat**, choose 1. On a **Failure**, they were somehow ready for you; the Oracle makes a Move. / They can't act until they're harmed or the Scene ends. / They take 2 True **ᴅᴍɢ** from mental overload. / You can use this again this Scene (otherwise you can't). |\n| **Transcendence** | If you would ever mark the fifth box and you have no further Moves to take, you lose your character, as you become a #Nonplayer who has transcended the mortal condition. |\n\n### Indelible Dragon Mark\n\n*A gleaming draconic scale made of an unknown, indestructible metal, forever searching for a new worthy host.*\n\n**Spreading Scales:** ☐ ☐ ☐ ☐ ☐\n\n| **Move** | **What it does** |\n| **Starting Move: Draconic Desires** | After you get the Mark embedded in your body (willingly or unwillingly), you feel its influence. You mark Spreading Scales when any of these is true: you End the Session without having spent or gained Depth; you Reach Your Limit; or you refuse Comfort or Support. You get extra HP equal to the number of Mark Moves you have unlocked (minimum 1, maximum 4). You can clear a marked Spreading Scales to reduce the **ᴅᴍɢ** you take from an attack to its minimum (even if it was the maximum). |\n| **Claws Like Steel** | Reptilian, razor-sharp talons replace your usual hands and feet. When you make an Attack Move with them, you can clear a marked Spreading Scales to deal 1 True **ᴅᴍɢ** (and roll **ᴅᴍɢ** with **1 Boost die** if you attack with both). |\n| **Fire Tongue** | You now know the ancient tongue of dragons. You can clear a marked Spreading Scales to spew flames at a target within Step, dealing 2 True **ᴅᴍɢ**. |\n| **Sinewy Wings** | Additional draconic appendages materialize on your back. You can clear a marked Spreading Scales to fly freely until the end of the Scene. |\n| **Dragon at Last** | If you would ever mark the fifth box and you have no further Moves to take, you lose your character. They become a dragon #Nonplayer under the Oracle's control. |\n\n### Branch of the Green\n\n*An ever-changing, seemingly innocuous tree branch that holds the unbound power of Nature.*\n\n**Sap:** ☐ ☐ ☐ ☐ ☐\n\n| **Move** | **What it does** |\n| **Starting Move: Spring's Saplings** | While holding this youthful wand, you can mark Sap to take a Full Form (as per the Metamorph's Starting Move, **Metamorphosis**) as if you rolled a **Success**. If you are a #Metamorph, you can now transform into a hybrid form between mortal and beast that grants you both the benefits of the chosen adaptation and all your normal capacities. |\n| **Summer's Blooms** | While holding this now-robust staff, you can mark Sap to intervene and miraculously save someone who shouldn't die yet, who is Facing Death within Step of you. They regain 1 HP. |\n| **Autumn's Fruits** | While holding this now-diminished rod, you can mark Sap to Cast a Spell by entreating the natural spirits for aid (as per the Anima Mundi in the Animist Path). Once per session, you can also ignore the questions and treat the result as if you rolled a **Success** with ᴍᴀɢ up to your Cunning. |\n| **Winter's Solace** | While holding this now-withered wand, you can mark Sap to end the life of an unnatural creature that is at half HP or less. When you mark the fifth Sap box, the Branch crumbles to ashes until only a seedling remains. You need to plant the seed so someone else can have access to a new Branch in the future. |\n| **The Cycle** | When you mark the fifth Sap box, clear the track and unlock the next Move in order, from top to bottom, instead of choosing. Clear the previous Move the Branch had. The cycle is eternal. |\n\n### Lazurite Dragon Orb\n\n*An etched crystal globe with blue mist whirling inside.*\n\n**Mastery:** ☐ ☐ ☐ ☐ ☐\n\n| **Move** | **What it does** |\n| **Starting Move: Confront the Dragon** | Once per session, when you confront the blue dragon trapped in the Orb, roll +INT. On a **Success**, mark 3 Mastery over them. On a **Success with Threat**, mark 2. On a **Failure**, mark 1, but the dragon clouds your mind. Lock Angry. As long as you have any Mastery marked, you're [[In Control]]. |\n| **Draconic Might** | As long as you're [[In Control]], you can clear Mastery to improve a Face the Odds or Attack Move by a number of steps equal to the number of boxes cleared (minimum 1, maximum 2). You can also clear Mastery to ignore all **ᴅᴍɢ** from a draconic source. |\n| **Draconic Magic** | As long as you're [[In Control]], you can Cast a Spell with Intellect by changing reality through words of draconic power. Clear Mastery equal to the spell's ᴍᴀɢ (minimum 1, maximum 4). |\n| **Draconic Power** | As long as you're [[In Control]], you can unleash a jumping lightning bolt that deals Xd6 True **ᴅᴍɢ** to each of up to X creatures within Field, where X is the number of Mastery boxes you clear. You can also clear a Mastery box to ignore all **ᴅᴍɢ** from a dragon's breath. |\n| **Draconic Sway** | As long as you're [[In Control]], you can give an undeniable order to a dragon within Field. To do so, clear a number of Mastery boxes equal to the dragon's power (minimum 1, maximum 4). Then it must follow the order. You can also clear a Mastery box to know whether there are any dragons up to 10 miles away. |"
    },
    {
     "title": "Menace",
@@ -18738,7 +18738,7 @@ window.BH_RULES = {
    },
    {
     "title": "Magnitude (ᴍᴀɢ)",
-    "text": "**Magnitude (ᴍᴀɢ)** measures a spell's overall power. The Oracle has the final say on a spell's ᴍᴀɢ, based on the effect's severity, target, range, duration, area, and similar factors. The guidelines below should help.\n\n### Your Casting Limit\n\n✦ If Cast a Spell is your class's core Move, your Casting Limit equals your Key Stat.\n✦ If a Path or other feature is what first grants Cast a Spell, your Casting Limit equals your Key Stat −1.\n✦ Gaining another way to Cast a Spell never lowers your existing Casting Limit.\n✦ Moves may raise or lower your Casting Limit. The Oracle may also raise it by 1 when the fiction earns a real magical breakthrough, such as ancient study, a deepened pact, divine revelation, or an awakened Bloodline. This is never automatic.\n✦ Your Casting Limit can never exceed 5.\n\nYou can't Cast a Spell above your Casting Limit. An ability can't raise a Spell's actual ᴍᴀɢ above your Casting Limit unless it says so. Effects that only treat a Spell as a higher ᴍᴀɢ don't change your Casting Limit, but can never count as above ᴍᴀɢ 5. This limit applies to Cast a Spell, not to Rituals or other non-spell effects that use Magnitude.\n\n**Spell ᴅᴍɢ:** Weapon **ᴅᴍɢ** doesn't apply to spells you cast unless a spell, class feature, or the Oracle says otherwise. Use the **ᴅᴍɢ** listed or set for the spell instead.\n\n| **ᴍᴀɢ** | **5e level** | **What it means** | **Examples** |\n| **ᴍᴀɢ 0** | 0 | Minor magic (cantrips, orisons, rote spells) that even beginners can do. Could be done without magic at all. | Shoot a magical dart (1 **ᴅᴍɢ**); heal scratches and bruises (1 HP restored); speak across a room; summon a tiny sprite; read someone's current emotions; charm someone distracted or exhausted; induce a light, fitful sleep; slow a fall; turn someone invisible for a few seconds; repair ordinary wear and tear. |\n| **ᴍᴀɢ 1** | 1 and 2 | Basic magic that ordinary practitioners do often. Doing the same without magic takes real effort or coordination. | Shoot an acid arrow (1 **ᴅᴍɢ**); heal deep cuts (1 HP restored); speak across a town; summon a sly imp; read someone's surface thoughts; charm an ordinary person; induce a deep but ordinary slumber; float up to Room; turn someone invisible for a few minutes; create a mundane item from raw materials. |\n| **ᴍᴀɢ 2** | 3 and 4 | Skilled magic that strains most practitioners; only experts do it reliably. Without magic it would take extreme effort, tools, time, or training. | Shoot an explosive fireball (1 **ᴅᴍɢ**); heal broken bones (1 HP restored); speak with a ghost or spirit; summon an elemental servant; read someone's secret desire; charm a guarded or hostile mind; induce sleep that lasts until the next day; fly for a few minutes; turn someone invisible for an hour; conjure a mundane item out of thin air. |\n| **ᴍᴀɢ 3** | 5 and 6 | Advanced magic that only masters can cast. Nearly impossible without magic. | Call down a crushing bolt of force (2 **ᴅᴍɢ**); restore someone on the verge of death (2 HP restored); speak across a country; summon a demonic guardian; control a weakened mind; induce a week-long slumber; fly for a few hours; turn someone invisible for the rest of the day; transform a creature into another similar one. |\n| **ᴍᴀɢ 4** | 7 and 8 | Master magic that takes a lifetime to reach. | Emit a cloud of gas that poisons all who breathe it (2 **ᴅᴍɢ**); mend a body that has been shattered (2 HP restored); communicate with another realm of existence; summon a fiendish lord; control a guarded mind; induce a year-long slumber; fly for a day; create a door to another dimension; lift a boulder or small house with your mind; teleport a few kilometers. |\n| **ᴍᴀɢ 5** | 9 | Mythical magic that only the best of the best can cast; most people need to Perform a Ritual instead. Often only heard of in stories and legends. | Utter a forbidden word of power that kills instantly or deals 2 **ᴅᴍɢ**; resurrect someone from the dead; communicate through time and space; summon a monstrous behemoth; control an alien mind; induce an eternal slumber; fly forever; create a magic item or Artifact; teleport yourself and your #Companions anywhere in the world. |"
+    "text": "**Magnitude (ᴍᴀɢ)** measures a spell's overall power. The Oracle has the final say on a spell's ᴍᴀɢ, based on the effect's severity, target, range, duration, area, and similar factors. The guidelines below should help.\n\n### Your Casting Limit\n\n✦ **Fullcaster** (a class whose core Move casts): 2.\n✦ **Pathcaster** (a Path, Talent or other feature first let you cast): 1.\n✦ **Bonus:** only something you earn in play raises it: an Advancement, a Feat, an item, or a reward the Oracle gives.\n✦ Gaining another way to Cast a Spell never lowers your Casting Limit.\n✦ Your Casting Limit can never go above 5.\n\nA Spell above your Casting Limit is beyond you: settle for a lesser effect or *Perform a Ritual*. An ability can't raise a Spell's actual ᴍᴀɢ above your Casting Limit unless it says so. Effects that only treat a Spell as a higher ᴍᴀɢ don't change your Casting Limit, but can never count as above ᴍᴀɢ 5. This limit applies to Cast a Spell, not to Rituals or other non-spell effects that use Magnitude.\n\n**Spell ᴅᴍɢ:** Weapon **ᴅᴍɢ** doesn't apply to spells you cast unless a spell, class feature, or the Oracle says otherwise. Use the **ᴅᴍɢ** listed or set for the spell instead.\n\n| **ᴍᴀɢ** | **5e level** | **What it means** | **Examples** |\n| **ᴍᴀɢ 0** | 0 | Minor magic (cantrips, orisons, rote spells) that even beginners can do. Could be done without magic at all. | Shoot a magical dart (1 **ᴅᴍɢ**); heal scratches and bruises (1 HP restored); speak across a room; summon a tiny sprite; read someone's current emotions; charm someone distracted or exhausted; induce a light, fitful sleep; slow a fall; turn someone invisible for a few seconds; repair ordinary wear and tear. |\n| **ᴍᴀɢ 1** | 1 and 2 | Basic magic that ordinary practitioners do often. Doing the same without magic takes real effort or coordination. | Shoot an acid arrow (2 **ᴅᴍɢ**); heal deep cuts (2 HP restored); speak across a town; summon a sly imp; read someone's surface thoughts; charm an ordinary person; induce a deep but ordinary slumber; float up to Room; turn someone invisible for a few minutes; create a mundane item from raw materials. |\n| **ᴍᴀɢ 2** | 3 and 4 | Skilled magic that strains most practitioners; only experts do it reliably. Without magic it would take extreme effort, tools, time, or training. | Shoot an explosive fireball (3 **ᴅᴍɢ**); heal broken bones (3 HP restored); speak with a ghost or spirit; summon an elemental servant; read someone's secret desire; charm a guarded or hostile mind; induce sleep that lasts until the next day; fly for a few minutes; turn someone invisible for an hour; conjure a mundane item out of thin air. |\n| **ᴍᴀɢ 3** | 5 and 6 | Advanced magic that only masters can cast. Nearly impossible without magic. | Call down a crushing bolt of force (4 **ᴅᴍɢ**); restore someone on the verge of death (4 HP restored); speak across a country; summon a demonic guardian; control a weakened mind; induce a week-long slumber; fly for a few hours; turn someone invisible for the rest of the day; transform a creature into another similar one. |\n| **ᴍᴀɢ 4** | 7 and 8 | Master magic that takes a lifetime to reach. | Emit a cloud of gas that poisons all who breathe it (5 **ᴅᴍɢ**); mend a body that has been shattered (5 HP restored); communicate with another realm of existence; summon a fiendish lord; control a guarded mind; induce a year-long slumber; fly for a day; create a door to another dimension; lift a boulder or small house with your mind; teleport a few kilometers. |\n| **ᴍᴀɢ 5** | 9 | Mythical magic that only the best of the best can cast; most people need to Perform a Ritual instead. Often only heard of in stories and legends. | Utter a forbidden word of power that kills instantly or deals 7 **ᴅᴍɢ**; resurrect someone from the dead; communicate through time and space; summon a monstrous behemoth; control an alien mind; induce an eternal slumber; fly forever; create a magic item or Artifact; teleport yourself and your #Companions anywhere in the world. |"
    },
    {
     "title": "#Nonplayers",
@@ -19108,7 +19108,7 @@ window.BH_RULES = {
     "cards": [
      {
       "name": "Magnitude (MAG)",
-      "body": "Magnitude (ᴍᴀɢ) is a spell's overall power. The Oracle has the final say on a spell's ᴍᴀɢ, based on the effect's severity, target, range, duration, area, and similar factors. Use these as a guide:\n\n**ᴍᴀɢ 0 —** Minor magic (cantrips, orisons, rote spells) that even beginners can do. It's the equivalent of 5e's Spell Level 0, and you could do much of it without magic at all. **Examples:** shoot a magical dart (1d4 ᴅᴍɢ); heal scratches and bruises (1d4 HP restored); speak across a room; summon a tiny sprite; read someone's current emotions; charm someone distracted or exhausted; induce a light, fitful sleep; slow a fall; turn someone invisible for a few seconds; repair ordinary wear and tear.\n\n**ᴍᴀɢ 1 —** Basic magic that ordinary practitioners do often, equal to 5e's Spell Levels 1 and 2. Doing the same without magic takes real effort or coordination. **Examples:** shoot an acid arrow (1d6 ᴅᴍɢ); heal deep cuts (1d6 HP restored); speak across a town; summon a sly imp; read someone's surface thoughts; charm an ordinary person; induce a deep but ordinary slumber; float up to Room; turn someone invisible for a few minutes; create a mundane item from raw materials.\n\n**ᴍᴀɢ 2 —** Skilled magic that strains most practitioners; only experts do it reliably. It's equal to 5e's Spell Levels 3 and 4, and doing it without magic would take extreme effort, tools, time, or training. **Examples:** shoot an explosive fireball (1d8 ᴅᴍɢ); heal broken bones (1d8 HP restored); speak with a ghost or spirit; summon an elemental servant; read someone's secret desire; charm a guarded or hostile mind; induce sleep that lasts until the next day; fly for a few minutes; turn someone invisible for an hour; conjure a mundane item out of thin air.\n\n**ᴍᴀɢ 3 —** Advanced magic that only masters can cast. It's equal to 5e's Spell Levels 5 and 6, and it would be nearly impossible without magic. **Examples:** call down a crushing bolt of force (1d10 ᴅᴍɢ); restore someone on the verge of death (1d10 HP restored); speak across a country; summon a demonic guardian; control a weakened mind; induce a week-long slumber; fly for a few hours; turn someone invisible for the rest of the day; transform a creature into another similar one.\n\n**ᴍᴀɢ 4 —** Master magic that takes a lifetime to reach. It's equal to 5e's Spell Levels 7 and 8. **Examples:** emit a cloud of gas that poisons all who breathe it (1d12 ᴅᴍɢ); mend a body that has been shattered (1d12 HP restored); communicate with another realm of existence; summon a fiendish lord; control a guarded mind; induce a year-long slumber; fly for a day; create a door to another dimension; lift a boulder or small house with your mind; teleport a few kilometers.\n\n**ᴍᴀɢ 5 —** Mythical magic that only the best of the best can cast; most people need to *Perform a Ritual* instead. It's equal to 5e's Spell Level 9, and these feats are often only heard about in stories and legends. **Examples:** utter a forbidden word of power that kills instantly or deals 1d12+1d6 ᴅᴍɢ; resurrect a #Being from the dead; communicate through time and space; summon a monstrous behemoth; control an alien mind; induce an eternal slumber; fly forever; create a magic item or Artifact; teleport yourself and your #Companions anywhere in the world.\n\n*When your magic is big, what does the world do in answer? Does the air change, do animals go quiet, does someone far away feel it?*"
+      "body": "**Your Casting Limit:**\n\n- **Fullcaster** (a class whose core Move casts): 2.\n- **Pathcaster** (a Path, Talent or other feature first let you cast): 1.\n- **Bonus:** only something you earn in play raises it: an Advancement, a Feat, an item, or a reward the Oracle gives. Track it as the Casting Limit bonus on your sheet.\n\nMagnitude (ᴍᴀɢ) is a spell's overall power. The Oracle has the final say on a spell's ᴍᴀɢ, based on the effect's severity, target, range, duration, area, and similar factors. Use these as a guide:\n\n**ᴍᴀɢ 0 —** Minor magic (cantrips, orisons, rote spells) that even beginners can do. It's the equivalent of 5e's Spell Level 0, and you could do much of it without magic at all. **Examples:** shoot a magical dart (1 ᴅᴍɢ); heal scratches and bruises (1 HP restored); speak across a room; summon a tiny sprite; read someone's current emotions; charm someone distracted or exhausted; induce a light, fitful sleep; slow a fall; turn someone invisible for a few seconds; repair ordinary wear and tear.\n\n**ᴍᴀɢ 1 —** Basic magic that ordinary practitioners do often, equal to 5e's Spell Levels 1 and 2. Doing the same without magic takes real effort or coordination. **Examples:** shoot an acid arrow (2 ᴅᴍɢ); heal deep cuts (2 HP restored); speak across a town; summon a sly imp; read someone's surface thoughts; charm an ordinary person; induce a deep but ordinary slumber; float up to Room; turn someone invisible for a few minutes; create a mundane item from raw materials.\n\n**ᴍᴀɢ 2 —** Skilled magic that strains most practitioners; only experts do it reliably. It's equal to 5e's Spell Levels 3 and 4, and doing it without magic would take extreme effort, tools, time, or training. **Examples:** shoot an explosive fireball (3 ᴅᴍɢ); heal broken bones (3 HP restored); speak with a ghost or spirit; summon an elemental servant; read someone's secret desire; charm a guarded or hostile mind; induce sleep that lasts until the next day; fly for a few minutes; turn someone invisible for an hour; conjure a mundane item out of thin air.\n\n**ᴍᴀɢ 3 —** Advanced magic that only masters can cast. It's equal to 5e's Spell Levels 5 and 6, and it would be nearly impossible without magic. **Examples:** call down a crushing bolt of force (4 ᴅᴍɢ); restore someone on the verge of death (4 HP restored); speak across a country; summon a demonic guardian; control a weakened mind; induce a week-long slumber; fly for a few hours; turn someone invisible for the rest of the day; transform a creature into another similar one.\n\n**ᴍᴀɢ 4 —** Master magic that takes a lifetime to reach. It's equal to 5e's Spell Levels 7 and 8. **Examples:** emit a cloud of gas that poisons all who breathe it (5 ᴅᴍɢ); mend a body that has been shattered (5 HP restored); communicate with another realm of existence; summon a fiendish lord; control a guarded mind; induce a year-long slumber; fly for a day; create a door to another dimension; lift a boulder or small house with your mind; teleport a few kilometers.\n\n**ᴍᴀɢ 5 —** Mythical magic that only the best of the best can cast; most people need to *Perform a Ritual* instead. It's equal to 5e's Spell Level 9, and these feats are often only heard about in stories and legends. **Examples:** utter a forbidden word of power that kills instantly or deals 7 ᴅᴍɢ; resurrect a #Being from the dead; communicate through time and space; summon a monstrous behemoth; control an alien mind; induce an eternal slumber; fly forever; create a magic item or Artifact; teleport yourself and your #Companions anywhere in the world.\n\n*When your magic is big, what does the world do in answer? Does the air change, do animals go quiet, does someone far away feel it?*"
      },
      {
       "name": "Rolls & Results",
@@ -19140,7 +19140,7 @@ window.BH_RULES = {
      },
      {
       "name": "Resilience & Vulnerability",
-      "body": "✦ **Resilience:** you take no ᴅᴍɢ or effect from that source, and none of its Affliction (Resilient to fire means no [[Burn]]). If something lowers your Ward, like [[Hex]], you lose it for that time and have Ward +3 against that Affliction instead.\n✦ **Vulnerability:** you take **+1d6 ᴅᴍɢ** from that source and 1 extra stack of its Affliction. It's rare, and different from being [[Vulnerable]]."
+      "body": "✦ **Resilience:** you take no ᴅᴍɢ or effect from that source, and none of its Affliction (Resilient to fire means no [[Burn]]). If something lowers your Ward, like [[Hex]], you lose it for that time and have Ward +3 against that Affliction instead.\n✦ **Vulnerability:** you take **+1 ᴅᴍɢ** from that source and 1 extra stack of its Affliction. It's rare, and different from being [[Vulnerable]]."
      },
      {
       "name": "Afflictions, Wards & Resists",
@@ -23778,7 +23778,7 @@ window.BH_RULES = {
      "group": "reference",
      "name": "Magnitude (ᴍᴀɢ)",
      "roll": "Reference",
-     "md": "**Your Casting Limit:**\n\n- **Fullcaster** (a class whose core Move casts): 2.\n- **Pathcaster** (a Path, Talent or other feature first let you cast): 1.\n- **Bonus:** only something you earn in play raises it: an Advancement, a Feat, an item, or a reward the Oracle gives. Track it as the Casting Limit bonus on your sheet.\n\nMagnitude (ᴍᴀɢ) is a spell's overall power. The Oracle has the final say on a spell's ᴍᴀɢ, based on the effect's severity, target, range, duration, area, and similar factors. Use these as a guide:\n\n**ᴍᴀɢ 0 —** Minor magic (cantrips, orisons, rote spells) that even beginners can do. It's the equivalent of 5e's Spell Level 0, and you could do much of it without magic at all. **Examples:** shoot a magical dart (1d4 ᴅᴍɢ); heal scratches and bruises (1d4 HP restored); speak across a room; summon a tiny sprite; read someone's current emotions; charm someone distracted or exhausted; induce a light, fitful sleep; slow a fall; turn someone invisible for a few seconds; repair ordinary wear and tear.\n\n**ᴍᴀɢ 1 —** Basic magic that ordinary practitioners do often, equal to 5e's Spell Levels 1 and 2. Doing the same without magic takes real effort or coordination. **Examples:** shoot an acid arrow (1d6 ᴅᴍɢ); heal deep cuts (1d6 HP restored); speak across a town; summon a sly imp; read someone's surface thoughts; charm an ordinary person; induce a deep but ordinary slumber; float up to Room; turn someone invisible for a few minutes; create a mundane item from raw materials.\n\n**ᴍᴀɢ 2 —** Skilled magic that strains most practitioners; only experts do it reliably. It's equal to 5e's Spell Levels 3 and 4, and doing it without magic would take extreme effort, tools, time, or training. **Examples:** shoot an explosive fireball (1d8 ᴅᴍɢ); heal broken bones (1d8 HP restored); speak with a ghost or spirit; summon an elemental servant; read someone's secret desire; charm a guarded or hostile mind; induce sleep that lasts until the next day; fly for a few minutes; turn someone invisible for an hour; conjure a mundane item out of thin air.\n\n**ᴍᴀɢ 3 —** Advanced magic that only masters can cast. It's equal to 5e's Spell Levels 5 and 6, and it would be nearly impossible without magic. **Examples:** call down a crushing bolt of force (1d10 ᴅᴍɢ); restore someone on the verge of death (1d10 HP restored); speak across a country; summon a demonic guardian; control a weakened mind; induce a week-long slumber; fly for a few hours; turn someone invisible for the rest of the day; transform a creature into another similar one.\n\n**ᴍᴀɢ 4 —** Master magic that takes a lifetime to reach. It's equal to 5e's Spell Levels 7 and 8. **Examples:** emit a cloud of gas that poisons all who breathe it (1d12 ᴅᴍɢ); mend a body that has been shattered (1d12 HP restored); communicate with another realm of existence; summon a fiendish lord; control a guarded mind; induce a year-long slumber; fly for a day; create a door to another dimension; lift a boulder or small house with your mind; teleport a few kilometers.\n\n**ᴍᴀɢ 5 —** Mythical magic that only the best of the best can cast; most people need to *Perform a Ritual* instead. It's equal to 5e's Spell Level 9, and these feats are often only heard about in stories and legends. **Examples:** utter a forbidden word of power that kills instantly or deals 1d12+1d6 ᴅᴍɢ; resurrect a #Being from the dead; communicate through time and space; summon a monstrous behemoth; control an alien mind; induce an eternal slumber; fly forever; create a magic item or Artifact; teleport yourself and your #Companions anywhere in the world.\n\n*When your magic is big, what does the world do in answer? Does the air change, do animals go quiet, does someone far away feel it?*\n\n*The ᴅᴍɢ and HP dice in these examples are rolled as written (UNFINISHED).*",
+     "md": "**Your Casting Limit:**\n\n- **Fullcaster** (a class whose core Move casts): 2.\n- **Pathcaster** (a Path, Talent or other feature first let you cast): 1.\n- **Bonus:** only something you earn in play raises it: an Advancement, a Feat, an item, or a reward the Oracle gives. Track it as the Casting Limit bonus on your sheet.\n\nMagnitude (ᴍᴀɢ) is a spell's overall power. The Oracle has the final say on a spell's ᴍᴀɢ, based on the effect's severity, target, range, duration, area, and similar factors. Use these as a guide:\n\n**ᴍᴀɢ 0 —** Minor magic (cantrips, orisons, rote spells) that even beginners can do. It's the equivalent of 5e's Spell Level 0, and you could do much of it without magic at all. **Examples:** shoot a magical dart (1 ᴅᴍɢ); heal scratches and bruises (1 HP restored); speak across a room; summon a tiny sprite; read someone's current emotions; charm someone distracted or exhausted; induce a light, fitful sleep; slow a fall; turn someone invisible for a few seconds; repair ordinary wear and tear.\n\n**ᴍᴀɢ 1 —** Basic magic that ordinary practitioners do often, equal to 5e's Spell Levels 1 and 2. Doing the same without magic takes real effort or coordination. **Examples:** shoot an acid arrow (2 ᴅᴍɢ); heal deep cuts (2 HP restored); speak across a town; summon a sly imp; read someone's surface thoughts; charm an ordinary person; induce a deep but ordinary slumber; float up to Room; turn someone invisible for a few minutes; create a mundane item from raw materials.\n\n**ᴍᴀɢ 2 —** Skilled magic that strains most practitioners; only experts do it reliably. It's equal to 5e's Spell Levels 3 and 4, and doing it without magic would take extreme effort, tools, time, or training. **Examples:** shoot an explosive fireball (3 ᴅᴍɢ); heal broken bones (3 HP restored); speak with a ghost or spirit; summon an elemental servant; read someone's secret desire; charm a guarded or hostile mind; induce sleep that lasts until the next day; fly for a few minutes; turn someone invisible for an hour; conjure a mundane item out of thin air.\n\n**ᴍᴀɢ 3 —** Advanced magic that only masters can cast. It's equal to 5e's Spell Levels 5 and 6, and it would be nearly impossible without magic. **Examples:** call down a crushing bolt of force (4 ᴅᴍɢ); restore someone on the verge of death (4 HP restored); speak across a country; summon a demonic guardian; control a weakened mind; induce a week-long slumber; fly for a few hours; turn someone invisible for the rest of the day; transform a creature into another similar one.\n\n**ᴍᴀɢ 4 —** Master magic that takes a lifetime to reach. It's equal to 5e's Spell Levels 7 and 8. **Examples:** emit a cloud of gas that poisons all who breathe it (5 ᴅᴍɢ); mend a body that has been shattered (5 HP restored); communicate with another realm of existence; summon a fiendish lord; control a guarded mind; induce a year-long slumber; fly for a day; create a door to another dimension; lift a boulder or small house with your mind; teleport a few kilometers.\n\n**ᴍᴀɢ 5 —** Mythical magic that only the best of the best can cast; most people need to *Perform a Ritual* instead. It's equal to 5e's Spell Level 9, and these feats are often only heard about in stories and legends. **Examples:** utter a forbidden word of power that kills instantly or deals 7 ᴅᴍɢ; resurrect a #Being from the dead; communicate through time and space; summon a monstrous behemoth; control an alien mind; induce an eternal slumber; fly forever; create a magic item or Artifact; teleport yourself and your #Companions anywhere in the world.\n\n*When your magic is big, what does the world do in answer? Does the air change, do animals go quiet, does someone far away feel it?*",
      "was": "Magnitude (MAG)"
     }
    ],
@@ -29409,9 +29409,9 @@ window.BH_RULES = {
    "type": "Magic Item",
    "cat": "Potions & Consumables",
    "slots": 1,
-   "uses": "1d4+4",
+   "uses": "6",
    "tier": "Grand",
-   "details": "Grand · (1d4+4 Uses). Beads of force are found together, and each bead is 1 Use. Throw one up to Room. It explodes on impact and is destroyed. Everyone within Step of the explosion is trapped inside a sphere of transparent force that fills the area until the end of the Scene. The sphere can be picked up, and its magic makes it weigh only 1 pound, regardless of the weight of the creatures inside.",
+   "details": "Grand · (6 Uses). Beads of force are found together, and each bead is 1 Use. Throw one up to Room. It explodes on impact and is destroyed. Everyone within Step of the explosion is trapped inside a sphere of transparent force that fills the area until the end of the Scene. The sphere can be picked up, and its magic makes it weigh only 1 pound, regardless of the weight of the creatures inside.",
    "brief": "Grand",
    "sec": "MAGIC ITEMS · POTIONS & CONSUMABLES"
   },
@@ -29431,9 +29431,9 @@ window.BH_RULES = {
    "type": "Magic Item",
    "cat": "Potions & Consumables",
    "slots": 1,
-   "uses": "1d6+4",
+   "uses": "7",
    "tier": "Fine",
-   "details": "Fine · (1d6+4 Uses). Each Use is one pinch. Sprinkle a pinch over a cube of water to turn it into a marble-sized pellet that weighs almost nothing. Smash the pellet against a hard surface to release the water. When you expose a creature mostly made of water to a pinch, make an attack using Agility:\n  - Triumph: The creature is destroyed.\n  - Success: Deal 2 True ᴅᴍɢ.\n  - Success with Threat: Deal 1 True ᴅᴍɢ.",
+   "details": "Fine · (7 Uses). Each Use is one pinch. Sprinkle a pinch over a cube of water to turn it into a marble-sized pellet that weighs almost nothing. Smash the pellet against a hard surface to release the water. When you expose a creature mostly made of water to a pinch, make an attack using Agility:\n  - Triumph: The creature is destroyed.\n  - Success: Deal 2 True ᴅᴍɢ.\n  - Success with Threat: Deal 1 True ᴅᴍɢ.",
    "brief": "Fine",
    "sec": "MAGIC ITEMS · POTIONS & CONSUMABLES"
   },
@@ -29662,9 +29662,9 @@ window.BH_RULES = {
    "type": "Magic Item",
    "cat": "Potions & Consumables",
    "slots": 1,
-   "uses": "1d4+1",
+   "uses": "3",
    "tier": "Fine",
-   "details": "Fine · (1d4+1 Uses). A 3 inch glass jar of thick, aloe-scented mixture, with 1d4+1 doses. Each Use is one dose. Apply a dose to your skin or swallow it to recover 1 HP, stop being poisoned, and be cured of any disease.",
+   "details": "Fine · (3 Uses). A 3 inch glass jar of thick, aloe-scented mixture, with 3 doses. Each Use is one dose. Apply a dose to your skin or swallow it to recover 1 HP, stop being poisoned, and be cured of any disease.",
    "brief": "Fine",
    "sec": "MAGIC ITEMS · POTIONS & CONSUMABLES"
   },
@@ -29673,9 +29673,9 @@ window.BH_RULES = {
    "type": "Magic Item",
    "cat": "Potions & Consumables",
    "slots": 1,
-   "uses": "1d6+1",
+   "uses": "4",
    "tier": "Grand",
-   "details": "Grand · (1d6+1 Uses). A viscous, milky-white substance that forms a permanent adhesive bond between any two objects. One Use covers a 1-foot square surface, and it takes 1 minute to set. Once it has set, the bond can only be broken by Universal Solvent or oil of etherealness.",
+   "details": "Grand · (4 Uses). A viscous, milky-white substance that forms a permanent adhesive bond between any two objects. One Use covers a 1-foot square surface, and it takes 1 minute to set. Once it has set, the bond can only be broken by Universal Solvent or oil of etherealness.",
    "brief": "Grand",
    "sec": "MAGIC ITEMS · POTIONS & CONSUMABLES"
   },
@@ -29799,9 +29799,9 @@ window.BH_RULES = {
    "type": "Magic Item",
    "cat": "Tools & Wonders",
    "slots": 1,
-   "uses": "1d4",
+   "uses": "2",
    "tier": "Wondrous",
-   "details": "Wondrous · (1d4 Uses). Typically found as 1d4 pots inside a fine wooden box with a brush, weighing 1 pound in total. Each pot is 1 Use. The pigments let you create three-dimensional objects by painting them in two dimensions. When you complete the painting, mark a Use. The object or terrain feature you painted becomes a permanent, nonmagical part of reality.",
+   "details": "Wondrous · (2 Uses). Typically found as 2 pots inside a fine wooden box with a brush, weighing 1 pound in total. Each pot is 1 Use. The pigments let you create three-dimensional objects by painting them in two dimensions. When you complete the painting, mark a Use. The object or terrain feature you painted becomes a permanent, nonmagical part of reality.",
    "brief": "Wondrous",
    "sec": "MAGIC ITEMS · TOOLS & WONDERS"
   },
@@ -45180,7 +45180,7 @@ window.BH_RULES = {
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "When a fight starts, you can take 1 Condition (Exhausted or Angry) to begin a Pain track at 0. Add 1 whenever you deal ᴅᴍɢ to a #Foe, a #Foe deals ᴅᴍɢ to you, or a #Foe regains HP. Add 2 when you roll a Success on an **attack**.\n\nAt 6, roll 1d6. You and #Companions within #Room regain that much HP in total, and #Foes within #Room take that much **ᴅᴍɢ that armor can't reduce** in total, split among them however you choose. Then reset the track."
+     "text": "When a fight starts, you can take 1 Condition (Exhausted or Angry) to begin a Pain track at 0. Add 1 whenever you deal ᴅᴍɢ to a #Foe, a #Foe deals ᴅᴍɢ to you, or a #Foe regains HP. Add 2 when you roll a Success on an **attack**.\n\nAt 6, you and #Companions within #Room regain 2 HP in total, and #Foes within #Room take 2 **ᴅᴍɢ that armor can't reduce** in total, split among them however you choose. Then reset the track."
     },
     {
      "name": "Flensing Field",
@@ -46328,7 +46328,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When an attack from beyond #Touch targets you, take 1 Condition (Exhausted or Angry) and roll a d4. Add the result to your Battle Move against it."
+     "text": "When an attack from beyond #Touch targets you, take 1 Condition (Exhausted or Angry) to add 1 Boost die to your Battle Move against it."
     },
     {
      "name": "Untouchable",
@@ -46559,7 +46559,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "When you Face the Odds against a #Foe's attack, you can spend 2 Advantage. On a Success, roll 1d8+6 and deal half of it back to the attacker. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry)."
+     "text": "When you Face the Odds against a #Foe's attack, you can spend 2 Advantage. On a Success, deal 2 ᴅᴍɢ back to the attacker. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry)."
     },
     {
      "name": "Breath-Touched",
@@ -47063,7 +47063,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Slumber: Cast a Spell against a target within #Step. ✷On a Success, it is Asleep until it takes ᴅᴍɢ or the Oracle spends 2 Threat to clear this. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn).\n\nArcane Barrage: Once per Scene, spend any amount of Advantage and shoot magical projectiles at a target within #Room. Roll a d6 per Advantage spent and deal the total as magical ᴅᴍɢ.\n\nTelepathy: Spend 2 Advantage to open a line of mental communication with one target you can see, until you Make Camp or cast it again."
+     "text": "Slumber: Cast a Spell against a target within #Step. ✷On a Success, it is Asleep until it takes ᴅᴍɢ or the Oracle spends 2 Threat to clear this. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn).\n\nArcane Barrage: Once per Scene, spend any amount of Advantage and shoot magical projectiles at a target within #Room. Deal 1 magical ᴅᴍɢ per Advantage spent.\n\nTelepathy: Spend 2 Advantage to open a line of mental communication with one target you can see, until you Make Camp or cast it again."
     },
     {
      "name": "Book of Force",
@@ -47147,7 +47147,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Mark a #Foe within #Room with a sigil. The Oracle makes a soft Move. When the marked #Foe deals ᴅᴍɢ to you or your #Companions, raise this card's counter by 1 (max 4). When you hit the marked #Foe, roll a d8 per point and add the total to your ᴅᴍɢ, then set the counter to 0. This ends when the #Foe is defeated or you cast it again."
+     "text": "Mark a #Foe within #Room with a sigil. The Oracle makes a soft Move. When the marked #Foe deals ᴅᴍɢ to you or your #Companions, raise this card's counter by 1 (max 4). When you hit the marked #Foe, add +1 ᴅᴍɢ per point, then set the counter to 0. This ends when the #Foe is defeated or you cast it again."
     },
     {
      "name": "Book of Gates",
@@ -48274,7 +48274,7 @@ window.BH_RULES = {
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Once per Camp, **Cast a Spell**. **✷On a Success**, summon fiends (#Summoned) that surround and move with you, and set this card's counter to 6. When you deal ᴅᴍɢ to a #Foe within #Step, lower it by up to 2 to add 1 per point to your ᴅᴍɢ. When you take ᴅᴍɢ, lower it by up to 2 to reduce the ᴅᴍɢ by 1d8 per point. Each point spent is a fiend that acts for you, then vanishes. When you Make Camp, set it to 0. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Once per Camp, **Cast a Spell**. **✷On a Success**, summon fiends (#Summoned) that surround and move with you, and set this card's counter to 6. When you deal ᴅᴍɢ to a #Foe within #Step, lower it by up to 2 to add 1 per point to your ᴅᴍɢ. When you take ᴅᴍɢ, lower it by up to 2 to reduce the ᴅᴍɢ by 1 per point. Each point spent is a fiend that acts for you, then vanishes. When you Make Camp, set it to 0. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
     },
     {
      "name": "Eldritch Flesh",
@@ -48596,7 +48596,7 @@ window.BH_RULES = {
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "**Cast a Spell**. **✷On a Success**, spend any number of Advantage and mark any number of Conditions and HP to flood the area with elemental power. Every #Foe within #Field that you succeeded against takes physical or magical ᴅᴍɢ equal to 1d20 per resource spent or marked. If a #Foe loses at least 1 HP, it also takes 1 Condition (Torn or Exhausted).\n\nYou can mark any number of Uses of armor to shield that many #Companions from the ᴅᴍɢ.\n\nOnce you cast this spell successfully, place this card in your vault. You can immediately recall another card with a Recall Cost of 1 from your vault for free."
+     "text": "**Cast a Spell**. **✷On a Success**, spend any number of Advantage and mark any number of Conditions and HP to flood the area with elemental power. Every #Foe within #Field that you succeeded against takes physical or magical ᴅᴍɢ equal to 3 per resource spent or marked. If a #Foe loses at least 1 HP, it also takes 1 Condition (Torn or Exhausted).\n\nYou can mark any number of Uses of armor to shield that many #Companions from the ᴅᴍɢ.\n\nOnce you cast this spell successfully, place this card in your vault. You can immediately recall another card with a Recall Cost of 1 from your vault for free."
     },
     {
      "name": "Elemental Dragon",
@@ -49065,7 +49065,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Once per Camp, spend 2 Advantage to conjure small flames around you, and set this card's counter to 2 + your Key Stat. When you make a Move, or a #Foe attacks you from within #Field, you can lower the counter by 1 or 2 to **Cast a Spell** against a #Foe within #Field as you send the flames toward it. **✷On a Success**, roll a d8 per point spent and deal that much magical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Once per Camp, spend 2 Advantage to conjure small flames around you, and set this card's counter to 2 + your Key Stat. When you make a Move, or a #Foe attacks you from within #Field, you can lower the counter by 1 or 2 to **Cast a Spell** against a #Foe within #Field as you send the flames toward it. **✷On a Success**, deal 1 magical ᴅᴍɢ per point spent. **✷On a Success with Threat**, half ᴅᴍɢ."
     },
     {
      "name": "Emberstride",
@@ -49198,7 +49198,7 @@ window.BH_RULES = {
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Make Camp, set this card's counter to your Key Stat (your Warmth Dice). You can lower it by 1 to rejuvenate yourself or a #Companion within #Step: roll a d4, and clear 1 Condition or HP equal to the total rolled + 1 (divided however you wish)."
+     "text": "When you Make Camp, set this card's counter to your Key Stat (your Warmth Dice). You can lower it by 1 to rejuvenate yourself or a #Companion within #Step: clear 2 in all, split between Conditions and HP however you wish."
     }
    ],
    "color": "#D4380D"
@@ -49317,7 +49317,7 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "You have built a powerful Fusecore, a bag-size magical device that can power your machines. It holds Fuel on this card's counter, up to your Intellect + 1. When you Enjoy Downtime, spend 1 Downtime to refill it.\n\nAt any time, spend 2 Advantage to either raise the counter by 1, OR move 2 Fuel from it to your other Forge cards that use Fuel.\n\nIf you take 6 or more ᴅᴍɢ from one hit while you have no Uses of armor left, or if someone sets an explosive on it, the Fusecore explodes after your next Move. It deals 5 magical ᴅᴍɢ to everything within #Horizon, plus 1d20 for each Fuel left. Then place this card in your vault permanently."
+     "text": "You have built a powerful Fusecore, a bag-size magical device that can power your machines. It holds Fuel on this card's counter, up to your Intellect + 1. When you Enjoy Downtime, spend 1 Downtime to refill it.\n\nAt any time, spend 2 Advantage to either raise the counter by 1, OR move 2 Fuel from it to your other Forge cards that use Fuel.\n\nIf you take 6 or more ᴅᴍɢ from one hit while you have no Uses of armor left, or if someone sets an explosive on it, the Fusecore explodes after your next Move. It deals 5 magical ᴅᴍɢ to everything within #Horizon, plus 3 for each Fuel left. Then place this card in your vault permanently."
     },
     {
      "name": "Masterpiece",
@@ -50073,7 +50073,7 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "When you roll with 1 Boost die and have 1 or more HP marked, your 1 Boost die die becomes a d8.\n\nAdditionally, after you make a Move, you can take 1 Condition (Exhausted or Angry) to roll 1d8 and add it to your total."
+     "text": "When you roll with 1 Boost die and have 1 or more HP marked, you add a second Boost die.\n\nAdditionally, after you make a Move, you can take 1 Condition (Exhausted or Angry) to add 1 Boost die to that roll before you read it."
     },
     {
      "name": "Final Charge",
@@ -50241,7 +50241,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "Ability",
      "recall": "0",
-     "text": "You have mastered the ability to drain #Foes and empower #Companions. When a #Foe with at least 1 Seal on it within #Step of you makes an attack, you can burn one of those Seals to transfer its power: the attack's ᴅᴍɢ is reduced by a d6. You then empower another #Player within #Step of you. The next time they make an attack or a Face the Odds roll, they roll a d6 and add it to the roll."
+     "text": "You have mastered the ability to drain #Foes and empower #Companions. When a #Foe with at least 1 Seal on it within #Step of you makes an attack, you can burn one of those Seals to transfer its power: the attack's ᴅᴍɢ is reduced by 1. You then empower another #Player within #Step of you. The next time they make an attack or a Face the Odds roll, they add 1 Boost die to the roll."
     },
     {
      "name": "Master of Hell",
@@ -50290,7 +50290,7 @@ window.BH_RULES = {
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When you provoke, taunt, expose, or bait a #Foe within #Field, Pull Strings against it.\n**✷On a Success**, once per Scene, roll a d4 for each point of your Key Stat. It takes 1 Condition (Ashamed). **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Torn)."
+     "text": "When you provoke, taunt, expose, or bait a #Foe within #Field, Pull Strings against it.\n**✷On a Success**, once per Scene, it takes 1 Condition (Ashamed). **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Torn)."
     },
     {
      "name": "Truth Filter",
@@ -50451,7 +50451,7 @@ window.BH_RULES = {
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When you are targeted by an attack or effect that would impose a condition (such as **[[Restrained]]** or **[[Stunned]]**), you can spend 2 Advantage and roll a d4, adding the result to your Battle Move against it."
+     "text": "When you are targeted by an attack or effect that would impose a condition (such as **[[Restrained]]** or **[[Stunned]]**), you can spend 2 Advantage to add 1 Boost die to your Battle Move against it."
     },
     {
      "name": "Traveler's Mercy",
@@ -50794,7 +50794,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) to create a field within #Step that lasts until the Scene ends or you're at half HP or less. The field moves with you, and while it's active you gain #Block (1 Physical).\n\nWhen you create it, set this card's counter to 2 (your Lunar charges). You can spend 2 Advantage to raise it by 2 (max 6). When a #Companion within the field takes ᴅᴍɢ, lower the counter by any amount to reduce that ᴅᴍɢ by 1d6 per point. When the spell ends, set the counter to 0."
+     "text": "Take 1 Condition (Exhausted or Torn) to create a field within #Step that lasts until the Scene ends or you're at half HP or less. The field moves with you, and while it's active you gain #Block (1 Physical).\n\nWhen you create it, set this card's counter to 2 (your Lunar charges). You can spend 2 Advantage to raise it by 2 (max 6). When a #Companion within the field takes ᴅᴍɢ, lower the counter by any amount to reduce that ᴅᴍɢ by 1 per point. When the spell ends, set the counter to 0."
     },
     {
      "name": "Twinned Minds",
@@ -50892,7 +50892,7 @@ window.BH_RULES = {
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Spend 2 Advantage to summon a humanoid-sized spirit (#Summoned) that moves or carries things for you until you next Make Camp. You can send it to attack a #Foe within #Horizon: **Cast a Spell**. **✷On a Success**, the spirit moves within #Touch of it, rolls a d6 per point of your Key Stat (min 1), and deals the total as magical ᴅᴍɢ. Then it dissipates. You can have one spirit at a time. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Spend 2 Advantage to summon a humanoid-sized spirit (#Summoned) that moves or carries things for you until you next Make Camp. You can send it to attack a #Foe within #Horizon: **Cast a Spell**. **✷On a Success**, the spirit moves within #Touch of it, deals magical ᴅᴍɢ equal to your Key Stat (min 1). Then it dissipates. You can have one spirit at a time. **✷On a Success with Threat**, half ᴅᴍɢ."
     },
     {
      "name": "Shadowbind",
@@ -52418,7 +52418,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, make an attack against a single target within #Horizon. Before rolling, mark any number of Conditions. On a Success, add +2d10 per Conditions marked to your ᴅᴍɢ. This attack can't miss due to cover or concealment. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry).\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (bleeding) for each Conditions marked."
+     "text": "Once per Camp, make an attack against a single target within #Horizon. Before rolling, mark any number of Conditions. On a Success, add +3 ᴅᴍɢ per Condition marked. This attack can't miss due to cover or concealment. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry).\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (bleeding) for each Conditions marked."
     },
     {
      "name": "Tracer Round",
