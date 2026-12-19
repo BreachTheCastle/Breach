@@ -5210,7 +5210,7 @@ function n2Text(n) {
   (n.attacks || []).forEach(a => L.push(`**${a.name || "Attack"}:** ${n2Num(a.dmg, c.dmg)} ${a.type || "Cutting"} ᴅᴍɢ, reaches ${a.reach || "#Touch"}${a.extra ? `. ${a.extra}` : ""}`));
   (n.tricks || []).forEach(t => L.push(`✦ ***${t.name || "Trick"}*** (${n2TrickHead(t)}): ${t.text || ""}`));
   if (n.weak) L.push(`**Weak to:** ${n.weak}`);
-  if (n.resists) L.push(`**Resists:** ${n.resists}`);
+  if (n.resists) L.push(`**Resilient to:** ${n.resists}`);
   if (c.boss) L.push(`**Phase two:** ${n.phase2 || "when its HP reaches 0 the first time, it changes: a new form, a new weapon, or its lair turns on you. Restore its HP."}`);
   L.push(`**Morale:** ${n.morale || "flees or surrenders when half its side is down"}.`);
   return L.join("\n");
@@ -5328,7 +5328,7 @@ function n2bHtml({ oracle = false } = {}) {
       <div class="hint">One line each. A Trick can be always on, cost Threat from a #Player's roll, happen once per fight, or be a warning that lands at the end of the round unless the #Players stop it.</div>
       ${n2List("tricks", [["name", "Name", 2], ["kind", "When", 1.4, N2_KINDS], ["cost", "Threat", 0.5, "num"], ["text", "What it does", 3, "area"]], "Add a Trick")}
       <h4>4. Weak spots and morale</h4>
-      <div class="np-grid">${n2In("weak", "Weak to", "Fire, holy light, a bribe…")}${n2In("resists", "Resists", "Venom, Dread…")}${n2In("morale", "Morale", "flees or surrenders when half its side is down", { w: 2 })}${c.boss ? n2In("phase2", "Phase two", "What changes when its HP first reaches 0", { area: true, w: 2 }) : ""}${n2In("notes", "Oracle notes", "Tactics, lair, what they know, how to run them", { area: true, w: 2 })}</div>
+      <div class="np-grid">${n2In("weak", "Weak to", "Fire, holy light, a bribe…")}${n2In("resists", "Resilient to", "Venom, Dread…")}${n2In("morale", "Morale", "flees or surrenders when half its side is down", { w: 2 })}${c.boss ? n2In("phase2", "Phase two", "What changes when its HP first reaches 0", { area: true, w: 2 }) : ""}${n2In("notes", "Oracle notes", "Tactics, lair, what they know, how to run them", { area: true, w: 2 })}</div>
     </div>
     <div class="np-side"><div id="n2Card">${n2Card(NP2)}</div>
       <div class="row wrap" style="gap:6px;margin-top:8px">
@@ -5935,7 +5935,7 @@ function gadgetBuilder(move) {
         </div>
         <div class="row wrap" style="gap:8px 14px;align-items:center"><span><b>HP</b> none: if it would be hurt, the Oracle Breaks it</span><span><b>Attack</b> ${c.weapon ? `${escapeHtml(c.dmg)} ᴅᴍɢ, ${escapeHtml(c.dtype)}, ${escapeHtml(c.mode)} (${escapeHtml(c.reach === "Self" ? "Touch" : c.reach)})` : "none (no Weapon Feature)"}</span>
           ${gadE2() ? "" : `<span class="row" style="gap:5px"><span class="label" data-tip="Your Tier + 2. It marks Stress on a real setback (Oracle's call), and you can mark 1 to push it. When it fills, the Gadget shuts down: tick Broken.">Stress</span>${pips(`${gp}.np.st`, c.stressMax, "Stress")}</span>`}</div>
-        ${gadE2() ? `<div class="gad-grid">${field("Resists", `<input class="write" data-path="${gp}.np.resText" value="${escapeHtml(np.resText || "")}" placeholder="${c.ward ? `Up to ${1 + c.ward} damage types` : "1 damage type, like Fire"}">`, "Hits of these types are upgraded once against it, like an enemy's Resists. 1 type, +1 for each Warding Feature on it.")}</div>` : `<div class="label">${withTip("Resist tokens", "Spend 1 to ignore every stack of that Affliction from one hit or Move. Tick a token when you spend it; they come back when the Scene ends.")} <span class="hint ${resSum > c.resMax ? "bad" : ""}">${resSum}/${c.resMax} split (2, +2 per Warding)${resSum > c.resMax ? ": too many" : ""}</span></div>
+        ${gadE2() ? `<div class="gad-grid">${field("Resilient to", `<input class="write" data-path="${gp}.np.resText" value="${escapeHtml(np.resText || "")}" placeholder="${c.ward ? `Up to ${1 + c.ward} damage types` : "1 damage type, like Fire"}">`, "Hits of these types are upgraded once against it, like an enemy's Resists. 1 type, +1 for each Warding Feature on it.")}</div>` : `<div class="label">${withTip("Resist tokens", "Spend 1 to ignore every stack of that Affliction from one hit or Move. Tick a token when you spend it; they come back when the Scene ends.")} <span class="hint ${resSum > c.resMax ? "bad" : ""}">${resSum}/${c.resMax} split (2, +2 per Warding)${resSum > c.resMax ? ": too many" : ""}</span></div>
         <div class="cre-wards">${AFFLICTIONS.map(a => `<span class="cre-ward${+np.res?.[a] ? " on" : ""}" style="--hue:${AFFLICTION_COLOUR[a] || "var(--accent)"}">${withTip(a, R.aff?.[a] || "", "cre-ward-name")}${stepper(`${gp}.np.res.${a}`, 0, c.resMax, v => String(v), a + " Resist tokens")}${+np.res?.[a] ? pips(`${gp}.np.used.${a}`, +np.res[a], a + " tokens spent") : ""}</span>`).join("")}</div>`}
         <div class="hint">It never rolls. Tell it what to do; the Oracle says how it goes, using what its Features allow.</div></div>`;
     };
@@ -7484,7 +7484,7 @@ function e2SigChoiceHtml(g, lv, e) {
   let body = dropdown("e2.sigPick", g.choice.map(c => c.name), "Choose one…", 'data-redraw="1"');
   if (cur) {
     if (cur.scene) body += `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this Scene")} used this Scene</label>`;
-    if (cur.pool) { const max = Math.ceil(lv / 2); body += `<div class="row"><span class="label">${escapeHtml(cur.name)} spent</span>${pips("e2." + cur.pool, max, cur.name + " spent")}<span class="hint">${max} in all. Clear them when you Make Camp.</span></div>`; }
+    if (cur.pool) { const max = Math.ceil(lv / 2); body += `<div class="row"><span class="label">${escapeHtml(cur.poolName || cur.name)} spent</span>${pips("e2." + cur.pool, max, (cur.poolName || cur.name) + " spent")}<span class="hint">${max} in all. Clear them when you Make Camp.</span></div>`; }
     body += `<div class="hint keep">${e2fmt(cur.text)}</div>`;
   } else body += `<div class="hint keep">${g.choice.map(c => `<b>${escapeHtml(c.name)}:</b> ${e2fmt(c.text)}`).join("<br><br>")}</div>`;
   return `<div class="e2-feat">${head}${body}</div>`;
@@ -9826,6 +9826,7 @@ const BHBook = (() => {
     burn() { const t = now(); burst(t, 1.1, { type: "lowpass", f0: 300, f1: 1600, peak: 0.3, attack: 0.35 });
       for (let i = 0; i < 26; i++) burst(t + Math.random() * 1.1, 0.012 + Math.random() * 0.02, { type: "highpass", f0: 1800 + Math.random() * 2500, peak: 0.12 + Math.random() * 0.2, attack: 0.002 }); },
     fade() { const t = now(); burst(t, 0.3, { f0: 1500, f1: 3200, q: 0.5, peak: 0.12, attack: 0.08 }); },
+    arrow() { const t = now(); burst(t, 0.28, { f0: 2600, f1: 900, q: 3, peak: 0.08, attack: 0.02 }); burst(t + 0.3, 0.07, { type: "lowpass", f0: 420, peak: 0.45, attack: 0.002 }); tone(t + 0.3, 140, 0.18, { type: "triangle", peak: 0.18 }); burst(t + 0.31, 0.04, { f0: 1800, q: 2, peak: 0.1, attack: 0.001 }); },
     quill() { const t = now(); for (let i = 0; i < 3; i++) burst(t + i * 0.045, 0.05, { f0: 3800 + i * 300, q: 2.5, peak: 0.16, attack: 0.004 }); },
     chime() { const t = now(); tone(t, 1318.5, 0.7, { peak: 0.07 }); tone(t + 0.06, 1975.5, 0.6, { peak: 0.05 }); },
     zap() { const t = now(); const o = tone(t, 1800, 0.18, { type: "sawtooth", peak: 0.05 }); o.frequency.exponentialRampToValueAtTime(180, t + 0.16); burst(t, 0.15, { type: "highpass", f0: 3000, peak: 0.12, attack: 0.002 }); },
@@ -9882,23 +9883,23 @@ const BHBook = (() => {
      Melodies: "note:beats", r = rest. Every bar adds up to the tune's beats. */
   const STYLES = {
     // Arcane study: D minor, a harp rippling under glass bells, slow and secretive.
-    arcane: { bpm: 70, beats: 4, pl: "harp", lead: "glass", acc: "harp16", kit: null, pad: 0.05, bell: 0.2,
+    arcane: { bpm: 58, beats: 4, pl: "harp", lead: "glass", acc: "harp16", kit: null, pad: 0.07, bell: 0.35, wail: true,
       chords: "Dm Bb F C Dm Bb Gm A Dm F C Bb Gm Bb A Dm",
       mel: "D5:1 F5:1 A5:2|G5:1 F5:.5 D5:.5 F5:2|A5:1.5 C6:.5 A5:1 F5:1|E5:2 G5:2|F5:1 E5:1 D5:1 A4:1|Bb4:1 D5:1 F5:2|G5:1.5 F5:.5 D5:1 Bb4:1|C#5:2 E5:2|D6:2 A5:2|C6:1 A5:1 F5:2|G5:1 E5:1 C5:2|D5:1 F5:1 Bb5:2|A5:1 G5:1 D5:2|F5:1.5 G5:.5 F5:1 D5:1|E5:1 C#5:1 A4:2|D5:4" },
     // War camp: A minor march. Horn over a gallop, war drums and an anvil ringing on the off beats.
-    forge: { bpm: 96, beats: 4, pl: "dulcimer", lead: "horn", acc: "gallop", kit: "anvil",
+    forge: { bpm: 84, beats: 4, pl: "oud", lead: "horn", acc: "gallop", kit: "anvil", crew: true,
       chords: "Am Am F G Am Am Dm E Am C G Am F G E Am",
       mel: "A4:.75 A4:.25 C5:1 E5:1 A5:1|G5:1.5 E5:.5 C5:2|F5:.75 F5:.25 A5:1 F5:1 C5:1|D5:2 B4:2|A4:.75 A4:.25 E5:1 A5:1 C6:1|B5:1.5 A5:.5 E5:2|D5:1 F5:1 A5:1 F5:1|G#5:4|A5:1 E5:1 C5:1 E5:1|G5:1.5 E5:.5 C5:2|D5:1 G5:1 B5:2|A5:2 E5:2|F5:1 A5:1 C6:2|B5:1 G5:1 D5:2|E5:1 G#5:1 B5:2|A5:4" },
     // Clockwork workshop: C major, busy dulcimer arpeggios like little gears, a ticking kit.
-    workshop: { bpm: 112, beats: 4, pl: "dulcimer", lead: "glass", acc: "harp16", kit: "tick",
+    workshop: { bpm: 104, beats: 4, pl: "dulcimer", lead: "musicbox", acc: "stride", kit: "tick",
       chords: "C G Am F C G F G C E Am F Dm G C C",
       mel: "C5:.5 E5:.5 G5:.5 E5:.5 C6:1 G5:1|B4:.5 D5:.5 G5:.5 D5:.5 B5:1 G5:1|A4:.5 C5:.5 E5:.5 C5:.5 A5:1 E5:1|F5:.5 A5:.5 C6:.5 A5:.5 F5:2|E5:.5 G5:.5 C6:.5 G5:.5 E5:1 C5:1|D5:.5 G5:.5 B5:.5 G5:.5 D5:2|F5:1 A5:.5 F5:.5 C5:2|D5:.5 E5:.5 F5:.5 G5:.5 B5:2|C6:1 G5:1 E5:1 C5:1|B4:.5 E5:.5 G#5:.5 E5:.5 B5:2|A5:.5 E5:.5 C5:.5 E5:.5 A5:2|F5:.5 A5:.5 C6:.5 A5:.5 F5:2|D5:.5 F5:.5 A5:.5 F5:.5 D6:2|G5:.5 B5:.5 D6:.5 B5:.5 G5:2|E5:1 G5:1 C6:2|C6:4" },
     // Apothecary: an A minor waltz on lute and flute, with bubbling bells.
-    apothecary: { bpm: 84, beats: 3, pl: "lute", lead: "flute", acc: "arp3", kit: null, pad: 0.04, bell: 0.25,
+    apothecary: { bpm: 96, beats: 3, pl: "lute", lead: "glock", acc: "waltz", kit: null, bell: 0.5, bubbles: true,
       chords: "Am E Am G C G Am E F C Dm Am F G E Am",
       mel: "E5:2 A5:1|G#5:1.5 F#5:.5 E5:1|C5:1 B4:1 A4:1|B4:2 D5:1|E5:1 G5:1 C6:1|B5:2 G5:1|A5:1 E5:1 C5:1|B4:3|A5:2 C6:1|G5:1.5 E5:.5 C5:1|D5:1 F5:1 A5:1|E5:3|F5:1 A5:1 C6:1|B5:1.5 A5:.5 G5:1|G#5:1 B5:1 E5:1|A5:3" },
     // Chapel: an F major hymn, organ and a single voice, unhurried.
-    chapel: { bpm: 60, beats: 4, pl: "organ", lead: "voice", acc: "drone", kit: null, pad: 0.05, bell: 0.15,
+    chapel: { bpm: 54, beats: 4, pl: "organ", lead: "voice", acc: "drone", kit: null, pad: 0.06, chime: true, crew: true,
       chords: "F C Dm Bb F Gm C F Bb F Gm C Dm Bb C F",
       mel: "A4:2 C5:2|C5:2 G4:2|A4:2 D5:2|D5:2 F5:2|C5:4|Bb4:2 D5:2|C5:2 E5:2|F5:4|F5:2 D5:2|C5:2 A4:2|Bb4:2 G4:2|C5:2 E5:2|F5:2 D5:2|D5:2 Bb4:2|C5:2 E5:2|F5:4" },
     // Calm road: D Dorian waltz, lute arpeggios under a wooden flute.
@@ -10023,7 +10024,7 @@ const BHBook = (() => {
     else if (name === "doom") { tom(t, 48, 0.24, 0.9); if (Math.random() < 0.4) tom(t + B * 2.5, 52, 0.1, 0.6); }
     else if (name === "stomp") for (let b = 0; b < 4; b++) b % 2 === 0 ? tom(t + b * B, 55, 0.25, 0.25) : clap(t + b * B);
     else if (name === "maqsum") [[0, "D"], [0.5, "T"], [1.5, "T"], [2, "D"], [3, "T"], [3.5, "k"]].forEach(([b, s]) => s === "D" ? tom(t + b * B, 110, 0.16, 0.3) : tom(t + b * B, s === "T" ? 420 : 520, 0.07, 0.08));
-    else if (name === "anvil") for (let b = 0; b < n; b++) { if (b % 2 === 0) tom(t + b * B, b ? 80 : 60, 0.2, 0.3); else bell(t + b * B, 88, 0.03); }
+    else if (name === "anvil") for (let b = 0; b < n; b++) { tom(t + b * B, b % 2 ? 90 : 58, b % 2 ? 0.12 : 0.26, 0.35); if (b % 2) { bell(t + b * B + B / 2, 91, 0.05); burst(t + b * B + B / 2, 0.05, { type: "highpass", f0: 4200, peak: 0.08, attack: 0.001, out: musBus }); } }
     else if (name === "tick") for (let h = 0; h < n * 2; h++) burst(t + h * B / 2, 0.03, { type: "highpass", f0: h % 2 ? 5200 : 3800, peak: h % 4 === 0 ? 0.05 : 0.025, attack: 0.001, out: musBus });
     else if (name === "sleigh") for (let b = 0; b < n; b++) jingle(t + b * B, b ? 0.035 : 0.055);
     else if (name === "sleighride") { for (let h = 0; h < n * 2; h++) jingle(t + h * B / 2, h % 4 === 2 ? 0.07 : h % 2 ? 0.03 : 0.05); [1, 3].forEach(b => burst(t + b * B, 0.06, { type: "highpass", f0: 3000, peak: 0.04, attack: 0.002, out: musBus })); }
@@ -10046,6 +10047,7 @@ const BHBook = (() => {
     if (S.kit) kit(S.kit, t, B, n);
     if (S.bell && Math.random() < S.bell) bell(t + B * Math.floor(Math.random() * n), ch[0] + 24);
     if (S.chime && bar % 4 === 0) { bell(t, ch[0] + 12, 0.07); bell(t + B * 0.02, ch[2] + 12, 0.04); }
+    if (S.bubbles) for (let k = 0; k < 3; k++) if (Math.random() < 0.5) { const tb = t + Math.random() * len; const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.setValueAtTime(300 + Math.random() * 300, tb); o.frequency.exponentialRampToValueAtTime(900 + Math.random() * 600, tb + 0.08); g.gain.setValueAtTime(0.0001, tb); g.gain.exponentialRampToValueAtTime(0.03, tb + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, tb + 0.1); o.connect(g); g.connect(musBus); o.start(tb); o.stop(tb + 0.12); }
     if (S.wail && bar % 8 === 0) voice(t, ch[1] + 24, len * 1.8, 0.05, "voice", musBus);
     // The tune itself
     let at = 0;
@@ -10055,7 +10057,7 @@ const BHBook = (() => {
         if (S.ornament && d >= 1 && Math.random() < S.ornament) { const g = S.lead === "flute" ? flute : (tm, nn, du) => voice(tm, nn, du, 0.055, S.lead, musBus); g(tt, note + 1, B * 0.12); g(tt + B * 0.12, note, dd - B * 0.12); }
         else if (S.lead === "flute") flute(tt, note, dd);
         else voice(tt, note, dd, S.lead === "voice" ? 0.05 : 0.065, S.lead, musBus);
-        if (S.crew && bar >= 8) voice(tt, note - 12, dd, 0.04, "voice", musBus);
+        if (S.crew && bar >= 8) voice(tt, note - 12, dd, cfg.musicStyle === "forge" ? 0.03 : 0.04, "voice", musBus);
       }
       at += d;
     }
@@ -10358,19 +10360,17 @@ const BHBook = (() => {
       main && main.animate([{ opacity: 0, transform: "scale(.96)" }, { opacity: 1, transform: "none" }], { duration: 700, delay: 500, easing: "ease-out", fill: "backwards" });
       play("rattle"); setTimeout(done, 1500);
     } else if (kind === "scribble") {
-      // Savants: quick ink strokes cross the old page out.
+      // A quill writes the new page in, line by line, while the old one fades like dried ink.
       place(c, r, top); L.appendChild(c);
-      const ch = Math.min(Math.max(c.offsetHeight, r.height), innerHeight * 1.2), ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2a1a3a";
-      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.setAttribute("width", r.width); svg.setAttribute("height", ch);
-      Object.assign(svg.style, { position: "absolute", left: r.left + "px", top: (r.top - top) + "px", overflow: "visible" });
-      for (let i = 0; i < 7; i++) { const y = ch * (0.1 + i * 0.13), path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", `M ${R_(10, 60)} ${y} Q ${r.width / 2} ${y + R_(-40, 40)} ${r.width - R_(10, 60)} ${y + R_(-20, 20)}`); path.setAttribute("fill", "none"); path.setAttribute("stroke", ink); path.setAttribute("stroke-width", R_(3, 6)); path.setAttribute("stroke-linecap", "round");
-        const len = r.width * 1.2; path.style.strokeDasharray = len; path.style.strokeDashoffset = len; svg.appendChild(path);
-        path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 220, delay: i * 70, easing: "ease-in", fill: "forwards" }); }
-      L.appendChild(svg);
-      c.animate([{ opacity: 1 }, { opacity: 1, offset: 0.55 }, { opacity: 0, transform: "translateX(-20px) rotate(-1deg)" }], { duration: 1000, fill: "forwards" });
-      svg.animate([{ opacity: 1 }, { opacity: 1, offset: 0.55 }, { opacity: 0 }], { duration: 1000, fill: "forwards" }).onfinish = done;
-      play("quill"); setTimeout(() => play("quill"), 260); setTimeout(done, 1400);
+      c.animate([{ opacity: 1, filter: "none" }, { opacity: 0, filter: "sepia(1) blur(2px)" }], { duration: 380, easing: "ease-in", fill: "forwards" });
+      const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2a1a3a", H = innerHeight - top, rows = 6, T = 1100;
+      const y0 = top - r.top, full = Math.max(main ? main.offsetHeight : 0, H) + 40;
+      if (main) main.animate(Array.from({ length: rows + 1 }, (_, k) => { const y = k === rows ? full : y0 + H * k / rows; return { clipPath: `polygon(0 0, 100% 0, 100% ${y}px, 0 ${y}px)`, offset: k / rows }; }), { duration: T, easing: "linear" });
+      const q = bit(r.left, top + 10, { width: "64px", height: "64px", transform: "translate(-8%,-92%)", filter: "drop-shadow(0 3px 3px rgba(0,0,0,.3))" }, `<svg viewBox="0 0 64 64" width="64" height="64"><path d="M4 60 L14 46" stroke="${ink}" stroke-width="3" stroke-linecap="round"/><path d="M14 46 C20 26 38 8 62 2 C56 22 40 40 18 50 Z" fill="#f4efe2" stroke="#8a7a60" stroke-width="1.5"/><path d="M16 47 C28 34 42 20 58 6" stroke="#8a7a60" stroke-width="1.2" fill="none"/></svg>`);
+      const kf = []; for (let k = 0; k < rows; k++) { kf.push({ left: r.left + "px", top: (top + H * (k + 0.5) / rows) + "px", offset: k / rows }); kf.push({ left: (r.left + r.width) + "px", top: (top + H * (k + 0.5) / rows) + "px", offset: (k + 0.92) / rows }); }
+      kf.push({ left: (r.left + r.width) + "px", top: (top + H) + "px", opacity: 0, offset: 1 });
+      q.animate(kf, { duration: T, easing: "linear", fill: "forwards" }).onfinish = () => q.remove();
+      play("quill"); setTimeout(() => play("quill"), 350); setTimeout(() => play("quill"), 700); setTimeout(done, T + 200);
     } else if (kind === "radiance") {
       // The faithful: holy light pours through and the page fades into it.
       place(c, r, top); L.appendChild(c);
@@ -10445,10 +10445,15 @@ const BHBook = (() => {
     slash(x, y) { const e = bit(x, y, { width: "70px", height: "3px", background: "linear-gradient(90deg, transparent, #fff, transparent)", boxShadow: "0 0 10px 3px rgba(255,235,190,.9)", borderRadius: "2px" });
       e.animate([{ transform: "translate(-50%,-50%) rotate(-35deg) scaleX(0)", opacity: 1 }, { transform: "translate(-50%,-50%) rotate(-35deg) scaleX(1.2)", opacity: 1, offset: 0.4 }, { transform: "translate(-50%,-50%) rotate(-35deg) scaleX(1.4)", opacity: 0 }], { duration: 420, easing: "ease-out", fill: "both" }).onfinish = () => e.remove();
       for (let i = 0; i < 6; i++) fly(dot(x, y, 3, "#ffe7b0", { boxShadow: "0 0 5px #ffb347" }), R_(-30, 30), R_(-30, 30), { dur: 400 }); },
-    arrow(x, y) { const e = glyph(x - 70, y - 30, "➶", "#6b4a1f", 26, { textShadow: "0 1px 2px rgba(0,0,0,.3)" });
-      e.animate([{ transform: "translate(-50%,-50%)", opacity: 1 }, { transform: "translate(calc(-50% + 70px), calc(-50% + 30px))", opacity: 1, offset: 0.35 }, { transform: "translate(calc(-50% + 70px), calc(-50% + 30px))", opacity: 0 }], { duration: 650, easing: "ease-in", fill: "both" }).onfinish = () => e.remove();
-      setTimeout(() => ring(x, y, "#8a6a3a", { size: 8, grow: 4, dur: 400, glow: false }), 220); },
-    shield(x, y) { const e = glyph(x, y, "🛡", "#9aa4b2", 30, { filter: "drop-shadow(0 0 6px #cfd8e6)" });
+    arrow(x, y) { const wood = "#7a5230", A = -0.42, len = 64;
+      const e = bit(x, y, { width: len + "px", height: "12px", transformOrigin: "100% 50%" }, `<svg viewBox="0 0 64 12" width="64" height="12"><path d="M2 2 L10 6 L2 10 L6 6 Z" fill="#c9343c"/><path d="M6 1 L13 6 L6 11" fill="none" stroke="#e8e0d0" stroke-width="1.2"/><rect x="6" y="5.2" width="48" height="1.6" fill="${wood}"/><path d="M52 2 L64 6 L52 10 Z" fill="#9aa4b2" stroke="#5a616b" stroke-width=".6"/></svg>`);
+      const dx = Math.cos(A) * 160, dy = Math.sin(A) * 160;
+      e.animate([{ transform: `translate(calc(-100% - ${dx}px), calc(-50% - ${dy}px)) rotate(${A}rad)`, opacity: 1 }, { transform: `translate(-100%, -50%) rotate(${A}rad)`, opacity: 1, offset: 0.3 }, { transform: `translate(-100%, -50%) rotate(${A + 0.06}rad)`, offset: 0.36 }, { transform: `translate(-100%, -50%) rotate(${A - 0.04}rad)`, offset: 0.42 }, { transform: `translate(-100%, -50%) rotate(${A}rad)`, opacity: 1, offset: 0.8 }, { transform: `translate(-100%, -50%) rotate(${A}rad)`, opacity: 0 }], { duration: 1000, easing: "linear", fill: "both" }).onfinish = () => e.remove();
+      setTimeout(() => { ring(x, y, "rgba(120,90,50,.7)", { size: 6, grow: 5, dur: 350, glow: false }); for (let i = 0; i < 5; i++) fly(dot(x, y, R_(2, 4), "#b49a72"), R_(-14, 14), R_(-14, 4), { dur: 350 }); }, 300); },
+    chains(x, y) { const row = bit(x, y, { display: "flex", alignItems: "center", gap: "0" }, Array.from({ length: 5 }, (_, i) => `<i style="display:block;width:${i % 2 ? 12 : 24}px;height:${i % 2 ? 24 : 13}px;margin:0 -4px;border:3.5px solid #9aa0aa;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.45), inset 0 0 1px #fff"></i>`).join(""));
+      row.animate([{ transform: "translate(-50%,-50%) scaleX(.1) rotate(-10deg)", opacity: 0 }, { transform: "translate(-50%,-50%) scaleX(1.1) rotate(0)", opacity: 1, offset: 0.35 }, { transform: "translate(-50%,-50%) scaleX(1) rotate(0)", offset: 0.7 }, { transform: "translate(-50%,-50%) scale(1.1)", opacity: 0 }], { duration: 800, easing: "ease-out", fill: "both" }).onfinish = () => row.remove(); },
+    shield(x, y) { const e = bit(x, y, { width: "30px", height: "36px" }, `<svg viewBox="0 0 30 36" width="30" height="36"><path d="M15 1 L28 6 V16 C28 26 21 32 15 35 C9 32 2 26 2 16 V6 Z" fill="#7d8694" stroke="#dfe5ee" stroke-width="2"/><path d="M15 6 V30 M7 15 H23" stroke="#c9a14a" stroke-width="2.5"/></svg>`);
+      e.style.filter = "drop-shadow(0 0 6px #cfd8e6)";
       e.animate([{ transform: "translate(-50%,-50%) scale(.3)", opacity: 0 }, { transform: "translate(-50%,-50%) scale(1.15)", opacity: 1, offset: 0.35 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 0 }], { duration: 700, fill: "both" }).onfinish = () => e.remove();
       ring(x, y, "#cfd8e6", { size: 22, grow: 3, dur: 500 }); },
     potion(x, y) { ring(x, y, "#7ddc5a", { size: 12, grow: 4, glow: true });
@@ -10463,7 +10468,6 @@ const BHBook = (() => {
       ["∑", "π", "∴", "✓"].forEach((ch, i) => fly(glyph(x, y, ch, ink, 13), R_(-30, 30), -R_(15, 40), { dur: 800, delay: i * 50 })); },
     eye(x, y) { const e = bit(x, y, { width: "40px", height: "22px", borderRadius: "50%", border: "2px solid #6a3fb0", background: "radial-gradient(circle, #2a1a3a 0 5px, #b98cff 6px 9px, #f6f0ff 10px)", boxShadow: "0 0 10px #9b6bff" });
       e.animate([{ transform: "translate(-50%,-50%) scaleY(0)", opacity: 1 }, { transform: "translate(-50%,-50%) scaleY(1)", offset: 0.3 }, { transform: "translate(-50%,-50%) scaleY(1)", offset: 0.7 }, { transform: "translate(-50%,-50%) scaleY(0)", opacity: 0.6 }], { duration: 900, fill: "both" }).onfinish = () => e.remove(); },
-    chains(x, y) { for (let i = 0; i < 5; i++) { const a = i / 5 * 6.28; fly(glyph(x, y, "⛓", "#8a8f99", 16, { textShadow: "0 1px 2px rgba(0,0,0,.5)" }), Math.cos(a) * 30, Math.sin(a) * 30, { rot: 90, s1: 0.9, dur: 650 }); } ring(x, y, "#8a8f99", { glow: false, width: 3 }); },
     crystal(x, y) { for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28; fly(bit(x, y, { width: "6px", height: "14px", background: ["#8ae0ff", "#c9a7ff", "#ffffff"][i % 3], clipPath: "polygon(50% 0, 100% 50%, 50% 100%, 0 50%)", boxShadow: "0 0 8px #8ae0ff" }), Math.cos(a) * 34, Math.sin(a) * 34, { rot: a * 57, s1: 0.5, dur: 700 }); } ring(x, y, "#c9f1ff", { size: 10 }); },
     soul(x, y) { for (let i = 0; i < 4; i++) fly(dot(x + R_(-8, 8), y, R_(8, 13), "radial-gradient(circle, rgba(200,255,240,.95), rgba(80,200,170,.0) 70%)", { filter: "blur(1px)" }), R_(-20, 20), -R_(40, 80), { s0: 0.6, s1: 1.4, dur: R_(800, 1100), delay: i * 80, ease: "ease-out" }); },
     ink(x, y) { const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#2a1a3a";
@@ -10520,7 +10524,7 @@ const BHBook = (() => {
     ghosts(x, y) { for (let i = 0; i < 3; i++) { const dx = R_(-40, 40); fly(glyph(x, y, "👻", "#fff", R_(16, 22), { filter: "drop-shadow(0 0 4px rgba(120,150,255,.9))" }), dx, R_(-85, -50), { s0: 0.4, s1: 1.1, o0: 0.9, dur: R_(1100, 1500), delay: i * 120, ease: "ease-out", mid: { transform: `translate(calc(-50% + ${-dx * 0.5}px), calc(-50% - 30px)) scale(1)`, opacity: 0.85, offset: 0.5 } }); } },
     dragon(x, y) { const a = R_(-0.6, 0.6) - 1.57; for (let i = 0; i < 22; i++) { const s = a + R_(-0.35, 0.35), r = R_(40, 90); fly(dot(x, y, R_(7, 14), `radial-gradient(circle, ${["#fff3b0", "#ffb030", "#ff5a1a", "#c22a0a"][i % 4]}, rgba(255,80,0,0) 70%)`), Math.cos(s) * r, Math.sin(s) * r, { s0: 0.4, s1: 1.8, dur: R_(450, 700), delay: i * 12, ease: "cubic-bezier(.1,.8,.4,1)" }); } },
   };
-  const FX_SND = { slash: "clang", arrow: "whistle", shield: "clang", potion: "bloop", gear: "rattle", quill: "quill", eye: "mystic", chains: "rattle", crystal: "gem", soul: "ghost", ink: "quill", glow: "chime", stamp: "stamp", sparks: "zap", frost: "frost", rune: "mystic", blood: "drip", leaves: "rustle", petals: "rustle", coins: "coin", lightning: "zap", bubbles: "bloop", smoke: "puff", stars: "chime", holy: "holy", hearts: "pluck", pixels: "blip", confetti: "pop", poison: "bloop", shadow: "mystic", flame: "puff",
+  const FX_SND = { slash: "clang", arrow: "arrow", shield: "clang", potion: "bloop", gear: "rattle", quill: "quill", eye: "mystic", chains: "rattle", crystal: "gem", soul: "ghost", ink: "quill", glow: "chime", stamp: "stamp", sparks: "zap", frost: "frost", rune: "mystic", blood: "drip", leaves: "rustle", petals: "rustle", coins: "coin", lightning: "zap", bubbles: "bloop", smoke: "puff", stars: "chime", holy: "holy", hearts: "pluck", pixels: "blip", confetti: "pop", poison: "bloop", shadow: "mystic", flame: "puff",
     notes: "notes", skulls: "rattle", swords: "clang", dice: "dice", feathers: "rustle", sunburst: "holy", moon: "chime", bats: "flap", butterflies: "rustle", ripple: "splash", fireworks: "whistle", circle: "mystic", gems: "gem", shockwave: "boom", paws: "pat", ghosts: "ghost", dragon: "roar" };
   function markFx(x, y, on) {
     if (!on) { play("unmark"); return; }
@@ -10577,15 +10581,15 @@ const BHBook = (() => {
   /* ---------- Background: dust, embers, snow and more drifting over the pages ---------- */
   let bgCv = null, bgRaf = 0, bgParts = [], bgLast = 0, bgGlow = null;
   const BG = {
-    gears:    { n: 18, col: () => ["rgba(160,120,50,.55)", "rgba(110,115,125,.55)", "rgba(190,150,70,.5)"][Math.random() * 3 | 0], size: [18, 46], vx: [-0.12, 0.12], vy: [-0.25, -0.05], rune: true, chars: "⚙⚙⚙⛭" },
-    alchemy:  { n: 26, col: () => ["rgba(90,170,80,.7)", "rgba(200,160,60,.7)", "rgba(150,90,200,.6)"][Math.random() * 3 | 0], size: [14, 24], vx: [-0.15, 0.15], vy: [-0.5, -0.15], glow: "#7ddc5a", rune: true, twinkle: true, chars: "☿♃♄♀♂☉☽△▽🜍🜔" },
+    gears:    { n: 18, col: () => ["rgba(160,120,50,.55)", "rgba(110,115,125,.55)", "rgba(190,150,70,.5)"][Math.random() * 3 | 0], size: [18, 46], vx: [-0.12, 0.12], vy: [-0.25, -0.05], rune: true, chars: "⚙" },
+    alchemy:  { n: 26, col: () => ["rgba(90,170,80,.7)", "rgba(200,160,60,.7)", "rgba(150,90,200,.6)"][Math.random() * 3 | 0], size: [14, 24], vx: [-0.15, 0.15], vy: [-0.5, -0.15], glow: "#7ddc5a", rune: true, twinkle: true, chars: "☿♃♄♀♂☉☽△▽" },
     equations:{ n: 26, col: () => `rgba(60,50,90,${0.35 + Math.random() * 0.3})`, size: [13, 22], vx: [-0.15, 0.15], vy: [-0.35, -0.1], rune: true, chars: "∑∫∂π√∞≈θλΔΩ∴∵≠" },
     blades:   { n: 18, col: () => ["rgba(190,195,205,.7)", "rgba(160,60,40,.6)", "rgba(210,180,100,.6)"][Math.random() * 3 | 0], size: [16, 30], vx: [-0.1, 0.1], vy: [0.2, 0.6], rune: true, glow: "rgba(60,60,70,.6)", chars: "⚔†✠⚔" },
-    holy:     { n: 30, col: () => `rgba(255,${215 + Math.random() * 30 | 0},120,.85)`, size: [12, 22], vx: [-0.1, 0.1], vy: [-0.45, -0.15], glow: "#ffd34a", rune: true, twinkle: true, chars: "✝✚☩✦✧☀" },
-    sigils:   { n: 26, col: () => ["rgba(185,140,255,.8)", "rgba(138,224,255,.75)", "rgba(255,140,200,.7)"][Math.random() * 3 | 0], size: [14, 26], vx: [-0.2, 0.2], vy: [-0.3, 0.3], glow: "#9b6bff", rune: true, twinkle: true, wander: true, chars: "✶✷✸✹⚝✺❂" },
+    holy:     { n: 30, col: () => `rgba(255,${215 + Math.random() * 30 | 0},120,.85)`, size: [12, 22], vx: [-0.1, 0.1], vy: [-0.45, -0.15], glow: "#ffd34a", rune: true, twinkle: true, chars: "✝✚✠✦✧☀" },
+    sigils:   { n: 26, col: () => ["rgba(185,140,255,.8)", "rgba(138,224,255,.75)", "rgba(255,140,200,.7)"][Math.random() * 3 | 0], size: [14, 26], vx: [-0.2, 0.2], vy: [-0.3, 0.3], glow: "#9b6bff", rune: true, twinkle: true, wander: true, chars: "✶✷✸✹✺❂" },
     cards:    { n: 22, col: () => ["rgba(150,30,40,.7)", "rgba(30,30,40,.7)"][Math.random() * 2 | 0], size: [16, 28], vx: [0.2, 0.7], vy: [0.4, 1.0], rune: true, wobble: 1.2, chars: "♠♥♦♣" },
-    bones:    { n: 20, col: () => `rgba(${200 + Math.random() * 40 | 0},${200 + Math.random() * 30 | 0},180,.55)`, size: [14, 24], vx: [-0.15, 0.15], vy: [-0.3, -0.08], glow: "rgba(60,200,160,.6)", rune: true, twinkle: true, chars: "☠✝⚰☽" },
-    paws:     { n: 16, col: () => `rgba(110,80,50,${0.35 + Math.random() * 0.3})`, size: [14, 22], vx: [0.3, 0.7], vy: [-0.1, 0.1], rune: true, chars: "🐾" },
+    bones:    { n: 20, col: () => `rgba(${200 + Math.random() * 40 | 0},${200 + Math.random() * 30 | 0},180,.55)`, size: [14, 24], vx: [-0.15, 0.15], vy: [-0.3, -0.08], glow: "rgba(60,200,160,.6)", rune: true, twinkle: true, chars: "☠✝☽" },
+    paws:     { n: 16, col: () => `rgba(110,80,50,${0.35 + Math.random() * 0.3})`, size: [7, 11], vx: [0.3, 0.7], vy: [-0.1, 0.1], paw: true },
     dust:     { n: 70, col: () => `rgba(240,210,150,${0.45 + Math.random() * 0.5})`, size: [1.2, 3.2], vx: [-0.12, 0.12], vy: [-0.18, 0.08], twinkle: true, glow: "#f3d28a" },
     embers:   { n: 70, col: () => `rgba(255,${120 + Math.random() * 90 | 0},40,${0.7 + Math.random() * 0.3})`, size: [1.6, 3.6], vx: [-0.2, 0.2], vy: [-1.3, -0.5], glow: "#ff7b00", wobble: 0.8 },
     snow:     { n: 110, col: () => `rgba(255,255,255,${0.75 + Math.random() * 0.25})`, size: [1.8, 4.5], vx: [-0.3, 0.3], vy: [0.5, 1.5], wobble: 0.6, glow: "rgba(60,75,100,.7)" },
@@ -10656,6 +10660,7 @@ const BHBook = (() => {
       else if (d.lantern) { g.save(); g.translate(p.x, p.y); g.rotate(Math.sin(p.ph) * 0.08); g.beginPath(); g.moveTo(-p.s * 0.7, -p.s); g.lineTo(p.s * 0.7, -p.s); g.lineTo(p.s * 0.55, p.s); g.lineTo(-p.s * 0.55, p.s); g.closePath(); g.fill(); g.shadowBlur = 0; g.globalAlpha = 0.65; g.fillStyle = "#fff3c0"; g.fillRect(-p.s * 0.25, -p.s * 0.2, p.s * 0.5, p.s * 0.8); g.restore(); }
       else if (d.soft) { const gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s * 2.6); gr.addColorStop(0, p.c); gr.addColorStop(0.35, p.c); gr.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, p.s * 2.6, 0, 6.28); g.fill(); }
       else if (d.fog) { const gr = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.s); gr.addColorStop(0, p.c); gr.addColorStop(1, "rgba(140,135,130,0)"); g.fillStyle = gr; g.beginPath(); g.arc(p.x, p.y, p.s, 0, 6.28); g.fill(); }
+      else if (d.paw) { g.save(); g.translate(p.x, p.y); g.rotate(Math.atan2(p.vy, p.vx) + 1.57); const s = p.s; g.beginPath(); g.ellipse(0, s * 0.5, s * 0.75, s * 0.62, 0, 0, 6.28); g.fill(); [[-0.85, -0.35], [-0.3, -0.85], [0.3, -0.85], [0.85, -0.35]].forEach(([a, b]) => { g.beginPath(); g.ellipse(a * s, b * s, s * 0.27, s * 0.34, a * 0.4, 0, 6.28); g.fill(); }); g.restore(); }
       else if (d.rune) { g.font = `${p.s}px serif`; g.fillText(p.ch, p.x, p.y); }
       else if (d.bubble) { g.lineWidth = 1.2; g.beginPath(); g.arc(p.x, p.y, p.s, 0, 6.28); g.stroke(); g.globalAlpha *= 0.6; g.beginPath(); g.arc(p.x - p.s * 0.35, p.y - p.s * 0.35, p.s * 0.25, 0, 6.28); g.fillStyle = "#fff"; g.fill(); }
       else if (d.star) { g.save(); g.translate(p.x, p.y); g.rotate(p.ph * 0.3); g.beginPath(); for (let q = 0; q < 8; q++) { const rr = q % 2 ? p.s * 0.3 : p.s; g.lineTo(Math.cos(q * 0.785) * rr, Math.sin(q * 0.785) * rr); } g.closePath(); g.fill(); g.restore(); }
@@ -13346,17 +13351,17 @@ function bookDialog() {
   openDialog("Book effects", `<div class="stack book-set">
     <p class="hint keep">These are saved on this device only. Every sound and all the music are made by the site itself.</p>
     <div class="book-grid">
-    <b>Changing a page</b>${sel("turn", [["fade", "Fade"], ["page", "Page turn"], ["burn", "Burn away"], ["slide", "Slide away"], ["fold", "Fold up"], ["mist", "Mist"], ["ink", "Ink wash"], ["tear", "Tear into strips"], ["curtain", "Curtains part"], ["zoom", "Zoom through"], ["swirl", "Swirl into a portal"], ["drop", "Drop away"], ["glitch", "Glitch"], ["shatter", "Shatter like glass"], ["crack", "Lightning split"], ["blinds", "Shutters close"], ["melt", "Melt away"], ["iris", "Magic circle closes"], ["dust", "Crumble to dust"], ["flip", "Flip like a card"], ["tv", "Old screen switches off"], ["wind", "Blown away"], ["sink", "Sink under water"], ["arcane", "Spellcasters: unravel into runes"], ["slash", "Fighters: sword slash"], ["brew", "Alchemists: dissolve in a potion"], ["gears", "Gadgeteers: clockwork shutter"], ["scribble", "Savants: struck through in ink"], ["radiance", "The faithful: holy light"], ["claws", "The wild: claw marks"], ["vanish", "Rogues: vanish in smoke"], ["encore", "Artists: bow out to a tune"], ["none", "None"]])}<button class="btn small outline" data-book-try="turn">Try it</button>
-    <b>Clicking</b>${sel("mark", [["none", "None"], ["ink", "Ink blot"], ["glow", "Golden glow"], ["stamp", "Wax seal"], ["sparks", "Forge sparks"], ["flame", "Flame"], ["frost", "Frost"], ["rune", "Arcane rune"], ["lightning", "Lightning"], ["holy", "Holy light"], ["shadow", "Shadow"], ["blood", "Blood drops"], ["poison", "Poison bubbles"], ["leaves", "Leaves"], ["petals", "Petals"], ["coins", "Coins"], ["stars", "Stars"], ["hearts", "Hearts"], ["bubbles", "Bubbles"], ["smoke", "Smoke puff"], ["confetti", "Confetti"], ["pixels", "Pixels"], ["notes", "Music notes"], ["skulls", "Skull"], ["swords", "Crossed swords"], ["dice", "Dice"], ["feathers", "Feathers"], ["sunburst", "Sunburst"], ["slash", "Fighters: blade swipe"], ["arrow", "Hunters: arrow strike"], ["shield", "Guardians: shield"], ["potion", "Alchemists: potion splash"], ["gear", "Gadgeteers: spinning gear"], ["quill", "Savants: quill and notes"], ["eye", "Seers: opening eye"], ["chains", "Binders: chains"], ["crystal", "Spellcasters: crystal shards"], ["soul", "Necromancers: rising soul"], ["moon", "Moon and stars"], ["bats", "Bats"], ["butterflies", "Butterflies"], ["ripple", "Water ripple"], ["fireworks", "Fireworks"], ["circle", "Spell circle"], ["gems", "Gems"], ["shockwave", "Shockwave"], ["paws", "Paw prints"], ["ghosts", "Ghosts"], ["dragon", "Dragon breath"]])}<button class="btn small outline" data-book-try="mark">Try it</button>
+    <b>Changing a page</b>${sel("turn", [["fade", "Fade"], ["page", "Page turn"], ["burn", "Burn away"], ["slide", "Slide away"], ["fold", "Fold up"], ["mist", "Mist"], ["ink", "Ink wash"], ["tear", "Tear into strips"], ["curtain", "Curtains part"], ["zoom", "Zoom through"], ["swirl", "Swirl into a portal"], ["drop", "Drop away"], ["glitch", "Glitch"], ["shatter", "Shatter like glass"], ["crack", "Lightning split"], ["blinds", "Shutters close"], ["melt", "Melt away"], ["iris", "Magic circle closes"], ["dust", "Crumble to dust"], ["flip", "Flip like a card"], ["tv", "Old screen switches off"], ["wind", "Blown away"], ["sink", "Sink under water"], ["arcane", "Unravel into runes"], ["slash", "Sword slash"], ["brew", "Dissolve into a potion"], ["gears", "Clockwork shutter"], ["scribble", "Written in by a quill"], ["radiance", "Holy light"], ["claws", "Claw marks"], ["vanish", "Vanish in smoke"], ["encore", "Bow out to a tune"], ["none", "None"]])}<button class="btn small outline" data-book-try="turn">Try it</button>
+    <b>Clicking</b>${sel("mark", [["none", "None"], ["ink", "Ink blot"], ["glow", "Golden glow"], ["stamp", "Wax seal"], ["sparks", "Forge sparks"], ["flame", "Flame"], ["frost", "Frost"], ["rune", "Arcane rune"], ["lightning", "Lightning"], ["holy", "Holy light"], ["shadow", "Shadow"], ["blood", "Blood drops"], ["poison", "Poison bubbles"], ["leaves", "Leaves"], ["petals", "Petals"], ["coins", "Coins"], ["stars", "Stars"], ["hearts", "Hearts"], ["bubbles", "Bubbles"], ["smoke", "Smoke puff"], ["confetti", "Confetti"], ["pixels", "Pixels"], ["notes", "Music notes"], ["skulls", "Skull"], ["swords", "Crossed swords"], ["dice", "Dice"], ["feathers", "Feathers"], ["sunburst", "Sunburst"], ["slash", "Blade swipe"], ["arrow", "Arrow strike"], ["shield", "Shield"], ["potion", "Potion splash"], ["gear", "Spinning gear"], ["quill", "Quill and notes"], ["eye", "Opening eye"], ["chains", "Chains"], ["crystal", "Crystal shards"], ["soul", "Rising soul"], ["moon", "Moon and stars"], ["bats", "Bats"], ["butterflies", "Butterflies"], ["ripple", "Water ripple"], ["fireworks", "Fireworks"], ["circle", "Spell circle"], ["gems", "Gems"], ["shockwave", "Shockwave"], ["paws", "Paw prints"], ["ghosts", "Ghosts"], ["dragon", "Dragon breath"]])}<button class="btn small outline" data-book-try="mark">Try it</button>
     <b>Click effect on</b>${sel("markOn", [["marks", "Ticking boxes and pips"], ["all", "Every click"]])}<span></span>
     <b>Opening boxes</b>${sel("box", [["unfold", "Unfold"], ["scroll", "Unroll like a scroll"], ["pop", "Pop open"], ["fade", "Fade in"], ["swing", "Swing down like a lid"], ["blur", "Come into focus"], ["slide", "Slide in"], ["magic", "Magic glow"], ["zoom", "Zoom in"], ["none", "None"]])}<span></span>
     <b>Opening lists</b>${sel("dd", [["drop", "Drop down"], ["unroll", "Unroll"], ["fade", "Fade in"], ["pop", "Pop open"], ["cascade", "Cascade, one by one"], ["swing", "Swing down"], ["glow", "Magic glow"], ["none", "None (plain list)"]])}<span></span>
-    <b>Background</b>${sel("bg", [["none", "None"], ["dust", "Drifting dust"], ["embers", "Rising embers"], ["candle", "Candlelight"], ["fog", "Rolling fog"], ["fireflies", "Fireflies"], ["sparkles", "Sparkles"], ["runes", "Floating runes"], ["stars", "Night stars"], ["snow", "Snow"], ["rain", "Rain"], ["ash", "Falling ash"], ["leaves", "Falling leaves"], ["petals", "Cherry petals"], ["bubbles", "Bubbles"], ["lanterns", "Sky lanterns"], ["wisps", "Will-o'-wisps"], ["motes", "Rising light"], ["aurora", "Aurora"], ["shooting", "Shooting stars"], ["sand", "Sandstorm"], ["blizzard", "Blizzard"], ["storm", "Thunderstorm"], ["glitch", "Glitch"], ["notes", "Drifting music notes"], ["feathers", "Falling feathers"], ["void", "Void motes"], ["sigils", "Spellcasters: drifting sigils"], ["blades", "Fighters: falling blades"], ["alchemy", "Alchemists: alchemy symbols"], ["gears", "Gadgeteers: turning gears"], ["equations", "Savants: equations"], ["holy", "The faithful: holy symbols"], ["bones", "Necromancers: bones and wisps"], ["cards", "Tricksters: playing cards"], ["paws", "The wild: paw prints"]])}<span></span>
+    <b>Background</b>${sel("bg", [["none", "None"], ["dust", "Drifting dust"], ["embers", "Rising embers"], ["candle", "Candlelight"], ["fog", "Rolling fog"], ["fireflies", "Fireflies"], ["sparkles", "Sparkles"], ["runes", "Floating runes"], ["stars", "Night stars"], ["snow", "Snow"], ["rain", "Rain"], ["ash", "Falling ash"], ["leaves", "Falling leaves"], ["petals", "Cherry petals"], ["bubbles", "Bubbles"], ["lanterns", "Sky lanterns"], ["wisps", "Will-o'-wisps"], ["motes", "Rising light"], ["aurora", "Aurora"], ["shooting", "Shooting stars"], ["sand", "Sandstorm"], ["blizzard", "Blizzard"], ["storm", "Thunderstorm"], ["glitch", "Glitch"], ["notes", "Drifting music notes"], ["feathers", "Falling feathers"], ["void", "Void motes"], ["sigils", "Drifting sigils"], ["blades", "Falling blades"], ["alchemy", "Alchemy symbols"], ["gears", "Turning gears"], ["equations", "Equations"], ["holy", "Holy symbols"], ["bones", "Bones and crosses"], ["cards", "Playing cards"], ["paws", "Paw prints"]])}<span></span>
     <b>Background sits</b>${sel("bgPos", [["back", "Behind the pages"], ["front", "In front of the pages"]])}<span></span>
     <b>Background strength</b>${sel("bgAmt", [["0.5", "Light"], ["1", "Normal"], ["2", "Heavy"]].map(([v, l]) => [v, l]))}<span></span>
     ${chk("sfx", "Sound effects")}${vol("sfxVol")}<span></span>
     ${chk("music", "Music")}${vol("musicVol")}<span></span>
-    <b>Music style</b>${sel("musicStyle", [["calm", "Calm road (lute and flute)"], ["tavern", "Tavern (lively jig)"], ["dungeon", "Dungeon (dark and slow)"], ["mystic", "Mystic (bright harp)"], ["battle", "Battle (driving drums)"], ["sea", "Sea shanty"], ["desert", "Desert caravan"], ["winter", "Winter night (music box)"], ["christmas", "Christmas (sleigh bells and carol)"], ["haunted", "Haunted crypt"], ["arcane", "Spellcasters: arcane study (harp and glass)"], ["forge", "Fighters: war camp (horn and anvil)"], ["workshop", "Gadgeteers: clockwork workshop"], ["apothecary", "Alchemists: apothecary waltz"], ["chapel", "The faithful: chapel hymn"]])}<span></span>
+    <b>Music style</b>${sel("musicStyle", [["calm", "Calm road"], ["tavern", "Tavern jig"], ["dungeon", "Dungeon"], ["mystic", "Mystic"], ["battle", "Battle march"], ["sea", "Sea shanty"], ["desert", "Desert caravan"], ["winter", "Winter night"], ["christmas", "Christmas"], ["haunted", "Haunted crypt"], ["arcane", "Arcane study"], ["forge", "War camp"], ["workshop", "Clockwork workshop"], ["apothecary", "Apothecary"], ["chapel", "Chapel hymn"]])}<span></span>
     </div>
     ${sheet() ? `<h4 style="margin:12px 0 4px">This character's colour</h4>
     <p class="hint keep">Saved with the character. The class colour is used until you pick another.</p>
