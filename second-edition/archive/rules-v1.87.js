@@ -15466,9 +15466,9 @@ window.BH_RULES = {
      },
      {
       "name": "Deep Imitation",
-      "text": "When you spend significant time **closely studying a willing, restrained, or otherwise cooperative creature or person**, you may record it as Studied. You can't Study yourself or a form you've taken.\n\nWhen you Cast a Spell to take the Full Form of a **Studied** creature, you may take 1 Adaptation above your limit until the Scene ends. If it's a person, you copy their voice, posture, and habits well enough to fool even those closest to them, without the extra ᴍᴀɢ the Oracle would normally add. (You still don't gain their memories or abilities.)\n\nIn addition, when you take the Full Form of a creature that **isn't** Studied, you may Cast with ᴅɪꜱ to take 1 Adaptation above your limit.",
+      "text": "When you spend significant time **closely studying a willing, restrained, or otherwise co-operative creature or person**, you may record it as Studied. You can't Study yourself or a form you've taken.\n\nWhen you Cast a Spell to take the Full Form of a **Studied** creature, you may take 1 Adaptation above your limit until the Scene ends. If it's a person, you copy their voice, posture, and habits well enough to fool even those closest to them, without the extra ᴍᴀɢ the Oracle would normally add. (You still don't gain their memories or abilities.)\n\nIn addition, when you take the Full Form of a creature that **isn't** Studied, you may Cast with ᴅɪꜱ to take 1 Adaptation above your limit.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nField Study. You can Study a creature that isn't cooperative by watching it for a full Scene (even from a distance, or in a fight). Mark 1 Condition when you do.\n\n(B) Advance\nSecond Nature. You don't need a part of a Studied creature or person to take its Full Form, if you've taken that Full Form before.",
+      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nField Study. You can Study a creature that isn't co-operative by watching it for a full Scene (even from a distance, or in a fight). Mark 1 Condition when you do.\n\n(B) Advance\nSecond Nature. You don't need a part of a Studied creature or person to take its Full Form, if you've taken that Full Form before.",
       "used": false,
       "fields": [
        "Studied"
@@ -21372,7 +21372,7 @@ window.BH_RULES = {
         },
         {
          "name": "Badge and Cudgel",
-         "text": "You hold legal authority in your town. #Nonplayers cooperate unless they have something to hide.",
+         "text": "You hold legal authority in your town. #Nonplayers co-operate unless they have something to hide.",
          "adv": true
         }
        ]
@@ -21996,7 +21996,7 @@ window.BH_RULES = {
    },
    {
     "name": "Dazed (FIN, INS)",
-    "note": "Your head is ringing and your hands won't cooperate. Each mark gives -1 to your FIN and INS rolls.\n\nClear a Debility with Treat a Debility.\n\nIf you ever mark your **last** Debility box (all three Debilities full), you drop to 0 HP and **Face Death**. Afterwards, clear 1 Debility box."
+    "note": "Your head is ringing and your hands won't co-operate. Each mark gives -1 to your FIN and INS rolls.\n\nClear a Debility with Treat a Debility.\n\nIf you ever mark your **last** Debility box (all three Debilities full), you drop to 0 HP and **Face Death**. Afterwards, clear 1 Debility box."
    },
    {
     "name": "Confused (PRE, KNO)",
@@ -49108,7 +49108,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "You grant a form of life to inanimate objects. **Cast a Spell** on an object you can touch.\n**✷On a ❮7+❯**, it can move on its own and speak a language you know until the Scene ends, and you open a psychic link with sentient objects. **✷On a ❮7-9❯**, it is uncooperative or hostile."
+     "text": "You grant a form of life to inanimate objects. **Cast a Spell** on an object you can touch.\n**✷On a ❮7+❯**, it can move on its own and speak a language you know until the Scene ends, and you open a psychic link with sentient objects. **✷On a ❮7-9❯**, it is unco-operative or hostile."
     },
     {
      "name": "Peacebind",
@@ -51344,7 +51344,7 @@ window.BH_RULES = {
      "text": "When you Make Camp, set this card's counter to your INS.\n\nLower it by 1 to clear 1 Stress on a #Being within #Touch, or to give a #Player within #Touch ᴀᴅᴠ on their next Move."
     },
     {
-     "name": "Cooperation",
+     "name": "Co-operation",
      "lv": 6,
      "type": "Ability",
      "recall": "1",

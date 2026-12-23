@@ -1,5 +1,5 @@
 /* Brightheart Rules Archive.
-   Shows the v1.87 "Many Uses" rules word for word from the frozen copy in rules-v1.87.js.
+   Shows the first-edition rules word for word from rules-v1.87.js.
    Nothing here is used by the live sheet; it only keeps the old rules readable. */
 (function () {
   "use strict";
@@ -100,17 +100,17 @@
   section("bands", "The 2d6 result bands (10+, 7-9, 6-)", "The narrative dice, read with Reading an old Move.", [mv("Rolls & Results")]);
   section("small-parties", "Small Parties variant", "Nothing yet.", [variant("Small Parties")]);
 
-  // Rules tried in the second-edition preview and then cut.
+  // Rules tried and then cut.
   for (const x of window.BH_CUT2E || []) {
-    section(x.id, x.title + " (second-edition preview)", x.replaced, [["The rules as they were", r(x.md)], x.also ? ["Other text that changed with it", r(x.also)] : null]);
+    section(x.id, x.title, x.replaced, [["The rules as they were", r(x.md)], x.also ? ["Other text that changed with it", r(x.also)] : null]);
   }
 
 
-  // Card, gear and Path text as it stood just before it moved onto the narrative dice (v2.16).
+  // Card, gear and Path text before the narrative dice.
   const P = (window.BH_RULES_PRE || {}), pref = P.ref || {};
   if (P.meta) {
-    toc.push(["pre-sweep", "Cards, gear and Paths before the narrative-dice sweep"]);
-    let hp = '<section class="box arch" id="pre-sweep"><h2>Cards, gear and Paths before the narrative-dice sweep</h2><p class="note">Word for word from v2.16 (<code>archive/rules-v2.16.js</code>): Hope, Fear, ᴀᴅᴠ and ᴅɪꜱ, ❮10+❯ results, dice ᴅᴍɢ, Afflictions, Toughness and the old Stats, before they became Advantage, Threat, Boost and Setback dice, Successes, flat ᴅᴍɢ, Suffering and #Block.</p>';
+    toc.push(["pre-sweep", "Cards, gear and Paths before the narrative dice"]);
+    let hp = '<section class="box arch" id="pre-sweep"><h2>Cards, gear and Paths before the narrative dice</h2><p class="note">Word for word, with Hope, Fear, ᴀᴅᴠ and ᴅɪꜱ, ❮10+❯ results, dice ᴅᴍɢ, Afflictions, Toughness and the first-edition Stats.</p>';
     const det = (id, title, body) => `<details class="arch-src" id="${id}"><summary>${esc(title)}</summary><div class="prose">${body}</div></details>`;
     hp += "<h3>Domain cards</h3>";
     for (const d of P.domains || []) hp += det("pre-dom-" + slug(d.name || ""), d.name || "", (d.desc ? r(d.desc) : "") + (d.cards || []).map((c) => `<h4>${esc(c.name || "")}</h4>` + r(c.text || "")).join(""));
@@ -129,9 +129,9 @@
     out.push(hp + "</section>");
   }
 
-  // Every v1.87 Move, word for word.
-  toc.push(["moves", "Every v1.87 Move"]);
-  let h = '<section class="box arch" id="moves"><h2>Every v1.87 Move</h2><p class="note">The text every Move had before the second edition, including the ones that were reworked.</p>';
+  // Every first-edition Move, word for word.
+  toc.push(["moves", "Every first-edition Move"]);
+  let h = '<section class="box arch" id="moves"><h2>Every first-edition Move</h2>';
   for (const g of ref.moves || []) {
     h += `<h3 id="group-${esc(g.id)}">${esc(g.name)} Moves</h3>`;
     for (const c of g.cards || []) {
@@ -140,16 +140,14 @@
   }
   out.push(h + "</section>");
 
-  // Every v1.87 reference page.
-  toc.push(["pages", "Every v1.87 reference page"]);
-  h = '<section class="box arch" id="pages"><h2>Every v1.87 reference page</h2>';
+  // Every first-edition reference page.
+  toc.push(["pages", "Every first-edition reference page"]);
+  h = '<section class="box arch" id="pages"><h2>Every first-edition reference page</h2>';
   for (const p of ref.pages || []) {
     h += `<details class="arch-src" id="page-${slug(p.title)}"><summary>${esc(p.title)}</summary><div class="prose">${r(p.text)}</div></details>`;
   }
   out.push(h + "</section>");
 
-  const ver = (R.meta && (R.meta.version || R.meta.v)) || "1.87";
-  document.getElementById("arch-ver").textContent = String(ver);
   document.getElementById("arch-toc").innerHTML = toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join("");
   document.getElementById("arch-body").innerHTML = out.join("\n");
   if (location.hash) {

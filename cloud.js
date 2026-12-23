@@ -223,12 +223,16 @@ MOD.saveRulesNow = () => { if (!isOracle()) return; clearTimeout(rulesTimer); re
 MOD.saveRulesSoon = () => { if (!isOracle()) return; clearTimeout(rulesTimer); say("Rule changes…"); rulesTimer = setTimeout(pushRules, 1500); };
 async function pushRules() {
   if (!isOracle()) return;
-  for (let i = 0; i < 2; i++) {
-    const { data, error } = await sb.rpc("save_rules", { p_base: rulesVer, p_data: api.getRules() });
-    if (error) { say("Couldn't save rules online"); return; }
-    rulesVer = data.version; if (data.ok) { say("Rules saved online"); return; }
-  }
+  if (rulesConflict) { popup("Rules not saved", "<p>Someone else saved the rules. Reload before saving again.</p>"); return; }
+  const { data, error } = await sb.rpc("save_rules", { p_base: rulesVer, p_data: api.getRules() });
+  if (error) { say("Couldn't save rules online"); return; }
+  if (data.ok) { rulesVer = data.version; say("Rules saved online"); return; }
+  // Another Oracle saved first. Writing over their version would lose their work, so stop here.
+  rulesConflict = true;
+  say("Someone else saved the rules. Reload before saving again.");
+  popup("Rules not saved", "<p>Someone else saved the rules. Reload before saving again.</p>");
 }
+let rulesConflict = false;
 async function refreshChars() {
   try {
     const { data, error } = await sb.from("characters").select("id,owner,visibility,disabled,version,updated_at");
@@ -237,7 +241,7 @@ async function refreshChars() {
     let dirty = false;
     for (const id of Object.keys(chars)) if (!ids.has(id) && chars[id].ro) { delete chars[id]; dirty = true; }
     for (const row of data) {
-      const w = chars[row.id], busy = api.isDirty() && api.cur === row.id;
+      const w = chars[row.id], busy = api.isDirty(row.id);
       if (!w || (M[row.id] && row.version > M[row.id].cv && !busy)) { await pullChar(row.id); dirty = true; }
       else { w.vis = row.visibility; w.disabled = row.disabled; w.ro = !isOracle() && (w.owner !== me.id || row.disabled); }
     }
@@ -250,6 +254,7 @@ async function pullChar(id) {
   if (!data) return;
   const w = wrap(data), old = api.chars[id];
   if (w) { if (old && old.sheet) { replaceIn(old.sheet, w.sheet); Object.assign(old, { ...w, sheet: old.sheet }); } else api.chars[id] = w; }
+  if (id === api.cur && api.resnap) api.resnap();
 }
 
 
@@ -262,7 +267,7 @@ function subscribe() {
     if (p.eventType === "DELETE") { delete api.chars[id]; if (api.cur === id) api.cur = Object.keys(api.chars)[0] || null; api.fillCharacterList(); api.render(); return; }
     const m = M[id];
     if (m && p.new.version <= m.cv) return;
-    if (api.isDirty() && api.cur === id) return;      // our next save will merge
+    if (api.isDirty(id)) return;      // our next save will merge
     await pullChar(id); api.fillCharacterList(); if (api.cur === id || !api.chars[api.cur]) api.render();
   });
   on("rules", async () => {
