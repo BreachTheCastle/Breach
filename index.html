@@ -3171,6 +3171,10 @@ function upgradeCharacter(s) {
       tags: { "Attuned": "Soulbound", "Shrug Off (Hazards)": "Shrug (Hazards)", "Infused (Affliction; X)": "Infused (Hazard; X)" },
       options: { mesmer: { "Fear": "Terror" } },
     };
+    // These weapon tags have no number: "#Support (2; Touch)" is "#Support (Touch)", "#Serrated (8)" is "#Serrated".
+    const plainTag = t => String(t)
+      .replace(/^(#?Support) \((?:X|\d+); (\w+)\)$/, "$1 ($2)")
+      .replace(/^(#?(?:Quick Shot|Serrated|Catalytic|Destructive|Disturbing|Persuasive|Dulled)) \([^)]*\)$/, "$1");
     const e = s.e2;
     if (e) {
       const ren = (o, n) => {
@@ -3190,8 +3194,14 @@ function upgradeCharacter(s) {
       if (RENAMED.items[p.name]) p.name = RENAMED.items[p.name];
       // Saved tags keep their "#"; the Exosuit's armor tag was called Bonded for a while, which is also a weapon tag.
       const rt = t => { const h = String(t).startsWith("#"), b = h ? String(t).slice(1) : String(t), n = RENAMED.tags[b] || (p.name === "Rune-Forged Exosuit" && b === "Bonded" ? "Soulbound" : null); return n ? (h ? "#" : "") + n : t; };
-      if (Array.isArray(p.tags)) p.tags = p.tags.map(rt);
-      if (Array.isArray(p.custom?.tags)) p.custom.tags = p.custom.tags.map(rt);
+      if (Array.isArray(p.tags)) p.tags = p.tags.map(rt).map(plainTag);
+      if (Array.isArray(p.custom?.tags)) p.custom.tags = p.custom.tags.map(rt).map(plainTag);
+    }
+    // A Signature Weapon keeps the Features and upgrades picked for it.
+    for (const p of s.paths || []) for (const ms of Object.values(p?.moves || {})) {
+      if (!ms?.sw) continue;
+      for (const k in ms.sw.f || {}) if (typeof ms.sw.f[k] === "string") ms.sw.f[k] = plainTag(ms.sw.f[k]);
+      for (const u of Object.values(ms.sw.up || {})) if (typeof u?.t === "string") u.t = plainTag(u.t);
     }
     const opt = RENAMED.options[s.cls];
     if (opt && s.move) { const fx = o => { for (const k in o) { const v = o[k]; if (typeof v === "string" && opt[v]) o[k] = opt[v]; else if (v && typeof v === "object") fx(v); } }; fx(s.move); }
@@ -6108,7 +6118,7 @@ const SW_EXTRA = ["Hideable", "Hushed", "Worn", "Lifesteal", "Spellconduit", "Re
 // Drawbacks, Uses bookkeeping and Materials are never Features.
 const SW_SKIP = /^(Distinctive|Frail|Ammo|Uses|Cumbersome|Ponderous|Difficult|Taxing|Clumsy|Metal|Wood|Stone|Hide)\b/;
 // Too strong for one Feature, or made for one specific weapon: they only come from found or crafted weapons.
-const SW_BANNED = ["Locked-On", "Devastating", "Omnipresent", "Refined (X)", "Bane (Targets)", "Piercing", "Recursive", "Destructive (X)", "Extending", "Trusty", "Dreadbound", "Heart's Desire", "Living Wood", "Siphoning", "Rallying", "Teed", "Pompous", "Painful", "Aimed", "Reloading", "Entangle", "Shrug Off (Afflictions)", "Reach", "Sharpening", "Bonded"];
+const SW_BANNED = ["Locked-On", "Devastating", "Omnipresent", "Refined (X)", "Bane (Targets)", "Piercing", "Recursive", "Destructive", "Extending", "Trusty", "Dreadbound", "Heart's Desire", "Living Wood", "Siphoning", "Rallying", "Teed", "Pompous", "Painful", "Aimed", "Reloading", "Entangle", "Shrug Off (Afflictions)", "Reach", "Sharpening", "Bonded"];
 const swTags = () => (R.tags || []).filter(t => ((t.kind === "Weapon" && SW_TAG_CATS.includes(t.cat)) || SW_EXTRA.includes(t.name)) && !SW_SKIP.test(t.name) && !SW_BANNED.includes(t.name)).map(t => t.name).sort((a, b) => a.localeCompare(b));
 const swTagBase = n => String(n || "").replace(/\s*\(.*$/, "").trim();
 const swArr = o => Array.isArray(o) ? o : Object.entries(o || {}).reduce((r, [k, v]) => { r[+k] = v; return r; }, []);

@@ -3,9 +3,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798050055717,
-  "version": "v2.34",
-  "vname": "Round Table"
+  "stamp": 1798067185663,
+  "version": "v2.35",
+  "vname": "Fair Trade"
  },
  "ref": {
   "notes": {
@@ -17797,7 +17797,7 @@ window.BH_RULES = {
     "text": "Best at its longest listed range. Attacking from its shortest listed range, it deals 1 less ᴅᴍɢ (min 1)."
    },
    {
-    "name": "Support (X; Range)",
+    "name": "Support (Range)",
     "kind": "Weapon",
     "cat": "ᴅᴍɢ & Area",
     "text": "While you hold it, your Primary weapon deals +1 ᴅᴍɢ to targets within the named range."
@@ -18037,7 +18037,7 @@ window.BH_RULES = {
     "text": "When you attack, take 1 Condition (Ashamed or Exhausted) to also attack one other creature in range with the same roll. Once per attack."
    },
    {
-    "name": "Quick Shot (X)",
+    "name": "Quick Shot",
     "kind": "Weapon",
     "cat": "Attack Features",
     "text": "When you hit, spend 2 Advantage to make your Primary weapon deal +1 ᴅᴍɢ."
@@ -18157,10 +18157,10 @@ window.BH_RULES = {
     "text": "A Triumph with it deals +2 more ᴅᴍɢ on top of the Critical."
    },
    {
-    "name": "Serrated (X)",
+    "name": "Serrated",
     "kind": "Weapon",
     "cat": "ᴅᴍɢ Features",
-    "text": "When you hit, it deals at least X ᴅᴍɢ, whatever lowers it."
+    "text": "#Block and #Aegis can't lower its ᴅᴍɢ."
    },
    {
     "name": "Sharpening",
@@ -18193,19 +18193,19 @@ window.BH_RULES = {
     "text": "**Reaction.** When a creature within its range deals ᴅᴍɢ to you, take 1 Condition (Exhausted or Angry) to make it lose X HP."
    },
    {
-    "name": "Catalytic (X)",
+    "name": "Catalytic",
     "kind": "Weapon",
     "cat": "Status & Support Features",
     "text": "When you hit, take 1 Condition (Exhausted or Angry) to add 1 Boost die to a #Companion's next attack within #Room."
    },
    {
-    "name": "Destructive (X)",
+    "name": "Destructive",
     "kind": "Weapon",
     "cat": "Status & Support Features",
     "text": "When you hit, every #Foe within #Step takes 1 Condition (Exhausted or Angry)."
    },
    {
-    "name": "Disturbing (X)",
+    "name": "Disturbing",
     "kind": "Weapon",
     "cat": "Status & Support Features",
     "text": "When you defeat a creature with it, every #Foe within #Room takes 1 Condition (Exhausted or Torn)."
@@ -18277,7 +18277,7 @@ window.BH_RULES = {
     "text": "**Reaction.** When a foe's melee attack would hit you, mark a Use of the weapon's Uses, if it has any, or take 1 Condition (Exhausted or Angry): take 1 less ᴅᴍɢ."
    },
    {
-    "name": "Persuasive (X)",
+    "name": "Persuasive",
     "kind": "Weapon",
     "cat": "Status & Support Features",
     "text": "Before a Presence roll, take 1 Condition (Exhausted or Torn) to add 1 Boost die."
@@ -18445,7 +18445,7 @@ window.BH_RULES = {
     "text": "When you hit, spend 2 Advantage: the target takes Suffering (withering), and its attacks deal 1 less ᴅᴍɢ until the Scene ends."
    },
    {
-    "name": "Dulled (X)",
+    "name": "Dulled",
     "kind": "Weapon",
     "cat": "Drawbacks",
     "text": "Deals 1 less ᴅᴍɢ (min 1)."
@@ -18704,7 +18704,7 @@ window.BH_RULES = {
    },
    {
     "title": "Weapons",
-    "text": "## How Weapons Work\n\nEvery weapon lists its **ᴅᴍɢ**, its cost and its tags. When you hit with *Trade Blows*, you deal the weapon's **ᴅᴍɢ**, +1 for each Success beyond the first. Light weapons deal 1, most deal 2, and heavy ones deal 3. Every character always has an **Unarmed Strike** (1 **ᴅᴍɢ**), but it needs an empty Primary or Secondary slot.\n\n**How a weapon is written:** name, **ᴅᴍɢ**, the plain facts (Slot and Type, Mode and Range, Grip, Stat, Material, Ammo), then the **#tags** that change how it plays. Weapons with an Ammo need the matching **Ammunition** item (see Gear). Examples:\n\n**Shortspear** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Guard #Two-Hand Boost (1)\n\n**Longbow** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: AGI · Wood (Yew) · Ammo: Arrows — #Reach\n\n### Primary & Secondary Weapons\n\nYou carry weapons in two slots, and you can attack with either one.\n\n✦ **Primary slot:** one #Primary weapon at a time. A #Two-Handed Primary fills both hands, so you can't hold a Secondary weapon with it.\n✦ **Secondary slot:** one #Secondary weapon at a time, and only while your Primary weapon is #One-Handed. Secondary weapons are off-hand gear: shields, small blades and foci. A #Primary weapon with #Versatile (Secondary) can go here too, and a Secondary weapon with #Versatile (Primary) can be held as your Primary.\n✦ **Out of danger:** swap weapons between your pack and your slots for free.\n✦ **In a fight:** readying or stowing a weapon takes your Maneuver (free from a Weapon Harness or Scabbard). Handing an item to a #Companion within #Touch is a Maneuver too. When danger starts, you hold whatever was in your slots at your last calm moment.\n✦ **Ambushes:** if you see a threat coming or you're sneaking up on someone, say which weapons you draw. While it's still calm, that's free.\n✦ **Stockpiled Secondary weapons:** throwing knives, javelins and the like stay in your Secondary slot. You never fetch them back; you always have another.\n✦ **Worn items:** gloves, gauntlets and wraps with #Worn are worn, not held. A Worn item works while the same hand holds a weapon. Each attack uses one source: the weapon you hold or the Worn hand, never both.\n\n**Physical and Magical:** a weapon's type is the type of **ᴅᴍɢ** it deals. Magical weapons are casting implements and enchanted tools. Attacking with one is a weapon attack, not a spell, so it has no ᴍᴀɢ. Magical **ᴅᴍɢ** can harm creatures that ordinary weapons can't, like ghosts.\n\n**Weapon mode:** #Melee, #Ranged and #Hybrid show how a weapon is meant to be used. Using it another way is an improvised use.\n\n**Stat:** a weapon names the Stat you roll with it. If it names two, pick either. **BRA** suits raw power, **AGI** quick or precise weapons, **CUN** weapons used by feel, **PRE** flashy weapons like whips and cutlasses, **INT** weapons that need skill and study.\n\n**Arcane foci:** to *Cast a Spell* you need an arcane focus: a weapon with #Focus in your Primary or Secondary slot. Some foci are part of you, like a tattoo or a bloodline mark, and always count.\n\n**Sparing a life:** whenever an attack would kill a creature, you can knock it out instead.\n\n**Zero ᴅᴍɢ:** if armor or a tag would bring a hit's **ᴅᴍɢ** below 0, it deals 0. The attack still lands, but nothing gets through.\n\n**Hazard tags:** #Bleeding, #Burning, #Freezing, #Toxic and #Wasting let you spend 2 Advantage on a hit to give the target **Suffering**. A #Player who would take it can *Weather It*.\n\n**Ranges:** a weapon lists its longest range and works at every shorter one too. A #Ranged weapon used on a target within #Touch adds 1 Setback die, unless it's #Hybrid or #Thrown.\n\n**Improvised use:** using a weapon outside its range, or another way that fits the object (like clubbing someone with a crossbow), adds 1 Setback die, and only the ranges and tags that make sense apply.\n\n**Overlapping tags:** the same tag from two sources doesn't stack. Use the better one.\n\n### Weapon Grades\n\nEvery weapon comes in four Grades: **Common** (the plain name), **Improved**, **Advanced** and **Legendary**. Most weapons add +1 / +2 / +3 at higher Grades; light weapons add +1 / +1 / +2. Each entry lists its own.\n\n| **Grade** | **ᴅᴍɢ** | **Cost** |\n| **Common** | As listed | As listed |\n| **Improved** | +1 | × 4 |\n| **Advanced** | +2 | × 16 |\n| **Legendary** | +3 | × 64 |\n\n**Upgrading:** pay the cost of the next Grade minus the cost of the Grade you own, and hand over the old weapon. Some Grades also give an extra upgrade, written in the entry: a number on a tag going up (*old → new*), a drawback gone (*No longer Clumsy*), or a new tag (*Gains Reliable*). Each Grade keeps every earlier upgrade.\n\n## Weapon Lists\n\nEach entry is written the way it goes on your sheet. Cost is in Coin. Ammunition is a separate item. Each family is sorted from cheapest to most expensive. The material shown is the common default; any weapon could be made from another material.\n\n## Melee Weapons\n\n### Fists & Gloves\n\n| **As written** | **Cost** |\n| **Unarmed Strike** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI | Free |\n| **Brass Knuckles** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Brass) — #Worn #Wrest #Hideable #Versatile (Secondary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Cestus** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Worn #Bleeding #Versatile (Secondary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Katar** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Worn #Piercing #Versatile (Secondary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Martial Rings** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Iron) — #Exploding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Knuckle Blades** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Exploding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 375 / Advanced 1500 / Legendary 6000 |\n| **Powered Gauntlet** — 2 **ᴅᴍɢ** — Secondary, Physical · Ranged (Room) · One-Handed · Stat: INT · Metal (Iron) — #Charged\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 900 / Legendary 3600 |\n| **Talon Blades** — 4 **ᴅᴍɢ** — Primary, Physical · Hybrid (Room) · Two-Handed · Stat: AGI · Metal (Steel) — #Exploding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Knuckle Claws** — 4 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Doubled Up | 3600 |\n| **Impact Gauntlet** — 6 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive | 6000 |\n| **Severed Dragon Claw** — 6 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Iron) — #Cumbersome (Agility) #Destructive (1) | 6000 |\n\n### Knives & Small Blades\n\n| **As written** | **Cost** |\n| **Cooking Knife** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Hideable #Versatile (Primary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 5 / Improved 20 / Advanced 80 / Legendary 320 |\n| **Small Dagger** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable #Versatile (Primary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 15 / Improved 60 / Advanced 240 / Legendary 960 |\n| **Cleaver** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Brutal #Wrecker (Wood)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Dagger** — 1 **ᴅᴍɢ** — Primary, Physical · Hybrid (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Bleeding #Thrown #Versatile (Secondary) #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Sickle** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Hook #Versatile (Secondary) #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Perfume Bottle** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Step) · One-Handed · Stat: PRE · Glass — #Thrown #Infused ([[Suffering]] (poison); 2) #Stocked (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 30 / Improved 120 / Advanced 480 / Legendary 1920 |\n| **Large Fork** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Ash) — #Support (2; Touch)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, Support (2; Touch) → Support (3; Touch)\n **Advanced:** Support (3; Touch) → Support (4; Touch)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Paring Knife** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Support (2; Touch)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, Support (2; Touch) → Support (3; Touch)\n **Advanced:** Support (3; Touch) → Support (4; Touch)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Throwing Knives** — 1 **ᴅᴍɢ** — Secondary, Physical · Hybrid (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled #Hurled #Versatile (Primary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Wooden Stake** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Support (2; Touch)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, Support (2; Touch) → Support (3; Touch)\n **Advanced:** Support (3; Touch) → Support (4; Touch)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Parrying Dagger** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Parry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 55 / Improved 225 / Advanced 900 / Legendary 3600 |\n| **Stiletto** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Piercing #Hideable #Versatile (Primary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Main-Gauche** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Metal (Steel) — #Guard #Wrest #Versatile (Primary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Twisted Dagger** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: INT · Metal (Steel) — #Piercing #Toxic\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Collapsible Baton** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Nonlethal\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** Gains Retry | 225 / Advanced 900 / Legendary 3600 |\n| **Surgeon's Scalpel** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: INT · Metal (Steel) — #Scary (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**, Scary (1) → Scary (2)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 375 / Advanced 1500 / Legendary 6000 |\n| **Bladed Star** — 4 **ᴅᴍɢ** — Primary, Physical · Ranged (Room) · One-Handed · Stat: INT · Metal (Steel) — #Rebounding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Primer Shard** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: CUN · Stone (Crystal) — #Locked-On | 3600 |\n| **Void Needle** — 3 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Inverted | 3600 |\n| **Curved Dagger** — 5 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Serrated (8) | 6000 |\n\n### Swords\n\n| **As written** | **Cost** |\n| **Machete** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Bleeding #Retry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 40 / Improved 160 / Advanced 640 / Legendary 2560 |\n| **Cutlass** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Scimitar** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Shortsword** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Retry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Bladed Fan** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Parry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 95 / Improved 375 / Advanced 1500 / Legendary 6000 |\n| **Falchion** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: AGI · Metal (Steel) — #Brutal\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Hooksword** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: AGI · Metal (Steel) — #Hook #Guard #Wrest #Versatile (Secondary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Katana** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Sabre** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Bleeding #Retry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Shadowblade** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Versatile (other ᴅᴍɢ type)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Broadsword** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Sunder (1) #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, Sunder (1) → Sunder (2)\n **Advanced:** 4 **ᴅᴍɢ**, Sunder (2) → Sunder (3)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Longsword** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Guard #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Rapier** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: PRE · Metal (Steel) — #Guard #Dueling #Follow-Up\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Estoc** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: AGI · Metal (Steel) — #Reach #Piercing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n| **Twinblades** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA/AGI · Metal (Steel) — #Retry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Greatsword** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Sweep\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Fearmonger** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Dreadbound\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Cane Sword** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 375 / Advanced 1500 / Legendary 6000 |\n| **Gilded Falchion** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Steel) — #Powerful\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Urok Broadsword** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Deadly (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 375 / Advanced 1500 / Legendary 6000 |\n| **Flickerfly Blade** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Sharpening\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Ghostblade** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Versatile (other ᴅᴍɢ type)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Meridian Cutlass** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Dueling\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Platinum Estoc** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Piercing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Retractable Saber** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Singing Sword** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: PRE · Metal (Steel) — #Bolstering\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Bravesword** — 5 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Ponderous #Block (1 All)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Dual-Ended Sword** — 5 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick | 7200 |\n\n### Axes\n\n| **As written** | **Cost** |\n| **Hatchet** — 1 **ᴅᴍɢ** — Primary, Physical · Hybrid (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Thrown #Versatile (Secondary) #Wrecker (Wood) #Retry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Woodcutter's Axe** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Wrecker (Wood) #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 40 / Improved 160 / Advanced 640 / Legendary 2560 |\n| **Throwing Axes** — 1 **ᴅᴍɢ** — Secondary, Physical · Hybrid (Touch, Step) · One-Handed · Stat: AGI · Metal (Iron) — #Hurled #Uses (3) #Wrecker (Wood)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Uses (3) → Uses (4)\n **Advanced:** Uses (4) → Uses (5)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Battle Axe** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA · Metal (Iron) — #Bleeding #Wrecker (Wood) #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Butcher's Axe** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Ponderous\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **War Pick** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA · Metal (Steel) — #Piercing #Sunder (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, Sunder (1) → Sunder (2)\n **Advanced:** 4 **ᴅᴍɢ**, Sunder (2) → Sunder (3)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Greataxe** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Knockback\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Returning Axe** — 2 **ᴅᴍɢ** — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Iron) — #Returning\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 225 / Advanced 900 / Legendary 3600 |\n| **Labrys Axe** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Aegis (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Ricochet Axes** — 5 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Metal (Iron) — #Bouncing | 7200 |\n| **Sledge Axe** — 7 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Cumbersome (Agility) #Destructive (1) | 7200 |\n\n### Clubs, Hammers & Maces\n\n| **As written** | **Cost** |\n| **Log** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Wood (Oak) — #Knockback #Heavy (1) #Frail (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, Frail (3) → Frail (6)\n **Advanced:** 4 **ᴅᴍɢ**, Frail (6) → Frail (9)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 5 / Improved 20 / Advanced 80 / Legendary 320 |\n| **Club** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI · Wood (Oak) — #Knockback #Sunder (1) #Weatherproof\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Sunder (1) → Sunder (2)\n **Advanced:** 3 **ᴅᴍɢ**, Sunder (2) → Sunder (3)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 10 / Improved 40 / Advanced 160 / Legendary 640 |\n| **Baton** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Oak) — #Versatile (Secondary) #Guard #Wrest\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Hammer** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Knockback #Wrest #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Sap** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Hide (Leather) — #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Iron Skillet** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Rolling Pin** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Greatclub** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Wood (Oak) — #Knockback #Piercing #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Mace** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Knockback #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Battle Bat** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Teed\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Meteor Hammer** — 2 **ᴅᴍɢ** — Primary, Physical · Hybrid (Room) · Two-Handed · Stat: AGI · Metal (Iron) — #Returning\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Morningstar** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Knockback #Bleeding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Sledgehammer (Iron)** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Knockback #Wrecker (Stone) #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Common:** Gains Cumbersome (Agility), Gains Powerful, No longer Knockback, No longer Wrecker (Stone), No longer Clumsy\n **Improved:** 3 **ᴅᴍɢ**, Gains Knockback, Gains Wrecker (Stone), No longer Cumbersome (Agility), No longer Powerful\n **Improved:** Gains Cumbersome (Agility), Gains Powerful, No longer Knockback, No longer Wrecker (Stone)\n **Advanced:** 4 **ᴅᴍɢ**, Gains Knockback, Gains Wrecker (Stone), No longer Cumbersome (Agility), No longer Powerful\n **Advanced:** Gains Cumbersome (Agility), Gains Powerful, No longer Knockback, No longer Wrecker (Stone)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Knockback, Gains Wrecker (Stone), Gains Retry, No longer Cumbersome (Agility), No longer Powerful\n **Legendary:** Gains Cumbersome (Agility), Gains Powerful, No longer Knockback, No longer Wrecker (Stone) | 100 / Common 100 / Improved 400 / Improved 400 / Advanced 1600 / Advanced 1600 / Legendary 6400 / Legendary 6400 |\n| **Warhammer** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Knockback #Piercing #Shield-Breaker #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Maul** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Knockback #Sunder (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**, Sunder (1) → Sunder (2)\n **Advanced:** 5 **ᴅᴍɢ**, Sunder (2) → Sunder (3)\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n| **Greathammer** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Knockback #Wrecker (Stone) #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Tinker's Hammer** — 3 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Trusty\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 900 / Legendary 3600 |\n| **Blitz Hammer** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Accelerator\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Hammer of Wrath** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Devastating\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n\n### Torches & Lights\n\n| **As written** | **Cost** |\n| **Torch** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Burning #Illuminating #Frail (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Frail (3) → Frail (6)\n **Advanced:** Frail (6) → Frail (9)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 5 / Improved 20 / Advanced 80 / Legendary 320 |\n| **War Lighter** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Brass) — #Burning #Illuminating #Frail (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Frail (3) → Frail (6)\n **Advanced:** Frail (6) → Frail (9)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 10 / Improved 40 / Advanced 160 / Legendary 640 |\n| **Oil Lantern** — 1 **ᴅᴍɢ** — Secondary, Physical · Hybrid (Touch, Step) · One-Handed · Stat: AGI · Metal (Iron) — #Hurled #Burning #Illuminating #Frail (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Frail (3) → Frail (6)\n **Advanced:** Frail (6) → Frail (9)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Bullseye Lantern** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Brass) — #Illuminating #Weatherproof #Frail (6)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Frail (6) → Frail (9)\n **Advanced:** Frail (9) → Frail (12)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n\n### Shields\n\n| **As written** | **Cost** |\n| **Buckler** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Oak) — #Aegis (1) #Guard\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Advanced:** Aegis (2) → Aegis (3)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 40 / Improved 160 / Advanced 640 / Legendary 2560 |\n| **Barrel Lid Shield** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Advanced:** Aegis (2) → Aegis (3)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Fighting Cloak** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Hide (Leather) — #Block (1 All)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ** | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Table Shield** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (2) #Ponderous\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (2) → Aegis (3)\n **Advanced:** Aegis (3) → Aegis (4)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Round Shield** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (1) #Guard #Knockback\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Advanced:** Aegis (2) → Aegis (3)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Kite Shield** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Steel) — #Aegis (1) #Guard #Weatherproof\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Advanced:** Aegis (2) → Aegis (3)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Spiked Shield** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Aegis (1) #Guard #Bleeding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Advanced:** Aegis (2) → Aegis (3)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Tower Shield** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (2) #Guard #Block (1 Physical) #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** Aegis (2) → Aegis (3)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Braveshield** — 3 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Sheltering | 3600 |\n\n### Whips & Flails\n\n| **As written** | **Cost** |\n| **Chain Whip** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Hook\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Festival Whip** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Startling #Dulled (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Grappler** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Hook\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Lasso** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Roped #Entangle (1/1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Towline Hook** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Hook\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Whip** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: PRE · Hide (Leather) — #Reach #Bleeding #Harass #Frail (8)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Frail (8) → Frail (11)\n **Advanced:** 3 **ᴅᴍɢ**, Frail (11) → Frail (14)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Flail** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: AGI · Metal (Iron) — #Brutal #Wrest #Harass #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Rope Dart** — 1 **ᴅᴍɢ** — Primary, Physical · Hybrid (Room) · Two-Handed · Stat: CUN · Hide (Leather) #Hook #Returning\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Kusarigama** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch, Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Reach #Hook #Wrest\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Whip Sword** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Metal (Steel) — #Reach #Sweep #Shield-Breaker #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Misery Hook** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Iron) — #Hook #Siphoning\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Razor Wire** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Ensnaring\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** Gains Reliable | 225 / Advanced 900 / Legendary 3600 |\n| **Bladed Whip** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Quick\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 375 / Advanced 1500 / Legendary 6000 |\n| **Chained Scythe** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: CUN · Hide (Leather) — #Quick\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1800 / Legendary 7200 |\n| **Double Flail** — 5 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Powerful\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Swinging Ropeblade** — 5 **ᴅᴍɢ** — Primary, Physical · Hybrid (Room) · One-Handed · Stat: PRE · Hide (Leather) — #Grappling | 6000 |\n\n### Spears, Polearms & Staves\n\n| **As written** | **Cost** |\n| **Staff** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: BRA/CUN · Wood (Ash) — #Guard #Weatherproof #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 10 / Improved 40 / Advanced 160 / Legendary 640 |\n| **Shortspear** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Guard #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Crop Scythe** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Fishing Rod (Weapon)** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Forge Poker** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Longspear** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Piercing #Guard\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Pike** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Pitchfork** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Quarterstaff** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Scythe** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Brutal #Hook #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Sharpened Rake** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Spear** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Walking Staff** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Dragon-Tech Lance** — 2 **ᴅᴍɢ** — Primary, Physical · Hybrid (Step) · Two-Handed · Stat: CUN · Metal (Steel) — #Fire-Up\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Trident** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Hook\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Glaive** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Sweep\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **War Parachute** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Hide (Leather) — #Entangle #Gliding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Poleaxe** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Piercing #Knockback #Wrest\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n| **Halberd** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Piercing #Hook\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Segmented Staff** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Wood (Ash) — #Aegis (1) #Support (1; Touch)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 225 / Advanced 900 / Legendary 3600 |\n| **Boughmaker** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Wood (Ash) — #Living Wood\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Rallying Pike** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Rallying\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Javelins** — 3 **ᴅᴍɢ** — Primary, Physical · Hybrid (Step) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 375 / Advanced 1500 / Legendary 6000 |\n| **Lance** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: CUN · Metal (Steel) — #Cumbersome (Agility)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 450 / Advanced 1800 / Legendary 7200 |\n| **Steelforged Halberd** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Steel) — #Scary (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**, Scary (1) → Scary (2)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **War Scythe** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Reliable #Wasting\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Soldier's Pike** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Braced (4)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Bec de Corbin** — 5 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Devastating | 7200 |\n| **Extended Polearm** — 5 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Long | 7200 |\n| **Infinite Staff** — 5 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: PRE · Wood (Ash) — #Extending | 7200 |\n\n### Mobility\n\n| **As written** | **Cost** |\n| **Heavy-Frame Wheelchair** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Ponderous\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Light-Frame Wheelchair** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Quick\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n\n## Ranged Weapons\n\n### Bows\n\n| **As written** | **Cost** |\n| **Hunting Bow** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 60 / Improved 240 / Advanced 960 / Legendary 3840 |\n| **Shortbow** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Longbow** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: AGI · Wood (Yew) · Ammo: Arrows — #Reach\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Greatbow** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows — #Deadly (1) #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Heartseeker** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Yew) · Ammo: Arrows — #Heart's Desire\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Finehair Bow** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Horizon) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Arrows — #Reliable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Spiked Bow** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Horizon) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Arrows — #Versatile (Agility; Touch; 4)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 1800 / Legendary 7200 |\n| **Ancestral Bow** — 5 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Arrows — #Reliable | 7200 |\n\n### Crossbows\n\n| **As written** | **Cost** |\n| **Repeating Crossbow** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Bolts — #Quick #Quick Reload\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Hand Crossbow** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Wood (Oak) · Ammo: Bolts — #Retry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Crossbow** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Oak) · Ammo: Bolts — #Reach #Piercing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Arbalest** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Oak) · Ammo: Bolts — #Piercing #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Clockwork Crossbow** — 5 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Wood (Ash) · Ammo: Bolts — #Quick | 6000 |\n\n### Firearms\n\n| **As written** | **Cost** |\n| **Flare Launcher** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Flares — #Illuminating\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Small Revolver** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Quick Shot (4)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Firework Launcher** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Horizon) · Two-Handed · Stat: AGI · Metal (Iron) · Ammo: Fireworks — #Cumbersome (Agility) #Blast #Illuminating\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Slingshot** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Stones #Hushed #Stocked (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Blunderbuss** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Lead Shot — #Blast #Shield-Breaker #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Pepperbox** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Step) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Flurry #Hideable #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Musket** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Lead Shot — #Piercing #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Palm Pistol** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Touch, Step) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Cartridges — #Worn #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Cavalry Pistol** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Piercing #Versatile (Secondary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 350 / Improved 1400 / Advanced 5600 / Legendary 22400 |\n| **Revolver** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · One-Handed · Stat: BRA/AGI · Metal (Steel) · Ammo: Cartridges — #Flurry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 400 / Improved 1600 / Advanced 6400 / Legendary 25600 |\n| **Shoulder Cannon** — 2 **ᴅᴍɢ** — Secondary, Physical · Ranged (Step, Room) · Stat: AGI · Metal (Steel) · Ammo: Cannonballs — #Worn #Blast\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 425 / Improved 1700 / Advanced 6800 / Legendary 27200 |\n| **Shotgun** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Shells — #Blast #Knockback #Shield-Breaker\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Improved 1800 / Advanced 7200 / Legendary 28800 |\n| **Rifle** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Reach #Piercing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 500 / Improved 2000 / Advanced 8000 / Legendary 32000 |\n| **Light Cannon** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Cannonballs — #Blast #Knockback #Heavy (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 600 / Improved 2400 / Advanced 9600 / Legendary 38400 |\n| **Longrifle** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Field, Horizon) · Two-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Reach #Piercing #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 800 / Improved 3200 / Advanced 12800 / Legendary 51200 |\n| **Heavy Cannon** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Cannonballs — #Blast #Knockback #Heavy (2)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 900 / Improved 3600 / Advanced 14400 / Legendary 57600 |\n| **Black Powder Revolver** — 4 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Reloading\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Hand Cannon** — 5 **ᴅᴍɢ** — Primary, Physical · Ranged (Horizon) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Reloading | 6000 |\n| **Arquebus** — 5 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: INT · Metal (Iron) · Ammo: Lead Shot — #Reloading | 7200 |\n| **Black Powder Serpentine** — 6 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Lead Shot — #Cumbersome (Agility) #Incendiary (1) | 7200 |\n\n### Slings & Thrown\n\n| **As written** | **Cost** |\n| **Sling** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Hide (Leather) · Ammo: Stones — #Stocked (4) #Hushed\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Stocked (4) → Stocked (5)\n **Advanced:** 3 **ᴅᴍɢ**, Stocked (5) → Stocked (6)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 10 / Improved 40 / Advanced 160 / Legendary 640 |\n| **Blowgun** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Wood (Ash) · Ammo: Darts — #Stocked (2) #Hideable #Frail (6) #Hushed\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Stocked (2) → Stocked (3)\n **Advanced:** Frail (6) → Frail (9)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Bundle of Bolas** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Hide (Leather) — #Stockpiled #Entangle #Harass\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Net** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Step) · One-Handed · Stat: AGI — #Entangle\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Throwing Shurikens** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled #Bleeding #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 40 / Improved 160 / Advanced 640 / Legendary 2560 |\n| **Boomerang** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Wood (Oak) — #Returning #Harass\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Bundle of Javelins** — 1 **ᴅᴍɢ** — Secondary, Physical · Hybrid (Step, Room) · One-Handed · Stat: BRA/AGI · Wood (Ash) — #Stockpiled\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Deck of Duels** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · One-Handed · Stat: INT · Hide (Leather) — #Stockpiled #Wild-Draw\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Hand Sling** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Wood (Ash) — #Versatile (Agility; Room; 3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 900 / Legendary 3600 |\n| **War Dart** — 3 **ᴅᴍɢ** — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) — #Versatile (Agility; Touch; 4)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Reliable | 900 / Legendary 3600 |\n\n## Magical Weapons\n\n### Wands, Staves & Implements\n\n| **As written** | **Cost** |\n| **Shortstaff** — 2 **ᴅᴍɢ** — Primary, Magical · Hybrid (Room) · One-Handed · Stat: CUN · Wood (Ash) — #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Censer** — 1 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · One-Handed · Stat: BRA/CUN · Metal (Iron) — #Knockback #Distinctive #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Enchanted Broomstick** — 2 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · Two-Handed · Stat: CUN · Wood (Ash) — #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Enchanted Lighter** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: CUN · Metal (Iron) — #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Enchanted Mop** — 2 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Whisk Wand** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Sparkling Staff** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Horizon) · Two-Handed · Stat: PRE · Wood (Ash) — #Powerful #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Wand** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: INT · Wood (Oak) — #Reliable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Scepter** — 1 **ᴅᴍɢ** — Primary, Magical · Hybrid (Step, Room) · One-Handed · Stat: PRE · Metal (Brass) — #Guard #Distinctive #Versatile (other ᴅᴍɢ type) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Arcane Staff** — 1 **ᴅᴍɢ** — Primary, Magical · Hybrid (Step, Room) · Two-Handed · Stat: CUN/INT · Wood (Ash) — #Reach #Guard #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry, Gains Spellconduit | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n| **Arcane Gauntlet** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Steel) — #Worn #Versatile (other ᴅᴍɢ type) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Dualstaff** — 2 **ᴅᴍɢ** — Primary, Magical · Hybrid (Step, Room) · Two-Handed · Stat: CUN · Wood (Ash) — #Retry #Guard #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Greatstaff** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Room, Field) · Two-Handed · Stat: INT · Wood (Yew) — #Reach #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Fury Gem** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: CUN · Stone (Crystal) — #Burning #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Scepter of Vim** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: PRE · Wood (Ash) — #Invigorating #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Wand of Enthrallment** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: PRE · Wood (Ash) — #Persuasive (2) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Enchanted Lute** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · Two-Handed · Stat: PRE · Stone (Crystal) — #Invigorating #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Keeper's Staff** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Reliable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Arc Wand** — 4 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: PRE · Wood (Ash) — #Bouncing #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Hexcaster Pistol** — 4 **ᴅᴍɢ** — Secondary, Magical · Ranged (Room) · One-Handed · Stat: PRE · Metal (Iron) · Ammo: Mana Shot — #Burning #Versatile (Primary) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Retry | 1500 / Legendary 6000 |\n| **Mage Orb** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: INT · Stone (Crystal) — #Powerful #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Rime Scepter** — 4 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: INT · Wood (Ash) — #Freezing #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Runes of Ruination** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · One-Handed · Stat: INT · Stone (Crystal) — #Painful #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Staff of Augury** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: CUN · Wood (Ash) — #Catalytic (3) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Widogast Pendant** — 4 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: INT · Stone (Crystal) — #Timebending #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Firestaff** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Metal (Steel) — #Burning #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 1800 / Legendary 7200 |\n| **Möbius Orb** — 4 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: INT · Stone (Crystal) — #Recursive #Focus | 3600 |\n| **Floating Bladeshards** — 5 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: CUN · Stone (Crystal) — #Powerful #Focus | 6000 |\n| **Wand of the Far Step** — 6 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: INT · Wood (Ash) — #Timebending #Focus | 6000 |\n| **Bloodstaff** — 5 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Metal (Steel) — #Painful #Focus | 7200 |\n\n### Off-Hand Foci\n\n| **As written** | **Cost** |\n| **Holy Symbol** — 1 **ᴅᴍɢ** — Secondary, Magical · Ranged (Step) · One-Handed · Stat: CUN · Metal (Brass) — #Distinctive #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Focus Runes** — 1 **ᴅᴍɢ** — Secondary, Magical · Hybrid (Step) · One-Handed · Stat: CUN · Stone (Crystal) — #Support (1; Step) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Support (1; Step) → Support (2; Step)\n **Advanced:** Support (2; Step) → Support (3; Step)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Tome** — 1 **ᴅᴍɢ** — Secondary, Magical · Ranged (Step) · One-Handed · Stat: INT · Hide (Leather) — #Hideable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Hand Runes** — 1 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: INT · Hide (Leather) — #Worn #Hideable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Orb** — 1 **ᴅᴍɢ** — Secondary, Magical · Ranged (Room) · One-Handed · Stat: INT · Stone (Crystal) — #Support (1; Room) #Distinctive #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Support (1; Room) → Support (2; Room)\n **Advanced:** Support (2; Room) → Support (3; Room)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Arcane Deck** — 1 **ᴅᴍɢ** — Secondary, Magical · Ranged (Step) · One-Handed · Stat: AGI/INT/PRE · Hide (Vellum) — #Thrown #Sweep #Hideable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n\n### Enchanted Weapons\n\n| **As written** | **Cost** |\n| **Hallowed Shield** — 1 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Steel) — #Resonant\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Rune Shield** — 1 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: INT · Metal (Steel) — #Aegis (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Advanced:** Aegis (2) → Aegis (3)\n **Legendary:** 3 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Blessed Brass Knuckles** — 2 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Enchanted Hammer** — 2 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Hallowed Axe** — 2 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Brightsword** — 2 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Enchanted Boomerang** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Wood (Ash) #Returning #Bouncing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Enchanted Scissors** — 2 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Exploding Potions** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: AGI · Stone (Glass) · Ammo: Reagents — #Blast #Stocked (2) #Versatile (Secondary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Glowing Rings** — 2 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Arcane Rifle** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Horizon) · Two-Handed · Stat: AGI · Metal (Iron) — #Aimed\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Arcane-Frame Wheelchair** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: your Key Stat · Metal (Steel) — #Reliable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Casting Dagger** — 1 **ᴅᴍɢ** — Primary, Magical · Hybrid (Room) · One-Handed · Stat: CUN · Metal (Steel) — #Versatile (Cunning; Touch; 2) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Enchanted Chakram** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Ricochet\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Enchanted Kite** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: PRE · Wood (Oak) — #Versatile (Presence; Touch; 2)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Gunblade** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) — #Versatile (Agility; Touch; 2)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Mana Pistol** — 1 **ᴅᴍɢ** — Secondary, Magical · Ranged (Room) · One-Handed · Stat: AGI/INT · Metal (Brass) · Ammo: Mana Shot — #Quick #Hideable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** no change\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Returning Blade** — 2 **ᴅᴍɢ** — Primary, Magical · Hybrid (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Returning\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Runelock Pistol** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: INT · Metal (Iron) — #Reloading #Piercing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Spellslinger Revolver** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Mana Shot — #Quick Shot (3) #Versatile (Secondary) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Arcane Musket** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Room, Field) · Two-Handed · Stat: INT · Wood (Ash) · Ammo: Mana Shot — #Piercing #Clumsy #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n| **Runic Blunderbuss** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Step, Room) · Two-Handed · Stat: CUN · Metal (Steel) · Ammo: Mana Shot — #Blast #Knockback #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Eldritch Vambrace** — 2 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Steel) — #Aegis (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** Gains Retry | 225 / Advanced 900 / Legendary 3600 |\n| **Spellbound Bangles** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: INT · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 350 / Advanced 1400 / Legendary 5600 |\n| **Devouring Dagger** — 3 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Scary (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**, Scary (1) → Scary (2), Gains Lifesteal\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Ego Blade** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Pompous\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Enchanted Shillelagh** — 3 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Aegis (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Casting Sword** — 3 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Versatile (Intellect; Field; 2) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Displacement Razor** — 3 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Omnipresent\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 450 / Advanced 1800 / Legendary 7200 |\n| **Elder Bow** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Wood (Ash) — #Powerful\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Hammer of the Exalted** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: CUN · Metal (Iron) — #Eruptive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Splintershaft Bow** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Volleyed\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 450 / Advanced 1800 / Legendary 7200 |\n| **Starshot Rifle** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Field, Horizon) · Two-Handed · Stat: INT · Metal (Steel) · Ammo: Mana Shot — #Reach #Aimed #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Bloodbow** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: AGI · Metal (Steel) — #Exploding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Soul Chain** — 3 **ᴅᴍɢ** — Secondary, Magical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Draining\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Retry | 900 / Legendary 3600 |\n| **Vorpal Shard** — 1 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: INT · Stone (Crystal) — #Targeted\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 2 **ᴅᴍɢ**, Gains Retry | 900 / Legendary 3600 |\n| **Blessed Anlace** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Steel) — #Healing (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Crystal Spear** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · One-Handed · Stat: AGI · Stone (Crystal) — #Piercing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Longshot Rifle** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Horizon) · One-Handed · Stat: AGI · Metal (Iron) — #Reloading #Sightline\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Axe of Fortune** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Re-Roll\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Gilded Bow** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Serrated (6)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Rocket Maul** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Concussive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Blackblood Tendril** — 4 **ᴅᴍɢ** — Secondary, Magical · Ranged (Room) · One-Handed · Stat: CUN · Hide (Leather) — #Poisonous | 3600 |\n| **Echo Blade** — 3 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Doubled Up | 3600 |\n| **Adder's Fang** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Venomous | 6000 |\n| **Demon's Edge** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Disturbing (1) | 6000 |\n| **Magus Revolver** — 5 **ᴅᴍɢ** — Primary, Magical · Ranged (Horizon) · One-Handed · Stat: AGI · Metal (Iron) — #Reloading | 6000 |\n| **Starmetal Blade** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Serrated (8) | 6000 |\n| **Ethereal Zweihänder** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · Two-Handed · Stat: CUN · Metal (Steel) — #Ethereal | 7200 |\n| **Fusion Gloves** — 4 **ᴅᴍɢ** — Primary, Magical · Ranged (Horizon) · Two-Handed · Stat: INT · Metal (Iron) — #Bonded | 7200 |\n| **Gravity Arbalest** — 4 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Magnetic | 7200 |\n| **Midas Scythe** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: INT · Metal (Steel) — #Greedy | 7200 |\n| **Siphoning Gauntlets** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: PRE · Metal (Iron) — #Leeching | 7200 |\n| **Storm God's Greataxe** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Steel) — #Bouncing | 7200 |\n| **Sword of Light and Flame** — 6 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Hot | 7200 |\n| **Thistlebow** — 5 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Metal (Steel) — #Reliable | 7200 |\n\n## Weapon Tags\n\nTags are grouped by what they do. Tags shared with armor (#Ponderous, #Cumbersome, #Weatherproof, #Gliding) are under Armor Tags.\n\n**Area:** #Sweep and #Blast hit creatures within **#Touch of your target**, never around you.\n\n### Slot & Type\n\n| **Tag** | **Effect** |\n| **Focus** | Works as an arcane focus. You need an arcane focus to Cast a Spell, and it counts while it is in your Primary or Secondary slot. Some foci are part of you, like a tattoo or a bloodline mark, and always count. |\n| **Magical** | Its ᴅᴍɢ is Magical. Attacks with it are weapon attacks, not spells. It can harm creatures that are immune to non-magical attacks, like ghosts. |\n| **Physical** | Its ᴅᴍɢ is Physical. An ordinary weapon. |\n| **Primary** | Goes in your Primary slot. You can hold only one Primary weapon at a time. |\n| **Secondary** | Goes in your Secondary slot. You can hold only one Secondary weapon at a time, and only while your Primary weapon is One-Handed. |\n\n### Mode & Range\n\n| **Tag** | **Effect** |\n| **Field** | Useful when close enough to see clearly, or to hear you yell at the top of your lungs. |\n| **Horizon** | Useful at incredible distance: as far as the eye can see, or further with the right aid. |\n| **Hybrid** | Built for both. Switch freely between melee and ranged use; only ranges and tags that make sense for the chosen mode apply. Thrown and Hurled keep their own rules. |\n| **Melee** | Built for fighting up close. Using it at range is an improvised use. |\n| **Ranged** | Built for shooting or hurling from a distance. Using it in melee is an improvised use. |\n| **Room** | Useful when close enough to talk, even if you have to raise your voice. |\n| **Step** | Useful when enemies are a few feet away, close enough to read each other's expressions. |\n| **Touch** | Useful when enemies are close enough to grab. |\n\n### Grip & Stat\n\n| **Tag** | **Effect** |\n| **Clumsy** | Heavy, slow or unwieldy: add 1 Setback die to Agility rolls while you wield it. |\n| **Heavy (+X)** | Needs Brawn X or more to wield well. With less, add 1 Setback die to Brawn and Agility rolls while you wield it. |\n| **Hideable** | Easy to hide on your body. Only a thorough search will find it. |\n| **One-Handed** | Used properly in one hand. |\n| **Stat (X)** | Use this stat for Attack Moves with the weapon. If two stats are listed, such as BRA/AGI, pick either one each time you attack. Casting means the stat your class uses to Cast a Spell. |\n| **Two-Hand Boost (X)** | Held in both hands with nothing in your Secondary slot, it deals +1 ᴅᴍɢ. |\n| **Two-Handed** | Needs two hands to use properly. |\n| **Worn** | Worn over a hand or limb. It can't be disarmed from you, and you can still hold and use other things with that hand as if it were empty. If that hand or limb is lost, the weapon stops working. |\n\n### ᴅᴍɢ & Area\n\n| **Tag** | **Effect** |\n| **Blast** | A wild area attack, like a shotgun or an exploding arrow. When you hit, every other creature within #Touch of the target, #Companions included, takes 1 ᴅᴍɢ. You aren't hit. |\n| **Deadly (X)** | Deals X extra ᴅᴍɢ on a hit (X is 1 or 2). |\n| **Flurry** | When you hit, spend 2 Advantage to strike again: deal its ᴅᴍɢ a second time to the same target. |\n| **Reach** | Best at its longest listed range. Attacking from its shortest listed range, it deals 1 less ᴅᴍɢ (min 1). |\n| **Support (X; Range)** | While you hold it, your Primary weapon deals +1 ᴅᴍɢ to targets within the named range. |\n| **Sweep** | A controlled area attack. When you hit, spend 2 Advantage to deal 1 ᴅᴍɢ to each other creature you choose within #Touch of the target. |\n\n### Armor, Shields & Targets\n\n| **Tag** | **Effect** |\n| **Aegis (X)** | The weapon has X Uses. Mark a Use while holding it to take 2 less ᴅᴍɢ from one hit. Enjoy Downtime restores its Uses. |\n| **Piercing** | Slips past armor: a target's #Block stops 1 less ᴅᴍɢ against it. |\n| **Shield-Breaker** | A shield can't Block or Aegis this weapon's hits. |\n| **Sunder (X)** | When you hit an armored creature, spend 2 Advantage to mark X of its armor's Uses. |\n| **Wrecker (Material)** | Deals double ᴅᴍɢ to objects and structures made of the named material. |\n\n### Combat Effects\n\n| **Tag** | **Effect** |\n| **Brutal** | When you hit, spend 2 Advantage to make the target take 1 Condition (Exhausted or Afraid). |\n| **Entangle** | Traps one Medium creature, or a few Small ones: they're Pinned. Using it doesn't use it up. It has 1 Use, which it loses only if it's broken or cut apart. Enjoy Downtime repairs it. |\n| **Guard** | Add 1 Boost die to *Protect Another* while you wield it. |\n| **Harass** | Add 1 Boost die to *Keep Them Busy* while you wield it. |\n| **Hook** | Made to catch and pull. When you hit, you can pull the target to #Touch, or pull yourself to it if it's anchored or much bigger than you. Outside a fight, you can hook a ledge, beam or branch within its range and climb to it. |\n| **Illuminating** | Gives off light. While you hold it lit, it lights the area around you. When fired or thrown, it lights the area where it lands, whether or not it hits. It lasts until the end of the Scene or until put out. |\n| **Knockback** | When you hit, spend 2 Advantage to knock the target back one range, or Prone. |\n| **Resonant** | While you hold it, a Triumph on an attack with your Primary weapon adds 1 Boost die to your next Move. |\n| **Retry** | When an attack with it fails, you can try again right away with 1 Setback die. Once per attack. |\n| **Startling** | Take 1 Condition (Exhausted or Torn) to crack, flash or flourish it: every #Foe within #Touch backs off to #Step. |\n| **Wrest** | Add 1 Boost die to *Wrest Control* while you wield it. |\n\n### Ammo & Throwing\n\n| **Tag** | **Effect** |\n| **Ammo (Type)** | Each Attack Move with it marks a Use of its matching Ammunition, unless you rolled a Success with no Threat and spend 2 Advantage. You can't use it without matching Ammunition. A weapon with Stockpiled needs none; it costs nothing unless the Oracle says otherwise as part of a Move. |\n| **Hurled** | Can be thrown two ranges past its shortest listed range (up to #Field). A weapon has #Hurled or #Thrown, not both. |\n| **Returning** | When you throw it, it comes back to your hand after the attack. Once per attack, if it fails, you can try again with 1 Setback die. |\n| **Stocked (X)** | Fires X times before you mark a Use of its Ammunition to restock. |\n| **Stockpiled** | You can throw it and never need to fetch it back: you always have another. It needs no Ammunition. A Despair can mean you've run out. |\n| **Thrown** | Can be thrown one range past its shortest listed range (up to #Field). |\n| **Uses (X)** | Can be used X times before you resupply it. Enjoy Downtime restores its Uses. |\n\n### Attack Features\n\n| **Tag** | **Effect** |\n| **Accelerator** | Once per Scene, take 1 Condition (Ashamed or Exhausted) to move up to #Field and attack at the end of it, dealing +1 ᴅᴍɢ. |\n| **Aimed** | Add 1 Setback die to attacks when the target is within #Step of you or within #Touch of a #Companion. Take 1 Condition (Exhausted or Angry) to ignore this. |\n| **Bouncing** | When you hit, take 1 Condition (Ashamed or Exhausted) to hit one more target in range with the same roll. |\n| **Charged** | Take 1 Condition (Exhausted or Angry) to make your Primary weapon deal +1 ᴅᴍɢ on one attack. |\n| **Doubled Up** | When you hit with your Primary weapon, you can also deal this weapon's ᴅᴍɢ to another target within #Touch, with the same roll. |\n| **Dueling** | When no other creature is within #Room of your target, add 1 Boost die to attacks against it. |\n| **Either** | Can be held in your Primary or your Secondary hand. |\n| **Eruptive** | When you hit a target within #Touch with no Threat left, every other #Foe within #Step of it takes 1 ᴅᴍɢ. |\n| **Extending** | It can reach farther, up to #Horizon. Each range past its own adds 1 Setback die. |\n| **Follow-Up** | When you hit with your Primary weapon within #Touch, take 1 Condition (Exhausted or Angry) to deal +1 ᴅᴍɢ. |\n| **Locked-On** | When you hit, your next attack on the same target with your Primary weapon adds 2 Boost dice. |\n| **Long** | Your attack hits every #Foe in a line within range, with the same roll. |\n| **Omnipresent** | You can attack targets out to #Horizon, with 1 Setback die. |\n| **Pompous** | Only someone with Presence 1 can use it. |\n| **Quick** | When you attack, take 1 Condition (Ashamed or Exhausted) to also attack one other creature in range with the same roll. Once per attack. |\n| **Quick Shot (X)** | When you hit, spend 2 Advantage to make your Primary weapon deal +1 ᴅᴍɢ. |\n| **Re-Roll** | When an attack with it fails, take 1 Condition (Exhausted or Angry) to roll it again. |\n| **Reliable** | Add 1 Boost die to attacks with it. |\n| **Sightline** | Spend 2 Advantage from your last attack to add 1 Boost die to your next attack with it. |\n| **Targeted** | When an attack with it fails, take 1 Condition (Exhausted or Angry): your next attack with it adds 2 Boost dice. |\n| **Timebending** | You choose the target of your attack after you roll. |\n| **Trusty** | Add 1 Boost die to attacks with your Primary weapon. |\n| **Versatile (Option)** | The tag names a second way to use the weapon: another Stat, range, ᴅᴍɢ type (Physical or Magical), Material, or slot (Primary or Secondary). It works one way at a time. Switch freely out of danger; in danger, switching takes your Maneuver. |\n| **Volleyed** | Spend 2 Advantage to hit every creature in a group within range with the same roll. Each takes 1 ᴅᴍɢ less (min 1). |\n\n### ᴅᴍɢ Features\n\n| **Tag** | **Effect** |\n| **Bonded** | Deals +1 ᴅᴍɢ from Level 5. |\n| **Concussive** | When you hit, spend 2 Advantage to knock the target back up to #Field. |\n| **Devastating** | Before you attack, take 1 Condition (Exhausted or Angry): if you hit, deal +2 ᴅᴍɢ. |\n| **Ethereal** | Take 1 Condition (Exhausted or Torn) to conjure it. It lasts until the Scene ends. |\n| **Exploding** | A Triumph with it deals +1 more ᴅᴍɢ on top of the Critical. |\n| **Fire-Up** | When you hit, take 1 Condition (Exhausted or Torn) to make the ᴅᴍɢ Magical and set the target alight: it takes Suffering (burning). |\n| **Greedy** | Spend 25 Coin when you hit to deal +1 ᴅᴍɢ. |\n| **Hot** | Cuts through solid material. |\n| **Painful** | Each time you hit with it, take 1 Condition (Exhausted or Torn). |\n| **Powerful** | When you hit, each Success beyond the first deals +1 more ᴅᴍɢ, as normal, and 2 Advantage adds +1 ᴅᴍɢ. |\n| **Recursive** | A Triumph with it deals +2 more ᴅᴍɢ on top of the Critical. |\n| **Serrated (X)** | When you hit, it deals at least X ᴅᴍɢ, whatever lowers it. |\n| **Sharpening** | Deals +1 ᴅᴍɢ. |\n| **Teed** | Take 1 Condition (Exhausted or Angry) to tee up a small ball from your pack. Your next attack with it can reach #Field. |\n| **Wild-Draw** | When you hit, Advantage left over is wild: 1 Advantage makes the target take 1 Condition (Exhausted or Afraid), 2 Advantage deals +1 ᴅᴍɢ. |\n\n### Status & Support Features\n\n| **Tag** | **Effect** |\n| **Bolstering** | When you roll a Triumph on an attack, every #Player within #Room adds 1 Boost die to their next Move. |\n| **Braced (X)** | When a creature within its range deals ᴅᴍɢ to you, take 1 Condition (Exhausted or Angry) to make it lose X HP. |\n| **Catalytic (X)** | When you hit, take 1 Condition (Exhausted or Angry) to add 1 Boost die to a #Companion's next attack within #Room. |\n| **Destructive (X)** | When you hit, every #Foe within #Step takes 1 Condition (Exhausted or Angry). |\n| **Disturbing (X)** | When you defeat a creature with it, every #Foe within #Room takes 1 Condition (Exhausted or Torn). |\n| **Draining** | When you hit, spend 2 Advantage to make the target take 1 Condition (Exhausted or Afraid). If it does, clear 1 Condition. |\n| **Ensnaring** | When you hit a target within #Step with your Primary weapon, spend 2 Advantage to Pin it. |\n| **Grappling** | When you hit, spend 2 Advantage to Pin the target or pull it to #Touch. |\n| **Healing (X)** | When you **Make Camp** or **Enjoy Downtime**, regain X HP at no cost. |\n| **Incendiary (X)** | When you hit, every creature within #Step of the target loses X HP. |\n| **Inverted** | When an attack with it fails, add 1 Boost die to your next Move. |\n| **Invigorating** | When you hit with 2 Advantage left over, you can clear 1 Condition instead of spending them elsewhere. |\n| **Leeching** | When you hit with a Triumph, regain 1 HP or clear 1 Condition. |\n| **Magnetic** | When you hit, spend 2 Advantage: every #Foe within #Step of the target is pulled to #Touch of it and takes 1 Condition (Exhausted or Afraid). |\n| **Nonlethal** | When a target would lose HP from it, it takes 1 Condition (Exhausted or Angry) instead. |\n| **Parry** | When a foe's melee attack would hit you, mark a Use of the weapon's Uses, if it has any, or take 1 Condition (Exhausted or Angry): take 1 less ᴅᴍɢ. |\n| **Persuasive (X)** | Before a Presence roll, take 1 Condition (Exhausted or Torn) to add 1 Boost die. |\n| **Poisonous** | When a target loses HP from your hit and Threat is left over, it also takes 1 Condition (Exhausted or Angry). |\n| **Roped** | When you hit, you can rope the target instead of dealing ᴅᴍɢ: it's Pinned while you stay within #Step. When it breaks free, you can roll Brawn to keep hold. |\n| **Scary (X)** | When you hit, the target takes 1 Condition (Exhausted or Afraid). |\n| **Sheltering** | When you mark a Use of armor to Block, #Companions within #Touch hit by the same attack take the same reduction. |\n| **Venomous** | When you deal 3 or more ᴅᴍɢ with it, the target takes Suffering (poison). |\n\n### Throwing & Reloading\n\n| **Tag** | **Effect** |\n| **Quick Reload** | Take 1 Condition (Exhausted or Torn) to refill its Stocked count. |\n| **Rebounding** | Returns to your hand when thrown. When an attack with it fails, you can try again with 1 Setback die. |\n| **Reloading** | After you fire it, reloading takes your Maneuver before it can fire again. |\n| **Ricochet** | When you throw it, it returns to your hand. Take 1 Condition (Ashamed or Exhausted) to also hit another creature within #Step of the first target with the same roll. |\n\n### Special Weapon Features\n\n| **Tag** | **Effect** |\n| **Dreadbound** | When a #Player's roll shows a Despair, it deals +1 ᴅᴍɢ until the Scene ends. Once per Camp, after you roll an attack with it, you can roll the whole pool again; you must keep the new result, and the Oracle makes a soft Move. |\n| **Heart's Desire** | When you hit, spend 2 Advantage to deal no ᴅᴍɢ: the target takes 1 Condition (Exhausted or Afraid) instead, and the Oracle truthfully answers one question about it: what it most fears losing, who it feels responsible for, or what it wants most. |\n| **Living Wood** | Once per Camp, turn it into a thick, twisting stalk, easy to climb, up to #Field long. While it's a stalk, it isn't a weapon. You can end it at any time. |\n| **Rallying** | Once per Scene, when you hit with no Threat left, a #Companion within #Room adds 1 Boost die to their next Move. |\n| **Siphoning** | Once per Camp, take 1 Condition (Exhausted or Torn) to lift a Condition off a creature within #Touch and store it in the hook. When you hit, spend 2 Advantage to give the stored Condition to the target. |\n\n### Durability & Look\n\n| **Tag** | **Effect** |\n| **Distinctive** | Has an obvious, unique sound, look or feel when used. |\n| **Frail (X)** | The weapon has X Uses. Each attack with it marks a Use, and when the last is gone it breaks. Enjoy Downtime restores them. Spend 2 Advantage on a hit to mark no Use. |\n| **Metal** | What it is made of. A #Wrecker weapon and some effects care about an item's Material. |\n| **Stone** | What it is made of. A #Wrecker weapon and some effects care about an item's Material. |\n| **Wood** | What it is made of. A #Wrecker weapon and some effects care about an item's Material. |\n\n### Hazard tags\n\n| **Tag** | **Effect** |\n| **Acidic** | When it deals ᴅᴍɢ, the target also gains [[Suffering]] (acid) equal to half the ᴅᴍɢ dealt (round down, at least 1). Every 2 lowers their #Block by 1. |\n| **Bleeding** | When you hit, spend 2 Advantage to make the target bleed: it takes Suffering (bleeding). |\n| **Burning** | When you hit, spend 2 Advantage to set the target alight: it takes Suffering (burning). |\n| **Freezing** | When you hit, spend 2 Advantage to chill the target: it takes Suffering (freezing), and its next Move only reaches #Touch. |\n| **Infused (Hazard; X)** | Name a hazard (bleeding, burning, freezing, poison, acid, shock, withering) when it gets this tag. When you hit with 1 Advantage left over, the target takes Suffering from it. |\n| **Shocking** | When it deals ᴅᴍɢ, the target also gains [[Suffering]] (shock) equal to half the ᴅᴍɢ dealt (round down, at least 1). At 10 a #Player gains 3 Debilities and a #Nonplayer becomes [[Vulnerable]]. |\n| **Toxic** | When you hit, spend 2 Advantage to poison the target: it takes Suffering (poison), and its attacks deal 1 less ᴅᴍɢ until it ends. |\n| **Wasting** | When you hit, spend 2 Advantage: the target takes Suffering (withering), and its attacks deal 1 less ᴅᴍɢ until the Scene ends. |\n\n### Drawbacks\n\n| **Tag** | **Effect** |\n| **Dulled (X)** | Deals 1 less ᴅᴍɢ (min 1). |\n\n### Special Features\n\n| **Tag** | **Effect** |\n| **Lifesteal** | When you deal 3 or more ᴅᴍɢ with it, regain 1 HP. |\n| **Spellconduit** | While you wield it, add 1 Boost die to *Cast a Spell*. Doesn't stack with Channeling armor. |\n\n### More tags\n\n| **Tag** | **Effect** |\n| **Bane (Targets)** | Against the named creatures, it ignores their Resiliences and Mitigations. The Oracle may rule that a specific Resilience or Mitigation can't be ignored. |\n| **Refined (X)** | Raise this weapon's ᴅᴍɢ die X sizes on the ᴅᴍɢ Die Size ladder. |\n\n### Movement & Stealth\n\n| **Tag** | **Effect** |\n| **Hushed** | Makes almost no sound. Attacking with it doesn't give you away, and you can still **Sneak Past** after an attack if no one saw it. |\n\n## Materials\n\nWood, Stone, Metal, and Hide are the four material families. Always name a type in parentheses, like Iron or Leather. Each material lists the tags it suits. These are **suggestions, not automatic**. Armor of the same material gets the closest armor tag (Restrictive for Clumsy, #Block for Knockback, Brittle for Frail).\n\n| **Material** | **Suits** |\n| **Wood (Oak)** | Common and sturdy. A high Frail (X) if crude. |\n| **Wood (Ash)** | Tough shafts. Suited to #Guard and #Reach weapons. |\n| **Wood (Yew)** | Springy. #Sharpening bows. |\n| **Wood (Darkwood)** | Rare and light. One-Handed, Magical. |\n| **Stone (Flint)** | Sharp but fragile. Bleeding, a low Frail (X). |\n| **Stone (Granite)** | Dense and heavy. Knockback, Clumsy. |\n| **Stone (Obsidian)** | Razor sharp but brittle. Bleeding, #Sharpening, a low Frail (X). |\n| **Stone (Glass)** | Clear and brittle. Bleeding, a low Frail (X). Suited to flasks and potions. |\n| **Stone (Crystal)** | Rare and magical. Magical, Distinctive, #Sharpening. |\n| **Metal (Copper)** | Soft and conductive. Distinctive, crafted items. |\n| **Metal (Bronze)** | Old and tough. Distinctive, ceremonial weapons. |\n| **Metal (Brass)** | Cast and showy. Distinctive, blunt gear. |\n| **Metal (Iron)** | Plain and dependable. The default; no special tags needed. |\n| **Metal (Steel)** | Quality blades and heads. #Sharpening, Piercing. |\n| **Metal (Dwarven Steel)** | Dense master smithing. Wrecker, #Block, Sturdy, Immovable, Weatherproof. |\n| **Metal (Silver)** | Harms silver-weak creatures. Bane against them. |\n| **Metal (Gold)** | Soft and valuable. Distinctive, Magical, ceremonial gear. |\n| **Metal (Cold Iron)** | Hostile to Fey. Bane (Fey). |\n| **Metal (Mithral)** | Light and strong. One-Handed, Lighter, or removing Clumsy. |\n| **Metal (Adamantine)** | Nearly unbreakable. Wrecker, Sturdy, #Block, Shrug (Mundane). |\n| **Hide (Leather)** | Flexible and common. The default; Quiet or Hideable if fine. |\n| **Hide (Rawhide)** | Stiff and thick. #Block, Restrictive. |\n| **Hide (Bone)** | Hard and rigid. #Block, Distinctive, Bleeding, a low Frail (X). |\n| **Hide (Chitin)** | Natural plating. #Block, Sturdy, Lighter, Distinctive. |\n| **Hide (Dragonhide)** | Draconic traits. Ward, #Block, Magical. |\n| **Hide (Dragon Scale)** | Dense dragon scales. Ward, #Block, #Block, Magical. |\n\n## Remember\n\n✦ A hit deals the weapon's **ᴅᴍɢ**, +1 for each Success beyond the first. A Triumph is a Critical: +2 **ᴅᴍɢ**.\n✦ One Primary and one Secondary weapon at a time. A Two-Handed Primary leaves no hand for a Secondary.\n✦ Range tags (#Touch, #Step, #Room, #Field, #Horizon) show where a weapon works as designed. They don't stop a sensible improvised use.\n✦ #Deadly (X) adds extra **ᴅᴍɢ** on top of the weapon's own.\n✦ Ammo (Type) marks a Use of Ammunition each time you attack, unless you hit and spend 2 Advantage to save it, or the weapon has #Stocked or #Stockpiled instead.\n"
+    "text": "## How Weapons Work\n\nEvery weapon lists its **ᴅᴍɢ**, its cost and its tags. When you hit with *Trade Blows*, you deal the weapon's **ᴅᴍɢ**, +1 for each Success beyond the first. Light weapons deal 1, most deal 2, and big Two-Handed ones deal 3. Every character always has an **Unarmed Strike** (1 **ᴅᴍɢ**), but it needs an empty Primary or Secondary slot.\n\n**How a weapon is written:** name, **ᴅᴍɢ**, the plain facts (Slot and Type, Mode and Range, Grip, Stat, Material, Ammo), then the **#tags** that change how it plays. Weapons with an Ammo need the matching **Ammunition** item (see Gear). Examples:\n\n**Shortspear** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Guard #Two-Hand Boost (1)\n\n**Longbow** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: AGI · Wood (Yew) · Ammo: Arrows — #Reach\n\n### Primary & Secondary Weapons\n\nYou carry weapons in two slots, and you can attack with either one.\n\n✦ **Primary slot:** one #Primary weapon at a time. A #Two-Handed Primary fills both hands, so you can't hold a Secondary weapon with it.\n✦ **Secondary slot:** one #Secondary weapon at a time, and only while your Primary weapon is #One-Handed. Secondary weapons are off-hand gear: shields, small blades and foci. A #Primary weapon with #Versatile (Secondary) can go here too, and a Secondary weapon with #Versatile (Primary) can be held as your Primary.\n✦ **Out of danger:** swap weapons between your pack and your slots for free.\n✦ **In a fight:** readying or stowing a weapon takes your Maneuver (free from a Weapon Harness or Scabbard). Handing an item to a #Companion within #Touch is a Maneuver too. When danger starts, you hold whatever was in your slots at your last calm moment.\n✦ **Ambushes:** if you see a threat coming or you're sneaking up on someone, say which weapons you draw. While it's still calm, that's free.\n✦ **Stockpiled Secondary weapons:** throwing knives, javelins and the like stay in your Secondary slot. You never fetch them back; you always have another.\n✦ **Worn items:** gloves, gauntlets and wraps with #Worn are worn, not held. A Worn item works while the same hand holds a weapon. Each attack uses one source: the weapon you hold or the Worn hand, never both.\n\n**Physical and Magical:** a weapon's type is the type of **ᴅᴍɢ** it deals. Magical weapons are casting implements and enchanted tools. Attacking with one is a weapon attack, not a spell, so it has no ᴍᴀɢ. Magical **ᴅᴍɢ** can harm creatures that ordinary weapons can't, like ghosts.\n\n**Weapon mode:** #Melee, #Ranged and #Hybrid show how a weapon is meant to be used. Using it another way is an improvised use.\n\n**Stat:** a weapon names the Stat you roll with it. If it names two, pick either. **BRA** suits raw power, **AGI** quick or precise weapons, **CUN** weapons used by feel, **PRE** flashy weapons like whips and cutlasses, **INT** weapons that need skill and study.\n\n**Arcane foci:** to *Cast a Spell* you need an arcane focus: a weapon with #Focus in your Primary or Secondary slot. Some foci are part of you, like a tattoo or a bloodline mark, and always count.\n\n**Sparing a life:** whenever an attack would kill a creature, you can knock it out instead.\n\n**Smallest hit:** a hit always deals at least 1 **ᴅᴍɢ**, whatever armor or tags take off.\n\n**Hazard tags:** #Bleeding, #Burning, #Freezing, #Toxic and #Wasting let you spend 2 Advantage on a hit to give the target **Suffering**. A #Player who would take it can *Weather It*.\n\n**Ranges:** a weapon lists its longest range and works at every shorter one too. A #Ranged weapon used on a target within #Touch adds 1 Setback die, unless it's #Hybrid or #Thrown.\n\n**Improvised use:** using a weapon outside its range, or another way that fits the object (like clubbing someone with a crossbow), adds 1 Setback die, and only the ranges and tags that make sense apply.\n\n**Overlapping tags:** the same tag from two sources doesn't stack. Use the better one.\n\n### Weapon Grades\n\nThere are four Grades: **Common** (the plain name), **Improved**, **Advanced** and **Legendary**. Each Grade adds +1 **ᴅᴍɢ** and costs 4 times the one before. Some weapons are only made at the higher Grades; their entry starts at the lowest one they come in.\n\n| **Grade** | **ᴅᴍɢ** | **Cost** |\n| **Common** | As listed | As listed |\n| **Improved** | +1 | × 4 |\n| **Advanced** | +2 | × 16 |\n| **Legendary** | +3 | × 64 |\n\n**Upgrading:** pay the cost of the next Grade minus the cost of the Grade you own, and hand over the old weapon. Some Grades also give an extra upgrade, written in the entry: a number on a tag going up (*old → new*), a drawback gone (*No longer Clumsy*), or a new tag (*Gains Reliable*). Each Grade keeps every earlier upgrade.\n\n## Weapon Lists\n\nEach entry is written the way it goes on your sheet. Cost is in Coin. Ammunition is a separate item. Each family is sorted from cheapest to most expensive. The material shown is the common default; any weapon could be made from another material.\n\n## Melee Weapons\n\n### Fists & Gloves\n\n| **As written** | **Cost** |\n| **Unarmed Strike** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI | Free |\n| **Brass Knuckles** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Brass) — #Worn #Wrest #Hideable #Versatile (Secondary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Cestus** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Worn #Bleeding #Versatile (Secondary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Katar** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Worn #Piercing #Versatile (Secondary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Martial Rings** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Iron) — #Exploding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Knuckle Blades** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Exploding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 375 / Advanced 1500 / Legendary 6000 |\n| **Powered Gauntlet** — 2 **ᴅᴍɢ** — Secondary, Physical · Ranged (Room) · One-Handed · Stat: INT · Metal (Iron) — #Charged\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 900 / Legendary 3600 |\n| **Talon Blades** — 4 **ᴅᴍɢ** — Primary, Physical · Hybrid (Room) · Two-Handed · Stat: AGI · Metal (Steel) — #Exploding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Knuckle Claws** — 4 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Doubled Up | 3600 |\n| **Impact Gauntlet** — 6 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Concussive | 6000 |\n| **Severed Dragon Claw** — 6 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Iron) — #Cumbersome (Agility) #Destructive | 6000 |\n\n### Knives & Small Blades\n\n| **As written** | **Cost** |\n| **Cooking Knife** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Hideable #Versatile (Primary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 20 / Improved 80 / Advanced 320 / Legendary 1280 |\n| **Small Dagger** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable #Versatile (Primary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 20 / Improved 80 / Advanced 320 / Legendary 1280 |\n| **Cleaver** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Brutal #Wrecker (Wood)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Dagger** — 1 **ᴅᴍɢ** — Primary, Physical · Hybrid (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Bleeding #Thrown #Versatile (Secondary) #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Sickle** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Hook #Versatile (Secondary) #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Perfume Bottle** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Step) · One-Handed · Stat: PRE · Glass — #Thrown #Infused (poison) #Stocked (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 30 / Improved 120 / Advanced 480 / Legendary 1920 |\n| **Collapsible Baton** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Nonlethal\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 40 / Advanced 160 / Legendary 640 |\n| **Large Fork** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Ash) — #Support (Touch)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Paring Knife** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Support (Touch)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Throwing Knives** — 1 **ᴅᴍɢ** — Secondary, Physical · Hybrid (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled #Hurled #Versatile (Primary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Wooden Stake** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Support (Touch)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Parrying Dagger** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Parry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Stiletto** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Piercing #Hideable #Versatile (Primary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Main-Gauche** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Metal (Steel) — #Guard #Wrest #Versatile (Primary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Twisted Dagger** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: INT · Metal (Steel) — #Piercing #Toxic\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Surgeon's Scalpel** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: INT · Metal (Steel) — #Scary (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**, Scary (1) → Scary (2)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 375 / Advanced 1500 / Legendary 6000 |\n| **Bladed Star** — 4 **ᴅᴍɢ** — Primary, Physical · Ranged (Room) · One-Handed · Stat: INT · Metal (Steel) — #Rebounding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Primer Shard** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: CUN · Stone (Crystal) — #Locked-On | 3600 |\n| **Void Needle** — 3 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Inverted | 3600 |\n| **Curved Dagger** — 6 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Serrated | 6000 |\n\n### Swords\n\n| **As written** | **Cost** |\n| **Cutlass** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Scimitar** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Shortsword** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Retry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Bladed Fan** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Parry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 95 / Improved 380 / Advanced 1520 / Legendary 6080 |\n| **Machete** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Bleeding #Retry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Falchion** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: AGI · Metal (Steel) — #Brutal\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Hooksword** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: AGI · Metal (Steel) — #Hook #Guard #Wrest #Versatile (Secondary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Katana** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Sabre** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Bleeding #Retry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Shadowblade** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Versatile (other ᴅᴍɢ type)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Longsword** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Guard #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Broadsword** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Sunder (1) #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, Sunder (1) → Sunder (2)\n **Advanced:** 4 **ᴅᴍɢ**, Sunder (2) → Sunder (3)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Rapier** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: PRE · Metal (Steel) — #Guard #Dueling #Follow-Up\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Estoc** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: AGI · Metal (Steel) — #Reach #Piercing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n| **Twinblades** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA/AGI · Metal (Steel) — #Retry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Greatsword** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Sweep\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 240 / Improved 960 / Advanced 3840 / Legendary 15360 |\n| **Fearmonger** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Dreadbound\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Cane Sword** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 300 / Advanced 1200 / Legendary 4800 |\n| **Gilded Falchion** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Steel) — #Powerful\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Urok Broadsword** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Deadly (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 375 / Advanced 1500 / Legendary 6000 |\n| **Flickerfly Blade** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Sharpening\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Meridian Cutlass** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Dueling\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Platinum Estoc** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Piercing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Retractable Saber** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Singing Sword** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: PRE · Metal (Steel) — #Bolstering\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Ghostblade** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Versatile (other ᴅᴍɢ type)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1600 / Legendary 6400 |\n| **Bravesword** — 5 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Ponderous #Block (1 All)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Dual-Ended Sword** — 7 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick | 7200 |\n\n### Axes\n\n| **As written** | **Cost** |\n| **Hatchet** — 1 **ᴅᴍɢ** — Primary, Physical · Hybrid (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Thrown #Versatile (Secondary) #Wrecker (Wood) #Retry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Woodcutter's Axe** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Wrecker (Wood) #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 40 / Improved 160 / Advanced 640 / Legendary 2560 |\n| **Throwing Axes** — 1 **ᴅᴍɢ** — Secondary, Physical · Hybrid (Touch, Step) · One-Handed · Stat: AGI · Metal (Iron) — #Hurled #Uses (3) #Wrecker (Wood)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Uses (3) → Uses (4)\n **Advanced:** 3 **ᴅᴍɢ**, Uses (4) → Uses (5)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Butcher's Axe** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Ponderous\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Battle Axe** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA · Metal (Iron) — #Bleeding #Wrecker (Wood) #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **War Pick** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA · Metal (Steel) — #Piercing #Sunder (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, Sunder (1) → Sunder (2)\n **Advanced:** 4 **ᴅᴍɢ**, Sunder (2) → Sunder (3)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Returning Axe** — 2 **ᴅᴍɢ** — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Iron) — #Returning\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 175 / Advanced 700 / Legendary 2800 |\n| **Greataxe** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Knockback\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Labrys Axe** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Aegis (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Ricochet Axes** — 5 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Metal (Iron) — #Bouncing | 7200 |\n| **Sledge Axe** — 7 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Cumbersome (Agility) #Destructive | 7200 |\n\n### Clubs, Hammers & Maces\n\n| **As written** | **Cost** |\n| **Log** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Wood (Oak) — #Knockback #Heavy (1) #Frail (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, Frail (3) → Frail (6)\n **Advanced:** 4 **ᴅᴍɢ**, Frail (6) → Frail (9)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 5 / Improved 20 / Advanced 80 / Legendary 320 |\n| **Club** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI · Wood (Oak) — #Knockback #Sunder (1) #Weatherproof\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Sunder (1) → Sunder (2)\n **Advanced:** 3 **ᴅᴍɢ**, Sunder (2) → Sunder (3)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 10 / Improved 40 / Advanced 160 / Legendary 640 |\n| **Sap** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Hide (Leather) — #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 10 / Improved 40 / Advanced 160 / Legendary 640 |\n| **Iron Skillet** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 20 / Improved 80 / Advanced 320 / Legendary 1280 |\n| **Baton** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Oak) — #Versatile (Secondary) #Guard #Wrest\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Hammer** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Knockback #Wrest #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Rolling Pin** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Wood (Ash)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Greatclub** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Wood (Oak) — #Knockback #Piercing #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Mace** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Knockback #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Battle Bat** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Teed\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Meteor Hammer** — 2 **ᴅᴍɢ** — Primary, Physical · Hybrid (Room) · Two-Handed · Stat: AGI · Metal (Iron) — #Returning\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Morningstar** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Knockback #Bleeding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Sledgehammer (Iron)** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Knockback #Wrecker (Stone) #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Sledgehammer (Steel)** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Cumbersome (Agility) #Powerful\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Warhammer** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Knockback #Piercing #Shield-Breaker #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Maul** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Knockback #Sunder (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**, Sunder (1) → Sunder (2)\n **Advanced:** 5 **ᴅᴍɢ**, Sunder (2) → Sunder (3)\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n| **Greathammer** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Knockback #Wrecker (Stone) #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 225 / Improved 900 / Advanced 3600 / Legendary 14400 |\n| **Tinker's Hammer** — 3 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Trusty\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 900 / Legendary 3600 |\n| **Blitz Hammer** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Accelerator\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Hammer of Wrath** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Devastating\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n\n### Torches & Lights\n\n| **As written** | **Cost** |\n| **Torch** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Burning #Illuminating #Frail (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Frail (3) → Frail (6)\n **Advanced:** 3 **ᴅᴍɢ**, Frail (6) → Frail (9)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 5 / Improved 20 / Advanced 80 / Legendary 320 |\n| **War Lighter** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Brass) — #Burning #Illuminating #Frail (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Frail (3) → Frail (6)\n **Advanced:** 3 **ᴅᴍɢ**, Frail (6) → Frail (9)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 10 / Improved 40 / Advanced 160 / Legendary 640 |\n| **Oil Lantern** — 1 **ᴅᴍɢ** — Secondary, Physical · Hybrid (Touch, Step) · One-Handed · Stat: AGI · Metal (Iron) — #Hurled #Burning #Illuminating #Frail (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Frail (3) → Frail (6)\n **Advanced:** 3 **ᴅᴍɢ**, Frail (6) → Frail (9)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Bullseye Lantern** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Brass) — #Illuminating #Weatherproof #Frail (6)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Frail (6) → Frail (9)\n **Advanced:** 3 **ᴅᴍɢ**, Frail (9) → Frail (12)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n\n### Shields\n\n| **As written** | **Cost** |\n| **Buckler** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Oak) — #Aegis (1) #Guard\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Advanced:** 3 **ᴅᴍɢ**, Aegis (2) → Aegis (3)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 40 / Improved 160 / Advanced 640 / Legendary 2560 |\n| **Barrel Lid Shield** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Advanced:** 3 **ᴅᴍɢ**, Aegis (2) → Aegis (3)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Fighting Cloak** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Hide (Leather) — #Block (1 All)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ** | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Table Shield** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (2) #Ponderous\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (2) → Aegis (3)\n **Advanced:** 3 **ᴅᴍɢ**, Aegis (3) → Aegis (4)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Round Shield** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (1) #Guard #Knockback\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Advanced:** 3 **ᴅᴍɢ**, Aegis (2) → Aegis (3)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Kite Shield** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Steel) — #Aegis (1) #Guard #Weatherproof\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Advanced:** 3 **ᴅᴍɢ**, Aegis (2) → Aegis (3)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Spiked Shield** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Aegis (1) #Guard #Bleeding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Advanced:** 3 **ᴅᴍɢ**, Aegis (2) → Aegis (3)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Tower Shield** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (2) #Guard #Block (1 Physical) #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 3 **ᴅᴍɢ**, Aegis (2) → Aegis (3)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Braveshield** — 3 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Sheltering | 3600 |\n\n### Whips & Flails\n\n| **As written** | **Cost** |\n| **Chain Whip** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Hook\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Festival Whip** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Startling #Dulled\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Grappler** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Hook\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Lasso** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Roped #Entangle\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Towline Hook** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Hook\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Whip** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: PRE · Hide (Leather) — #Reach #Bleeding #Harass #Frail (8)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Frail (8) → Frail (11)\n **Advanced:** 3 **ᴅᴍɢ**, Frail (11) → Frail (14)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Flail** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: AGI · Metal (Iron) — #Brutal #Wrest #Harass #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Rope Dart** — 1 **ᴅᴍɢ** — Primary, Physical · Hybrid (Room) · Two-Handed · Stat: CUN · Hide (Leather) — #Hook #Returning\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Kusarigama** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch, Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Reach #Hook #Wrest\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Whip Sword** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Metal (Steel) — #Reach #Sweep #Shield-Breaker #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Misery Hook** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Iron) — #Hook #Siphoning\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Razor Wire** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Ensnaring\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 225 / Advanced 900 / Legendary 3600 |\n| **Bladed Whip** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Quick\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 375 / Advanced 1500 / Legendary 6000 |\n| **Chained Scythe** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: CUN · Hide (Leather) — #Quick\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1800 / Legendary 7200 |\n| **Double Flail** — 5 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Powerful\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Swinging Ropeblade** — 5 **ᴅᴍɢ** — Primary, Physical · Hybrid (Room) · One-Handed · Stat: PRE · Hide (Leather) — #Grappling | 6000 |\n\n### Spears, Polearms & Staves\n\n| **As written** | **Cost** |\n| **Staff** — 1 **ᴅᴍɢ** — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: BRA/CUN · Wood (Ash) — #Guard #Weatherproof #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 10 / Improved 40 / Advanced 160 / Legendary 640 |\n| **Pitchfork** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 60 / Improved 240 / Advanced 960 / Legendary 3840 |\n| **Sharpened Rake** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 60 / Improved 240 / Advanced 960 / Legendary 3840 |\n| **Glaive** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Sweep\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 60 / Improved 240 / Advanced 960 / Legendary 3840 |\n| **Crop Scythe** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Fishing Rod (Weapon)** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Forge Poker** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Quarterstaff** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Spear** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Walking Staff** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Shortspear** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Guard #Two-Hand Boost (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Pike** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Dragon-Tech Lance** — 2 **ᴅᴍɢ** — Primary, Physical · Hybrid (Step) · Two-Handed · Stat: CUN · Metal (Steel) — #Fire-Up\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Trident** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Hook\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Scythe** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Brutal #Hook #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Longspear** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Piercing #Guard\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **War Parachute** — 1 **ᴅᴍɢ** — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Hide (Leather) — #Entangle #Gliding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Poleaxe** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Piercing #Knockback #Wrest\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n| **Halberd** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Piercing #Hook\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Segmented Staff** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Wood (Ash) — #Aegis (1) #Support (Touch)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 225 / Advanced 900 / Legendary 3600 |\n| **Boughmaker** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Wood (Ash) — #Living Wood\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Rallying Pike** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Rallying\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Javelins** — 3 **ᴅᴍɢ** — Primary, Physical · Hybrid (Step) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 375 / Advanced 1500 / Legendary 6000 |\n| **Lance** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: CUN · Metal (Steel) — #Cumbersome (Agility)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 450 / Advanced 1800 / Legendary 7200 |\n| **Steelforged Halberd** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Steel) — #Scary (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**, Scary (1) → Scary (2)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **War Scythe** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Reliable #Wasting\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Soldier's Pike** — 4 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Braced (4)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Bec de Corbin** — 5 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Devastating | 7200 |\n| **Extended Polearm** — 5 **ᴅᴍɢ** — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Long | 7200 |\n| **Infinite Staff** — 5 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: PRE · Wood (Ash) — #Extending | 7200 |\n\n### Mobility\n\n| **As written** | **Cost** |\n| **Heavy-Frame Wheelchair** — 3 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Ponderous\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Light-Frame Wheelchair** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Quick\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 90 / Improved 360 / Advanced 1440 / Legendary 5760 |\n\n## Ranged Weapons\n\n### Bows\n\n| **As written** | **Cost** |\n| **Hunting Bow** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Ash) · Ammo: Arrows\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 60 / Improved 240 / Advanced 960 / Legendary 3840 |\n| **Shortbow** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 70 / Improved 280 / Advanced 1120 / Legendary 4480 |\n| **Longbow** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: AGI · Wood (Yew) · Ammo: Arrows — #Reach\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Greatbow** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows — #Deadly (1) #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Heartseeker** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: CUN · Wood (Yew) · Ammo: Arrows — #Heart's Desire\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Finehair Bow** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Horizon) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Arrows — #Reliable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Spiked Bow** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Horizon) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Arrows — #Versatile (Agility; Touch; 4)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 1800 / Legendary 7200 |\n| **Ancestral Bow** — 6 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Arrows — #Reliable | 7200 |\n\n### Crossbows\n\n| **As written** | **Cost** |\n| **Crossbow** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Oak) · Ammo: Bolts — #Reach #Piercing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 70 / Improved 280 / Advanced 1120 / Legendary 4480 |\n| **Repeating Crossbow** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Bolts — #Quick #Quick Reload #Stocked (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Hand Crossbow** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Wood (Oak) · Ammo: Bolts — #Retry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Arbalest** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Oak) · Ammo: Bolts — #Piercing #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Clockwork Crossbow** — 5 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Wood (Ash) · Ammo: Bolts — #Quick | 6000 |\n\n### Firearms\n\n| **As written** | **Cost** |\n| **Flare Launcher** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Flares — #Illuminating\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Small Revolver** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Quick Shot\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Firework Launcher** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Horizon) · Two-Handed · Stat: AGI · Metal (Iron) · Ammo: Fireworks — #Cumbersome (Agility) #Blast #Illuminating\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Slingshot** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Stones — #Hushed #Stocked (3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Blunderbuss** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Lead Shot — #Blast #Shield-Breaker #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Pepperbox** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Step) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Flurry #Hideable #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Musket** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Lead Shot — #Piercing #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Palm Pistol** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Touch, Step) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Cartridges — #Worn #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Cavalry Pistol** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Piercing #Versatile (Secondary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 350 / Improved 1400 / Advanced 5600 / Legendary 22400 |\n| **Revolver** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · One-Handed · Stat: BRA/AGI · Metal (Steel) · Ammo: Cartridges — #Flurry\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 400 / Improved 1600 / Advanced 6400 / Legendary 25600 |\n| **Shoulder Cannon** — 2 **ᴅᴍɢ** — Secondary, Physical · Ranged (Step, Room) · Stat: AGI · Metal (Steel) · Ammo: Cannonballs — #Worn #Blast\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 425 / Improved 1700 / Advanced 6800 / Legendary 27200 |\n| **Shotgun** — 2 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Shells — #Blast #Knockback #Shield-Breaker\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Improved 1800 / Advanced 7200 / Legendary 28800 |\n| **Rifle** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Reach #Piercing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 500 / Improved 2000 / Advanced 8000 / Legendary 32000 |\n| **Light Cannon** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Cannonballs — #Blast #Knockback #Heavy (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 600 / Improved 2400 / Advanced 9600 / Legendary 38400 |\n| **Longrifle** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Field, Horizon) · Two-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Reach #Piercing #Clumsy\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**, No longer Clumsy\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 800 / Improved 3200 / Advanced 12800 / Legendary 51200 |\n| **Heavy Cannon** — 3 **ᴅᴍɢ** — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Cannonballs — #Blast #Knockback #Heavy (2)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 900 / Improved 3600 / Advanced 14400 / Legendary 57600 |\n| **Black Powder Revolver** — 4 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Reloading\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Hand Cannon** — 5 **ᴅᴍɢ** — Primary, Physical · Ranged (Horizon) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Reloading | 6000 |\n| **Arquebus** — 5 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: INT · Metal (Iron) · Ammo: Lead Shot — #Reloading | 7200 |\n| **Black Powder Serpentine** — 6 **ᴅᴍɢ** — Primary, Physical · Ranged (Field) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Lead Shot — #Cumbersome (Agility) #Incendiary (1) | 7200 |\n\n### Slings & Thrown\n\n| **As written** | **Cost** |\n| **Sling** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Hide (Leather) · Ammo: Stones — #Stocked (4) #Hushed\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Stocked (4) → Stocked (5)\n **Advanced:** 3 **ᴅᴍɢ**, Stocked (5) → Stocked (6)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 10 / Improved 40 / Advanced 160 / Legendary 640 |\n| **Net** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Step) · One-Handed · Stat: AGI — #Entangle\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 15 / Improved 60 / Advanced 240 / Legendary 960 |\n| **Blowgun** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Wood (Ash) · Ammo: Darts — #Stocked (2) #Hideable #Frail (6) #Hushed\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Stocked (2) → Stocked (3)\n **Advanced:** 3 **ᴅᴍɢ**, Frail (6) → Frail (9)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Bundle of Bolas** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Hide (Leather) — #Stockpiled #Entangle #Harass\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Throwing Shurikens** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled #Bleeding #Hideable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 40 / Improved 160 / Advanced 640 / Legendary 2560 |\n| **Boomerang** — 1 **ᴅᴍɢ** — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Wood (Oak) — #Returning #Harass\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Bundle of Javelins** — 1 **ᴅᴍɢ** — Secondary, Physical · Hybrid (Step, Room) · One-Handed · Stat: BRA/AGI · Wood (Ash) — #Stockpiled\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Deck of Duels** — 1 **ᴅᴍɢ** — Primary, Physical · Ranged (Step, Room) · One-Handed · Stat: INT · Hide (Leather) — #Stockpiled #Wild-Draw\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Hand Sling** — 2 **ᴅᴍɢ** — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Wood (Ash) — #Versatile (Agility; Room; 3)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 3 **ᴅᴍɢ**, Gains Retry | 900 / Legendary 3600 |\n| **War Dart** — 3 **ᴅᴍɢ** — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) — #Versatile (Agility; Touch; 4)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 900 / Legendary 3600 |\n\n## Magical Weapons\n\n### Wands, Staves & Implements\n\n| **As written** | **Cost** |\n| **Enchanted Lighter** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: CUN · Metal (Iron) — #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Shortstaff** — 2 **ᴅᴍɢ** — Primary, Magical · Hybrid (Room) · One-Handed · Stat: CUN · Wood (Ash) — #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Censer** — 1 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · One-Handed · Stat: BRA/CUN · Metal (Iron) — #Knockback #Distinctive #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Enchanted Broomstick** — 3 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · Two-Handed · Stat: CUN · Wood (Ash) — #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Wand** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: INT · Wood (Oak) — #Reliable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Whisk Wand** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 80 / Improved 320 / Advanced 1280 / Legendary 5120 |\n| **Enchanted Mop** — 3 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Sparkling Staff** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Horizon) · Two-Handed · Stat: PRE · Wood (Ash) — #Powerful #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Scepter** — 1 **ᴅᴍɢ** — Primary, Magical · Hybrid (Step, Room) · One-Handed · Stat: PRE · Metal (Brass) — #Guard #Distinctive #Versatile (other ᴅᴍɢ type) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Arcane Staff** — 1 **ᴅᴍɢ** — Primary, Magical · Hybrid (Step, Room) · Two-Handed · Stat: CUN/INT · Wood (Ash) — #Reach #Guard #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry, Gains Spellconduit | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n| **Arcane Gauntlet** — 2 **ᴅᴍɢ** — Primary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Steel) — #Worn #Versatile (other ᴅᴍɢ type) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Dualstaff** — 2 **ᴅᴍɢ** — Primary, Magical · Hybrid (Step, Room) · Two-Handed · Stat: CUN · Wood (Ash) — #Retry #Guard #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Greatstaff** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Room, Field) · Two-Handed · Stat: INT · Wood (Yew) — #Reach #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Fury Gem** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: CUN · Stone (Crystal) — #Burning #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Scepter of Vim** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: PRE · Wood (Ash) — #Invigorating #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Wand of Enthrallment** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: PRE · Wood (Ash) — #Persuasive #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Enchanted Lute** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · Two-Handed · Stat: PRE · Stone (Crystal) — #Invigorating #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Keeper's Staff** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Reliable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Arc Wand** — 4 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: PRE · Wood (Ash) — #Bouncing #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Hexcaster Pistol** — 4 **ᴅᴍɢ** — Secondary, Magical · Ranged (Room) · One-Handed · Stat: PRE · Metal (Iron) · Ammo: Mana Shot — #Burning #Versatile (Primary) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Mage Orb** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: INT · Stone (Crystal) — #Powerful #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Rime Scepter** — 4 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: INT · Wood (Ash) — #Freezing #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Runes of Ruination** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · One-Handed · Stat: INT · Stone (Crystal) — #Painful #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Staff of Augury** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: CUN · Wood (Ash) — #Catalytic #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Widogast Pendant** — 4 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: INT · Stone (Crystal) — #Timebending #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Firestaff** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Metal (Steel) — #Burning #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 1800 / Legendary 7200 |\n| **Möbius Orb** — 4 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: INT · Stone (Crystal) — #Recursive #Focus | 3600 |\n| **Floating Bladeshards** — 5 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: CUN · Stone (Crystal) — #Powerful #Focus | 6000 |\n| **Wand of the Far Step** — 6 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: INT · Wood (Ash) — #Timebending #Focus | 6000 |\n| **Bloodstaff** — 5 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Metal (Steel) — #Painful #Focus | 7200 |\n\n### Off-Hand Foci\n\n| **As written** | **Cost** |\n| **Holy Symbol** — 1 **ᴅᴍɢ** — Secondary, Magical · Ranged (Step) · One-Handed · Stat: CUN · Metal (Brass) — #Distinctive #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 25 / Improved 100 / Advanced 400 / Legendary 1600 |\n| **Focus Runes** — 1 **ᴅᴍɢ** — Secondary, Magical · Hybrid (Step) · One-Handed · Stat: CUN · Stone (Crystal) — #Support (Step) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Tome** — 1 **ᴅᴍɢ** — Secondary, Magical · Ranged (Step) · One-Handed · Stat: INT · Hide (Leather) — #Hideable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Hand Runes** — 1 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: INT · Hide (Leather) — #Worn #Hideable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Orb** — 1 **ᴅᴍɢ** — Secondary, Magical · Ranged (Room) · One-Handed · Stat: INT · Stone (Crystal) — #Support (Room) #Distinctive #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Arcane Deck** — 1 **ᴅᴍɢ** — Secondary, Magical · Ranged (Step) · One-Handed · Stat: AGI/INT/PRE · Hide (Vellum) — #Thrown #Sweep #Hideable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n\n### Enchanted Weapons\n\n| **As written** | **Cost** |\n| **Hallowed Shield** — 1 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Steel) — #Resonant\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Rune Shield** — 1 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: INT · Metal (Steel) — #Aegis (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Advanced:** 3 **ᴅᴍɢ**, Aegis (2) → Aegis (3)\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Blessed Brass Knuckles** — 2 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Enchanted Hammer** — 2 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Hallowed Axe** — 2 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 55 / Improved 220 / Advanced 880 / Legendary 3520 |\n| **Brightsword** — 3 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Enchanted Boomerang** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Wood (Ash) — #Returning #Bouncing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Enchanted Scissors** — 2 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Exploding Potions** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: AGI · Stone (Glass) · Ammo: Reagents — #Blast #Stocked (2) #Versatile (Secondary)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Glowing Rings** — 3 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 4 **ᴅᴍɢ**\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Arcane Rifle** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Horizon) · Two-Handed · Stat: AGI · Metal (Iron) — #Aimed\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Arcane-Frame Wheelchair** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: your Key Stat · Metal (Steel) — #Reliable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Casting Dagger** — 1 **ᴅᴍɢ** — Primary, Magical · Hybrid (Room) · One-Handed · Stat: CUN · Metal (Steel) — #Versatile (Cunning; Touch; 2) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Enchanted Chakram** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Ricochet\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Enchanted Kite** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: PRE · Wood (Oak) — #Versatile (Presence; Touch; 2)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Reliable | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Gunblade** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) — #Versatile (Agility; Touch; 2)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Mana Pistol** — 1 **ᴅᴍɢ** — Secondary, Magical · Ranged (Room) · One-Handed · Stat: AGI/INT · Metal (Brass) · Ammo: Mana Shot — #Quick #Hideable #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Returning Blade** — 2 **ᴅᴍɢ** — Primary, Magical · Hybrid (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Returning\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Runelock Pistol** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: INT · Metal (Iron) — #Reloading #Piercing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Spellslinger Revolver** — 1 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Mana Shot — #Quick Shot #Versatile (Secondary) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 2 **ᴅᴍɢ**\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Arcane Musket** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Room, Field) · Two-Handed · Stat: INT · Wood (Ash) · Ammo: Mana Shot — #Piercing #Clumsy #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n| **Runic Blunderbuss** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Step, Room) · Two-Handed · Stat: CUN · Metal (Steel) · Ammo: Mana Shot — #Blast #Knockback #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** 3 **ᴅᴍɢ**\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Eldritch Vambrace** — 2 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Steel) — #Aegis (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 225 / Advanced 900 / Legendary 3600 |\n| **Spellbound Bangles** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: INT · Metal (Iron)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 350 / Advanced 1400 / Legendary 5600 |\n| **Devouring Dagger** — 3 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Scary (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**, Scary (1) → Scary (2), Gains Lifesteal\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Ego Blade** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Pompous\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Enchanted Shillelagh** — 3 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Aegis (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**, Aegis (1) → Aegis (2)\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 375 / Advanced 1500 / Legendary 6000 |\n| **Casting Sword** — 3 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Versatile (Intellect; Field; 2) #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Displacement Razor** — 3 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Omnipresent\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 450 / Advanced 1800 / Legendary 7200 |\n| **Elder Bow** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Wood (Ash) — #Powerful\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Hammer of the Exalted** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: CUN · Metal (Iron) — #Eruptive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 5 **ᴅᴍɢ**\n **Legendary:** 6 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Splintershaft Bow** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Volleyed\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 450 / Advanced 1800 / Legendary 7200 |\n| **Starshot Rifle** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Field, Horizon) · Two-Handed · Stat: INT · Metal (Steel) · Ammo: Mana Shot — #Reach #Aimed #Focus\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 4 **ᴅᴍɢ**\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Bloodbow** — 2 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: AGI · Metal (Steel) — #Exploding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** 3 **ᴅᴍɢ**\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 450 / Advanced 1800 / Legendary 7200 |\n| **Soul Chain** — 3 **ᴅᴍɢ** — Secondary, Magical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Draining\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 900 / Legendary 3600 |\n| **Vorpal Shard** — 1 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: INT · Stone (Crystal) — #Targeted\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 2 **ᴅᴍɢ**, Gains Retry | 900 / Legendary 3600 |\n| **Blessed Anlace** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Steel) — #Healing (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Crystal Spear** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · One-Handed · Stat: AGI · Stone (Crystal) — #Piercing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1500 / Legendary 6000 |\n| **Longshot Rifle** — 3 **ᴅᴍɢ** — Primary, Magical · Ranged (Horizon) · One-Handed · Stat: AGI · Metal (Iron) — #Reloading #Sightline\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 4 **ᴅᴍɢ**, Gains Retry | 1500 / Legendary 6000 |\n| **Axe of Fortune** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Re-Roll\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 6 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Gilded Bow** — 4 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Serrated\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Rocket Maul** — 4 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Concussive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** 5 **ᴅᴍɢ**, Gains Reliable | 1800 / Legendary 7200 |\n| **Blackblood Tendril** — 4 **ᴅᴍɢ** — Secondary, Magical · Ranged (Room) · One-Handed · Stat: CUN · Hide (Leather) — #Poisonous | 3600 |\n| **Echo Blade** — 3 **ᴅᴍɢ** — Secondary, Magical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Doubled Up | 3600 |\n| **Adder's Fang** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Venomous | 6000 |\n| **Demon's Edge** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Disturbing | 6000 |\n| **Magus Revolver** — 5 **ᴅᴍɢ** — Primary, Magical · Ranged (Horizon) · One-Handed · Stat: AGI · Metal (Iron) — #Reloading | 6000 |\n| **Starmetal Blade** — 6 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Serrated | 6000 |\n| **Ethereal Zweihänder** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · Two-Handed · Stat: CUN · Metal (Steel) — #Ethereal | 7200 |\n| **Fusion Gloves** — 4 **ᴅᴍɢ** — Primary, Magical · Ranged (Horizon) · Two-Handed · Stat: INT · Metal (Iron) — #Bonded | 7200 |\n| **Gravity Arbalest** — 4 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Magnetic | 7200 |\n| **Midas Scythe** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: INT · Metal (Steel) — #Greedy | 7200 |\n| **Siphoning Gauntlets** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: PRE · Metal (Iron) — #Leeching | 7200 |\n| **Storm God's Greataxe** — 5 **ᴅᴍɢ** — Primary, Magical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Steel) — #Bouncing | 7200 |\n| **Sword of Light and Flame** — 6 **ᴅᴍɢ** — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Hot | 7200 |\n| **Thistlebow** — 5 **ᴅᴍɢ** — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Metal (Steel) — #Reliable | 7200 |\n\n## Weapon Tags\n\nTags are grouped by what they do. Tags shared with armor (#Ponderous, #Cumbersome, #Weatherproof, #Gliding) are under Armor Tags.\n\n**Area:** #Sweep and #Blast hit creatures within **#Touch of your target**, never around you.\n\n### Slot & Type\n\n| **Tag** | **Effect** |\n| **Focus** | Works as an arcane focus. You need an arcane focus to Cast a Spell, and it counts while it is in your Primary or Secondary slot. Some foci are part of you, like a tattoo or a bloodline mark, and always count. |\n| **Magical** | Its ᴅᴍɢ is Magical. Attacks with it are weapon attacks, not spells. It can harm creatures that are immune to non-magical attacks, like ghosts. |\n| **Physical** | Its ᴅᴍɢ is Physical. An ordinary weapon. |\n| **Primary** | Goes in your Primary slot. You can hold only one Primary weapon at a time. |\n| **Secondary** | Goes in your Secondary slot. You can hold only one Secondary weapon at a time, and only while your Primary weapon is One-Handed. |\n\n### Mode & Range\n\n| **Tag** | **Effect** |\n| **Field** | Useful when close enough to see clearly, or to hear you yell at the top of your lungs. |\n| **Horizon** | Useful at incredible distance: as far as the eye can see, or further with the right aid. |\n| **Hybrid** | Built for both. Switch freely between melee and ranged use; only ranges and tags that make sense for the chosen mode apply. Thrown and Hurled keep their own rules. |\n| **Melee** | Built for fighting up close. Using it at range is an improvised use. |\n| **Ranged** | Built for shooting or hurling from a distance. Using it in melee is an improvised use. |\n| **Room** | Useful when close enough to talk, even if you have to raise your voice. |\n| **Step** | Useful when enemies are a few feet away, close enough to read each other's expressions. |\n| **Touch** | Useful when enemies are close enough to grab. |\n\n### Grip & Stat\n\n| **Tag** | **Effect** |\n| **Clumsy** | Heavy, slow or unwieldy: add 1 Setback die to Agility rolls while you wield it. |\n| **Heavy (+X)** | Needs Brawn X or more to wield well. With less, add 1 Setback die to Brawn and Agility rolls while you wield it. |\n| **Hideable** | Easy to hide on your body. Only a thorough search will find it. |\n| **One-Handed** | Used properly in one hand. |\n| **Stat (X)** | Use this stat for Attack Moves with the weapon. If two stats are listed, such as BRA/AGI, pick either one each time you attack. Casting means the stat your class uses to Cast a Spell. |\n| **Two-Hand Boost (X)** | Held in both hands with nothing in your Secondary slot, it deals +1 ᴅᴍɢ. |\n| **Two-Handed** | Needs two hands to use properly. |\n| **Worn** | Worn over a hand or limb. It can't be disarmed from you, and you can still hold and use other things with that hand as if it were empty. If that hand or limb is lost, the weapon stops working. |\n\n### ᴅᴍɢ & Area\n\n| **Tag** | **Effect** |\n| **Blast** | A wild area attack, like a shotgun or an exploding arrow. When you hit, every other creature within #Touch of the target, #Companions included, takes 1 ᴅᴍɢ. You aren't hit. |\n| **Deadly (X)** | Deals X extra ᴅᴍɢ on a hit (X is 1 or 2). |\n| **Flurry** | When you hit, spend 2 Advantage to strike again: deal its ᴅᴍɢ a second time to the same target. |\n| **Reach** | Best at its longest listed range. Attacking from its shortest listed range, it deals 1 less ᴅᴍɢ (min 1). |\n| **Support (Range)** | While you hold it, your Primary weapon deals +1 ᴅᴍɢ to targets within the named range. |\n| **Sweep** | A controlled area attack. When you hit, spend 2 Advantage to deal 1 ᴅᴍɢ to each other creature you choose within #Touch of the target. |\n\n### Armor, Shields & Targets\n\n| **Tag** | **Effect** |\n| **Aegis (X)** | The weapon has X Uses. Mark a Use while holding it to take 2 less ᴅᴍɢ from one hit. Enjoy Downtime restores its Uses. |\n| **Piercing** | Slips past armor: a target's #Block stops 1 less ᴅᴍɢ against it. |\n| **Shield-Breaker** | A shield can't Block or Aegis this weapon's hits. |\n| **Sunder (X)** | When you hit an armored creature, spend 2 Advantage to mark X of its armor's Uses. |\n| **Wrecker (Material)** | Deals double ᴅᴍɢ to objects and structures made of the named material. |\n\n### Combat Effects\n\n| **Tag** | **Effect** |\n| **Brutal** | When you hit, spend 2 Advantage to make the target take 1 Condition (Exhausted or Afraid). |\n| **Entangle** | Traps one Medium creature, or a few Small ones: they're Pinned. Using it doesn't use it up. It has 1 Use, which it loses only if it's broken or cut apart. Enjoy Downtime repairs it. |\n| **Guard** | Add 1 Boost die to *Protect Another* while you wield it. |\n| **Harass** | Add 1 Boost die to *Keep Them Busy* while you wield it. |\n| **Hook** | Made to catch and pull. When you hit, you can pull the target to #Touch, or pull yourself to it if it's anchored or much bigger than you. Outside a fight, you can hook a ledge, beam or branch within its range and climb to it. |\n| **Illuminating** | Gives off light. While you hold it lit, it lights the area around you. When fired or thrown, it lights the area where it lands, whether or not it hits. It lasts until the end of the Scene or until put out. |\n| **Knockback** | When you hit, spend 2 Advantage to knock the target back one range, or Prone. |\n| **Resonant** | While you hold it, a Triumph on an attack with your Primary weapon adds 1 Boost die to your next Move. |\n| **Retry** | When an attack with it fails, you can try again right away with 1 Setback die. Once per attack. |\n| **Startling** | Take 1 Condition (Exhausted or Torn) to crack, flash or flourish it: every #Foe within #Touch backs off to #Step. |\n| **Wrest** | Add 1 Boost die to *Wrest Control* while you wield it. |\n\n### Ammo & Throwing\n\n| **Tag** | **Effect** |\n| **Ammo (Type)** | Each Attack Move with it marks a Use of its matching Ammunition, unless you rolled a Success with no Threat and spend 2 Advantage. You can't use it without matching Ammunition. A weapon with Stockpiled needs none; it costs nothing unless the Oracle says otherwise as part of a Move. |\n| **Hurled** | Can be thrown two ranges past its shortest listed range (up to #Field). A weapon has #Hurled or #Thrown, not both. |\n| **Returning** | When you throw it, it comes back to your hand after the attack. Once per attack, if it fails, you can try again with 1 Setback die. |\n| **Stocked (X)** | Fires X times before you mark a Use of its Ammunition to restock. |\n| **Stockpiled** | You can throw it and never need to fetch it back: you always have another. It needs no Ammunition. A Despair can mean you've run out. |\n| **Thrown** | Can be thrown one range past its shortest listed range (up to #Field). |\n| **Uses (X)** | Can be used X times before you resupply it. Enjoy Downtime restores its Uses. |\n\n### Attack Features\n\n| **Tag** | **Effect** |\n| **Accelerator** | Once per Scene, take 1 Condition (Ashamed or Exhausted) to move up to #Field and attack at the end of it, dealing +1 ᴅᴍɢ. |\n| **Aimed** | Add 1 Setback die to attacks when the target is within #Step of you or within #Touch of a #Companion. Take 1 Condition (Exhausted or Angry) to ignore this. |\n| **Bouncing** | When you hit, take 1 Condition (Ashamed or Exhausted) to hit one more target in range with the same roll. |\n| **Charged** | Take 1 Condition (Exhausted or Angry) to make your Primary weapon deal +1 ᴅᴍɢ on one attack. |\n| **Doubled Up** | When you hit with your Primary weapon, you can also deal this weapon's ᴅᴍɢ to another target within #Touch, with the same roll. |\n| **Dueling** | When no other creature is within #Room of your target, add 1 Boost die to attacks against it. |\n| **Either** | Can be held in your Primary or your Secondary hand. |\n| **Eruptive** | When you hit a target within #Touch with no Threat left, every other #Foe within #Step of it takes 1 ᴅᴍɢ. |\n| **Extending** | It can reach farther, up to #Horizon. Each range past its own adds 1 Setback die. |\n| **Follow-Up** | When you hit with your Primary weapon within #Touch, take 1 Condition (Exhausted or Angry) to deal +1 ᴅᴍɢ. |\n| **Locked-On** | When you hit, your next attack on the same target with your Primary weapon adds 2 Boost dice. |\n| **Long** | Your attack hits every #Foe in a line within range, with the same roll. |\n| **Omnipresent** | You can attack targets out to #Horizon, with 1 Setback die. |\n| **Pompous** | Only someone with Presence 1 can use it. |\n| **Quick** | When you attack, take 1 Condition (Ashamed or Exhausted) to also attack one other creature in range with the same roll. Once per attack. |\n| **Quick Shot** | When you hit, spend 2 Advantage to make your Primary weapon deal +1 ᴅᴍɢ. |\n| **Re-Roll** | When an attack with it fails, take 1 Condition (Exhausted or Angry) to roll it again. |\n| **Reliable** | Add 1 Boost die to attacks with it. |\n| **Sightline** | Spend 2 Advantage from your last attack to add 1 Boost die to your next attack with it. |\n| **Targeted** | When an attack with it fails, take 1 Condition (Exhausted or Angry): your next attack with it adds 2 Boost dice. |\n| **Timebending** | You choose the target of your attack after you roll. |\n| **Trusty** | Add 1 Boost die to attacks with your Primary weapon. |\n| **Versatile (Option)** | The tag names a second way to use the weapon: another Stat, range, ᴅᴍɢ type (Physical or Magical), Material, or slot (Primary or Secondary). It works one way at a time. Switch freely out of danger; in danger, switching takes your Maneuver. |\n| **Volleyed** | Spend 2 Advantage to hit every creature in a group within range with the same roll. Each takes 1 ᴅᴍɢ less (min 1). |\n\n### ᴅᴍɢ Features\n\n| **Tag** | **Effect** |\n| **Bonded** | Deals +1 ᴅᴍɢ from Level 5. |\n| **Concussive** | When you hit, spend 2 Advantage to knock the target back up to #Field. |\n| **Devastating** | Before you attack, take 1 Condition (Exhausted or Angry): if you hit, deal +2 ᴅᴍɢ. |\n| **Ethereal** | Take 1 Condition (Exhausted or Torn) to conjure it. It lasts until the Scene ends. |\n| **Exploding** | A Triumph with it deals +1 more ᴅᴍɢ on top of the Critical. |\n| **Fire-Up** | When you hit, take 1 Condition (Exhausted or Torn) to make the ᴅᴍɢ Magical and set the target alight: it takes Suffering (burning). |\n| **Greedy** | Spend 25 Coin when you hit to deal +1 ᴅᴍɢ. |\n| **Hot** | Cuts through solid material. |\n| **Painful** | Each time you hit with it, take 1 Condition (Exhausted or Torn). |\n| **Powerful** | When you hit, each Success beyond the first deals +1 more ᴅᴍɢ, as normal, and 2 Advantage adds +1 ᴅᴍɢ. |\n| **Recursive** | A Triumph with it deals +2 more ᴅᴍɢ on top of the Critical. |\n| **Serrated** | #Block and #Aegis can't lower its ᴅᴍɢ. |\n| **Sharpening** | Deals +1 ᴅᴍɢ. |\n| **Teed** | Take 1 Condition (Exhausted or Angry) to tee up a small ball from your pack. Your next attack with it can reach #Field. |\n| **Wild-Draw** | When you hit, Advantage left over is wild: 1 Advantage makes the target take 1 Condition (Exhausted or Afraid), 2 Advantage deals +1 ᴅᴍɢ. |\n\n### Status & Support Features\n\n| **Tag** | **Effect** |\n| **Bolstering** | When you roll a Triumph on an attack, every #Player within #Room adds 1 Boost die to their next Move. |\n| **Braced (X)** | When a creature within its range deals ᴅᴍɢ to you, take 1 Condition (Exhausted or Angry) to make it lose X HP. |\n| **Catalytic** | When you hit, take 1 Condition (Exhausted or Angry) to add 1 Boost die to a #Companion's next attack within #Room. |\n| **Destructive** | When you hit, every #Foe within #Step takes 1 Condition (Exhausted or Angry). |\n| **Disturbing** | When you defeat a creature with it, every #Foe within #Room takes 1 Condition (Exhausted or Torn). |\n| **Draining** | When you hit, spend 2 Advantage to make the target take 1 Condition (Exhausted or Afraid). If it does, clear 1 Condition. |\n| **Ensnaring** | When you hit a target within #Step with your Primary weapon, spend 2 Advantage to Pin it. |\n| **Grappling** | When you hit, spend 2 Advantage to Pin the target or pull it to #Touch. |\n| **Healing (X)** | When you **Make Camp** or **Enjoy Downtime**, regain X HP at no cost. |\n| **Incendiary (X)** | When you hit, every creature within #Step of the target loses X HP. |\n| **Inverted** | When an attack with it fails, add 1 Boost die to your next Move. |\n| **Invigorating** | When you hit with 2 Advantage left over, you can clear 1 Condition instead of spending them elsewhere. |\n| **Leeching** | When you hit with a Triumph, regain 1 HP or clear 1 Condition. |\n| **Magnetic** | When you hit, spend 2 Advantage: every #Foe within #Step of the target is pulled to #Touch of it and takes 1 Condition (Exhausted or Afraid). |\n| **Nonlethal** | When a target would lose HP from it, it takes 1 Condition (Exhausted or Angry) instead. |\n| **Parry** | When a foe's melee attack would hit you, mark a Use of the weapon's Uses, if it has any, or take 1 Condition (Exhausted or Angry): take 1 less ᴅᴍɢ. |\n| **Persuasive** | Before a Presence roll, take 1 Condition (Exhausted or Torn) to add 1 Boost die. |\n| **Poisonous** | When a target loses HP from your hit and Threat is left over, it also takes 1 Condition (Exhausted or Angry). |\n| **Roped** | When you hit, you can rope the target instead of dealing ᴅᴍɢ: it's Pinned while you stay within #Step. When it breaks free, you can roll Brawn to keep hold. |\n| **Scary (X)** | When you hit, the target takes 1 Condition (Exhausted or Afraid). |\n| **Sheltering** | When you mark a Use of armor to Block, #Companions within #Touch hit by the same attack take the same reduction. |\n| **Venomous** | When you deal 3 or more ᴅᴍɢ with it, the target takes Suffering (poison). |\n\n### Throwing & Reloading\n\n| **Tag** | **Effect** |\n| **Quick Reload** | Take 1 Condition (Exhausted or Torn) to refill its Stocked count. |\n| **Rebounding** | Returns to your hand when thrown. When an attack with it fails, you can try again with 1 Setback die. |\n| **Reloading** | After you fire it, reloading takes your Maneuver before it can fire again. |\n| **Ricochet** | When you throw it, it returns to your hand. Take 1 Condition (Ashamed or Exhausted) to also hit another creature within #Step of the first target with the same roll. |\n\n### Special Weapon Features\n\n| **Tag** | **Effect** |\n| **Dreadbound** | When a #Player's roll shows a Despair, it deals +1 ᴅᴍɢ until the Scene ends. Once per Camp, after you roll an attack with it, you can roll the whole pool again; you must keep the new result, and the Oracle makes a soft Move. |\n| **Heart's Desire** | When you hit, spend 2 Advantage to deal no ᴅᴍɢ: the target takes 1 Condition (Exhausted or Afraid) instead, and the Oracle truthfully answers one question about it: what it most fears losing, who it feels responsible for, or what it wants most. |\n| **Living Wood** | Once per Camp, turn it into a thick, twisting stalk, easy to climb, up to #Field long. While it's a stalk, it isn't a weapon. You can end it at any time. |\n| **Rallying** | Once per Scene, when you hit with no Threat left, a #Companion within #Room adds 1 Boost die to their next Move. |\n| **Siphoning** | Once per Camp, take 1 Condition (Exhausted or Torn) to lift a Condition off a creature within #Touch and store it in the hook. When you hit, spend 2 Advantage to give the stored Condition to the target. |\n\n### Durability & Look\n\n| **Tag** | **Effect** |\n| **Distinctive** | Has an obvious, unique sound, look or feel when used. |\n| **Frail (X)** | The weapon has X Uses. Each attack with it marks a Use, and when the last is gone it breaks. Enjoy Downtime restores them. Spend 2 Advantage on a hit to mark no Use. |\n| **Metal** | What it is made of. A #Wrecker weapon and some effects care about an item's Material. |\n| **Stone** | What it is made of. A #Wrecker weapon and some effects care about an item's Material. |\n| **Wood** | What it is made of. A #Wrecker weapon and some effects care about an item's Material. |\n\n### Hazard tags\n\n| **Tag** | **Effect** |\n| **Acidic** | When it deals ᴅᴍɢ, the target also gains [[Suffering]] (acid) equal to half the ᴅᴍɢ dealt (round down, at least 1). Every 2 lowers their #Block by 1. |\n| **Bleeding** | When you hit, spend 2 Advantage to make the target bleed: it takes Suffering (bleeding). |\n| **Burning** | When you hit, spend 2 Advantage to set the target alight: it takes Suffering (burning). |\n| **Freezing** | When you hit, spend 2 Advantage to chill the target: it takes Suffering (freezing), and its next Move only reaches #Touch. |\n| **Infused (Hazard; X)** | Name a hazard (bleeding, burning, freezing, poison, acid, shock, withering) when it gets this tag. When you hit with 1 Advantage left over, the target takes Suffering from it. |\n| **Shocking** | When it deals ᴅᴍɢ, the target also gains [[Suffering]] (shock) equal to half the ᴅᴍɢ dealt (round down, at least 1). At 10 a #Player gains 3 Debilities and a #Nonplayer becomes [[Vulnerable]]. |\n| **Toxic** | When you hit, spend 2 Advantage to poison the target: it takes Suffering (poison), and its attacks deal 1 less ᴅᴍɢ until it ends. |\n| **Wasting** | When you hit, spend 2 Advantage: the target takes Suffering (withering), and its attacks deal 1 less ᴅᴍɢ until the Scene ends. |\n\n### Drawbacks\n\n| **Tag** | **Effect** |\n| **Dulled** | Deals 1 less ᴅᴍɢ (min 1). |\n\n### Special Features\n\n| **Tag** | **Effect** |\n| **Lifesteal** | When you deal 3 or more ᴅᴍɢ with it, regain 1 HP. |\n| **Spellconduit** | While you wield it, add 1 Boost die to *Cast a Spell*. Doesn't stack with Channeling armor. |\n\n### More tags\n\n| **Tag** | **Effect** |\n| **Bane (Targets)** | Against the named creatures, it ignores their Resiliences and Mitigations. The Oracle may rule that a specific Resilience or Mitigation can't be ignored. |\n| **Refined (X)** | Raise this weapon's ᴅᴍɢ die X sizes on the ᴅᴍɢ Die Size ladder. |\n\n### Movement & Stealth\n\n| **Tag** | **Effect** |\n| **Hushed** | Makes almost no sound. Attacking with it doesn't give you away, and you can still **Sneak Past** after an attack if no one saw it. |\n\n## Materials\n\nWood, Stone, Metal, and Hide are the four material families. Always name a type in parentheses, like Iron or Leather. Each material lists the tags it suits. These are **suggestions, not automatic**. Armor of the same material gets the closest armor tag (Restrictive for Clumsy, #Block for Knockback, Brittle for Frail).\n\n| **Material** | **Suits** |\n| **Wood (Oak)** | Common and sturdy. A high Frail (X) if crude. |\n| **Wood (Ash)** | Tough shafts. Suited to #Guard and #Reach weapons. |\n| **Wood (Yew)** | Springy. #Sharpening bows. |\n| **Wood (Darkwood)** | Rare and light. One-Handed, Magical. |\n| **Stone (Flint)** | Sharp but fragile. Bleeding, a low Frail (X). |\n| **Stone (Granite)** | Dense and heavy. Knockback, Clumsy. |\n| **Stone (Obsidian)** | Razor sharp but brittle. Bleeding, #Sharpening, a low Frail (X). |\n| **Stone (Glass)** | Clear and brittle. Bleeding, a low Frail (X). Suited to flasks and potions. |\n| **Stone (Crystal)** | Rare and magical. Magical, Distinctive, #Sharpening. |\n| **Metal (Copper)** | Soft and conductive. Distinctive, crafted items. |\n| **Metal (Bronze)** | Old and tough. Distinctive, ceremonial weapons. |\n| **Metal (Brass)** | Cast and showy. Distinctive, blunt gear. |\n| **Metal (Iron)** | Plain and dependable. The default; no special tags needed. |\n| **Metal (Steel)** | Quality blades and heads. #Sharpening, Piercing. |\n| **Metal (Dwarven Steel)** | Dense master smithing. Wrecker, #Block, Sturdy, Immovable, Weatherproof. |\n| **Metal (Silver)** | Harms silver-weak creatures. Bane against them. |\n| **Metal (Gold)** | Soft and valuable. Distinctive, Magical, ceremonial gear. |\n| **Metal (Cold Iron)** | Hostile to Fey. Bane (Fey). |\n| **Metal (Mithral)** | Light and strong. One-Handed, Lighter, or removing Clumsy. |\n| **Metal (Adamantine)** | Nearly unbreakable. Wrecker, Sturdy, #Block, Shrug (Mundane). |\n| **Hide (Leather)** | Flexible and common. The default; Quiet or Hideable if fine. |\n| **Hide (Rawhide)** | Stiff and thick. #Block, Restrictive. |\n| **Hide (Bone)** | Hard and rigid. #Block, Distinctive, Bleeding, a low Frail (X). |\n| **Hide (Chitin)** | Natural plating. #Block, Sturdy, Lighter, Distinctive. |\n| **Hide (Dragonhide)** | Draconic traits. Ward, #Block, Magical. |\n| **Hide (Dragon Scale)** | Dense dragon scales. Ward, #Block, #Block, Magical. |\n\n## Remember\n\n✦ A hit deals the weapon's **ᴅᴍɢ**, +1 for each Success beyond the first. A Triumph is a Critical: +2 **ᴅᴍɢ**.\n✦ One Primary and one Secondary weapon at a time. A Two-Handed Primary leaves no hand for a Secondary.\n✦ Range tags (#Touch, #Step, #Room, #Field, #Horizon) show where a weapon works as designed. They don't stop a sensible improvised use.\n✦ #Deadly (X) adds extra **ᴅᴍɢ** on top of the weapon's own.\n✦ Ammo (Type) marks a Use of Ammunition each time you attack, unless you hit and spend 2 Advantage to save it, or the weapon has #Stocked or #Stockpiled instead.\n"
    },
    {
     "title": "Magic Items & Artifacts",
@@ -23006,7 +23006,7 @@ window.BH_RULES = {
     },
     {
      "title": "HP and Debilities",
-     "md": "Your **HP** is how much more you can take before you go down. Your max HP is your class's **Starting HP** (6 to 10). Leveling up doesn't raise it, and nothing else does either.\n\n### Taking ᴅᴍɢ\n\n- **Your hits:** a hit deals the weapon's ᴅᴍɢ (light weapons 1, most weapons 2, heavy weapons 3) **+1 for each Success left over beyond the first**.\n- **Enemy hits:** enemies never roll, so an enemy's hit deals its flat ᴅᴍɢ.\n- **Armor blocks a little, and it costs Uses.** Most armor has **#Block (X Type)**: after the Oracle says a hit's ᴅᴍɢ, mark a Use to take X less of it, if the hit is of that type (All, Physical, Magical, a family like Elemental, or one type like Fire or Frost: see *Damage types*). One Use per hit. Light armor blocks 1, heavy armor 2. When the Uses run out, it blocks nothing until it's repaired.\n- **One Block a hit, and never below 1:** only one #Block or #Aegis applies to each hit. A hit that lands always deals at least 1 ᴅᴍɢ: armor and anything else that takes ᴅᴍɢ off can't take it lower. A rule that says you take no ᴅᴍɢ still works.\n- **Every armor has a purpose.** Heavy armor blocks more but asks for Brawn and slows you. Light armor blocks less and stays out of your way. Others guard against one kind of harm (#Block (1 Frost)), help you against hazards (#Ward, #Shrug), or add {boost} dice to what they're made for. Brawn adds nothing to ᴅᴍɢ you take.\n- **Criticals:** on a hit, spend Advantage equal to the weapon's **Crit rating**, or a Triumph, to land a **Critical**. Every weapon's Crit rating is **3**. A Critical on an enemy deals **2 more ᴅᴍɢ**. A Critical on a #Player gives them a **Wound**. Enemies don't roll, so the Oracle can spend a Despair on your roll as a Critical on you.\n- **A Condition you already have:** if you'd take it again, you *Face Desolation*.\n\n### Wounds: three-quarters, half and a quarter\n\nYour HP track has three **Wound thresholds**, one for each Debility: **three-quarters** of your max HP (round up), **half** (round down), and **a quarter** (round down, at least 1). When your HP drops to a threshold or lower, you take a **Wound**. You take it again each time you drop past it after healing above it.\n\n| Max HP | Three-quarters | Half | Quarter |\n| --- | --- | --- | --- |\n| 6 | 5 | 3 | 1 |\n| 8 | 6 | 4 | 2 |\n| 10 | 8 | 5 | 2 |\n| 12 | 9 | 6 | 3 |\n\nAt **0 HP** you make the *Face Death* Move.\n\n### Debilities\n\nA **Wound is a Debility.** When you take one, mark 1 of the 3 Debilities. Each one hits two Stats, and a marked Debility adds **1 {challenge} die** to rolls with them.\n\n| Debility | Stats | What it feels like |\n| --- | --- | --- |\n| **Weakened** | Brawn, Agility | You're battered and worn down, running on willpower alone. |\n| **Dazed** | Cunning, Willpower | Your head is ringing and your hands won't obey. |\n| **Confused** | Intellect, Presence | Your thoughts won't line up and the right words slip away. |\n\n- **All three marked:** a Wound with nothing left to mark adds no Debility. Only 0 HP makes you *Face Death*.\n- **Resting doesn't clear them.** A Debility clears with *Treat a Debility*, *Seek Treatment*, or anything else that says it clears one.\n- **A Debility holds your HP down:** while you have a Debility that isn't healed or treated with Medicine, you can't heal above **half** your max HP.\n\n### Patch Up and Medicine\n\n- **Patch Up** (a Maneuver, on a #Companion within #Touch; on yourself it takes your Action): bind it, splint it, cauterize it. That Debility's {challenge} die becomes a {difficulty} die. No roll.\n- **Medicine** (*Treat a Debility*, 1 Use): that Debility's die becomes a {setback} die instead, it no longer holds your HP down, and it heals the next time you *Make Camp*.\n\n### Healing HP\n\n| How | You regain |\n| --- | --- |\n| *Tend Wounds* (1 Use of Medicine, roll Intellect against Average) | 2 HP, +1 for each Success beyond the first |\n| A Bond: once per Session, someone you share a Bond with looks after you | 2 HP |\n| *Make Camp* with Provisions / a Hearty Feast | half your max HP / all of it |\n| *Enjoy Downtime* | all your HP |\n\n### Face Death\n\nAt **0 HP**, choose 1:\n\n- **Go down:** you're Helpless and out until the Scene ends, or until an ally *Recovers* you. Gain a Flaw that fits. Foes don't warn an attack on a Helpless #Player unless the Oracle spends a hard Move (3 Threat or a Despair) to finish them.\n- **Gamble with Death:** roll Willpower against Hard. On a success, regain half your max HP and keep acting. On a failure you go down, and on a Despair you die before the Scene ends.\n- **Bargain with Death:** regain 1 HP and keep acting, and you owe Death something it will collect.\n- **Blaze of Glory:** take control of the Scene for one last deed, then die."
+     "md": "Your **HP** is how much more you can take before you go down. Your max HP is your class's **Starting HP** (6 to 10). Leveling up doesn't raise it, and nothing else does either.\n\n### Taking ᴅᴍɢ\n\n- **Your hits:** a hit deals the weapon's ᴅᴍɢ (light weapons 1, most weapons 2, big Two-Handed weapons 3) **+1 for each Success left over beyond the first**.\n- **Enemy hits:** enemies never roll, so an enemy's hit deals its flat ᴅᴍɢ.\n- **Armor blocks a little, and it costs Uses.** Most armor has **#Block (X Type)**: after the Oracle says a hit's ᴅᴍɢ, mark a Use to take X less of it, if the hit is of that type (All, Physical, Magical, a family like Elemental, or one type like Fire or Frost: see *Damage types*). One Use per hit. Light armor blocks 1, heavy armor 2. When the Uses run out, it blocks nothing until it's repaired.\n- **One Block a hit, and never below 1:** only one #Block or #Aegis applies to each hit. A hit that lands always deals at least 1 ᴅᴍɢ: armor and anything else that takes ᴅᴍɢ off can't take it lower. A rule that says you take no ᴅᴍɢ still works.\n- **Every armor has a purpose.** Heavy armor blocks more but asks for Brawn and slows you. Light armor blocks less and stays out of your way. Others guard against one kind of harm (#Block (1 Frost)), help you against hazards (#Ward, #Shrug), or add {boost} dice to what they're made for. Brawn adds nothing to ᴅᴍɢ you take.\n- **Criticals:** on a hit, spend Advantage equal to the weapon's **Crit rating**, or a Triumph, to land a **Critical**. Every weapon's Crit rating is **3**. A Critical on an enemy deals **2 more ᴅᴍɢ**. A Critical on a #Player gives them a **Wound**. Enemies don't roll, so the Oracle can spend a Despair on your roll as a Critical on you.\n- **A Condition you already have:** if you'd take it again, you *Face Desolation*.\n\n### Wounds: three-quarters, half and a quarter\n\nYour HP track has three **Wound thresholds**, one for each Debility: **three-quarters** of your max HP (round up), **half** (round down), and **a quarter** (round down, at least 1). When your HP drops to a threshold or lower, you take a **Wound**. You take it again each time you drop past it after healing above it.\n\n| Max HP | Three-quarters | Half | Quarter |\n| --- | --- | --- | --- |\n| 6 | 5 | 3 | 1 |\n| 8 | 6 | 4 | 2 |\n| 10 | 8 | 5 | 2 |\n| 12 | 9 | 6 | 3 |\n\nAt **0 HP** you make the *Face Death* Move.\n\n### Debilities\n\nA **Wound is a Debility.** When you take one, mark 1 of the 3 Debilities. Each one hits two Stats, and a marked Debility adds **1 {challenge} die** to rolls with them.\n\n| Debility | Stats | What it feels like |\n| --- | --- | --- |\n| **Weakened** | Brawn, Agility | You're battered and worn down, running on willpower alone. |\n| **Dazed** | Cunning, Willpower | Your head is ringing and your hands won't obey. |\n| **Confused** | Intellect, Presence | Your thoughts won't line up and the right words slip away. |\n\n- **All three marked:** a Wound with nothing left to mark adds no Debility. Only 0 HP makes you *Face Death*.\n- **Resting doesn't clear them.** A Debility clears with *Treat a Debility*, *Seek Treatment*, or anything else that says it clears one.\n- **A Debility holds your HP down:** while you have a Debility that isn't healed or treated with Medicine, you can't heal above **half** your max HP.\n\n### Patch Up and Medicine\n\n- **Patch Up** (a Maneuver, on a #Companion within #Touch; on yourself it takes your Action): bind it, splint it, cauterize it. That Debility's {challenge} die becomes a {difficulty} die. No roll.\n- **Medicine** (*Treat a Debility*, 1 Use): that Debility's die becomes a {setback} die instead, it no longer holds your HP down, and it heals the next time you *Make Camp*.\n\n### Healing HP\n\n| How | You regain |\n| --- | --- |\n| *Tend Wounds* (1 Use of Medicine, roll Intellect against Average) | 2 HP, +1 for each Success beyond the first |\n| A Bond: once per Session, someone you share a Bond with looks after you | 2 HP |\n| *Make Camp* with Provisions / a Hearty Feast | half your max HP / all of it |\n| *Enjoy Downtime* | all your HP |\n\n### Face Death\n\nAt **0 HP**, choose 1:\n\n- **Go down:** you're Helpless and out until the Scene ends, or until an ally *Recovers* you. Gain a Flaw that fits. Foes don't warn an attack on a Helpless #Player unless the Oracle spends a hard Move (3 Threat or a Despair) to finish them.\n- **Gamble with Death:** roll Willpower against Hard. On a success, regain half your max HP and keep acting. On a failure you go down, and on a Despair you die before the Scene ends.\n- **Bargain with Death:** regain 1 HP and keep acting, and you owe Death something it will collect.\n- **Blaze of Glory:** take control of the Scene for one last deed, then die."
     },
     {
      "title": "Damage types",
@@ -30143,11 +30143,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "6000",
    "tier": 4,
-   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Iron) — #Cumbersome (Agility) #Destructive (1)",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Iron) — #Cumbersome (Agility) #Destructive",
    "brief": "6 Phys · Pri\nMelee Touch · CUN",
    "tags": [
     "#Cumbersome (Agility)",
-    "#Destructive (1)"
+    "#Destructive"
    ],
    "base": "Severed Dragon Claw",
    "sec": "WEAPONS · FISTS & GLOVES",
@@ -30306,7 +30306,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "225",
+   "cost": "40",
    "tier": 2,
    "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Nonlethal",
    "brief": "2 Phys · Sec\nMelee Touch · BRA",
@@ -30322,7 +30322,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "900",
+   "cost": "160",
    "tier": 3,
    "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Nonlethal",
    "brief": "3 Phys · Sec\nMelee Touch · BRA",
@@ -30338,10 +30338,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "3600",
+   "cost": "640",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Nonlethal #Retry",
-   "brief": "3 Phys · Sec\nMelee Touch · BRA",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Nonlethal #Retry",
+   "brief": "4 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Nonlethal",
     "#Retry"
@@ -30355,7 +30355,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "5",
+   "cost": "20",
    "tier": 1,
    "details": "Common · 1 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Hideable #Versatile (Primary)",
    "brief": "1 Phys · Sec\nMelee Touch · AGI",
@@ -30372,7 +30372,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "20",
+   "cost": "80",
    "tier": 2,
    "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Hideable #Versatile (Primary)",
    "brief": "2 Phys · Sec\nMelee Touch · AGI",
@@ -30389,10 +30389,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "80",
+   "cost": "320",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Hideable #Versatile (Primary)",
-   "brief": "2 Phys · Sec\nMelee Touch · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Hideable #Versatile (Primary)",
+   "brief": "3 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Hideable",
     "#Versatile (Primary)"
@@ -30406,10 +30406,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "320",
+   "cost": "1280",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Hideable #Versatile (Primary) #Reliable",
-   "brief": "3 Phys · Sec\nMelee Touch · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Iron) — #Hideable #Versatile (Primary) #Reliable",
+   "brief": "4 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Hideable",
     "#Versatile (Primary)",
@@ -30426,10 +30426,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "6000",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Serrated (8)",
-   "brief": "5 Phys · Pri\nMelee Touch · AGI",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Serrated",
+   "brief": "6 Phys · Pri\nMelee Touch · AGI",
    "tags": [
-    "#Serrated (8)"
+    "#Serrated"
    ],
    "base": "Curved Dagger",
    "sec": "WEAPONS · KNIVES & SMALL BLADES",
@@ -30568,10 +30568,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "50",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Ash) — #Support (2; Touch)",
+   "details": "Common · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Ash) — #Support (Touch)",
    "brief": "2 Phys · Sec\nMelee Touch · AGI",
    "tags": [
-    "#Support (2; Touch)"
+    "#Support (Touch)"
    ],
    "base": "Large Fork",
    "sec": "WEAPONS · KNIVES & SMALL BLADES",
@@ -30584,10 +30584,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "200",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Ash) — #Support (3; Touch)",
+   "details": "Improved · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Ash) — #Support (Touch)",
    "brief": "3 Phys · Sec\nMelee Touch · AGI",
    "tags": [
-    "#Support (3; Touch)"
+    "#Support (Touch)"
    ],
    "base": "Large Fork",
    "sec": "WEAPONS · KNIVES & SMALL BLADES",
@@ -30600,10 +30600,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Ash) — #Support (4; Touch)",
-   "brief": "3 Phys · Sec\nMelee Touch · AGI",
+   "details": "Advanced · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Ash) — #Support (Touch)",
+   "brief": "4 Phys · Sec\nMelee Touch · AGI",
    "tags": [
-    "#Support (4; Touch)"
+    "#Support (Touch)"
    ],
    "base": "Large Fork",
    "sec": "WEAPONS · KNIVES & SMALL BLADES",
@@ -30616,10 +30616,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Ash) — #Support (4; Touch) #Reliable",
-   "brief": "4 Phys · Sec\nMelee Touch · AGI",
+   "details": "Legendary · 5 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Ash) — #Support (Touch) #Reliable",
+   "brief": "5 Phys · Sec\nMelee Touch · AGI",
    "tags": [
-    "#Support (4; Touch)",
+    "#Support (Touch)",
     "#Reliable"
    ],
    "base": "Large Fork",
@@ -30631,7 +30631,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "100",
+   "cost": "75",
    "tier": 1,
    "details": "Common · 1 ᴅᴍɢ — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Metal (Steel) — #Guard #Wrest #Versatile (Primary)",
    "brief": "1 Phys · Sec\nMelee Touch, Step · AGI",
@@ -30649,7 +30649,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "400",
+   "cost": "300",
    "tier": 2,
    "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Metal (Steel) — #Guard #Wrest #Versatile (Primary)",
    "brief": "2 Phys · Sec\nMelee Touch, Step · AGI",
@@ -30667,10 +30667,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "1600",
+   "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Metal (Steel) — #Guard #Wrest #Versatile (Primary)",
-   "brief": "2 Phys · Sec\nMelee Touch, Step · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Metal (Steel) — #Guard #Wrest #Versatile (Primary)",
+   "brief": "3 Phys · Sec\nMelee Touch, Step · AGI",
    "tags": [
     "#Guard",
     "#Wrest",
@@ -30685,10 +30685,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "6400",
+   "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Metal (Steel) — #Guard #Wrest #Versatile (Primary) #Reliable",
-   "brief": "3 Phys · Sec\nMelee Touch, Step · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Metal (Steel) — #Guard #Wrest #Versatile (Primary) #Reliable",
+   "brief": "4 Phys · Sec\nMelee Touch, Step · AGI",
    "tags": [
     "#Guard",
     "#Wrest",
@@ -30706,10 +30706,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "50",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Support (2; Touch)",
+   "details": "Common · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Support (Touch)",
    "brief": "2 Phys · Sec\nMelee Touch · AGI",
    "tags": [
-    "#Support (2; Touch)"
+    "#Support (Touch)"
    ],
    "base": "Paring Knife",
    "sec": "WEAPONS · KNIVES & SMALL BLADES",
@@ -30722,10 +30722,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "200",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Support (3; Touch)",
+   "details": "Improved · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Support (Touch)",
    "brief": "3 Phys · Sec\nMelee Touch · AGI",
    "tags": [
-    "#Support (3; Touch)"
+    "#Support (Touch)"
    ],
    "base": "Paring Knife",
    "sec": "WEAPONS · KNIVES & SMALL BLADES",
@@ -30738,10 +30738,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Support (4; Touch)",
-   "brief": "3 Phys · Sec\nMelee Touch · AGI",
+   "details": "Advanced · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Support (Touch)",
+   "brief": "4 Phys · Sec\nMelee Touch · AGI",
    "tags": [
-    "#Support (4; Touch)"
+    "#Support (Touch)"
    ],
    "base": "Paring Knife",
    "sec": "WEAPONS · KNIVES & SMALL BLADES",
@@ -30754,10 +30754,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Support (4; Touch) #Retry",
-   "brief": "4 Phys · Sec\nMelee Touch · AGI",
+   "details": "Legendary · 5 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Support (Touch) #Retry",
+   "brief": "5 Phys · Sec\nMelee Touch · AGI",
    "tags": [
-    "#Support (4; Touch)",
+    "#Support (Touch)",
     "#Retry"
    ],
    "base": "Paring Knife",
@@ -30785,7 +30785,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "225",
+   "cost": "220",
    "tier": 2,
    "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Parry",
    "brief": "2 Phys · Sec\nMelee Touch · AGI",
@@ -30801,10 +30801,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "900",
+   "cost": "880",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Parry",
-   "brief": "2 Phys · Sec\nMelee Touch · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Parry",
+   "brief": "3 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Parry"
    ],
@@ -30817,10 +30817,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "3600",
+   "cost": "3520",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Parry #Retry",
-   "brief": "3 Phys · Sec\nMelee Touch · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Parry #Retry",
+   "brief": "4 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Parry",
     "#Retry"
@@ -30923,7 +30923,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "15",
+   "cost": "20",
    "tier": 1,
    "details": "Common · 1 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable #Versatile (Primary)",
    "brief": "1 Phys · Sec\nMelee Touch · AGI",
@@ -30940,7 +30940,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "60",
+   "cost": "80",
    "tier": 2,
    "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable #Versatile (Primary)",
    "brief": "2 Phys · Sec\nMelee Touch · AGI",
@@ -30957,10 +30957,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "240",
+   "cost": "320",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable #Versatile (Primary)",
-   "brief": "2 Phys · Sec\nMelee Touch · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable #Versatile (Primary)",
+   "brief": "3 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Hideable",
     "#Versatile (Primary)"
@@ -30974,10 +30974,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Knives & Small Blades",
    "slots": 1,
-   "cost": "960",
+   "cost": "1280",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable #Versatile (Primary) #Reliable",
-   "brief": "3 Phys · Sec\nMelee Touch · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable #Versatile (Primary) #Reliable",
+   "brief": "4 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Hideable",
     "#Versatile (Primary)",
@@ -31030,8 +31030,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical (Piercing) · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Piercing #Hideable #Versatile (Primary)",
-   "brief": "2 Phys · Sec\nMelee Touch · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical (Piercing) · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Piercing #Hideable #Versatile (Primary)",
+   "brief": "3 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Piercing",
     "#Hideable",
@@ -31048,8 +31048,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical (Piercing) · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Piercing #Hideable #Versatile (Primary) #Retry",
-   "brief": "3 Phys · Sec\nMelee Touch · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical (Piercing) · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Piercing #Hideable #Versatile (Primary) #Retry",
+   "brief": "4 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Piercing",
     "#Hideable",
@@ -31103,8 +31103,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Hybrid (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled #Hurled #Versatile (Primary)",
-   "brief": "2 Phys · Sec\nHybrid Touch · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Hybrid (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled #Hurled #Versatile (Primary)",
+   "brief": "3 Phys · Sec\nHybrid Touch · AGI",
    "tags": [
     "#Stockpiled",
     "#Hurled",
@@ -31121,8 +31121,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Hybrid (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled #Hurled #Versatile (Primary) #Retry",
-   "brief": "3 Phys · Sec\nHybrid Touch · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Hybrid (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled #Hurled #Versatile (Primary) #Retry",
+   "brief": "4 Phys · Sec\nHybrid Touch · AGI",
    "tags": [
     "#Stockpiled",
     "#Hurled",
@@ -31225,10 +31225,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "50",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Support (2; Touch)",
+   "details": "Common · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Support (Touch)",
    "brief": "2 Phys · Sec\nMelee Touch · BRA",
    "tags": [
-    "#Support (2; Touch)"
+    "#Support (Touch)"
    ],
    "base": "Wooden Stake",
    "sec": "WEAPONS · KNIVES & SMALL BLADES",
@@ -31241,10 +31241,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "200",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Support (3; Touch)",
+   "details": "Improved · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Support (Touch)",
    "brief": "3 Phys · Sec\nMelee Touch · BRA",
    "tags": [
-    "#Support (3; Touch)"
+    "#Support (Touch)"
    ],
    "base": "Wooden Stake",
    "sec": "WEAPONS · KNIVES & SMALL BLADES",
@@ -31257,10 +31257,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Support (4; Touch)",
-   "brief": "3 Phys · Sec\nMelee Touch · BRA",
+   "details": "Advanced · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Support (Touch)",
+   "brief": "4 Phys · Sec\nMelee Touch · BRA",
    "tags": [
-    "#Support (4; Touch)"
+    "#Support (Touch)"
    ],
    "base": "Wooden Stake",
    "sec": "WEAPONS · KNIVES & SMALL BLADES",
@@ -31273,10 +31273,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Support (4; Touch) #Retry",
-   "brief": "4 Phys · Sec\nMelee Touch · BRA",
+   "details": "Legendary · 5 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Support (Touch) #Retry",
+   "brief": "5 Phys · Sec\nMelee Touch · BRA",
    "tags": [
-    "#Support (4; Touch)",
+    "#Support (Touch)",
     "#Retry"
    ],
    "base": "Wooden Stake",
@@ -31290,11 +31290,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "30",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: PRE · Glass — #Thrown #Infused ([[Suffering]] (poison); 2) #Stocked (3)",
+   "details": "Common · 1 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: PRE · Glass — #Thrown #Infused (poison) #Stocked (3)",
    "brief": "1 Phys · Sec\nRanged Step · PRE",
    "tags": [
     "#Thrown",
-    "#Infused (Venom; 2)",
+    "#Infused (poison)",
     "#Stocked (3)"
    ],
    "base": "Perfume Bottle",
@@ -31308,11 +31308,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "120",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: PRE · Glass — #Thrown #Infused ([[Suffering]] (poison); 2) #Stocked (3)",
+   "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: PRE · Glass — #Thrown #Infused (poison) #Stocked (3)",
    "brief": "2 Phys · Sec\nRanged Step · PRE",
    "tags": [
     "#Thrown",
-    "#Infused (Venom; 2)",
+    "#Infused (poison)",
     "#Stocked (3)"
    ],
    "base": "Perfume Bottle",
@@ -31326,11 +31326,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "480",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: PRE · Glass — #Thrown #Infused ([[Suffering]] (poison); 2) #Stocked (3)",
-   "brief": "2 Phys · Sec\nRanged Step · PRE",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: PRE · Glass — #Thrown #Infused (poison) #Stocked (3)",
+   "brief": "3 Phys · Sec\nRanged Step · PRE",
    "tags": [
     "#Thrown",
-    "#Infused (Venom; 2)",
+    "#Infused (poison)",
     "#Stocked (3)"
    ],
    "base": "Perfume Bottle",
@@ -31344,11 +31344,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1920",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: PRE · Glass — #Thrown #Infused ([[Suffering]] (poison); 2) #Stocked (3) #Reliable",
-   "brief": "3 Phys · Sec\nRanged Step · PRE",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: PRE · Glass — #Thrown #Infused (poison) #Stocked (3) #Reliable",
+   "brief": "4 Phys · Sec\nRanged Step · PRE",
    "tags": [
     "#Thrown",
-    "#Infused (Venom; 2)",
+    "#Infused (poison)",
     "#Stocked (3)",
     "#Reliable"
    ],
@@ -31377,7 +31377,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "375",
+   "cost": "380",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Parry",
    "brief": "3 Phys · Pri\nMelee Touch · PRE",
@@ -31393,7 +31393,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "1500",
+   "cost": "1520",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Parry",
    "brief": "4 Phys · Pri\nMelee Touch · PRE",
@@ -31409,7 +31409,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "6000",
+   "cost": "6080",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Parry #Reliable",
    "brief": "5 Phys · Pri\nMelee Touch · PRE",
@@ -31530,7 +31530,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "375",
+   "cost": "300",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable",
    "brief": "3 Phys · Pri\nMelee Touch · AGI",
@@ -31546,7 +31546,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "1500",
+   "cost": "1200",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable",
    "brief": "4 Phys · Pri\nMelee Touch · AGI",
@@ -31562,7 +31562,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "6000",
+   "cost": "4800",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Hideable #Retry",
    "brief": "5 Phys · Pri\nMelee Touch · AGI",
@@ -31636,8 +31636,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "7200",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick",
-   "brief": "5 Phys · Pri\nMelee Touch · AGI",
+   "details": "Legendary · 7 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick",
+   "brief": "7 Phys · Pri\nMelee Touch · AGI",
    "tags": [
     "#Quick"
    ],
@@ -31882,7 +31882,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "1500",
+   "cost": "1600",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Versatile (other ᴅᴍɢ type)",
    "brief": "4 Phys · Pri\nMelee Touch · PRE",
@@ -31898,7 +31898,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "6000",
+   "cost": "6400",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Versatile (other ᴅᴍɢ type) #Reliable",
    "brief": "5 Phys · Pri\nMelee Touch · PRE",
@@ -31964,7 +31964,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 2,
-   "cost": "250",
+   "cost": "240",
    "tier": 1,
    "details": "Common · 3 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Sweep",
    "brief": "3 Phys · Pri\nMelee Step, Room · BRA",
@@ -31981,7 +31981,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 2,
-   "cost": "1000",
+   "cost": "960",
    "tier": 2,
    "details": "Improved · 4 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Sweep",
    "brief": "4 Phys · Pri\nMelee Step, Room · BRA",
@@ -31998,7 +31998,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 2,
-   "cost": "4000",
+   "cost": "3840",
    "tier": 3,
    "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Sweep",
    "brief": "5 Phys · Pri\nMelee Step, Room · BRA",
@@ -32015,7 +32015,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 2,
-   "cost": "16000",
+   "cost": "15360",
    "tier": 4,
    "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Sweep #Retry",
    "brief": "6 Phys · Pri\nMelee Step, Room · BRA",
@@ -32112,8 +32112,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "100",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick",
-   "brief": "2 Phys · Pri\nMelee Touch · AGI",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick",
+   "brief": "3 Phys · Pri\nMelee Touch · AGI",
    "tags": [
     "#Quick"
    ],
@@ -32128,8 +32128,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick",
-   "brief": "3 Phys · Pri\nMelee Touch · AGI",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick",
+   "brief": "4 Phys · Pri\nMelee Touch · AGI",
    "tags": [
     "#Quick"
    ],
@@ -32144,8 +32144,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick",
-   "brief": "4 Phys · Pri\nMelee Touch · AGI",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick",
+   "brief": "5 Phys · Pri\nMelee Touch · AGI",
    "tags": [
     "#Quick"
    ],
@@ -32160,8 +32160,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick #Retry",
-   "brief": "5 Phys · Pri\nMelee Touch · AGI",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: AGI · Metal (Steel) — #Quick #Retry",
+   "brief": "6 Phys · Pri\nMelee Touch · AGI",
    "tags": [
     "#Quick",
     "#Retry"
@@ -32175,7 +32175,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "150",
+   "cost": "100",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Guard #Two-Hand Boost (1)",
    "brief": "2 Phys · Pri\nMelee Step · BRA/AGI",
@@ -32192,7 +32192,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "600",
+   "cost": "400",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Guard #Two-Hand Boost (1)",
    "brief": "3 Phys · Pri\nMelee Step · BRA/AGI",
@@ -32209,7 +32209,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "2400",
+   "cost": "1600",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Guard #Two-Hand Boost (1)",
    "brief": "4 Phys · Pri\nMelee Step · BRA/AGI",
@@ -32226,7 +32226,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "9600",
+   "cost": "6400",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Steel) — #Guard #Two-Hand Boost (1) #Reliable",
    "brief": "5 Phys · Pri\nMelee Step · BRA/AGI",
@@ -32244,7 +32244,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "40",
+   "cost": "100",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Bleeding #Retry",
    "brief": "2 Phys · Pri\nMelee Step · BRA/AGI",
@@ -32261,7 +32261,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "160",
+   "cost": "400",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Bleeding #Retry",
    "brief": "3 Phys · Pri\nMelee Step · BRA/AGI",
@@ -32278,7 +32278,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "640",
+   "cost": "1600",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Bleeding #Retry",
    "brief": "4 Phys · Pri\nMelee Step · BRA/AGI",
@@ -32295,7 +32295,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Swords",
    "slots": 1,
-   "cost": "2560",
+   "cost": "6400",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Bleeding #Retry #Reliable",
    "brief": "5 Phys · Pri\nMelee Step · BRA/AGI",
@@ -32774,8 +32774,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "200",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · Two-Handed · Stat: BRA/AGI · Metal (Steel) — #Retry",
-   "brief": "2 Phys · Pri\nMelee Step · BRA/AGI",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · Two-Handed · Stat: BRA/AGI · Metal (Steel) — #Retry",
+   "brief": "3 Phys · Pri\nMelee Step · BRA/AGI",
    "tags": [
     "#Retry"
    ],
@@ -32790,8 +32790,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "800",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · Two-Handed · Stat: BRA/AGI · Metal (Steel) — #Retry",
-   "brief": "3 Phys · Pri\nMelee Step · BRA/AGI",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · Two-Handed · Stat: BRA/AGI · Metal (Steel) — #Retry",
+   "brief": "4 Phys · Pri\nMelee Step · BRA/AGI",
    "tags": [
     "#Retry"
    ],
@@ -32806,8 +32806,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "3200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · Two-Handed · Stat: BRA/AGI · Metal (Steel) — #Retry",
-   "brief": "4 Phys · Pri\nMelee Step · BRA/AGI",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · Two-Handed · Stat: BRA/AGI · Metal (Steel) — #Retry",
+   "brief": "5 Phys · Pri\nMelee Step · BRA/AGI",
    "tags": [
     "#Retry"
    ],
@@ -32822,8 +32822,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "12800",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · Two-Handed · Stat: BRA/AGI · Metal (Steel) — #Retry #Reliable",
-   "brief": "5 Phys · Pri\nMelee Step · BRA/AGI",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Step) · Two-Handed · Stat: BRA/AGI · Metal (Steel) — #Retry #Reliable",
+   "brief": "6 Phys · Pri\nMelee Step · BRA/AGI",
    "tags": [
     "#Retry",
     "#Reliable"
@@ -32959,7 +32959,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Axes",
    "slots": 2,
-   "cost": "100",
+   "cost": "50",
    "tier": 1,
    "details": "Common · 3 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Ponderous",
    "brief": "3 Phys · Pri\nMelee Touch · BRA",
@@ -32975,7 +32975,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Axes",
    "slots": 2,
-   "cost": "400",
+   "cost": "200",
    "tier": 2,
    "details": "Improved · 4 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Ponderous",
    "brief": "4 Phys · Pri\nMelee Touch · BRA",
@@ -32991,7 +32991,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Axes",
    "slots": 2,
-   "cost": "1600",
+   "cost": "800",
    "tier": 3,
    "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Ponderous",
    "brief": "5 Phys · Pri\nMelee Touch · BRA",
@@ -33007,7 +33007,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Axes",
    "slots": 2,
-   "cost": "6400",
+   "cost": "3200",
    "tier": 4,
    "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Ponderous #Reliable",
    "brief": "6 Phys · Pri\nMelee Touch · BRA",
@@ -33203,7 +33203,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Axes",
    "slots": 1,
-   "cost": "225",
+   "cost": "175",
    "tier": 2,
    "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical (Cutting) · Ranged (Room) · One-Handed · Stat: AGI · Metal (Iron) — #Returning",
    "brief": "2 Phys · Sec\nRanged Room · AGI",
@@ -33219,7 +33219,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Axes",
    "slots": 1,
-   "cost": "900",
+   "cost": "700",
    "tier": 3,
    "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical (Cutting) · Ranged (Room) · One-Handed · Stat: AGI · Metal (Iron) — #Returning",
    "brief": "3 Phys · Sec\nRanged Room · AGI",
@@ -33235,7 +33235,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Axes",
    "slots": 1,
-   "cost": "3600",
+   "cost": "2800",
    "tier": 4,
    "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical (Cutting) · Ranged (Room) · One-Handed · Stat: AGI · Metal (Iron) — #Returning #Retry",
    "brief": "4 Phys · Sec\nRanged Room · AGI",
@@ -33270,11 +33270,11 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "7200",
    "tier": 4,
-   "details": "Legendary · 7 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Cumbersome (Agility) #Destructive (1)",
+   "details": "Legendary · 7 ᴅᴍɢ — Primary, Physical (Cutting) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Iron) — #Cumbersome (Agility) #Destructive",
    "brief": "7 Phys · Pri\nMelee Touch · BRA",
    "tags": [
     "#Cumbersome (Agility)",
-    "#Destructive (1)"
+    "#Destructive"
    ],
    "base": "Sledge Axe",
    "sec": "WEAPONS · AXES",
@@ -33323,8 +33323,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical (Cutting) · Hybrid (Touch, Step) · One-Handed · Stat: AGI · Metal (Iron) — #Hurled #Uses (5) #Wrecker (Wood)",
-   "brief": "2 Phys · Sec\nHybrid Touch, Step · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical (Cutting) · Hybrid (Touch, Step) · One-Handed · Stat: AGI · Metal (Iron) — #Hurled #Uses (5) #Wrecker (Wood)",
+   "brief": "3 Phys · Sec\nHybrid Touch, Step · AGI",
    "tags": [
     "#Hurled",
     "#Uses (5)",
@@ -33341,8 +33341,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical (Cutting) · Hybrid (Touch, Step) · One-Handed · Stat: AGI · Metal (Iron) — #Hurled #Uses (5) #Wrecker (Wood) #Reliable",
-   "brief": "3 Phys · Sec\nHybrid Touch, Step · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical (Cutting) · Hybrid (Touch, Step) · One-Handed · Stat: AGI · Metal (Iron) — #Hurled #Uses (5) #Wrecker (Wood) #Reliable",
+   "brief": "4 Phys · Sec\nHybrid Touch, Step · AGI",
    "tags": [
     "#Hurled",
     "#Uses (5)",
@@ -33807,7 +33807,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 2,
-   "cost": "200",
+   "cost": "225",
    "tier": 1,
    "details": "Common · 3 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Knockback #Wrecker (Stone) #Clumsy",
    "brief": "3 Phys · Pri\nMelee Step, Room · BRA",
@@ -33826,7 +33826,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 2,
-   "cost": "800",
+   "cost": "900",
    "tier": 2,
    "details": "Improved · 4 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Knockback #Wrecker (Stone)",
    "brief": "4 Phys · Pri\nMelee Step, Room · BRA",
@@ -33844,7 +33844,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 2,
-   "cost": "3200",
+   "cost": "3600",
    "tier": 3,
    "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Knockback #Wrecker (Stone)",
    "brief": "5 Phys · Pri\nMelee Step, Room · BRA",
@@ -33862,7 +33862,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 2,
-   "cost": "12800",
+   "cost": "14400",
    "tier": 4,
    "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Knockback #Wrecker (Stone) #Reliable",
    "brief": "6 Phys · Pri\nMelee Step, Room · BRA",
@@ -33987,7 +33987,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 1,
-   "cost": "55",
+   "cost": "20",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "2 Phys · Pri\nMelee Touch · BRA",
@@ -34000,7 +34000,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 1,
-   "cost": "220",
+   "cost": "80",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "3 Phys · Pri\nMelee Touch · BRA",
@@ -34013,7 +34013,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 1,
-   "cost": "880",
+   "cost": "320",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron)",
    "brief": "4 Phys · Pri\nMelee Touch · BRA",
@@ -34026,7 +34026,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 1,
-   "cost": "3520",
+   "cost": "1280",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Retry",
    "brief": "5 Phys · Pri\nMelee Touch · BRA",
@@ -34115,7 +34115,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 1,
-   "cost": "75",
+   "cost": "100",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Knockback #Two-Hand Boost (1)",
    "brief": "2 Phys · Pri\nMelee Step · BRA/AGI",
@@ -34132,7 +34132,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 1,
-   "cost": "300",
+   "cost": "400",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Knockback #Two-Hand Boost (1)",
    "brief": "3 Phys · Pri\nMelee Step · BRA/AGI",
@@ -34149,7 +34149,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 1,
-   "cost": "1200",
+   "cost": "1600",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Knockback #Two-Hand Boost (1)",
    "brief": "4 Phys · Pri\nMelee Step · BRA/AGI",
@@ -34166,7 +34166,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 1,
-   "cost": "4800",
+   "cost": "6400",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Knockback #Two-Hand Boost (1) #Retry",
    "brief": "5 Phys · Pri\nMelee Step · BRA/AGI",
@@ -34442,7 +34442,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 1,
-   "cost": "25",
+   "cost": "10",
    "tier": 1,
    "details": "Common · 1 ᴅᴍɢ — Secondary, Physical (Crushing) · Melee (Touch) · One-Handed · Stat: AGI · Hide (Leather) — #Hideable",
    "brief": "1 Phys · Sec\nMelee Touch · AGI",
@@ -34458,7 +34458,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 1,
-   "cost": "100",
+   "cost": "40",
    "tier": 2,
    "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical (Crushing) · Melee (Touch) · One-Handed · Stat: AGI · Hide (Leather) — #Hideable",
    "brief": "2 Phys · Sec\nMelee Touch · AGI",
@@ -34474,10 +34474,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 1,
-   "cost": "400",
+   "cost": "160",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical (Crushing) · Melee (Touch) · One-Handed · Stat: AGI · Hide (Leather) — #Hideable",
-   "brief": "2 Phys · Sec\nMelee Touch · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical (Crushing) · Melee (Touch) · One-Handed · Stat: AGI · Hide (Leather) — #Hideable",
+   "brief": "3 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Hideable"
    ],
@@ -34490,10 +34490,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Clubs, Hammers & Maces",
    "slots": 1,
-   "cost": "1600",
+   "cost": "640",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical (Crushing) · Melee (Touch) · One-Handed · Stat: AGI · Hide (Leather) — #Hideable #Retry",
-   "brief": "3 Phys · Sec\nMelee Touch · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical (Crushing) · Melee (Touch) · One-Handed · Stat: AGI · Hide (Leather) — #Hideable #Retry",
+   "brief": "4 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Hideable",
     "#Retry"
@@ -34516,7 +34516,7 @@ window.BH_RULES = {
     "#Wrecker (Stone)",
     "#Clumsy"
    ],
-   "base": "Sledgehammer",
+   "base": "Sledgehammer (Iron)",
    "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
    "dmgType": "Physical (Crushing)"
   },
@@ -34527,13 +34527,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "100",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Cumbersome (Agility) #Powerful",
-   "brief": "2 Phys · Pri\nMelee Touch · BRA",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Cumbersome (Agility) #Powerful",
+   "brief": "3 Phys · Pri\nMelee Touch · BRA",
    "tags": [
     "#Cumbersome (Agility)",
     "#Powerful"
    ],
-   "base": "Sledgehammer",
+   "base": "Sledgehammer (Steel)",
    "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
    "dmgType": "Physical (Crushing)"
   },
@@ -34550,7 +34550,7 @@ window.BH_RULES = {
     "#Knockback",
     "#Wrecker (Stone)"
    ],
-   "base": "Sledgehammer",
+   "base": "Sledgehammer (Iron)",
    "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
    "dmgType": "Physical (Crushing)"
   },
@@ -34561,13 +34561,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Cumbersome (Agility) #Powerful",
-   "brief": "3 Phys · Pri\nMelee Touch · BRA",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Cumbersome (Agility) #Powerful",
+   "brief": "4 Phys · Pri\nMelee Touch · BRA",
    "tags": [
     "#Cumbersome (Agility)",
     "#Powerful"
    ],
-   "base": "Sledgehammer",
+   "base": "Sledgehammer (Steel)",
    "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
    "dmgType": "Physical (Crushing)"
   },
@@ -34584,7 +34584,7 @@ window.BH_RULES = {
     "#Knockback",
     "#Wrecker (Stone)"
    ],
-   "base": "Sledgehammer",
+   "base": "Sledgehammer (Iron)",
    "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
    "dmgType": "Physical (Crushing)"
   },
@@ -34595,13 +34595,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Cumbersome (Agility) #Powerful",
-   "brief": "4 Phys · Pri\nMelee Touch · BRA",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Cumbersome (Agility) #Powerful",
+   "brief": "5 Phys · Pri\nMelee Touch · BRA",
    "tags": [
     "#Cumbersome (Agility)",
     "#Powerful"
    ],
-   "base": "Sledgehammer",
+   "base": "Sledgehammer (Steel)",
    "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
    "dmgType": "Physical (Crushing)"
   },
@@ -34619,7 +34619,7 @@ window.BH_RULES = {
     "#Wrecker (Stone)",
     "#Retry"
    ],
-   "base": "Sledgehammer",
+   "base": "Sledgehammer (Iron)",
    "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
    "dmgType": "Physical (Crushing)"
   },
@@ -34630,14 +34630,14 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Cumbersome (Agility) #Powerful #Retry",
-   "brief": "5 Phys · Pri\nMelee Touch · BRA",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical (Crushing) · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Cumbersome (Agility) #Powerful #Retry",
+   "brief": "6 Phys · Pri\nMelee Touch · BRA",
    "tags": [
     "#Cumbersome (Agility)",
     "#Powerful",
     "#Retry"
    ],
-   "base": "Sledgehammer",
+   "base": "Sledgehammer (Steel)",
    "sec": "WEAPONS · CLUBS, HAMMERS & MACES",
    "dmgType": "Physical (Crushing)"
   },
@@ -34794,8 +34794,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Brass) — #Illuminating #Weatherproof #Frail (12)",
-   "brief": "2 Phys · Sec\nMelee Touch · CUN",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Brass) — #Illuminating #Weatherproof #Frail (12)",
+   "brief": "3 Phys · Sec\nMelee Touch · CUN",
    "tags": [
     "#Illuminating",
     "#Weatherproof",
@@ -34812,8 +34812,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Brass) — #Illuminating #Weatherproof #Frail (12) #Reliable",
-   "brief": "3 Phys · Sec\nMelee Touch · CUN",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Brass) — #Illuminating #Weatherproof #Frail (12) #Reliable",
+   "brief": "4 Phys · Sec\nMelee Touch · CUN",
    "tags": [
     "#Illuminating",
     "#Weatherproof",
@@ -34869,8 +34869,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "400",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Hybrid (Touch, Step) · One-Handed · Stat: AGI · Metal (Iron) — #Hurled #Burning #Illuminating #Frail (9)",
-   "brief": "2 Phys · Sec\nHybrid Touch, Step · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Hybrid (Touch, Step) · One-Handed · Stat: AGI · Metal (Iron) — #Hurled #Burning #Illuminating #Frail (9)",
+   "brief": "3 Phys · Sec\nHybrid Touch, Step · AGI",
    "tags": [
     "#Hurled",
     "#Burning",
@@ -34888,8 +34888,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1600",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Hybrid (Touch, Step) · One-Handed · Stat: AGI · Metal (Iron) — #Hurled #Burning #Illuminating #Frail (9) #Retry",
-   "brief": "3 Phys · Sec\nHybrid Touch, Step · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Hybrid (Touch, Step) · One-Handed · Stat: AGI · Metal (Iron) — #Hurled #Burning #Illuminating #Frail (9) #Retry",
+   "brief": "4 Phys · Sec\nHybrid Touch, Step · AGI",
    "tags": [
     "#Hurled",
     "#Burning",
@@ -34944,8 +34944,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "80",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Burning #Illuminating #Frail (9)",
-   "brief": "2 Phys · Sec\nMelee Touch · BRA",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Burning #Illuminating #Frail (9)",
+   "brief": "3 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Burning",
     "#Illuminating",
@@ -34962,8 +34962,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "320",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Burning #Illuminating #Frail (9) #Retry",
-   "brief": "3 Phys · Sec\nMelee Touch · BRA",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Ash) — #Burning #Illuminating #Frail (9) #Retry",
+   "brief": "4 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Burning",
     "#Illuminating",
@@ -35017,8 +35017,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "160",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Brass) — #Burning #Illuminating #Frail (9)",
-   "brief": "2 Phys · Sec\nMelee Touch · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Brass) — #Burning #Illuminating #Frail (9)",
+   "brief": "3 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Burning",
     "#Illuminating",
@@ -35035,8 +35035,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "640",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Brass) — #Burning #Illuminating #Frail (9) #Reliable",
-   "brief": "3 Phys · Sec\nMelee Touch · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Brass) — #Burning #Illuminating #Frail (9) #Reliable",
+   "brief": "4 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Burning",
     "#Illuminating",
@@ -35086,8 +35086,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (3)",
-   "brief": "2 Phys · Sec\nMelee Touch · BRA",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (3)",
+   "brief": "3 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Aegis (3)"
    ],
@@ -35102,8 +35102,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (3) #Retry",
-   "brief": "3 Phys · Sec\nMelee Touch · BRA",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (3) #Retry",
+   "brief": "4 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Aegis (3)",
     "#Retry"
@@ -35169,8 +35169,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "640",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Oak) — #Aegis (3) #Guard",
-   "brief": "2 Phys · Sec\nMelee Touch · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Oak) — #Aegis (3) #Guard",
+   "brief": "3 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Aegis (3)",
     "#Guard"
@@ -35186,8 +35186,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "2560",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Oak) — #Aegis (3) #Guard #Retry",
-   "brief": "3 Phys · Sec\nMelee Touch · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Wood (Oak) — #Aegis (3) #Guard #Retry",
+   "brief": "4 Phys · Sec\nMelee Touch · AGI",
    "tags": [
     "#Aegis (3)",
     "#Guard",
@@ -35236,8 +35236,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Hide (Leather) — #Block (1 All)",
-   "brief": "2 Phys · Sec\nMelee Touch · PRE",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Hide (Leather) — #Block (1 All)",
+   "brief": "3 Phys · Sec\nMelee Touch · PRE",
    "tags": [
     "#Block (1 All)"
    ],
@@ -35252,8 +35252,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Hide (Leather) — #Block (1 All)",
-   "brief": "3 Phys · Sec\nMelee Touch · PRE",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: PRE · Hide (Leather) — #Block (1 All)",
+   "brief": "4 Phys · Sec\nMelee Touch · PRE",
    "tags": [
     "#Block (1 All)"
    ],
@@ -35304,8 +35304,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Steel) — #Aegis (3) #Guard #Weatherproof",
-   "brief": "2 Phys · Sec\nMelee Touch · BRA",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Steel) — #Aegis (3) #Guard #Weatherproof",
+   "brief": "3 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Aegis (3)",
     "#Guard",
@@ -35322,8 +35322,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Steel) — #Aegis (3) #Guard #Weatherproof #Retry",
-   "brief": "3 Phys · Sec\nMelee Touch · BRA",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Steel) — #Aegis (3) #Guard #Weatherproof #Retry",
+   "brief": "4 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Aegis (3)",
     "#Guard",
@@ -35377,8 +35377,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (3) #Guard #Knockback",
-   "brief": "2 Phys · Sec\nMelee Touch · BRA",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (3) #Guard #Knockback",
+   "brief": "3 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Aegis (3)",
     "#Guard",
@@ -35395,8 +35395,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (3) #Guard #Knockback #Reliable",
-   "brief": "3 Phys · Sec\nMelee Touch · BRA",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (3) #Guard #Knockback #Reliable",
+   "brief": "4 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Aegis (3)",
     "#Guard",
@@ -35450,8 +35450,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "2000",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Aegis (3) #Guard #Bleeding",
-   "brief": "2 Phys · Sec\nMelee Touch · BRA",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Aegis (3) #Guard #Bleeding",
+   "brief": "3 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Aegis (3)",
     "#Guard",
@@ -35468,8 +35468,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "8000",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Aegis (3) #Guard #Bleeding #Reliable",
-   "brief": "3 Phys · Sec\nMelee Touch · BRA",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Metal (Iron) — #Aegis (3) #Guard #Bleeding #Reliable",
+   "brief": "4 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Aegis (3)",
     "#Guard",
@@ -35521,8 +35521,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (4) #Ponderous",
-   "brief": "2 Phys · Sec\nMelee Touch · BRA",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (4) #Ponderous",
+   "brief": "3 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Aegis (4)",
     "#Ponderous"
@@ -35538,8 +35538,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (4) #Ponderous #Reliable",
-   "brief": "3 Phys · Sec\nMelee Touch · BRA",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (4) #Ponderous #Reliable",
+   "brief": "4 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Aegis (4)",
     "#Ponderous",
@@ -35593,8 +35593,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "2400",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (3) #Guard #Block (1 Physical)",
-   "brief": "2 Phys · Sec\nMelee Touch · BRA",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (3) #Guard #Block (1 Physical)",
+   "brief": "3 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Aegis (3)",
     "#Guard",
@@ -35611,8 +35611,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "9600",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (3) #Guard #Block (1 Physical) #Retry",
-   "brief": "3 Phys · Sec\nMelee Touch · BRA",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch) · One-Handed · Stat: BRA · Wood (Oak) — #Aegis (3) #Guard #Block (1 Physical) #Retry",
+   "brief": "4 Phys · Sec\nMelee Touch · BRA",
    "tags": [
     "#Aegis (3)",
     "#Guard",
@@ -35711,8 +35711,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Hook",
-   "brief": "2 Phys · Sec\nMelee Step · PRE",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Hook",
+   "brief": "3 Phys · Sec\nMelee Step · PRE",
    "tags": [
     "#Hook"
    ],
@@ -35727,8 +35727,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Hook #Reliable",
-   "brief": "3 Phys · Sec\nMelee Step · PRE",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Hook #Reliable",
+   "brief": "4 Phys · Sec\nMelee Step · PRE",
    "tags": [
     "#Hook",
     "#Reliable"
@@ -35810,11 +35810,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "50",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Startling #Dulled (1)",
+   "details": "Common · 1 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Startling #Dulled",
    "brief": "1 Phys · Sec\nMelee Step · PRE",
    "tags": [
     "#Startling",
-    "#Dulled (1)"
+    "#Dulled"
    ],
    "base": "Festival Whip",
    "sec": "WEAPONS · WHIPS & FLAILS",
@@ -35827,11 +35827,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "200",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Startling #Dulled (1)",
+   "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Startling #Dulled",
    "brief": "2 Phys · Sec\nMelee Step · PRE",
    "tags": [
     "#Startling",
-    "#Dulled (1)"
+    "#Dulled"
    ],
    "base": "Festival Whip",
    "sec": "WEAPONS · WHIPS & FLAILS",
@@ -35844,11 +35844,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Startling #Dulled (1)",
-   "brief": "2 Phys · Sec\nMelee Step · PRE",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Startling #Dulled",
+   "brief": "3 Phys · Sec\nMelee Step · PRE",
    "tags": [
     "#Startling",
-    "#Dulled (1)"
+    "#Dulled"
    ],
    "base": "Festival Whip",
    "sec": "WEAPONS · WHIPS & FLAILS",
@@ -35861,12 +35861,12 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Startling #Retry #Dulled (1)",
-   "brief": "3 Phys · Sec\nMelee Step · PRE",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Startling #Retry #Dulled",
+   "brief": "4 Phys · Sec\nMelee Step · PRE",
    "tags": [
     "#Startling",
     "#Retry",
-    "#Dulled (1)"
+    "#Dulled"
    ],
    "base": "Festival Whip",
    "sec": "WEAPONS · WHIPS & FLAILS",
@@ -35985,8 +35985,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Hook",
-   "brief": "2 Phys · Sec\nRanged Room · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Hook",
+   "brief": "3 Phys · Sec\nRanged Room · AGI",
    "tags": [
     "#Hook"
    ],
@@ -36001,8 +36001,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Hook #Reliable",
-   "brief": "3 Phys · Sec\nRanged Room · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Hook #Reliable",
+   "brief": "4 Phys · Sec\nRanged Room · AGI",
    "tags": [
     "#Hook",
     "#Reliable"
@@ -36018,8 +36018,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "100",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Melee (Touch, Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Reach #Hook #Wrest",
-   "brief": "1 Phys · Pri\nMelee Touch, Step · AGI",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch, Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Reach #Hook #Wrest",
+   "brief": "2 Phys · Pri\nMelee Touch, Step · AGI",
    "tags": [
     "#Reach",
     "#Hook",
@@ -36036,8 +36036,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch, Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Reach #Hook #Wrest",
-   "brief": "2 Phys · Pri\nMelee Touch, Step · AGI",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch, Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Reach #Hook #Wrest",
+   "brief": "3 Phys · Pri\nMelee Touch, Step · AGI",
    "tags": [
     "#Reach",
     "#Hook",
@@ -36054,8 +36054,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch, Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Reach #Hook #Wrest",
-   "brief": "3 Phys · Pri\nMelee Touch, Step · AGI",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch, Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Reach #Hook #Wrest",
+   "brief": "4 Phys · Pri\nMelee Touch, Step · AGI",
    "tags": [
     "#Reach",
     "#Hook",
@@ -36072,8 +36072,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch, Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Reach #Hook #Wrest #Reliable",
-   "brief": "4 Phys · Pri\nMelee Touch, Step · AGI",
+   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch, Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Reach #Hook #Wrest #Reliable",
+   "brief": "5 Phys · Pri\nMelee Touch, Step · AGI",
    "tags": [
     "#Reach",
     "#Hook",
@@ -36091,11 +36091,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "50",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Roped #Entangle (1/1)",
+   "details": "Common · 1 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Roped #Entangle",
    "brief": "1 Phys · Sec\nMelee Step · AGI",
    "tags": [
     "#Roped",
-    "#Entangle (1/1)"
+    "#Entangle"
    ],
    "base": "Lasso",
    "sec": "WEAPONS · WHIPS & FLAILS",
@@ -36108,11 +36108,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "200",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Roped #Entangle (1/1)",
+   "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Roped #Entangle",
    "brief": "2 Phys · Sec\nMelee Step · AGI",
    "tags": [
     "#Roped",
-    "#Entangle (1/1)"
+    "#Entangle"
    ],
    "base": "Lasso",
    "sec": "WEAPONS · WHIPS & FLAILS",
@@ -36125,11 +36125,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Roped #Entangle (1/1)",
-   "brief": "2 Phys · Sec\nMelee Step · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Roped #Entangle",
+   "brief": "3 Phys · Sec\nMelee Step · AGI",
    "tags": [
     "#Roped",
-    "#Entangle (1/1)"
+    "#Entangle"
    ],
    "base": "Lasso",
    "sec": "WEAPONS · WHIPS & FLAILS",
@@ -36142,11 +36142,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Roped #Entangle (1/1) #Retry",
-   "brief": "3 Phys · Sec\nMelee Step · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Roped #Entangle #Retry",
+   "brief": "4 Phys · Sec\nMelee Step · AGI",
    "tags": [
     "#Roped",
-    "#Entangle (1/1)",
+    "#Entangle",
     "#Retry"
    ],
    "base": "Lasso",
@@ -36194,8 +36194,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Iron) — #Hook #Siphoning",
-   "brief": "2 Phys · Sec\nRanged Room · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Iron) — #Hook #Siphoning",
+   "brief": "3 Phys · Sec\nRanged Room · AGI",
    "tags": [
     "#Hook",
     "#Siphoning"
@@ -36211,8 +36211,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "12800",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Iron) — #Hook #Siphoning #Retry",
-   "brief": "3 Phys · Sec\nRanged Room · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Iron) — #Hook #Siphoning #Retry",
+   "brief": "4 Phys · Sec\nRanged Room · AGI",
    "tags": [
     "#Hook",
     "#Siphoning",
@@ -36261,8 +36261,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3600",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Ensnaring #Reliable",
-   "brief": "3 Phys · Sec\nMelee Step · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Hide (Leather) — #Ensnaring #Reliable",
+   "brief": "4 Phys · Sec\nMelee Step · AGI",
    "tags": [
     "#Ensnaring",
     "#Reliable"
@@ -36278,7 +36278,7 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Hybrid (Room) · Two-Handed · Stat: CUN · Hide (Leather) #Hook #Returning",
+   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Hybrid (Room) · Two-Handed · Stat: CUN · Hide (Leather) — #Hook #Returning",
    "brief": "1 Phys · Pri\nHybrid Room · CUN",
    "base": "Rope Dart",
    "sec": "WEAPONS · WHIPS & FLAILS",
@@ -36295,7 +36295,7 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Primary, Physical · Hybrid (Room) · Two-Handed · Stat: CUN · Hide (Leather) #Hook #Returning",
+   "details": "Improved · 2 ᴅᴍɢ — Primary, Physical · Hybrid (Room) · Two-Handed · Stat: CUN · Hide (Leather) — #Hook #Returning",
    "brief": "2 Phys · Pri\nHybrid Room · CUN",
    "base": "Rope Dart",
    "sec": "WEAPONS · WHIPS & FLAILS",
@@ -36312,7 +36312,7 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Physical · Hybrid (Room) · Two-Handed · Stat: CUN · Hide (Leather) #Hook #Returning",
+   "details": "Advanced · 3 ᴅᴍɢ — Primary, Physical · Hybrid (Room) · Two-Handed · Stat: CUN · Hide (Leather) — #Hook #Returning",
    "brief": "3 Phys · Pri\nHybrid Room · CUN",
    "base": "Rope Dart",
    "sec": "WEAPONS · WHIPS & FLAILS",
@@ -36395,8 +36395,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Hook",
-   "brief": "2 Phys · Sec\nRanged Room · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Hook",
+   "brief": "3 Phys · Sec\nRanged Room · AGI",
    "tags": [
     "#Hook"
    ],
@@ -36411,8 +36411,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Hook #Reliable",
-   "brief": "3 Phys · Sec\nRanged Room · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Metal (Steel) — #Hook #Reliable",
+   "brief": "4 Phys · Sec\nRanged Room · AGI",
    "tags": [
     "#Hook",
     "#Reliable"
@@ -36660,8 +36660,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
-   "brief": "2 Phys · Pri\nMelee Step · AGI",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
+   "brief": "3 Phys · Pri\nMelee Step · AGI",
    "base": "Crop Scythe",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -36673,8 +36673,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
-   "brief": "3 Phys · Pri\nMelee Step · AGI",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
+   "brief": "4 Phys · Pri\nMelee Step · AGI",
    "base": "Crop Scythe",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -36686,8 +36686,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
-   "brief": "4 Phys · Pri\nMelee Step · AGI",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
+   "brief": "5 Phys · Pri\nMelee Step · AGI",
    "base": "Crop Scythe",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -36699,8 +36699,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Retry",
-   "brief": "5 Phys · Pri\nMelee Step · AGI",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Retry",
+   "brief": "6 Phys · Pri\nMelee Step · AGI",
    "tags": [
     "#Retry"
    ],
@@ -36851,8 +36851,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)",
-   "brief": "2 Phys · Pri\nMelee Step · BRA",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)",
+   "brief": "3 Phys · Pri\nMelee Step · BRA",
    "base": "Forge Poker",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -36864,8 +36864,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)",
-   "brief": "3 Phys · Pri\nMelee Step · BRA",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)",
+   "brief": "4 Phys · Pri\nMelee Step · BRA",
    "base": "Forge Poker",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -36877,8 +36877,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)",
-   "brief": "4 Phys · Pri\nMelee Step · BRA",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron)",
+   "brief": "5 Phys · Pri\nMelee Step · BRA",
    "base": "Forge Poker",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -36890,8 +36890,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Retry",
-   "brief": "5 Phys · Pri\nMelee Step · BRA",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: BRA · Metal (Iron) — #Retry",
+   "brief": "6 Phys · Pri\nMelee Step · BRA",
    "tags": [
     "#Retry"
    ],
@@ -36904,7 +36904,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "150",
+   "cost": "60",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Sweep",
    "brief": "2 Phys · Pri\nMelee Step, Room · BRA",
@@ -36921,7 +36921,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "600",
+   "cost": "240",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Sweep",
    "brief": "3 Phys · Pri\nMelee Step, Room · BRA",
@@ -36938,7 +36938,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "2400",
+   "cost": "960",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Sweep",
    "brief": "4 Phys · Pri\nMelee Step, Room · BRA",
@@ -36955,7 +36955,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "9600",
+   "cost": "3840",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Steel) — #Reach #Sweep #Retry",
    "brief": "5 Phys · Pri\nMelee Step, Room · BRA",
@@ -37160,7 +37160,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "75",
+   "cost": "150",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Physical (Piercing) · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Piercing #Guard",
    "brief": "2 Phys · Pri\nMelee Step, Room · BRA",
@@ -37178,7 +37178,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "300",
+   "cost": "600",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Piercing) · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Piercing #Guard",
    "brief": "3 Phys · Pri\nMelee Step, Room · BRA",
@@ -37196,7 +37196,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "1200",
+   "cost": "2400",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Piercing) · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Piercing #Guard",
    "brief": "4 Phys · Pri\nMelee Step, Room · BRA",
@@ -37214,7 +37214,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "4800",
+   "cost": "9600",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Piercing) · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Piercing #Guard #Reliable",
    "brief": "5 Phys · Pri\nMelee Step, Room · BRA",
@@ -37233,10 +37233,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "75",
+   "cost": "100",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Clumsy",
-   "brief": "2 Phys · Pri\nMelee Room · BRA",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Clumsy",
+   "brief": "3 Phys · Pri\nMelee Step/Room · BRA",
    "tags": [
     "#Reach",
     "#Clumsy"
@@ -37250,10 +37250,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "300",
+   "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach",
-   "brief": "3 Phys · Pri\nMelee Room · BRA",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach",
+   "brief": "4 Phys · Pri\nMelee Step/Room · BRA",
    "tags": [
     "#Reach"
    ],
@@ -37266,10 +37266,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "1200",
+   "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach",
-   "brief": "4 Phys · Pri\nMelee Room · BRA",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach",
+   "brief": "5 Phys · Pri\nMelee Step/Room · BRA",
    "tags": [
     "#Reach"
    ],
@@ -37282,10 +37282,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "4800",
+   "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Reliable",
-   "brief": "5 Phys · Pri\nMelee Room · BRA",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Reliable",
+   "brief": "6 Phys · Pri\nMelee Step/Room · BRA",
    "tags": [
     "#Reach",
     "#Reliable"
@@ -37299,10 +37299,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "75",
+   "cost": "60",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)",
-   "brief": "2 Phys · Pri\nMelee Touch · BRA",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)",
+   "brief": "3 Phys · Pri\nMelee Touch · BRA",
    "base": "Pitchfork",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -37312,10 +37312,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "300",
+   "cost": "240",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)",
-   "brief": "3 Phys · Pri\nMelee Touch · BRA",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)",
+   "brief": "4 Phys · Pri\nMelee Touch · BRA",
    "base": "Pitchfork",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -37325,10 +37325,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "1200",
+   "cost": "960",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)",
-   "brief": "4 Phys · Pri\nMelee Touch · BRA",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash)",
+   "brief": "5 Phys · Pri\nMelee Touch · BRA",
    "base": "Pitchfork",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -37338,10 +37338,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "4800",
+   "cost": "3840",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Retry",
-   "brief": "5 Phys · Pri\nMelee Touch · BRA",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Retry",
+   "brief": "6 Phys · Pri\nMelee Touch · BRA",
    "tags": [
     "#Retry"
    ],
@@ -37433,8 +37433,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
-   "brief": "2 Phys · Pri\nMelee Touch · CUN",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
+   "brief": "3 Phys · Pri\nMelee Touch · CUN",
    "base": "Quarterstaff",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -37446,8 +37446,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
-   "brief": "3 Phys · Pri\nMelee Touch · CUN",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
+   "brief": "4 Phys · Pri\nMelee Touch · CUN",
    "base": "Quarterstaff",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -37459,8 +37459,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
-   "brief": "4 Phys · Pri\nMelee Touch · CUN",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
+   "brief": "5 Phys · Pri\nMelee Touch · CUN",
    "base": "Quarterstaff",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -37472,8 +37472,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Retry",
-   "brief": "5 Phys · Pri\nMelee Touch · CUN",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Retry",
+   "brief": "6 Phys · Pri\nMelee Touch · CUN",
    "tags": [
     "#Retry"
    ],
@@ -37488,8 +37488,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Rallying",
-   "brief": "2 Phys · Pri\nMelee Room · BRA",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Rallying",
+   "brief": "2 Phys · Pri\nMelee Step/Room · BRA",
    "tags": [
     "#Reach",
     "#Rallying"
@@ -37505,8 +37505,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Rallying",
-   "brief": "3 Phys · Pri\nMelee Room · BRA",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Rallying",
+   "brief": "3 Phys · Pri\nMelee Step/Room · BRA",
    "tags": [
     "#Reach",
     "#Rallying"
@@ -37522,8 +37522,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "4800",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Rallying",
-   "brief": "4 Phys · Pri\nMelee Room · BRA",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Rallying",
+   "brief": "4 Phys · Pri\nMelee Step/Room · BRA",
    "tags": [
     "#Reach",
     "#Rallying"
@@ -37539,8 +37539,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "19200",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Rallying #Reliable",
-   "brief": "5 Phys · Pri\nMelee Room · BRA",
+   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Rallying #Reliable",
+   "brief": "5 Phys · Pri\nMelee Step/Room · BRA",
    "tags": [
     "#Reach",
     "#Rallying",
@@ -37555,7 +37555,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "75",
+   "cost": "125",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Brutal #Hook #Clumsy",
    "brief": "2 Phys · Pri\nMelee Step, Room · BRA",
@@ -37574,7 +37574,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "300",
+   "cost": "500",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Brutal #Hook",
    "brief": "3 Phys · Pri\nMelee Step, Room · BRA",
@@ -37592,7 +37592,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "1200",
+   "cost": "2000",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Brutal #Hook",
    "brief": "4 Phys · Pri\nMelee Step, Room · BRA",
@@ -37610,7 +37610,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "4800",
+   "cost": "8000",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) — #Reach #Brutal #Hook #Retry",
    "brief": "5 Phys · Pri\nMelee Step, Room · BRA",
@@ -37631,11 +37631,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "225",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Wood (Ash) — #Aegis (1) #Support (1; Touch)",
+   "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Wood (Ash) — #Aegis (1) #Support (Touch)",
    "brief": "2 Phys · Sec\nMelee Step · AGI",
    "tags": [
     "#Aegis (1)",
-    "#Support (1; Touch)"
+    "#Support (Touch)"
    ],
    "base": "Segmented Staff",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
@@ -37648,11 +37648,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "900",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Wood (Ash) — #Aegis (2) #Support (1; Touch)",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Wood (Ash) — #Aegis (2) #Support (Touch)",
    "brief": "3 Phys · Sec\nMelee Step · AGI",
    "tags": [
     "#Aegis (2)",
-    "#Support (1; Touch)"
+    "#Support (Touch)"
    ],
    "base": "Segmented Staff",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
@@ -37665,11 +37665,11 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3600",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Wood (Ash) — #Aegis (2) #Support (1; Touch) #Retry",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Step) · One-Handed · Stat: AGI · Wood (Ash) — #Aegis (2) #Support (Touch) #Retry",
    "brief": "4 Phys · Sec\nMelee Step · AGI",
    "tags": [
     "#Aegis (2)",
-    "#Support (1; Touch)",
+    "#Support (Touch)",
     "#Retry"
    ],
    "base": "Segmented Staff",
@@ -37681,10 +37681,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "75",
+   "cost": "60",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)",
-   "brief": "2 Phys · Pri\nMelee Touch · AGI",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)",
+   "brief": "3 Phys · Pri\nMelee Touch · AGI",
    "base": "Sharpened Rake",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -37694,10 +37694,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "300",
+   "cost": "240",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)",
-   "brief": "3 Phys · Pri\nMelee Touch · AGI",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)",
+   "brief": "4 Phys · Pri\nMelee Touch · AGI",
    "base": "Sharpened Rake",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -37707,10 +37707,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "1200",
+   "cost": "960",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)",
-   "brief": "4 Phys · Pri\nMelee Touch · AGI",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash)",
+   "brief": "5 Phys · Pri\nMelee Touch · AGI",
    "base": "Sharpened Rake",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -37720,10 +37720,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 2,
-   "cost": "4800",
+   "cost": "3840",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash) — #Reliable",
-   "brief": "5 Phys · Pri\nMelee Touch · AGI",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: AGI · Wood (Ash) — #Reliable",
+   "brief": "6 Phys · Pri\nMelee Touch · AGI",
    "tags": [
     "#Reliable"
    ],
@@ -37736,7 +37736,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 1,
-   "cost": "25",
+   "cost": "100",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Guard #Two-Hand Boost (1)",
    "brief": "2 Phys · Pri\nMelee Touch, Step · BRA/AGI",
@@ -37753,7 +37753,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 1,
-   "cost": "100",
+   "cost": "400",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Guard #Two-Hand Boost (1)",
    "brief": "3 Phys · Pri\nMelee Touch, Step · BRA/AGI",
@@ -37770,7 +37770,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 1,
-   "cost": "400",
+   "cost": "1600",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Guard #Two-Hand Boost (1)",
    "brief": "4 Phys · Pri\nMelee Touch, Step · BRA/AGI",
@@ -37787,7 +37787,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Spears, Polearms & Staves",
    "slots": 1,
-   "cost": "1600",
+   "cost": "6400",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch, Step) · One-Handed · Stat: BRA/AGI · Metal (Iron) — #Guard #Two-Hand Boost (1) #Reliable",
    "brief": "5 Phys · Pri\nMelee Touch, Step · BRA/AGI",
@@ -37840,8 +37840,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
-   "brief": "2 Phys · Pri\nMelee Step · AGI",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
+   "brief": "3 Phys · Pri\nMelee Step · AGI",
    "base": "Spear",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -37853,8 +37853,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
-   "brief": "3 Phys · Pri\nMelee Step · AGI",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
+   "brief": "4 Phys · Pri\nMelee Step · AGI",
    "base": "Spear",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -37866,8 +37866,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
-   "brief": "4 Phys · Pri\nMelee Step · AGI",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel)",
+   "brief": "5 Phys · Pri\nMelee Step · AGI",
    "base": "Spear",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -37879,8 +37879,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Reliable",
-   "brief": "5 Phys · Pri\nMelee Step · AGI",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Steel) — #Reliable",
+   "brief": "6 Phys · Pri\nMelee Step · AGI",
    "tags": [
     "#Reliable"
    ],
@@ -38086,8 +38086,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
-   "brief": "2 Phys · Pri\nMelee Touch · CUN",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
+   "brief": "3 Phys · Pri\nMelee Touch · CUN",
    "base": "Walking Staff",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -38099,8 +38099,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
-   "brief": "3 Phys · Pri\nMelee Touch · CUN",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
+   "brief": "4 Phys · Pri\nMelee Touch · CUN",
    "base": "Walking Staff",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -38112,8 +38112,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
-   "brief": "4 Phys · Pri\nMelee Touch · CUN",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash)",
+   "brief": "5 Phys · Pri\nMelee Touch · CUN",
    "base": "Walking Staff",
    "sec": "WEAPONS · SPEARS, POLEARMS & STAVES",
    "dmgType": "Physical"
@@ -38125,8 +38125,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Reliable",
-   "brief": "5 Phys · Pri\nMelee Touch · CUN",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: CUN · Wood (Ash) — #Reliable",
+   "brief": "6 Phys · Pri\nMelee Touch · CUN",
    "tags": [
     "#Reliable"
    ],
@@ -38175,8 +38175,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "2400",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Hide (Leather) — #Entangle #Gliding",
-   "brief": "2 Phys · Sec\nMelee Touch, Step · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Hide (Leather) — #Entangle #Gliding",
+   "brief": "3 Phys · Sec\nMelee Touch, Step · AGI",
    "tags": [
     "#Entangle",
     "#Gliding"
@@ -38192,8 +38192,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "9600",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Hide (Leather) — #Entangle #Gliding #Reliable",
-   "brief": "3 Phys · Sec\nMelee Touch, Step · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Melee (Touch, Step) · One-Handed · Stat: AGI · Hide (Leather) — #Entangle #Gliding #Reliable",
+   "brief": "4 Phys · Sec\nMelee Touch, Step · AGI",
    "tags": [
     "#Entangle",
     "#Gliding",
@@ -38260,7 +38260,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Mobility",
    "slots": 2,
-   "cost": "100",
+   "cost": "50",
    "tier": 1,
    "details": "Common · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Ponderous",
    "brief": "3 Phys · Pri\nMelee Touch · BRA",
@@ -38276,7 +38276,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Mobility",
    "slots": 2,
-   "cost": "400",
+   "cost": "200",
    "tier": 2,
    "details": "Improved · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Ponderous",
    "brief": "4 Phys · Pri\nMelee Touch · BRA",
@@ -38292,7 +38292,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Mobility",
    "slots": 2,
-   "cost": "1600",
+   "cost": "800",
    "tier": 3,
    "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Ponderous",
    "brief": "5 Phys · Pri\nMelee Touch · BRA",
@@ -38308,7 +38308,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Mobility",
    "slots": 2,
-   "cost": "6400",
+   "cost": "3200",
    "tier": 4,
    "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Ponderous #Reliable",
    "brief": "6 Phys · Pri\nMelee Touch · BRA",
@@ -38325,7 +38325,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Mobility",
    "slots": 1,
-   "cost": "100",
+   "cost": "90",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Quick",
    "brief": "2 Phys · Pri\nMelee Touch · AGI",
@@ -38341,7 +38341,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Mobility",
    "slots": 1,
-   "cost": "400",
+   "cost": "360",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Quick",
    "brief": "3 Phys · Pri\nMelee Touch · AGI",
@@ -38357,7 +38357,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Mobility",
    "slots": 1,
-   "cost": "1600",
+   "cost": "1440",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Quick",
    "brief": "4 Phys · Pri\nMelee Touch · AGI",
@@ -38373,7 +38373,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Mobility",
    "slots": 1,
-   "cost": "6400",
+   "cost": "5760",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Quick #Retry",
    "brief": "5 Phys · Pri\nMelee Touch · AGI",
@@ -38392,8 +38392,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "7200",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Arrows — #Reliable",
-   "brief": "5 Phys · Pri\nRanged Field · AGI",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Arrows — #Reliable",
+   "brief": "6 Phys · Pri\nRanged Field · AGI",
    "tags": [
     "#Reliable"
    ],
@@ -38706,7 +38706,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Bows",
    "slots": 2,
-   "cost": "100",
+   "cost": "70",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows",
    "brief": "2 Phys · Pri\nRanged Room, Field · BRA",
@@ -38719,7 +38719,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Bows",
    "slots": 2,
-   "cost": "400",
+   "cost": "280",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows",
    "brief": "3 Phys · Pri\nRanged Room, Field · BRA",
@@ -38732,7 +38732,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Bows",
    "slots": 2,
-   "cost": "1600",
+   "cost": "1120",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows",
    "brief": "4 Phys · Pri\nRanged Room, Field · BRA",
@@ -38745,7 +38745,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Bows",
    "slots": 2,
-   "cost": "6400",
+   "cost": "4480",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Yew) · Ammo: Arrows — #Retry",
    "brief": "5 Phys · Pri\nRanged Room, Field · BRA",
@@ -38876,7 +38876,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Crossbows",
    "slots": 2,
-   "cost": "150",
+   "cost": "70",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Oak) · Ammo: Bolts — #Reach #Piercing",
    "brief": "2 Phys · Pri\nRanged Room, Field · BRA",
@@ -38893,7 +38893,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Crossbows",
    "slots": 2,
-   "cost": "600",
+   "cost": "280",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Oak) · Ammo: Bolts — #Reach #Piercing",
    "brief": "3 Phys · Pri\nRanged Room, Field · BRA",
@@ -38910,7 +38910,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Crossbows",
    "slots": 2,
-   "cost": "2400",
+   "cost": "1120",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Oak) · Ammo: Bolts — #Reach #Piercing",
    "brief": "4 Phys · Pri\nRanged Room, Field · BRA",
@@ -38927,7 +38927,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Crossbows",
    "slots": 2,
-   "cost": "9600",
+   "cost": "4480",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: BRA · Wood (Oak) · Ammo: Bolts — #Reach #Piercing #Retry",
    "brief": "5 Phys · Pri\nRanged Room, Field · BRA",
@@ -39012,11 +39012,12 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "100",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Bolts — #Quick #Quick Reload",
+   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Bolts — #Quick #Quick Reload #Stocked (3)",
    "brief": "1 Phys · Pri\nRanged Field · AGI",
    "tags": [
     "#Quick",
-    "#Quick Reload"
+    "#Quick Reload",
+    "#Stocked (3)"
    ],
    "base": "Repeating Crossbow",
    "sec": "WEAPONS · CROSSBOWS",
@@ -39029,11 +39030,12 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Bolts — #Quick #Quick Reload",
+   "details": "Improved · 2 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Bolts — #Quick #Quick Reload #Stocked (3)",
    "brief": "2 Phys · Pri\nRanged Field · AGI",
    "tags": [
     "#Quick",
-    "#Quick Reload"
+    "#Quick Reload",
+    "#Stocked (3)"
    ],
    "base": "Repeating Crossbow",
    "sec": "WEAPONS · CROSSBOWS",
@@ -39046,11 +39048,12 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Bolts — #Quick #Quick Reload",
+   "details": "Advanced · 3 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Bolts — #Quick #Quick Reload #Stocked (3)",
    "brief": "3 Phys · Pri\nRanged Field · AGI",
    "tags": [
     "#Quick",
-    "#Quick Reload"
+    "#Quick Reload",
+    "#Stocked (3)"
    ],
    "base": "Repeating Crossbow",
    "sec": "WEAPONS · CROSSBOWS",
@@ -39063,12 +39066,13 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Bolts — #Quick #Reliable #Quick Reload",
+   "details": "Legendary · 4 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Bolts — #Quick #Reliable #Quick Reload #Stocked (3)",
    "brief": "4 Phys · Pri\nRanged Field · AGI",
    "tags": [
     "#Quick",
     "#Reliable",
-    "#Quick Reload"
+    "#Quick Reload",
+    "#Stocked (3)"
    ],
    "base": "Repeating Crossbow",
    "sec": "WEAPONS · CROSSBOWS",
@@ -39391,8 +39395,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Flares — #Illuminating",
-   "brief": "2 Phys · Sec\nRanged Field · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Flares — #Illuminating",
+   "brief": "3 Phys · Sec\nRanged Field · AGI",
    "tags": [
     "#Illuminating"
    ],
@@ -39407,8 +39411,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Flares — #Illuminating #Retry",
-   "brief": "3 Phys · Sec\nRanged Field · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Flares — #Illuminating #Retry",
+   "brief": "4 Phys · Sec\nRanged Field · AGI",
    "tags": [
     "#Illuminating",
     "#Retry"
@@ -39513,8 +39517,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "600",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Cannonballs — #Blast #Knockback #Heavy (1)",
-   "brief": "2 Phys · Pri\nRanged Step, Room · BRA",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Cannonballs — #Blast #Knockback #Heavy (1)",
+   "brief": "3 Phys · Pri\nRanged Step, Room · BRA",
    "tags": [
     "#Blast",
     "#Knockback",
@@ -39531,8 +39535,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "2400",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Cannonballs — #Blast #Knockback #Heavy (1)",
-   "brief": "3 Phys · Pri\nRanged Step, Room · BRA",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Cannonballs — #Blast #Knockback #Heavy (1)",
+   "brief": "4 Phys · Pri\nRanged Step, Room · BRA",
    "tags": [
     "#Blast",
     "#Knockback",
@@ -39549,8 +39553,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "9600",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Cannonballs — #Blast #Knockback #Heavy (1)",
-   "brief": "4 Phys · Pri\nRanged Step, Room · BRA",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Cannonballs — #Blast #Knockback #Heavy (1)",
+   "brief": "5 Phys · Pri\nRanged Step, Room · BRA",
    "tags": [
     "#Blast",
     "#Knockback",
@@ -39567,8 +39571,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "38400",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Cannonballs — #Blast #Knockback #Heavy (1) #Reliable",
-   "brief": "5 Phys · Pri\nRanged Step, Room · BRA",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical · Ranged (Step, Room) · Two-Handed · Stat: BRA · Metal (Iron) · Ammo: Cannonballs — #Blast #Knockback #Heavy (1) #Reliable",
+   "brief": "6 Phys · Pri\nRanged Step, Room · BRA",
    "tags": [
     "#Blast",
     "#Knockback",
@@ -39656,8 +39660,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Lead Shot — #Piercing #Clumsy",
-   "brief": "2 Phys · Pri\nRanged Room, Field · BRA",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Lead Shot — #Piercing #Clumsy",
+   "brief": "3 Phys · Pri\nRanged Room, Field · BRA",
    "tags": [
     "#Piercing",
     "#Clumsy"
@@ -39673,8 +39677,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Lead Shot — #Piercing",
-   "brief": "3 Phys · Pri\nRanged Room, Field · BRA",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Lead Shot — #Piercing",
+   "brief": "4 Phys · Pri\nRanged Room, Field · BRA",
    "tags": [
     "#Piercing"
    ],
@@ -39689,8 +39693,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "4800",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Lead Shot — #Piercing",
-   "brief": "4 Phys · Pri\nRanged Room, Field · BRA",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Lead Shot — #Piercing",
+   "brief": "5 Phys · Pri\nRanged Room, Field · BRA",
    "tags": [
     "#Piercing"
    ],
@@ -39705,8 +39709,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "19200",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Lead Shot — #Piercing #Reliable",
-   "brief": "5 Phys · Pri\nRanged Room, Field · BRA",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: BRA · Metal (Steel) · Ammo: Lead Shot — #Piercing #Reliable",
+   "brief": "6 Phys · Pri\nRanged Room, Field · BRA",
    "tags": [
     "#Piercing",
     "#Reliable"
@@ -39926,8 +39930,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "500",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Reach #Piercing",
-   "brief": "2 Phys · Pri\nRanged Room, Field · AGI",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Reach #Piercing",
+   "brief": "3 Phys · Pri\nRanged Room, Field · AGI",
    "tags": [
     "#Reach",
     "#Piercing"
@@ -39943,8 +39947,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "2000",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Reach #Piercing",
-   "brief": "3 Phys · Pri\nRanged Room, Field · AGI",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Reach #Piercing",
+   "brief": "4 Phys · Pri\nRanged Room, Field · AGI",
    "tags": [
     "#Reach",
     "#Piercing"
@@ -39960,8 +39964,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "8000",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Reach #Piercing",
-   "brief": "4 Phys · Pri\nRanged Room, Field · AGI",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Reach #Piercing",
+   "brief": "5 Phys · Pri\nRanged Room, Field · AGI",
    "tags": [
     "#Reach",
     "#Piercing"
@@ -39977,8 +39981,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "32000",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Reach #Piercing #Retry",
-   "brief": "5 Phys · Pri\nRanged Room, Field · AGI",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Physical (Piercing) · Ranged (Room, Field) · Two-Handed · Stat: AGI · Metal (Steel) · Ammo: Lead Shot — #Reach #Piercing #Retry",
+   "brief": "6 Phys · Pri\nRanged Room, Field · AGI",
    "tags": [
     "#Reach",
     "#Piercing",
@@ -40102,8 +40106,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "6800",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · Stat: AGI · Metal (Steel) · Ammo: Cannonballs — #Worn #Blast",
-   "brief": "3 Phys · Sec\nRanged Step, Room · AGI",
+   "details": "Advanced · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · Stat: AGI · Metal (Steel) · Ammo: Cannonballs — #Worn #Blast",
+   "brief": "4 Phys · Sec\nRanged Step, Room · AGI",
    "tags": [
     "#Worn",
     "#Blast"
@@ -40119,8 +40123,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "27200",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · Stat: AGI · Metal (Steel) · Ammo: Cannonballs — #Worn #Blast #Reliable",
-   "brief": "4 Phys · Sec\nRanged Step, Room · AGI",
+   "details": "Legendary · 5 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · Stat: AGI · Metal (Steel) · Ammo: Cannonballs — #Worn #Blast #Reliable",
+   "brief": "5 Phys · Sec\nRanged Step, Room · AGI",
    "tags": [
     "#Worn",
     "#Blast",
@@ -40137,7 +40141,7 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "100",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Stones #Hushed #Stocked (3)",
+   "details": "Common · 1 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Stones — #Hushed #Stocked (3)",
    "brief": "1 Phys · Pri\nRanged Field · AGI",
    "base": "Slingshot",
    "sec": "WEAPONS · FIREARMS",
@@ -40154,7 +40158,7 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "400",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Stones #Hushed #Stocked (3)",
+   "details": "Improved · 2 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Stones — #Hushed #Stocked (3)",
    "brief": "2 Phys · Pri\nRanged Field · AGI",
    "base": "Slingshot",
    "sec": "WEAPONS · FIREARMS",
@@ -40171,7 +40175,7 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Stones #Hushed #Stocked (3)",
+   "details": "Advanced · 3 ᴅᴍɢ — Primary, Physical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) · Ammo: Stones — #Hushed #Stocked (3)",
    "brief": "3 Phys · Pri\nRanged Field · AGI",
    "base": "Slingshot",
    "sec": "WEAPONS · FIREARMS",
@@ -40206,10 +40210,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "50",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Quick Shot (4)",
+   "details": "Common · 1 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Quick Shot",
    "brief": "1 Phys · Sec\nRanged Field · AGI",
    "tags": [
-    "#Quick Shot (4)"
+    "#Quick Shot"
    ],
    "base": "Small Revolver",
    "sec": "WEAPONS · FIREARMS",
@@ -40222,10 +40226,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "200",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Quick Shot (4)",
+   "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Quick Shot",
    "brief": "2 Phys · Sec\nRanged Field · AGI",
    "tags": [
-    "#Quick Shot (4)"
+    "#Quick Shot"
    ],
    "base": "Small Revolver",
    "sec": "WEAPONS · FIREARMS",
@@ -40238,10 +40242,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Quick Shot (4)",
-   "brief": "2 Phys · Sec\nRanged Field · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Quick Shot",
+   "brief": "3 Phys · Sec\nRanged Field · AGI",
    "tags": [
-    "#Quick Shot (4)"
+    "#Quick Shot"
    ],
    "base": "Small Revolver",
    "sec": "WEAPONS · FIREARMS",
@@ -40254,10 +40258,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Quick Shot (4) #Retry",
-   "brief": "3 Phys · Sec\nRanged Field · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Iron) · Ammo: Lead Shot — #Quick Shot #Retry",
+   "brief": "4 Phys · Sec\nRanged Field · AGI",
    "tags": [
-    "#Quick Shot (4)",
+    "#Quick Shot",
     "#Retry"
    ],
    "base": "Small Revolver",
@@ -40309,8 +40313,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "400",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Wood (Ash) · Ammo: Darts — #Stocked (3) #Hideable #Frail (9) #Hushed",
-   "brief": "2 Phys · Sec\nRanged Room · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Wood (Ash) · Ammo: Darts — #Stocked (3) #Hideable #Frail (9) #Hushed",
+   "brief": "3 Phys · Sec\nRanged Room · AGI",
    "tags": [
     "#Stocked (3)",
     "#Hideable",
@@ -40328,8 +40332,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1600",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Wood (Ash) · Ammo: Darts — #Stocked (3) #Hideable #Frail (9) #Retry #Hushed",
-   "brief": "3 Phys · Sec\nRanged Room · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Room) · One-Handed · Stat: AGI · Wood (Ash) · Ammo: Darts — #Stocked (3) #Hideable #Frail (9) #Retry #Hushed",
+   "brief": "4 Phys · Sec\nRanged Room · AGI",
    "tags": [
     "#Stocked (3)",
     "#Hideable",
@@ -40382,8 +40386,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Wood (Oak) — #Returning #Harass",
-   "brief": "2 Phys · Sec\nRanged Step, Room · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Wood (Oak) — #Returning #Harass",
+   "brief": "3 Phys · Sec\nRanged Step, Room · AGI",
    "tags": [
     "#Returning",
     "#Harass"
@@ -40399,8 +40403,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Wood (Oak) — #Returning #Harass #Retry",
-   "brief": "3 Phys · Sec\nRanged Step, Room · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Wood (Oak) — #Returning #Harass #Retry",
+   "brief": "4 Phys · Sec\nRanged Step, Room · AGI",
    "tags": [
     "#Returning",
     "#Harass",
@@ -40453,8 +40457,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "400",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Hide (Leather) — #Stockpiled #Entangle #Harass",
-   "brief": "2 Phys · Sec\nRanged Step, Room · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Hide (Leather) — #Stockpiled #Entangle #Harass",
+   "brief": "3 Phys · Sec\nRanged Step, Room · AGI",
    "tags": [
     "#Stockpiled",
     "#Entangle",
@@ -40471,8 +40475,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1600",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Hide (Leather) — #Stockpiled #Entangle #Harass #Retry",
-   "brief": "3 Phys · Sec\nRanged Step, Room · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Hide (Leather) — #Stockpiled #Entangle #Harass #Retry",
+   "brief": "4 Phys · Sec\nRanged Step, Room · AGI",
    "tags": [
     "#Stockpiled",
     "#Entangle",
@@ -40522,8 +40526,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Hybrid (Step, Room) · One-Handed · Stat: BRA/AGI · Wood (Ash) — #Stockpiled",
-   "brief": "2 Phys · Sec\nHybrid Step, Room · BRA/AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Hybrid (Step, Room) · One-Handed · Stat: BRA/AGI · Wood (Ash) — #Stockpiled",
+   "brief": "3 Phys · Sec\nHybrid Step, Room · BRA/AGI",
    "tags": [
     "#Stockpiled"
    ],
@@ -40538,8 +40542,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Hybrid (Step, Room) · One-Handed · Stat: BRA/AGI · Wood (Ash) — #Stockpiled #Reliable",
-   "brief": "3 Phys · Sec\nHybrid Step, Room · BRA/AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Hybrid (Step, Room) · One-Handed · Stat: BRA/AGI · Wood (Ash) — #Stockpiled #Reliable",
+   "brief": "4 Phys · Sec\nHybrid Step, Room · BRA/AGI",
    "tags": [
     "#Stockpiled",
     "#Reliable"
@@ -40655,7 +40659,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Slings & Thrown",
    "slots": 1,
-   "cost": "25",
+   "cost": "15",
    "tier": 1,
    "details": "Common · 1 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: AGI — #Entangle",
    "brief": "1 Phys · Sec\nRanged Step · AGI",
@@ -40671,7 +40675,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Slings & Thrown",
    "slots": 1,
-   "cost": "100",
+   "cost": "60",
    "tier": 2,
    "details": "Improved · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: AGI — #Entangle",
    "brief": "2 Phys · Sec\nRanged Step · AGI",
@@ -40687,10 +40691,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Slings & Thrown",
    "slots": 1,
-   "cost": "400",
+   "cost": "240",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: AGI — #Entangle",
-   "brief": "2 Phys · Sec\nRanged Step · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: AGI — #Entangle",
+   "brief": "3 Phys · Sec\nRanged Step · AGI",
    "tags": [
     "#Entangle"
    ],
@@ -40703,10 +40707,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Slings & Thrown",
    "slots": 1,
-   "cost": "1600",
+   "cost": "960",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: AGI — #Entangle #Reliable",
-   "brief": "3 Phys · Sec\nRanged Step · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Step) · One-Handed · Stat: AGI — #Entangle #Reliable",
+   "brief": "4 Phys · Sec\nRanged Step · AGI",
    "tags": [
     "#Entangle",
     "#Reliable"
@@ -40827,8 +40831,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "640",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled #Bleeding #Hideable",
-   "brief": "2 Phys · Sec\nRanged Step, Room · AGI",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled #Bleeding #Hideable",
+   "brief": "3 Phys · Sec\nRanged Step, Room · AGI",
    "tags": [
     "#Stockpiled",
     "#Bleeding",
@@ -40845,8 +40849,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "2560",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled #Bleeding #Hideable #Retry",
-   "brief": "3 Phys · Sec\nRanged Step, Room · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Step, Room) · One-Handed · Stat: AGI · Metal (Steel) — #Stockpiled #Bleeding #Hideable #Retry",
+   "brief": "4 Phys · Sec\nRanged Step, Room · AGI",
    "tags": [
     "#Stockpiled",
     "#Bleeding",
@@ -40880,8 +40884,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3600",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) — #Versatile (Agility; Touch; 4) #Reliable",
-   "brief": "3 Phys · Sec\nRanged Field · AGI",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Physical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) — #Versatile (Agility; Touch; 4) #Reliable",
+   "brief": "4 Phys · Sec\nRanged Field · AGI",
    "tags": [
     "#Versatile (Agility; Touch; 4)",
     "#Reliable"
@@ -41242,8 +41246,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical (Force) · Melee (Step) · Two-Handed · Stat: CUN · Wood (Ash) — #Focus",
-   "brief": "2 Mag · Pri\nMelee Step · CUN",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Magical (Force) · Melee (Step) · Two-Handed · Stat: CUN · Wood (Ash) — #Focus",
+   "brief": "3 Mag · Pri\nMelee Step · CUN",
    "tags": [
     "#Focus"
    ],
@@ -41258,8 +41262,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical (Force) · Melee (Step) · Two-Handed · Stat: CUN · Wood (Ash) — #Focus",
-   "brief": "3 Mag · Pri\nMelee Step · CUN",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Magical (Force) · Melee (Step) · Two-Handed · Stat: CUN · Wood (Ash) — #Focus",
+   "brief": "4 Mag · Pri\nMelee Step · CUN",
    "tags": [
     "#Focus"
    ],
@@ -41274,8 +41278,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical (Force) · Melee (Step) · Two-Handed · Stat: CUN · Wood (Ash) — #Focus",
-   "brief": "4 Mag · Pri\nMelee Step · CUN",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Magical (Force) · Melee (Step) · Two-Handed · Stat: CUN · Wood (Ash) — #Focus",
+   "brief": "5 Mag · Pri\nMelee Step · CUN",
    "tags": [
     "#Focus"
    ],
@@ -41290,8 +41294,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical (Force) · Melee (Step) · Two-Handed · Stat: CUN · Wood (Ash) — #Focus #Reliable",
-   "brief": "5 Mag · Pri\nMelee Step · CUN",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Magical (Force) · Melee (Step) · Two-Handed · Stat: CUN · Wood (Ash) — #Focus #Reliable",
+   "brief": "6 Mag · Pri\nMelee Step · CUN",
    "tags": [
     "#Focus",
     "#Reliable"
@@ -41305,7 +41309,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 1,
-   "cost": "75",
+   "cost": "55",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room) · One-Handed · Stat: CUN · Metal (Iron) — #Focus",
    "brief": "2 Mag · Pri\nRanged Room · CUN",
@@ -41321,7 +41325,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 1,
-   "cost": "300",
+   "cost": "220",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room) · One-Handed · Stat: CUN · Metal (Iron) — #Focus",
    "brief": "3 Mag · Pri\nRanged Room · CUN",
@@ -41337,7 +41341,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 1,
-   "cost": "1200",
+   "cost": "880",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room) · One-Handed · Stat: CUN · Metal (Iron) — #Focus",
    "brief": "4 Mag · Pri\nRanged Room · CUN",
@@ -41353,7 +41357,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 1,
-   "cost": "4800",
+   "cost": "3520",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room) · One-Handed · Stat: CUN · Metal (Iron) — #Focus #Reliable",
    "brief": "5 Mag · Pri\nRanged Room · CUN",
@@ -41422,10 +41426,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 2,
-   "cost": "75",
+   "cost": "100",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical (Force) · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Focus",
-   "brief": "2 Mag · Pri\nMelee Touch · BRA",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Magical (Force) · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Focus",
+   "brief": "3 Mag · Pri\nMelee Touch · BRA",
    "tags": [
     "#Focus"
    ],
@@ -41438,10 +41442,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 2,
-   "cost": "300",
+   "cost": "400",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical (Force) · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Focus",
-   "brief": "3 Mag · Pri\nMelee Touch · BRA",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Magical (Force) · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Focus",
+   "brief": "4 Mag · Pri\nMelee Touch · BRA",
    "tags": [
     "#Focus"
    ],
@@ -41454,10 +41458,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 2,
-   "cost": "1200",
+   "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical (Force) · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Focus",
-   "brief": "4 Mag · Pri\nMelee Touch · BRA",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Magical (Force) · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Focus",
+   "brief": "5 Mag · Pri\nMelee Touch · BRA",
    "tags": [
     "#Focus"
    ],
@@ -41470,10 +41474,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 2,
-   "cost": "4800",
+   "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical (Force) · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Focus #Retry",
-   "brief": "5 Mag · Pri\nMelee Touch · BRA",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Magical (Force) · Melee (Touch) · Two-Handed · Stat: BRA · Wood (Ash) — #Focus #Retry",
+   "brief": "6 Mag · Pri\nMelee Touch · BRA",
    "tags": [
     "#Focus",
     "#Retry"
@@ -41593,8 +41597,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room, Field) · Two-Handed · Stat: INT · Wood (Yew) — #Reach #Focus",
-   "brief": "2 Mag · Pri\nRanged Room, Field · INT",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room, Field) · Two-Handed · Stat: INT · Wood (Yew) — #Reach #Focus",
+   "brief": "3 Mag · Pri\nRanged Room, Field · INT",
    "tags": [
     "#Reach",
     "#Focus"
@@ -41610,8 +41614,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room, Field) · Two-Handed · Stat: INT · Wood (Yew) — #Reach #Focus",
-   "brief": "3 Mag · Pri\nRanged Room, Field · INT",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room, Field) · Two-Handed · Stat: INT · Wood (Yew) — #Reach #Focus",
+   "brief": "4 Mag · Pri\nRanged Room, Field · INT",
    "tags": [
     "#Reach",
     "#Focus"
@@ -41627,8 +41631,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "4800",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room, Field) · Two-Handed · Stat: INT · Wood (Yew) — #Reach #Focus",
-   "brief": "4 Mag · Pri\nRanged Room, Field · INT",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room, Field) · Two-Handed · Stat: INT · Wood (Yew) — #Reach #Focus",
+   "brief": "5 Mag · Pri\nRanged Room, Field · INT",
    "tags": [
     "#Reach",
     "#Focus"
@@ -41644,8 +41648,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "19200",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room, Field) · Two-Handed · Stat: INT · Wood (Yew) — #Reach #Focus #Reliable",
-   "brief": "5 Mag · Pri\nRanged Room, Field · INT",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room, Field) · Two-Handed · Stat: INT · Wood (Yew) — #Reach #Focus #Reliable",
+   "brief": "6 Mag · Pri\nRanged Room, Field · INT",
    "tags": [
     "#Reach",
     "#Focus",
@@ -41680,8 +41684,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "6000",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Room) · One-Handed · Stat: PRE · Metal (Iron) · Ammo: Mana Shot — #Burning #Versatile (Primary) #Focus #Retry",
-   "brief": "4 Mag · Sec\nRanged Room · PRE",
+   "details": "Legendary · 5 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Room) · One-Handed · Stat: PRE · Metal (Iron) · Ammo: Mana Shot — #Burning #Versatile (Primary) #Focus #Retry",
+   "brief": "5 Mag · Sec\nRanged Room · PRE",
    "tags": [
     "#Burning",
     "#Versatile (Primary)",
@@ -41699,8 +41703,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "450",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Reliable #Focus",
-   "brief": "2 Mag · Pri\nRanged Field · INT",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Reliable #Focus",
+   "brief": "3 Mag · Pri\nRanged Field · INT",
    "tags": [
     "#Reliable",
     "#Focus"
@@ -41716,8 +41720,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1800",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Reliable #Focus",
-   "brief": "3 Mag · Pri\nRanged Field · INT",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Reliable #Focus",
+   "brief": "4 Mag · Pri\nRanged Field · INT",
    "tags": [
     "#Reliable",
     "#Focus"
@@ -41733,8 +41737,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "7200",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Reliable #Focus #Retry",
-   "brief": "4 Mag · Pri\nRanged Field · INT",
+   "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Reliable #Focus #Retry",
+   "brief": "5 Mag · Pri\nRanged Field · INT",
    "tags": [
     "#Reliable",
     "#Focus",
@@ -42000,7 +42004,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 1,
-   "cost": "55",
+   "cost": "75",
    "tier": 1,
    "details": "Common · 2 ᴅᴍɢ — Primary, Magical (Force) · Hybrid (Room) · One-Handed · Stat: CUN · Wood (Ash) — #Focus",
    "brief": "2 Mag · Pri\nHybrid Room · CUN",
@@ -42016,7 +42020,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 1,
-   "cost": "220",
+   "cost": "300",
    "tier": 2,
    "details": "Improved · 3 ᴅᴍɢ — Primary, Magical (Force) · Hybrid (Room) · One-Handed · Stat: CUN · Wood (Ash) — #Focus",
    "brief": "3 Mag · Pri\nHybrid Room · CUN",
@@ -42032,7 +42036,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 1,
-   "cost": "880",
+   "cost": "1200",
    "tier": 3,
    "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical (Force) · Hybrid (Room) · One-Handed · Stat: CUN · Wood (Ash) — #Focus",
    "brief": "4 Mag · Pri\nHybrid Room · CUN",
@@ -42048,7 +42052,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 1,
-   "cost": "3520",
+   "cost": "4800",
    "tier": 4,
    "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical (Force) · Hybrid (Room) · One-Handed · Stat: CUN · Wood (Ash) — #Focus #Retry",
    "brief": "5 Mag · Pri\nHybrid Room · CUN",
@@ -42136,10 +42140,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1500",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · One-Handed · Stat: CUN · Wood (Ash) — #Catalytic (3) #Focus",
+   "details": "Advanced · 3 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · One-Handed · Stat: CUN · Wood (Ash) — #Catalytic #Focus",
    "brief": "3 Mag · Pri\nRanged Field · CUN",
    "tags": [
-    "#Catalytic (3)",
+    "#Catalytic",
     "#Focus"
    ],
    "base": "Staff of Augury",
@@ -42153,10 +42157,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "6000",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · One-Handed · Stat: CUN · Wood (Ash) — #Catalytic (3) #Focus #Retry",
+   "details": "Legendary · 4 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · One-Handed · Stat: CUN · Wood (Ash) — #Catalytic #Focus #Retry",
    "brief": "4 Mag · Pri\nRanged Field · CUN",
    "tags": [
-    "#Catalytic (3)",
+    "#Catalytic",
     "#Focus",
     "#Retry"
    ],
@@ -42169,7 +42173,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 1,
-   "cost": "100",
+   "cost": "75",
    "tier": 1,
    "details": "Common · 1 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room) · One-Handed · Stat: INT · Wood (Oak) — #Reliable #Focus",
    "brief": "1 Mag · Pri\nRanged Room · INT",
@@ -42186,7 +42190,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 1,
-   "cost": "400",
+   "cost": "300",
    "tier": 2,
    "details": "Improved · 2 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room) · One-Handed · Stat: INT · Wood (Oak) — #Reliable #Focus",
    "brief": "2 Mag · Pri\nRanged Room · INT",
@@ -42203,7 +42207,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 1,
-   "cost": "1600",
+   "cost": "1200",
    "tier": 3,
    "details": "Advanced · 3 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room) · One-Handed · Stat: INT · Wood (Oak) — #Reliable #Focus",
    "brief": "3 Mag · Pri\nRanged Room · INT",
@@ -42220,7 +42224,7 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 1,
-   "cost": "6400",
+   "cost": "4800",
    "tier": 4,
    "details": "Legendary · 4 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Room) · One-Handed · Stat: INT · Wood (Oak) — #Reliable #Focus #Retry",
    "brief": "4 Mag · Pri\nRanged Room · INT",
@@ -42240,10 +42244,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "375",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · One-Handed · Stat: PRE · Wood (Ash) — #Persuasive (2) #Focus",
+   "details": "Improved · 2 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · One-Handed · Stat: PRE · Wood (Ash) — #Persuasive #Focus",
    "brief": "2 Mag · Pri\nRanged Field · PRE",
    "tags": [
-    "#Persuasive (2)",
+    "#Persuasive",
     "#Focus"
    ],
    "base": "Wand of Enthrallment",
@@ -42257,10 +42261,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1500",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · One-Handed · Stat: PRE · Wood (Ash) — #Persuasive (2) #Focus",
+   "details": "Advanced · 3 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · One-Handed · Stat: PRE · Wood (Ash) — #Persuasive #Focus",
    "brief": "3 Mag · Pri\nRanged Field · PRE",
    "tags": [
-    "#Persuasive (2)",
+    "#Persuasive",
     "#Focus"
    ],
    "base": "Wand of Enthrallment",
@@ -42274,10 +42278,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "6000",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · One-Handed · Stat: PRE · Wood (Ash) — #Persuasive (2) #Focus #Reliable",
+   "details": "Legendary · 4 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · One-Handed · Stat: PRE · Wood (Ash) — #Persuasive #Focus #Reliable",
    "brief": "4 Mag · Pri\nRanged Field · PRE",
    "tags": [
-    "#Persuasive (2)",
+    "#Persuasive",
     "#Focus",
     "#Reliable"
    ],
@@ -42307,10 +42311,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 2,
-   "cost": "75",
+   "cost": "80",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Focus",
-   "brief": "1 Mag · Pri\nRanged Field · INT",
+   "details": "Common · 2 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Focus",
+   "brief": "2 Mag · Pri\nRanged Field · INT",
    "tags": [
     "#Focus"
    ],
@@ -42323,10 +42327,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 2,
-   "cost": "300",
+   "cost": "320",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Focus",
-   "brief": "2 Mag · Pri\nRanged Field · INT",
+   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Focus",
+   "brief": "3 Mag · Pri\nRanged Field · INT",
    "tags": [
     "#Focus"
    ],
@@ -42339,10 +42343,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 2,
-   "cost": "1200",
+   "cost": "1280",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Focus",
-   "brief": "3 Mag · Pri\nRanged Field · INT",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Focus",
+   "brief": "4 Mag · Pri\nRanged Field · INT",
    "tags": [
     "#Focus"
    ],
@@ -42355,10 +42359,10 @@ window.BH_RULES = {
    "type": "Weapon",
    "cat": "Wands, Staves & Implements",
    "slots": 2,
-   "cost": "4800",
+   "cost": "5120",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Focus #Retry",
-   "brief": "4 Mag · Pri\nRanged Field · INT",
+   "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical (Force) · Ranged (Field) · Two-Handed · Stat: INT · Wood (Ash) — #Focus #Retry",
+   "brief": "5 Mag · Pri\nRanged Field · INT",
    "tags": [
     "#Focus",
     "#Retry"
@@ -42447,8 +42451,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "2800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Step) · One-Handed · Stat: AGI/INT/PRE · Hide (Vellum) — #Thrown #Sweep #Hideable #Focus",
-   "brief": "2 Mag · Sec\nRanged Step · AGI/INT/PRE",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Step) · One-Handed · Stat: AGI/INT/PRE · Hide (Vellum) — #Thrown #Sweep #Hideable #Focus",
+   "brief": "3 Mag · Sec\nRanged Step · AGI/INT/PRE",
    "tags": [
     "#Thrown",
     "#Sweep",
@@ -42466,8 +42470,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "11200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Step) · One-Handed · Stat: AGI/INT/PRE · Hide (Vellum) — #Thrown #Sweep #Hideable #Focus #Reliable",
-   "brief": "3 Mag · Sec\nRanged Step · AGI/INT/PRE",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Step) · One-Handed · Stat: AGI/INT/PRE · Hide (Vellum) — #Thrown #Sweep #Hideable #Focus #Reliable",
+   "brief": "4 Mag · Sec\nRanged Step · AGI/INT/PRE",
    "tags": [
     "#Thrown",
     "#Sweep",
@@ -42486,10 +42490,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "50",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Secondary, Magical (Force) · Hybrid (Step) · One-Handed · Stat: CUN · Stone (Crystal) — #Support (1; Step) #Focus",
+   "details": "Common · 1 ᴅᴍɢ — Secondary, Magical (Force) · Hybrid (Step) · One-Handed · Stat: CUN · Stone (Crystal) — #Support (Step) #Focus",
    "brief": "1 Mag · Sec\nHybrid Step · CUN",
    "tags": [
-    "#Support (1; Step)",
+    "#Support (Step)",
     "#Focus"
    ],
    "base": "Focus Runes",
@@ -42503,10 +42507,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "200",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Secondary, Magical (Force) · Hybrid (Step) · One-Handed · Stat: CUN · Stone (Crystal) — #Support (2; Step) #Focus",
+   "details": "Improved · 2 ᴅᴍɢ — Secondary, Magical (Force) · Hybrid (Step) · One-Handed · Stat: CUN · Stone (Crystal) — #Support (Step) #Focus",
    "brief": "2 Mag · Sec\nHybrid Step · CUN",
    "tags": [
-    "#Support (2; Step)",
+    "#Support (Step)",
     "#Focus"
    ],
    "base": "Focus Runes",
@@ -42520,10 +42524,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Magical (Force) · Hybrid (Step) · One-Handed · Stat: CUN · Stone (Crystal) — #Support (3; Step) #Focus",
-   "brief": "2 Mag · Sec\nHybrid Step · CUN",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Magical (Force) · Hybrid (Step) · One-Handed · Stat: CUN · Stone (Crystal) — #Support (Step) #Focus",
+   "brief": "3 Mag · Sec\nHybrid Step · CUN",
    "tags": [
-    "#Support (3; Step)",
+    "#Support (Step)",
     "#Focus"
    ],
    "base": "Focus Runes",
@@ -42537,10 +42541,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Magical (Force) · Hybrid (Step) · One-Handed · Stat: CUN · Stone (Crystal) — #Support (3; Step) #Focus #Reliable",
-   "brief": "3 Mag · Sec\nHybrid Step · CUN",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Magical (Force) · Hybrid (Step) · One-Handed · Stat: CUN · Stone (Crystal) — #Support (Step) #Focus #Reliable",
+   "brief": "4 Mag · Sec\nHybrid Step · CUN",
    "tags": [
-    "#Support (3; Step)",
+    "#Support (Step)",
     "#Focus",
     "#Reliable"
    ],
@@ -42591,8 +42595,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "2000",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Magical (Force) · Melee (Touch) · One-Handed · Stat: INT · Hide (Leather) — #Worn #Hideable #Focus",
-   "brief": "2 Mag · Sec\nMelee Touch · INT",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Magical (Force) · Melee (Touch) · One-Handed · Stat: INT · Hide (Leather) — #Worn #Hideable #Focus",
+   "brief": "3 Mag · Sec\nMelee Touch · INT",
    "tags": [
     "#Worn",
     "#Hideable",
@@ -42609,8 +42613,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "8000",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Magical (Force) · Melee (Touch) · One-Handed · Stat: INT · Hide (Leather) — #Worn #Hideable #Focus #Retry",
-   "brief": "3 Mag · Sec\nMelee Touch · INT",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Magical (Force) · Melee (Touch) · One-Handed · Stat: INT · Hide (Leather) — #Worn #Hideable #Focus #Retry",
+   "brief": "4 Mag · Sec\nMelee Touch · INT",
    "tags": [
     "#Worn",
     "#Hideable",
@@ -42662,8 +42666,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "400",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Step) · One-Handed · Stat: CUN · Metal (Brass) — #Distinctive #Focus",
-   "brief": "2 Mag · Sec\nRanged Step · CUN",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Step) · One-Handed · Stat: CUN · Metal (Brass) — #Distinctive #Focus",
+   "brief": "3 Mag · Sec\nRanged Step · CUN",
    "tags": [
     "#Distinctive",
     "#Focus"
@@ -42679,8 +42683,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1600",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Step) · One-Handed · Stat: CUN · Metal (Brass) — #Distinctive #Focus #Retry",
-   "brief": "3 Mag · Sec\nRanged Step · CUN",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Step) · One-Handed · Stat: CUN · Metal (Brass) — #Distinctive #Focus #Retry",
+   "brief": "4 Mag · Sec\nRanged Step · CUN",
    "tags": [
     "#Distinctive",
     "#Focus",
@@ -42697,10 +42701,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "150",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Room) · One-Handed · Stat: INT · Stone (Crystal) — #Support (1; Room) #Distinctive #Focus",
+   "details": "Common · 1 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Room) · One-Handed · Stat: INT · Stone (Crystal) — #Support (Room) #Distinctive #Focus",
    "brief": "1 Mag · Sec\nRanged Room · INT",
    "tags": [
-    "#Support (1; Room)",
+    "#Support (Room)",
     "#Distinctive",
     "#Focus"
    ],
@@ -42715,10 +42719,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "600",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Room) · One-Handed · Stat: INT · Stone (Crystal) — #Support (2; Room) #Distinctive #Focus",
+   "details": "Improved · 2 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Room) · One-Handed · Stat: INT · Stone (Crystal) — #Support (Room) #Distinctive #Focus",
    "brief": "2 Mag · Sec\nRanged Room · INT",
    "tags": [
-    "#Support (2; Room)",
+    "#Support (Room)",
     "#Distinctive",
     "#Focus"
    ],
@@ -42733,10 +42737,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "2400",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Room) · One-Handed · Stat: INT · Stone (Crystal) — #Support (3; Room) #Distinctive #Focus",
-   "brief": "2 Mag · Sec\nRanged Room · INT",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Room) · One-Handed · Stat: INT · Stone (Crystal) — #Support (Room) #Distinctive #Focus",
+   "brief": "3 Mag · Sec\nRanged Room · INT",
    "tags": [
-    "#Support (3; Room)",
+    "#Support (Room)",
     "#Distinctive",
     "#Focus"
    ],
@@ -42751,10 +42755,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "9600",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Room) · One-Handed · Stat: INT · Stone (Crystal) — #Support (3; Room) #Distinctive #Focus #Reliable",
-   "brief": "3 Mag · Sec\nRanged Room · INT",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Room) · One-Handed · Stat: INT · Stone (Crystal) — #Support (Room) #Distinctive #Focus #Reliable",
+   "brief": "4 Mag · Sec\nRanged Room · INT",
    "tags": [
-    "#Support (3; Room)",
+    "#Support (Room)",
     "#Distinctive",
     "#Focus",
     "#Reliable"
@@ -42804,8 +42808,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Step) · One-Handed · Stat: INT · Hide (Leather) — #Hideable #Focus",
-   "brief": "2 Mag · Sec\nRanged Step · INT",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Step) · One-Handed · Stat: INT · Hide (Leather) — #Hideable #Focus",
+   "brief": "3 Mag · Sec\nRanged Step · INT",
    "tags": [
     "#Hideable",
     "#Focus"
@@ -42821,8 +42825,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Step) · One-Handed · Stat: INT · Hide (Leather) — #Hideable #Focus #Reliable",
-   "brief": "3 Mag · Sec\nRanged Step · INT",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Magical (Force) · Ranged (Step) · One-Handed · Stat: INT · Hide (Leather) — #Hideable #Focus #Reliable",
+   "brief": "4 Mag · Sec\nRanged Step · INT",
    "tags": [
     "#Hideable",
     "#Focus",
@@ -43199,8 +43203,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)",
-   "brief": "2 Mag · Pri\nMelee Touch · BRA",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)",
+   "brief": "3 Mag · Pri\nMelee Touch · BRA",
    "base": "Brightsword",
    "sec": "WEAPONS · ENCHANTED WEAPONS",
    "dmgType": "Magical"
@@ -43212,8 +43216,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)",
-   "brief": "3 Mag · Pri\nMelee Touch · BRA",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)",
+   "brief": "4 Mag · Pri\nMelee Touch · BRA",
    "base": "Brightsword",
    "sec": "WEAPONS · ENCHANTED WEAPONS",
    "dmgType": "Magical"
@@ -43225,8 +43229,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)",
-   "brief": "4 Mag · Pri\nMelee Touch · BRA",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel)",
+   "brief": "5 Mag · Pri\nMelee Touch · BRA",
    "base": "Brightsword",
    "sec": "WEAPONS · ENCHANTED WEAPONS",
    "dmgType": "Magical"
@@ -43238,8 +43242,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Reliable",
-   "brief": "5 Mag · Pri\nMelee Touch · BRA",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Magical · Melee (Touch) · Two-Handed · Stat: BRA · Metal (Steel) — #Reliable",
+   "brief": "6 Mag · Pri\nMelee Touch · BRA",
    "tags": [
     "#Reliable"
    ],
@@ -43408,10 +43412,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "6000",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Disturbing (1)",
+   "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: PRE · Metal (Steel) — #Disturbing",
    "brief": "5 Mag · Pri\nMelee Touch · PRE",
    "tags": [
-    "#Disturbing (1)"
+    "#Disturbing"
    ],
    "base": "Demon's Edge",
    "sec": "WEAPONS · ENCHANTED WEAPONS",
@@ -43670,8 +43674,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3600",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Magical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Steel) — #Aegis (1) #Retry",
-   "brief": "3 Mag · Sec\nMelee Touch · CUN",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Magical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Steel) — #Aegis (1) #Retry",
+   "brief": "4 Mag · Sec\nMelee Touch · CUN",
    "tags": [
     "#Aegis (1)",
     "#Retry"
@@ -43687,7 +43691,7 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Wood (Ash) #Returning #Bouncing",
+   "details": "Common · 1 ᴅᴍɢ — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Wood (Ash) — #Returning #Bouncing",
    "brief": "1 Mag · Pri\nRanged Field · CUN",
    "base": "Enchanted Boomerang",
    "sec": "WEAPONS · ENCHANTED WEAPONS",
@@ -43704,7 +43708,7 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Wood (Ash) #Returning #Bouncing",
+   "details": "Improved · 2 ᴅᴍɢ — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Wood (Ash) — #Returning #Bouncing",
    "brief": "2 Mag · Pri\nRanged Field · CUN",
    "base": "Enchanted Boomerang",
    "sec": "WEAPONS · ENCHANTED WEAPONS",
@@ -43721,7 +43725,7 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Wood (Ash) #Returning #Bouncing",
+   "details": "Advanced · 3 ᴅᴍɢ — Primary, Magical · Ranged (Field) · Two-Handed · Stat: CUN · Wood (Ash) — #Returning #Bouncing",
    "brief": "3 Mag · Pri\nRanged Field · CUN",
    "base": "Enchanted Boomerang",
    "sec": "WEAPONS · ENCHANTED WEAPONS",
@@ -44150,10 +44154,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1800",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Magical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Serrated (6)",
-   "brief": "3 Mag · Pri\nRanged Field · AGI",
+   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Serrated",
+   "brief": "4 Mag · Pri\nRanged Field · AGI",
    "tags": [
-    "#Serrated (6)"
+    "#Serrated"
    ],
    "base": "Gilded Bow",
    "sec": "WEAPONS · ENCHANTED WEAPONS",
@@ -44166,10 +44170,10 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "7200",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Primary, Magical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Serrated (6) #Reliable",
-   "brief": "4 Mag · Pri\nRanged Field · AGI",
+   "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical · Ranged (Field) · Two-Handed · Stat: AGI · Wood (Ash) — #Serrated #Reliable",
+   "brief": "5 Mag · Pri\nRanged Field · AGI",
    "tags": [
-    "#Serrated (6)",
+    "#Serrated",
     "#Reliable"
    ],
    "base": "Gilded Bow",
@@ -44183,8 +44187,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "75",
    "tier": 1,
-   "details": "Common · 2 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)",
-   "brief": "2 Mag · Pri\nMelee Step · AGI",
+   "details": "Common · 3 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)",
+   "brief": "3 Mag · Pri\nMelee Step · AGI",
    "base": "Glowing Rings",
    "sec": "WEAPONS · ENCHANTED WEAPONS",
    "dmgType": "Magical"
@@ -44196,8 +44200,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "300",
    "tier": 2,
-   "details": "Improved · 3 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)",
-   "brief": "3 Mag · Pri\nMelee Step · AGI",
+   "details": "Improved · 4 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)",
+   "brief": "4 Mag · Pri\nMelee Step · AGI",
    "base": "Glowing Rings",
    "sec": "WEAPONS · ENCHANTED WEAPONS",
    "dmgType": "Magical"
@@ -44209,8 +44213,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "1200",
    "tier": 3,
-   "details": "Advanced · 4 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)",
-   "brief": "4 Mag · Pri\nMelee Step · AGI",
+   "details": "Advanced · 5 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron)",
+   "brief": "5 Mag · Pri\nMelee Step · AGI",
    "base": "Glowing Rings",
    "sec": "WEAPONS · ENCHANTED WEAPONS",
    "dmgType": "Magical"
@@ -44222,8 +44226,8 @@ window.BH_RULES = {
    "slots": 2,
    "cost": "4800",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Retry",
-   "brief": "5 Mag · Pri\nMelee Step · AGI",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Magical · Melee (Step) · Two-Handed · Stat: AGI · Metal (Iron) — #Retry",
+   "brief": "6 Mag · Pri\nMelee Step · AGI",
    "tags": [
     "#Retry"
    ],
@@ -44406,8 +44410,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Magical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Steel) — #Resonant",
-   "brief": "2 Mag · Sec\nMelee Touch · CUN",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Magical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Steel) — #Resonant",
+   "brief": "3 Mag · Sec\nMelee Touch · CUN",
    "tags": [
     "#Resonant"
    ],
@@ -44422,8 +44426,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Magical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Steel) — #Resonant #Reliable",
-   "brief": "3 Mag · Sec\nMelee Touch · CUN",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Magical · Melee (Touch) · One-Handed · Stat: CUN · Metal (Steel) — #Resonant #Reliable",
+   "brief": "4 Mag · Sec\nMelee Touch · CUN",
    "tags": [
     "#Resonant",
     "#Reliable"
@@ -44575,8 +44579,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "1600",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Magical · Ranged (Room) · One-Handed · Stat: AGI/INT · Metal (Brass) · Ammo: Mana Shot — #Quick #Hideable #Focus",
-   "brief": "2 Mag · Sec\nRanged Room · AGI/INT",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Magical · Ranged (Room) · One-Handed · Stat: AGI/INT · Metal (Brass) · Ammo: Mana Shot — #Quick #Hideable #Focus",
+   "brief": "3 Mag · Sec\nRanged Room · AGI/INT",
    "tags": [
     "#Quick",
     "#Hideable",
@@ -44593,8 +44597,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "6400",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Magical · Ranged (Room) · One-Handed · Stat: AGI/INT · Metal (Brass) · Ammo: Mana Shot — #Quick #Hideable #Focus #Retry",
-   "brief": "3 Mag · Sec\nRanged Room · AGI/INT",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Magical · Ranged (Room) · One-Handed · Stat: AGI/INT · Metal (Brass) · Ammo: Mana Shot — #Quick #Hideable #Focus #Retry",
+   "brief": "4 Mag · Sec\nRanged Room · AGI/INT",
    "tags": [
     "#Quick",
     "#Hideable",
@@ -44758,8 +44762,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "800",
    "tier": 3,
-   "details": "Advanced · 2 ᴅᴍɢ — Secondary, Magical · Melee (Touch) · One-Handed · Stat: INT · Metal (Steel) — #Aegis (3)",
-   "brief": "2 Mag · Sec\nMelee Touch · INT",
+   "details": "Advanced · 3 ᴅᴍɢ — Secondary, Magical · Melee (Touch) · One-Handed · Stat: INT · Metal (Steel) — #Aegis (3)",
+   "brief": "3 Mag · Sec\nMelee Touch · INT",
    "tags": [
     "#Aegis (3)"
    ],
@@ -44774,8 +44778,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3200",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Magical · Melee (Touch) · One-Handed · Stat: INT · Metal (Steel) — #Aegis (3) #Reliable",
-   "brief": "3 Mag · Sec\nMelee Touch · INT",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Magical · Melee (Touch) · One-Handed · Stat: INT · Metal (Steel) — #Aegis (3) #Reliable",
+   "brief": "4 Mag · Sec\nMelee Touch · INT",
    "tags": [
     "#Aegis (3)",
     "#Reliable"
@@ -44965,8 +44969,8 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "3600",
    "tier": 4,
-   "details": "Legendary · 3 ᴅᴍɢ — Secondary, Magical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Draining #Retry",
-   "brief": "3 Mag · Sec\nMelee Step · PRE",
+   "details": "Legendary · 4 ᴅᴍɢ — Secondary, Magical · Melee (Step) · One-Handed · Stat: PRE · Hide (Leather) — #Draining #Retry",
+   "brief": "4 Mag · Sec\nMelee Step · PRE",
    "tags": [
     "#Draining",
     "#Retry"
@@ -45024,10 +45028,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "150",
    "tier": 1,
-   "details": "Common · 1 ᴅᴍɢ — Primary, Magical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Mana Shot — #Quick Shot (3) #Versatile (Secondary) #Focus",
+   "details": "Common · 1 ᴅᴍɢ — Primary, Magical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Mana Shot — #Quick Shot #Versatile (Secondary) #Focus",
    "brief": "1 Mag · Pri\nRanged Field · AGI",
    "tags": [
-    "#Quick Shot (3)",
+    "#Quick Shot",
     "#Versatile (Secondary)",
     "#Focus"
    ],
@@ -45042,10 +45046,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "600",
    "tier": 2,
-   "details": "Improved · 2 ᴅᴍɢ — Primary, Magical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Mana Shot — #Quick Shot (3) #Versatile (Secondary) #Focus",
+   "details": "Improved · 2 ᴅᴍɢ — Primary, Magical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Mana Shot — #Quick Shot #Versatile (Secondary) #Focus",
    "brief": "2 Mag · Pri\nRanged Field · AGI",
    "tags": [
-    "#Quick Shot (3)",
+    "#Quick Shot",
     "#Versatile (Secondary)",
     "#Focus"
    ],
@@ -45060,10 +45064,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "2400",
    "tier": 3,
-   "details": "Advanced · 3 ᴅᴍɢ — Primary, Magical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Mana Shot — #Quick Shot (3) #Versatile (Secondary) #Focus",
+   "details": "Advanced · 3 ᴅᴍɢ — Primary, Magical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Mana Shot — #Quick Shot #Versatile (Secondary) #Focus",
    "brief": "3 Mag · Pri\nRanged Field · AGI",
    "tags": [
-    "#Quick Shot (3)",
+    "#Quick Shot",
     "#Versatile (Secondary)",
     "#Focus"
    ],
@@ -45078,10 +45082,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "9600",
    "tier": 4,
-   "details": "Legendary · 4 ᴅᴍɢ — Primary, Magical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Mana Shot — #Quick Shot (3) #Versatile (Secondary) #Focus #Retry",
+   "details": "Legendary · 4 ᴅᴍɢ — Primary, Magical · Ranged (Field) · One-Handed · Stat: AGI · Metal (Steel) · Ammo: Mana Shot — #Quick Shot #Versatile (Secondary) #Focus #Retry",
    "brief": "4 Mag · Pri\nRanged Field · AGI",
    "tags": [
-    "#Quick Shot (3)",
+    "#Quick Shot",
     "#Versatile (Secondary)",
     "#Focus",
     "#Retry"
@@ -45146,10 +45150,10 @@ window.BH_RULES = {
    "slots": 1,
    "cost": "6000",
    "tier": 4,
-   "details": "Legendary · 5 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Serrated (8)",
-   "brief": "5 Mag · Pri\nMelee Touch · AGI",
+   "details": "Legendary · 6 ᴅᴍɢ — Primary, Magical · Melee (Touch) · One-Handed · Stat: AGI · Metal (Steel) — #Serrated",
+   "brief": "6 Mag · Pri\nMelee Touch · AGI",
    "tags": [
-    "#Serrated (8)"
+    "#Serrated"
    ],
    "base": "Starmetal Blade",
    "sec": "WEAPONS · ENCHANTED WEAPONS",
