@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798095804624">
+<meta name="bh-build" content="1798096615041">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2997,7 +2997,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798095804624"></script>
+<script src="rules.js?v=1798096615041"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -3987,7 +3987,7 @@ return { LOOKS, FONTS, BODY: READ, PARTS, dressUp, COVER, thumb, bat, use, art, 
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798095804624"></script>
+<script src="cloud.js?v=1798096615041"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -8890,13 +8890,14 @@ function e2Tally(dice) {
   return { dice, success: succ >= 1, net: { succ, adv, triumph: c.T, despair: c.D } };
 }
 const e2Class = (s = sheet()) => E2R().classes?.[s?.cls] || null;
-/* HP and Debilities. Wounds come at three-quarters, half and a quarter of it, rounded down. */
+/* HP and Debilities. Wounds come at three-quarters, half and a quarter of it. */
 const E2_ARMOR_TAGS = ["Blunt", "Slash", "Pierce", "Fire", "Cold"];
 /** Max HP is the class's Starting HP, plus or minus anything that changes it (a curse, a blessing, an old wound). */
 const e2HpMax = () => Math.max(1, (+charClass()?.hpBase || 8) + (+sheet()?.e2?.hpAdj || 0) - (+sheet()?.e2?.hunger || 0));
 const e2Half = m => Math.floor(m / 2);
-/** The HP boxes that give a Wound when you drop to them or past them. A tiny max HP can put two on one box: that box counts once. */
-const e2Thr = m => [["¾", "three-quarters", 3 / 4], ["½", "half", 1 / 2], ["¼", "a quarter", 1 / 4]].map(([mark, name, f]) => ({ mark, name, n: Math.max(1, Math.floor(m * f)) }))
+/** The HP boxes that give a Wound when you drop to them or past them. Three-quarters rounds to the nearest, the others
+    down, which keeps the marks evenly spread (6 HP: 5, 3, 1). A tiny max HP can put two on one box: that box counts once. */
+const e2Thr = m => [["¾", "three-quarters", 3 / 4], ["½", "half", 1 / 2], ["¼", "a quarter", 1 / 4]].map(([mark, name, f]) => ({ mark, name, n: Math.max(1, f > 1 / 2 ? Math.round(m * f) : Math.floor(m * f)) }))
   .filter((x, i, l) => x.n < m && l.findIndex(y => y.n === x.n) === i);
 /* Only what the current Level reaches counts: a Feat picked at Level 6 stays on the sheet after a
    Level is lowered, but it does nothing until Level 6 again. Features come at 7, the capstone at 10. */
