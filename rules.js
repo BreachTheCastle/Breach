@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798109517906,
-  "version": "v2.65",
-  "vname": "Second Look"
+  "stamp": 1798109955867,
+  "version": "v2.66",
+  "vname": "Fair Fights"
  },
  "ref": {
   "notes": {
@@ -46112,7 +46112,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ, or 2 if you spend **2 Advantage**.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ, or 3 if you spend **2 Advantage**.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Crackling Question",
@@ -46154,14 +46154,14 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "✦ Once per Camp, add 1 Boost die to your next Move\n✦ Once per Camp, after you hit a #Foe within #Touch, take **1 Condition** (Exhausted or Angry) to add 1 Boost die to your next Move"
+     "text": "✦ Once per Scene, add 1 Boost die to your next Move\n✦ Once per Scene, after you hit a #Foe within #Touch, take **1 Condition** (Exhausted or Angry) to add 1 Boost die to your next Move"
     },
     {
      "name": "Chaos Warp",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** spend **2 Advantage** and roll 1d10 for a direction, up and down included. The Oracle says which number is which. It's teleported to an empty space at #Horizon that way.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it's thrown back to #Room. Or spend **2 Advantage** and roll 1d10 for a direction, up and down included. The Oracle says which number is which. It's teleported to an empty space at #Horizon that way.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Aether Cloud Travel",
@@ -46259,14 +46259,14 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it's [[Restrained]] and takes 1 magical ᴅᴍɢ, and you clear 1 Condition.\n✷ **Success with Threat:** it's [[Restrained]], takes 2 magical ᴅᴍɢ, and marks 1 [[Escalation]].\n✷ **Failure:** take **1 Condition** (Exhausted or Torn) or spend **2 Advantage**, on top of the usual."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it's [[Restrained]] and takes 2 magical ᴅᴍɢ, and you clear 1 Condition.\n✷ **Success with Threat:** it's [[Restrained]], takes 2 magical ᴅᴍɢ, and marks 1 [[Escalation]].\n✷ **Failure:** take **1 Condition** (Exhausted or Torn) or spend **2 Advantage**, on top of the usual."
     },
     {
      "name": "Dolorifactor",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Your physical and magical hits deal +1 ᴅᴍɢ. Once per Scene, one of them deals extra ᴅᴍɢ equal to your Key Stat instead."
+     "text": "Once per Scene, one of your physical or magical hits deals extra ᴅᴍɢ equal to your Key Stat."
     },
     {
      "name": "Pain Tolerance",
@@ -46574,7 +46574,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat. This is your Chaos. Uncheck 1 or 2 to *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ per box you unchecked, and [[Suffering]] (a curse).\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nOnce per Scene, take **1 Condition** (Exhausted or Torn) to check 1 box."
+     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat. This is your Chaos. Uncheck 1 or 2 to *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ, +1 per box you unchecked, and [[Suffering]] (a curse).\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nOnce per Scene, take **1 Condition** (Exhausted or Torn) to check 1 box."
     },
     {
      "name": "Wall Walk",
@@ -46630,7 +46630,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 2 magical ᴅᴍɢ and [[Suffering]] (a curse). The Oracle's next Move with its magic must be a soft Move, and you add 1 Boost die to your next Move.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ and no Boost die."
+     "text": "*Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 3 magical ᴅᴍɢ and [[Suffering]] (a curse). The Oracle's next Move with its magic must be a soft Move, and you add 1 Boost die to your next Move.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ and no Boost die."
     },
     {
      "name": "Blink Out",
@@ -46686,7 +46686,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "*Cast a Spell* to move a #Being within #Field.\n✷ **Success:** it goes anywhere within #Field. A #Boss, or anything bigger than a horse, only moves within #Step.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nTo throw it at someone, *Unleash a Spell* at that second target.\n✷ **Success:** deal 3 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "*Cast a Spell* to move a #Being within #Field.\n✷ **Success:** it goes anywhere within #Field. A #Boss, or anything bigger than a horse, only moves within #Step.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nTo throw it at someone, *Unleash a Spell* at that second target.\n✷ **Success:** deal 4 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Tidal Wave",
@@ -46714,7 +46714,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "*Unleash a Spell* at a #Foe within #Touch.\n✷ **Success:** throw it through a rift to anywhere within #Horizon. It takes 4 magical ᴅᴍɢ and [[Suffering]] (withering), and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it lands within #Field and takes half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at a #Foe within #Touch.\n✷ **Success:** throw it through a rift to anywhere within #Horizon. It takes 5 magical ᴅᴍɢ and [[Suffering]] (withering), and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it lands within #Field and takes half ᴅᴍɢ."
     },
     {
      "name": "Arcane Reflection",
@@ -47260,7 +47260,7 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Your weapons deal +1 ᴅᴍɢ, and +2 on a Triumph."
+     "text": "Your weapons deal +2 ᴅᴍɢ, and +3 on a Triumph."
     },
     {
      "name": "Gore and Glory",
@@ -47309,7 +47309,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** spend **2 Advantage** to deal 2 magical ᴅᴍɢ and [[Suffering]] (bleeding), and make it mark 1 [[Escalation]]. If you've lost 3 HP or more, deal 3 instead.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (bleeding)."
+     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 2 magical ᴅᴍɢ, or 3 if you've lost 3 HP or more, and [[Suffering]] (bleeding). Spend **2 Advantage** to make it mark 1 [[Escalation]].\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (bleeding)."
     },
     {
      "name": "Lifeblood Talisman",
@@ -47344,7 +47344,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** spend **2 Advantage** to do both, in any order: move it up to #Room, and make it attack a target you choose within its reach. Moving it into dangerous ground costs 1 more Advantage.\n✷ **Success with Threat:** the same, but take **1 Condition** (Angry or Exhausted)."
+     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** move it up to #Room, or make it attack a target you choose within its reach. Spend **2 Advantage** to do both, in any order. Moving it into dangerous ground costs 1 more Advantage.\n✷ **Success with Threat:** the same, but take **1 Condition** (Angry or Exhausted)."
     },
     {
      "name": "Burning Gore",
@@ -47477,7 +47477,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Add 1 Boost die to your Battle Moves, or 2 if your Key Stat is 4 or more."
+     "text": "Add 1 Boost die to your Battle Moves."
     },
     {
      "name": "Ferocity",
@@ -47750,7 +47750,7 @@ window.BH_RULES = {
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "When you *Enjoy Downtime*, you have 1 more Downtime."
+     "text": "When you *Enjoy Downtime*, you have 2 more Downtime."
     },
     {
      "name": "Nine Yin Bone Claws",
@@ -48016,7 +48016,7 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll your Key Stat against a #Foe within #Room.\n✷ **Success:** spend **2 Advantage** to deal 5 magical ᴅᴍɢ and [[Suffering]] (shock), and leave a live wire on the ground between you.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, no [[Suffering]] (shock), or the wire is gone after your next Move.\n\nAny #Foe that crosses the wire takes 3 magical ᴅᴍɢ and [[Suffering]] (shock), and stops moving. The Oracle can spend 2 Threat to halve the ᴅᴍɢ and let it keep going."
+     "text": "Roll your Key Stat against a #Foe within #Room.\n✷ **Success:** deal 5 magical ᴅᴍɢ and [[Suffering]] (shock). Spend **2 Advantage** to leave a live wire on the ground between you.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, no [[Suffering]] (shock), or the wire is gone after your next Move.\n\nAny #Foe that crosses the wire takes 3 magical ᴅᴍɢ and [[Suffering]] (shock), and stops moving. The Oracle can spend 2 Threat to halve the ᴅᴍɢ and let it keep going."
     },
     {
      "name": "Physical Augment",
@@ -48527,7 +48527,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, and you can take **1 Condition** (Exhausted or Angry) to deal 1 more."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, and you can take **1 Condition** (Exhausted or Angry) to deal 1 more."
     },
     {
      "name": "Crimson Sparks",
@@ -48555,7 +48555,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 1 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** the same, and you cast this again at once for free. After the third in a row, lose 1 HP and stop.\n\nAdd up all the ᴅᴍɢ on the same #Foe before armor."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 3 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** the same, and you cast this again at once for free. After the second in a row, lose 1 HP and stop.\n\nAdd up all the ᴅᴍɢ on the same #Foe before armor."
     },
     {
      "name": "Invigorating Sacrifice",
@@ -48583,7 +48583,7 @@ window.BH_RULES = {
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Once per Scene, *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** lose 1 HP. A flaming dragon bursts from you and deals 2 magical ᴅᴍɢ and [[Suffering]] (bleeding).\n✷ **Success with Threat:** the same, and it marks 1 [[Escalation]]."
+     "text": "Once per Scene, *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** lose 1 HP. A flaming dragon bursts from you and deals 4 magical ᴅᴍɢ and [[Suffering]] (bleeding).\n✷ **Success with Threat:** the same, and it marks 1 [[Escalation]]."
     },
     {
      "name": "Crimson Wall",
@@ -48632,7 +48632,7 @@ window.BH_RULES = {
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 2 magical ᴅᴍɢ and coat everything within #Touch of it in burning slime. It's difficult terrain, and any creature that starts a Move or acts there takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 5 magical ᴅᴍɢ and coat everything within #Touch of it in burning slime. It's difficult terrain, and any creature that starts a Move or acts there takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Crimson Meteor",
@@ -49024,7 +49024,7 @@ window.BH_RULES = {
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ. The next Move you or another #Player makes against it adds 1 Boost die. On a Triumph, also clear 1 Condition.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ. The next Move you or another #Player makes against it adds 1 Boost die. On a Triumph, also clear 1 Condition.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Warm Hands",
@@ -49129,7 +49129,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Once per Camp, spend **3 Advantage** and *Unleash a Spell* at a #Foe within #Horizon.\n✷ **Success:** deal 5 magical ᴅᴍɢ, and half to every other #Foe within #Step of it. #Undead and #Shadow take double.\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn)."
+     "text": "Once per Camp, spend **3 Advantage** and *Unleash a Spell* at a #Foe within #Horizon.\n✷ **Success:** deal 6 magical ᴅᴍɢ, and half to every other #Foe within #Step of it. #Undead and #Shadow take double.\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn)."
     },
     {
      "name": "Dawn Incarnate",
@@ -49311,7 +49311,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "*Unleash a Spell* at a target within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ and [[Suffering]] (acid), and its next hit deals half ᴅᴍɢ.\n✷ **Success with Threat:** the same, but deal 2 magical ᴅᴍɢ.\n✷ **Failure:** take **1 Condition** (Exhausted or Torn) or spend **2 Advantage**."
+     "text": "*Unleash a Spell* at a target within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ and [[Suffering]] (acid), and its next hit deals half ᴅᴍɢ.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n✷ **Failure:** take **1 Condition** (Exhausted or Torn) or spend **2 Advantage**."
     },
     {
      "name": "Umbral Veil",
@@ -49332,7 +49332,7 @@ window.BH_RULES = {
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "**Reaction.** When a #Foe you can see deals ᴅᴍɢ to a #Companion within #Room, *Unleash a Spell* at it.\n✷ **Success:** take **1 Condition** (Exhausted or Torn) to deal 1 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but take the other Condition too."
+     "text": "**Reaction.** When a #Foe you can see deals ᴅᴍɢ to a #Companion within #Room, *Unleash a Spell* at it.\n✷ **Success:** take **1 Condition** (Exhausted or Torn) to deal 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Siphon Essence",
@@ -49808,7 +49808,7 @@ window.BH_RULES = {
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "**Action.** Spend **2 Advantage** for each #Companion within #Field you throw a vial to. Each regains 3 HP."
+     "text": "**Action.** Once per Scene, spend **2 Advantage** for each #Companion within #Field you throw a vial to. Each regains 3 HP."
     },
     {
      "name": "Silencing Vial",
@@ -49857,7 +49857,7 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend **2 Advantage**. A creature within #Field regains 5 HP and clears all their Conditions."
+     "text": "Once per Scene, spend **2 Advantage**. A creature within #Field regains 5 HP and clears all their Conditions."
     },
     {
      "name": "Antidote",
@@ -49871,7 +49871,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend **2 Advantage** and *Unleash a Spell* at a #Foe within #Field and every other #Foe within #Room of it.\n✷ **Success:** each takes 5 physical ᴅᴍɢ and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, not [[Vulnerable]], or it ends after your next Move."
+     "text": "Once per Scene, spend **2 Advantage** and *Unleash a Spell* at a #Foe within #Field and every other #Foe within #Room of it.\n✷ **Success:** each takes 5 physical ᴅᴍɢ and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, not [[Vulnerable]], or it ends after your next Move."
     },
     {
      "name": "Final Rescue",
@@ -49906,7 +49906,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** spend **2 Advantage** to twist its luck. It's [[Vulnerable]] until the Scene ends or the Oracle spends a Move, or the next Move you or another #Player makes against it adds 1 Boost die.\n✷ **Success with Threat:** the same, but it ends after your next Move."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** the next Move you or another #Player makes against it adds 1 Boost die. Spend **2 Advantage** to make it [[Vulnerable]] too, until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "What Comes Next",
@@ -50207,7 +50207,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Once per Camp, spend **2 Advantage** to surround yourself with small flames. Set this card's counter to 2 + your Key Stat.\n\nWhen you make a Move, or a #Foe within #Field attacks you, lower the counter by 1 or 2 to *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ per point you spent.\n✷ **Success with Threat:** half ᴅᴍɢ."
+     "text": "Once per Camp, spend **2 Advantage** to surround yourself with small flames. Set this card's counter to 2 + your Key Stat.\n\nWhen you make a Move, or a #Foe within #Field attacks you, lower the counter by 1 or 2 to *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ, +1 per point you spent.\n✷ **Success with Threat:** half ᴅᴍɢ."
     },
     {
      "name": "Emberstride",
@@ -50312,14 +50312,14 @@ window.BH_RULES = {
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Once per Camp, *Unleash a Spell* at a #Foe within #Horizon.\n✷ **Success:** deal 3 magical ᴅᴍɢ and [[Suffering]] (burning), and it's **Blasted** until the Scene ends or the Oracle spends a Move. Every other #Foe in the line takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but only the target is hit.\n\n**Blasted:** rolls against it add 1 Boost die, and the Oracle must spend 3 Threat to make a Move with it."
+     "text": "Once per Camp, *Unleash a Spell* at a #Foe within #Horizon.\n✷ **Success:** deal 5 magical ᴅᴍɢ and [[Suffering]] (burning), and it's **Blasted** until the Scene ends or the Oracle spends a Move. Every other #Foe in the line takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but only the target is hit.\n\n**Blasted:** rolls against it add 1 Boost die, and the Oracle must spend 3 Threat to make a Move with it."
     },
     {
      "name": "Heated",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Once per Camp, *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 2 magical ᴅᴍɢ, and it's **Heated**. Set this card's counter to 4.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Heated:** each time the Oracle makes a soft Move with it, it marks 1 [[Escalation]] and you lower the counter by 1. The Oracle can also spend 2 Threat to lower it by 1. At 0, the spell ends."
+     "text": "Once per Camp, *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 5 magical ᴅᴍɢ, and it's **Heated**. Set this card's counter to 4.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Heated:** each time the Oracle makes a soft Move with it, it marks 1 [[Escalation]] and you lower the counter by 1. The Oracle can also spend 2 Threat to lower it by 1. At 0, the spell ends."
     },
     {
      "name": "Eruption",
@@ -50543,7 +50543,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Emerald:** *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 physical ᴅᴍɢ. Spend **2 Advantage** to leave it [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it can't be [[Restrained]].\n\n**Onyx:** take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** its #Block is lower by your Key Stat until the Scene ends.\n✷ **Success with Threat:** the same, but take the other Condition too."
+     "text": "**Emerald:** *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 3 physical ᴅᴍɢ. Spend **2 Advantage** to leave it [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it can't be [[Restrained]].\n\n**Onyx:** take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** its #Block is lower by your Key Stat until the Scene ends.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Refraction",
@@ -50851,7 +50851,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Spend **3 Advantage** and *Unleash a Spell* at a #Foe within #Field with 2 more Boost dice.\n✷ **Success:** the blast bends toward it and deals 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "Spend **3 Advantage** and *Unleash a Spell* at a #Foe within #Field with 2 more Boost dice.\n✷ **Success:** the blast bends toward it and deals 3 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Blast Mantle",
@@ -50872,7 +50872,7 @@ window.BH_RULES = {
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 3 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 4 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
     },
     {
      "name": "Scatter Blast",
@@ -50900,7 +50900,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "**Reaction.** When another #Player within #Field hits a #Foe, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at it.\n✷ **Success:** deal 4 magical ᴅᴍɢ. Add it to theirs before #Block.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "**Reaction.** When another #Player within #Field hits a #Foe, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at it.\n✷ **Success:** deal 5 magical ᴅᴍɢ. Add it to theirs before #Block.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Blast Lance",
@@ -50928,7 +50928,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "Take 1 Direct ᴅᴍɢ, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 5 magical ᴅᴍɢ. Nothing can lower it: not #Block, barriers or being Resilient. On a Triumph, it's also [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "Take 1 Direct ᴅᴍɢ, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 6 magical ᴅᴍɢ. Nothing can lower it: not #Block, barriers or being Resilient. On a Triumph, it's also [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Apocalypse Blast",
@@ -51061,14 +51061,14 @@ window.BH_RULES = {
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "3",
-     "text": "Once per Session, *Unleash a Spell* at a spot you can see.\n✷ **Success:** spend **3 Advantage**. Every #Foe and loose object within #Horizon of it is pulled 1 range closer. #Foes within #Room of it take 5 magical ᴅᴍɢ, and one right in the center takes it as Direct ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "Once per Session, *Unleash a Spell* at a spot you can see.\n✷ **Success:** every #Foe and loose object within #Horizon of it is pulled 1 range closer. Spend **3 Advantage** and #Foes within #Room of it also take 5 magical ᴅᴍɢ, and one right in the center takes it as Direct ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Overactive Imagination",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "4",
-     "text": "Once per Session, *Cast a Spell* to make an illusion you can see, up to the size of #Step.\n✷ **Success:** spend **4 Advantage**. It moves, makes sounds, and feels solid to anyone who touches it. It only breaks when something happens that nobody could believe.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted)."
+     "text": "Once per Session, *Cast a Spell* to make an illusion you can see, up to the size of #Step.\n✷ **Success:** it moves and makes sounds. Spend **4 Advantage** to make it feel solid to anyone who touches it. It only breaks when something happens that nobody could believe.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted)."
     },
     {
      "name": "Amalthine's Kit",
@@ -51866,7 +51866,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ, or 2 if you're using *Aid Another*. Spend **2 Advantage** to make it **Inscribed** until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it can't be Inscribed.\n\n**Inscribed:** it can't use cover or be [[Hidden]]."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ, or 3 if you're using *Aid Another*. Spend **2 Advantage** to make it **Inscribed** until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it can't be Inscribed.\n\n**Inscribed:** it can't use cover or be [[Hidden]]."
     },
     {
      "name": "Shared Dreams",
@@ -51915,7 +51915,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it takes 2 magical ᴅᴍɢ and [[Suffering]] (shock). The bolt leaps to another #Foe within #Room of it, for half the ᴅᴍɢ.\n✷ **Success with Threat:** the same, but the Oracle chooses which creature it leaps to, even one of you."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it takes 3 magical ᴅᴍɢ and [[Suffering]] (shock). The bolt leaps to another #Foe within #Room of it, for half the ᴅᴍɢ.\n✷ **Success with Threat:** the same, but the Oracle chooses which creature it leaps to, even one of you."
     },
     {
      "name": "Aerial Strike",
@@ -51950,7 +51950,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it takes 2 magical ᴅᴍɢ and [[Suffering]] (freezing). You can also spend Advantage:\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or spend no Advantage.\n\n✦ **2 Advantage:** it's [[Harried]]\n✦ **3 Advantage:** it's [[Harried]], and 2 other #Foes within #Room of it take half the ᴅᴍɢ, [[Suffering]] (freezing), and are [[Harried]]"
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it takes 5 magical ᴅᴍɢ and [[Suffering]] (freezing). You can also spend Advantage:\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or spend no Advantage.\n\n✦ **2 Advantage:** it's [[Harried]]\n✦ **3 Advantage:** it's [[Harried]], and 2 other #Foes within #Room of it take half the ᴅᴍɢ, [[Suffering]] (freezing), and are [[Harried]]"
     },
     {
      "name": "Marvel-Touched",
@@ -51985,7 +51985,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "*Unleash a Spell* at up to 6 #Foes within #Room.\n✷ **Success:** take **1 Condition** (Exhausted or Torn) to deal 1 magical ᴅᴍɢ and [[Suffering]] (a curse) to each. Take both to deal 2.\n✷ **Success with Threat:** the same, but only to 3 of them."
+     "text": "*Unleash a Spell* at up to 6 #Foes within #Room.\n✷ **Success:** take **1 Condition** (Exhausted or Torn) to deal 3 magical ᴅᴍɢ and [[Suffering]] (a curse) to each. Take both to deal 5.\n✷ **Success with Threat:** the same, but only to 3 of them."
     },
     {
      "name": "Imaginarium",
@@ -52321,7 +52321,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "When you or another #Player within #Step makes a #Foe lose HP, *Unleash a Spell* at it. Add 1 Boost die if it's within #Touch.\n✷ **Success:** spend **2 Advantage** to make it mark 1 [[Escalation]]. If it lost 4 or more HP, you can spend **4 Advantage** to make it mark 2.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
+     "text": "When you or another #Player within #Step makes a #Foe lose HP, *Unleash a Spell* at it. Add 1 Boost die if it's within #Touch.\n✷ **Success:** the next attack on it adds 1 Boost die. Spend **2 Advantage** to make it mark 1 [[Escalation]]. If it lost 4 or more HP, you can spend **4 Advantage** to make it mark 2.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Disturbing Burst",
@@ -52860,7 +52860,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 2 magical ᴅᴍɢ. If that defeats it, take **1 Condition** (Exhausted or Angry) to deal the same to another #Foe in reach. Repeat until one survives.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 4 magical ᴅᴍɢ. If that defeats it, take **1 Condition** (Exhausted or Angry) to deal the same to another #Foe in reach. Repeat until one survives.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Flitter",
@@ -53000,7 +53000,7 @@ window.BH_RULES = {
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ. If that defeats it, spend **2 Advantage** to raise it as an **Undead Servant** until the Scene ends.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Undead Servant:** when you attack a #Foe within #Step of it, it moves up to that #Foe, and you deal extra ᴅᴍɢ equal to your Key Stat (min 1). It's destroyed when attacked."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 4 magical ᴅᴍɢ. If that defeats it, spend **2 Advantage** to raise it as an **Undead Servant** until the Scene ends.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Undead Servant:** when you attack a #Foe within #Step of it, it moves up to that #Foe, and you deal extra ᴅᴍɢ equal to your Key Stat (min 1). It's destroyed when attacked."
     },
     {
      "name": "Thesis of Warding",
@@ -53126,7 +53126,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "*Unleash a Spell* at a target within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ and [[Suffering]] (acid). You can also take **1 Condition** (Exhausted or Torn) to eat through its armor for good, so it can't #Block.\n✷ **Success with Threat:** choose 1: only the ᴅᴍɢ, or only [[Suffering]] (acid)."
+     "text": "*Unleash a Spell* at a target within #Field.\n✷ **Success:** deal 3 magical ᴅᴍɢ and [[Suffering]] (acid). You can also take **1 Condition** (Exhausted or Torn) to eat through its armor for good, so it can't #Block.\n✷ **Success with Threat:** choose 1: only the ᴅᴍɢ, or only [[Suffering]] (acid)."
     },
     {
      "name": "Towering Stalk",
@@ -53665,14 +53665,14 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Take **1 Condition** (Exhausted or Angry) to bind a #Foe within #Room. It can't act with its body until it spends a Move breaking free."
+     "text": "Take **1 Condition** (Exhausted or Angry) and *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** it can't act with its body until it spends a Move breaking free. It takes no ᴅᴍɢ. A #Boss only loses its next warned attack.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Force Burst",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 1 magical ᴅᴍɢ, or push it back 1 range.\n✷ **Success with Threat:** the same, but take the other Condition too."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 2 magical ᴅᴍɢ, or push it back 1 range.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Light Lance",
@@ -53693,7 +53693,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Take **1 Condition** (Ashamed or Exhausted) to freeze a #Foe within #Field. It can't move, act or speak until it spends a Move breaking free."
+     "text": "Take **1 Condition** (Ashamed or Exhausted) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it can't move, act or speak until it spends a Move breaking free. It takes no ᴅᴍɢ. A #Boss only loses its next warned attack.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Fireball",
@@ -53714,7 +53714,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "4",
-     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it takes 2 magical ᴅᴍɢ, and every #Foe within #Room of it is pushed back to #Field.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only it is pushed back."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it takes 3 magical ᴅᴍɢ, and every #Foe within #Room of it is pushed back to #Field.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only it is pushed back."
     },
     {
      "name": "Six Rods",
@@ -53728,7 +53728,7 @@ window.BH_RULES = {
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "4",
-     "text": "Spend **2 Advantage** and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 3 magical ᴅᴍɢ and [[Suffering]] (shock), or 4 if it's #Undead or carries a weapon.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or no [[Suffering]] (shock)."
+     "text": "Spend **2 Advantage** and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 4 magical ᴅᴍɢ and [[Suffering]] (shock), or 5 if it's #Undead or carries a weapon.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or no [[Suffering]] (shock)."
     },
     {
      "name": "Locking Chains",
@@ -53756,7 +53756,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 4 magical ᴅᴍɢ. Barriers and being Resilient can't stop it.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 5 magical ᴅᴍɢ. Barriers and being Resilient can't stop it.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Light Wall",
@@ -53798,7 +53798,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 5 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 6 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
     },
     {
      "name": "Cataclysm",
@@ -53819,7 +53819,7 @@ window.BH_RULES = {
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "6",
-     "text": "Spend **3 Advantage** and take **1 Condition** (Exhausted or Torn). A #Foe within #Field takes 8 magical ᴅᴍɢ and is [[Restrained]] until the Oracle spends 2 Threat."
+     "text": "Once per Scene, spend **3 Advantage** and take **1 Condition** (Exhausted or Torn). A #Foe within #Field takes 8 magical ᴅᴍɢ and is [[Restrained]] until the Oracle spends 2 Threat."
     }
    ],
    "color": "#E18819"
@@ -53868,7 +53868,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "After any #Player makes a Move, you can take **1 Condition** (Exhausted or Angry) to check a box on this card (up to 3). While any are checked, add 1 Setback die to *Face the Odds*.\n\n*Unleash a Spell* at a #Foe within #Horizon.\n✷ **Success:** uncheck them all. The number you had decides what happens.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ **1:** deal 2 magical ᴅᴍɢ\n✦ **2:** deal 3 magical ᴅᴍɢ\n✦ **3:** deal 3 magical ᴅᴍɢ to it and every #Foe between you"
+     "text": "After any #Player makes a Move, you can take **1 Condition** (Exhausted or Angry) to check a box on this card (up to 3). While any are checked, add 1 Setback die to *Face the Odds*.\n\n*Unleash a Spell* at a #Foe within #Horizon.\n✷ **Success:** uncheck them all. The number you had decides what happens.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ **1:** deal 3 magical ᴅᴍɢ\n✦ **2:** deal 4 magical ᴅᴍɢ\n✦ **3:** deal 4 magical ᴅᴍɢ to it and every #Foe between you"
     },
     {
      "name": "Spirit Link",
@@ -53924,7 +53924,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "When a creature dies within #Field, *Unleash a Spell* to send its echo at a #Foe within #Step of the body.\n✷ **Success:** it deals 1 magical ᴅᴍɢ, then fades.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
+     "text": "When a creature dies within #Field, *Unleash a Spell* to send its echo at a #Foe within #Step of the body.\n✷ **Success:** it deals 5 magical ᴅᴍɢ, then fades.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Spirit-Touched",
@@ -55653,7 +55653,7 @@ window.BH_RULES = {
      "lv": 18,
      "type": "❖ Grimoire · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "**The Weaving:** once per Camp, spend **4 Advantage** and *Unleash a Spell* at every #Foe within #Horizon.\n✷ **Success:** move each one anywhere within #Horizon, up to #Step above the ground. Any that crash into something or each other take 5 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but only within #Step of where they stood.\n\n**The Mourning:** once per Camp, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 3 magical ᴅᴍɢ, or take the other Condition too for 6.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "**The Weaving:** once per Camp, spend **4 Advantage** and *Unleash a Spell* at every #Foe within #Horizon.\n✷ **Success:** move each one anywhere within #Horizon, up to #Step above the ground. Any that crash into something or each other take 5 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but only within #Step of where they stood.\n\n**The Mourning:** once per Camp, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 6 magical ᴅᴍɢ, or take the other Condition too for 8.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Wall of Force",
@@ -55723,14 +55723,14 @@ window.BH_RULES = {
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "You can shape, move, destroy or make animals in an area within #Room. Spend **2 Advantage** to control a real animal until it takes ᴅᴍɢ or attacks.\n\nTo attack with them, *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 2 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "You can shape, move, destroy or make animals in an area within #Room. Spend **2 Advantage** to control a real animal until it takes ᴅᴍɢ or attacks.\n\nTo attack with them, *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 3 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Control over Plants",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "You can shape, move, destroy or make plants in an area within #Room. Spend **2 Advantage** to control a living plant creature until it takes ᴅᴍɢ or attacks.\n\nTo attack with them, *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 2 physical ᴅᴍɢ, and it's [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or it isn't [[Restrained]]."
+     "text": "You can shape, move, destroy or make plants in an area within #Room. Spend **2 Advantage** to control a living plant creature until it takes ᴅᴍɢ or attacks.\n\nTo attack with them, *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 3 physical ᴅᴍɢ, and it's [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or it isn't [[Restrained]]."
     },
     {
      "name": "Call of Nature",
@@ -55863,7 +55863,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ, and it's [[Hypnotized]].\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or it isn't [[Hypnotized]]."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 3 magical ᴅᴍɢ, and it's [[Hypnotized]].\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or it isn't [[Hypnotized]]."
     },
     {
      "name": "Willing Subjects",
