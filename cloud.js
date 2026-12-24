@@ -37,7 +37,7 @@ st.textContent = `
 .cl-msg{border-left:4px solid #999;padding:4px 9px;background:rgba(0,0,0,.04);border-radius:0 8px 8px 0;word-break:break-word}
 .cl-msg.mine{background:rgba(120,60,0,.09)}.cl-msg small{opacity:.7}.cl-msg img{max-width:min(320px,100%);border-radius:8px;display:block;margin-top:4px}
 .cl-name{font-weight:800}.cl-name.dk{background:#333;border-radius:4px;padding:0 4px}
-.cl-oscreen .cl-tbl{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.cl-tbl th,.cl-tbl td{border:1px solid rgba(0,0,0,.15);padding:4px 6px;text-align:left;vertical-align:top}.cl-tbl th{background:rgba(0,0,0,.06)}.cl-fears{display:inline-flex;gap:2px}.cl-fear{background:none;border:0;font-size:18px;color:#bbb;cursor:pointer;padding:0 1px}.cl-fear.on{color:#6b1d8a}.cl-oscreen .cl-bar{display:block;margin-top:3px}
+.cl-oscreen .cl-tbl{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.cl-tbl th,.cl-tbl td{border:1px solid rgba(0,0,0,.15);padding:4px 6px;text-align:left;vertical-align:top}.cl-tbl th{background:rgba(0,0,0,.06)}.cl-oscreen .cl-bar{display:block;margin-top:3px}
 .cl-chk{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:#2a1d1a}
 .cl-chk.vis{color:#fff}
 .cl-chip{font:inherit;cursor:pointer;border:1px solid #7a1f1a;border-radius:99px;padding:2px 9px;background:transparent;color:inherit}.cl-chip.on{background:#7a1f1a;color:#fff}
@@ -335,6 +335,14 @@ const wpBtn = w => (w && TABS_OK.includes(w.tab) && /^[\w:.-]{0,80}$/.test(w.id 
 const myGroups = () => groups.filter(g => isOracle() || members.some(m => m.group_id === g.id && m.user_id === me.id));
 const mineChars = () => Object.values(api.chars).filter(c => c.owner === me.id);
 
+/** A sheet's marked Conditions and Debilities, as words. */
+const condList = s => Object.entries(s.e2?.conds || {}).filter(([, v]) => +v > 0).map(([k]) => k).join(", ");
+const debList = s => Object.entries(s.e2?.deb || {}).filter(([, v]) => v?.on).map(([k]) => k).join(", ");
+const vitalsTable = chars => { const row = c => { const s = c.sheet, hp = s.hp || {}, mx = Math.max(1, +hp.max || 0), cur = +hp.cur || 0;
+    return `<tr><td><b>${esc(s.name || "Unnamed")}</b><br><small>${esc(api.className(s))} · ${esc(c.ownerName || "")}</small></td>
+      <td>❤ ${cur}/${+hp.max || 0}<span class="cl-bar"><i style="width:${Math.max(0, Math.min(100, cur / mx * 100))}%;background:${cur <= mx / 2 ? "#b3261e" : "#1d6f42"}"></i></span></td>
+      <td>${+s.e2?.strain || 0}</td><td><small>${esc(condList(s)) || "—"}</small></td><td><small>${esc(debList(s)) || "—"}</small></td></tr>`; };
+  return `<table class="cl-tbl"><thead><tr><th>#Player</th><th>HP</th><th>Strain</th><th>Conditions</th><th>Debilities</th></tr></thead><tbody>${chars.map(row).join("") || '<tr><td colspan="5"><i>No sheets yet.</i></td></tr>'}</tbody></table>`; };
 function partyPane() {
   const meta = (api.getRules() || {}).meta || {};
   const shown = meta.partyVitals !== false;
@@ -343,7 +351,7 @@ function partyPane() {
   const row = c => { const s = c.sheet, hp = s.hp || {}, mx = Math.max(1, +hp.max || 0), cur = +hp.cur || 0;
     return `<div class="cl-row cl-vital"><b class="grow">${esc(s.name || "Unnamed")} <small>${esc(api.className(s))} · Level ${esc(s.level || 0)} · ${esc(c.ownerName)}</small></b>
      <span title="HP">❤ ${cur} / ${+hp.max || 0}</span><span class="cl-bar"><i style="width:${Math.max(0, Math.min(100, cur / mx * 100))}%;background:${cur <= mx / 2 ? "#b3261e" : "#1d6f42"}"></i></span>
-     <span title="Stress">Stress ${+s.stress || 0}</span><span title="Hope">Hope ${+s.hope || 0}</span>
+     <span>Strain ${+s.e2?.strain || 0}</span>${condList(s) ? `<span>${esc(condList(s))}</span>` : ""}${debList(s) ? `<span>${esc(debList(s))}</span>` : ""}
      <button class="cl-btn sm o" data-cl="open" data-id="${esc(c.id)}">Open</button></div>`; };
   return `<div class="cl-card"><h3>Party at a glance</h3>
    ${isOracle() ? `<label class="cl-chk vis"><input type="checkbox" data-cl="vitals"${shown ? " checked" : ""}> Players can see this too</label>` : ""}
@@ -372,77 +380,41 @@ function accountPane() {
 function sessionWrapAll() {
   const R = (api.getRules() || {}).ref || {};
   const chars = Object.values(api.chars).filter(c => !c.disabled);
-  const es = (R.moves || []).flatMap(g => g.cards || []).find(c => c.name === "End the Session");
+  const es = (R.e2?.moves || []).find(c => c.name === "End the Session");
   const li = t => `<li>${esc(String(t).replace(/\*\*|\*/g, "").replace(/\[\[([^\]]*)\]\]/g, "$1"))}</li>`;
   const one = c => {
-    const s = c.sheet, k = (R.classes || []).find(x => x.id === s.cls) || {};
-    const paths = (s.paths || []).map(p => { const d = p.pid ? (s.custom?.paths || []).find(x => x.id === p.pid) : (R.paths || []).find(x => x.name === p.name); return d ? `${d.name}: ${d.question || ""}` : ""; }).filter(Boolean);
+    const s = c.sheet;
     const dr = (R.drives || []).find(x => x.name === s.drive);
     const flaws = (s.quirks || []).filter(q => q.name).map(q => q.name);
     return `<details class="cl-card"><summary><b>${esc(s.name || "Unnamed")}</b> <small>${esc(api.className(s))} · ${esc(c.ownerName)}</small></summary>`
-      + `<div><b>Growth</b><ul>${(k.growth?.triggers || []).map(li).join("") || "<li>—</li>"}</ul></div>`
-      + `<div><b>Paths</b><ul>${paths.map(li).join("") || "<li>—</li>"}</ul></div>`
       + `<div><b>Drive</b><ul>${dr ? li(`${dr.name}: Pursue: ${dr.pursue} Fulfill: ${dr.fulfill}${s.driveDetail ? " (" + s.driveDetail + ")" : ""}`) : "<li>—</li>"}</ul></div>`
+      + `<div><b>Struggle</b><ul>${s.sc?.type ? li(s.sc.type) : "<li>—</li>"}</ul></div>`
       + `<div><b>Flaws</b><ul>${flaws.map(li).join("") || "<li>—</li>"}</ul></div>`
       + (s.sessionNotes ? `<div><b>Their session notes</b><div>${esc(s.sessionNotes)}</div></div>` : "")
       + `</details>`;
   };
   // The Group questions: only the Oracle marks these, once, for every sheet.
-  const qs = es ? String(es.body).split("\n").filter(l => /^✦/.test(l.trim())).map(l => l.replace(/^✦\s*/, "").replace(/\*\*|\*/g, "").replace(/\[\[([^\]]*)\]\]/g, "$1").replace(/^(?:Each )?#?Players?:\s*/i, "")) : [];
+  const clean = x => x.replace(/\*\*|\*/g, "").replace(/\[\[([^\]]*)\]\]/g, "$1");
+  const qs = es ? String(es.md).split("**Your group.**")[1]?.split("**Each of you")[0].split("\n").filter(l => /^- /.test(l)).map(l => clean(l.slice(2))) || [] : [];
   const ck = (g, q) => `<label class="cl-row" style="align-items:flex-start;flex-wrap:nowrap"><input type="checkbox" data-eosq="${g}" style="width:auto;margin-top:3px"> <span>${esc(q.charAt(0).toUpperCase() + q.slice(1))}</span></label>`;
-  const shared = qs.length >= 5 ? `<div class="cl-card"><h3>Mark Group Progress</h3><small>Ask the table, then tick each Yes. Players can't mark these on their own sheets.</small>`
-    + `<b>Each Yes ticks 1 Progress on every Group</b>${qs.slice(3, 5).map(q => ck("grp", q)).join("")}`
+  const shared = qs.length ? `<div class="cl-card"><h3>Mark Group Progress</h3><small>Ask the table, then tick each Yes. Players can't mark these on their own sheets.</small>`
+    + `<b>Each Yes ticks 1 Progress on every Group</b>${qs.map(q => ck("grp", q)).join("")}`
     + `<div class="cl-row"><button class="cl-btn" data-cl="eosall">Mark for every sheet</button></div></div>` : "";
   return `<div class="cl-card"><h3>End the Session, for everyone</h3>` + shared
-    + (es ? `<details><summary><b>The group and personal questions</b></summary><div style="white-space:pre-wrap">${esc(es.body.replace(/\*\*|\*/g, "").replace(/\[\[([^\]]*)\]\]/g, "$1"))}</div></details>` : "")
+    + (es ? `<details><summary><b>The group and personal questions</b></summary><div style="white-space:pre-wrap">${esc(clean(es.md))}</div></details>` : "")
     + (chars.map(one).join("") || "<i>No sheets yet.</i>")
     + `<div class="cl-card"><h3>Your notes for this session</h3><small>Only you see these. They stay in this browser.</small><textarea data-cl="sessnote" rows="5" style="width:100%;box-sizing:border-box;margin-top:6px" placeholder="What happened, what to bring back next time, who owes whom…">${esc(localStorage.getItem("bh-oracle-sessnote") || "")}</textarea></div>`
-    + `<small>The Fear rules are under Rules → Hope &amp; Fear.</small></div>`;
+    + `</div>`;
 }
 /** The Oracle's private notebook and Fear, kept in their own row that only they can read. */
 MOD.gmLoad = async () => { if (!me) throw new Error("not signed in"); const { data, error } = await sb.from("gm_private").select("body").eq("owner", me.id).maybeSingle(); if (error) throw error; return data?.body || null; };
 MOD.gmSave = async body => { if (!me) return; const { error } = await sb.from("gm_private").upsert({ owner: me.id, body, updated_at: new Date().toISOString() }); if (error) throw error; };
 /** Every #Player's vitals, for the Oracle tab. */
-MOD.partyTable = () => {
-  if (!isOracle()) return "";
-  const chars = Object.values(api.chars).filter(c => !c.disabled);
-  const BURD = ((api.getRules() || {}).ref?.burdens || []).map(b => b.name);
-  const row = c => { const s = c.sheet, hp = s.hp || {}, mx = Math.max(1, +hp.max || 0), cur = +hp.cur || 0;
-    const burd = BURD.filter(n => s.burden?.[n]).concat((s.scars || []).length ? [`Scarred ×${s.scars.length}`] : []), conds = Object.entries(s.conds || {}).filter(([, v]) => +v > 0).map(([k, v]) => k + (+v > 1 ? " (locked)" : ""));
-    return `<tr><td><b>${esc(s.name || "Unnamed")}</b><br><small>${esc(api.className(s))} · ${esc(c.ownerName || "")}</small></td>
-      <td>❤ ${cur}/${+hp.max || 0}<span class="cl-bar"><i style="width:${Math.max(0, Math.min(100, cur / mx * 100))}%;background:${cur <= mx / 2 ? "#b3261e" : "#1d6f42"}"></i></span></td>
-      <td>${+s.stress || 0}</td><td>${+s.hope || 0}</td>
-      <td>${+s.inControl ? '<span style="color:#1d6f42">In Control</span>' : '<span style="color:#b3261e">Back Foot</span>'}</td>
-      <td><small>${esc([...burd, ...conds].join(", ")) || "—"}</small></td></tr>`; };
-  return `<table class="cl-tbl"><thead><tr><th>#Player</th><th>HP</th><th>Stress</th><th>Hope</th><th>Initiative</th><th>Burdens & Conditions</th></tr></thead><tbody>${chars.map(row).join("") || '<tr><td colspan="6"><i>No sheets yet.</i></td></tr>'}</tbody></table>`;
-};
+MOD.partyTable = () => isOracle() ? vitalsTable(Object.values(api.chars).filter(c => !c.disabled)) : "";
 
-/** Oracle screen: Fear, every #Player's vitals and Initiative, and the quick references the Oracle reaches for mid-fight. */
+/** Table > Oracle tools: every #Player at a glance; the fight, Clocks and notes live on the Oracle tab. */
 function oracleScreen() {
-  const R = (api.getRules() || {}).ref || {};
-  const plain = t => esc(String(t || "").replace(/\*\*|\*/g, "").replace(/\[\[([^\]]*)\]\]/g, "$1"));
-  let fear = 0; try { fear = +localStorage.getItem("bh-oracle-fear") || 0; } catch (e) {}
-  const fearPips = Array.from({ length: 12 }, (_, i) => `<button class="cl-fear${i < fear ? " on" : ""}" data-cl="fear" data-n="${i + 1 === fear ? i : i + 1}" title="Set Fear to ${i + 1}">◆</button>`).join("");
-  const chars = Object.values(api.chars).filter(c => !c.disabled);
-  const BURD = ["Encumbered", "Unprepared", "Lost", "Rattled", "Helpless", "Pinned", "Restrained", "Prone", "Hidden", "Scarred", "Hounded", "Beholden"];
-  const row = c => { const s = c.sheet, hp = s.hp || {}, mx = Math.max(1, +hp.max || 0), cur = +hp.cur || 0;
-    const burd = BURD.filter(n => s.burden?.[n]), conds = Object.entries(s.conds || {}).filter(([, v]) => +v > 0).map(([k, v]) => k + (+v > 1 ? " (locked)" : ""));
-    return `<tr><td><b>${esc(s.name || "Unnamed")}</b><br><small>${esc(api.className(s))}</small></td>
-      <td>❤ ${cur}/${+hp.max || 0}<span class="cl-bar"><i style="width:${Math.max(0, Math.min(100, cur / mx * 100))}%;background:${cur <= mx / 2 ? "#b3261e" : "#1d6f42"}"></i></span></td>
-      <td>${+s.stress || 0}</td><td>${+s.hope || 0}</td>
-      <td>${+s.inControl ? '<span style="color:#1d6f42">In Control</span>' : '<span style="color:#b3261e">Back Foot</span>'}</td>
-      <td><small>${esc([...burd, ...conds].join(", ")) || "—"}</small></td></tr>`; };
-  const pg = t => (R.pages || []).find(p => p.title === t)?.text || "";
-  const tbl = text => { const rows = String(text).split("\n").filter(l => /^\|.*\|\s*$/.test(l.trim())); if (!rows.length) return ""; const cells = l => l.trim().replace(/^\||\|$/g, "").split("|").map(x => plain(x.trim()));
-    return `<table class="cl-tbl"><thead><tr>${cells(rows[0]).map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${cells(r).map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`; };
-  const fearText = (pg("Hope & Fear").split("## Spending Fear")[1] || "").split("\n## ")[0];
-  const fearList = fearText.split("\n").filter(l => l.startsWith("✦")).map(l => `<li>${plain(l.slice(1).trim())}</li>`).join("");
-  return `<div class="cl-card cl-oscreen"><h3>Oracle screen</h3>
-    <div class="cl-row"><b>Fear</b> <span class="cl-fears">${fearPips}</span> <b>${fear}</b> <button class="cl-btn sm o" data-cl="fear" data-n="0">Reset</button></div>
-    <table class="cl-tbl"><thead><tr><th>#Player</th><th>HP</th><th>Stress</th><th>Hope</th><th>Initiative</th><th>Burdens & Conditions</th></tr></thead><tbody>${chars.map(row).join("") || '<tr><td colspan="6"><i>No sheets yet.</i></td></tr>'}</tbody></table>
-    <details><summary><b>Menace and Rank</b></summary>${tbl(pg("Menace").split("### Menace and Rank")[1] || pg("Menace"))}</details>
-    <details><summary><b>Spending Fear</b></summary><ul>${fearList}</ul></details>
-  </div>`;
+  return `<div class="cl-card cl-oscreen"><h3>The party</h3>${MOD.partyTable()}<div class="cl-tip">Rounds, Clocks, fights and your private notes are on the Oracle tab.</div></div>`;
 }
 function oraclePane() {
   const now = Date.now(), on = id => presence.some(p => p.user_id === id && now - Date.parse(p.last_seen) < 150000);
@@ -470,7 +442,7 @@ function oraclePane() {
 }
 MOD.drawTable = function () {
   const tabs = [["sheets", "Sheets"], ["notes", "Notes" + (unreadNotes() ? ` (${unreadNotes()})` : "")], ["account", "Account"]];
-  if (isOracle()) tabs.push(["oracle", "🔮 Oracle tools"]);
+  if (isOracle()) tabs.push(["oracle", "Oracle tools"]);
   if (!tabs.some(t => t[0] === sub)) sub = "sheets";
   const body = sub === "sheets" ? sheetsPane() : sub === "notes" ? notesPane() : sub === "account" ? accountPane() : oraclePane();
   return `<section class="section"><div class="section-head"><h2 style="padding-left:6px">Table</h2></div><div class="section-body cl-wrap">
@@ -505,7 +477,6 @@ document.addEventListener("click", async e => {
   try {
     switch (k) {
       case "sub": sub = b.dataset.k; redraw(); break;
-      case "fear": { try { localStorage.setItem("bh-oracle-fear", String(Math.max(0, Math.min(12, +b.dataset.n || 0)))); } catch (err) {} redraw(); break; }
       case "help": popup("Help & tips", HELP); break;
       case "out": await sb.auth.signOut(); location.reload(); break;
       case "back": { const mine = mineChars()[0]; if (mine) { api.cur = mine.id; api.fillCharacterList(); api.render(); } break; }
@@ -534,9 +505,10 @@ document.addEventListener("click", async e => {
           const s = c.sheet;
           if (gp) {
             s.grp = s.grp || {};
-            s.grp.prog = Math.min(3, (+s.grp.prog || 0) + gp);
+            s.grp.prog = (+s.grp.prog || 0) + gp;
+            if (s.grp.prog >= 3) { s.grp.prog -= 3; s.grp.level = (+s.grp.level || 1) + 1; }
             const gid = s.grp.link;
-            if (gid && !doneGroups.has(gid)) { doneGroups.add(gid); const sh = MOD.groupSheet(gid); if (sh) { const next = { ...sh, prog: Math.min(3, (+sh.prog || 0) + gp) }; MOD.setGroupSheetLocal(gid, next); try { await MOD.saveGroupSheet(gid, next); } catch (err) { failed.push(`the shared Group sheet (${err?.message || "save failed"})`); } } }
+            if (gid && !doneGroups.has(gid)) { doneGroups.add(gid); const sh = MOD.groupSheet(gid); if (sh) { const next = { ...sh, prog: (+sh.prog || 0) + gp }; if (next.prog >= 3) { next.prog -= 3; next.level = (+next.level || 1) + 1; } MOD.setGroupSheetLocal(gid, next); try { await MOD.saveGroupSheet(gid, next); } catch (err) { failed.push(`the shared Group sheet (${err?.message || "save failed"})`); } } }
           }
           try { await MOD.save(c); } catch (err) { failed.push(`${c.sheet?.name || "a sheet"} (${err?.message || "save failed"})`); }
         }
