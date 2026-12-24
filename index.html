@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798107061980">
+<meta name="bh-build" content="1798107151291">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3080,7 +3080,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798107061980"></script>
+<script src="rules.js?v=1798107151291"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4211,7 +4211,7 @@ return { photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dressUp, COV
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798107061980"></script>
+<script src="cloud.js?v=1798107151291"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6556,6 +6556,9 @@ function drawStartingMoveSection() {
   const skillMax = Math.min(skillRows.length, (ver === "Improviser" ? 2 : 3) + 2 * [3, 5, 7, 9].filter(L => L <= lv).length + (has("New Tricks") ? 2 : 0));
   const skillN = skillRows.filter(i => String(state.fields?.[i] ?? "").trim()).length;
   body += e2VersionHtml();
+  // The Artist's version and Level change who listens and how many options you choose, so say what applies now.
+  if (s.cls === "artist") { const L = +s.level || 1, ver = e2Version(), n = 2 + (L >= 5) + (L >= 9) + (ver === "Confidant") + !!has("Virtuoso");
+    body += `<div class="hint keep art-now"><b>Right now:</b> choose <b>${n}</b> options on a Success. Your audience is ${ver === "Confidant" ? "1 person in Touch, and you" : has("Standing Ovation") ? "everyone within Field" : "everyone within Room"}.</div>`; }
   /** A Way's option: a list in groups, your own, and every option with its text to read before choosing. */
   const way = (path, opts, name) => {
     const cur = getField(path) || "", o = opts.find(x => x.name === cur), groups = [...new Set(opts.map(x => x.g || ""))], txt = x => formatRules(x.text).replace(/^<p>|<\/p>$/g, "");
@@ -9363,7 +9366,7 @@ function e2MeaningHtml(r, move) {
     if (thr) out.push(r.success ? "<b>With Threat:</b> it costs you. Choose 1 cost from the Move." : "<b>With Threat:</b> it gets worse.");
     if (n.triumph) out.push(`<b>Triumph:</b> choose from the Move's Triumph list${r.success ? "" : ". You still fail, so choose something that makes sense"}.`);
     if (n.despair) out.push(`<b>Despair:</b> the Move's Despair line happens too${r.success ? ". You still succeed" : ""}.`);
-  } else if (n.triumph && !r.success) out.push("You still fail, so choose something from the Triumph list that makes sense.");
+  } else if (n.triumph && !r.success && /^@triumph [^\n]*:\s*$/m.test(m.md)) out.push("You still fail, so choose something from the Triumph list that makes sense.");
   if (r.success && adv >= 2) out.push("<b>2 or more Advantage:</b> instead of the extra, you can clear 1 Condition or take another Maneuver.");
   if (r.success && thr >= 3) out.push("<b>3 or more Threat:</b> the Oracle chooses a second cost.");
   if (!r.success && thr >= 3) out.push("<b>3 or more Threat:</b> the Oracle's Move is a hard one.");
