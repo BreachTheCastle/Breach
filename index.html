@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798128311806">
+<meta name="bh-build" content="1798136680903">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1922,30 +1922,51 @@ body.ro-sheet .creation-guide, body.ro-sheet [data-action="arrange"], body.ro-sh
 #dlBtn { background: rgba(0,0,0,.12); color: var(--gold-hi); font-weight: 700; }
 #dlBtn:hover { background: rgba(255,255,255,.16); }
 
-/* Table view */
-.tv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 4px 0 10px; }
+/* Play mode */
+@media (min-width: 701px) and (max-width: 1240px) { :is(#undoBtn, #redoBtn) .tl { display: none; } }   /* room for the Play button */
+body.playing :is(.tabs, #newChar, #looksBtn, #readBtn, .ver-tag) { display: none; }
+body.playing .topbar { padding-bottom: 7px; }
+.tv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; margin: 2px 0 10px; }
 .tv-name b { font: 700 22px Cinzel, var(--caps); color: var(--accent); }
-.tv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 10px; margin-bottom: 12px; }
-.tv-card { background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 10px; padding: 8px 10px; box-shadow: var(--shadow); }
-.tv-card.tv-wide { grid-column: 1 / -1; }
-.tv-h { font: 700 13px var(--caps); letter-spacing: .06em; color: var(--accent); margin-bottom: 6px; }
-.tv-hp { display: flex; align-items: center; gap: 10px; }
-.tv-hp-num { font: 700 18px var(--caps); } .tv-hp-num b { font-size: 30px; color: var(--c-hp); }
-.tv-bar { height: 8px; border-radius: 4px; background: var(--cell); overflow: hidden; margin: 6px 0; } .tv-bar i { display: block; height: 100%; background: var(--c-hp); transition: width .3s; }
-.tv-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-.tv-chip { border: 1px solid var(--rule); background: var(--cell); color: var(--ink); border-radius: 999px; padding: 3px 10px; font: inherit; font-size: 13.5px; cursor: pointer; }
-.tv-chip.on { background: var(--c-cond); border-color: var(--c-cond); color: #fff; font-weight: 700; }
-.tv-chip.on.bad { background: var(--bad); border-color: var(--bad); }
-.tv-line { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-.tv-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; }
-.tv-stat { position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--cell); cursor: pointer; font: inherit; color: var(--ink); text-align: left; }
+.tv-xp { gap: 6px; } .tv-session { gap: 6px; }
+.tv-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 10px; align-items: start; }
+.tv-side, .tv-mainc { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+@media (min-width: 901px) { .tv-side { position: sticky; top: calc(var(--tbh, 60px) + 8px); max-height: calc(100vh - var(--tbh, 60px) - 16px); overflow-y: auto; scrollbar-width: thin; } }
+.tv-card { background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 10px; padding: 8px 12px 10px; }
+.tv-card.wounded { border-color: #a8322a; }
+.tv-h { font: 700 14px var(--caps); letter-spacing: .06em; color: var(--accent); margin: 0 0 6px; }
+.tv-hp { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-bottom: 8px; }
+.tv-hp input { width: 62px; }
+.tv-hp-num { font: 700 17px var(--caps); } .tv-hp-num b { font-size: 34px; line-height: 1; color: var(--c-hp); }
+.tv-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.tv-chip { border: 1px solid var(--rule); background: var(--cell); color: var(--ink); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.tv-chip:hover { border-color: var(--accent); }
+.tv-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 700; }
+.tv-chip.bad[aria-pressed="true"] { background: #a8322a; border-color: #a8322a; color: #fff; }
+.tv-line, .tv-add { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.tv-add > .label { width: 74px; }  .tv-add > .tv-chips { flex: 1; min-width: 0; }
+.tv-cond { margin-top: 6px; padding-left: 8px; border-left: 3px solid var(--accent); font-size: 14.5px; }
+.tv-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; }
+.tv-stat { position: relative; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--cell); cursor: pointer; font: inherit; color: var(--ink); text-align: left; }
 .tv-stat:hover { border-color: var(--accent); background: var(--tint); }
-.tv-stat-n { font: 700 20px var(--caps); } .tv-pool { margin-left: auto; }
-.tv-key { position: absolute; top: -7px; right: 6px; font: 700 10px var(--caps); background: var(--accent); color: var(--on-class); border-radius: 6px; padding: 1px 5px; }
-.tv-words { display: flex; flex-wrap: wrap; gap: 5px; }
-.tv-word { border-radius: 6px; padding: 2px 8px; background: var(--tint2); font-size: 14px; } .tv-word.anc { font-style: italic; } .tv-word.train { background: var(--write); }
-.tv-feat { margin-bottom: 5px; } .tv-kind { font: 700 10px var(--caps); letter-spacing: .06em; color: var(--muted); }
-.tv-moves > .section { margin-bottom: 10px; }
+.tv-stat-n { font: 700 20px var(--caps); } .tv-pool { margin-left: auto; min-width: 0; text-align: right; }
+.tv-key { position: absolute; top: -7px; right: 6px; font: 700 10px var(--caps); background: var(--accent); color: var(--paper); border-radius: 6px; padding: 1px 5px; }
+.tv-pick { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-bottom: 6px; } .tv-pick .fchips { margin: 0; } .tv-pick input { flex: 1 1 170px; min-width: 0; }
+.tv-list { columns: 2 300px; column-gap: 20px; } .tv-list > .ah-row { break-inside: avoid; margin: 0 0 3px; } .tv-list > .ah-row[open] { column-span: all; }
+.tv-list .ah-row > summary { min-height: 40px; } .tv-list .ah-side { display: inline-flex; align-items: center; gap: 8px; } .tv-list summary > label { flex: 1 1 100%; padding-left: 16px; }
+.tv-core { width: 100%; }
+.play-dock { display: none; }
+@media (max-width: 900px) { .tv-grid { grid-template-columns: minmax(0, 1fr); } .tv-side, .tv-mainc { display: contents; } .tv-late { order: 1; } }
+@media (max-width: 700px) {
+  .tv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tv-session .btn { padding: 6px 9px; }
+  .play-dock:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px)); background: var(--class); color: var(--on-class); box-shadow: 0 -2px 10px rgba(0,0,0,.25); }
+  [data-look] .play-dock { background: var(--lk-top); }
+  .pd-hp { display: flex; align-items: center; gap: 7px; font: 700 14px var(--caps); } .pd-hp > span b { font-size: 23px; } .play-dock small { font: 700 11px var(--caps); opacity: .85; margin-left: 3px; }
+  .pd-hp button, .pd-roll { min-width: 42px; height: 42px; border: 1px solid currentColor; border-radius: 9px; background: rgba(255,255,255,.12); color: inherit; font: 700 19px var(--caps); cursor: pointer; } .pd-hp button:disabled { opacity: .4; }
+  .pd-roll { padding: 0 12px; font-size: 15px; }
+  .pd-st { display: grid; gap: 2px; justify-items: center; } .pd-st > span { display: flex; gap: 4px; } .pd-st .st-box { --st: #e08a3a; width: 27px; height: 25px; background: none; } .pd-st .st-box[aria-pressed="true"] { background: var(--st); }
+}
 
 /* ---------- Minimal top bar: one short row of icons, tabs wrap instead of scrolling sideways,
    and "Jump to" lives in the empty space left of the sheet. ---------- */
@@ -2283,7 +2304,7 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
   @page { margin: 12mm; }
   :root { --paper: #fff !important; }
   body { background: #fff !important; }
-  .topbar, .tabs, .glance, .session-bar, #roller, .creation-guide, .popover, .add-btn, .add-notes, .section-toggle::before, .drag-handle, .resize-grip, [data-action="layout-toggle"], .hp-tools, select#pinMoveSel, select#scarAdd, select#addPath, .toolbar, .row:has(> [data-action="play-toggle"]), .notice, #status { display: none !important; }
+  .topbar, .play-dock, .tabs, .glance, .session-bar, #roller, .creation-guide, .popover, .add-btn, .add-notes, .section-toggle::before, .drag-handle, .resize-grip, [data-action="layout-toggle"], .hp-tools, select#pinMoveSel, select#scarAdd, select#addPath, .toolbar, .row:has(> [data-action="play-toggle"]), .notice, #status { display: none !important; }
   #main { zoom: 1 !important; padding: 0 !important; }
   .board > [data-section], .banner { break-inside: avoid; box-shadow: none !important; }
   .section, .banner { border: 1px solid #999 !important; }
@@ -3065,6 +3086,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8V11c0 4.8-3.2 8.2-7.5 10-4.3-1.8-7.5-5.2-7.5-10V5.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.5v11M7.5 10.5h9" stroke="currentColor" stroke-width="1.3" opacity=".7"/></symbol>
 <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15" stroke="currentColor" stroke-width="1.4"/></symbol>
 <symbol id="i-look" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.7 0 2.200-1.2 1.5-2.400c-.8-1.5.2-3.1 2-3.1H18a3 3 0 0 0 3-3C21 7 17 3 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7.5" cy="12" r="1.5" fill="currentColor"/><circle cx="9.5" cy="7.5" r="1.5" fill="currentColor"/><circle cx="14.5" cy="7.5" r="1.5" fill="currentColor"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
 <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="6" r="1.7" fill="currentColor"/><circle cx="15" cy="6" r="1.7" fill="currentColor"/><circle cx="9" cy="12" r="1.7" fill="currentColor"/><circle cx="15" cy="12" r="1.7" fill="currentColor"/><circle cx="9" cy="18" r="1.7" fill="currentColor"/><circle cx="15" cy="18" r="1.7" fill="currentColor"/></symbol>
 </defs></svg>
 <header class="topbar">
@@ -3073,7 +3095,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
     <div class="top-controls">
       <span class="top-group top-who"><select class="top-select" id="charSel" aria-label="Character"></select><button class="top-btn" id="newChar" title="Make a new character">＋<span class="tl"> New</span></button></span>
       <span class="top-group" role="group" aria-label="Undo and redo"><button class="top-btn ico" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶<span class="tl"> Undo</span></button><button class="top-btn ico" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷<span class="tl"> Redo</span></button></span>
-      <span class="top-group" role="group" aria-label="Tools"><button class="top-btn" id="rollBtn" title="Dice roller: narrative dice pools, and any other dice"><svg class="ico" aria-hidden="true"><use href="#i-die"/></svg><span class="tl"> Roll</span></button><button class="top-btn" id="looksBtn" title="Looks and effects: change the style of the whole site, page changes, click effects, backgrounds, sound and music"><svg class="ico" aria-hidden="true"><use href="#i-look"/></svg><span class="tl"> Looks</span></button><button class="top-btn" id="searchBtn" title="Search everything (Ctrl+K)"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="tl"> Search</span></button><button class="top-btn" id="readBtn" title="Hide empty boxes, buttons, hints and unchosen options, so you only read what's written"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span class="tl"> Reading</span></button><button class="top-btn ico" id="musicBtn" title="Music on or off" aria-label="Music" aria-pressed="false">♪<span class="tl"> Music</span></button></span>
+      <span class="top-group" role="group" aria-label="Tools"><button class="top-btn" id="playBtn" aria-pressed="false" title="Play mode: one screen with your HP, Strain, dice and Moves"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="tl"> Play</span></button><button class="top-btn" id="rollBtn" title="Dice roller: narrative dice pools, and any other dice"><svg class="ico" aria-hidden="true"><use href="#i-die"/></svg><span class="tl"> Roll</span></button><button class="top-btn" id="looksBtn" title="Looks and effects: change the style of the whole site, page changes, click effects, backgrounds, sound and music"><svg class="ico" aria-hidden="true"><use href="#i-look"/></svg><span class="tl"> Looks</span></button><button class="top-btn" id="searchBtn" title="Search everything (Ctrl+K)"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="tl"> Search</span></button><button class="top-btn" id="readBtn" title="Hide empty boxes, buttons, hints and unchosen options, so you only read what's written"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span class="tl"> Reading</span></button><button class="top-btn ico" id="musicBtn" title="Music on or off" aria-label="Music" aria-pressed="false">♪<span class="tl"> Music</span></button></span>
     </div>
     <div class="save-status" id="status" role="status">Loading…</div>
     <div class="top-controls top-end">
@@ -3113,11 +3135,12 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
     <button role="tab" data-tab="rules" aria-selected="false">Rules</button>
   </nav>
 </header>
+<div id="playDock" class="play-dock" role="group" aria-label="HP, Strain and dice" hidden></div>
 <nav class="jump-row jump-rail" id="jumpRow" aria-label="Jump to a part of the sheet" hidden></nav>
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798128311806"></script>
+<script src="rules.js?v=1798136680903"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4252,7 +4275,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798128311806"></script>
+<script src="cloud.js?v=1798136680903"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -4502,6 +4525,8 @@ let arranging = false;                    // Shows extra layout presets, Hide & 
 let prefs = store.get("bh-ui", { closed: {} });
 // Another tab changed how the page looks: read it again, so this tab never writes an old copy over it.
 addEventListener("storage", e => { if (e.key !== "bh-ui") return; prefs = store.get("bh-ui", { closed: {} }); applyUi(); render(); });
+if (prefs.tableView) prefs.play = true;    // Table view and Play mode are one thing
+delete prefs.tableView;
 window.bhMovesFull = !!prefs.movesFull;
 prefs.closed = prefs.closed || {};
 
@@ -5436,6 +5461,11 @@ const TAL_PICKS = {
 const staysOn = text => { const t = stripMarks(text || ""); return /\bmark \d+ Strain\b/i.test(t) && /\buntil (the (current )?Scene ends|you)\b/i.test(t); };
 const activeTick = (path, name) => `<label class="row used-row" style="gap:4px">${tickBox(path, 0, name + " active")}${withTip("<b>Active</b>", "Tick it while this is in effect. New Scene, Make Camp and End the Session clear it.")}</label>`;
 /** The choice and the Active box under the Talent in slot i. */
+/** The Used boxes of a Talent: once per something, or a few that come back at Make Camp. */
+function talTicks(i, t) {
+  return (() => { const om = /once (?:per|a|between) (session|scene|fight|camp|day|settlement|enjoy downtime)/i.exec(t.rules || ""); return om ? `<label class="row used-row" style="gap:4px">${tickBox(`talentUsed.${i}`, 0, "Used")}${withTip("<b>Used this " + om[1].toLowerCase() + "</b>", "Once per " + om[1].toLowerCase() + ". Tick it when used. " + ["New Scene, Make Camp and End the Session clear it.", "Make Camp and End the Session clear it.", "End the Session clears it."][usedScope(t.rules)])}</label>` : ""; })()
+    + (() => { const mm = /You have (\d+) ([A-Z]\w+)\.[^]*?come back when you \*?Make Camp/.exec(t.rules || ""); return mm ? `<div class="row used-row" style="gap:4px">${Array.from({ length: Math.min(+mm[1], 9) }, (_, k) => tickBox(`talentMarks.${i}.${k}`, 0, mm[2] + " " + (k + 1))).join("")}${withTip("<b>" + escapeHtml(mm[2]) + "</b>", "Tick one each time you use one. Make Camp clears them.")}</div>` : ""; })();
+}
 function talExtras(i, t) {
   const pick = TAL_PICKS[t.name];
   return (pick ? `<label class="row"><span class="label">${pick[0]}</span>${dropdown(`talentPick.${i}`, pick[1], "Choose 1", `data-redraw="1" aria-label="${pick[0]}"`)}</label>` : "")
@@ -6095,6 +6125,36 @@ function markStress(n = 1) {
 
 /* ---------- Pinned Moves: any Move, kept on the Sheet ---------- */
 const pinMoveOpen = {};
+/** One line that opens: the way Moves, cards and items show in At Hand and Play mode. */
+const ahRow = (key, color, name, side, body, { cls = "", under = "" } = {}) => `<details class="ah-row ${cls}" style="--cc:${escapeHtml(color)};--dc:${escapeHtml(color)}"${pinMoveOpen[key] ? " open" : ""} data-move="${escapeHtml(key)}"><summary><b class="rc-name">${name}</b><span class="ah-side">${side}</span>${under}</summary><div class="ah-body">${body}</div></details>`;
+/** What you have at hand: pinned Moves, loadout cards and pinned items, each as a line. Play mode adds Roll buttons and shows worn armor beside HP. */
+function atHandRows({ roll = () => "", skip = null } = {}) {
+  const s = sheet();
+  const moves = (s.pinMoves || []).map(findMove).filter(Boolean);
+  const moveRows = moves.map(m => ahRow(m.key, m.hue, escapeHtml(m.name), escapeHtml(m.cat.split(" · ")[0]) + roll(m.name),
+    `<div class="rules e2-rules">${m.html || formatRules(m.body)}</div><button class="btn small outline" data-action="move-pin" data-n="${escapeHtml(m.key)}" aria-label="Unpin ${escapeHtml(m.name)}">Unpin</button>`, { cls: "pm-card" })).join("");
+  const cards = [];
+  for (const n of s.domains.filter(Boolean)) domainByName[n]?.cards.forEach(c => { if (s.cards[n + "|" + c.name] === "L") cards.push({ n, d: domainByName[n], c }); });
+  const cardRows = cards.map(({ n, d, c }) => ahRow(`card:${n}|${c.name}`, d.color || "#666", escapeHtml(c.name), `${escapeHtml(n)} ${escapeHtml(c.lv)}${roll(c.name)}`,
+    `<div class="row ah-chips"><span class="chip">${escapeHtml(c.type)}</span><span class="chip">Recall ${escapeHtml(c.recall)}</span>${costChips(c.text)}</div><div class="rules">${formatRules(c.text)}</div>${cardTracker(c, n + "|" + c.name)}${usedTick(c, n + "|" + c.name)}`)).join("");
+
+  const items = s.inv.map((p, idx) => ({ p, idx })).filter(({ p }) => isPinned(p) && p !== skip);
+  const itemRows = items.map(({ p, idx }) => {
+    const info = itemInfo(p), name = p.custom?.name || info.name, max = p.usesMax ?? info.uses, capped = max != null && max !== "";
+    const meter = (lab, ctl) => `<span class="ah-meter"><span class="label">${escapeHtml(lab)}</span>${ctl}</span>`;
+    const meters = [
+      p.coin != null ? meter("Coin", stepper(`inv.${idx}.coin`, 0, info.name === "Coin Purse" ? 250 : 25, v => v + "¢", "Coin")) : "",
+      p.uses != null ? meter(p.usesName || "Uses", stepper(`inv.${idx}.uses`, 0, 99, v => v + (capped ? " / " + max : ""), "Uses")) : "",
+      ...(p.counters || []).map((c, j) => meter(c.label || "Uses", stepper(`inv.${idx}.counters.${j}.n`, 0, +c.max > 0 ? +c.max : 99, v => v + (+c.max > 0 ? " / " + c.max : ""), c.label || "Uses"))),
+    ].join("");
+    const tags = (info.tags || []).map(tagChip).join(" ");
+    return ahRow("item:" + p.uid, "var(--accent)", escapeHtml(name) + (p.cname ? ` <span class="hint">(${escapeHtml(p.cname)})</span>` : ""), (hasTag(info, "Attune") && !p.attuned ? "Not Attuned" : p.attuned ? "Attuned" : "") || (equippedArmor()?.uid === p.uid ? "Worn" : p.area === "hands" ? "In hand" : ""),
+      `${tags ? `<div class="pin-tags">${tags}</div>` : ""}<div class="rules">${p.custom?.details != null && info.blankinfo ? formatRules(p.custom.details) : itemBoxes(itemDetailHtml(detailsWithoutTags(p)), p)}</div>
+      <div class="row">${p.uses != null && capped ? `<button class="btn small outline" data-action="pin-refill" data-uid="${escapeHtml(p.uid)}">Refill</button>` : ""}<button class="btn small outline" data-action="item-pin" data-uid="${escapeHtml(p.uid)}" aria-label="Unpin ${escapeHtml(name)}">Unpin</button></div>`,
+      { under: meters ? `<span class="ah-meters">${meters}</span>` : "" });
+  }).join("");
+  return { moves, moveRows, cards, cardRows, items, itemRows };
+}
 document.addEventListener("toggle", e => { const d = e.target; if (d.classList?.contains("ah-row")) pinMoveOpen[d.dataset.move] = d.open; }, true);
 // A pinned entry is a core Move name, "path:Path|Move", or "cls:classId|section|block".
 function findMove(key) {
@@ -6390,10 +6450,11 @@ function sectionBodyStyle(height) {
  * When `onBoard` is true (Sheet tab), adds direct drag-to-move and edge/corner
  * resize handles so boxes can be moved and resized effortlessly like Inventory.
  */
-let sectionsOffBoard = false; // true while drawing boxes that sit inside another sheet box
+let sectionsOffBoard = false; // true while drawing boxes that sit inside another sheet box; "body" gives just what is in them
 /** The player removed every divider: boxes then flow like the divided sheet, with no fixed columns. */
 const noDividers = s => !!s?.custom?.divSeeded && !(s.custom.dividers || []).length;
 function section(id, title, body, { extra = "", notes = true, cls = "", onBoard = true, style: extraStyle = "" } = {}) {
+  if (sectionsOffBoard === "body") return body;
   if (sectionsOffBoard) onBoard = false;
   const s = sheet();
   const layout = s?.custom.layout;
@@ -6511,7 +6572,7 @@ function fillConditions(board) {
  */
 function balanceE2Sides(board) {
   const s = sheet();
-  if (!s?.e2 || noDividers(s) || (s.custom.layout.order || []).length || prefs.play ||(s.custom.dividers || []).length || board.classList.contains("has-dividers") || board.dataset.balanced || !board.querySelector(':scope > [data-section="stats"]')) return false;
+  if (!s?.e2 || noDividers(s) || (s.custom.layout.order || []).length || (s.custom.dividers || []).length || board.classList.contains("has-dividers") || board.dataset.balanced || !board.querySelector(':scope > [data-section="stats"]')) return false;
   const bw = board.getBoundingClientRect();
   if (bw.width < 900) return false;
   const band = [...board.children].filter(el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.width < bw.width - 4; });
@@ -6556,7 +6617,6 @@ function keepQuestsUnderBurdens(board) {
 /** Grow the bottom box of each column so every column in a band ends level (no ragged gaps). */
 function stretchColumns(board, kids) {
   try { if (resizing) return; } catch (e) { /* not set up yet */ }
-  if (prefs.play) return;                                // Play mode: boxes keep their natural height
   const fixedH = (sheet()?.custom?.layout?.height) || {};
   const bw = board.getBoundingClientRect().width;
   const boxes = kids.map(el => ({ el, r: el.getBoundingClientRect() })).filter(b => b.r.height > 0);
@@ -9253,8 +9313,7 @@ const SHEET_SECTIONS = {
       return `<div class="tal-row${t ? "" : " empty"}"><div class="tal-side">${offTaken(groupedDropdown(`talents.${i}`, R.talents, "cat", "Pick a Talent"), taken)}`
         + (t ? `<div class="tal-meta">${t.cat ? `<span class="tal-cat">${escapeHtml(t.cat)}</span>` : ""}${pinBtn(`tal:${t.name}`, t.name)}</div>` : "") + `</div>`
         + (t ? `<div class="tal-text">${ruleText(`ref.talents.${ti}.rules`)}`
-          + (() => { const om = /once (?:per|a|between) (session|scene|fight|camp|day|settlement|enjoy downtime)/i.exec(t.rules || ""); return om ? `<label class="row used-row" style="gap:4px">${tickBox(`talentUsed.${i}`, 0, "Used")}${withTip("<b>Used this " + om[1].toLowerCase() + "</b>", "Once per " + om[1].toLowerCase() + ". Tick it when used. " + ["New Scene, Make Camp and End the Session clear it.", "Make Camp and End the Session clear it.", "End the Session clears it."][usedScope(t.rules)])}</label>` : ""; })()
-          + (() => { const mm = /You have (\d+) ([A-Z]\w+)\.[^]*?come back when you \*?Make Camp/.exec(t.rules || ""); return mm ? `<div class="row used-row" style="gap:4px">${Array.from({ length: Math.min(+mm[1], 9) }, (_, k) => tickBox(`talentMarks.${i}.${k}`, 0, mm[2] + " " + (k + 1))).join("")}${withTip("<b>" + escapeHtml(mm[2]) + "</b>", "Tick one each time you use one. Make Camp clears them.")}</div>` : ""; })()
+          + talTicks(i, t)
           + talExtras(i, t)
           + notesBox(`talentNotes.${i}`, "Add notes", { min: 50, placeholder: "What you chose, details, how you use it" }) + `</div>` : "")
         + (i > 1 ? `<button class="remove" data-action="tal-del" data-i="${i}" aria-label="Remove this Talent" title="Remove this Talent">×</button>` : "") + `</div>`;
@@ -9324,38 +9383,14 @@ const SHEET_SECTIONS = {
 
   /** Pinned Moves, loadout cards and pinned items: one line each, and a click opens the full text. */
   atHand() {
-    const s = sheet();
-    const row = (key, color, name, side, body, { cls = "", under = "" } = {}) => `<details class="ah-row ${cls}" style="--cc:${escapeHtml(color)};--dc:${escapeHtml(color)}"${pinMoveOpen[key] ? " open" : ""} data-move="${escapeHtml(key)}"><summary><b class="rc-name">${name}</b><span class="ah-side">${side}</span>${under}</summary><div class="ah-body">${body}</div></details>`;
+    const s = sheet(), { moves, moveRows, cards, cardRows, items, itemRows } = atHandRows();
     const col = (title, count, add, rows, empty) => `<div class="ah-col"><div class="ah-head"><span class="label">${title}</span><span class="ah-count">${count}</span>${add}</div>${rows || `<div class="hint">${empty}</div>`}</div>`;
 
-    const moves = (s.pinMoves || []).map(findMove).filter(Boolean);
-    const moveRows = moves.map(m => row(m.key, m.hue, escapeHtml(m.name), escapeHtml(m.cat.split(" · ")[0]),
-      `<div class="rules e2-rules">${m.html || formatRules(m.body)}</div><button class="btn small outline" data-action="move-pin" data-n="${escapeHtml(m.key)}" aria-label="Unpin ${escapeHtml(m.name)}">Unpin</button>`, { cls: "pm-card" })).join("");
     const free = m => !(s.pinMoves || []).includes(m.name), opts = list => list.filter(free).map(m => `<option>${escapeHtml(m.name)}</option>`).join("");
     const moveAdd = `<select class="write ah-add" id="pinMoveSel" aria-label="Pin a Move"><option value="">＋ Pin</option>${s.e2 && E2R().moves
       ? (E2R().groups || []).map(g => `<optgroup label="${escapeHtml(g.name)}">${opts(E2R().moves.filter(m => m.group === g.id))}</optgroup>`).join("")
       : (R.moves || []).map(g => `<optgroup label="${escapeHtml(g.name)}">${opts(g.cards)}</optgroup>`).join("")}</select>`;
 
-    const cards = [];
-    for (const n of s.domains.filter(Boolean)) domainByName[n]?.cards.forEach(c => { if (s.cards[n + "|" + c.name] === "L") cards.push({ n, d: domainByName[n], c }); });
-    const cardRows = cards.map(({ n, d, c }) => row(`card:${n}|${c.name}`, d.color || "#666", escapeHtml(c.name), `${escapeHtml(n)} ${escapeHtml(c.lv)}`,
-      `<div class="row ah-chips"><span class="chip">${escapeHtml(c.type)}</span><span class="chip">Recall ${escapeHtml(c.recall)}</span>${costChips(c.text)}</div><div class="rules">${formatRules(c.text)}</div>${cardTracker(c, n + "|" + c.name)}${usedTick(c, n + "|" + c.name)}`)).join("");
-
-    const items = s.inv.map((p, idx) => ({ p, idx })).filter(({ p }) => isPinned(p));
-    const itemRows = items.map(({ p, idx }) => {
-      const info = itemInfo(p), name = p.custom?.name || info.name, max = p.usesMax ?? info.uses, capped = max != null && max !== "";
-      const meter = (lab, ctl) => `<span class="ah-meter"><span class="label">${escapeHtml(lab)}</span>${ctl}</span>`;
-      const meters = [
-        p.coin != null ? meter("Coin", stepper(`inv.${idx}.coin`, 0, info.name === "Coin Purse" ? 250 : 25, v => v + "¢", "Coin")) : "",
-        p.uses != null ? meter(p.usesName || "Uses", stepper(`inv.${idx}.uses`, 0, 99, v => v + (capped ? " / " + max : ""), "Uses")) : "",
-        ...(p.counters || []).map((c, j) => meter(c.label || "Uses", stepper(`inv.${idx}.counters.${j}.n`, 0, +c.max > 0 ? +c.max : 99, v => v + (+c.max > 0 ? " / " + c.max : ""), c.label || "Uses"))),
-      ].join("");
-      const tags = (info.tags || []).map(tagChip).join(" ");
-      return row("item:" + p.uid, "var(--accent)", escapeHtml(name) + (p.cname ? ` <span class="hint">(${escapeHtml(p.cname)})</span>` : ""), (hasTag(info, "Attune") && !p.attuned ? "Not Attuned" : p.attuned ? "Attuned" : "") || (equippedArmor()?.uid === p.uid ? "Worn" : p.area === "hands" ? "In hand" : ""),
-        `${tags ? `<div class="pin-tags">${tags}</div>` : ""}<div class="rules">${p.custom?.details != null && info.blankinfo ? formatRules(p.custom.details) : itemBoxes(itemDetailHtml(detailsWithoutTags(p)), p)}</div>
-        <div class="row">${p.uses != null && capped ? `<button class="btn small outline" data-action="pin-refill" data-uid="${escapeHtml(p.uid)}">Refill</button>` : ""}<button class="btn small outline" data-action="item-pin" data-uid="${escapeHtml(p.uid)}" aria-label="Unpin ${escapeHtml(name)}">Unpin</button></div>`,
-        { under: meters ? `<span class="ah-meters">${meters}</span>` : "" });
-    }).join("");
     const loose = s.inv.filter(p => !isPinned(p));
     const itemAdd = loose.length ? `<select class="write ah-add" data-pin-add aria-label="Pin an item"><option value="">＋ Pin</option>${loose.map(p => `<option value="${escapeHtml(p.uid)}">${escapeHtml(p.custom?.name || itemInfo(p).name)}</option>`).join("")}</select>` : "";
 
@@ -9881,13 +9916,18 @@ function e2ArmorHtml() {
     ${(() => { const need = armorNeed(a), have = +e2().stats?.Brawn || 0, lay = isLayered(a) ? " (1 more for the layer)" : ""; return need ? (have < need ? `<div class="callout bad">Needs Brawn ${need}${lay}; yours is ${have}. You're <b>Encumbered</b> while you wear it.</div>` : `<div class="hint keep">Needs Brawn ${need}${lay}; yours is ${have}.</div>`) : `<div class="hint keep">Needs no Brawn.</div>`; })()}`;
 }
 
+/** The HP boxes, with a mark on each one that gives a Wound when you lose it. */
+function e2HpTrack() {
+  const m = e2HpMax(), cur = +sheet().hp.cur || 0, thr = e2Thr(m), cap = e2HealCap();
+  return `<div class="e2-hp-track" role="group" aria-label="HP track">${Array.from({ length: m }, (_, i) => {
+    const n = i + 1, x = thr.find(y => y.n === n);
+    return `<button class="e2-hp-box${n <= cur ? " on" : ""}${x ? " thr" : ""}${n > cap ? " capped" : ""}" data-action="e2-hp-set" data-n="${n}" aria-pressed="${n <= cur}" aria-label="HP ${n}${x ? ", Wound at " + x.name : ""}"><span>${n}</span>${x ? `<i>${x.mark}</i>` : ""}</button>`;
+  }).join("")}</div>`;
+}
+
 function e2WoundsSection() {
   const s = sheet(), e = e2(), m = e2HpMax(), cur = +s.hp.cur || 0, thr = e2Thr(m);
   const k = charClass(), cap = e2HealCap();
-  const track = Array.from({ length: m }, (_, i) => {
-    const n = i + 1, x = thr.find(y => y.n === n);
-    return `<button class="e2-hp-box${n <= cur ? " on" : ""}${x ? " thr" : ""}${n > cap ? " capped" : ""}" data-action="e2-hp-set" data-n="${n}" aria-pressed="${n <= cur}" aria-label="HP ${n}${x ? ", Wound at " + x.name : ""}"><span>${n}</span>${x ? `<i>${x.mark}</i>` : ""}</button>`;
-  }).join("");
   const debs = (E2R().debilities || []).map(d => {
     const x = e.deb[d.name] || {}, on = !!x.on;
     const die = !on ? "challenge" : x.care === "medicine" ? "setback" : x.care === "patched" ? "difficulty" : "challenge";
@@ -9897,7 +9937,7 @@ function e2WoundsSection() {
   }).join("");
   return section("wounds", label("secHp", "HP, Strain & Debilities"),
     e2WoundedHtml() + `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wounds:** each time you lose a marked box, take a Wound: ${thr.map(x => `${x.name} (${x.n})`).join(", ")}. At 0 HP, *Face Death*.`)}${extrasOn() || +e.hpAdj ? `<span class="e2-hp-adj">${withTip('<span class="label">Max HP change</span>', `**Max HP change.** Your class's Starting HP is ${+k?.hpBase || 8}. If something raises or lowers your max HP (a curse, a blessing, an old wound), change it here. Leveling up never does.`)} ${stepper("e2.hpAdj", -30, 30, v => (v > 0 ? "+" : "") + v, "Change max HP")}</span>` : ""}</div>
-    <div class="e2-hp-track" role="group" aria-label="HP track">${track}</div>
+    ${e2HpTrack()}
     ${e2StrainHtml()}
     <div class="row e2-extra"><div class="row e2-thp">${withTip('<span class="label">Temp HP</span>', "**Temp HP.** Extra HP that some rules give you. Hits take it first. If it stops the whole hit, you lose no HP and take no Wound. It doesn't stack: keep the higher. It's gone when you *Make Camp* unless the rule says otherwise.")}${stepper("e2.thp", 0, 99, null, "Temp HP")}</div>${e2BreathHtml()}${plusStep("strain", "Max Strain change", "**Max Strain change.** You have 3 Strain boxes. If something gives you more or fewer, change it here.")}</div>
     <div class="e2-hp-key hint keep"><b>Wound</b> when you lose box ${thr.map(x => `<span class="thr-key">${x.mark}</span> ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
@@ -10003,6 +10043,8 @@ function e2PickNote(x) {
   return `<div class="stack pick-note">${/\bChoose\b/.test(x.text) ? `<label class="row"><span class="label">Your choice</span>${pick}</label>` : ""}<div>${notesBox(`e2.pickNotes.${key}`, "Add notes", { min: 50, placeholder: "Details, uses, how it works for you" })}</div></div>`;
 }
 
+/** The Used box of a Feat, Feature or capstone that works once per something. */
+const e2UsedTick = x => /first time each fight/i.test(x.text) && /^(Hard to Kill|Unbroken)$/.test(x.name) ? `<label class="row hint">${tickBox(x.name === "Unbroken" ? "e2.unb" : "e2.htk", false, `${x.name} used this fight`)} used this fight</label>` : /\bonce (?:per|a) (?:scene|camp|session|fight)\b/i.test(stripMarks(x.text)) ? (() => { const w = SCOPE_WORD[usedScope(x.text)]; return `<label class="row hint">${tickBox(`e2.used.${dotless(x.name)}`, false, `${x.name} used this ${w}`)} used this ${w}</label>`; })() : "";
 function e2LevelsSection() {
   const s = sheet(), e = e2(), k = e2Class(s), lv = e2Lv();
   const head = `<div class="row"><b>Level ${lv}</b> ${stepper("level", 1, 30, null, "Level")}<span class="label">Experience</span>${pips("e2.xp", 5, "Experience")}${xpExtra(e.xp)}<span class="hint">${withTip("Failures", "**Experience from Failures.** Tick one when a Failure marks Experience: it marks the track too. Two a Session at most; End the Session clears them.")}</span>${pips("e2.failXp", 2, "Experience from Failures")}
@@ -10010,10 +10052,9 @@ function e2LevelsSection() {
     <div class="hint">Mark Experience from End the Session, and from Failures (2 a Session). Five boxes fill a Level. Each Level Up: choose 1 Advancement and take your Level's feature.</div>`;
   if (!k) return section("levels", "Levels", head + `<div class="callout">UNFINISHED: ${escapeHtml(charClass().name)}'s Feats and Class Features come with its rework. Until then its Starting Move and Class Options work as they are.</div>` + ownFeatsHtml() + e2TalentsHtml());
   const table = k.levels.map(t => !noClassArts() ? t : t.split(" · ").filter(x => !/Minor Art/.test(x)).join(" · ").replace("Avatar, Limitless or Master of Arts", "Avatar or Limitless") || "An Advancement").map((t, i) => `<div class="e2-lv${i + 1 <= lv ? " got" : ""}"><b>${i + 1}</b> ${escapeHtml(t)}</div>`).join("");
-  const usedTick = x => /first time each fight/i.test(x.text) && /^(Hard to Kill|Unbroken)$/.test(x.name) ? `<label class="row hint">${tickBox(x.name === "Unbroken" ? "e2.unb" : "e2.htk", false, `${x.name} used this fight`)} used this fight</label>` : /\bonce (?:per|a) (?:scene|camp|session|fight)\b/i.test(stripMarks(x.text)) ? (() => { const w = SCOPE_WORD[usedScope(x.text)]; return `<label class="row hint">${tickBox(`e2.used.${dotless(x.name)}`, false, `${x.name} used this ${w}`)} used this ${w}</label>`; })() : "";
   const needTxt = x => { const n = e2FeatNeeds(s.cls, x.name); return n && !Object.values(e.feats || {}).includes(n) && !e2Has(n) ? `<div class="hint bad">You need ${escapeHtml(n)} first: this Feat does nothing until you take it.</div>` : ""; };
   const needArts = x => noClassArts() && NEEDS_ARTS.includes(x.name) && !(x.name === "Deep Well" && pathArts());
-  const pick = (path, all, empty) => { const cur = getField(path), list = all.filter(f => f.name === cur || !needArts(f)); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint keep">${e2fmt(x.text)}</div>${needArts(x) ? `<div class="hint bad">An Untaught Conduit can't learn Arts from this. Choose another.</div>` : ""}${needTxt(x)}${usedTick(x)}${e2PickNote(x)}` : ""); };
+  const pick = (path, all, empty) => { const cur = getField(path), list = all.filter(f => f.name === cur || !needArts(f)); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint keep">${e2fmt(x.text)}</div>${needArts(x) ? `<div class="hint bad">An Untaught Conduit can't learn Arts from this. Choose another.</div>` : ""}${needTxt(x)}${e2UsedTick(x)}${e2PickNote(x)}` : ""); };
   const feats = k.featLevels.filter(L => L <= lv).map(L => `<div class="stack"><span class="label">Level ${L} Feat</span>${pick(`e2.feats.${L}`, k.feats.filter(f => f.name === e.feats[L] || !Object.values(e.feats).includes(f.name)), "Choose a Feat…")}</div>`).join("");
   const picks = (k.styleLevels || []).filter(L => L <= lv).length - (e2Version() === "Commander" ? 1 : 0) + plusOf("styles"), used = [...Object.values(e.styles || {}), ...ownList("styles")].reduce((n, x) => n + (x?.l ? 1 : 0) + (x?.m ? 1 : 0), 0);
   const artsN = (si) => { const x = charClass().extras?.[si]; return x ? x.blocks.filter((b, bi) => b.ctl === "check" && getField(`extra.${si}.${bi}`)).length + (s.xown?.[si] || []).filter(o => +o.have).length : 0; };
@@ -10223,7 +10264,7 @@ function drawDivider(id) {
 function drawJumpRow() {
   const row = $("#jumpRow"); if (!row) return;
   const s = sheet();
-  const show = !!s && tab === "sheet" && !prefs.play && !(prefs.tableView && s.e2);
+  const show = !!s && tab === "sheet" && !playing();
   row.hidden = !show;
   if (!show) { row.innerHTML = ""; return; }
   const list = sheetDividers();
@@ -10354,59 +10395,126 @@ function creationGuide() {
       <button class="btn small" data-action="guide-go" data-t="${t}" data-sec="${sec}">Go</button></div>`).join("")}</div></div>`;
 }
 
-/** Table view: one screen with what you look at while playing. HP, Conditions, Stats to roll,
-    your words, Feats and features, and your Moves. Everything else stays on the full sheet. */
-function drawTableView() {
-  const s = sheet(), e = e2(), k = e2Class(s), m = e2HpMax(), cur = +s.hp.cur || 0, lv = e2Lv();
-  const hp = `<div class="tv-hp"><button class="btn small outline" data-action="e2-hp-set" data-n="${Math.max(0, cur - 1) + (cur === 0 ? 1 : 0)}" ${cur <= 0 ? "disabled" : ""} aria-label="Lose 1 HP">−</button><span class="tv-hp-num"><b>${cur}</b>/${m}</span><button class="btn small outline" data-action="e2-hp-set" data-n="${Math.min(m, cur + 1)}" ${cur >= m ? "disabled" : ""} aria-label="Regain 1 HP">＋</button></div>`
-    + `<div class="tv-bar"><i style="width:${Math.max(0, Math.min(100, cur / Math.max(1, m) * 100))}%"></i></div>`;
-  const debs = (E2R().debilities || []).map(d => { const on = !!e.deb[d.name]?.on; return `<button class="tv-chip${on ? " on bad" : ""}" data-action="toggle" data-path="e2.deb.${escapeHtml(d.name)}.on" aria-pressed="${on}" title="${escapeHtml(d.stats.join(" and "))}: +1 Challenge die">${escapeHtml(d.name)}</button>`; }).join("");
-  const a = equippedArmor();
-  const armor = a ? `<div class="tv-line"><span class="label">Armor</span> ${escapeHtml(a.custom?.name || a.name)} · ${+a.uses || 0} Uses</div>` : "";
-  const thp = `<div class="row e2-thp">${withTip('<span class="label">Temp HP</span>', "**Temp HP.** Hits take it first. If it stops the whole hit, you lose no HP and take no Wound.")}${stepper("e2.thp", 0, 99, null, "Temp HP")}</div>`;
-  const tools = `<div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
-      <input class="write" id="e2HealAmt" type="number" min="0" inputmode="numeric" placeholder="HP" aria-label="HP regained" style="width:56px"><button class="btn small outline" data-action="e2-heal">Heal</button>
-      <button class="btn small outline" data-action="e2-wound" title="A Critical on you gives a Wound">Take a Wound</button></div>`;
-  const conds = (E2R().conditions || []).map(c => { const on = !!e.conds[c.name]; return withTip(`<button class="tv-chip${on ? " on" : ""}" data-action="toggle" data-path="e2.conds.${escapeHtml(c.name)}" aria-pressed="${on}">${escapeHtml(c.name)}</button>`, `**${c.name}.** ${c.text}`); }).join("")
-    + ownList("conds").map((c, i) => c.n ? withTip(`<button class="tv-chip${+c.on ? " on" : ""}" data-action="toggle" data-path="e2.own.conds.${i}.on" aria-pressed="${!!+c.on}">${escapeHtml(c.n)}</button>`, `**${c.n}.** ${c.t || ""}`) : "").join("");
-  const stats = E2_STATS.map(st => { const { pool } = e2Pool(st); return `<button class="tv-stat" data-action="e2-roll" data-st="${st}" title="Roll ${st}"><b class="st-${E2_SHORT[st]}">${E2_SHORT[st]}</b><span class="tv-stat-n">${+e.stats[st] || 0}</span><span class="tv-pool">${e2PoolHtml(pool, true)}</span>${e.key === st ? '<span class="tv-key">Key</span>' : ""}</button>`; }).join("");
-  const words = [s.ancestry && `<span class="tv-word anc">${escapeHtml(s.ancestry)}</span>`, ...e.pers.filter(x => String(x || "").trim()).map(x => `<span class="tv-word">${escapeHtml(x)}</span>`), ...e.train.filter(x => String(x.w || "").trim()).map(x => `<span class="tv-word train">${escapeHtml(x.w)} <b>${+x.r || 0}</b></span>`)].filter(Boolean).join("") || `<span class="hint">No Ancestry, Traits or training yet.</span>`;
-  const feats = [];
-  if (k) {
-    e2OwnedFeats(e).forEach(n => { const f = (k.feats || []).find(x => x.name === n); if (f) feats.push([f.name, f.text, "Feat"]); });
-    if (k.signature && lv >= (k.signature.level || 1)) feats.push([k.signature.name, k.signature.text, "Class"]);
-    const ft = (k.features || []).find(x => x.name === e2OwnedFeature(e)); if (ft) feats.push([ft.name, ft.text, "Feature"]);
-    const cp = (k.capstones || []).find(x => x.name === e2OwnedCapstone(e)); if (cp) feats.push([cp.name, cp.text, "Capstone"]);
-    (k.styles || []).forEach(st => { const x = e.styles?.[st.name] || {}; if (x.l) feats.push([st.name + (x.m ? " (Mastered)" : ""), x.m ? st.learned + " " + st.mastered : st.learned, "Style"]); });
-  }
-  (s.talents || []).filter(Boolean).forEach(n => { const tl = (R.talents || []).find(x => x.name === n); feats.push([n, tl ? (tl.rules || tl.text || "") : "", "Talent"]); });
-  ownFeats().forEach(f => { if (f.name) feats.push([f.name, f.text, f.kind]); });
-  ownList("styles").forEach(x => { if (x.n && +x.l) feats.push([x.n + (+x.m ? " (Mastered)" : ""), x.t, "Style"]); });
-  ownList("talents").forEach(x => { if (x.n) feats.push([x.n, x.t, "Talent"]); });
-  const featHtml = feats.length ? feats.map(([n, x, kind]) => `<div class="tv-feat"><b>${escapeHtml(n)}</b> <span class="tv-kind">${kind}</span><div class="hint keep">${e2fmt(String(x || ""))}</div></div>`).join("") : `<span class="hint">No Feats or features yet.</span>`;
-  const card = (title, body, cls = "") => `<div class="tv-card ${cls}"><div class="tv-h">${title}</div>${body}</div>`;
-  sectionsOffBoard = true;   // Table view has no board, so no drag grip or resize edges
-  const moves = ["startingMove", "atHand"].map(id => SHEET_SECTIONS[id]?.() || "").join("");
+/* ---------- Play mode: one screen for the table ----------
+   HP, Strain, Conditions, dice and Moves. What you set up between sessions stays on the full sheet. */
+const playing = () => !!prefs.play && tab === "sheet" && !!sheet()?.e2;
+let playPick = "", playQ = "";   // which Moves are listed ("" is your own), and the search
+function togglePlay() {
+  const on = playing();
+  prefs.play = !on; store.set("bh-ui", prefs);
+  if (!on) { tab = "sheet"; try { history.replaceState(null, "", "#sheet"); } catch (e) {} }
+  render({ top: true });
+}
+/** The top bar's Play button, and on a phone the bar at the bottom that keeps HP, Strain and dice in reach. */
+function drawPlayBar() {
+  const on = playing(), b = $("#playBtn"), dock = $("#playDock");
+  document.body.classList.toggle("playing", on);
+  if (b) { b.hidden = !sheet()?.e2; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }
+  dock.hidden = !on || isRO();
+  if (dock.hidden) { dock.innerHTML = ""; return; }
+  const cur = +sheet().hp.cur || 0, m = e2HpMax();
+  dock.innerHTML = `<span class="pd-hp"><button data-action="e2-hp-set" data-n="${cur > 0 ? cur : 1}" ${cur <= 0 ? "disabled" : ""} aria-label="Lose 1 HP">−</button><span aria-label="HP ${cur} of ${m}"><b>${cur}</b>/${m}<small>HP</small></span><button data-action="e2-hp-set" data-n="${cur + 1}" ${cur >= m ? "disabled" : ""} aria-label="Regain 1 HP">＋</button></span>`
+    + `<span class="pd-st"><small>Strain</small><span>${e2StrainBoxes().map(i => `<button class="st-box" data-action="pips" data-path="e2.strain" data-n="${i}" aria-pressed="${e2Strain() >= i}" aria-label="Strain ${i}"></button>`).join("")}</span></span>`
+    + `<button class="pd-roll" data-action="e2-roll" data-st="${escapeHtml(e2().key || "Brawn")}">${ico("die")} Roll</button>`;
+}
+/** The six Stats to roll, and the training word and Trait that go into the roll. */
+function playDiceHtml() {
+  const s = sheet(), e = e2(), tr = String(rollerState.e2train ?? ""), pers = !!rollerState.e2pers;
+  const stats = E2_STATS.map(st => `<button class="tv-stat" data-action="e2-roll" data-st="${st}" aria-label="Roll ${st}"><b class="st-${E2_SHORT[st]}">${E2_SHORT[st]}</b><span class="tv-stat-n">${+e.stats[st] || 0}</span><span class="tv-pool">${e2PoolHtml(e2Pool(st, { train: tr, pers }).pool, true)}</span>${e.key === st ? '<span class="tv-key">Key</span>' : ""}</button>`).join("");
+  const train = e.train.map((x, i) => String(x.w || "").trim() ? `<button class="tv-chip" data-action="play-train" data-i="${i}" aria-pressed="${tr === String(i)}">${escapeHtml(x.w)} <b>${+x.r || 0}</b></button>` : "").join("");
+  const traits = [s.ancestry, ...e.pers].map((x, i) => String(x || "").trim() ? `<button class="tv-chip" data-action="play-trait" data-i="${i}" aria-pressed="${pers && rollerState.e2persI === i}">${escapeHtml(x)}</button>` : "").join("");
+  const line = (name, tip, chips) => chips ? `<div class="tv-add"><span class="label" data-tip="${escapeHtml(tip)}">${name}</span><div class="tv-chips">${chips}</div></div>` : "";
+  return `<div class="tv-stats">${stats}</div>`
+    + line("Training", "Tap the word that fits the roll, then tap a Stat.", train)
+    + line("Traits", "Tap the one that fits how you act: +1 Boost die, one per roll.", traits);
+}
+/** Keeps the dice in step with the roller without redrawing the page. */
+function playDice() { const d = $("#playDice"); if (d && playing()) { const h = playDiceHtml(); if (d.dataset.h !== h) { const f = document.activeElement?.closest?.("#playDice button"), i = f ? [...d.querySelectorAll("button")].indexOf(f) : -1; d.innerHTML = h; d.dataset.h = h; if (i >= 0) d.querySelectorAll("button")[i]?.focus({ preventScroll: true }); } } }
+/** Everything this character can do, a line each: the core Move, Feats and features, Styles, Arts, Talents, then the loadout. */
+function playOwnRows(roll) {
+  const s = sheet(), e = e2(), k = e2Class(s), lv = e2Lv(), hue = "var(--accent)", out = [], seen = new Set();
+  const { moves, moveRows, cardRows } = atHandRows({ roll });
+  moves.forEach(m => seen.add(m.name));
+  const add = (kind, name, body, under = "") => { name = String(name || "").trim(); if (name && !seen.has(name)) out.push(ahRow("own:" + kind + ":" + name, hue, escapeHtml(name), kind + roll(name), body, { under })); };
+  const text = t => `<div class="rules">${e2fmt(String(t || ""))}</div>`;
+  sectionsOffBoard = "body";
+  const core = SHEET_SECTIONS.startingMove();
   sectionsOffBoard = false;
-  return `<div class="tv-top"><div class="tv-name"><b>${escapeHtml(s.name || "Unnamed")}</b> <span class="hint">${escapeHtml(charClass()?.name || "")} · Level ${lv}</span></div>
-      <div class="row"><button class="btn small" data-action="new-scene">${ico("scene")} New Scene</button><button class="btn small" data-action="breather">${ico("wind")} Take a Breather…</button><button class="btn small" data-action="make-camp">${ico("camp")} Make Camp…</button><button class="btn small" data-action="end-session">${ico("moon")} End the Session…</button>
-      <button class="btn small" data-action="table-view" aria-pressed="true">✕ Full sheet</button></div></div>
-    <div class="tv-grid">
-      ${card("HP, Strain & Debilities", e2WoundedHtml() + hp + e2StrainHtml() + thp + e2BreathHtml() + tools + `<div class="tv-chips">${debs}</div>` + armor, "tv-hpc")}
-      ${card("Conditions", `<div class="tv-chips">${conds}</div>`)}
-      ${card("Stats <span class=\"hint\">tap to roll</span>", `<div class="tv-stats">${stats}</div>`, "tv-wide")}
-      ${card("Ancestry, Traits & training", `<div class="tv-words">${words}</div>`)}
-      ${card("Feats & features", `<div class="tv-feats">${featHtml}</div>`)}
-    </div>
-    <div class="tv-moves">${moves}</div>`;
+  if (core) add("Core Move", charClass().move.name, `<div class="tv-core">${core}</div>`);
+  if (k) {
+    const all = [...(k.feats || []), ...(k.features || []), ...(k.capstones || [])], g = k.signature;
+    if (g && lv >= (g.level || 1)) {
+      if (g.choice) add("Class", g.name, e2SigChoiceHtml(g, lv, e));
+      else add("Class", g.name, text(g.text), oncePer(g.text) ? `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this " + SCOPE_WORD[usedScope(g.text)])} used this ${SCOPE_WORD[usedScope(g.text)]}</label>` : "");
+    }
+    [...e2OwnedFeats(e).map(n => [n, "Feat"]), [e2OwnedFeature(e), "Feature"], [e2OwnedCapstone(e), "Capstone"]].forEach(([n, kind]) => { const f = all.find(x => x.name === n); if (f) add(kind, f.name, text(f.text) + e2PickNote(f), e2UsedTick(f)); });
+    (k.styles || []).forEach(st => { const x = e.styles?.[st.name] || {}; if (x.l) add(x.m ? "Mastered" : "Style", st.name, text(x.m ? st.learned + " " + st.mastered : st.learned)); });
+  }
+  ownFeats().forEach(f => add(f.kind, f.name, text(f.text), oncePer(f.text) ? `<label class="row hint">${tickBox(`e2.own.feats.${f.i}.used`, false, `${f.name} used`)} used this ${SCOPE_WORD[usedScope(f.text)]}</label>` : ""));
+  ownList("styles").forEach(x => { if (+x.l) add(+x.m ? "Mastered" : "Style", x.n, text(x.t)); });
+  // Class Options you ticked: Arts, Formulas and the like.
+  (charClass().extras || []).forEach((x, si) => {
+    (x.blocks || []).forEach((b, bi) => { if (b.ctl === "check" && getField(`extra.${si}.${bi}`)) { const m = findMove(`cls:${charClass().id}|${si}|${bi}`); if (m) add(escapeHtml(x.name || "Option"), m.name, `<div class="rules">${m.html}</div>`); } });
+    (s.xown?.[si] || []).forEach(o => { if (+o.have) add(escapeHtml(x.name || "Option"), o.name, text(o.text)); });
+  });
+  (s.talents || []).forEach((n, i) => { const ti = R.talents.findIndex(x => x.name === n), t = R.talents[ti]; if (t) add("Talent", n, `<div class="rules">${ruleText(`ref.talents.${ti}.rules`)}</div>${talExtras(i, t)}`, talTicks(i, t)); });
+  ownList("talents").forEach((x, i) => add("Talent", x.n, text(x.t), oncePer(x.t) ? `<label class="row hint">${tickBox(`e2.own.talents.${i}.used`, false, `${x.n} used`)} used this ${SCOPE_WORD[usedScope(x.t)]}</label>` : ""));
+  // Nothing pinned yet: the Moves everyone uses most stand in for them.
+  const common = moves.length ? "" : ["Face the Odds", "Trade Blows", ...(charClass().casting !== "Cannot Cast" ? ["Unleash a Spell", "Cast a Spell"] : [])].map(n => playMoveRow(n, roll)).join("");
+  return moveRows + common + out.join("") + cardRows;
+}
+/** Any Move from the rules as a line, with its Roll and pin buttons. */
+function playMoveRow(name, roll, side) {
+  const f = findMove(name); if (!f) return "";
+  return ahRow(name, f.hue, escapeHtml(name), escapeHtml(side || f.cat) + roll(name), `<div class="rules e2-rules">${f.html}</div>${pinBtn(name, name)}`, { cls: "pm-card" });
+}
+const PLAY_LISTS = [["", "Yours"], ["Action", "Actions"], ["Maneuver", "Maneuvers"], ["Reaction", "Reactions"], ["Free", "Free"], ["Not in a fight", "Out of a fight"], ["reference", "Reminders"]];
+function playMovesHtml() {
+  const names = new Set(rolledMoves().map(m => m.name)), q = playQ.trim().toLowerCase(), D = E2R();
+  const roll = n => names.has(n) ? `<button class="btn small tv-roll" data-action="roll-move" data-n="${escapeHtml(n)}" aria-label="Roll ${escapeHtml(n)}">${ico("die")} Roll</button>` : "";
+  const listed = m => q ? (m.name + " " + m.md).toLowerCase().includes(q) : playPick === "reference" ? m.group === "reference" : m.turn === playPick && m.group !== "reference";
+  // A search puts Moves with the word in their name first.
+  const found = q || playPick ? (D.moves || []).filter(listed).sort((a, b) => q ? b.name.toLowerCase().includes(q) - a.name.toLowerCase().includes(q) : 0) : [];
+  const rows = q || playPick ? found.map(m => playMoveRow(m.name, roll, q ? m.turn : "")).join("") : playOwnRows(roll);
+  return `<div class="tv-pick" data-keep="1"><div class="fchips">${PLAY_LISTS.filter(([g]) => !g || g === "reference" || (D.moves || []).some(m => m.turn === g)).map(([g, n]) => `<button class="fchip" data-action="play-pick" data-g="${g}" aria-pressed="${!q && playPick === g}">${n}</button>`).join("")}</div>
+    <input class="write" id="playSearch" type="search" placeholder="Search every Move" aria-label="Search every Move" value="${escapeHtml(playQ)}"></div>
+    <div class="tv-list">${rows || `<div class="hint keep">${q ? "No Move has that word." : "Nothing here yet."}</div>`}</div>`;
+}
+function drawPlay() {
+  const s = sheet(), e = e2(), cur = +s.hp.cur || 0, m = e2HpMax();
+  const chip = (path, name, on, tip, extra = "") => `<button class="tv-chip${extra}" data-action="toggle" data-path="${escapeHtml(path)}" aria-pressed="${!!on}" data-tip="${escapeHtml(tip)}">${escapeHtml(name)}</button>`;
+  const debs = (E2R().debilities || []).map(d => { const x = e.deb[d.name] || {}; return chip(`e2.deb.${d.name}.on`, d.name, x.on, `**${d.name}.** +1 {challenge} to ${d.stats.join(" and ")} rolls.`, " bad") + (x.on ? dropdown(`e2.deb.${d.name}.care`, [["patched", "Patched Up"], ["medicine", "Medicine"]], "Untreated", `data-redraw="1" aria-label="${escapeHtml(d.name)}: care"`) : ""); }).join("");
+  const a = equippedArmor(), ai = a ? s.inv.indexOf(a) : -1, info = a && itemInfo(a), max = a && (a.usesMax ?? info.uses);
+  const armor = a ? `<div class="tv-line"><span class="label">Armor</span><b>${escapeHtml(a.custom?.name || a.name)}</b>${a.uses != null ? stepper(`inv.${ai}.uses`, 0, max != null && max !== "" ? +max : 99, v => v + (max != null && max !== "" ? " / " + max : "") + " Uses", "Armor Uses") : ""}<span class="rules">${formatRules((info.tags || []).join(" "))}</span></div>` : "";
+  const hp = e2WoundedHtml() + `<div class="tv-hp"><span class="tv-hp-num"><b>${cur}</b>/${m} HP</span><div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken"><button class="btn small" data-action="e2-hit">Take hit</button><input class="write" id="e2HealAmt" type="number" min="0" inputmode="numeric" placeholder="HP" aria-label="HP regained"><button class="btn small outline" data-action="e2-heal">Heal</button></div></div>`
+    + e2HpTrack()
+    + (+e.woundDue > 0 ? `<div class="callout bad">${+e.woundDue} Wound${+e.woundDue === 1 ? "" : "s"} still to mark. <button class="btn small" data-action="e2-wound">Mark it now</button></div>` : "")
+    + (cur <= 0 ? `<div class="callout bad">You're at <b>0 HP</b>: make the <b>Face Death</b> Move. <button class="btn small" data-action="roll-move" data-n="Face Death">${ico("die")} Roll</button></div>` : "")
+    + e2StrainHtml()
+    + `<div class="row e2-extra"><div class="row e2-thp">${withTip('<span class="label">Temp HP</span>', "**Temp HP.** Hits take it first. If it stops the whole hit, you lose no HP and take no Wound.")}${stepper("e2.thp", 0, 99, null, "Temp HP")}</div>${e2BreathHtml()}</div>`
+    + `<div class="tv-line"><span class="label">Debilities</span><div class="tv-chips">${debs}</div></div>` + armor;
+  const conds = (E2R().conditions || []).map(c => ({ n: c.name, t: c.text, path: `e2.conds.${c.name}`, on: +e.conds[c.name], again: E2_CLEARABLE.includes(c.name) }))
+    .concat(ownList("conds").map((c, i) => ({ n: c.n, t: c.t || "", path: `e2.own.conds.${i}.on`, on: +c.on })).filter(c => c.n));
+  const auto = !+e.conds.Encumbered && (isHauling() || armorTooHeavy()) ? `<div class="hint keep">You're <b>Encumbered</b> by what you ${isHauling() ? "carry" : "wear"}.</div>` : "";
+  const condHtml = `<div class="tv-chips">${conds.map(c => chip(c.path, c.n, c.on, `**${c.n}.** ${c.t}`)).join("")}</div>`
+    + conds.filter(c => c.on).map(c => `<div class="tv-cond"><b>${escapeHtml(c.n)}.</b> ${e2fmt(c.t)}${c.again ? ` <button class="btn small outline" data-action="cond-again" data-c="${escapeHtml(c.n)}" title="A rule gives you ${escapeHtml(c.n)} again">Take again</button>` : ""}</div>`).join("") + auto;
+  const card = (title, body, cls = "") => `<section class="tv-card ${cls}"><h2 class="tv-h">${title}</h2>${body}</section>`;
+  const items = atHandRows({ skip: a }).itemRows;
+  sectionsOffBoard = "body";
+  const trackers = (s.custom.trackers || []).length ? SHEET_SECTIONS.trackers() : "";
+  sectionsOffBoard = false;
+  return `<div class="tv-top"><div class="tv-name"><b>${escapeHtml(s.name || "Unnamed")}</b> <span class="hint keep">${escapeHtml(charClass()?.name || "")} · Level ${e2Lv()}</span></div>
+      <div class="row tv-xp"><span class="label">Experience</span>${pips("e2.xp", 5, "Experience")}${withTip('<span class="label">Failures</span>', "**Experience from Failures.** Tick one when a Failure marks Experience: it marks the track too. Two a Session at most.")}${pips("e2.failXp", 2, "Experience from Failures")}</div>
+      <div class="row tv-session"><button class="btn small" data-action="new-scene">${ico("scene")} New Scene</button><button class="btn small" data-action="breather">${ico("wind")} Breather…</button><button class="btn small" data-action="make-camp">${ico("camp")} Camp…</button><button class="btn small" data-action="end-session">${ico("moon")} End Session…</button><button class="btn small outline" data-action="play-toggle" data-keep="1">✕ Full sheet</button></div></div>
+    <div class="tv-grid"><div class="tv-side">${card("HP &amp; Strain", hp, e2DebOn().length ? "wounded" : "")}${card("Conditions", condHtml)}${items ? card("Items", `<div class="tv-list">${items}</div>`, "tv-late") : ""}${trackers ? card("Trackers", trackers, "tv-late") : ""}</div>
+    <div class="tv-mainc">${card("Dice", `<div id="playDice">${playDiceHtml()}</div>`)}${card("Moves", playMovesHtml(), "tv-moves")}</div></div>`;
 }
 
 function drawSheet() {
   const s = sheet();
-  if (prefs.tableView && s.e2) return drawTableView();
+  if (playing()) return drawPlay();
   const hidden = s.custom.layout.hidden || {};
-  const PLAY = ["stats", "wounds", "training", "conditions", "turn", "levels", "atHand", "startingMove", "trackers"];
-  const visibleIds = sheetOrder().filter(id => !hidden[id] && (!prefs.play || PLAY.includes(id)));
+  const visibleIds = sheetOrder().filter(id => !hidden[id]);
 
   const sectionsHtml = visibleIds.map(id => {
     if (id.startsWith("div:"))  return drawDivider(id);
@@ -10432,13 +10540,12 @@ function drawSheet() {
     <button class="btn outline small" data-action="add-row" data-list="custom.sections" data-kind="section">＋ Add a section</button>
     <span class="hint">${arranging ? "Use S/M/L/F presets, ↕ height, or ✕ hide — or drag any box header & edges directly." : "Drag any box header to move it, or drag its edges/corner to resize."}</span>
     ${arranging ? `<button class="btn outline small" data-action="reset-layout">Reset layout</button>` : ""}
-    <button class="btn ${prefs.play ? "" : "outline"} small" data-action="play-toggle" aria-pressed="${!!prefs.play}" data-tip="Play mode shows only what you need at the table: Stats, HP and Debilities, Personality and Training, Conditions, Levels, loadout cards, pinned items and trackers.">${prefs.play ? "▶ Play mode on" : "▶ Play mode"}</button>
-    <button class="btn small" data-action="table-view" data-tip="One screen with what you use while playing: HP, Conditions, Stats to roll, your words, Feats and your Moves.">🗂 Table view</button>
+    <button class="btn small" data-action="play-toggle" data-tip="One screen for the table: HP, Strain, dice and your Moves. Everything you set up between sessions is out of the way.">${ico("play")} Play mode</button>
     <button class="btn outline small" data-action="glance-toggle" aria-pressed="${!prefs.hideGlance}">${prefs.hideGlance ? "Show summary bar" : "Hide summary bar"}</button>
     ${hiddenChips}
   </div>`;
 
-  return (prefs.play ? "" : creationGuide()) + drawBanner() + (prefs.hideGlance ? "" : `<div class="glance" data-calc="glance">${glanceHtml()}</div>`) + toolbar + (prefs.play ? "" : dividerJumpBar()) + `<div class="board ${arranging ? "arranging" : ""}${visibleIds.some(id => id.startsWith("div:")) ? " has-dividers" : ""}">${sectionsHtml}</div>`;
+  return creationGuide() + drawBanner() + (prefs.hideGlance ? "" : `<div class="glance" data-calc="glance">${glanceHtml()}</div>`) + toolbar + dividerJumpBar() + `<div class="board ${arranging ? "arranging" : ""}${visibleIds.some(id => id.startsWith("div:")) ? " has-dividers" : ""}">${sectionsHtml}</div>`;
 }
 
 /* ============================================================================
@@ -14155,6 +14262,7 @@ function render({ top = false } = {}) {
   useClassColour();
   drawTabs();
   drawJumpRow();
+  drawPlayBar();
   requestAnimationFrame(() => { const tb = document.querySelector(".topbar"); if (tb) document.documentElement.style.setProperty("--tbh", tb.offsetHeight + "px"); });
   drawCustomBar();
 
@@ -15080,6 +15188,8 @@ document.addEventListener("click", e => {
     case "gm-note-add": { const g = gmData(); g.notes.push({ id: Date.now().toString(36), title: "", text: "" }); gmSave(); render(); break; }
     case "gm-note-del": { const g = gmData(), n = g.notes[+el.dataset.i]; if (n && (!n.text || confirm(`Delete the note "${n.title || "Untitled"}"?`))) { g.notes.splice(+el.dataset.i, 1); gmSave(); render(); } break; }
     case "print-sheet": {
+      // A printed character is the whole sheet; Play mode comes back afterwards.
+      if (prefs.play) { prefs.play = false; addEventListener("afterprint", () => { prefs.play = true; render(); }, { once: true }); }
       document.querySelector('nav [data-tab="sheet"]')?.click();
       setTimeout(() => window.print(), 400);
       break;
@@ -15120,8 +15230,10 @@ document.addEventListener("click", e => {
     case "hist-restore": restoreSnapshot(+el.dataset.i); break;
     case "moves-full": { prefs.movesFull = !prefs.movesFull; window.bhMovesFull = prefs.movesFull; store.set("bh-ui", prefs); render(); break; }
     case "cond-view": { prefs.condView = el.dataset.to; store.set("bh-ui", prefs); packBoard(); break; }
-    case "table-view": { prefs.tableView = !prefs.tableView; store.set("bh-ui", prefs); render({ top: true }); break; }
-    case "play-toggle": { prefs.play = !prefs.play; store.set("bh-ui", prefs); render(); break; }
+    case "play-toggle": togglePlay(); break;
+    case "play-pick": playPick = el.dataset.g; playQ = ""; render(); break;
+    case "play-train": { const i = el.dataset.i, on = String(rollerState.e2train ?? "") === i; rollerState.e2train = on ? "" : i; playDice(); redrawRollerIfOpen(); break; }
+    case "play-trait": { const i = +el.dataset.i, on = rollerState.e2pers && rollerState.e2persI === i; Object.assign(rollerState, { e2pers: !on, e2persI: i }); playDice(); redrawRollerIfOpen(); break; }
     case "glance-toggle": { prefs.hideGlance = !prefs.hideGlance; store.set("bh-ui", prefs); render(); break; }
     case "change-class": {
       if (!s) break;
@@ -15164,7 +15276,7 @@ document.addEventListener("click", e => {
       characters[id] = { id, updated: Date.now(), sheet: blankCharacter(el.dataset.cls) };
       currentId = id;
       store.set("bh-cur", id);
-      tab = "sheet";
+      tab = "sheet"; prefs.play = false;   // a new character starts on the full sheet, where it is made
       fillCharacterList();
       changed(true);
       break;
@@ -15214,7 +15326,9 @@ document.addEventListener("click", e => {
     case "guide-tick": { s.guide = s.guide || {}; s.guide[el.dataset.k] = 1; changed(true); break; }
     case "guide-go": {
       const t = el.dataset.t, sec = el.dataset.sec;
-      if (tab !== t) { tab = t; render({ top: true }); }
+      const box = sec && sec !== "banner" ? `[data-section="${sec}"]` : ".banner";
+      if (t === "sheet" && sec && playing() && !document.querySelector(box)) prefs.play = false;   // the full sheet has it
+      if (tab !== t || (t === "sheet" && document.body.classList.contains("playing") && !prefs.play)) { tab = t; render({ top: true }); }
       requestAnimationFrame(() => { const target = sec === "banner" ? document.querySelector(".banner") : sec ? document.querySelector(`[data-section="${sec}"]`) : null;
         if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); target.classList.add("flash"); setTimeout(() => target.classList.remove("flash"), 1500); } });
       break;
@@ -15973,6 +16087,7 @@ function gmAction(a, el) {
 document.addEventListener("input", e => {
   const t = e.target;
   if (t.matches?.("textarea.grow")) autoGrow(t);
+  if (t.id === "playSearch") { playQ = t.value; redrawKeepingCaret(t); return; }
   if (t.dataset?.e2Search) { listSearch.e2moves = t.value; redrawKeepingCaret(t); return; }
   if (t.id === "editValue" && t.tagName === "TEXTAREA") {
     const pv = $("#editPreview");
@@ -16874,6 +16989,7 @@ function e2RollerPool() {
   return P;
 }
 function drawRoller() {
+  playDice();
   let box = document.getElementById("roller");
   if (!rollerState.open) { if (box) box.remove(); return; }
   if (!box) { box = document.createElement("div"); box.id = "roller"; document.body.appendChild(box); }
@@ -17203,6 +17319,7 @@ $("#rollBtn").onclick = () => { rollerState.open = !rollerState.open; drawRoller
 
 $("#searchBtn").onclick = openSearch;
 addEventListener("storage", e => { if (e.key === "bh-groupsheets" && !cloud) applySharedGroups(); });
+$("#playBtn").onclick = () => togglePlay();
 $("#readBtn").onclick = () => { prefs.reading = !prefs.reading; store.set("bh-ui", prefs); render(); };
 $("#undoBtn").onclick = () => { undoSheet(); updateUndoButtons(); };
 $("#redoBtn").onclick = () => { redoSheet(); updateUndoButtons(); };
