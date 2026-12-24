@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798152106869">
+<meta name="bh-build" content="1798153134832">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1463,6 +1463,15 @@ h4.doc-h { font-size: 17px; }
 .doc-table th, .doc-table td { border: 1px solid var(--rule); padding: 4px 7px; vertical-align: top; }
 .doc-table tbody tr:nth-child(even) { background: var(--tint); }
 .doc-table p { margin: 0; }
+.range-map { max-width: 460px; margin: 14px 0; }
+.range-map svg { display: block; width: 100%; height: auto; }
+.rm-hex { cursor: pointer; outline: none; }
+.rm-hex polygon { stroke: #2a1a14; stroke-width: 1.5; }
+.rm-hex text { text-anchor: middle; font: 600 14px/1 system-ui, sans-serif; fill: #2a1a14; pointer-events: none; }
+.rm-hex .rm-r { font-weight: 400; font-size: 13px; } .rm-hex .rm-who { font-weight: 700; font-size: 13px; }
+.rm-0 polygon { fill: #6b211c; } .rm-1 polygon { fill: #d08a62; } .rm-2 polygon { fill: #ecc9a4; } .rm-3 polygon { fill: #f8efe0; }
+.rm-0 text { fill: #fff; }
+.rm-hex:hover polygon, .rm-hex:focus-visible polygon { stroke: #e8a33a; stroke-width: 4; }
 
 #dlBtn { background: #f1c84b; color: #2a1d00; font-weight: 800; border-color: #b8901a; }
 #dlBtn.dirty::after { content: " ●"; color: #b3261e; }
@@ -3140,7 +3149,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798152106869"></script>
+<script src="rules.js?v=1798153134832"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4275,7 +4284,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798152106869"></script>
+<script src="cloud.js?v=1798153134832"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6057,7 +6066,7 @@ function drawOracleTab() {
       <div class="o-card o-wide"><h3>#Nonplayer builder</h3>${n2bHtml({ oracle: true })}</div>
       <div class="o-card o-wide"><h3>Private notes <span class="hint">${gmWhere === "account" ? "Saved to your account. Only you can see them." : "Saved in this browser only. Nobody else can see them."}</span></h3>
         ${notes}<button class="add-btn" data-action="gm-note-add">＋ Add a note</button></div>
-      ${(E2R().pages || []).filter(p => /^(Enemies|Combat)$/.test(p.title)).map(p => `<details class="o-card o-wide"><summary><h3 style="display:inline">${escapeHtml(p.title)}</h3></summary><div class="rules e2-rules">${e2md(p.md)}</div></details>`).join("")}
+      ${(E2R().pages || []).filter(p => /^(Enemies|Combat|Range and the map)$/.test(p.title)).map(p => `<details class="o-card o-wide"><summary><h3 style="display:inline">${escapeHtml(p.title)}</h3></summary><div class="rules e2-rules">${e2PageBody(p)}</div></details>`).join("")}
       ${window.BH_CLOUD?.role === "oracle" ? `<details class="o-card o-wide"><summary><h3 style="display:inline">Finished &amp; unfinished content</h3></summary>${wipHtml()}</details>` : ""}
     </div></div></section>`;
 }
@@ -10151,7 +10160,32 @@ function e2MovesHtml() {
 
 function e2RulesHtml() {
   const pages = E2R().pages || [], pi = Math.min(+rulesSel.e2 || 0, Math.max(0, pages.length - 1)), p = pages[pi];
-  return p ? section("e2pg-" + pi, escapeHtml(p.title), `<div class="rules e2-rules">${e2md(p.md)}</div>`, { notes: false, onBoard: false }) : "";
+  return p ? section("e2pg-" + pi, escapeHtml(p.title), `<div class="rules e2-rules">${e2PageBody(p)}</div>`, { notes: false, onBoard: false }) : "";
+}
+
+/* ---------- The example map on Range and the map: tap a hex to stand in it and see every range from there ---------- */
+const RM_ROWS = [["Stable", "Yard", "Smithy"], ["Tavern", "Porch", "Road", "Bridge"], ["Garden", "Well", "Riverbank"]];
+const RM_HEXES = RM_ROWS.flatMap((row, r) => row.map((name, i) => ({ name, r, q: i + (r === 0 ? 1 : 0), x: 54 + i * 100 + (r === 1 ? 0 : 50), y: 62 + r * 87 })));
+const RM_FOES = [["Thug", "Tavern"], ["Hound", "Porch"], ["Wolf", "Well"], ["Archer", "Bridge"]];
+const RM_RANGES = ["Step", "Room", "Field", "Horizon"];
+let rmHere = "Tavern";
+const rmDist = (a, b) => { const q = a.q - b.q, r = a.r - b.r; return Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)); };
+function rangeMapHtml() {
+  const at = n => RM_HEXES.find(h => h.name === n), me = at(rmHere), far = h => rmDist(me, h), word = d => RM_RANGES[Math.min(d, 3)];
+  const hexes = RM_HEXES.map(h => {
+    const d = far(h), foes = RM_FOES.filter(f => f[1] === h.name).map(f => f[0]), who = [...(d ? [] : ["You"]), ...foes].join(" + ");
+    const pts = [[0, -56], [48.5, -28], [48.5, 28], [0, 56], [-48.5, 28], [-48.5, -28]].map(([x, y]) => `${h.x + x},${h.y + y}`).join(" ");
+    return `<g class="rm-hex rm-${Math.min(d, 3)}" data-action="range-map" data-n="${h.name}" role="button" tabindex="0" aria-label="${h.name}: ${d ? `${d} away, ${word(d)}` : "you are here, Step"}${foes.length ? `. ${foes.join(", ")} here` : ""}"><polygon points="${pts}"/>`
+      + `<text x="${h.x}" y="${h.y - 17}">${h.name}</text><text class="rm-r" x="${h.x}" y="${h.y + 5}">${word(d)}</text>${who ? `<text class="rm-who" x="${h.x}" y="${h.y + 25}">${who}</text>` : ""}</g>`;
+  }).join("");
+  const lines = RM_FOES.map(([n, place]) => { const d = far(at(place)), hop = `*Reposition* ${d > 1 ? d + " times" : "once"}`;
+    return `- **${n}:** ${d ? `${d} hex${d > 1 ? "es" : ""} away, so #${word(d)}. ${hop} to get to its hex` : "in your hex, so #Step. *Reposition* once to get into #Touch"}`; }).join("\n");
+  return `<div class="range-map" id="rangeMap"><p><b>Try it:</b> tap a hex to stand there.</p><svg viewBox="0 0 408 298" role="group" aria-label="Example map">${hexes}</svg><div aria-live="polite">${e2md(`You're at the ${rmHere}.\n\n${lines}`)}</div></div>`;
+}
+/** A rules page. Range and the map gets its example map after the range table. */
+function e2PageBody(p) {
+  const cut = p.title === "Range and the map" ? String(p.md).indexOf("\n### ") : -1;
+  return cut < 0 ? e2md(p.md) : e2md(p.md.slice(0, cut)) + rangeMapHtml() + e2md(p.md.slice(cut + 1));
 }
 
 SHEET_SECTIONS.stats = e2StatsSection;
@@ -12407,7 +12441,7 @@ function drawRulesTab() {
 
   const pgIdx = t => (R.pages || []).findIndex(p => stripMarks(p.title || "").toLowerCase().startsWith(t.toLowerCase()));
   const GROUPS = [
-    ["How to play", [["e2:How Brightheart plays", "How it plays"], ["e2:The dice", "The dice"], ["e2:Stats", "Stats"], ["e2:Ancestry, Traits and training", "Ancestry, Traits & training"], ["e2:HP and Debilities", "HP & Debilities"], ["e2:Damage types", "Damage types"], ["e2:Conditions", "Conditions"], ["e2:Combat", "Combat"], ["moves", "Moves"], ["e2:Reading ❮10+❯ on cards", "Reading ❮10+❯ on cards"], ["e2:Levels 1 to 10", "Levels"], ["e2:Attunement", "Attunement"], ["e2:Coin", "Coin"], ["pg:Game Terms", "Game Terms"], ["pg:PvP", "PvP"], ["group", "Group & Specialties"]]],
+    ["How to play", [["e2:How Brightheart plays", "How it plays"], ["e2:The dice", "The dice"], ["e2:Stats", "Stats"], ["e2:Ancestry, Traits and training", "Ancestry, Traits & training"], ["e2:HP and Debilities", "HP & Debilities"], ["e2:Damage types", "Damage types"], ["e2:Conditions", "Conditions"], ["e2:Combat", "Combat"], ["e2:Range and the map", "Range & the map"], ["moves", "Moves"], ["e2:Reading ❮10+❯ on cards", "Reading ❮10+❯ on cards"], ["e2:Levels 1 to 10", "Levels"], ["e2:Attunement", "Attunement"], ["e2:Coin", "Coin"], ["pg:Game Terms", "Game Terms"], ["pg:PvP", "PvP"], ["group", "Group & Specialties"]]],
     ["Character", [["e2:Making a character", "Making a character"], ["classes", "Classes"], ["paths", "Paths"], ["bonds", "Bonds"], ["struggles", "Struggles"], ["talents", "Talents"], ["drives", "Drives"], ["quirks", "Flaws"], ["domainsGlance", "Domains at a glance"], ["domainCards", "Domain cards"]]],
     ["Gear", [["pg:Gear", "Gear"], ["pg:Weapons", "Weapons"], ["pg:Magic Items", "Magic Items & Artifacts"], ["tags", "Tags"]]],
     ["Oracle", [["e2:Enemies", "Enemies & Builder"], ["e2:The Oracle's Moves", "The Oracle's Moves"]]],
@@ -15228,6 +15262,12 @@ document.addEventListener("click", e => {
     case "history": historyDialog(); break;
     case "hist-now": takeSnapshot(true); historyDialog(); setStatus("Snapshot saved"); break;
     case "hist-restore": restoreSnapshot(+el.dataset.i); break;
+    case "range-map": {
+      rmHere = el.dataset.n;
+      document.querySelectorAll(".range-map").forEach(m => { m.outerHTML = rangeMapHtml(); });
+      document.querySelector(`.range-map [data-n="${rmHere}"]`)?.focus({ preventScroll: true });
+      break;
+    }
     case "moves-full": { prefs.movesFull = !prefs.movesFull; window.bhMovesFull = prefs.movesFull; store.set("bh-ui", prefs); render(); break; }
     case "cond-view": { prefs.condView = el.dataset.to; store.set("bh-ui", prefs); packBoard(); break; }
     case "play-toggle": togglePlay(); break;
@@ -16457,6 +16497,8 @@ document.addEventListener("keydown", e => {
     if (e.target.value.trim()) addNamedTracker();
     return;
   }
+  const hex = e.target.closest?.(".rm-hex");   // SVG shapes have no click() of their own
+  if (hex && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); hex.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; }
   const target = e.target.closest?.("[data-edit],.item-card,.rich-box");
   if (target && (e.key === "Enter" || e.key === " ")) {
     e.preventDefault();
