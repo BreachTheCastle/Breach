@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798089155605,
-  "version": "v2.51",
-  "vname": "More Callings"
+  "stamp": 1798089677437,
+  "version": "v2.52",
+  "vname": "Many Hands"
  },
  "ref": {
   "notes": {
@@ -3675,7 +3675,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "When you use magic from your **Source**, *Cast a Spell* (or *Unleash a Spell* on a foe) with your **Key Stat**. A casting training word can help.\n\nYou cast in 3 **Ways**. Say each in a few words, as broad as you like: \"with fire\" is enough. Then choose 1 option for it.\n\n✦ **It fits the Way:** roll as normal\n✦ **It's another Way's job:** you can fight with your everyday magic, or guard with your fighting magic. Add 1 {setback} die\n✦ **It fits none of them:** you can't cast it\n✦ **Two Ways at once:** mark 1 Strain to join 2 Ways into 1 Spell, like fire that burns a foe and walls off your friends. It does both jobs on 1 roll, uses both options if they fit, and adds no {setback}\n\nYou're a **Fullcaster**: your **Casting Limit** is 2, plus any bonus you earn in play. Your body is your arcane focus, so nobody can take it from you."
+       "md": "When you use magic from your **Source**, *Cast a Spell* (or *Unleash a Spell* on a foe) with your **Key Stat**. A casting training word can help.\n\nYou cast in 3 **Ways**. Say each in a few words, as broad as you like: \"with fire\" is enough. Then choose 1 option for it, or write your own with the Oracle.\n\n✦ **It fits the Way:** roll as normal\n✦ **It's another Way's job:** you can fight with your everyday magic, or guard with your fighting magic. Add 1 {setback} die\n✦ **It fits none of them:** you can't cast it\n✦ **Two Ways at once:** mark 1 Strain to join 2 Ways into 1 Spell, like fire that burns a foe and walls off your friends. It does both jobs on 1 roll, uses both options if they fit, and adds no {setback}\n\nYou're a **Fullcaster**: your **Casting Limit** is 2, plus any bonus you earn in play. Your body is your arcane focus, so nobody can take it from you."
       },
       {
        "t": "row",
@@ -3694,28 +3694,79 @@ window.BH_RULES = {
        "ph": "Like: with fire",
        "opts": [
         {
-         "name": "Lash",
-         "text": "On a hit with *Unleash a Spell*, you can also drag the foe into #Touch or throw it to #Step."
-        },
-        {
          "name": "Bolt",
-         "text": "*Unleash a Spell* reaches #Horizon with no extra {setback}, and cover doesn't help against it."
+         "text": "*Unleash a Spell* reaches #Horizon with no extra {setback}, and cover doesn't help against it.",
+         "g": "Hit harder"
         },
         {
          "name": "Storm",
-         "text": "When *Unleash a Spell* hits an area, it never harms your #Companions."
-        },
-        {
-         "name": "Brand",
-         "text": "On a hit with *Unleash a Spell*, spend 2 {advantage} to leave the foe Suffering."
+         "text": "When *Unleash a Spell* hits an area, it never harms your #Companions.",
+         "g": "Hit harder"
         },
         {
          "name": "Blade",
-         "text": "**Maneuver.** Your Source becomes a weapon in your hand until the Scene ends. *Trade Blows* with it using your Key Stat. It deals 2 Magical ᴅᴍɢ, and nobody can take it from you."
+         "text": "**Maneuver.** Your Source becomes a weapon in your hand until the Scene ends. *Trade Blows* with it using your Key Stat. It deals 2 Magical ᴅᴍɢ, and nobody can take it from you.",
+         "g": "Hit harder"
+        },
+        {
+         "name": "Breaker",
+         "text": "#Block takes 1 less ᴅᴍɢ off your *Unleash a Spell*.",
+         "g": "Hit harder"
+        },
+        {
+         "name": "Infuse",
+         "text": "**Maneuver.** Mark 1 Strain: a weapon in #Touch deals +1 ᴅᴍɢ until the next round ends.",
+         "g": "Hit harder"
+        },
+        {
+         "name": "Lash",
+         "text": "On a hit with *Unleash a Spell*, you can also drag the foe into #Touch or throw it to #Step.",
+         "g": "Leave something behind"
+        },
+        {
+         "name": "Brand",
+         "text": "On a hit with *Unleash a Spell*, spend 2 {advantage} to leave the foe Suffering.",
+         "g": "Leave something behind"
         },
         {
          "name": "Dread",
-         "text": "On a hit with *Unleash a Spell*, spend 2 {advantage}: the foe marks 1 Escalation."
+         "text": "On a hit with *Unleash a Spell*, spend 2 {advantage}: the foe marks 1 Escalation.",
+         "g": "Leave something behind"
+        },
+        {
+         "name": "Snare",
+         "text": "On a hit with *Unleash a Spell*, spend 2 {advantage} to leave the foe Pinned.",
+         "g": "Leave something behind"
+        },
+        {
+         "name": "Feast",
+         "text": "On a hit with *Unleash a Spell*, spend 2 {advantage} to clear 1 Strain.",
+         "g": "Leave something behind"
+        },
+        {
+         "name": "Hunt",
+         "text": "On a hit with *Unleash a Spell*, you know where that foe is until the Scene ends, and it can't hide from you.",
+         "g": "Leave something behind"
+        },
+        {
+         "name": "Spite",
+         "text": "**Reaction.** When a foe in #Touch hits you, mark 1 Strain to deal it 1 ᴅᴍɢ.",
+         "g": "Control the fight"
+        },
+        {
+         "name": "Swarm",
+         "text": "**Maneuver.** Once per Scene, small shapes of your magic harry a foe within #Room. Until the next round ends, every attack on it adds 1 {boost} die.",
+         "g": "Control the fight"
+        },
+        {
+         "name": "Feint",
+         "text": "*Secure an Edge* and *Keep Them Busy* with your Key Stat.",
+         "g": "Control the fight"
+        },
+        {
+         "name": "Grasp",
+         "text": "*Wrest Control* and *Give Chase* with your Key Stat, from anywhere within #Step.",
+         "g": "Control the fight"
         }
        ]
       },
@@ -3730,23 +3781,78 @@ window.BH_RULES = {
        "opts": [
         {
          "name": "Wall",
-         "text": "**Reaction.** When a hit lands on you or a #Companion within #Step, mark 1 Strain: it deals 1 less ᴅᴍɢ, on top of any armor."
+         "text": "**Reaction.** When a hit lands on you or a #Companion within #Step, mark 1 Strain: it deals 1 less ᴅᴍɢ, on top of any armor.",
+         "g": "Take the hit"
         },
         {
          "name": "Stand-In",
-         "text": "*Protect Another* with your Key Stat, from where you stand, without moving into #Touch."
+         "text": "*Protect Another* with your Key Stat, from where you stand, without moving into #Touch.",
+         "g": "Take the hit"
         },
         {
-         "name": "Mend",
-         "text": "Once per Scene, *Tend Wounds* with your Key Stat and no Medicine. In a fight, it takes your Action."
+         "name": "Second Skin",
+         "text": "**Maneuver.** Mark 1 Strain to gain 2 Temp HP. You can't have more than 2 from this.",
+         "g": "Take the hit"
+        },
+        {
+         "name": "Rebuke",
+         "text": "**Reaction.** When a foe in #Touch hits you, mark 1 Strain to throw it to #Step after the hit.",
+         "g": "Take the hit"
         },
         {
          "name": "Slip",
-         "text": "**Maneuver.** Mark 1 Strain to vanish and appear anywhere you can see in your hex. A foe you leave can't land its warned attack on you."
+         "text": "**Maneuver.** Mark 1 Strain to vanish and appear anywhere you can see in your hex. A foe you leave can't land its warned attack on you.",
+         "g": "Get clear"
+        },
+        {
+         "name": "Cover",
+         "text": "**Maneuver.** Raise cover in your hex, even where there's none. It lasts until the Scene ends, and anyone there can *Take Cover* behind it.",
+         "g": "Get clear"
+        },
+        {
+         "name": "Veil",
+         "text": "*Sneak Past* with your Key Stat. 1 #Companion in #Touch can use your result.",
+         "g": "Get clear"
+        },
+        {
+         "name": "Way Out",
+         "text": "*Break Away* with your Key Stat, and add 1 {boost} die if a #Companion escapes with you.",
+         "g": "Get clear"
+        },
+        {
+         "name": "Warning",
+         "text": "**Reaction.** Once per Scene, when the Oracle warns of an attack, 1 #Companion within #Room can *Reposition* at once.",
+         "g": "Get clear"
+        },
+        {
+         "name": "Tether",
+         "text": "**Reaction.** When a #Companion within #Room falls, is thrown or is dragged away, mark 1 Strain to pull them to you instead.",
+         "g": "Get clear"
+        },
+        {
+         "name": "Sanctuary",
+         "text": "**Action.** Once per Scene, close off your hex. Until the next round ends, no foe outside it can step in.",
+         "g": "Get clear"
+        },
+        {
+         "name": "Mend",
+         "text": "Once per Scene, *Tend Wounds* with your Key Stat and no Medicine. In a fight, it takes your Action.",
+         "g": "Heal and steady"
         },
         {
          "name": "Ward",
-         "text": "*Weather It* and *Gird Your Mind* with your Key Stat. 1 #Companion in #Touch can use your result."
+         "text": "*Weather It* and *Gird Your Mind* with your Key Stat. 1 #Companion in #Touch can use your result.",
+         "g": "Heal and steady"
+        },
+        {
+         "name": "Soothe",
+         "text": "*Recover* with your Key Stat. It reaches an ally within #Room.",
+         "g": "Heal and steady"
+        },
+        {
+         "name": "Cleanse",
+         "text": "**Maneuver.** Once per Scene, end the Suffering of someone in #Touch, you included.",
+         "g": "Heal and steady"
         }
        ]
       },
@@ -3756,28 +3862,128 @@ window.BH_RULES = {
        "md": "",
        "ctl": "way",
        "k": "w3",
-       "tip": "The small magic you use without thinking. Examples: small flames; birds talk to me; things float when I'm bored. It needs no roll when nothing is at stake.",
-       "ph": "Like: small flames",
+       "tip": "The small magic you use without thinking. Examples: small flames; birds talk to me; things float when I'm bored.",
+       "ph": "Like: small flames, or things I make",
        "opts": [
         {
-         "name": "Helping Hands",
-         "text": "Small things you can see move for you. Your *Interact* reaches #Room and costs no Strain."
+         "name": "Maker",
+         "text": "When you *Craft & Repair*, your magic is your tools and your workshop, and the Oracle sets 1 requirement fewer (1 at least).",
+         "g": "Make things"
         },
         {
-         "name": "Listening",
-         "text": "Once per Scene, ask your Source 1 question about where you are. The Oracle answers truthfully, in its voice."
+         "name": "Mender",
+         "text": "Once per Scene, fix a small broken thing in #Touch, or restore 1 Use to a tool or armor.",
+         "g": "Make things"
+        },
+        {
+         "name": "Shaper",
+         "text": "Reshape plain wood, stone, metal or cloth in #Touch, up to what you could hold in both hands. It keeps its new shape.",
+         "g": "Make things"
+        },
+        {
+         "name": "Enchanter",
+         "text": "When you *Make Camp*, put a little magic in 1 item. The next time someone uses it, they add 1 {boost} die.",
+         "g": "Make things"
+        },
+        {
+         "name": "Brewer",
+         "text": "When you *Make Camp*, brew 1 drink. Whoever drinks it before the next camp clears 2 Strain.",
+         "g": "Make things"
+        },
+        {
+         "name": "Cook",
+         "text": "When you *Make Camp*, 1 Use of Provisions feeds the whole group.",
+         "g": "Make things"
         },
         {
          "name": "Charm",
-         "text": "*Pull Strings* with your Key Stat when you let your magic show."
+         "text": "*Pull Strings* with your Key Stat when you let your magic show.",
+         "g": "People and animals"
+        },
+        {
+         "name": "Far Voice",
+         "text": "Whisper to anyone you can see. They can whisper back.",
+         "g": "People and animals"
+        },
+        {
+         "name": "Many Faces",
+         "text": "Change your hair, eyes, voice or clothes whenever you like. Anyone who knows you well can still tell.",
+         "g": "People and animals"
+        },
+        {
+         "name": "Showpiece",
+         "text": "Once per Scene, a flash of magic draws every eye in the room for a few moments.",
+         "g": "People and animals"
+        },
+        {
+         "name": "Wild Friend",
+         "text": "Small animals understand you. Once per Scene, one tells you what it saw, or runs a small errand.",
+         "g": "People and animals"
+        },
+        {
+         "name": "Listening",
+         "text": "Once per Scene, ask your Source 1 question about where you are. The Oracle answers truthfully, in its voice.",
+         "g": "Know things"
+        },
+        {
+         "name": "Old Memory",
+         "text": "*Recall Lore* with your Key Stat. Your Source remembers.",
+         "g": "Know things"
+        },
+        {
+         "name": "Finder",
+         "text": "*Unearth Secrets* with your Key Stat. Your magic pulls toward what's hidden.",
+         "g": "Know things"
+        },
+        {
+         "name": "Traces",
+         "text": "Touch an object to feel what its last owner felt most strongly while holding it.",
+         "g": "Know things"
+        },
+        {
+         "name": "Dreamer",
+         "text": "When you *Make Camp*, ask the Oracle 1 question about the road ahead. The answer comes as a dream.",
+         "g": "Know things"
+        },
+        {
+         "name": "Helping Hands",
+         "text": "Small things you can see move for you. Your *Interact* reaches #Room and costs no Strain.",
+         "g": "Get around"
         },
         {
          "name": "Wandering",
-         "text": "Rough ground costs you nothing extra, and you cross gaps, water and heights without a link."
+         "text": "Rough ground costs you nothing extra, and you cross gaps, water and heights without a link.",
+         "g": "Get around"
+        },
+        {
+         "name": "Open Door",
+         "text": "*Face the Odds* with your Key Stat to get past locks, doors and traps.",
+         "g": "Get around"
+        },
+        {
+         "name": "Light",
+         "text": "Light or snuff any small light within #Room whenever you like, and you can glow like a lantern.",
+         "g": "Get around"
+        },
+        {
+         "name": "Hidden Pocket",
+         "text": "Keep up to 3 small items in your magic. Nobody can find them, and drawing one is free.",
+         "g": "Get around"
         },
         {
          "name": "Hearth",
-         "text": "When the group *Makes Camp*, your magic keeps everyone warm and hard to find, and 1 #Player clears 1 more Condition."
+         "text": "When the group *Makes Camp*, your magic keeps everyone warm and hard to find, and 1 #Player clears 1 more Condition.",
+         "g": "Look after others"
+        },
+        {
+         "name": "Gardener",
+         "text": "*Scavenge for Resources* with your Key Stat. Plants grow where you ask them to.",
+         "g": "Look after others"
+        },
+        {
+         "name": "Comfort",
+         "text": "Once per Scene, in a quiet moment, a #Companion you sit with clears 1 Strain.",
+         "g": "Look after others"
         }
        ]
       },
@@ -22624,7 +22830,7 @@ window.BH_RULES = {
       }
      },
      "keepStartingMove": true,
-     "page": "*Your magic comes from a Source, and you are a master at shaping it.*\n\n- **Key Stat:** your choice. Every core Move of yours rolls it, and most Conduits pick Willpower.\n- **HP:** 6\n- **Casting:** Fullcaster (Casting Limit 2, plus any bonus you earn)\n- **Suggested Stats:** Willpower 3, Presence 2, Intellect 2, Agility 2, Brawn 1, Cunning 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Channeling, Spellshaping, Arcana, Dragon Lore (or your Source's lore), Sensing Magic, Rituals, Intimidation, Etiquette\n- **Suggested Traits:** Proud, Bold, Curious, Reckless, Calm, Ambitious\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Living Power\n\nWhen you use magic from your **Source**, *Cast a Spell* (or *Unleash a Spell* on a foe) with your **Key Stat**. A casting training word can help.\n\nYou cast in 3 **Ways**. Say each in a few words, as broad as you like: \"with fire\" is enough. Then choose 1 option for it.\n\n- **It fits the Way:** roll as normal\n- **It's another Way's job:** you can fight with your everyday magic, or guard with your fighting magic. Add 1 {setback} die\n- **It fits none of them:** you can't cast it\n- **Two Ways at once:** mark 1 Strain to join 2 Ways into 1 Spell, like fire that burns a foe and walls off your friends. It does both jobs on 1 roll, uses both options if they fit, and adds no {setback}\n\nYou're a **Fullcaster**: your **Casting Limit** is 2, plus any bonus you earn in play. Your body is your arcane focus, so nobody can take it from you.\n\n- **Your Source:** where your magic comes from, like a bloodline, an object, a pact or a place\n- **Your 3 Ways:** how you fight, how you shield yourself and others, and what you do every day\n- **How it shows:** how others can tell you're using it\n\n**How I Fight.** What your magic looks like when you attack. Examples: with fire; with my shadow; a blade of starlight; the air screams.\n\n| Option | What it does |\n| --- | --- |\n| **Lash** | On a hit with *Unleash a Spell*, you can also drag the foe into #Touch or throw it to #Step. |\n| **Bolt** | *Unleash a Spell* reaches #Horizon with no extra {setback}, and cover doesn't help against it. |\n| **Storm** | When *Unleash a Spell* hits an area, it never harms your #Companions. |\n| **Brand** | On a hit with *Unleash a Spell*, spend 2 {advantage} to leave the foe Suffering. |\n| **Blade** | **Maneuver.** Your Source becomes a weapon in your hand until the Scene ends. *Trade Blows* with it using your Key Stat. It deals 2 Magical ᴅᴍɢ, and nobody can take it from you. |\n| **Dread** | On a hit with *Unleash a Spell*, spend 2 {advantage}: the foe marks 1 Escalation. |\n\n**How I Shield Us.** What keeps you and your friends from harm. Examples: with ice; with warm light; I step through shadows; the wind turns arrows.\n\n| Option | What it does |\n| --- | --- |\n| **Wall** | **Reaction.** When a hit lands on you or a #Companion within #Step, mark 1 Strain: it deals 1 less ᴅᴍɢ, on top of any armor. |\n| **Stand-In** | *Protect Another* with your Key Stat, from where you stand, without moving into #Touch. |\n| **Mend** | Once per Scene, *Tend Wounds* with your Key Stat and no Medicine. In a fight, it takes your Action. |\n| **Slip** | **Maneuver.** Mark 1 Strain to vanish and appear anywhere you can see in your hex. A foe you leave can't land its warned attack on you. |\n| **Ward** | *Weather It* and *Gird Your Mind* with your Key Stat. 1 #Companion in #Touch can use your result. |\n\n**What I Do Every Day.** The small magic you use without thinking. Examples: small flames; birds talk to me; things float when I'm bored. It needs no roll when nothing is at stake.\n\n| Option | What it does |\n| --- | --- |\n| **Helping Hands** | Small things you can see move for you. Your *Interact* reaches #Room and costs no Strain. |\n| **Listening** | Once per Scene, ask your Source 1 question about where you are. The Oracle answers truthfully, in its voice. |\n| **Charm** | *Pull Strings* with your Key Stat when you let your magic show. |\n| **Wandering** | Rough ground costs you nothing extra, and you cross gaps, water and heights without a link. |\n| **Hearth** | When the group *Makes Camp*, your magic keeps everyone warm and hard to find, and 1 #Player clears 1 more Condition. |\n\n### Arcane Arts\n\nArts shape your Spells. Your sheet lists them all on the Class Options tab.\n\n- **Minor Arts:** you know 3, and learn 1 more at Levels 3, 5, 7 and 9. Apply up to 2 to a Spell of ᴍᴀɢ 1 or higher\n- **Major Arts:** you only learn them from Feats, Class Features, a capstone or a Path. One takes the room of 2 Minor Arts, and costs Strain equal to half the Spell's ᴍᴀɢ, rounded down\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Living Power (Source, 3 Ways) · 3 Minor Arts |\n| 2 | A Feat |\n| 3 | Raw Power or Overflow · 1 Minor Art |\n| 4 | A Feat |\n| 5 | 1 Minor Art |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 Minor Art |\n| 8 | A Feat |\n| 9 | 1 Minor Art |\n| 10 | Avatar, Limitless or Master of Arts |\n\n### Level 3: Raw Power or Overflow\n\nChoose 1.\n\n**Raw Power:** Once per Scene, add **+2 ᴅᴍɢ** of the same type to *Unleash a Spell*, or to a battle Move that deals Magical ᴅᴍɢ.\n\n**Overflow:** you have Surge equal to half your Level, rounded up. It all comes back when you *Make Camp*. Each use below takes your Maneuver.\n\n- **Pay in Surge** (Surge equal to the Spell's ᴍᴀɢ, at least 1): when you *Cast a Spell* and get a Success with Threat, choose no cost.\n- **Lend Power** (1 or 2 Surge): you or a #Player within #Step adds that many {boost} dice to a Move this round.\n- **Imbue** (1 Surge): an item within #Touch gains #Magical until the Scene ends.\n- **Mantle** (1 to 3 Surge): roll that many {boost} dice and nothing else. Until you *Make Camp*, gain Temp HP equal to {advantage} × {success} (no {success} counts as 1).\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Greater Art** | Learn 1 Major Art. |\n| **Grander Art** | Learn 1 more Major Art. You need Greater Art first. |\n| **Your Price** | Choose a Price. When a Spell of yours gets a Success with Threat, you can take it instead of any other cost, and your next Spell adds 1 {boost} die. Swap it when you *Make Camp*. |\n| **Quickened** | **Maneuver.** Once per Scene, *Cast a Spell* of ᴍᴀɢ 0. |\n| **Spell Shield** | **Maneuver.** Once per Scene, ward a #Companion within #Room. The next hit on them this round deals 2 less ᴅᴍɢ. |\n| **Unfettered** | You can *Cast a Spell* while gagged, bound or Pinned. |\n| **Resonance** | **Reaction.** Once per round, when someone other than you casts a Spell within #Room and you want it to work, they add 1 {boost} die. |\n| **Another Way** | Choose a second option for 1 of your Ways, and say what it looks like. |\n| **Overchannel** | When you *Cast a Spell*, mark 1 Strain to upgrade 1 {ability} die to {proficiency}. |\n| **Wellspring** | When you *Take a Breather*, clear 1 Condition on top of what you choose. |\n\n**Prices,** for the *Your Price* Feat:\n\n| Price | What it does |\n| --- | --- |\n| **Recoil** | The power tears through you: lose 1 HP. |\n| **Spent** | Your next *Cast a Spell* this Scene adds 1 {setback} die. |\n| **Temptation** | The Oracle names something selfish your power wants. Do it before the Scene ends, or take Torn. |\n| **Laid Bare** | Your magic gives away a secret about you or your Source. The Oracle says who learns it. |\n| **Untamed** | The magic lingers in that area until the Scene ends, like spreading flames or slick frost. The Oracle says what it does to anyone there, you included. |\n| **Numbed** | The Oracle picks one of your senses. It's gone until the Scene ends. |\n| **Flare-Up** | Once per Scene. Until it ends, your Spells deal +1 ᴅᴍɢ, but each also catches 1 extra target the Oracle picks. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Arcane Mastery** | Learn 2 Major Arts. |\n| **Deep Well** | Each of your Spells has room for 1 more Minor Art, even beside a Major Art. |\n| **Second Source** | Gain a second Source, with its own look for each of your Ways. |\n| **Counterspell** | **Reaction.** Once per Scene, when someone within #Field casts a Spell, or the Oracle warns of one, *Cast a Spell* to stop it. It's Average, or Hard if its ᴍᴀɢ is 2 or more. On a Success, it does nothing. |\n| **Source Skin** | While you wear no armor, hits deal 1 less ᴅᴍɢ to you. |\n| **Borrowed Art** | When you *Make Camp*, choose 1 Major Art to know until you next do. Once per Scene, you can also apply a Minor Art you don't know. |\n| **Kin to the Source** | Choose 1 damage type that fits your Source. It deals you no ᴅᴍɢ and can't make you Suffering. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Avatar** | Once per Session, become your Source until the Scene ends. Your Casting Limit goes up by 1, and you add 1 {boost} die when you *Cast a Spell*. |\n| **Limitless** | Once per Session, *Cast a Spell* above your Casting Limit as if it were at your limit. |\n| **Master of Arts** | Learn 2 Major Arts. Once per Session, use a Major Art for no Strain. |\n"
+     "page": "*Your magic comes from a Source, and you are a master at shaping it.*\n\n- **Key Stat:** your choice. Every core Move of yours rolls it, and most Conduits pick Willpower.\n- **HP:** 6\n- **Casting:** Fullcaster (Casting Limit 2, plus any bonus you earn)\n- **Suggested Stats:** Willpower 3, Presence 2, Intellect 2, Agility 2, Brawn 1, Cunning 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Channeling, Spellshaping, Arcana, Dragon Lore (or your Source's lore), Sensing Magic, Rituals, Intimidation, Etiquette\n- **Suggested Traits:** Proud, Bold, Curious, Reckless, Calm, Ambitious\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Living Power\n\nWhen you use magic from your **Source**, *Cast a Spell* (or *Unleash a Spell* on a foe) with your **Key Stat**. A casting training word can help.\n\nYou cast in 3 **Ways**. Say each in a few words, as broad as you like: \"with fire\" is enough. Then choose 1 option for it, or write your own with the Oracle.\n\n- **It fits the Way:** roll as normal\n- **It's another Way's job:** you can fight with your everyday magic, or guard with your fighting magic. Add 1 {setback} die\n- **It fits none of them:** you can't cast it\n- **Two Ways at once:** mark 1 Strain to join 2 Ways into 1 Spell, like fire that burns a foe and walls off your friends. It does both jobs on 1 roll, uses both options if they fit, and adds no {setback}\n\nYou're a **Fullcaster**: your **Casting Limit** is 2, plus any bonus you earn in play. Your body is your arcane focus, so nobody can take it from you.\n\n- **Your Source:** where your magic comes from, like a bloodline, an object, a pact or a place\n- **Your 3 Ways:** how you fight, how you shield yourself and others, and what you do every day\n- **How it shows:** how others can tell you're using it\n\n**How I Fight.** What your magic looks like when you attack. Examples: with fire; with my shadow; a blade of starlight; the air screams.\n\n*Hit harder*\n\n| Option | What it does |\n| --- | --- |\n| **Bolt** | *Unleash a Spell* reaches #Horizon with no extra {setback}, and cover doesn't help against it. |\n| **Storm** | When *Unleash a Spell* hits an area, it never harms your #Companions. |\n| **Blade** | **Maneuver.** Your Source becomes a weapon in your hand until the Scene ends. *Trade Blows* with it using your Key Stat. It deals 2 Magical ᴅᴍɢ, and nobody can take it from you. |\n| **Breaker** | #Block takes 1 less ᴅᴍɢ off your *Unleash a Spell*. |\n| **Infuse** | **Maneuver.** Mark 1 Strain: a weapon in #Touch deals +1 ᴅᴍɢ until the next round ends. |\n\n*Leave something behind*\n\n| Option | What it does |\n| --- | --- |\n| **Lash** | On a hit with *Unleash a Spell*, you can also drag the foe into #Touch or throw it to #Step. |\n| **Brand** | On a hit with *Unleash a Spell*, spend 2 {advantage} to leave the foe Suffering. |\n| **Dread** | On a hit with *Unleash a Spell*, spend 2 {advantage}: the foe marks 1 Escalation. |\n| **Snare** | On a hit with *Unleash a Spell*, spend 2 {advantage} to leave the foe Pinned. |\n| **Feast** | On a hit with *Unleash a Spell*, spend 2 {advantage} to clear 1 Strain. |\n| **Hunt** | On a hit with *Unleash a Spell*, you know where that foe is until the Scene ends, and it can't hide from you. |\n\n*Control the fight*\n\n| Option | What it does |\n| --- | --- |\n| **Spite** | **Reaction.** When a foe in #Touch hits you, mark 1 Strain to deal it 1 ᴅᴍɢ. |\n| **Swarm** | **Maneuver.** Once per Scene, small shapes of your magic harry a foe within #Room. Until the next round ends, every attack on it adds 1 {boost} die. |\n| **Feint** | *Secure an Edge* and *Keep Them Busy* with your Key Stat. |\n| **Grasp** | *Wrest Control* and *Give Chase* with your Key Stat, from anywhere within #Step. |\n\n**How I Shield Us.** What keeps you and your friends from harm. Examples: with ice; with warm light; I step through shadows; the wind turns arrows.\n\n*Take the hit*\n\n| Option | What it does |\n| --- | --- |\n| **Wall** | **Reaction.** When a hit lands on you or a #Companion within #Step, mark 1 Strain: it deals 1 less ᴅᴍɢ, on top of any armor. |\n| **Stand-In** | *Protect Another* with your Key Stat, from where you stand, without moving into #Touch. |\n| **Second Skin** | **Maneuver.** Mark 1 Strain to gain 2 Temp HP. You can't have more than 2 from this. |\n| **Rebuke** | **Reaction.** When a foe in #Touch hits you, mark 1 Strain to throw it to #Step after the hit. |\n\n*Get clear*\n\n| Option | What it does |\n| --- | --- |\n| **Slip** | **Maneuver.** Mark 1 Strain to vanish and appear anywhere you can see in your hex. A foe you leave can't land its warned attack on you. |\n| **Cover** | **Maneuver.** Raise cover in your hex, even where there's none. It lasts until the Scene ends, and anyone there can *Take Cover* behind it. |\n| **Veil** | *Sneak Past* with your Key Stat. 1 #Companion in #Touch can use your result. |\n| **Way Out** | *Break Away* with your Key Stat, and add 1 {boost} die if a #Companion escapes with you. |\n| **Warning** | **Reaction.** Once per Scene, when the Oracle warns of an attack, 1 #Companion within #Room can *Reposition* at once. |\n| **Tether** | **Reaction.** When a #Companion within #Room falls, is thrown or is dragged away, mark 1 Strain to pull them to you instead. |\n| **Sanctuary** | **Action.** Once per Scene, close off your hex. Until the next round ends, no foe outside it can step in. |\n\n*Heal and steady*\n\n| Option | What it does |\n| --- | --- |\n| **Mend** | Once per Scene, *Tend Wounds* with your Key Stat and no Medicine. In a fight, it takes your Action. |\n| **Ward** | *Weather It* and *Gird Your Mind* with your Key Stat. 1 #Companion in #Touch can use your result. |\n| **Soothe** | *Recover* with your Key Stat. It reaches an ally within #Room. |\n| **Cleanse** | **Maneuver.** Once per Scene, end the Suffering of someone in #Touch, you included. |\n\n**What I Do Every Day.** The small magic you use without thinking. Examples: small flames; birds talk to me; things float when I'm bored.\n\n*Make things*\n\n| Option | What it does |\n| --- | --- |\n| **Maker** | When you *Craft & Repair*, your magic is your tools and your workshop, and the Oracle sets 1 requirement fewer (1 at least). |\n| **Mender** | Once per Scene, fix a small broken thing in #Touch, or restore 1 Use to a tool or armor. |\n| **Shaper** | Reshape plain wood, stone, metal or cloth in #Touch, up to what you could hold in both hands. It keeps its new shape. |\n| **Enchanter** | When you *Make Camp*, put a little magic in 1 item. The next time someone uses it, they add 1 {boost} die. |\n| **Brewer** | When you *Make Camp*, brew 1 drink. Whoever drinks it before the next camp clears 2 Strain. |\n| **Cook** | When you *Make Camp*, 1 Use of Provisions feeds the whole group. |\n\n*People and animals*\n\n| Option | What it does |\n| --- | --- |\n| **Charm** | *Pull Strings* with your Key Stat when you let your magic show. |\n| **Far Voice** | Whisper to anyone you can see. They can whisper back. |\n| **Many Faces** | Change your hair, eyes, voice or clothes whenever you like. Anyone who knows you well can still tell. |\n| **Showpiece** | Once per Scene, a flash of magic draws every eye in the room for a few moments. |\n| **Wild Friend** | Small animals understand you. Once per Scene, one tells you what it saw, or runs a small errand. |\n\n*Know things*\n\n| Option | What it does |\n| --- | --- |\n| **Listening** | Once per Scene, ask your Source 1 question about where you are. The Oracle answers truthfully, in its voice. |\n| **Old Memory** | *Recall Lore* with your Key Stat. Your Source remembers. |\n| **Finder** | *Unearth Secrets* with your Key Stat. Your magic pulls toward what's hidden. |\n| **Traces** | Touch an object to feel what its last owner felt most strongly while holding it. |\n| **Dreamer** | When you *Make Camp*, ask the Oracle 1 question about the road ahead. The answer comes as a dream. |\n\n*Get around*\n\n| Option | What it does |\n| --- | --- |\n| **Helping Hands** | Small things you can see move for you. Your *Interact* reaches #Room and costs no Strain. |\n| **Wandering** | Rough ground costs you nothing extra, and you cross gaps, water and heights without a link. |\n| **Open Door** | *Face the Odds* with your Key Stat to get past locks, doors and traps. |\n| **Light** | Light or snuff any small light within #Room whenever you like, and you can glow like a lantern. |\n| **Hidden Pocket** | Keep up to 3 small items in your magic. Nobody can find them, and drawing one is free. |\n\n*Look after others*\n\n| Option | What it does |\n| --- | --- |\n| **Hearth** | When the group *Makes Camp*, your magic keeps everyone warm and hard to find, and 1 #Player clears 1 more Condition. |\n| **Gardener** | *Scavenge for Resources* with your Key Stat. Plants grow where you ask them to. |\n| **Comfort** | Once per Scene, in a quiet moment, a #Companion you sit with clears 1 Strain. |\n\n### Arcane Arts\n\nArts shape your Spells. Your sheet lists them all on the Class Options tab.\n\n- **Minor Arts:** you know 3, and learn 1 more at Levels 3, 5, 7 and 9. Apply up to 2 to a Spell of ᴍᴀɢ 1 or higher\n- **Major Arts:** you only learn them from Feats, Class Features, a capstone or a Path. One takes the room of 2 Minor Arts, and costs Strain equal to half the Spell's ᴍᴀɢ, rounded down\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Living Power (Source, 3 Ways) · 3 Minor Arts |\n| 2 | A Feat |\n| 3 | Raw Power or Overflow · 1 Minor Art |\n| 4 | A Feat |\n| 5 | 1 Minor Art |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 Minor Art |\n| 8 | A Feat |\n| 9 | 1 Minor Art |\n| 10 | Avatar, Limitless or Master of Arts |\n\n### Level 3: Raw Power or Overflow\n\nChoose 1.\n\n**Raw Power:** Once per Scene, add **+2 ᴅᴍɢ** of the same type to *Unleash a Spell*, or to a battle Move that deals Magical ᴅᴍɢ.\n\n**Overflow:** you have Surge equal to half your Level, rounded up. It all comes back when you *Make Camp*. Each use below takes your Maneuver.\n\n- **Pay in Surge** (Surge equal to the Spell's ᴍᴀɢ, at least 1): when you *Cast a Spell* and get a Success with Threat, choose no cost.\n- **Lend Power** (1 or 2 Surge): you or a #Player within #Step adds that many {boost} dice to a Move this round.\n- **Imbue** (1 Surge): an item within #Touch gains #Magical until the Scene ends.\n- **Mantle** (1 to 3 Surge): roll that many {boost} dice and nothing else. Until you *Make Camp*, gain Temp HP equal to {advantage} × {success} (no {success} counts as 1).\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Greater Art** | Learn 1 Major Art. |\n| **Grander Art** | Learn 1 more Major Art. You need Greater Art first. |\n| **Your Price** | Choose a Price. When a Spell of yours gets a Success with Threat, you can take it instead of any other cost, and your next Spell adds 1 {boost} die. Swap it when you *Make Camp*. |\n| **Quickened** | **Maneuver.** Once per Scene, *Cast a Spell* of ᴍᴀɢ 0. |\n| **Spell Shield** | **Maneuver.** Once per Scene, ward a #Companion within #Room. The next hit on them this round deals 2 less ᴅᴍɢ. |\n| **Unfettered** | You can *Cast a Spell* while gagged, bound or Pinned. |\n| **Resonance** | **Reaction.** Once per round, when someone other than you casts a Spell within #Room and you want it to work, they add 1 {boost} die. |\n| **Another Way** | Choose a second option for 1 of your Ways, and say what it looks like. |\n| **Overchannel** | When you *Cast a Spell*, mark 1 Strain to upgrade 1 {ability} die to {proficiency}. |\n| **Wellspring** | When you *Take a Breather*, clear 1 Condition on top of what you choose. |\n\n**Prices,** for the *Your Price* Feat:\n\n| Price | What it does |\n| --- | --- |\n| **Recoil** | The power tears through you: lose 1 HP. |\n| **Spent** | Your next *Cast a Spell* this Scene adds 1 {setback} die. |\n| **Temptation** | The Oracle names something selfish your power wants. Do it before the Scene ends, or take Torn. |\n| **Laid Bare** | Your magic gives away a secret about you or your Source. The Oracle says who learns it. |\n| **Untamed** | The magic lingers in that area until the Scene ends, like spreading flames or slick frost. The Oracle says what it does to anyone there, you included. |\n| **Numbed** | The Oracle picks one of your senses. It's gone until the Scene ends. |\n| **Flare-Up** | Once per Scene. Until it ends, your Spells deal +1 ᴅᴍɢ, but each also catches 1 extra target the Oracle picks. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Arcane Mastery** | Learn 2 Major Arts. |\n| **Deep Well** | Each of your Spells has room for 1 more Minor Art, even beside a Major Art. |\n| **Second Source** | Gain a second Source, with its own look for each of your Ways. |\n| **Counterspell** | **Reaction.** Once per Scene, when someone within #Field casts a Spell, or the Oracle warns of one, *Cast a Spell* to stop it. It's Average, or Hard if its ᴍᴀɢ is 2 or more. On a Success, it does nothing. |\n| **Source Skin** | While you wear no armor, hits deal 1 less ᴅᴍɢ to you. |\n| **Borrowed Art** | When you *Make Camp*, choose 1 Major Art to know until you next do. Once per Scene, you can also apply a Minor Art you don't know. |\n| **Kin to the Source** | Choose 1 damage type that fits your Source. It deals you no ᴅᴍɢ and can't make you Suffering. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Avatar** | Once per Session, become your Source until the Scene ends. Your Casting Limit goes up by 1, and you add 1 {boost} die when you *Cast a Spell*. |\n| **Limitless** | Once per Session, *Cast a Spell* above your Casting Limit as if it were at your limit. |\n| **Master of Arts** | Learn 2 Major Arts. Once per Session, use a Major Art for no Strain. |\n"
     },
     "savant": {
      "key": "Cunning",

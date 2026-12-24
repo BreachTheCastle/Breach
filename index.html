@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798089155605">
+<meta name="bh-build" content="1798089677437">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1826,6 +1826,7 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .mv-row > ul { padding: 0 9px 7px 26px; }
 .e2-which { display: flex; gap: 6px; align-items: center; margin: 4px 0; font-size: 13px; } .e2-which select { flex: 1; min-width: 0; }
 .e2-adds { margin: 4px 0; padding-left: 18px; } .e2-adds li { margin: 2px 0; }
+.way-all { margin-top: 4px; font-size: 14px; } .way-all > summary { cursor: pointer; width: fit-content; } .way-all p { margin: 3px 0; } .way-all .label { display: block; margin: 8px 0 2px; }
 .mv .rolled { box-shadow: inset 0 0 0 2px var(--oc); }
 .mv .rolled .res-k::after { content: "You rolled this"; margin-left: 6px; padding: 0 6px; border-radius: 8px; background: var(--oc); color: #fff; font-size: 11px; }
 .res { margin: 4px 0; } .res-k { font-weight: 700; white-space: nowrap; display: inline-flex; gap: 3px; align-items: center; margin-right: 7px; }
@@ -2979,7 +2980,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798089155605"></script>
+<script src="rules.js?v=1798089677437"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -3853,7 +3854,7 @@ return { LOOKS, FONTS, dressUp, COVER, thumb, bat, use, art, stats, levels, afte
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798089155605"></script>
+<script src="cloud.js?v=1798089677437"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6158,7 +6159,14 @@ function drawStartingMoveSection() {
   const skillMax = Math.min(skillRows.length, (ver === "Improviser" ? 2 : 3) + 2 * [3, 5, 7, 9].filter(L => L <= lv).length + (has("New Tricks") ? 2 : 0));
   const skillN = skillRows.filter(i => String(state.fields?.[i] ?? "").trim()).length;
   body += e2VersionHtml();
-  const way = (path, opts, name) => { const cur = getField(path) || "", o = opts.find(x => x.name === cur); return `<select class="write pick-sel" data-path="${path}" data-redraw="1" aria-label="${escapeHtml(name)}"><option value="">Choose what it does…</option>${opts.map(x => `<option${x.name === cur ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}</select>${o ? `<div class="pick-text"><b>${escapeHtml(o.name)}.</b> ${formatRules(o.text).replace(/^<p>|<\/p>$/g, "")}</div>` : ""}`; };
+  /** A Way's option: a list in groups, your own, and every option with its text to read before choosing. */
+  const way = (path, opts, name) => {
+    const cur = getField(path) || "", o = opts.find(x => x.name === cur), groups = [...new Set(opts.map(x => x.g || ""))], txt = x => formatRules(x.text).replace(/^<p>|<\/p>$/g, "");
+    const list = g => opts.filter(x => (x.g || "") === g).map(x => `<option${x.name === cur ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("");
+    return `<select class="write pick-sel" data-path="${path}" data-redraw="1" aria-label="${escapeHtml(name)}"><option value="">Choose what it does…</option>${groups.map(g => g ? `<optgroup label="${escapeHtml(g)}">${list(g)}</optgroup>` : list(g)).join("")}${ownOpt(cur)}</select>`
+      + (o ? `<div class="pick-text"><b>${escapeHtml(o.name)}.</b> ${txt(o)}</div>` : ownBox(cur, path.replace("move.fields.", "move.ownpick."), "Write what it does, and agree it with the Oracle"))
+      + `<details class="way-all"><summary>Read all ${opts.length} options</summary>${groups.map(g => `${g ? `<div class="label">${escapeHtml(g)}</div>` : ""}${opts.filter(x => (x.g || "") === g).map(x => `<p><b>${escapeHtml(x.name)}.</b> ${txt(x)}</p>`).join("")}`).join("")}</details>`;
+  };
   move.blocks.forEach((b, i) => {
     // A block with its own key keeps its answers when the blocks around it change.
     const fk = b.k ?? i;
