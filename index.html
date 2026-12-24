@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798104413286">
+<meta name="bh-build" content="1798104921224">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1828,7 +1828,10 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .mv-row > summary:hover, .mv-row > summary:focus-visible { background: color-mix(in srgb, var(--oc) 10%, transparent); }
 .mv .mv-row .res-k { display: flex; margin: 0; }
 .mv-row:not([open]) .res-t { display: block; font-size: .94em; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .82; }
+.mv-row[open] .res-names { display: none; }
 .mv-row > ul { padding: 0 9px 7px 26px; }
+.mv-rest { margin: 5px 0 2px; font-size: .95em; } .mv-rest > summary { cursor: pointer; width: fit-content; min-height: 26px; line-height: 26px; font-weight: 700; } .mv-rest > summary .hint { font-weight: 400; }
+.rules .mv ul { list-style: disc; }
 .e2-which { display: flex; gap: 6px; align-items: center; margin: 4px 0; font-size: 13px; } .e2-which select { flex: 1; min-width: 0; }
 .e2-adds { margin: 4px 0; padding-left: 18px; } .e2-adds li { margin: 2px 0; }
 .way-all { margin-top: 4px; font-size: 14px; } .way-all > summary { cursor: pointer; width: fit-content; } .way-all p { margin: 3px 0; } .way-all .label { display: block; margin: 8px 0 2px; }
@@ -3072,7 +3075,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798104413286"></script>
+<script src="rules.js?v=1798104921224"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -3192,7 +3195,9 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
     }
     const row = (r) => {
       const [k, label] = RES[r.key], main = r.key === "success" || r.key === "failure" || rows.length === 1 || !!opts.only;
-      const head = `<span class="res-k">${sym(k)}${label}</span><span class="res-t">${inline(esc(r.text), opts)}</span>`;
+      // Closed, a line that ends in "Choose 1:" names its options.
+      const names = !main && /:\s*$/.test(r.text) && r.list.length ? ` <span class="res-names">${r.list.map((t) => (/^\*([^*]+?):?\*/.exec(t) || [])[1]).filter(Boolean).map(esc).join(", ")}</span>` : "";
+      const head = `<span class="res-k">${sym(k)}${label}</span><span class="res-t">${inline(esc(r.text), opts)}${names}</span>`;
       const list = items(r.list) + (r.shared ? `<div class="mv-from">Choose from</div>${items(r.shared)}` : "");
       const cls = `res res-${r.key === "plus" ? "plus" : k}`;
       return main ? `<div class="${cls} mv-main" data-res="${r.key}">${head}</div>${list ? `<div class="mv-list">${list}</div>` : ""}`
@@ -4173,7 +4178,7 @@ return { LOOKS, FONTS, BODY: READ, PARTS, dressUp, COVER, thumb, bat, use, art, 
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798104413286"></script>
+<script src="cloud.js?v=1798104921224"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -4239,7 +4244,8 @@ function lv3Text(k) {
 }
 /** A drawn icon from the sprite at the top of the page. */
 const ico = name => `<svg class="ico" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-const stripMarks = s => String(s ?? "").replace(/\*+/g, "").replace(/\[\[([^\]]*)\]\]/g, "$1");
+const RES_WORDS = { success: "Success", plus: "Success with Advantage", threat: "Success with Threat", failure: "Failure", advantage: "Failure with Advantage", worse: "Failure with Threat", triumph: "Triumph", despair: "Despair" };
+const stripMarks = s => String(s ?? "").replace(/^@(success|plus|threat|failure|advantage|worse|triumph|despair) /gm, (m, k) => RES_WORDS[k] + ": ").replace(/\*+/g, "").replace(/\[\[([^\]]*)\]\]/g, "$1");
 
 const STATS = ["AGI", "FIN", "INS", "KNO", "PRE", "STR"];
 const AFFLICTIONS = ["Acid", "Bleed", "Burn", "Frost", "Hex", "Horror", "Shock", "Venom", "Wither"];
@@ -5085,7 +5091,28 @@ function gearCards(par, opts) {
 /** Plain "1 Boost die" or "2 Advantage" in rules text gets its dice or result symbol, like the tokens do. */
 const autoSymbols = s => String(s).replace(/\b(Boost|Setback|Challenge|Difficulty|Proficiency|Ability) (die|dice)\b/g, (m, w, d) => `{${w.toLowerCase()}} ${d}`)
   .replace(/\b(\d+) (Advantage|Threat|Triumph|Despair)\b/g, (m, n, w) => `${n} {${w.toLowerCase()}}`);
+/** The results a power leaves out. It takes them from the Move its text names: an attack is Trade Blows, and anything else uses the shared lines (e2.anyRoll).
+ A Grimoire with several Spells can name more than one Move, and gets one list for each. */
+function restResults(text) {
+  const out = new Map(), parts = String(text).split(/^(?=\s*✷ \*\*Success:\*\*)/m), moves = E2R().moves || [];
+  for (let i = 1; i < parts.length; i++) {
+    const before = i > 1 ? parts[i - 1].replace(/^\s*✷.*$/gm, "") : parts[0];   // the words that lead into these results
+    const has = [["success", /✷ \*\*Success:/], ["plus", /✷ \*\*Success with Advantage:/], ["threat", /✷ \*\*Success with Threat:/], ["failure", /✷ \*\*Failure:/], ["advantage", /✷ \*\*Failure with Advantage:/], ["worse", /✷ \*\*Failure with Threat:/], ["triumph", /✷ \*\*Triumph:/], ["despair", /✷ \*\*Despair:/]].filter(([, re]) => re.test(parts[i])).map(([k]) => k);
+    const named = t => { const l = [...t.matchAll(/\*([A-Z][\w' ]+?)\*/g)].map(m => moves.find(x => x.name === m[1] && /^@success/m.test(x.md))).filter(Boolean); return i > 1 ? l[l.length - 1] : l[0]; };
+    const m = named(before) || (/\battack(?=[.,]| (?:an?|every|each|it|them|with|up|\d)\b)|\bmake (?:1|an) attack\b/i.test(before) ? moves.find(x => x.name === "Trade Blows") : i > 1 ? named(parts[0]) : null);
+    const keys = ["success", "plus", "threat", "failure", "advantage", "worse", "triumph", "despair"].filter(k => !has.includes(k)), id = (m?.name || "") + keys;
+    if (keys.length && !out.has(id)) out.set(id, { name: m?.name || "", md: m?.md || E2R().anyRoll || "", keys });
+  }
+  return [...out.values()].map(x => `<details class="mv-rest"><summary>Every other result${x.name ? ` <span class="hint">from ${escapeHtml(x.name)}</span>` : ""}</summary>${e2md(x.md, x.keys)}</details>`).join("");
+}
 function formatRules(text, opts = {}) {
+  // A power with all 8 results reads the same as a Move. One with only some of them offers the rest below.
+  if (typeof text === "string" && /^@success /m.test(text)) return e2md(text);
+  if (typeof text === "string" && opts.tips !== false && window.BHMD && /^\s*✷ \*\*Success:\*\*/m.test(text)) return formatRulesText(text, opts) + restResults(text);
+  return formatRulesText(text, opts);
+}
+window.bhRest = restResults; window.bhFmt = t => formatRules(t);   // tests read these
+function formatRulesText(text, opts = {}) {
   if (typeof text === "string" && opts.symbols !== false) text = autoSymbols(text);
   let h = formatRulesBase(text, opts);
   // A Move named alone in italics shows its text on hover, the same as on the rules pages.
@@ -9283,10 +9310,20 @@ function e2Word(r) {
 }
 /** Every result line a roll adds up to, in reading order: Success or Failure, what's left over, then Triumph and Despair. */
 const e2ResultKeys = r => [r.success ? "success" : "failure", r.net.adv > 0 ? (r.success ? "plus" : "advantage") : r.net.adv < 0 ? (r.success ? "threat" : "worse") : "", r.net.triumph ? "triumph" : "", r.net.despair ? "despair" : ""].filter(Boolean);
+/** Every Move with results to look up: this character's own first (starting Move, Path Moves, Talents), then the rest. */
+function rolledMoves() {
+  const s = sheet(), own = [], add = (name, md) => { if (/^@success /m.test(md || "") && !own.some(x => x.name === name)) own.push({ name, md, own: true }); };
+  if (s?.e2) {
+    const mv = charClass()?.move; (mv?.blocks || []).forEach(b => add(mv.name, b.md));
+    (s.paths || []).forEach(p => (((p.pid ? s.custom?.paths?.find(x => x.id === p.pid) : R.paths.find(x => x.name === p.name))?.moves) || []).forEach(m => { if (p.moves?.[dotless(moveKey(m))]?.have) add(m.name, m.text); }));
+    (s.talents || []).forEach(n => { const t = (R.talents || []).find(x => x.name === n); if (t) add(t.name, t.rules); });
+  }
+  return [...own, ...(E2R().moves || []).filter(m => /^@success/m.test(m.md))];
+}
 /** What the roll means, one line for each thing that applies. With a Move chosen, the Move's own lines say it. */
 function e2MeaningHtml(r, move) {
   const n = r.net, adv = Math.max(0, n.adv), thr = Math.max(0, -n.adv), out = [];
-  const m = move && (E2R().moves || []).find(x => x.name === move && /^@success/m.test(x.md));
+  const m = move && rolledMoves().find(x => x.name === move);
   if (!m) {
     out.push(r.success ? "<b>Success:</b> you do it." : "<b>Failure:</b> you don't do it. The Oracle makes a soft Move, and you mark 1 Experience (2 a Session at most).");
     if (adv) out.push(r.success ? "<b>With Advantage:</b> you also get the Move's extra." : "<b>With Advantage:</b> some good comes of it anyway.");
@@ -9353,7 +9390,7 @@ function e2ResultHtml(r, li, open) {
   const faces = r.dice.map((d, j) => `<span class="e2-face" style="--i:${j}" title="${E2_DIE_INFO[d.kind].name} die (${E2_DIE_INFO[d.kind].size}) landed on side ${d.face}">${e2Die(d.kind)}${d.syms.length ? d.syms.map(x => e2Sym(E2_CODE[x])).join("") : '<small class="hint">blank</small>'}${edit ? `<button class="remove e2-drop" data-rl="e2drop" data-log="${li}" data-i="${j}" aria-label="Take this ${d.kind} die away" title="Take this die away">×</button>` : ""}</span>`).join("");
   const add = edit ? `<div class="e2-addafter"><span class="hint">Add a die:</span>${E2_ORDER.map(k => `<button class="btn small outline" data-rl="e2addafter" data-log="${li}" data-k="${k}" aria-label="Roll one more ${k} die" title="Roll one more ${k} die">＋${e2Die(k)}</button>`).join("")}</div>` : "";
   return `<div class="e2-faces">${faces}</div><div class="e2-net">${parts.map(p => `<span>${p}</span>`).join("")}</div>
-    ${open ? `<label class="e2-which">Which Move? <select class="write" data-rl="e2move"><option value="">Any Move</option>${(E2R().moves || []).filter(m => /^@success/m.test(m.md)).map(m => `<option${m.name === rollerState.e2move ? " selected" : ""}>${escapeHtml(m.name)}</option>`).join("")}</select></label>` : ""}
+    ${open ? `<label class="e2-which">Which Move? <select class="write" data-rl="e2move"><option value="">Any Move</option>${rolledMoves().map(m => `<option${m.name === rollerState.e2move ? " selected" : ""}>${escapeHtml(m.name)}</option>`).join("")}</select></label>` : ""}
     <div class="e2-meaning">${e2MeaningHtml(r, open ? rollerState.e2move : "")}</div>
     <details class="e2-why"${open ? " open" : ""}><summary>What happened in this roll</summary>${e2Breakdown(r)}</details>${add}`;
 }
