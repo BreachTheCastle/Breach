@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798109955867">
+<meta name="bh-build" content="1798120986899">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1756,7 +1756,7 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 [data-section="turn"] .e2-rules { columns: 3 270px; column-gap: 28px; } [data-section="turn"] .e2-rules > p:first-child { margin-top: 0; } [data-section="turn"] .e2-rules li { break-inside: avoid; } [data-section="turn"] .e2-rules p:has(+ ul) { break-after: avoid; }
 .att-slot { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 3px 0; border-bottom: 1px dotted var(--line, #d8c9a8); } .att-slot .btn { margin-left: auto; } .att-slot select, .att-slot .bh-dd { flex: 1; min-width: 0; }
 .att-slot .rc-name { font-size: 15.5px; } .att-n { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border: 2px solid var(--accent); border-radius: 50%; font-size: 13px; font-weight: 700; color: var(--accent); } .att-slot.on .att-n { background: var(--accent); color: var(--paper); }
-.blk-from { font-weight: 400; } .blk-from::before { content: "· "; } .section-head .cond-view { color: inherit; border-color: currentColor; background: none; }
+.section-head .cond-view { color: inherit; border-color: currentColor; background: none; }
 .pick-note { margin-top: 4px; font-size: 14px; } .pick-note .write { flex: 1; min-width: 0; }
 /* At Hand: Moves, cards and items, a line each. */
 .ah-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 24px; align-items: start; }
@@ -3094,6 +3094,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
       <span class="top-btn txt-size" role="group" aria-label="Text size"><button class="top-btn" id="txtDown" title="Smaller text" aria-label="Smaller text">A−</button><span id="txtVal">100%</span><button class="top-btn" id="txtUp" title="Bigger text" aria-label="Bigger text">A+</button></span>
       <button class="top-btn" id="bookBtn" title="Page turns, marking effects, sound and music"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg> Looks, effects &amp; colour…</button>
       <button class="top-btn" id="compactBtn" aria-pressed="false" title="Compact reading: hides the extra explanations so only names and what Moves do remain">☰ Compact</button>
+      <button class="top-btn" id="extrasBtn" aria-pressed="false" title="Shows the buttons that add things beyond your class: extra Feats, Talents, Conditions and Cunning Skills, and higher limits. What you already added always shows.">＋ Extras: off</button>
         </div>
       </details>
     </div>
@@ -3113,7 +3114,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798109955867"></script>
+<script src="rules.js?v=1798120986899"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4248,7 +4249,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798109955867"></script>
+<script src="cloud.js?v=1798120986899"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -5403,13 +5404,16 @@ const numberBox = (path, extra = "") =>
 /* Anything a rule, a Path or the Oracle gives you beyond what your class prints: lists you add to (s.e2.own) and limits
    you raise or lower (s.e2.plus). Each entry is { n: name, t: text } plus its ticks. */
 const plusOf = k => +sheet()?.e2?.plus?.[k] || 0;
-const plusStep = (k, name, tip) => `<span class="row plus-step">${withTip(`<span class="label">${name}</span>`, tip)}${stepper(`e2.plus.${k}`, -9, 20, signed, name)}</span>`;
+/* The buttons that add them take room, so More > Extras shows or hides them (off to start with). What was already added always shows. */
+const extrasOn = () => !!prefs.extras;
+const plusStep = (k, name, tip) => !extrasOn() && !plusOf(k) ? "" : `<span class="row plus-step">${withTip(`<span class="label">${name}</span>`, tip)}${stepper(`e2.plus.${k}`, -9, 20, signed, name)}</span>`;
 const ownList = k => sheet()?.e2?.own?.[k] || [];
 /** The rows a player added to one list, and the button that adds another. */
 function ownRows(kind, one, { add = `＋ My own ${one}`, ticks = [], ph = "What it does", text = true } = {}) {
+  if (!extrasOn() && !ownList(kind).length) return "";
   return `<div class="own-list">${ownList(kind).map((x, i) => `<div class="own-row${ticks.length && x[ticks[0][0]] ? " on" : ""}"><div class="stack">${textBox(`e2.own.${kind}.${i}.n`, `placeholder="${escapeHtml(one[0].toUpperCase() + one.slice(1))}" aria-label="${escapeHtml(one)}"`)}${text ? textBox(`e2.own.${kind}.${i}.t`, `placeholder="${escapeHtml(ph)}" aria-label="What this ${escapeHtml(one)} does"`) : ""}
     ${ticks.length ? `<div class="row">${ticks.map(([k, name]) => `<label class="row hint">${tickBox(`e2.own.${kind}.${i}.${k}`, false, `${x.n || one} ${name}`)} ${name}</label>`).join("")}</div>` : ""}</div><button class="remove" data-action="own-del" data-k="${kind}" data-i="${i}" aria-label="Remove ${escapeHtml(x.n || one)}">×</button></div>`).join("")}
-    <button class="btn small outline" data-action="own-add" data-k="${kind}">${add}</button></div>`;
+    ${extrasOn() ? `<button class="btn small outline" data-action="own-add" data-k="${kind}">${add}</button>` : ""}</div>`;
 }
 const OWN_PICK = "✎ My own";
 const ownOpt = cur => `<option${cur === OWN_PICK ? " selected" : ""}>${OWN_PICK}</option>`;
@@ -9396,11 +9400,12 @@ const ownFeats = () => ownList("feats").map((x, i) => ({ ...(x.c && featsOf(x.c)
 const oncePer = t => /\bonce (?:per|a) (?:scene|camp|session|fight)\b/i.test(stripMarks(t || ""));
 /** Added Feats: any class's, or one you write yourself. */
 function ownFeatsHtml() {
+  if (!extrasOn() && !ownList("feats").length) return "";
   const cls = Object.keys(E2R().classes || {}).sort((a, b) => (b === sheet().cls) - (a === sheet().cls));
   const used = f => oncePer(f.text) ? `<label class="row hint">${tickBox(`e2.own.feats.${f.i}.used`, false, `${f.name || "Feat"} used`)} used this ${SCOPE_WORD[usedScope(f.text)]}</label>` : "";
   const rows = ownFeats().map(f => `<div class="own-row on"><div class="stack">${f.c ? `<b>${escapeHtml(f.name)} <span class="hint">${escapeHtml(classById[f.c]?.name || "")} ${f.kind}</span></b><div class="hint keep">${e2fmt(f.text)}</div>${e2PickNote(f)}` : textBox(`e2.own.feats.${f.i}.n`, 'placeholder="Feat" aria-label="Your own Feat"') + textBox(`e2.own.feats.${f.i}.t`, 'placeholder="What it does" aria-label="What this Feat does"')}${used(f)}${f.c ? `<div>${notesBox(`e2.own.feats.${f.i}.note`, "Add notes", { min: 50, placeholder: "Details, uses, how it works for you" })}</div>` : ""}</div><button class="remove" data-action="own-del" data-k="feats" data-i="${f.i}" aria-label="Remove ${escapeHtml(f.name || "Feat")}">×</button></div>`).join("");
   return `<div class="move-heading">${withTip("Extra Feats", "For anything that gives you a Feat, Class Feature or capstone beyond your Levels. Take one from any class, or write your own.", "label")}</div><div class="own-list">${rows}
-    <select class="write" data-own-feat aria-label="Add a Feat"><option value="">＋ Add a Feat…</option>${cls.map(c => `<optgroup label="${escapeHtml(classById[c]?.name || c)}">${featsOf(c).filter(f => !(c === sheet().cls && e2Has(f.name)) && !ownList("feats").some(x => x.c === c && x.n === f.name)).map(f => `<option value="${escapeHtml(c + "|" + f.name)}">${escapeHtml(f.name)}</option>`).join("")}</optgroup>`).join("")}<option value="own">${OWN_PICK}</option></select></div>`;
+    ${extrasOn() ? `<select class="write" data-own-feat aria-label="Add a Feat"><option value="">＋ Add a Feat…</option>${cls.map(c => `<optgroup label="${escapeHtml(classById[c]?.name || c)}">${featsOf(c).filter(f => !(c === sheet().cls && e2Has(f.name)) && !ownList("feats").some(x => x.c === c && x.n === f.name)).map(f => `<option value="${escapeHtml(c + "|" + f.name)}">${escapeHtml(f.name)}</option>`).join("")}</optgroup>`).join("")}<option value="own">${OWN_PICK}</option></select>` : ""}</div>`;
 }
 /** Keeps HP in step with the class and Level: a higher max also raises current HP by the same amount. */
 function e2SyncHp() {
@@ -9743,23 +9748,6 @@ function e2TrainingSection() {
 }
 
 /** The armor you wear, from your Inventory: what it does is on its tags. */
-/** One button per #Block on your worn armor or on a shield or cloak in hand: it marks a Use of your armor and takes its X off the ᴅᴍɢ you typed. */
-function e2Blocks() {
-  const a = equippedArmor();
-  const held = (sheet().inv || []).filter(p => p.area === "hands");
-  const out = [];
-  for (const p of a ? [a, ...held] : []) for (const g of itemInfo(p).tags || []) { const m = /^#Block \((\d+) ([^)]+)\)/.exec(g); if (m && !out.some(o => o.p === p && o.x === +m[1] && o.type === m[2])) out.push({ p, x: +m[1], type: m[2], from: p.custom?.name || itemInfo(p).name, worn: p === a }); }
-  // A held shield's #Aegis takes that much off a hit and spends the shield's own Use.
-  for (const p of held) { trackTagUses(p); const g = (itemInfo(p).tags || []).map(t => /^#Aegis \((\d+)\)/.exec(t)).find(Boolean); if (g) out.push({ p, x: +g[1], type: "Aegis", from: p.custom?.name || itemInfo(p).name, uid: p.uid }); }
-  return out;
-}
-/* One #Block per hit: after a Block, the buttons wait until Take hit. */
-let e2Blocked = false;
-function e2BlockButtons() {
-  const a = equippedArmor(), b = e2Blocks(); if (!b.length) return "";
-  const left = k => e2Blocked ? 0 : k.uid ? +k.p.uses || 0 : +a?.uses || 0;
-  return b.map(k => `<button class="btn small outline" data-action="e2-block" data-x="${k.x}" data-type="${escapeHtml(k.type)}"${k.uid ? ` data-uid="${escapeHtml(k.uid)}"` : ""}${left(k) ? "" : " disabled"} title="${escapeHtml(k.from)}. Mark a Use of ${k.worn ? "it" : "the armor you wear"}: take ${k.x} less ᴅᴍɢ from ${k.type === "All" ? "any hit" : "a " + escapeHtml(k.type) + " hit"}">${ico("shield")} Block ${k.x} ${escapeHtml(k.type)} <span class="blk-from">${escapeHtml(k.from)}</span></button>`).join("");
-}
 /** Brawn an armor needs: its written "Encumbered if Brawn < N", else its category (Featherweight 1, Medium 2, Heavy 3; #Unburdened needs none). */
 function armorBrawn(info) {
   if ((info?.tags || []).includes("#Unburdened")) return 0;
@@ -9781,7 +9769,6 @@ function e2ArmorHtml() {
   const info = itemInfo(a), max = a.usesMax ?? info.uses; if (a.uses == null) a.uses = max != null ? +max : 0;
   const i = sheet().inv.indexOf(a), tags = (info.tags || []).join(" ");
   return `<div class="row armor-pick">${sel}<span class="row" style="gap:4px"><span class="label">Uses</span>${stepper(`inv.${i}.uses`, 0, max != null ? +max : 99, null, "Armor Uses")}${max != null ? `<span class="hint">of ${escapeHtml(max)}</span>` : ""}</span></div>
-    ${e2Blocks().length ? `<div class="hint keep">${e2Blocks().map(k => `<b>${escapeHtml(k.from)}, #Block:</b> mark a Use${k.worn ? "" : " of the armor you wear"} to take ${k.x} less ᴅᴍɢ from one ${k.type === "All" ? "hit of any type" : escapeHtml(k.type) + " hit"}`).join("<br>")}</div>` : ""}
     ${tags ? `<div class="rules e2-armor-tags">${formatRules(tags)}</div>` : `<div class="hint keep">This armor has no tags: it doesn't stop ᴅᴍɢ.</div>`}
     ${(() => { const need = armorBrawn(info), have = +e2().stats?.Brawn || 0; return need ? (have < need ? `<div class="callout bad">Needs Brawn ${need}; yours is ${have}. You're <b>Encumbered</b> while you wear it.</div>` : `<div class="hint keep">Needs Brawn ${need}; yours is ${have}.</div>`) : `<div class="hint keep">Needs no Brawn.</div>`; })()}`;
 }
@@ -9801,20 +9788,20 @@ function e2WoundsSection() {
       ${on ? dropdown(`e2.deb.${d.name}.care`, [["patched", "Patched Up"], ["medicine", "Medicine"]], "Untreated", 'data-redraw="1"') : ""}</div>`;
   }).join("");
   return section("wounds", label("secHp", "HP, Strain & Debilities"),
-    e2WoundedHtml() + `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wounds:** each time you lose a marked box, take a Wound: ${thr.map(x => `${x.name} (${x.n})`).join(", ")}. At 0 HP, *Face Death*.`)}<span class="e2-hp-adj">${withTip('<span class="label">Max HP change</span>', `**Max HP change.** Your class's Starting HP is ${+k?.hpBase || 8}. If something raises or lowers your max HP (a curse, a blessing, an old wound), change it here. Leveling up never does.`)} ${stepper("e2.hpAdj", -30, 30, v => (v > 0 ? "+" : "") + v, "Change max HP")}</span></div>
+    e2WoundedHtml() + `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wounds:** each time you lose a marked box, take a Wound: ${thr.map(x => `${x.name} (${x.n})`).join(", ")}. At 0 HP, *Face Death*.`)}${extrasOn() || +e.hpAdj ? `<span class="e2-hp-adj">${withTip('<span class="label">Max HP change</span>', `**Max HP change.** Your class's Starting HP is ${+k?.hpBase || 8}. If something raises or lowers your max HP (a curse, a blessing, an old wound), change it here. Leveling up never does.`)} ${stepper("e2.hpAdj", -30, 30, v => (v > 0 ? "+" : "") + v, "Change max HP")}</span>` : ""}</div>
     <div class="e2-hp-track" role="group" aria-label="HP track">${track}</div>
     ${e2StrainHtml()}
     <div class="row e2-extra"><div class="row e2-thp">${withTip('<span class="label">Temp HP</span>', "**Temp HP.** Extra HP that some rules give you. Hits take it first. If it stops the whole hit, you lose no HP and take no Wound. It doesn't stack: keep the higher. It's gone when you *Make Camp* unless the rule says otherwise.")}${stepper("e2.thp", 0, 99, null, "Temp HP")}</div>${e2BreathHtml()}${plusStep("strain", "Max Strain change", "**Max Strain change.** You have 3 Strain boxes. If something gives you more or fewer, change it here.")}</div>
     <div class="e2-hp-key hint keep"><b>Wound</b> when you lose box ${thr.map(x => `<span class="thr-key">${x.mark}</span> ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
     <div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
       <input class="write" id="e2HealAmt" type="number" min="0" inputmode="numeric" placeholder="HP" aria-label="HP regained" style="width:56px"><button class="btn small outline" data-action="e2-heal">Heal</button>
-      ${e2BlockButtons()}<button class="btn small outline" data-action="e2-wound" title="A Critical on you gives a Wound">Take a Wound</button></div>
+      <button class="btn small outline" data-action="e2-wound" title="A Critical on you gives a Wound">Take a Wound</button></div>
     ${+e.woundDue > 0 ? `<div class="callout bad">${+e.woundDue} Wound${+e.woundDue === 1 ? "" : "s"} still to mark. <button class="btn small" data-action="e2-wound">Mark it now</button></div>` : ""}
     ${cur <= 0 ? `<div class="callout bad">You're at <b>0 HP</b>: make the <b>Face Death</b> Move.</div>` : ""}
     <div class="e2-hp-cols"><div>
     <div class="move-heading">${withTip("Debilities", "A **Wound** is a Debility: mark 1 of the 3. Each adds 1 {challenge} die to rolls with its two Stats. A Wound with nothing left to mark adds no Debility; only 0 HP makes you *Face Death*. They clear with *Treat a Debility*, *Seek Treatment* or anything that says so, never by resting alone.", "label")}</div>
     <div class="e2-debs">${debs}</div></div>
-    <div><div class="move-heading">${withTip("Armor", "**Armor does what its tags say.** Most armor has **#Block (X Type)**: mark a Use to take X less ᴅᴍɢ from one hit of that type. One Block per hit, and a hit always deals at least 1. Type the ᴅᴍɢ, press Block, then Take hit. Other tags add {boost} dice, guard against hazards, or do something of their own. Hover a tag to read it.", "label")}</div>
+    <div><div class="move-heading">${withTip("Armor", "**Armor does what its tags say.** Most armor has **#Block (X Type)**: mark a Use to take X less ᴅᴍɢ from one hit of that type. One Block per hit, and a hit always deals at least 1. Other tags add {boost} dice, guard against hazards, or do something of their own. Hover a tag to read it.", "label")}</div>
     ${e2ArmorHtml()}</div></div>`, { cls: e2DebOn().length ? "wounded" : "", extra: e2DebOn().length ? `<b class="wd-n">${e2DebOn().length} Wound${e2DebOn().length > 1 ? "s" : ""}</b>` : "" });
 }
 /** Every Wound you carry, said out loud at the top of the box: what it is and which rolls it hurts. */
@@ -10252,7 +10239,7 @@ function drawTableView() {
   const thp = `<div class="row e2-thp">${withTip('<span class="label">Temp HP</span>', "**Temp HP.** Hits take it first. If it stops the whole hit, you lose no HP and take no Wound.")}${stepper("e2.thp", 0, 99, null, "Temp HP")}</div>`;
   const tools = `<div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
       <input class="write" id="e2HealAmt" type="number" min="0" inputmode="numeric" placeholder="HP" aria-label="HP regained" style="width:56px"><button class="btn small outline" data-action="e2-heal">Heal</button>
-      ${e2BlockButtons()}<button class="btn small outline" data-action="e2-wound" title="A Critical on you gives a Wound">Take a Wound</button></div>`;
+      <button class="btn small outline" data-action="e2-wound" title="A Critical on you gives a Wound">Take a Wound</button></div>`;
   const conds = (E2R().conditions || []).map(c => { const on = !!e.conds[c.name]; return withTip(`<button class="tv-chip${on ? " on" : ""}" data-action="toggle" data-path="e2.conds.${escapeHtml(c.name)}" aria-pressed="${on}">${escapeHtml(c.name)}</button>`, `**${c.name}.** ${c.text}`); }).join("")
     + ownList("conds").map((c, i) => c.n ? withTip(`<button class="tv-chip${+c.on ? " on" : ""}" data-action="toggle" data-path="e2.own.conds.${i}.on" aria-pressed="${!!+c.on}">${escapeHtml(c.n)}</button>`, `**${c.n}.** ${c.t || ""}`) : "").join("");
   const stats = E2_STATS.map(st => { const { pool } = e2Pool(st); return `<button class="tv-stat" data-action="e2-roll" data-st="${st}" title="Roll ${st}"><b class="st-${E2_SHORT[st]}">${E2_SHORT[st]}</b><span class="tv-stat-n">${+e.stats[st] || 0}</span><span class="tv-pool">${e2PoolHtml(pool, true)}</span>${e.key === st ? '<span class="tv-key">Key</span>' : ""}</button>`; }).join("");
@@ -14565,21 +14552,7 @@ document.addEventListener("click", e => {
     case "e2-train-up": { const tw = e2().train[+el.dataset.i], mx = +el.dataset.max || 3; closeDialog(); if (!tw) break; if ((+tw.r || 0) >= mx) { setStatus(`That word is already at rank ${mx}.`); break; } tw.r = (+tw.r || 0) + 1; changed(true); setStatus(`${tw.w || "Training"} is now rank ${tw.r}.`); break; }
     case "e2-train-new": { closeDialog(); e2().train.push({ w: "", r: 1 }); changed(true); setStatus("New training word at rank 1: write it in Training on the sheet."); break; }
     case "e2-train-del": e2().train.splice(+el.dataset.i, 1); changed(true); break;
-    case "e2-hit": { const n = Math.max(0, Math.floor(+$("#e2HitAmt")?.value || 0)); if (!n) { setStatus("Type how much ᴅᴍɢ first"); break; } e2Blocked = false; e2Damage(n); break; }
-    case "e2-block": {
-      const a = el.dataset.uid ? s.inv.find(p => String(p.uid) === el.dataset.uid) : equippedArmor(), inp = $("#e2HitAmt"); if (!a || !(+a.uses > 0)) { setStatus(el.dataset.uid ? "Your shield has no Uses left" : "Your armor has no Uses left"); break; }
-      if (e2Blocked) { setStatus("You already blocked this hit. Press Take hit."); break; }
-      const x = +el.dataset.x, before = Math.max(0, Math.floor(+inp?.value || 0));
-      if (before === 1) { setStatus("A hit always deals at least 1 ᴅᴍɢ."); break; }
-      e2Blocked = true;
-      a.uses = +a.uses - 1;
-      // A hit that lands always deals at least 1.
-      if (inp && before) inp.value = Math.max(1, before - x);
-      changed(true);
-      setTimeout(() => { const i2 = $("#e2HitAmt"); if (i2 && before) i2.value = Math.max(1, before - x); }, 0);
-      setStatus(`Marked a Use of your armor (${a.uses} left)${before ? `: the hit drops from ${before} to ${Math.max(1, before - x)} ᴅᴍɢ` : `: take ${x} less ᴅᴍɢ from this ${el.dataset.type} hit`}. Then press Take hit.`);
-      break;
-    }
+    case "e2-hit": { const n = Math.max(0, Math.floor(+$("#e2HitAmt")?.value || 0)); if (!n) { setStatus("Type how much ᴅᴍɢ first"); break; } e2Damage(n); break; }
     case "e2-heal": {
       const n = Math.max(0, Math.floor(+$("#e2HealAmt")?.value || 0)); if (!n) { setStatus("Type how much HP first"); break; }
       const got = e2HealHp(n); changed(true);
@@ -16644,7 +16617,6 @@ function redrawRollerIfOpen() {
 function resetRollerFor() {
   for (const k of Object.keys(rollerState)) if (/^e2/.test(k)) delete rollerState[k];
   rollerState.weapon = ""; rollerState.stat = ""; rollerState.dmgStat = "";
-  e2Blocked = false;
 }
 const d6 = () => 1 + Math.floor(Math.random() * 6);
 function rollDice(n, sides) { return Array.from({ length: n }, () => 1 + Math.floor(Math.random() * sides)); }
@@ -16826,6 +16798,7 @@ function applyUi() {
   document.body.classList.toggle("compact", !!prefs.compact);
   const tb = $("#themeBtn"); if (tb) tb.textContent = BHLook.theme ? BHLook.theme === "light" ? "☀ Light" : "☾ Dark" : prefs.theme === "light" ? "☀ Light" : prefs.theme === "dark" ? "☾ Dark" : "◐ Auto";
   const cb = $("#compactBtn"); if (cb) cb.setAttribute("aria-pressed", !!prefs.compact);
+  const xb = $("#extrasBtn"); if (xb) { xb.setAttribute("aria-pressed", extrasOn()); xb.textContent = `＋ Extras: ${extrasOn() ? "on" : "off"}`; }
   const z = Math.max(0.8, Math.min(1.6, +prefs.zoom || 1));
   r.style.setProperty("--ui-zoom", z);
   const tv = $("#txtVal"); if (tv) tv.textContent = Math.round(z * 100) + "%";
@@ -16997,6 +16970,7 @@ function setSheetColour(c) { const s = sheet(); if (!s) return; s.custom = s.cus
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-book-colour]"); if (!b) return; setSheetColour(b.dataset.bookColour); bookDialog(); });
 document.addEventListener("change", e => { const el = e.target.closest?.("[data-book-colour-pick]"); if (el) { setSheetColour(el.value); bookDialog(); } });
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-book-try]"); if (!b) return; const k = b.dataset.bookTry; if (k === "mark") { BHBook.preview("mark"); return; } closeDialog(); setTimeout(() => BHBook.preview(), 50); });
+$("#extrasBtn").onclick = () => { prefs.extras = !prefs.extras; store.set("bh-ui", prefs); applyUi(); render(); setStatus(prefs.extras ? "Extras on: the sheet shows its buttons for adding your own" : "Extras off: what you added still shows"); };
 $("#compactBtn").onclick = () => { prefs.compact = !prefs.compact; store.set("bh-ui", prefs); applyUi(); };
 applyUi();
 $("#rollBtn").onclick = () => { rollerState.open = !rollerState.open; drawRoller(); };
