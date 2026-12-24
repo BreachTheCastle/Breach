@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798124629885,
-  "version": "v2.74",
-  "vname": "Behind the Switch"
+  "stamp": 1798126809846,
+  "version": "v2.75",
+  "vname": "Hold Steady"
  },
  "ref": {
   "notes": {
@@ -635,7 +635,7 @@ window.BH_RULES = {
    {
     "name": "Unshakable",
     "cat": "BODY & ENDURANCE",
-    "rules": "Once per Scene, when something would give you a Condition you didn't choose to take, you don't.",
+    "rules": "Once per Scene, when something would give you a Condition, you don't take it. This never cancels a Condition you take to pay for something, or [[Encumbered]] from what you carry.",
     "fits": "Fits:  Ox-kin  ·  Stoic veteran  ·  Temple guard"
    },
    {
