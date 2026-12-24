@@ -2,8 +2,8 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798096928637,
-  "version": "v2.56",
+  "stamp": 1798097675985,
+  "version": "v2.57",
   "vname": "Curtain Call"
  },
  "ref": {
