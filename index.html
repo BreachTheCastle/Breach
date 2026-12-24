@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798153134832">
+<meta name="bh-build" content="1798154362880">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1465,13 +1465,11 @@ h4.doc-h { font-size: 17px; }
 .doc-table p { margin: 0; }
 .range-map { max-width: 460px; margin: 14px 0; }
 .range-map svg { display: block; width: 100%; height: auto; }
-.rm-hex { cursor: pointer; outline: none; }
-.rm-hex polygon { stroke: #2a1a14; stroke-width: 1.5; }
-.rm-hex text { text-anchor: middle; font: 600 14px/1 system-ui, sans-serif; fill: #2a1a14; pointer-events: none; }
-.rm-hex .rm-r { font-weight: 400; font-size: 13px; } .rm-hex .rm-who { font-weight: 700; font-size: 13px; }
-.rm-0 polygon { fill: #6b211c; } .rm-1 polygon { fill: #d08a62; } .rm-2 polygon { fill: #ecc9a4; } .rm-3 polygon { fill: #f8efe0; }
-.rm-0 text { fill: #fff; }
-.rm-hex:hover polygon, .rm-hex:focus-visible polygon { stroke: #e8a33a; stroke-width: 4; }
+.range-map .fchips { align-items: center; margin: 6px 0; }
+.rm-hall polygon { fill: #ecc9a4; stroke: #2a1a14; stroke-width: 1.5; }
+.range-map svg text { text-anchor: middle; font: 700 14px/1 system-ui, sans-serif; }
+.rm-who circle { fill: #6b211c; } .rm-who text { fill: #2a1a14; }
+.rm-line { fill: none; stroke: currentColor; stroke-width: 1.5; } .range-map svg .rm-range { fill: currentColor; font-size: 16px; }
 
 #dlBtn { background: #f1c84b; color: #2a1d00; font-weight: 800; border-color: #b8901a; }
 #dlBtn.dirty::after { content: " ●"; color: #b3261e; }
@@ -3149,7 +3147,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798153134832"></script>
+<script src="rules.js?v=1798154362880"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4284,7 +4282,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798153134832"></script>
+<script src="cloud.js?v=1798154362880"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -7572,7 +7570,7 @@ const N2_EXAMPLES = [
     weak: "Fire", resists: "Venom", morale: "retreats into its web when badly hurt" },
   { name: "Bog Troll", desc: "A moss-covered giant that sleeps under the causeway and wakes up hungry.", tags: "#Nonplayer #Foe #Giant", want: "Eat well and be left alone", rank: "elite", blockType: "Crushing",
     attacks: [{ name: "Bog-Oak Club", dmg: 3, reach: "#Step", type: "Crushing", extra: "#Knockback" }],
-    esc: [{ at: 2, name: "Hangry", text: "It stops to eat something, or someone's pack." }, { at: 4, name: "Homesick", text: "It tears up the causeway to get back under it. The hex becomes rough ground." }],
+    esc: [{ at: 2, name: "Hangry", text: "It stops to eat something, or someone's pack." }, { at: 4, name: "Homesick", text: "It tears up the causeway to get back under it. The ground there becomes rough." }],
     tricks: [{ name: "Regrowth", kind: "always", text: "At the end of each round it regains 2 HP, unless it took Fire or Acid ᴅᴍɢ that round." }, { name: "Swallow Whole", kind: "warn", text: "It grabs a #Player within #Step: unless they break free, they take Pinned and 2 ᴅᴍɢ at the end of each round." }],
     weak: "Fire and Acid", resists: "Bleed and Venom", morale: "drags itself back under the causeway at a quarter HP; it bargains for a good meal before that" },
   { name: "Mother Brine", pronouns: "she/her", desc: "A swamp hag who trades in names, years, and drowned things.", tags: "#Nonplayer #Fey #Intelligent", want: "Collect a debt from everyone who crosses her water", rank: "elite", uses: 2, block: 1, blockType: "All",
@@ -7587,7 +7585,7 @@ const N2_EXAMPLES = [
     weak: "Radiant, and anyone who carries his old banner", resists: "Dread, Wither and Bleed", morale: "never flees; a #Player who talks to him about his last battle can end the fight" },
   { name: "Ember Wisps", desc: "Floating coals that giggle like children and set everything they touch alight.", tags: "#Nonplayer #Foe #Elemental", want: "Find something new to burn", rank: "mob", group: 6,
     attacks: [{ name: "Scorching Touch", dmg: 1, reach: "#Touch", type: "Fire", extra: "The target takes Suffering (Fire)." }],
-    esc: [{ at: 1, name: "Giggling", text: "They scatter and set 1 new thing in the hex alight." }],
+    esc: [{ at: 1, name: "Giggling", text: "They scatter and set 1 new thing nearby alight." }],
     tricks: [{ name: "Flare Up", kind: "once", text: "Every wisp bursts at once: every #Player within #Step of one takes 1 Fire ᴅᴍɢ and Suffering (Fire)." }], weak: "Frost, and water", resists: "Fire", morale: "drift off to burn something else when half are out" },
   { name: "Arcane Keeper", pronouns: "he/him", desc: "A patient, bookish wizard who has read everything twice and remembers it all.", tags: "#Nonplayer #Humanoid #Intelligent", want: "Understand how every kind of magic works, and pass that on", rank: "elite", uses: 2, block: 2, blockType: "Force",
     attacks: [{ name: "Keeper's Staff", dmg: 2, reach: "#Field", type: "Force", extra: "#Reliable" }],
@@ -10163,24 +10161,21 @@ function e2RulesHtml() {
   return p ? section("e2pg-" + pi, escapeHtml(p.title), `<div class="rules e2-rules">${e2PageBody(p)}</div>`, { notes: false, onBoard: false }) : "";
 }
 
-/* ---------- The example map on Range and the map: tap a hex to stand in it and see every range from there ---------- */
-const RM_ROWS = [["Stable", "Yard", "Smithy"], ["Tavern", "Porch", "Road", "Bridge"], ["Garden", "Well", "Riverbank"]];
-const RM_HEXES = RM_ROWS.flatMap((row, r) => row.map((name, i) => ({ name, r, q: i + (r === 0 ? 1 : 0), x: 54 + i * 100 + (r === 1 ? 0 : 50), y: 62 + r * 87 })));
-const RM_FOES = [["Thug", "Tavern"], ["Hound", "Porch"], ["Wolf", "Well"], ["Archer", "Bridge"]];
-const RM_RANGES = ["Step", "Room", "Field", "Horizon"];
-let rmHere = "Tavern";
-const rmDist = (a, b) => { const q = a.q - b.q, r = a.r - b.r; return Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)); };
+/* ---------- The example on Range and the map: one hallway, drawn with any number of hexes, is always the same range ---------- */
+const RM_HALLS = { short: ["Short", 210, "Room", "you'd raise your voice", "once"], long: ["Long", 384, "Field", "you'd have to shout", "2 times"] };
+const RM_CUTS = [1, 3, 6];
+let rmHall = "short", rmCut = 3;
 function rangeMapHtml() {
-  const at = n => RM_HEXES.find(h => h.name === n), me = at(rmHere), far = h => rmDist(me, h), word = d => RM_RANGES[Math.min(d, 3)];
-  const hexes = RM_HEXES.map(h => {
-    const d = far(h), foes = RM_FOES.filter(f => f[1] === h.name).map(f => f[0]), who = [...(d ? [] : ["You"]), ...foes].join(" + ");
-    const pts = [[0, -56], [48.5, -28], [48.5, 28], [0, 56], [-48.5, 28], [-48.5, -28]].map(([x, y]) => `${h.x + x},${h.y + y}`).join(" ");
-    return `<g class="rm-hex rm-${Math.min(d, 3)}" data-action="range-map" data-n="${h.name}" role="button" tabindex="0" aria-label="${h.name}: ${d ? `${d} away, ${word(d)}` : "you are here, Step"}${foes.length ? `. ${foes.join(", ")} here` : ""}"><polygon points="${pts}"/>`
-      + `<text x="${h.x}" y="${h.y - 17}">${h.name}</text><text class="rm-r" x="${h.x}" y="${h.y + 5}">${word(d)}</text>${who ? `<text class="rm-who" x="${h.x}" y="${h.y + 25}">${who}</text>` : ""}</g>`;
-  }).join("");
-  const lines = RM_FOES.map(([n, place]) => { const d = far(at(place)), hop = `*Reposition* ${d > 1 ? d + " times" : "once"}`;
-    return `- **${n}:** ${d ? `${d} hex${d > 1 ? "es" : ""} away, so #${word(d)}. ${hop} to get to its hex` : "in your hex, so #Step. *Reposition* once to get into #Touch"}`; }).join("\n");
-  return `<div class="range-map" id="rangeMap"><p><b>Try it:</b> tap a hex to stand there.</p><svg viewBox="0 0 408 298" role="group" aria-label="Example map">${hexes}</svg><div aria-live="polite">${e2md(`You're at the ${rmHere}.\n\n${lines}`)}</div></div>`;
+  const [, len, word, talk, hops] = RM_HALLS[rmHall], w = len / rmCut, x0 = (400 - len) / 2, end = x0 + len;
+  const hexes = Array.from({ length: rmCut }, (_, i) => { const x = x0 + i * w; return `<polygon points="${x},32 ${x + w / 2},14 ${x + w},32 ${x + w},88 ${x + w / 2},106 ${x},88"/>`; }).join("");
+  const who = (x, n) => `<circle cx="${x}" cy="52" r="8"/><text x="${x}" y="80">${n}</text>`;
+  const chip = (k, v, on, label) => `<button class="fchip" data-action="range-map" data-k="${k}" data-v="${v}" aria-pressed="${on}">${label}</button>`;
+  return `<div class="range-map"><p><b>Try it:</b> the same hallway, drawn different ways.</p>`
+    + `<div class="fchips"><span class="label">Hallway</span>${Object.entries(RM_HALLS).map(([k, h]) => chip("hall", k, k === rmHall, h[0])).join("")}</div>`
+    + `<div class="fchips"><span class="label">Drawn with</span>${RM_CUTS.map(n => chip("cut", n, n === rmCut, n + (n > 1 ? " hexes" : " hex"))).join("")}</div>`
+    + `<svg viewBox="0 0 400 150" role="img" aria-label="A ${rmHall} hallway drawn with ${rmCut} hex${rmCut > 1 ? "es" : ""}. You're at one end and a guard is at the other, at ${word}."><g class="rm-hall">${hexes}</g>`
+    + `<g class="rm-who">${who(x0 + 24, "You")}${who(end - 24, "Guard")}</g><path class="rm-line" d="M${x0 + 24} 112v8H${end - 24}v-8"/><text class="rm-range" x="200" y="142">${word}</text></svg>`
+    + `<div aria-live="polite">${e2md(`The guard is at **#${word}**, because ${talk}. *Reposition* ${hops} to get to #Step, and once more to get to #Touch.`)}</div></div>`;
 }
 /** A rules page. Range and the map gets its example map after the range table. */
 function e2PageBody(p) {
@@ -15263,9 +15258,9 @@ document.addEventListener("click", e => {
     case "hist-now": takeSnapshot(true); historyDialog(); setStatus("Snapshot saved"); break;
     case "hist-restore": restoreSnapshot(+el.dataset.i); break;
     case "range-map": {
-      rmHere = el.dataset.n;
+      if (el.dataset.k === "hall") rmHall = el.dataset.v; else rmCut = +el.dataset.v;
       document.querySelectorAll(".range-map").forEach(m => { m.outerHTML = rangeMapHtml(); });
-      document.querySelector(`.range-map [data-n="${rmHere}"]`)?.focus({ preventScroll: true });
+      document.querySelector(`.range-map [data-k="${el.dataset.k}"][data-v="${el.dataset.v}"]`)?.focus({ preventScroll: true });
       break;
     }
     case "moves-full": { prefs.movesFull = !prefs.movesFull; window.bhMovesFull = prefs.movesFull; store.set("bh-ui", prefs); render(); break; }
@@ -16497,8 +16492,6 @@ document.addEventListener("keydown", e => {
     if (e.target.value.trim()) addNamedTracker();
     return;
   }
-  const hex = e.target.closest?.(".rm-hex");   // SVG shapes have no click() of their own
-  if (hex && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); hex.dispatchEvent(new MouseEvent("click", { bubbles: true })); return; }
   const target = e.target.closest?.("[data-edit],.item-card,.rich-box");
   if (target && (e.key === "Enter" || e.key === " ")) {
     e.preventDefault();
