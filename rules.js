@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798124365979,
-  "version": "v2.73",
-  "vname": "Loose Ends"
+  "stamp": 1798124629885,
+  "version": "v2.74",
+  "vname": "Behind the Switch"
  },
  "ref": {
   "notes": {
