@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798105232930">
+<meta name="bh-build" content="1798107061980">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1206,7 +1206,7 @@ body.customizing .editable, .editable.mine, .editable.own { outline: 1px dashed 
 .preview { border: 1px solid var(--rule); border-radius: 6px; padding: 8px; background: var(--tint); }
 .tag-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .tag-chip { display: inline-flex; align-items: center; gap: 2px; border: 1px solid var(--rule); background: var(--tint); border-radius: 999px; padding: 1px 3px 1px 9px; font-size: 13px; font-weight: 600; }
-.tag-chip .tip { cursor: help; border-bottom: 1px dotted var(--muted); }
+.tag-chip { max-width: 100%; } .tag-chip .tip { min-width: 0; overflow-wrap: anywhere; cursor: help; border-bottom: 1px dotted var(--muted); }
 .tag-chip .x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; padding: 0 5px; border-radius: 50%; }
 .tag-chip .x:hover { color: var(--ink); background: var(--tint2); }
 .tag-chip.shared { background: none; font-weight: 400; }
@@ -2164,7 +2164,7 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
 #musicBtn.muted { opacity: .6; }
 .top-more{position:relative}.top-more>summary{list-style:none;cursor:pointer}.top-more>summary::-webkit-details-marker{display:none}.top-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:grid;gap:6px;min-width:190px;padding:10px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.top-menu .top-btn{width:100%;text-align:left;color:var(--ink,#222);background:transparent;border-color:var(--rule,#ccc)}.top-menu-h{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-top:4px}
 .note-page{border-left:6px solid var(--nc);background:color-mix(in srgb,var(--nc) 10%,transparent);border-radius:8px;padding:6px 8px;margin-top:8px}.note-head{gap:6px;align-items:center}.note-color{width:34px;height:28px;padding:0;border:none;background:none;cursor:pointer}
-.look-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:6px 0}.look-f input{width:100%}
+.look-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:6px 0}.look-f{align-content:start}.look-f textarea{width:100%}.look-h{justify-content:space-between;flex-wrap:nowrap;gap:6px}.look-idea{width:auto;max-width:80px;text-align-last:right;border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer}.look-idea option{background:var(--paper);color:var(--ink)}
 .npb-out{border:2px solid var(--accent);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--cell)}
 .dom-overview{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin:8px 0 14px}.dom-ov{background:var(--dc);color:var(--dt);border-radius:8px;padding:6px 10px;font-size:13px}.dom-ov *{color:inherit}.dom-ov p{margin:2px 0}.dom-overview-wrap{margin-bottom:10px}
 </style>
@@ -3080,7 +3080,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798105232930"></script>
+<script src="rules.js?v=1798107061980"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4211,7 +4211,7 @@ return { photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dressUp, COV
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798105232930"></script>
+<script src="cloud.js?v=1798107061980"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6368,7 +6368,7 @@ function stretchColumns(board, kids) {
   const boxes = kids.map(el => ({ el, r: el.getBoundingClientRect() })).filter(b => b.r.height > 0);
   const full = b => b.r.width >= bw - 4;
   for (const b of boxes) {
-    if (full(b)) continue;
+    if (full(b) || b.el.classList.contains("closed")) continue;   // a folded box stays folded
     const below = boxes.filter(o => o.r.top > b.r.top + 1);
     const nextFull = below.filter(full).sort((x, y) => x.r.top - y.r.top)[0];
     const bandEnd = nextFull ? nextFull.r.top - 10 : Math.max(...boxes.filter(o => !full(o) && o.r.top >= b.r.top - 4000).map(o => o.r.bottom));
@@ -6797,7 +6797,7 @@ function drawCharTags() {
     <div class="fd-head"><span class="label">${withTip("Character #tags", (R.notes.charTags || "These describe what your character is. Add or remove any of them. Hover a tag to see what it means."))}</span>
       ${Array.isArray(s.tags) ? `<button class="btn small outline" data-action="ctag-reset" title="Go back to your class's tags">Reset</button>` : ""}</div>
     <div class="tag-chips">${chips}
-      <span class="tag-add"><input class="write" id="newCTag" list="ctagList" placeholder="＋ Add a #tag" aria-label="New tag"><button class="btn small outline" data-action="ctag-add">Add</button></span>
+      <span class="tag-add"><input class="write" id="newCTag" list="ctagList" maxlength="120" placeholder="＋ Add a #tag" aria-label="New tag"><button class="btn small outline" data-action="ctag-add">Add</button></span>
       <datalist id="ctagList">${suggestions}</datalist>
     </div>
     ${editingRules ? `<div class="gm-bar" style="margin:0"><b>Class default tags:</b>${ruleText(`ref.classes.${classIndex()}.tags`, { line: true, tag: "span" })}</div>` : ""}
@@ -6807,11 +6807,11 @@ function drawCharTags() {
 function addCharTag() {
   const s = sheet();
   const input = $("#newCTag");
-  let v = (input?.value || "").trim();
-  if (!v) return;
-  v = v.replace(/^#*/, "#").replace(/\s{2,}/g, " ");
+  // Commas part several #tags, except inside brackets: #Cohort (Red Hand, North).
+  const add = (input?.value || "").split(/,(?![^(]*\))/).map(v => v.trim().replace(/^#*\s*/, "").replace(/\s{2,}/g, " ")).filter(Boolean).map(v => "#" + v);
+  if (!add.length) return;
   const list = [...charTags()];
-  if (!list.some(t => t.toLowerCase() === v.toLowerCase())) list.push(v);
+  for (const v of add) if (!list.some(t => t.toLowerCase() === v.toLowerCase())) list.push(v);
   s.tags = list;
   changed(true);
   setTimeout(() => $("#newCTag")?.focus(), 0);
@@ -9073,10 +9073,9 @@ const SHEET_SECTIONS = {
     const s = sheet();
     if (!s.lookParts || typeof s.lookParts !== "object") s.lookParts = {};
     const field = (key, name, opts, tip) => {
-      const id = "look-" + key;
-      return `<label class="stack look-f"><span class="label">${withTip(name, tip + "\n\nExamples: " + opts.join(", ") + ", or write your own.")}</span>`
-        + `<input class="write" list="${id}" data-path="lookParts.${key}" value="${escapeHtml(s.lookParts[key] || "")}" placeholder="${escapeHtml(opts.slice(0, 3).join(", "))}…">`
-        + `<datalist id="${id}">${opts.map(o => `<option value="${escapeHtml(o)}">`).join("")}</datalist></label>`;
+      return `<div class="stack look-f"><div class="row look-h"><span class="label">${withTip(name, tip)}</span>`
+        + `<select class="look-idea" data-look-idea="${key}" aria-label="Ideas for ${escapeHtml(name)}"><option value="">Ideas</option>${opts.map(o => `<option>${escapeHtml(o)}</option>`).join("")}</select></div>`
+        + textBox(`lookParts.${key}`, `placeholder="${escapeHtml(opts[0])}…" aria-label="${escapeHtml(name)}"`) + `</div>`;
     };
     const F = [
       ["gender", "Gender", ["Feminine", "Masculine", "Ambiguous", "Androgynous", "Concealed", "Fluid", "Transgressing", "None", "Hard to say", "Changes with the moon", "Whatever suits the day"], "How your character presents, if at all."],
@@ -9093,7 +9092,7 @@ const SHEET_SECTIONS = {
       ["habit", "Habit", ["Hums when nervous", "Taps their weapon", "Never sits with their back to a door", "Chews things", "Counts everything", "Talks to their gear", "Cracks knuckles", "Bites their nails", "Whistles", "Collects small stones", "Always eating", "Prays before every meal", "Sharpens blades when thinking", "Flips a coin", "Quotes old sayings", "Sketches everyone they meet", "Keeps a tally of debts", "Pets every animal", "Laughs at the wrong time", "Fidgets with a ring", "Names their weapons", "Writes everything down"], "A small thing they always do."],
     ];
     return section("appearance", label("secAppearance", "Appearance"),
-      `<div class="hint">Write as much or as little as you like, alongside or instead of a picture. Hover a name for ideas.</div>`
+      `<div class="hint">Write as much or as little as you like, alongside or instead of a picture. Pick from Ideas, or write your own.</div>`
       + `<div class="look-grid">${F.map(f => field(...f)).join("")}</div>`
       + `<label class="stack"><span class="label">More details</span>${textBox("look", 'placeholder="Anything else: a smell, a habit, what changes when they\'re angry…"')}</label>`,
       { notes: false });
@@ -9195,7 +9194,7 @@ const oncePer = t => /\bonce (?:per|a) (?:scene|camp|session|fight)\b/i.test(str
 function ownFeatsHtml() {
   const cls = Object.keys(E2R().classes || {}).sort((a, b) => (b === sheet().cls) - (a === sheet().cls));
   const used = f => oncePer(f.text) ? `<label class="row hint">${tickBox(`e2.own.feats.${f.i}.used`, false, `${f.name || "Feat"} used`)} used this ${SCOPE_WORD[usedScope(f.text)]}</label>` : "";
-  const rows = ownFeats().map(f => `<div class="own-row on"><div class="stack">${f.c ? `<b>${escapeHtml(f.name)} <span class="hint">${escapeHtml(classById[f.c]?.name || "")} ${f.kind}</span></b><div class="hint keep">${e2fmt(f.text)}</div>` : textBox(`e2.own.feats.${f.i}.n`, 'placeholder="Feat" aria-label="Your own Feat"') + textBox(`e2.own.feats.${f.i}.t`, 'placeholder="What it does" aria-label="What this Feat does"')}${used(f)}${f.c ? `<div>${notesBox(`e2.own.feats.${f.i}.note`, "Add notes", { min: 50, placeholder: "Details, uses, how it works for you" })}</div>` : ""}</div><button class="remove" data-action="own-del" data-k="feats" data-i="${f.i}" aria-label="Remove ${escapeHtml(f.name || "Feat")}">×</button></div>`).join("");
+  const rows = ownFeats().map(f => `<div class="own-row on"><div class="stack">${f.c ? `<b>${escapeHtml(f.name)} <span class="hint">${escapeHtml(classById[f.c]?.name || "")} ${f.kind}</span></b><div class="hint keep">${e2fmt(f.text)}</div>${e2PickNote(f)}` : textBox(`e2.own.feats.${f.i}.n`, 'placeholder="Feat" aria-label="Your own Feat"') + textBox(`e2.own.feats.${f.i}.t`, 'placeholder="What it does" aria-label="What this Feat does"')}${used(f)}${f.c ? `<div>${notesBox(`e2.own.feats.${f.i}.note`, "Add notes", { min: 50, placeholder: "Details, uses, how it works for you" })}</div>` : ""}</div><button class="remove" data-action="own-del" data-k="feats" data-i="${f.i}" aria-label="Remove ${escapeHtml(f.name || "Feat")}">×</button></div>`).join("");
   return `<div class="move-heading">${withTip("Extra Feats", "For anything that gives you a Feat, Class Feature or capstone beyond your Levels. Take one from any class, or write your own.", "label")}</div><div class="own-list">${rows}
     <select class="write" data-own-feat aria-label="Add a Feat"><option value="">＋ Add a Feat…</option>${cls.map(c => `<optgroup label="${escapeHtml(classById[c]?.name || c)}">${featsOf(c).filter(f => !(c === sheet().cls && e2Has(f.name)) && !ownList("feats").some(x => x.c === c && x.n === f.name)).map(f => `<option value="${escapeHtml(c + "|" + f.name)}">${escapeHtml(f.name)}</option>`).join("")}</optgroup>`).join("")}<option value="own">${OWN_PICK}</option></select></div>`;
 }
@@ -9674,18 +9673,29 @@ function e2TurnSection() {
     + `<div class="hint">The whole fight is on Rules → Combat.</div>`);
 }
 
+/** The choices behind a "Choose 1", where the sheet or the rules already list them. */
+function e2PickList(name) {
+  const s = sheet(), mv = charClass().move || {};
+  if (name === "Weapon Focus") return [...new Set((RULES.items || []).filter(x => x.type === "Weapon" && !x.hidden).map(x => x.cat).filter(Boolean))];
+  if (name === "Kin to the Source") return Object.values(E2R().dmgTypes?.families || {}).flat();
+  if (name === "Master of One") return [...(mv.blocks || []).map((b, i) => b.t === "row" && b.ctl === "write" ? s.move?.fields?.[b.k ?? i] : ""), ...ownList("lines").map(x => x.n)].map(x => String(x || "").trim()).filter(Boolean);
+  if (name === "Masterwork Gadget") return Object.values(s.move?.gad || {}).map(g => String(g?.name || "").trim()).filter(Boolean);
+  return [];
+}
 /** What you chose for a Feat, Feature or capstone that lets you choose, and room for notes on any of them. */
 function e2PickNote(x) {
-  if (x.name === "Another Way") {
+  if (x.name === "Another Way" && sheet().cls === "conduit") {
     const f = sheet().move?.fields || {}, way = f.w4p === OWN_PICK ? "My own" : f.w4p, look = String(f.w4 || "").trim();
     return `<div class="row pick-note"><span class="label">Your choice</span>${way || look ? `<b>${escapeHtml(way || "No option yet")}</b>${look ? `<span>${escapeHtml(look)}</span>` : ""}` : `<span>none yet</span>`}<button class="btn small outline" data-action="guide-go" data-t="sheet" data-sec="startingMove">${way || look ? "Change" : "Choose"} it in Living Power</button></div>`;
   }
-  if (x.name === "Your Price") {
+  if (x.name === "Your Price" && sheet().cls === "conduit") {
     const f = sheet().move?.fields || {}, own = String(f[5] || "").trim(), price = f[4] === OWN_PICK || !f[4] ? own : f[4];
     return `<div class="row pick-note"><span class="label">Your choice</span>${price ? `<b>${escapeHtml(price)}</b>` : `<span>none yet</span>`}<button class="btn small outline" data-action="guide-go" data-t="sheet" data-sec="startingMove">${price ? "Change" : "Choose"} it in Living Power</button></div>`;
   }
-  const key = dotless(x.name);
-  return `<div class="stack pick-note">${/\bChoose\b/.test(x.text) ? `<label class="row"><span class="label">Your choice</span>${textBox(`e2.picks.${key}`, 'placeholder="What you chose"')}</label>` : ""}<div>${notesBox(`e2.pickNotes.${key}`, "Add notes", { min: 50, placeholder: "Details, uses, how it works for you" })}</div></div>`;
+  const key = dotless(x.name), path = `e2.picks.${key}`, cur = String(getField(path) || ""), known = [...new Set(e2PickList(x.name))];
+  if (cur && cur !== OWN_PICK && !known.includes(cur) && known.length) known.push(cur);   // written before there was a list
+  const pick = known.length ? dropdown(path, [...known, OWN_PICK], "Choose 1", 'data-redraw="1" aria-label="Your choice"') + (cur === OWN_PICK ? textBox(`e2.pickOwn.${key}`, 'placeholder="What you chose" aria-label="Your own choice"') : "") : textBox(path, 'placeholder="What you chose"');
+  return `<div class="stack pick-note">${/\bChoose\b/.test(x.text) ? `<label class="row"><span class="label">Your choice</span>${pick}</label>` : ""}<div>${notesBox(`e2.pickNotes.${key}`, "Add notes", { min: 50, placeholder: "Details, uses, how it works for you" })}</div></div>`;
 }
 
 function e2LevelsSection() {
@@ -15548,6 +15558,12 @@ document.addEventListener("change", e => {
   }
   if (s && (t.hasAttribute?.("data-ctag-text") || t.hasAttribute?.("data-ctag-color"))) { const i = +(t.dataset.ctagText ?? t.dataset.ctagColor); if (s.ctags?.[i]) { if (t.hasAttribute("data-ctag-text")) s.ctags[i].text = t.value; else s.ctags[i].color = t.value; changed(true); } return; }
   if (t.hasAttribute?.("data-card-note") && s) { if (t.value) { editRichDialog(t.value, "Card note"); } t.value = ""; return; }
+  if (t.hasAttribute?.("data-look-idea") && s) {
+    const k = t.dataset.lookIdea, v = t.value; if (!v) return;
+    const now = String((s.lookParts = s.lookParts || {})[k] || "").trim();
+    if (!now.toLowerCase().split(/,\s*/).includes(v.toLowerCase())) s.lookParts[k] = now ? `${now}, ${v}` : v;
+    changed(true); return;
+  }
   if (t.hasAttribute?.("data-own-feat") && s && t.value) {
     const [c, n] = t.value === "own" ? ["", ""] : t.value.split("|"), o = e2().own = e2().own || {}; (o.feats = o.feats || []).push(c ? { c, n } : { n: "", t: "" }); changed(true); if (n) setStatus(`${n} added.`); return;
   }
