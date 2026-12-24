@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798097982173">
+<meta name="bh-build" content="1798103967117">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3065,7 +3065,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798097982173"></script>
+<script src="rules.js?v=1798103967117"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4166,7 +4166,7 @@ return { LOOKS, FONTS, BODY: READ, PARTS, dressUp, COVER, thumb, bat, use, art, 
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798097982173"></script>
+<script src="cloud.js?v=1798103967117"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6575,9 +6575,16 @@ function drawStartingMoveSection() {
       + `</div>`;
   });
 
-  if (k.id === "conduit" && has("Another Way")) {
-    const ways = move.blocks.filter(b => b.ctl === "way"), taken = ways.map(b => state.fields?.[(b.k) + "p"]);
-    body += `<div class="move-heading">Another Way</div><div class="move-row has-write no-ctl"><span></span><span class="row-label">Your extra option</span><div class="stack">${textBox("move.fields.w4", 'placeholder="What it looks like"')}${way("move.fields.w4p", ways.flatMap(b => b.opts || []).filter(o => !taken.includes(o.name)), "Another Way")}</div></div>`;
+  if (k.id === "conduit") {
+    const ways = move.blocks.filter(b => b.ctl === "way"), all = ways.flatMap(b => b.opts || []), F = state.fields || {}, keys = ways.map(b => b.k + "p");
+    // Options beyond the first three: one from the Single-Minded version, one from the Another Way Feat.
+    const extra = (title, key, other) => {
+      const taken = [...keys, other].map(x => F[x]);
+      return `<div class="move-heading">${title}</div><div class="move-row has-write no-ctl"><span></span><span class="row-label">Your extra option</span><div class="stack">${textBox(`move.fields.${key}`, 'placeholder="What it looks like"')}${way(`move.fields.${key}p`, all.filter(o => !taken.includes(o.name)), title)}</div></div>`;
+    };
+    if (ver === "Arcanist" && keys.every(x => F[x])) body += `<div class="hint bad">An Arcanist casts in 2 Ways. Clear 1 of the 3.</div>`;
+    if (ver === "Single-Minded") body += extra("Single-Minded", "w5", "w4p");
+    if (has("Another Way")) body += extra("Another Way", "w4", ver === "Single-Minded" ? "w5p" : "");
   }
   if (k.id === "conduit" && has("Second Source")) {
     const f = n => `<textarea rows="1" class="write full grow" data-path="move.src2.${n}" placeholder="${n === "src" ? "Your second Source" : n === "asp" ? "What its Ways look like" : "Its Price"}">${escapeHtml(state.src2?.[n] ?? "")}</textarea>`;
@@ -9644,7 +9651,7 @@ function e2SigChoiceHtml(g, lv, e) {
   return `<div class="e2-feat">${head}${body}</div>`;
 }
 /** Arcane Arts a Conduit knows from the class alone (Paths can teach more). */
-function e2MinorArts(k, lv) { const a = k.arts || {}; return a.minorPerLevel ? Math.min(20, a.minorPerLevel * lv) : (+a.minorStart || 0) + (a.minorLevels || []).filter(L => L <= lv).length; }
+function e2MinorArts(k, lv) { const a = k.arts || {}; return a.minorPerLevel ? Math.min(20, a.minorPerLevel * lv) : (+a.minorStart || 0) + (e2Version() === "Arcanist" ? 2 : 0) + (a.minorLevels || []).filter(L => L <= lv).length; }
 function e2MajorArts(k, e) {
   const a = k.arts || {}; if (a.majorLevels) return a.majorLevels.filter(L => L <= e2Lv()).length;
   const f = a.majorFrom || {}; let n = 0;
@@ -9876,6 +9883,8 @@ function creationGuideE2(s) {
   const st = E2_STATS.map(x => +e.stats?.[x] || 0).sort((a, b) => b - a).join(",");
   const loadout = Object.values(s.cards || {}).filter(v => v === "L").length;
   const own = n => (s.talents || []).filter(Boolean).length >= n, cards = s.domains.filter(Boolean).length >= 2 && loadout >= 2;
+  // The starting Move is set once its version is chosen (and, for a Conduit, at least 2 Ways).
+  const moveSet = !k?.versions || (!!e.version && (s.cls !== "conduit" || ["w1p", "w2p", "w3p"].filter(x => s.move?.fields?.[x]).length >= 2));
   // Each step by the first word of its name: is it done, and which tab and box it lives in.
   const STEPS = {
     Class: [() => true, "sheet", "banner"],
@@ -9883,7 +9892,7 @@ function creationGuideE2(s) {
     Ancestry: [() => !!String(s.ancestry || "").trim() && (e.pers || []).filter(x => String(x || "").trim()).length >= 3, "sheet", "training"],
     Training: [() => (e.train || []).filter(x => String(x?.w || "").trim()).length >= 3, "sheet", "training"],
     HP: [() => true, "sheet", "wounds"],
-    Level: [() => !k?.styles || Object.values(e.styles || {}).some(x => x?.l), "sheet", "levels"],
+    Level: [() => moveSet && (!k?.styles || Object.values(e.styles || {}).some(x => x?.l)), "sheet", moveSet ? "levels" : "startingMove"],
     Talents: [() => cards && own(2), "sheet", "levels"],
     Story: [() => !!s.drive && (s.quirks || []).some(q => q.name), "sheet", "quirksDrive"],
     Gear: [() => (s.inv || []).some(p => p.area !== "trinkets"), "inventory", ""],
