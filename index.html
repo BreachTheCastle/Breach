@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798091330483">
+<meta name="bh-build" content="1798095804624">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1779,14 +1779,13 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-hp-box.on { background: var(--accent); color: var(--paper, #fbf6ea); }
 .e2-hp-box.thr { border-width: 2.5px; border-color: #a8322a; }
 .e2-hp-box.thr.on { background: #a8322a; }
-/* The red boxes carry a red strip with a cracked heart, so they read the same in every Look. */
-.e2-hp-box i { position: absolute; bottom: -20px; left: 0; right: 0; height: 15px; display: flex; align-items: center; justify-content: center; font-style: normal; color: #fff; --wd-crack: #a8322a; background: #a8322a; border-radius: 3px; }
+/* The boxes that give a Wound carry a red strip with their fraction, so they read the same in every Look. */
+.e2-hp-box i { position: absolute; bottom: -20px; left: 0; right: 0; height: 15px; display: flex; align-items: center; justify-content: center; font: 800 13px/1 var(--serif); font-style: normal; color: #fff; background: #a8322a; border-radius: 3px; }
 .e2-hp-box.thr { margin-bottom: 20px; } html .e2-hp-box.thr i { color: #fff; text-shadow: none; }
 [data-look] .e2-hp-box.thr i { color: #fff; }
 .e2-hp-box.capped:not(.on) { background: repeating-linear-gradient(45deg, transparent 0 4px, rgba(168, 50, 42, .18) 4px 6px); }
 .e2-hp-key { margin: 6px 0; }
-.e2-hp-box i .wd-ico { display: block; width: 13px; height: 13px; }
-.e2-hp-key .thr-key { display: inline-block; color: #fff; --wd-crack: #a8322a; background: #a8322a; border-radius: 3px; padding: 2px 4px; line-height: 0; vertical-align: -4px; } .e2-hp-key .thr-key .wd-ico { width: 13px; height: 13px; }
+.e2-hp-key .thr-key { display: inline-block; color: #fff; font: 800 13px/1 var(--serif); background: #a8322a; border-radius: 3px; padding: 2px 5px; }
 .e2-hp-key .cap-key { display: inline-block; width: 12px; height: 12px; vertical-align: -2px; border: 1px solid #a8322a; background: repeating-linear-gradient(45deg, transparent 0 3px, rgba(168, 50, 42, .3) 3px 5px); }
 .e2-hp-tools { gap: 6px; flex-wrap: wrap; margin: 6px 0; }
 .e2-debs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 4px 0 8px; }
@@ -2998,7 +2997,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798091330483"></script>
+<script src="rules.js?v=1798095804624"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -3988,7 +3987,7 @@ return { LOOKS, FONTS, BODY: READ, PARTS, dressUp, COVER, thumb, bat, use, art, 
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798091330483"></script>
+<script src="cloud.js?v=1798095804624"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -8891,14 +8890,14 @@ function e2Tally(dice) {
   return { dice, success: succ >= 1, net: { succ, adv, triumph: c.T, despair: c.D } };
 }
 const e2Class = (s = sheet()) => E2R().classes?.[s?.cls] || null;
-/* HP and Debilities. The last 3 HP are red: lose HP and land on one, and you take a Wound. */
+/* HP and Debilities. Wounds come at three-quarters, half and a quarter of it, rounded down. */
 const E2_ARMOR_TAGS = ["Blunt", "Slash", "Pierce", "Fire", "Cold"];
 /** Max HP is the class's Starting HP, plus or minus anything that changes it (a curse, a blessing, an old wound). */
 const e2HpMax = () => Math.max(1, (+charClass()?.hpBase || 8) + (+sheet()?.e2?.hpAdj || 0) - (+sheet()?.e2?.hunger || 0));
 const e2Half = m => Math.floor(m / 2);
-/** The red HP boxes, the same for every character whatever their max HP. Dropping onto one is a Wound; at 0 you Face Death instead. */
-const E2_RED = 3;
-const e2Red = n => n >= 1 && n <= E2_RED;
+/** The HP boxes that give a Wound when you drop to them or past them. A tiny max HP can put two on one box: that box counts once. */
+const e2Thr = m => [["¾", "three-quarters", 3 / 4], ["½", "half", 1 / 2], ["¼", "a quarter", 1 / 4]].map(([mark, name, f]) => ({ mark, name, n: Math.max(1, Math.floor(m * f)) }))
+  .filter((x, i, l) => x.n < m && l.findIndex(y => y.n === x.n) === i);
 /* Only what the current Level reaches counts: a Feat picked at Level 6 stays on the sheet after a
    Level is lowered, but it does nothing until Level 6 again. Features come at 7, the capstone at 10. */
 const e2FeatNeeds = (cls, name) => (/You need (.+?) first\./.exec((E2R().classes?.[cls]?.feats || []).find(f => f.name === name)?.text || "") || [])[1];
@@ -8933,12 +8932,12 @@ function e2Damage(n, { direct = false } = {}) {
   const msg = [...pre, direct ? `Lost ${n} HP: ${before} → ${s.hp.cur}` : `Took ${n} ᴅᴍɢ: HP ${before} → ${s.hp.cur}`];
   if (s.hp.cur <= 0 && e2Has("Unbroken") && !e.unb) { e.unb = 1; s.hp.cur = 1; msg.push("Unbroken: you drop to 1 HP instead"); }
   else if (s.hp.cur <= 0) msg.push("you're at 0 HP: Face Death");
-  // Only where you land counts, so one hit is never more than 1 Wound.
-  let wound = e2Red(s.hp.cur);
-  if (wound && e2Has("Hard to Kill") && !e.htk) { e.htk = 1; wound = false; msg.push("Hard to Kill stops the Wound"); }
-  if (wound) msg.push("You're in the red: take a Wound");
+  // One for each marked box dropped to or past. Healing above it and dropping again counts again.
+  let wounds = e2Thr(e2HpMax()).filter(x => before > x.n && s.hp.cur <= x.n).length;
+  if (wounds && e2Has("Hard to Kill") && !e.htk) { e.htk = 1; wounds--; msg.push("Hard to Kill stops a Wound"); }
+  if (wounds) msg.push(`${wounds} Wound${wounds > 1 ? "s" : ""}: mark a Debility`);
   changed(true); setStatus(msg.join(". ") + ".");
-  if (wound) e2WoundDialog();
+  if (wounds) e2WoundDialog(wounds);
 }
 function e2HealHp(n) {
   const s = sheet(), before = +s.hp.cur || 0, cap = Math.max(before, e2HealCap());
@@ -9277,11 +9276,11 @@ function e2ArmorHtml() {
 }
 
 function e2WoundsSection() {
-  const s = sheet(), e = e2(), m = e2HpMax(), cur = +s.hp.cur || 0;
+  const s = sheet(), e = e2(), m = e2HpMax(), cur = +s.hp.cur || 0, thr = e2Thr(m);
   const k = charClass(), cap = e2HealCap();
   const track = Array.from({ length: m }, (_, i) => {
-    const n = i + 1, x = e2Red(n);
-    return `<button class="e2-hp-box${n <= cur ? " on" : ""}${x ? " thr" : ""}${n > cap ? " capped" : ""}" data-action="e2-hp-set" data-n="${n}" aria-pressed="${n <= cur}" aria-label="HP ${n}${x ? ", red" : ""}"><span>${n}</span>${x ? `<i>${WOUND_ICO}</i>` : ""}</button>`;
+    const n = i + 1, x = thr.find(y => y.n === n);
+    return `<button class="e2-hp-box${n <= cur ? " on" : ""}${x ? " thr" : ""}${n > cap ? " capped" : ""}" data-action="e2-hp-set" data-n="${n}" aria-pressed="${n <= cur}" aria-label="HP ${n}${x ? ", Wound at " + x.name : ""}"><span>${n}</span>${x ? `<i>${x.mark}</i>` : ""}</button>`;
   }).join("");
   const debs = (E2R().debilities || []).map(d => {
     const x = e.deb[d.name] || {}, on = !!x.on;
@@ -9291,11 +9290,11 @@ function e2WoundsSection() {
       ${on ? dropdown(`e2.deb.${d.name}.care`, [["patched", "Patched Up"], ["medicine", "Medicine"]], "Untreated", 'data-redraw="1"') : ""}</div>`;
   }).join("");
   return section("wounds", label("secHp", "HP, Strain & Debilities"),
-    e2WoundedHtml() + `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wounds:** your last 3 HP are red. Each time you lose HP and land on a red box, take a Wound. At 0 HP, *Face Death*.`)}<span class="e2-hp-adj">${withTip('<span class="label">Max HP change</span>', `**Max HP change.** Your class's Starting HP is ${+k?.hpBase || 8}. If something raises or lowers your max HP (a curse, a blessing, an old wound), change it here. Leveling up never does.`)} ${stepper("e2.hpAdj", -30, 30, v => (v > 0 ? "+" : "") + v, "Change max HP")}</span></div>
+    e2WoundedHtml() + `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wounds:** each time you drop to ${thr.map(x => `${x.name} (${x.n})`).join(", ")} or past it, take a Wound. At 0 HP, *Face Death*.`)}<span class="e2-hp-adj">${withTip('<span class="label">Max HP change</span>', `**Max HP change.** Your class's Starting HP is ${+k?.hpBase || 8}. If something raises or lowers your max HP (a curse, a blessing, an old wound), change it here. Leveling up never does.`)} ${stepper("e2.hpAdj", -30, 30, v => (v > 0 ? "+" : "") + v, "Change max HP")}</span></div>
     <div class="e2-hp-track" role="group" aria-label="HP track">${track}</div>
     ${e2StrainHtml()}
     <div class="row e2-extra"><div class="row e2-thp">${withTip('<span class="label">Temp HP</span>', "**Temp HP.** Extra HP that some rules give you. Hits take it first. If it stops the whole hit, you lose no HP and take no Wound. It doesn't stack: keep the higher. It's gone when you *Make Camp* unless the rule says otherwise.")}${stepper("e2.thp", 0, 99, null, "Temp HP")}</div>${e2BreathHtml()}</div>
-    <div class="e2-hp-key hint keep"><span class="thr-key">${WOUND_ICO}</span> Lose HP and land on 3, 2 or 1: take a <b>Wound</b>${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
+    <div class="e2-hp-key hint keep"><b>Wound</b> when you drop to ${thr.map(x => `<span class="thr-key">${x.mark}</span> ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
     <div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
       <input class="write" id="e2HealAmt" type="number" min="0" inputmode="numeric" placeholder="HP" aria-label="HP regained" style="width:56px"><button class="btn small outline" data-action="e2-heal">Heal</button>
       ${e2BlockButtons()}<button class="btn small outline" data-action="e2-wound" title="A Critical on you gives a Wound">Take a Wound</button></div>
