@@ -3237,15 +3237,15 @@ function costChips(text) {
   let m;
   if ((m = /[Mm]ark (\d+|any amount of) Stress/.exec(t))) add("c-stress", (m[1] === "any amount of" ? "Any" : m[1]) + " Stress", "Costs Stress to use.");
   if ((m = /[Ss]pend (\d+|any amount of|any) Hope/.exec(t))) add("c-hope", (/\d/.test(m[1]) ? m[1] : "Any") + " Hope", "Costs Hope to use.");
-  if ((m = /[Mm]ark (\d+) HP|[Tt]ake (\d+) true ᴅᴍɢ|[Ll]ose (\d+) HP/.exec(t))) add("c-hp", (m[1] || m[2] || m[3]) + " HP", "Costs HP to use.");
-  if ((m = /(?:[Mm]ark|[Tt]ake) (\d+|a|one) Conditions?\b/.exec(t))) add("c-cond", (/\d/.test(m[1]) ? m[1] : "1") + (m[1] > 1 ? " Conditions" : " Condition"), "Costs a Condition to use.");
+  if ((m = /[Mm]ark (\d+) HP|[Tt]ake (\d+) true ᴅᴍɢ|(?<!would )[Ll]ose (\d+) HP/.exec(t))) add("c-hp", (m[1] || m[2] || m[3]) + " HP", "Costs HP to use.");
+  if ((m = /(?<!would |[Ww]hen you )(?:[Mm]ark|[Tt]ake) (\d+|a|one) Conditions?\b(?! before)/.exec(t))) add("c-cond", (/\d/.test(m[1]) ? m[1] : "1") + (m[1] > 1 ? " Conditions" : " Condition"), "Costs a Condition to use.");
   if ((m = /[Ss]pend (\d+) Advantage/.exec(t))) add("c-adv", m[1] + " Advantage", "Spend Advantage from a roll to use it.");
   if ((m = /[Bb]urn (\d+|a|one) Seals?/.exec(t))) add("c-seal", (/\d/.test(m[1]) ? m[1] : "1") + " Seal", "Costs a Seal to use.");
   if ((m = /[Mm]ark (\d+|a|one) Strain/.exec(t))) add("c-strain", (/\d/.test(m[1]) ? m[1] : "1") + " Strain", "Costs Strain to use.");
   if (/Unleash a Spell/.test(t)) add("c-roll", "Attack roll", "You roll Unleash a Spell to use it.");
   if (/Cast a Spell/.test(t)) add("c-roll", "Spell roll", "You roll Cast a Spell to use it.");
   if ((m = /[Oo]nce (?:per|a) (Scene|Camp|Session|Round|Move|session|scene|camp|day|roll|round|fight)/.exec(t))) add("c-limit", "Once per " + m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(), "How often you can use it.");
-  if (/goes to your vault|put away for good|in your vault permanently/i.test(t)) add("c-limit", "One-shot", "Leaves your loadout once used.");
+  if (/goes to your vault|put away for good|in your vault (?:permanently|for good)/i.test(t)) add("c-limit", "One-shot", "Leaves your loadout once used.");
   if (!out.length) add("c-free", "No cost", "Always on, or no listed cost.");
   return `<span class="costs">${out.join("")}</span>`;
 }
@@ -3275,6 +3275,8 @@ const PRED_TIPS = {
   Restrained: "It can't move but can still act where it stands. Ends: it spends its Move to break free, or the Scene ends.",
   Slowed: "It moves only up to #Touch and its attacks deal 1 less ᴅᴍɢ. Ends: the Scene ends.",
   Unraveling: "The next time the Oracle makes a Move with it, it first takes 1 magical ᴅᴍɢ.",
+  Escalation: "A #Nonplayer's version of a Condition. When it marks one, its next hit deals 1 less ᴅᴍɢ. When every box is marked, it Breaks: it flees, surrenders or makes one last desperate play. Boxes: Mob 2, Foe 3, Elite 5, #Boss 6 each phase.",
+  Escalations: "A #Nonplayer's version of a Condition. When it marks one, its next hit deals 1 less ᴅᴍɢ. When every box is marked, it Breaks: it flees, surrenders or makes one last desperate play. Boxes: Mob 2, Foe 3, Elite 5, #Boss 6 each phase.",
   Vulnerable: "Attacks against it add 1 Boost die. Only #Nonplayers can be Vulnerable.",
   "Encumbered": "Hauling or wearing too much: you move only to #Touch, and add 1 Challenge die to every roll. Drop the load to clear it.",
   "Unprepared": "Missing the right gear for this. Moves that need it add 1 Setback die. Clears when you get the gear.",
@@ -3800,6 +3802,11 @@ function cardTracker(c, key) {
   }
   if (/this card's counter|the counter on this card/i.test(t)) {
     let mx = +((t.match(/\bmax (\d+)\b|would pass (\d+)\b|counter to (\d+)\b|starting at (\d+)/i) || []).slice(1).find(Boolean) || 0);
+    // "counter to 2 + your Key Stat": the number is only half of it.
+    const plus = new RegExp(`counter to (\\d+) \\+ your (${STAT_WORD})`, "i").exec(t);
+    if (plus) mx = +plus[1] + cardStatValue(plus[2]);
+    const own = new RegExp(`counter to your (${STAT_WORD})(?: \\+ (\\d+))?`, "i").exec(t);
+    if (!mx && own) mx = Math.max(1, cardStatValue(own[1]) + (+own[2] || 0));
     if (!mx) mx = statVal() || 0;
     out.push(`<span class="row" style="gap:4px"><span class="label">Counter</span>${stepper(`cardCount.${k}`, 0, mx || 12, null, c.name + " counter")}</span>`);
   }
@@ -3821,7 +3828,7 @@ function cardTracker(c, key) {
   // Cards that hand you other cards to write down (Masterwork, Esoteric Invention, Teachings of Grace).
   const took = /write their names here|then take a Domain card of level|choose an Ability card from the \w+ Domain of level/i.exec(t);
   if (took) out.push(`<label class="stack" style="gap:4px;flex:1;min-width:200px"><span class="label">Card${/two other/i.test(t) ? "s" : ""} you took</span><input class="write" data-path="cardTook.${k}" value="${escapeHtml(getField(`cardTook.${k}`) || "")}" placeholder="${/two other/i.test(t) ? "Two card names" : "Card name"}"></label>`);
-  // The Sidekick lives on its card: its HP, the Conditions its role spends, and its armor's Uses.
+  // The Sidekick lives on its card: its HP, the Escalations its role spends, and its armor's Uses.
   if (/^Sidekick$/i.test(c.name)) {
     const cs = sheet().cards || {};
     const role = Object.keys(cs).find(x => cs[x] && /\|Sidekick: /.test(x));
@@ -3832,7 +3839,7 @@ function cardTracker(c, key) {
     const usesM = rc && /(\d+) Uses? of armor|Uses of armor equal to your Key Stat/i.exec(rc.text || "");
     const uses = usesM ? (usesM[1] ? +usesM[1] : Math.max(1, cardStatValue("Key Stat"))) : 0;
     out.push(`<span class="row" style="gap:4px"><span class="label">HP</span>${stepper(`cardCount.${k}_hp`, 0, hpMax || 12, v => hpMax ? `${v}/${hpMax}` : v, "Sidekick HP")}</span>`);
-    out.push(`<span class="row" style="gap:4px"><span class="label">Conditions</span>${pips(`cardBoxes.${k}_cond`, 3, "Sidekick Conditions")}</span>`);
+    out.push(`<span class="row" style="gap:4px"><span class="label">Escalations</span>${pips(`cardBoxes.${k}_cond`, 3, "Sidekick Escalations")}</span>`);
     if (uses) out.push(`<span class="row" style="gap:4px"><span class="label">Uses</span>${pips(`cardBoxes.${k}_uses`, uses, "Sidekick armor Uses")}</span>`);
   }
   // Cards that take in another card (Warp): pick which one, and its text shows here.
@@ -4052,7 +4059,7 @@ function termTip(name) {
 }
 
 /** Hover text for a Move named in *italics*: only its real name counts, so ordinary italics stay plain. */
-window.bhMoveTip = name => (E2R().moves || []).some(m => m.name === name) ? termTip(name) : "";
+window.bhMoveTip = raw => { const name = String(raw).replace(/&amp;/g, "&"); return (E2R().moves || []).some(m => m.name === name) ? termTip(name) : ""; };
 
 const slugOf = t => String(t).replace(/[*_`#]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 

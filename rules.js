@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798074127418,
-  "version": "v2.39",
-  "vname": "Clear Sheet"
+  "stamp": 1798074462686,
+  "version": "v2.40",
+  "vname": "Short Hand"
  },
  "ref": {
   "notes": {
@@ -1447,7 +1447,7 @@ window.BH_RULES = {
    "reading": "**Level** is the lowest Level you need for a card. Level 0 cards are open from the start, and cards above 10 are for play past Level 10. **Recall** is what swapping a card in mid-Scene costs, in Strain. Check a box to track a use or a count.\n\n**In a fight, a card you use:**\n✦ and roll for takes your **Action**\n✦ and switch on without a roll takes your **Maneuver**\n✦ to answer something that happens is a **Reaction**\n✦ that says *while* or *add* is always on\n\nOnce per Camp uses also come back when you Enjoy Downtime.",
    "vault": "Your **loadout** is the Domain cards you have equipped. You start with 2 slots, and each **Gain a Domain Card** Advancement adds 1. Every other card you could take is in your **vault**. When a card says to place it there, it leaves your loadout until you swap it back in.",
    "swap": "Swap any cards for free when you **Make Camp** or **Enjoy Downtime**. At any other time, swapping a card in costs **Strain equal to its Recall**, and a card with Recall 4 or higher can't be swapped in.",
-   "cast": "Domain Spells use the casting Moves: ***Unleash a Spell*** when the card attacks a #Foe, and ***Cast a Spell*** for everything else. Pay the card's cost, then roll your Key Stat against Average.\n\n✷**On a Success**, the card takes full effect. If it's an attack, also choose 1 from *Unleash a Spell*'s list, and add +1 ᴅᴍɢ for each Success beyond the first if it hits one target.\n✷**On a Success with Threat**, do what the card says for that result. It replaces the Move's own costs. If the card says nothing, deal half ᴅᴍɢ (round down, at least 1).\n\n✦ **No roll needed:** a Spell that deals no ᴅᴍɢ and doesn't ask for a roll just works. So does one you pay for with Advantage from a roll you just made, unless the card asks for one.\n✦ **No limit:** Domain Spells ignore your Casting Limit.\n✦ **New to magic:** if a Domain card is the first thing that lets you cast, you gain both Moves, but only for Domain Spells.",
+   "cast": "Domain Spells use the casting Moves: ***Unleash a Spell*** when the card attacks a #Foe, and ***Cast a Spell*** for everything else. Pay the card's cost, then roll your Key Stat against Average.\n\n✷**On a Success**, the card takes full effect. If it's an attack, also choose 1 from *Unleash a Spell*'s list, and add +1 ᴅᴍɢ for each Success beyond the first if it hits one target.\n✷**On a Success with Threat**, do what the card says for that result. It replaces the Move's own costs. If the card says nothing, an attack deals half ᴅᴍɢ (round down, at least 1), and anything else works but you take **1 Condition** (Exhausted or Torn).\n\n✦ **No roll needed:** a Spell that deals no ᴅᴍɢ and doesn't ask for a roll just works. So does one you pay for with Advantage from a roll you just made, unless the card asks for one.\n✦ **No limit:** Domain Spells ignore your Casting Limit.\n✦ **New to magic:** if a Domain card is the first thing that lets you cast, you gain both Moves, but only for Domain Spells.",
    "grimoire": "A Spell card gives you one big magical effect. A Grimoire card is a mini-spellbook: it gives you several smaller spells, and still takes up only one loadout slot.",
    "charges": "Some cards hold charges in the boxes or counter on their title row. Check a box (or raise the counter) to add one; uncheck it (or lower it) to spend one. A countdown is a number you lower until it reaches 0."
   },
@@ -23013,7 +23013,7 @@ window.BH_RULES = {
     },
     {
      "title": "Conditions",
-     "md": "A **Condition** is a lasting trouble. The Oracle gives them with Threat and Despair, and some Moves make you take one as a cost.\n\n- **Clearing one:** *Clear 1 Condition* means one of the five feelings: **Angry, Exhausted, Ashamed, Afraid or Torn**. You can do it with 2 {advantage} left on any Move, or with *Recover*, *Take a Breather* or *Make Camp*.\n- **The others** end the way the table says, or when it makes sense in the story and the Oracle agrees.\n- **Taking one you already have:** *Face Desolation*.\n- **Taking a 4th feeling:** *Reach Your Limit*.\n\n### The five feelings\n\n| Condition | Effect |\n| --- | --- |\n| **Angry** | Add 1 {setback} die to Intellect, Agility and Cunning rolls |\n| **Exhausted** | Add 1 {setback} die to Brawn, Willpower and Presence rolls |\n| **Ashamed** | Your Ancestry and Traits add no {boost} dice |\n| **Afraid** | Your training counts as 0 |\n| **Torn** | Add 1 {setback} die to every roll |\n\n### The others\n\n| Condition | Effect | Usually ends |\n| --- | --- | --- |\n| **Prone** | You can't move farther than #Touch. Melee attacks against you add 1 {boost} die, and warned ones deal you 1 more ᴅᴍɢ. Ranged attacks from #Field or farther add 1 {setback} die | Stand up with a Maneuver |\n| **Pinned** | You can't move, and your Action is to get free: *Face the Odds* (+BRA or +AGI) against Average | You succeed, or someone frees you |\n| **Suffering** | Bleeding, burning, poison or the like. Lose 1 HP at the end of each round, or every few minutes outside a fight. A worse source can say more | Deal with the cause |\n| **Hidden** | Enemies can't warn an attack on you. Your first attack from hiding adds 1 {boost} die | You attack, make noise or step into the open |\n| **Encumbered** | Add 1 {challenge} die to every roll. You only move within #Touch, and can't *Sneak Past* | Drop the load |\n| **Helpless** | Any ᴅᴍɢ kills you | You regain HP, or the Scene ends |\n\n### Strain\n\nEvery #Player has **3 Strain** boxes above the Conditions. Strain is effort a short rest fixes, like bracing or sprinting.\n\n- When a rule costs Strain, mark that many boxes. With too few left, you can't pay\n- Marked Strain does nothing else\n- *Take a Breather* clears 1, and *Make Camp* clears all of it\n\n### Effects on #Foes\n\n**Conditions on a #Foe:** Angry, Exhausted, Ashamed or Torn makes its next hit deal 1 less ᴅᴍɢ (never below 1), then clears. An Afraid #Foe tries to get away, not attack. Prone and Pinned work as they do on you.\n\nThese effects aren't Conditions, so *Clear 1 Condition* doesn't end them. Unless it says otherwise, each lasts as long as the card that gave it says.\n\n| Effect | What it does |\n| --- | --- |\n| **Harried** | Its next attack deals 1 less ᴅᴍɢ |\n| **Vulnerable** | Attacks against it add 1 {boost} die. Only #Nonplayers can be Vulnerable |\n| **Restrained** | It can't move, but can act where it stands. Ends when it spends its Move to break free, or the Scene ends |\n| **Slowed** | It moves only within #Touch, and its attacks deal 1 less ᴅᴍɢ |\n| **Hypnotized** | Its armor can't #Block. Ends when it takes 3 or more ᴅᴍɢ from one hit, or the Scene ends |\n| **Stunned** | The Oracle can't make Moves with it until the end of the next #Player's Move |\n| **Flensed** | Its armor can't #Block Physical hits. Ends when the Scene does, or when the Oracle spends 2 Threat |\n| **Captivated** | It sees and hears nothing but you |\n| **Enraptured** | It sees you as a dear friend and won't willingly harm you, but won't act against its nature. Ends at once if you or a #Companion threaten or harm it. Afterward, it knows it was charmed |\n\nThese can be on you or a #Foe:\n\n| Effect | What it does |\n| --- | --- |\n| **Invisible** | Only magic can see it, and #Foes' attacks against it deal 1 less ᴅᴍɢ. Ends when it attacks |\n| **Cloaked** | The next attack against you misses, then this ends. It also ends when the Scene does |\n| **Reckless** | Every attack against you deals 1 more ᴅᴍɢ. Only you can make yourself Reckless, with a Dare card |\n"
+     "md": "A **Condition** is a lasting trouble. The Oracle gives them with Threat and Despair, and some Moves make you take one as a cost.\n\n- **Clearing one:** *Clear 1 Condition* means one of the five feelings: **Angry, Exhausted, Ashamed, Afraid or Torn**. You can do it with 2 {advantage} left on any Move, or with *Recover*, *Take a Breather* or *Make Camp*.\n- **The others** end the way the table says, or when it makes sense in the story and the Oracle agrees.\n- **Taking one you already have:** *Face Desolation*.\n- **Taking a 4th feeling:** *Reach Your Limit*.\n\n### The five feelings\n\n| Condition | Effect |\n| --- | --- |\n| **Angry** | Add 1 {setback} die to Intellect, Agility and Cunning rolls |\n| **Exhausted** | Add 1 {setback} die to Brawn, Willpower and Presence rolls |\n| **Ashamed** | Your Ancestry and Traits add no {boost} dice |\n| **Afraid** | Your training counts as 0 |\n| **Torn** | Add 1 {setback} die to every roll |\n\n### The others\n\n| Condition | Effect | Usually ends |\n| --- | --- | --- |\n| **Prone** | You can't move farther than #Touch. Melee attacks against you add 1 {boost} die, and warned ones deal you 1 more ᴅᴍɢ. Ranged attacks from #Field or farther add 1 {setback} die | Stand up with a Maneuver |\n| **Pinned** | You can't move, and your Action is to get free: *Face the Odds* (+BRA or +AGI) against Average | You succeed, or someone frees you |\n| **Suffering** | Bleeding, burning, poison or the like. Lose 1 HP at the end of each round, or every few minutes outside a fight. A worse source can say more | Deal with the cause |\n| **Hidden** | Enemies can't warn an attack on you. Your first attack from hiding adds 1 {boost} die | You attack, make noise or step into the open |\n| **Encumbered** | Add 1 {challenge} die to every roll. You only move within #Touch, and can't *Sneak Past* | Drop the load |\n| **Helpless** | Any ᴅᴍɢ kills you | You regain HP, or the Scene ends |\n\n### Strain\n\nEvery #Player has **3 Strain** boxes above the Conditions. Strain is effort a short rest fixes, like bracing or sprinting.\n\n- When a rule costs Strain, mark that many boxes. With too few left, you can't pay\n- Marked Strain does nothing else\n- *Take a Breather* clears 1, and *Make Camp* clears all of it\n\n### Effects on #Foes\n\n**Escalations:** #Nonplayers never take Angry, Exhausted, Ashamed, Afraid or Torn. When a rule would give them one, they mark 1 Escalation instead. A Mob has 2 boxes, a Foe 3, an Elite 5 and a #Boss 6 each phase.\n\n- **When it marks one,** its next hit deals 1 less ᴅᴍɢ (never below 1)\n- **When every box is marked,** it Breaks: it flees, surrenders or makes one last desperate play. The Oracle chooses\n\nProne and Pinned work on them as they do on you.\n\nThese effects aren't Conditions, so *Clear 1 Condition* doesn't end them. Unless it says otherwise, each lasts as long as the card that gave it says.\n\n| Effect | What it does |\n| --- | --- |\n| **Harried** | Its next attack deals 1 less ᴅᴍɢ |\n| **Vulnerable** | Attacks against it add 1 {boost} die. Only #Nonplayers can be Vulnerable |\n| **Restrained** | It can't move, but can act where it stands. Ends when it spends its Move to break free, or the Scene ends |\n| **Slowed** | It moves only within #Touch, and its attacks deal 1 less ᴅᴍɢ |\n| **Hypnotized** | Its armor can't #Block. Ends when it takes 3 or more ᴅᴍɢ from one hit, or the Scene ends |\n| **Stunned** | The Oracle can't make Moves with it until the end of the next #Player's Move |\n| **Flensed** | Its armor can't #Block Physical hits. Ends when the Scene does, or when the Oracle spends 2 Threat |\n| **Captivated** | It sees and hears nothing but you |\n| **Enraptured** | It sees you as a dear friend and won't willingly harm you, but won't act against its nature. Ends at once if you or a #Companion threaten or harm it. Afterward, it knows it was charmed |\n\nThese can be on you or a #Foe:\n\n| Effect | What it does |\n| --- | --- |\n| **Invisible** | Only magic can see it, and #Foes' attacks against it deal 1 less ᴅᴍɢ. Ends when it attacks |\n| **Cloaked** | The next attack against you misses, then this ends. It also ends when the Scene does |\n| **Reckless** | Every attack against you deals 1 more ᴅᴍɢ. Only you can make yourself Reckless, with a Dare card |\n"
     },
     {
      "title": "Combat",
@@ -23025,7 +23025,7 @@ window.BH_RULES = {
     },
     {
      "title": "Enemies",
-     "md": "Enemies never roll. Each has a Rank, HP, armor Uses, a flat ᴅᴍɢ and a few Tricks. You roll against them, and the Rank says how hard.\n\n| Rank | Your rolls against it | Warnings a round | HP | Armor Uses | ᴅᴍɢ | Tricks |\n| --- | --- | --- | --- | --- | --- | --- |\n| Mob (#Minion) | as normal | 1 for the whole group | 1 each | 0 | 1 | 0 to 1 |\n| Foe | as normal | 1 | about 8 (12 from Level 5, 16 from Level 9) | 1 | 2 | 1 |\n| Elite | upgrade 1 {difficulty} die | 1 | about 20 (30 from Level 5, 40 from Level 9) | 2 | 2 | 2 |\n| #Boss | upgrade 2 {difficulty} dice | 2 | about 26 each phase (×1.5 from Level 5, ×2 from Level 9) | 3 | 3 | 3 |\n\n- **Mobs** have 2 members for each #Player, and act as one group with 1 attack. A hit kills 1 member, +1 for each Success beyond the first.\n- **A #Boss** has two phases. When its HP first reaches 0, it changes: a new form, a new weapon, or its lair turns on you. Restore its HP.\n- **Tricks** are one line each, like *Pack Tactics: +1 ᴅᴍɢ when another wolf is within #Touch of the target.* One can cost Threat, be always on, happen once per fight, or be a warning.\n- **Weak to:** it takes 1 more ᴅᴍɢ from that type. **Resilient to:** 1 less.\n- **Armor** works like yours, and its Uses come back when the fight ends.\n- **Morale:** most foes flee or surrender when half their side is down.\n- **Conditions:** see *Effects on #Foes* on the Conditions page.\n\n### How enemies hurt you\n\n- A warning you didn't stop lands at the end of the round\n- They hit back when your attack shows Threat or fails\n- The Oracle spends your Threat and Despair\n\nEach still lands only 1 attack a round, and a #Boss 2. Outside a fight, you roll to sneak past, lie to or chase a #Nonplayer, and their Rank sets how hard.\n\n### Example\n\n**Bandit Captain** · Elite · HP 20 · ᴅᴍɢ 2 (greataxe, Cutting) · Armor 2 Uses (mail: #Block (1 Cutting)) · Weak to Fire\n\n- *Rally the Gang:* when a #Player's roll near him shows 2 Threat, every fallen Mob member gets back up.\n- *Dirty Fighter:* once per fight, he throws sand: a #Player within #Touch takes Angry.\n\nBuild your own with the #Nonplayer Builder below.\n"
+     "md": "Enemies never roll. Each has a Rank, HP, armor Uses, a flat ᴅᴍɢ and a few Tricks. You roll against them, and the Rank says how hard.\n\n| Rank | Your rolls against it | Warnings a round | HP | Armor Uses | ᴅᴍɢ | Tricks |\n| --- | --- | --- | --- | --- | --- | --- |\n| Mob (#Minion) | as normal | 1 for the whole group | 1 each | 0 | 1 | 0 to 1 |\n| Foe | as normal | 1 | about 8 (12 from Level 5, 16 from Level 9) | 1 | 2 | 1 |\n| Elite | upgrade 1 {difficulty} die | 1 | about 20 (30 from Level 5, 40 from Level 9) | 2 | 2 | 2 |\n| #Boss | upgrade 2 {difficulty} dice | 2 | about 26 each phase (×1.5 from Level 5, ×2 from Level 9) | 3 | 3 | 3 |\n\n- **Mobs** have 2 members for each #Player, and act as one group with 1 attack. A hit kills 1 member, +1 for each Success beyond the first.\n- **A #Boss** has two phases. When its HP first reaches 0, it changes: a new form, a new weapon, or its lair turns on you. Restore its HP.\n- **Tricks** are one line each, like *Pack Tactics: +1 ᴅᴍɢ when another wolf is within #Touch of the target.* One can cost Threat, be always on, happen once per fight, or be a warning.\n- **Weak to:** it takes 1 more ᴅᴍɢ from that type. **Resilient to:** 1 less.\n- **Armor** works like yours, and its Uses come back when the fight ends.\n- **Morale:** most foes flee or surrender when half their side is down.\n- **Escalations:** see *Effects on #Foes* on the Conditions page.\n\n### How enemies hurt you\n\n- A warning you didn't stop lands at the end of the round\n- They hit back when your attack shows Threat or fails\n- The Oracle spends your Threat and Despair\n\nEach still lands only 1 attack a round, and a #Boss 2. Outside a fight, you roll to sneak past, lie to or chase a #Nonplayer, and their Rank sets how hard.\n\n### Example\n\n**Bandit Captain** · Elite · HP 20 · ᴅᴍɢ 2 (greataxe, Cutting) · Armor 2 Uses (mail: #Block (1 Cutting)) · Weak to Fire\n\n- *Rally the Gang:* when a #Player's roll near him shows 2 Threat, every fallen Mob member gets back up.\n- *Dirty Fighter:* once per fight, he throws sand: a #Player within #Touch takes Angry.\n\nBuild your own with the #Nonplayer Builder below.\n"
     },
     {
      "title": "The Oracle's Moves",
@@ -45536,147 +45536,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you choose not to wear armor, your reinforced body, subdermal plating, hardened bones, or defensive cyberware gives you #Block (1 Physical) and a number of Uses of armor equal to 2 plus your Brawn."
+     "text": "While you wear no armor, your body is your armor. You have #Block (1 Physical) and Uses of armor equal to 2 + your Brawn."
     },
     {
      "name": "Interpose",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Companion within #Step would take ᴅᴍɢ, you can take 1 Condition (Exhausted or Angry) to throw yourself into the line of fire, raise a defense, trigger your armor rig, or physically block the attack. You become the target of the attack instead. When you take ᴅᴍɢ from this attack, you can mark any number of Uses of armor."
+     "text": "**Reaction.** When a #Companion within #Step would take ᴅᴍɢ, take **1 Condition** (Exhausted or Angry) to take the hit for them. You can mark any number of Uses of armor against it."
     },
     {
      "name": "Kinetic Push",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Make an **attack** against a #Foe within #Touch.\n**✷On a Success**, you deal ᴅᴍɢ and knock it back to #Room. On a Success with no Threat, add 1 to your ᴅᴍɢ.\n\nYou can also spend 2 Advantage to make it **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it."
+     "text": "Attack a #Foe within #Touch.\n✷ **Success:** deal +1 ᴅᴍɢ and knock it back to #Room.\n✷ **Success with Threat:** the same, but without the extra ᴅᴍɢ.\n\nOn either result, spend **2 Advantage** to make it [[Vulnerable]] until the Scene ends or the Oracle spends a Move."
     },
     {
      "name": "Commanding Bulk",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "When you **Pull Strings**, you can spend 2 Advantage to add 1 Boost die to the roll.\n\n***Once per Scene***, when you would gain a condition, you can describe how your armored presence, combat discipline, sheer mass, or defensive posture helps you endure it, and avoid gaining the condition."
+     "text": "✦ When you *Pull Strings*, spend **2 Advantage** to add 1 Boost die\n✦ Once per Scene, when you would take a Condition, say how your armor or bearing helps you endure it, and don't take it"
     },
     {
      "name": "Impact Frame",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "You use the full force of your body, armor, shield, exo-frame, or reinforced limbs in a fight. When you hit with an **attack** using a melee weapon, add 1 Boost die to your ᴅᴍɢ."
+     "text": "Your hits with melee weapons deal +1 ᴅᴍɢ."
     },
     {
      "name": "Lockdown Hold",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when you position yourself behind a #Foe about your size, you can take 1 Condition (Ashamed or Exhausted) to pull it into a lockdown hold using a chokehold, joint lock, or restraint cable. It is **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it.\n\nWhile it is **[[Vulnerable]]** this way, hits against it deal 1 extra ᴅᴍɢ."
+     "text": "Once per Scene, when you get behind a #Foe about your size, take **1 Condition** (Ashamed or Exhausted) to lock it in a hold. It's [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n\nWhile it's held this way, hits against it deal +1 ᴅᴍɢ."
     },
     {
      "name": "Tactical Rally",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when you roll a Triumph on an attack, all #Players within #Step can clear 1 Condition or add 1 Boost die to your next Move. This might look like a shouted command, a decisive opening, or a moment where your #Companions see that the line is still holding."
+     "text": "Once per Scene, when you roll a Triumph on an attack, every #Player within #Step clears 1 Condition or adds 1 Boost die to their next Move."
     },
     {
      "name": "Repulsion Pulse",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "Make an attack against every #Foe within #Touch.\n**✷On a Success**, each is forced back to #Field and takes 1 physical ᴅᴍɢ. This might look like a shield discharge, repulsor plate, pressure wave, or defensive blast from your armor rig. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Attack every #Foe within #Touch.\n✷ **Success:** each takes 1 physical ᴅᴍɢ and is forced back to #Field.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Shield Ally",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "**Reaction.** ***Once per Scene***, when another #Player within #Room rolls a Failure, let them reroll one of their dice. A Despair can't be rerolled. This might look like providing cover, forcing the enemy's attention onto you, or bracing them through impact."
+     "text": "**Reaction.** Once per Scene, when another #Player within #Room rolls a Failure, say how you cover them. They reroll 1 of their dice. A Despair can't be rerolled."
     },
     {
      "name": "Armor Tech",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "While you're wearing armor, gain 1 additional Use of armor.\n\nWhen you repair your armor during Downtime, your #Companions also clear 1 marked Use of armor."
+     "text": "✦ Your armor has 1 more Use\n✦ When you repair your armor during Downtime, your #Companions also restore 1 Use of theirs"
     },
     {
      "name": "Rally Strike",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when you roll a Triumph on an **attack**, you and all #Companions who can see or hear you can restore 1 HP or clear 1 Condition. This might look like a shouted command, a decisive opening, or a moment where your #Companions see that the line is still holding."
+     "text": "Once per Scene, when you roll a Triumph on an attack, you and every #Companion who can see or hear you regain 1 HP or clear 1 Condition."
     },
     {
      "name": "Back on Your Feet",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "Gain #Block (1 Physical).\n\nWhen you lose 1 or more HP from an attack, clear 1 Condition."
+     "text": "✦ You have #Block (1 Physical)\n✦ When an attack costs you HP, clear 1 Condition"
     },
     {
      "name": "Unstoppable Rhythm",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Failure on a Move, your next Move adds 1 Boost die. Your armor recalibrates, your stance hardens, or your threat model updates."
+     "text": "When you roll a Failure, add 1 Boost die to your next Move."
     },
     {
      "name": "Aegis-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Aegis, gain:\n✦ +1 Use of armor.\n✦ When you lose 1 or more HP without marking a Use of armor, clear 1 marked Use of armor."
+     "text": "While 4 or more of your Domain cards are from Aegis:\n✦ Your armor has 1 more Use\n✦ When you lose HP without marking a Use of armor, restore 1 Use"
     },
     {
      "name": "Walk It Off",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "When you would take ᴅᴍɢ, you can take 1 Condition (Exhausted or Angry) to halve it. When you do, roll a d6. On a 3 or lower, place this card in your vault."
+     "text": "**Reaction.** When you would take ᴅᴍɢ, take **1 Condition** (Exhausted or Angry) to halve it. Then roll 1d6. On a 3 or lower, place this card in your vault."
     },
     {
      "name": "Full System Surge",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Angry) to push your body, armor, cyberware, combat drugs, reinforcement frame, and defensive systems to their limits. Until the Scene ends, add 1 Boost die to every Move you make."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) to push your body and gear past their limits. Until the Scene ends, add 1 Boost die to every Move you make."
     },
     {
      "name": "Shockwave Slam",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 3 Advantage to strike the ground where you stand using a kinetic hammer, gravity boot, hydraulic fist, shield piston, exo-frame impact system, or reinforced body slam. Make an attack using Brawn against every #Foe within #Step.\n**✷On a Success**, each is thrown back to #Field and takes 5 physical ᴅᴍɢ.\n**✷On a Success with Threat**, each is thrown back to #Field and takes half ᴅᴍɢ."
+     "text": "Spend **3 Advantage** to strike the ground, and attack every #Foe within #Step with your Brawn.\n✷ **Success:** each takes 5 physical ᴅᴍɢ and is thrown back to #Field.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Hold Fast",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "Describe the defensive stance you take and spend 2 Advantage. If a #Foe moves within #Step of you, it is pulled to #Touch and **[[Restrained]]**.\n\nThis lasts until you move, you roll a Failure, or the Oracle spends 3 Threat on a Move to clear it."
+     "text": "Spend **2 Advantage** and say what stance you take. Any #Foe that moves within #Step of you is pulled to #Touch and [[Restrained]].\n\nIt lasts until you move, you roll a Failure, or the Oracle spends 3 Threat."
     },
     {
      "name": "Lead from the Front",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "When you deal ᴅᴍɢ to a #Foe, you can take 1 Condition (Ashamed or Torn) and describe how you encourage your #Companions, draw fire, expose a weakness, or prove the enemy can be broken. The next #Player to make an **attack** against that #Foe can clear 1 Condition or add 1 Boost die to your next Move."
+     "text": "When you deal ᴅᴍɢ to a #Foe, take **1 Condition** (Ashamed or Torn) and say how you urge your #Companions on. The next #Player to attack that #Foe clears 1 Condition or adds 1 Boost die to their next Move."
     },
     {
      "name": "Stubborn Plating",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "When you would mark a Use of armor, roll a d6 for each point of your Brawn (min 1). If any show a 6, halve the ᴅᴍɢ without marking a Use of armor."
+     "text": "When you would mark a Use of armor, roll 1d6 per point of your Brawn. If any show a 6, halve the ᴅᴍɢ without marking the Use."
     },
     {
      "name": "Unshattered",
      "lv": 18,
      "type": "Ability",
      "recall": "4",
-     "text": "When you mark your last HP, instead of Facing Death, you can regain HP equal to your Key Stat. Then place this card in your vault."
+     "text": "When you lose your last HP, regain HP equal to your Key Stat instead of having to *Face Death*. Then place this card in your vault."
     }
    ],
    "color": "#0D47A1"
@@ -45690,77 +45690,77 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, a small, harmful twist of the Aether strikes it: shifting books so it stubs a toe, a feeling of hair in its mouth, a sudden awareness of its own breathing. The next Move you or another #Player make against it adds 1 Boost die. This lasts until the Scene ends. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** the Aether bothers it, with a stubbed toe or hair in its mouth. The next Move you or another #Player makes against it this Scene adds 1 Boost die.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Aether Chaos Bolt",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, it takes 1 magical ᴅᴍɢ, and 2 if you spend 2 Advantage. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ, or 2 if you spend **2 Advantage**.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Crackling Question",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Spend 2 Advantage and **Cast a Spell** to reach into the Aether and ask a question.\n**✷On a Success**, you get good advice and add 1 Boost die to your next Move about its topic.\n**✷On a Failure**, you add 1 Setback die to that Move instead.\n**✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Spend **2 Advantage** and *Cast a Spell* to ask the Aether 1 question.\n✷ **Success:** you get good advice, and add 1 Boost die to your next Move about it.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n✷ **Failure:** add 1 Setback die to that Move instead."
     },
     {
      "name": "Aether Blade",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Spend 2 Advantage to coat your weapon in Aether. Your next **attack** ignores the #Foe's #Block."
+     "text": "Spend **2 Advantage** to coat your weapon in Aether. Your next attack ignores the #Foe's #Block."
     },
     {
      "name": "Aether Detector",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage to sense where condensed Aether lies within #Horizon. In a fight, the Oracle picks a random spot within #Horizon. If you reach that spot, add 1 Boost die to your next Move. It lasts until the Scene ends."
+     "text": "Spend **2 Advantage** to sense where Aether gathers within #Horizon, until the Scene ends. In a fight, the Oracle picks a random spot there. If you reach it, add 1 Boost die to your next Move."
     },
     {
      "name": "Aether-Walker",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) and touch someone to see their connection to a person you've touched before."
+     "text": "Take **1 Condition** (Exhausted or Torn) and touch someone to see their connection to a person you've touched before."
     },
     {
      "name": "Dark Reflection",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "When an attack targets you, spend 2 Advantage to redirect it to a random target within #Room. #Companions and #Foes both count."
+     "text": "**Reaction.** When an attack targets you, spend **2 Advantage** to send it at a random target within #Room, #Companion or #Foe."
     },
     {
      "name": "Aether Siphon",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "✦ Once per Camp, add 1 Boost die to your next Move.\n✦ Once per Camp, after you hit a #Foe within #Touch with an **attack**, take 1 Condition (Exhausted or Angry) to siphon its Aether. Add 1 Boost die to your next Move."
+     "text": "✦ Once per Camp, add 1 Boost die to your next Move\n✦ Once per Camp, after you hit a #Foe within #Touch, take **1 Condition** (Exhausted or Angry) to add 1 Boost die to your next Move"
     },
     {
      "name": "Chaos Warp",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, you can spend 2 Advantage and roll 1d10 to pick a direction (the Oracle assigns compass points, up, and down). The #Foe is teleported to an unoccupied space at #Horizon in that direction. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** spend **2 Advantage** and roll 1d10 for a direction, up and down included. The Oracle says which number is which. It's teleported to an empty space at #Horizon that way.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Aether Cloud Travel",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "Take 1 Condition (Exhausted or Torn) to create a large cloud of condensed Aether that carries up to 6 people at about the speed of a galloping horse. Take 1 Condition (Exhausted or Torn) for each hour you keep it up.\n\nIf you use the cloud to hurt someone (smothering, dropping, or crushing them), **Cast a Spell** and target them within #Room first. It only works on a Success. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Take **1 Condition** (Exhausted or Torn) to make a cloud that carries up to 6 people as fast as a galloping horse. It lasts an hour. Take **1 Condition** (Exhausted or Torn) for each hour more.\n\nTo hurt someone within #Room with the cloud, *Unleash a Spell* first.\n✷ **Success:** you smother, drop or crush them.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Aethermic Boom",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Failure and a #Foe deals ᴅᴍɢ to you, you can set off an Aetherial explosion. Everyone within #Step of you takes 2 magical ᴅᴍɢ and is pushed back to #Room. #Players can avoid it by Facing the Odds; take 1 Condition (Exhausted or Angry) to give them 1 Boost die on that Move."
+     "text": "When you roll a Failure and a #Foe deals ᴅᴍɢ to you, you can explode. Everyone within #Step takes 2 magical ᴅᴍɢ and is pushed back to #Room.\n\n#Players can *Face the Odds* to avoid it. Take **1 Condition** (Exhausted or Angry) to give them 1 Boost die for that."
     },
     {
      "name": "Dark Interest Rates",
@@ -45774,63 +45774,63 @@ window.BH_RULES = {
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Spend 2 Advantage and **Unleash a Spell**.\n**✷On a Success**, two lines of Aether shoot from you in directions you choose, out to #Room. Every #Foe in a line takes 2 magical ᴅᴍɢ. Take 1 Condition (Exhausted or Torn) to add 2 more lines, each in a different direction. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Spend **2 Advantage** and *Unleash a Spell*.\n✷ **Success:** 2 lines of Aether shoot out to #Room, in directions you choose. Every #Foe in a line takes 2 magical ᴅᴍɢ. Take **1 Condition** (Exhausted or Torn) to add 2 more lines, in other directions.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Aether Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Aether, gain:\n✦ You can hold 1 more Advantage (max 7).\n✦ ***Once per Scene***, reroll one die after you see the result."
+     "text": "While 4 or more of your Domain cards are from Aether:\n✦ You can hold 1 more Advantage (max 7)\n✦ Once per Scene, reroll 1 die after you see the result"
     },
     {
      "name": "Old Protector",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Foe's attack hits you, take 1 Condition (Exhausted or Angry) to negate all of its ᴅᴍɢ. The attacker takes 1 magical ᴅᴍɢ. You can do this once per Camp."
+     "text": "**Reaction.** Once per Camp, when a #Foe's attack hits you, take **1 Condition** (Exhausted or Angry) to take none of its ᴅᴍɢ. The attacker takes 1 magical ᴅᴍɢ."
     },
     {
      "name": "Devour Aether",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Every time you defeat a #Foe, devour its essence. Add 1 Boost die to your next Move, and every other #Foe within #Step takes 1 Condition (Torn or Exhausted)."
+     "text": "When you defeat a #Foe, devour its essence. Add 1 Boost die to your next Move, and every other #Foe within #Step marks 1 [[Escalation]]."
     },
     {
      "name": "Give Yourself to Aether",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Camp***, spend any amount of Advantage to clear 1 Condition."
+     "text": "Once per Camp, spend any amount of Advantage to clear that many Conditions."
     },
     {
      "name": "Aetherial Capacitance",
      "lv": 16,
      "type": "Ability",
      "recall": "0",
-     "text": "When you **Face Death**, you can choose this option instead. You get a number of extra Moves equal to your Key Stat, all with 1 Boost die, before death takes you. If you roll a Triumph on any of them, you get back up with 1 HP.\n\nThis card doesn't take up a loadout slot."
+     "text": "This card doesn't take up a loadout slot.\n\nWhen you would *Face Death*, you can choose this instead. Before death takes you, you get extra Moves equal to your Key Stat, each with 1 Boost die. If you roll a Triumph on one, you get back up with 1 HP."
     },
     {
      "name": "Soul Anchor",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Pull a double of yourself from another timeline to fight beside you as a #Companion until the fight ends. It has half your max HP and Conditions. It has the same Conditions as you and replicas of your equipment, and any Condition it marks, you mark. It can use your abilities when reasonable."
+     "text": "Pull a double of yourself from another timeline. It fights beside you as a #Companion until the fight ends, with your gear and any ability that makes sense.\n\nIt has half your max HP and shares your Conditions: any it takes, you take too."
     },
     {
      "name": "Aether Avatar",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "0",
-     "text": "Take 1 Condition (Exhausted or Torn) to become an Aether Avatar until the Scene ends. While in this form:\n✦ Gain #Block (1 Physical/Magical).\n✦ Your **attacks** inflict +1 ᴅᴍɢ of their usual type.\n✦ You can move up to #Field without a roll."
+     "text": "Take **1 Condition** (Exhausted or Torn) to become an Aether Avatar until the Scene ends:\n✦ You have #Block (1 Physical/Magical)\n✦ Your attacks deal +1 ᴅᴍɢ\n✦ You can move up to #Field without a roll"
     },
     {
      "name": "Card Counter",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Spend 3 Advantage from a Triumph. Pick 3 random Domain cards from other #Players. You gain copies of them until you next **Make Camp**. This card goes to your vault until then."
+     "text": "Spend **3 Advantage** from a Triumph and pick 3 random Domain cards from other #Players. You have copies of them until you next *Make Camp*. This card goes to your vault until then."
     }
    ],
    "color": "#4A235A"
@@ -45844,147 +45844,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, it is **[[Restrained]]**, and:\n✦ On a Success: it takes 1 magical ᴅᴍɢ and you clear 1 Condition.\n✦ On a Success with Threat: it takes 2 magical ᴅᴍɢ and takes 1 Condition (Torn or Exhausted).\n**✷On a Failure**, take 1 Condition (Exhausted or Torn) or spend 2 Advantage, in addition to the usual."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it's [[Restrained]] and takes 1 magical ᴅᴍɢ, and you clear 1 Condition.\n✷ **Success with Threat:** it's [[Restrained]], takes 2 magical ᴅᴍɢ, and marks 1 [[Escalation]].\n✷ **Failure:** take **1 Condition** (Exhausted or Torn) or spend **2 Advantage**, on top of the usual."
     },
     {
      "name": "Dolorifactor",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Your physical and magical hits deal +1 ᴅᴍɢ. ***Once per Scene***, one of them adds your Key Stat (min 1) instead."
+     "text": "Your physical and magical hits deal +1 ᴅᴍɢ. Once per Scene, one of them deals extra ᴅᴍɢ equal to your Key Stat instead."
     },
     {
      "name": "Pain Tolerance",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you take physical or magical ᴅᴍɢ, take 1 Condition (Exhausted or Torn) to halve it, rounded down. If that leaves 0, add 1 Boost die to your next Move."
+     "text": "**Reaction.** When you take physical or magical ᴅᴍɢ, take **1 Condition** (Exhausted or Torn) to halve it, rounded down. If that leaves 0, add 1 Boost die to your next Move."
     },
     {
      "name": "Fueled by Pain",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Make Camp, fill this card's boxes with Pain equal to your Key Stat (min 1). Check 1 more whenever a #Foe loses HP from your attack (max your Key Stat).\n\nWhen you hit with an attack, uncheck 1 Pain to choose one:\n✦ Deal +1 ᴅᴍɢ.\n✦ You or a #Companion within #Room clears 1 Condition.\n✦ The #Foe takes 1 Condition (Exhausted or Afraid) and becomes **[[Vulnerable]]**."
+     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat. This is your Pain. Check 1 more when a #Foe loses HP from your attack.\n\nWhen you hit with an attack, uncheck 1 to choose 1:\n✦ *Bite:* deal +1 ᴅᴍɢ\n✦ *Relief:* you or a #Companion within #Room clears 1 Condition\n✦ *Break:* the #Foe marks 1 [[Escalation]] and is [[Vulnerable]]"
     },
     {
      "name": "Shared Suffering",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn), **Unleash a Spell**, and target a #Foe within #Field.\n**✷On a Success**, it gains [[Suffering]]. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it takes [[Suffering]].\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Delight in Agony",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when a #Foe deals ᴅᴍɢ to you, you can make it gain **[[Suffering]]** and clear 1 Condition."
+     "text": "Once per Scene, when a #Foe deals ᴅᴍɢ to you, it takes [[Suffering]] and you clear 1 Condition."
     },
     {
      "name": "Watch Them Bleed",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, it loses 1 HP, takes [[Suffering]] (bleeding), takes 1 Condition (Exhausted or Afraid), and:\n✦ On a Success: you regain 1 HP.\n✦ On a Success with Threat: it gains **[[Suffering]]**."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it loses 1 HP, takes [[Suffering]] (bleeding) and marks 1 [[Escalation]]. You regain 1 HP.\n✷ **Success with Threat:** the same, but you don't regain HP."
     },
     {
      "name": "Flensing Strike",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "After you hit a #Foe with an attack, you can take 1 Condition (Exhausted or Torn) and **Unleash a Spell**.\n**✷On a Success**, it gains [[Flensed]]. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "After you hit a #Foe with an attack, you can take **1 Condition** (Exhausted or Torn) and *Unleash a Spell*.\n✷ **Success:** it's [[Flensed]].\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Suffer Thee",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Success on an attack, every #Player within #Step clears 1 Condition, regains 1 HP, and adds 1 Boost die to their next Move."
+     "text": "When you roll a Success on an attack, every #Player within #Step clears 1 Condition, regains 1 HP and adds 1 Boost die to their next Move."
     },
     {
      "name": "Control Pain",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "When a fight starts, you can take 1 Condition (Exhausted or Angry) to begin a Pain track at 0. Add 1 whenever you deal ᴅᴍɢ to a #Foe, a #Foe deals ᴅᴍɢ to you, or a #Foe regains HP. Add 2 when you roll a Success on an **attack**.\n\nAt 6, you and #Companions within #Room regain 2 HP in total, and #Foes within #Room take 2 **Direct ᴅᴍɢ** in total, split among them however you choose. Then reset the track."
+     "text": "When a fight starts, take **1 Condition** (Exhausted or Angry) to set this card's counter to 0. This is your Pain (max 6).\n\nRaise it by 1 when you deal ᴅᴍɢ to a #Foe, a #Foe deals ᴅᴍɢ to you, or a #Foe regains HP. Raise it by 2 when you roll a Success on an attack.\n\nAt 6, you and your #Companions within #Room regain 2 HP in all, and #Foes within #Room take 2 Direct ᴅᴍɢ in all. You choose how each is split. Then it goes back to 0."
     },
     {
      "name": "Flensing Field",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell**.\n**✷On a Success**, every #Foe within #Room takes 2 magical ᴅᴍɢ and gains [[Flensed]] and [[Suffering]]. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, not [[Suffering]], or one #Foe only."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Room.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and [[Suffering]], and is [[Flensed]].\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, no [[Suffering]], or 1 #Foe only."
     },
     {
      "name": "Circle of Agony",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Once per Camp, **Unleash a Spell** and choose a point within #Field.\n**✷On a Success**, a ghostly circle forms there, out to #Step from that point, and lasts until the Scene ends. Every #Foe that enters or starts inside takes 1 magical ᴅᴍɢ and is **[[Restrained]]**, wracked with pain, until the Oracle spends 2 Threat. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, not **[[Restrained]]**, or it ends after your next Move."
+     "text": "Once per Camp, *Unleash a Spell* at a point within #Field.\n✷ **Success:** a ghostly circle covers everything within #Step of it until the Scene ends. Every #Foe that starts inside or enters takes 1 magical ᴅᴍɢ and is [[Restrained]] until the Oracle spends 2 Threat.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, not [[Restrained]], or it ends after your next Move."
     },
     {
      "name": "Searing Pain",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, spend any amount of Advantage to target that many #Foes within #Field. Each takes 2 magical ᴅᴍɢ and gains **[[Suffering]]**."
+     "text": "Once per Scene, spend any amount of Advantage to choose that many #Foes within #Field. Each takes 2 magical ᴅᴍɢ and [[Suffering]]."
     },
     {
      "name": "Agony-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Agony, add 1 Boost die when you use an Agony Spell or an Agony card's effect (such as Dolorifactor).\n\n***Once per Camp***, spend 3 Advantage to double the ᴅᴍɢ of one hit."
+     "text": "While 4 or more of your Domain cards are from Agony:\n✦ Add 1 Boost die when you use an Agony card\n✦ Once per Camp, spend **3 Advantage** to double the ᴅᴍɢ of 1 hit"
     },
     {
      "name": "Aura of Strife",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "Whenever a #Foe deals ᴅᴍɢ to you, it loses 1 HP and takes 1 Condition (Exhausted or Afraid)."
+     "text": "When a #Foe deals ᴅᴍɢ to you, it loses 1 HP. The first time each does it in a Scene, it also marks 1 [[Escalation]]."
     },
     {
      "name": "Pain's Edge",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "While you are below your max HP, gain #Block (1 Physical/Magical) and roll your **attacks** with 1 Boost die."
+     "text": "While you're below your max HP, you have #Block (1 Physical/Magical) and add 1 Boost die to your attacks."
     },
     {
      "name": "Scarification",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Gain #Block (1 Physical) for every 4 HP you are missing (max 3).\n\nWhen you roll a Success with Threat, clear 1 Condition."
+     "text": "✦ You have #Block (1 Physical) for every 4 HP you're missing (max 3)\n✦ When you roll a Success with Threat, clear 1 Condition"
     },
     {
      "name": "Author of Pain",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "When you make a #Foe gain **[[Flensed]]** or **[[Suffering]]**, clear 1 Condition."
+     "text": "When you give a #Foe [[Flensed]] or [[Suffering]], clear 1 Condition."
     },
     {
      "name": "Oubliette",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "**Unleash a Spell** and target a #Foe within #Room.\n**✷On a Success**, it is banished to a pocket realm of torment. Start a track of 6. Tick it down by 1 each time you or a #Companion makes a Move. Each tick, the #Foe takes 2 magical ᴅᴍɢ. At 0, it returns to the space it left. If it survives, it gains [[Flensed]], [[Suffering]], and **[[Restrained]]** until the Oracle spends 2 Threat on each. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or not **[[Restrained]]**."
+     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** it's banished to a realm of torment. Set this card's counter to 6. Each time you or a #Companion makes a Move, lower it by 1 and the #Foe takes 2 magical ᴅᴍɢ. At 0, it returns, and it's [[Flensed]], [[Restrained]] and has [[Suffering]] until the Oracle spends 2 Threat on each.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or not [[Restrained]]."
     },
     {
      "name": "Excruciation",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "**Unleash a Spell** and target a #Foe within #Room.\n**✷On a Success**, spend any amount of Advantage. It loses 1 HP for each Advantage spent. If it survives, it gains [[Flensed]] and [[Suffering]], and they last until the Scene ends. **✷On a Success with Threat**, it works, but not [[Suffering]].\n\nIf this drops it to 0 HP, its body and soul are consumed by pain, and magic can't revive it until both are repaired."
+     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** spend any amount of Advantage. It loses that much HP. If it survives, it's [[Flensed]] and has [[Suffering]] until the Scene ends.\n✷ **Success with Threat:** the same, but no [[Suffering]].\n\nIf this drops it to 0 HP, magic can't revive it until its body and soul are both repaired."
     },
     {
      "name": "Master of Pain",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "When you hit a #Foe with an attack, you can take 1 Condition (Exhausted or Angry) to make it gain [[Flensed]] or [[Suffering]]. Your attacks never inflict less than 2 ᴅᴍɢ of their usual type, even after #Block.\n\nWhen you or another #Player defeats a [[Flensed]] or [[Suffering]] #Foe, add 1 Boost die to your next Move."
+     "text": "✦ When you hit a #Foe with an attack, take **1 Condition** (Exhausted or Angry) to give it [[Flensed]] or [[Suffering]]\n✦ Your attacks always deal at least 2 ᴅᴍɢ, even after #Block\n✦ When you or another #Player defeats a #Foe with [[Flensed]] or [[Suffering]], add 1 Boost die to your next Move"
     }
    ],
    "color": "#5B0F00"
@@ -45998,147 +45998,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "In a crowd, or when you move alongside a group, you add 1 Boost die to **Sneak Past**. Once per Scene, if you also stay perfectly still and hold your breath, treat a **Sneak Past** as a Success."
+     "text": "Add 1 Boost die when you *Sneak Past* someone in a crowd or alongside a group.\n\nOnce per Scene, if you also stay perfectly still and hold your breath, it's a Success without a roll."
     },
     {
      "name": "Memory Remains",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "Spend 2 Advantage to open yourself to the memories attached to an object you touch or a place you visit. Recent memories come through vividly. The more time and effort you give, the further back you can reach, though older memories are fuzzier."
+     "text": "Spend **2 Advantage** to see the memories in an object you touch or a place you visit. Recent ones are vivid, and older ones are fuzzy. The more time you give it, the further back you can reach."
     },
     {
      "name": "The Gift of Life",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "***Once per Scene***, lose 1 HP to animate an object you touch, about the size of a fist, by splashing it with a bit of your blood. It bursts to life and becomes a #Companion with the #Being tag, 2 HP, and 1 Condition. It is Resilient to Venom. It uses your Stats and the object's natural ᴅᴍɢ. Ideal for a little familiar, construct friend, or self-powered clockwork."
+     "text": "Once per Scene, lose 1 HP to bring an object about the size of a fist to life with your blood. It becomes a #Companion with the #Being tag, 2 HP and 1 [[Escalation]]. It's Resilient to Venom. It uses your Stats and deals the object's own ᴅᴍɢ."
     },
     {
      "name": "Commune",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "When you visit the resting place of a dead creature, you can take a minute of peace to contact its resident soul. It can then talk with you until the Scene ends or the Oracle spends a Move to end it, but only in symbols, emotions, and signs.\n\nIf it never had a proper burial, you must first recreate its resting place when you **Enjoy Downtime**, based on testimonies and memories. The Downtime cost varies with how much has been lost. Only one such place can exist per soul."
+     "text": "Take a quiet minute at a dead creature's resting place to call its soul. It talks with you until the Scene ends or the Oracle spends a Move, but only in symbols, emotions and signs.\n\nIf it was never buried, rebuild its resting place first when you *Enjoy Downtime*, from what people remember. The more has been lost, the more Downtime it costs. Each soul can have only one."
     },
     {
      "name": "Dancing Blade",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Angry) to animate a weapon you touch. It flies and attacks on its own, becoming a #Companion with the #Being tag, 2 HP, and 1 Condition, and is Resilient to Venom. It uses your Stats and its own weapon's ᴅᴍɢ. You decide its actions, but you can give it full free will by clearing 1 Condition."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) to bring a weapon you touch to life. It flies, fights and does as you say. It becomes a #Companion with the #Being tag, 2 HP and 1 [[Escalation]]. It's Resilient to Venom. It uses your Stats and deals its own ᴅᴍɢ.\n\nIf you give it free will, clear 1 Condition."
     },
     {
      "name": "Earth Rite",
      "lv": 4,
      "type": "Ability",
      "recall": "–",
-     "text": "You observe and practice the ancient Earth Rite, binding yourself to the soil, the earth, and the worms within. You come out a muskier person.\n\nWhile this card is in your loadout, gain:\n✦ #Ward (Acid)\n✦ **Resilient** to diseases\n✦ #Block (1 Physical): mark a Use of armor to take 1 less ᴅᴍɢ from a Physical hit\n\nPeople who mind your smell and soil make you roll **Pull Strings** with 1 Setback die."
+     "text": "You bind yourself to the soil and the worms in it. While this card is in your loadout:\n✦ You have #Ward (Acid)\n✦ You're Resilient to diseases\n✦ You have #Block (1 Physical)\n✦ Add 1 Setback die when you *Pull Strings* with anyone who minds the smell"
     },
     {
      "name": "Scriptures of Decay",
      "lv": 4,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Mortal Life: Once per Scene, choose a living #Foe within #Room. It succeeds as though you rolled a Success: it loses 2 HP. If that defeats it, you regain that much HP.\n\nFresh Soil: Once per Scene, turn the ground in an area up to #Step in size, around a point within #Field, to mud. Whoever stands there is [[Restrained]] until the Scene ends or the Oracle spends a Move to end it.\n\nErosion: Take 1 Condition (Exhausted or Angry) and touch inert matter. It rapidly decays and erodes, destroyed after a few dozen minutes of uninterrupted focus. It doesn't work on living matter."
+     "text": "**Mortal Life:** once per Scene, choose a living #Foe within #Room. It loses 2 HP. If that defeats it, you regain 2 HP.\n\n**Fresh Soil:** once per Scene, turn the ground within #Step of a point within #Field to mud. Whoever stands there is [[Restrained]] until the Scene ends or the Oracle spends a Move.\n\n**Erosion:** take **1 Condition** (Exhausted or Angry) and touch something that isn't alive. It decays, and falls apart after a few dozen minutes of focus."
     },
     {
      "name": "Puppeteer",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a single living #Being within #Field.\n**✷On a Success**, take 1 Condition (Exhausted or Angry) to take muscular control of it until the Scene ends or the Oracle spends a Move to end it. You can make it move and somewhat control its speech. It always looks uncanny and suspicious, unless you succeed on a Pull Strings with 1 Setback die against observers. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nYou can also take 1 Condition (Angry or Exhausted) to make it hurt itself with dangerous movements, dealing 2 physical ᴅᴍɢ to it, or as the Oracle decides."
+     "text": "*Unleash a Spell* at a living #Being within #Field.\n✷ **Success:** take **1 Condition** (Exhausted or Angry) to control its muscles until the Scene ends or the Oracle spends a Move. It moves as you say, and speaks a little.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\nIt looks wrong to anyone watching, unless you *Pull Strings* with 1 Setback die and succeed.\n\nYou can also take **1 Condition** (Angry or Exhausted) to make it hurt itself. It takes 2 physical ᴅᴍɢ, or whatever the Oracle decides."
     },
     {
      "name": "Scriptures of Spirits",
      "lv": 6,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Mind Eye: Spend 2 Advantage to see through the spiritual world until the Scene ends or the Oracle spends a Move to end it. Ghosts, specters, and other incorporeal beings can't hide from you. You attack them with 1 Boost die.\n\nIntrusive Voices: Take 1 Condition (Exhausted or Torn), **Cast a Spell**, and target a single #Being within #Field to conjure local spirits into their mind and give them one order. **✷On a Success**, they follow it without hurting themselves. **✷On a Failure**, they resist, but take 1 Condition (Exhausted or Torn) fighting the voices. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "**Mind Eye:** spend **2 Advantage** to see the spirit world until the Scene ends or the Oracle spends a Move. Ghosts and other bodiless beings can't hide from you, and you add 1 Boost die to attacks against them.\n\n**Intrusive Voices:** take **1 Condition** (Exhausted or Torn) and *Cast a Spell* to give a #Being within #Field 1 order, through spirits in its mind.\n✷ **Success:** it obeys, as long as the order doesn't hurt it.\n✷ **Success with Threat:** the same, but take the other Condition too.\n✷ **Failure:** it resists, but marks 1 [[Escalation]]."
     },
     {
      "name": "Ancestor Rite",
      "lv": 8,
      "type": "Ability",
      "recall": "–",
-     "text": "You observe and practice the mysterious Ancestor Rite, dedicating yourself to one strong spirit of the past, with whom you can speak and learn. You come out a wiser person.\n\nWhile this card is in your loadout, gain:\n✦ you can hold 1 more Condition before you *Reach Your Limit*\n✦ Add 1 Boost die when you roll Intellect or Cunning\n✦ 1 new Trait, provided by your bound spirit\n\nYour spirit demands attention. ***Once per Scene***, the Oracle can spend 2 Threat to make it interrupt you, giving you 1 Setback die on your next Move."
+     "text": "You bind yourself to one strong spirit of the past, who talks with you and teaches you. While this card is in your loadout:\n✦ When you *Make Camp*, clear 1 more Condition\n✦ Add 1 Boost die when you roll Intellect or Cunning\n✦ You have 1 new Trait, which the spirit gives you\n✦ Once per Scene, the Oracle can spend 2 Threat to make the spirit interrupt you. Add 1 Setback die to your next Move"
     },
     {
      "name": "Scriptures of Anima",
      "lv": 8,
      "type": "❖ Grimoire · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Reanimation: When you Enjoy Downtime, lose 1 HP to animate the body of a dead creature. It obeys you unless you roll a Failure on a Pull Strings against it. Each time you Make Camp, someone must let it take 1 HP, or it collapses again.\n\nSpiritual Cohort: Once per Scene, take 1 Condition (Exhausted or Torn) to call spirits to aid you. Check boxes on this card up to your Key Stat. Uncheck 1 to do one of these within #Room of you:\n✦ Add 1 magical ᴅᴍɢ to any hit with a weapon.\n✦ Reduce magical ᴅᴍɢ being dealt to anyone by 1.\n✦ Add 1 Boost die to an intimidating Pull Strings."
+     "text": "**Reanimation:** when you *Enjoy Downtime*, lose 1 HP to raise the body of a dead creature. It obeys you, unless you *Pull Strings* on it and roll a Failure. Each time you *Make Camp*, someone must lose 1 HP to it, or it collapses.\n\n**Spiritual Cohort:** once per Scene, take **1 Condition** (Exhausted or Torn) to call spirits to your side. Check boxes on this card equal to your Key Stat. Uncheck 1 to choose 1, within #Room:\n✦ *Strike:* a weapon's hit deals +1 magical ᴅᴍɢ\n✦ *Shelter:* someone takes 1 less magical ᴅᴍɢ\n✦ *Loom:* add 1 Boost die when you *Pull Strings* to intimidate"
     },
     {
      "name": "Curse of Flesh",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "When you Make Camp, you can start the ritual if you have the name of a living creature and a possession they cherish or know well. Write the name on your body near your heart, then **Cast a Spell** against them. **✷On a Success**, the Curse of Flesh takes hold, regardless of distance or circumstance. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Torn).\n\nWhile it holds, whenever you or the cursed creature takes ᴅᴍɢ or regains HP, the other takes the same amount as Direct ᴅᴍɢ or regains the same amount. You can curse only one creature at a time. It ends when either of you Faces Death or dies."
+     "text": "When you *Make Camp*, write a living creature's name over your heart and hold something it cherishes or knows well. Then *Cast a Spell*.\n✷ **Success:** it's cursed, however far away it is.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn).\n\nWhen you or the cursed creature takes ᴅᴍɢ or regains HP, the other takes the same as Direct ᴅᴍɢ or regains the same. You can curse 1 creature at a time. It ends when either of you has to *Face Death*."
     },
     {
      "name": "Scriptures of Terror",
      "lv": 10,
      "type": "❖ Grimoire · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "**Unspeakable Ways:** You've learned twisted secrets of life you can't afford to think about. Let the Oracle make up to 2 soft Moves on you later this Scene. For each one you allow, regain 2 HP now, and this card goes to your vault. If you allow none, take 1 Condition (Afraid or Torn).\n\n**Alone in the Dark:** Your stories come from a dark and scary place. Your words soothe, if only they knew what you really meant. ***Once per Scene***, tell your scary tales. Each #Companion who listens within #Room can clear any amount of Conditions, and you take 1 Condition (Afraid or Torn)."
+     "text": "**Unspeakable Ways:** let the Oracle make 1 or 2 soft Moves on you later this Scene. Regain 2 HP now for each, and this card goes to your vault.\n\n**Alone in the Dark:** once per Scene, take **1 Condition** (Afraid or Torn) to tell your scary stories. Every #Companion who listens within #Room clears all their Conditions."
     },
     {
      "name": "Anima Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Anima, gain:\n✦ 1 Boost die on anything that tries to scare or intimidate you.\n✦ #Block (1 Dread) on any armor you wear.\n✦ ***Once per Scene***, when a creature dies within #Step of you, you can capture and consume its fleeting soul to regain 1 HP."
+     "text": "While 4 or more of your Domain cards are from Anima:\n✦ Add 1 Boost die against anything that tries to scare you\n✦ Your armor has #Block (1 Dread)\n✦ Once per Scene, when a creature dies within #Step of you, consume its soul to regain 1 HP"
     },
     {
      "name": "Eternal Rite",
      "lv": 12,
      "type": "Ability",
      "recall": "–",
-     "text": "You observe and practice the forgotten Eternal Rite, abandoning yourself to the biting cold and the night itself. You come out half-dead, half-alive.\n\nWhile this card is in your loadout, gain:\n✦ #Ward (Frost)\n✦ Add 1 Boost die when you roll Brawn or Presence\n✦ You no longer age or wither with time\n\nYou are chill to the touch. You add 1 Setback die to **Pull Strings** with the living who feel your cold."
+     "text": "You give yourself to the cold and the night, and come out half dead. While this card is in your loadout:\n✦ You have #Ward (Frost)\n✦ Add 1 Boost die when you roll Brawn or Presence\n✦ You don't age\n✦ Add 1 Setback die when you *Pull Strings* with anyone alive who feels your cold"
     },
     {
      "name": "Blood Price",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "0",
-     "text": "***Once per Scene***, you can take Direct ᴅᴍɢ to gain one of these effects until the Scene ends:\n✦ 1 Direct ᴅᴍɢ: 1 Boost die on your Moves.\n✦ 2 Direct ᴅᴍɢ: gain #Block (1 Physical/Magical).\n✦ 2 Direct ᴅᴍɢ: your attacks inflict +1 ᴅᴍɢ of their usual type.\n\nA #Companion who consents can go through Sacrifice instead. Take 1 Condition (Exhausted or Angry) to guide them, and they take as much Direct ᴅᴍɢ as needed to gain the one effect they chose."
+     "text": "Once per Scene, take Direct ᴅᴍɢ for 1 of these, until the Scene ends:\n✦ **1 Direct ᴅᴍɢ:** add 1 Boost die to your Moves\n✦ **2 Direct ᴅᴍɢ:** you have #Block (1 Physical/Magical)\n✦ **2 Direct ᴅᴍɢ:** your attacks deal +1 ᴅᴍɢ\n\nA willing #Companion can pay it instead and choose for themselves. Take **1 Condition** (Exhausted or Angry) to guide them."
     },
     {
      "name": "Possession",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Once per Scene, leave your body behind, unconscious and resting, and reach for the body of a living creature within #Horizon with your fleeting soul. If you hold something they cherish or know well, you can reach them at any distance. If they're unwilling, **Unleash a Spell** against them first.\n**✷On a Success**, take 1 Condition (Exhausted or Angry) to take control of their body, voice, and senses until the Scene ends or the Oracle spends a Move to end it. Whenever the target takes ᴅᴍɢ or takes 1 Condition (Exhausted or Afraid), you mark the same Conditions or take the same Direct ᴅᴍɢ to keep the Possession active. When it ends, the target remembers everything. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "Once per Scene, leave your body asleep and take over a living creature within #Horizon, or at any distance if you hold something it cherishes or knows well. If it's unwilling, *Unleash a Spell*.\n✷ **Success:** take **1 Condition** (Exhausted or Angry) to control its body, voice and senses until the Scene ends or the Oracle spends a Move. When it takes ᴅᴍɢ, so do you, and that ᴅᴍɢ is Direct.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\nWhen it ends, the creature remembers everything."
     },
     {
      "name": "Master Reanimator",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "While this card is in your loadout:\n✦ ***Once per Scene***, The Gift of Life can animate a much larger, more complex object, about humanoid size, giving it a conscience and free will.\n✦ Reanimation costs you nothing, and you can reanimate multiple bodies at once.\n✦ ***Once per Scene***, when one of your reanimated bodies is destroyed within #Step of you, regain 1 HP."
+     "text": "While this card is in your loadout:\n✦ Once per Scene, The Gift of Life can animate something as big as a person, with a mind and free will\n✦ Reanimation costs you nothing, and you can raise more than 1 body\n✦ Once per Scene, when a body you raised is destroyed within #Step of you, regain 1 HP"
     },
     {
      "name": "Spiritual Form",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Scene, dissolve your body into a Spiritual Form. While it lasts, you are Resilient to physical ᴅᴍɢ, can fly at your usual pace, can pass through solid matter, and can't make a sound.\n\nCheck boxes on this card equal to your Key Stat. Each time you make a Move, uncheck 1. After the Move that unchecks the last one resolves, your Spiritual Form ends.\n\nIf you are knocked unconscious or must Face Death, it ends at once."
+     "text": "Once per Scene, become a spirit. You can fly, pass through solid things and make no sound, and you're Resilient to physical ᴅᴍɢ.\n\nCheck boxes on this card equal to your Key Stat, and uncheck 1 after each Move you make. When none are left, or you have to *Face Death*, it ends."
     },
     {
      "name": "Immortal Rite",
      "lv": 18,
      "type": "Ability",
      "recall": "–",
-     "text": "You observe and practice the impossible Immortal Rite, tricking your own soul into animating your flesh even though you are long gone. You come out an immortal.\n\nWhile this card is in your loadout, gain:\n✦ You no longer **Face Death** when you drop to 0 HP. Instead, you become **[[Restrained]]** and roll everything with 1 Setback die until you regain at least 1 HP.\n✦ You no longer have a pulse or need to breathe. You are chill to the touch and unblinking.\n\nChoose one Death Lock card. If you ever meet its conditions, your soul disintegrates and you die for good."
+     "text": "You trick your own soul into moving your flesh, long after your death. While this card is in your loadout:\n✦ At 0 HP, you don't have to *Face Death*. You're [[Restrained]] and add 1 Setback die to every roll until you regain 1 HP\n✦ You have no pulse, and you don't need to breathe. You're cold to the touch\n\nChoose 1 Death Lock card. If its conditions are ever met, you die for good."
     },
     {
      "name": "Soul Broker",
      "lv": 18,
      "type": "Ability",
      "recall": "4",
-     "text": "You are one of the few known spiritual talkers with the authority to deal in Souls. Every time you or a #Companion within #Room survives Facing Death, raise this card's counter by 1 (a Soul).\n\nWhen anyone within #Room of you (including you) has to Face Death, you can spend 1 Soul to let them instead recover 4 in total, split between HP regained and Conditions cleared as they choose.\n\nIf this card goes to your vault, set its counter to 0."
+     "text": "When you or a #Companion within #Room has to *Face Death* and survives, raise this card's counter by 1. This is a Soul.\n\nWhen anyone within #Room has to *Face Death*, you can spend 1 Soul instead. They regain HP and clear Conditions, 4 in all, split however they like.\n\nIf this card goes to your vault, set the counter to 0."
     }
    ],
    "color": "#0B5345"
@@ -46152,210 +46152,210 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "You carry a deeply personal trinket infused with protective magic. Describe it and why it matters to you. You hold it, and you can give it to another #Player; no one can steal it. When you Make Camp, it returns to you unless you leave it with its holder.\n\n**Reaction** (no Action or Maneuver): when a hit is about to land on the holder, they roll **Willpower** with a training word that fits against Average (2 {difficulty}).\n**✷On a Success**, the hit deals 2 less ᴅᴍɢ.\n**✷On a Success with Threat**, it deals 1 less ᴅᴍɢ.\n**✷On a Failure**, the ward doesn't help, and it goes dormant until you Make Camp."
+     "text": "You have a trinket full of protective magic. Say what it is and why it matters to you. Hold it, or give it to another #Player. Nobody can steal it, and you can call it back when you *Make Camp*.\n\n**Reaction.** When a hit is about to land on the holder, they roll Willpower against Average (2 {difficulty}).\n✷ **Success:** the hit deals 2 less ᴅᴍɢ.\n✷ **Success with Threat:** it deals 1 less ᴅᴍɢ.\n✷ **Failure:** the ward goes dormant until you *Make Camp*."
     },
     {
      "name": "Unleash Chaos",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "When you Make Camp, check boxes on this card equal to your Key Stat; this is your Chaos. Unleash a Spell and target a #Foe within #Field, then uncheck 1 or 2 boxes. ✷On a Success, it takes 1 magical ᴅᴍɢ per box unchecked. ✷On a Success with Threat, half ᴅᴍɢ.\n\nOnce per Scene, you may take 1 Condition (Exhausted or Torn) to check 1 box.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (a curse) for each box unchecked."
+     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat. This is your Chaos. Uncheck 1 or 2 to *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ per box you unchecked, and [[Suffering]] (a curse).\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nOnce per Scene, take **1 Condition** (Exhausted or Torn) to check 1 box."
     },
     {
      "name": "Wall Walk",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Instead of Casting a Spell, spend 2 Advantage to let a creature you can touch climb walls and ceilings as easily as walking on the ground. It lasts until the Scene ends or you use Wall Walk again."
+     "text": "Spend **2 Advantage** to let a creature within #Touch climb walls and ceilings as easily as walking. It lasts until the Scene ends or you cast this again."
     },
     {
      "name": "Weapon Surge",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Once per Scene, take 1 Condition (Exhausted or Torn) and Cast a Spell to charge a weapon you hold. ✷On a Success, its next 3 hits deal +1 magical ᴅᴍɢ. ✷On a Success with Threat, only its next hit."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Torn) and *Cast a Spell* on a weapon you hold.\n✷ **Success:** its next 3 hits deal +1 magical ᴅᴍɢ.\n✷ **Success with Threat:** only its next hit does."
     },
     {
      "name": "Floating Eye",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "Spend 2 Advantage to create a small floating orb that you can move anywhere within #Horizon. You can see through it as if looking from its position, switching freely between your senses and the orb's. It lasts until the orb takes ᴅᴍɢ or leaves range."
+     "text": "Spend **2 Advantage** to make a small floating orb. You can move it anywhere within #Horizon and see through it whenever you like. It lasts until it takes ᴅᴍɢ or goes out of range."
     },
     {
      "name": "Unraveling Grasp",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Unleash a Spell and target a #Foe within #Touch. ✷On a Success, it takes 2 magical ᴅᴍɢ and is [[Unraveling]]: the next time the Oracle makes any Move with it (attacking, dealing ᴅᴍɢ, or using an ability), it first takes 1 magical ᴅᴍɢ, then [[Unraveling]] ends. ✷On a Success with Threat, half ᴅᴍɢ.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (a curse)."
+     "text": "*Unleash a Spell* at a #Foe within #Touch.\n✷ **Success:** deal 2 magical ᴅᴍɢ and [[Suffering]] (a curse), and it's **Unraveling**.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Unraveling:** the next time the Oracle makes a Move with it, it takes 1 magical ᴅᴍɢ first. Then this ends."
     },
     {
      "name": "Paralyze",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Unleash a Spell against a #Foe within #Step. ✷On a Success, it is [[Pinned]] until it takes ᴅᴍɢ or the Oracle spends 2 Threat to free it. ✷On a Success with Threat, it is [[Restrained]] instead."
+     "text": "*Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** it's [[Pinned]] until it takes ᴅᴍɢ or the Oracle spends 2 Threat.\n✷ **Success with Threat:** it's [[Restrained]] instead."
     },
     {
      "name": "Frost Breath",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "***Once per Scene***, **Unleash a Spell** against all #Foes within #Step. ✷On a Success, icy breath deals 3 magical ᴅᴍɢ to each, and each gains [[Suffering]] (freezing). ✷On a Success with Threat, choose 1: half ᴅᴍɢ, or no [[Suffering]] (freezing)."
+     "text": "Once per Scene, *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 3 magical ᴅᴍɢ and [[Suffering]] (freezing).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or no [[Suffering]] (freezing)."
     },
     {
      "name": "Flight",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Cast a Spell. ✷On a Success, you fly. Set this card's counter to your Agility (min 1). Each time you make a Move while flying, lower it by 1. After the Move that brings it to 0 resolves, you descend safely to the ground directly below you. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Cast a Spell* to fly.\n✷ **Success:** set this card's counter to your Agility. Lower it by 1 after each Move you make in the air. At 0, you land safely right below you.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Magic Drain",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Unleash a Spell against a #Foe within #Step. ✷On a Success, it takes 2 magical ᴅᴍɢ, the Oracle's next Move with it that uses magic must be a soft Move, and you add 1 Boost die to your next Move. ✷On a Success with Threat, half ᴅᴍɢ and no Boost die.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (a curse)."
+     "text": "*Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 2 magical ᴅᴍɢ and [[Suffering]] (a curse). The Oracle's next Move with its magic must be a soft Move, and you add 1 Boost die to your next Move.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ and no Boost die."
     },
     {
      "name": "Blink Out",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Cast a Spell. ✷On a Success, spend 2 Advantage to teleport to a point you can see within #Field. For each willing creature within #Step, spend 1 more Advantage to bring them along. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Cast a Spell* to teleport.\n✷ **Success:** spend **2 Advantage** to reappear at a point you can see within #Field. Spend 1 more Advantage for each willing creature within #Step you bring along.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Preservation Blast",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Once per Scene, **Unleash a Spell** against all #Foes within #Step. **✷On a Success**, each takes 2 magical ᴅᴍɢ and [[Suffering]] (shock), and is pushed back to #Room. Until your next Move, every #Player within #Step takes −2 ᴅᴍɢ (min 1) from the next hit against them. **✷On a Success with Threat**, half ᴅᴍɢ, no [[Suffering]] (shock), and no protection."
+     "text": "Once per Scene, *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and [[Suffering]] (shock), and is pushed back to #Room. Until your next Move, the next hit on each #Player within #Step deals 2 less ᴅᴍɢ (min 1).\n✷ **Success with Threat:** they only take half ᴅᴍɢ and are pushed back."
     },
     {
      "name": "Lingering Aura",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "While this card is in your loadout, residual magic hangs around you out to #Step. #Players inside it add 1 Boost die on **Cast a Spell**. The bonus doesn't stack: standing in two auras still gives only 1 Boost die."
+     "text": "While this card is in your loadout, every #Player within #Step of you adds 1 Boost die when they *Cast a Spell*. Two auras don't add up."
     },
     {
      "name": "Chain Lightning",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) and Unleash a Spell. ✷On a Success, lightning strikes a #Foe within #Room, then jumps to up to 3 more #Foes, each within #Room of the last one struck. Every target takes 2 magical ᴅᴍɢ and gains [[Suffering]] (shock). ✷On a Success with Threat, choose 1: half ᴅᴍɢ, no [[Suffering]] (shock), or one #Foe only."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** lightning hits it, then jumps to up to 3 more #Foes, each within #Room of the last. Each takes 2 magical ᴅᴍɢ and [[Suffering]] (shock).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, no [[Suffering]] (shock), or 1 #Foe only."
     },
     {
      "name": "Rewind Time",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Once per Camp, right after you or a #Player within #Room rolls a Failure, and before the Oracle makes a soft Move, you turn time back a few heartbeats. That Move is rolled again, and the new result stands."
+     "text": "**Reaction.** Once per Camp, when you or a #Player within #Room rolls a Failure, turn time back before the Oracle makes a Move. They roll again, and the new result stands."
     },
     {
      "name": "Manifestation",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "3",
-     "text": "Once per Camp, take 1 Condition (Exhausted or Torn) and Cast a Spell. ✷On a Success, you become pure arcane energy until the Scene ends: you fly, you are Resilient to physical ᴅᴍɢ, and your Spells deal +1 magical ᴅᴍɢ. ✷On a Success with Threat, it ends when you next take ᴅᴍɢ."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) and *Cast a Spell* to become pure energy.\n✷ **Success:** until the Scene ends, you can fly, you're Resilient to physical ᴅᴍɢ, and your Spells deal +1 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but it ends when you next take ᴅᴍɢ."
     },
     {
      "name": "Rift Walker",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Cast a Spell. ✷On a Success, you place an arcane marking on the ground where you stand. The next time you successfully cast Rift Walker, a rift opens, giving safe passage back to the marking. It stays open until you close it or cast another spell. You can drop the spell at any time to place a new marking. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Cast a Spell* to mark the ground where you stand. You can have 1 mark at a time.\n✷ **Success:** the next time you cast this, a rift opens back to the mark. It's safe to walk through, and stays open until you close it or cast another Spell.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Telekinesis",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "Cast a Spell and target a #Being within #Field. ✷On a Success, you move it anywhere within #Field of where it was. A #Boss, or anything bigger than a horse, only moves within #Step. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn).\n\nYou can throw it as an attack: Unleash a Spell against a second target. ✷On a Success, the second target takes 3 physical ᴅᴍɢ. ✷On a Success with Threat, half ᴅᴍɢ."
+     "text": "*Cast a Spell* to move a #Being within #Field.\n✷ **Success:** it goes anywhere within #Field. A #Boss, or anything bigger than a horse, only moves within #Step.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nTo throw it at someone, *Unleash a Spell* at that second target.\n✷ **Success:** deal 3 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Tidal Wave",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Unleash a Spell and choose a direction. ✷On a Success, a wall of water crashes through everything in a line out to #Field. Each #Foe in it takes 3 physical ᴅᴍɢ and is knocked back one range; #Players in it are carried along unharmed. ✷On a Success with Threat, half ᴅᴍɢ and no knockback.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (freezing)."
+     "text": "*Unleash a Spell* in a direction.\n✷ **Success:** a wall of water crashes out to #Field. Each #Foe in its way takes 3 physical ᴅᴍɢ and [[Suffering]] (freezing), and is knocked back 1 range. #Players are carried along unharmed.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ and nobody is knocked back."
     },
     {
      "name": "Arcana-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Arcana, gain:\n✦ Before you roll Cast a Spell, add 1 Boost die.\n✦ When you roll a Success with Threat, and you Cast a Spell, add 1 Boost die to your next Move."
+     "text": "While 4 or more of your Domain cards are from Arcana:\n✦ Add 1 Boost die when you *Cast a Spell*\n✦ When you *Cast a Spell* and roll a Success with Threat, add 1 Boost die to your next Move"
     },
     {
      "name": "Cloaking Blast",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "When you succeed at Cast a Spell for a different spell, spend 2 Advantage to become **[[Cloaked]]** (see Conditions)."
+     "text": "When you roll a Success on another Spell, spend **2 Advantage** to become [[Cloaked]]."
     },
     {
      "name": "Dimensional Hurl",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Unleash a Spell against a #Foe within #Touch. ✷On a Success, you throw it through a rift. It lands anywhere you choose within #Horizon, takes 4 magical ᴅᴍɢ, and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move to end it. ✷On a Success with Threat, it lands within #Field and takes half ᴅᴍɢ.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (withering)."
+     "text": "*Unleash a Spell* at a #Foe within #Touch.\n✷ **Success:** throw it through a rift to anywhere within #Horizon. It takes 4 magical ᴅᴍɢ and [[Suffering]] (withering), and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it lands within #Field and takes half ᴅᴍɢ."
     },
     {
      "name": "Arcane Reflection",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "Once per Scene, when you would take magical ᴅᴍɢ, spend 3 Advantage from a Move you just rolled: the attack is reflected to its caster, who takes the ᴅᴍɢ instead."
+     "text": "**Reaction.** Once per Scene, when you would take magical ᴅᴍɢ, spend **3 Advantage** from a Move you just rolled. The caster takes that ᴅᴍɢ instead."
     },
     {
      "name": "Confusing Aura",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Once per Camp, Cast a Spell. ✷On a Success, a layer of illusion makes it hard to tell where you are. Take 1 Condition (Exhausted or Torn) to add 1 extra layer; set this card's counter to your total layers. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn).\n\nWhen a #Foe's attack would hit you, roll a d6 per layer. If any shows 5 or more, lower the counter by 1 and the attack misses. If all show 4 or less, you take the hit and the spell ends."
+     "text": "Once per Camp, *Cast a Spell* to blur where you are.\n✷ **Success:** you have 1 layer of illusion. Take **1 Condition** (Exhausted or Torn) to add 1 more. Set this card's counter to your layers.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nWhen a #Foe's attack would hit you, roll 1d6 per layer. If any show a 5 or 6, it misses and you lower the counter by 1. If none do, it hits and the spell ends."
     },
     {
      "name": "Black Hole",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Once per Scene, Unleash a Spell at a point within #Field. ✷On a Success, a black hole opens there until the Scene ends or you cast another spell. Every #Foe within #Room of it is dragged to #Touch of it and [[Restrained]], and each time the Oracle makes a soft Move with one of them, it takes 3 magical ᴅᴍɢ. ✷On a Success with Threat, it only drags #Foes within #Step.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (withering)."
+     "text": "Once per Scene, *Unleash a Spell* at a point within #Field.\n✷ **Success:** a black hole opens until the Scene ends or you cast another Spell. Every #Foe within #Room of it is dragged to #Touch of it and [[Restrained]]. Each time the Oracle makes a soft Move with one, it takes 3 magical ᴅᴍɢ and [[Suffering]] (withering).\n✷ **Success with Threat:** the same, but it only drags #Foes within #Step."
     },
     {
      "name": "Earthquake",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Once per Scene, Unleash a Spell. ✷On a Success, every #Foe within #Horizon that isn't flying takes 3 physical ᴅᴍɢ and becomes [[Vulnerable]] until the Scene ends or the Oracle spends a Move to end it. All terrain within #Horizon becomes hard to move through, and structures there may crumble. ✷On a Success with Threat, choose 1: half ᴅᴍɢ, not [[Vulnerable]], it ends after your next Move, or one #Foe only.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (shock)."
+     "text": "Once per Scene, *Unleash a Spell* at every #Foe on the ground within #Horizon.\n✷ **Success:** each takes 3 physical ᴅᴍɢ and [[Suffering]] (shock), and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move. The ground is hard to cross, and buildings may crumble.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, not [[Vulnerable]], it ends after your next Move, or 1 #Foe only."
     },
     {
      "name": "Sensory Projection",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "0",
-     "text": "Once per Scene, Cast a Spell. ✷On a Success, drop into a vision that lets you see and hear any place you've been before as if you were standing there. You move freely, unbound by a body. Only powerful magic can detect you. You drop out when you take ᴅᴍɢ or cast another spell. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Once per Scene, *Cast a Spell* to see and hear a place you've been before.\n✷ **Success:** you move through it freely, without a body. Only strong magic can notice you. It ends when you take ᴅᴍɢ or cast another Spell.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Adjust Reality",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "***Once per Scene***, after any #Player rolls a Move, spend 4 Advantage from your own roll to change one die of it to a face of your choice. It can't remove a Despair."
+     "text": "Once per Scene, after any #Player rolls, spend **4 Advantage** from your own roll to turn 1 of their dice to any face. It can't remove a Despair."
     },
     {
      "name": "Falling Sky",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "Unleash a Spell against all #Foes within #Field. ✷On a Success, take 1 Condition (Exhausted or Torn) to rain shards of arcana from above. Each #Foe takes 2 magical ᴅᴍɢ. ✷On a Success with Threat, half ᴅᴍɢ.\n\nEach #Foe that takes ᴅᴍɢ from this card also takes [[Suffering]] (a curse)."
+     "text": "*Unleash a Spell* at every #Foe within #Field.\n✷ **Success:** take **1 Condition** (Exhausted or Torn). Each takes 2 magical ᴅᴍɢ and [[Suffering]] (a curse).\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Arcane Cataclysm",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "Once per Session, take 1 Condition (Exhausted or Torn) and Unleash a Spell. ✷On a Success, unstable magic detonates around you. Everything within #Room except you takes 7 magical ᴅᴍɢ, and the ground there is ruined. Any #Player in range can spend 2 Advantage to take half. ✷On a Success with Threat, you also take half ᴅᴍɢ.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (burning)."
+     "text": "Once per Session, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell*.\n✷ **Success:** everything within #Room except you takes 7 magical ᴅᴍɢ and [[Suffering]] (burning), and the ground is ruined. A #Player can spend **2 Advantage** to take half.\n✷ **Success with Threat:** the same, but you take half ᴅᴍɢ too."
     }
    ],
    "color": "#1A237E"
@@ -46369,147 +46369,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you hit with an **attack**, you can take 1 Condition (Exhausted or Angry) to send a concussive wave through the target. It is knocked back one range, up to #Horizon, and takes 1 Condition (Exhausted or Afraid)."
+     "text": "When you hit with an attack, take **1 Condition** (Exhausted or Angry) to knock the target back 1 range, up to #Horizon. It marks 1 [[Escalation]]."
     },
     {
      "name": "Heavy Volley",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Your attacks hit harder than most. When you deal ᴅᴍɢ with an **attack**, add +1 ᴅᴍɢ. Spend 2 Advantage to make it +2 instead for that attack."
+     "text": "Your attacks deal +1 ᴅᴍɢ. Spend **2 Advantage** to make it +2 for 1 attack."
     },
     {
      "name": "Steady Cadence",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When your **attack** roll shows doubles, clear 1 Condition.\n\n***Once per Scene***, during a moment of calm, clear 1 Condition and restore 1 Use of your weapon's Ammunition."
+     "text": "✦ When you roll a Triumph on an attack, clear 1 Condition\n✦ Once per Scene, in a calm moment, clear 1 Condition and restore 1 Use of your weapon's Ammunition"
     },
     {
      "name": "Shockwave",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** against a target within #Field. **✷On a Success**, the impact sends a shockwave through the ground. All #Foes within #Step of the target take 2 physical ᴅᴍɢ and are knocked back one range. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at a target within #Field.\n✷ **Success:** every #Foe within #Step of it takes 2 physical ᴅᴍɢ and is knocked back 1 range.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Siege Stance",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, plant yourself firmly and enter Siege Stance until you move or the Scene ends. While in it, your hits deal +1 ᴅᴍɢ, and you are **Resilient** to being moved, knocked back, or forced to reposition. If you move on your own, Siege Stance ends."
+     "text": "Once per Scene, plant yourself in a Siege Stance until you move or the Scene ends. Your hits deal +1 ᴅᴍɢ, and you're Resilient to being moved or knocked back."
     },
     {
      "name": "Barrage",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Angry) to make 2 **attacks** against the same target as one Move: roll once, and on a Success deal its ᴅᴍɢ twice. On a Triumph, the target is **[[Vulnerable]]** until the Scene ends."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) to attack the same target twice in one Move. Roll once, and a Success deals its ᴅᴍɢ twice. On a Triumph, the target is [[Vulnerable]] until the Scene ends."
     },
     {
      "name": "Overwhelming Force",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "When you deal ᴅᴍɢ with a knockback effect, the target is knocked back one additional range, up to #Horizon.\n\n***Once per Scene***, when you deal ᴅᴍɢ, you can declare it Overwhelming: the attack ignores the target being Resilient, and the target loses 1 extra HP."
+     "text": "✦ When you knock a target back, it goes 1 range farther, up to #Horizon\n✦ Once per Scene, when you deal ᴅᴍɢ, make it Overwhelming. It ignores Resilient, and the target loses 1 more HP"
     },
     {
      "name": "Carpet Bomb",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Once per Camp, **Unleash a Spell** against a point within #Field. **✷On a Success**, choose an area within #Step of that point. All #Foes in it take 3 physical ᴅᴍɢ and are knocked back one range. If you rolled a Success with no Threat, the area grows to #Room."
+     "text": "Once per Camp, *Unleash a Spell* at a point within #Field.\n✷ **Success:** every #Foe within #Room of it takes 3 physical ᴅᴍɢ and is knocked back 1 range.\n✷ **Success with Threat:** the same, but only within #Step."
     },
     {
      "name": "Decisive Strike",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, before making an **attack** with a weapon that has Ammunition, declare a Decisive Strike. It consumes all of that weapon's Ammunition. The attack adds 1 Boost die on its Move and +1 ᴅᴍɢ for each Use consumed this way. On a hit, the Oracle can't spend Threat to have it interrupt you until you stop attacking it."
+     "text": "Once per Camp, before you attack with a weapon that has Ammunition, spend all of it. Add 1 Boost die, and deal +1 ᴅᴍɢ for each Use you spent.\n\nIf it hits, the Oracle can't spend Threat to let the target interrupt you until you stop attacking it."
     },
     {
      "name": "Mortar Lob",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "**Unleash a Spell** against a point within #Horizon. **✷On a Success**, all #Foes within #Room of that point take 2 physical ᴅᴍɢ. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only."
+     "text": "*Unleash a Spell* at a point within #Horizon.\n✷ **Success:** every #Foe within #Room of it takes 2 physical ᴅᴍɢ.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only."
     },
     {
      "name": "Rebound",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "When you hit a #Foe within #Field with an **attack**, you may take 1 Condition (Exhausted or Angry) to ricochet the shot to a second #Foe within #Step of it, dealing half the ᴅᴍɢ."
+     "text": "When you hit a #Foe within #Field with an attack, take **1 Condition** (Exhausted or Angry) to bounce the shot into another #Foe within #Step of it for half the ᴅᴍɢ."
     },
     {
      "name": "Rolling Thunder",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Unleash a Spell**. **✷On a Success**, every #Foe in a line out to #Field takes 2 physical ᴅᴍɢ and is knocked back one range. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only."
+     "text": "*Unleash a Spell* in a line out to #Field.\n✷ **Success:** every #Foe in it takes 2 physical ᴅᴍɢ and is knocked back 1 range.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only."
     },
     {
      "name": "Suppressing Fire",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage to pin a #Foe within #Field with covering fire. Moves against it by #Players add 1 Boost die, and it can't Move unless the Oracle spends 2 Threat. This lasts until you stop firing or the Scene ends."
+     "text": "Spend **2 Advantage** to pin down a #Foe within #Field until you stop firing or the Scene ends. #Players add 1 Boost die to Moves against it, and the Oracle must spend 2 Threat to make a Move with it."
     },
     {
      "name": "Artillery-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Artillery, gain:\n✦ +1 ᴅᴍɢ on your **attacks** with #Ranged weapons.\n✦ ***Once per Scene***, restore 1 Use of your weapon's Ammunition."
+     "text": "While 4 or more of your Domain cards are from Artillery:\n✦ Your attacks with #Ranged weapons deal +1 ᴅᴍɢ\n✦ Once per Scene, restore 1 Use of your weapon's Ammunition"
     },
     {
      "name": "Overcharge",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "When you spend a Use of Ammunition, you may take 1 Condition (Exhausted or Angry) to deal +2 ᴅᴍɢ with that **attack**."
+     "text": "When you spend a Use of Ammunition, take **1 Condition** (Exhausted or Angry) to deal +2 ᴅᴍɢ with that attack."
     },
     {
      "name": "Dig In",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "While this card is in your loadout, gain:\n✦ Siege Stance also grants #Block (1 Physical).\n✦ Heavy Volley deals +1 more ᴅᴍɢ.\n✦ Barrage costs no Condition.\n\nYou can also hold 1 more Condition before you *Reach Your Limit*."
+     "text": "While this card is in your loadout:\n✦ Siege Stance also gives you #Block (1 Physical)\n✦ Heavy Volley deals +1 more ᴅᴍɢ\n✦ Barrage costs no Condition\n✦ When you *Make Camp*, clear 1 more Condition"
     },
     {
      "name": "Scrounge Rounds",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to restore 1 Use of your weapon's Ammunition."
+     "text": "Take **1 Condition** (Exhausted or Angry) to restore 1 Use of your weapon's Ammunition."
     },
     {
      "name": "Endless Volley",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "***Once per Camp***, until the Scene ends, your **attacks** with #Ranged weapons cost no Ammunition."
+     "text": "Once per Camp, your attacks with #Ranged weapons cost no Ammunition until the Scene ends."
     },
     {
      "name": "Heaven's Hammer",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "**Unleash a Spell** against a point within #Horizon. **✷On a Success**, every creature within #Step of it takes 5 physical ᴅᴍɢ and is knocked back one range. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at a point within #Horizon.\n✷ **Success:** every creature within #Step of it takes 5 physical ᴅᴍɢ and is knocked back 1 range.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Absolute Barrage",
      "lv": 18,
      "type": "Ability",
      "recall": "4",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Angry) to make up to 3 **attacks** as one action, against any mix of #Foes within #Field. Each deals full ᴅᴍɢ."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) to make up to 3 attacks in one Action, at any #Foes within #Field."
     },
     {
      "name": "Annihilation Barrage",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "4",
-     "text": "**Unleash a Spell**. **✷On a Success**, spend any amount of Advantage to choose that many #Foes within #Field. Each takes 5 physical ᴅᴍɢ and is knocked back one range. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at #Foes within #Field.\n✷ **Success:** spend any amount of Advantage to choose that many. Each takes 5 physical ᴅᴍɢ and is knocked back 1 range.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     }
    ],
    "color": "#8E3B0E"
@@ -46523,140 +46523,140 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "While you haven't moved since the start of the Scene, you and every #Companion within #Step gain #Block (1 Physical).\n\n***Once per Camp***, during a calm moment, describe how you reinforce your position. The Oracle tells you one structural weakness or strength of the current location."
+     "text": "✦ While you haven't moved this Scene, you and every #Companion within #Step have #Block (1 Physical)\n✦ Once per Camp, in a calm moment, say how you strengthen your position. The Oracle tells you 1 weakness or strength of the place"
     },
     {
      "name": "Garden Meal",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you **Make Camp**, cook a meal for your #Companions. Everyone who eats chooses one: clear 1 Condition; regain 1 HP; add 1 Boost die to your next Move; gain #Block (1 Physical) until the next Camp."
+     "text": "When you *Make Camp*, cook for your #Companions. Everyone who eats chooses 1:\n✦ Clear 1 Condition\n✦ Regain 1 HP\n✦ Add 1 Boost die to their next Move\n✦ Have #Block (1 Physical) until you next *Make Camp*"
     },
     {
      "name": "Iron Skin",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you mark a Use of your armor and the ᴅᴍɢ is reduced to 0, clear 1 Condition. When you mark your last Use of armor, add 1 Boost die to your next Move."
+     "text": "✦ When your armor lowers a hit to 0 ᴅᴍɢ, clear 1 Condition\n✦ When you mark your last Use of armor, add 1 Boost die to your next Move"
     },
     {
      "name": "Stand Between",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Companion within #Step would take ᴅᴍɢ, mark a Use of your armor to halve that ᴅᴍɢ (round down). The Oracle determines if you are positioned to do so."
+     "text": "**Reaction.** When a #Companion within #Step would take ᴅᴍɢ, mark a Use of your armor to halve it, rounded down. The Oracle says if you're close enough to step in."
     },
     {
      "name": "Endure",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "Once per Scene, when you would lose 2 or more HP from a single attack, lose 1 less (minimum 1). When you do, check a box on this card. Uncheck 2 to restore 1 Use of your armor."
+     "text": "Once per Scene, when a single attack would cost you 2 or more HP, lose 1 less and check a box on this card. Uncheck 2 to restore 1 Use of your armor."
     },
     {
      "name": "Ironmind",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "You add 1 Boost die to rolls against mind-reading, emotion-altering, and intimidating effects, including attempts to **Pull Strings** on you."
+     "text": "Add 1 Boost die to rolls against anything that reads your mind, sways your emotions or scares you, and when someone tries to *Pull Strings* on you."
     },
     {
      "name": "Unyielding Frame",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Gain #Block (1 Physical).\n\nWhen you have 2 or fewer HP left, #Foe attacks against you deal 1 less ᴅᴍɢ.\n\n***Once per Scene***, when you would drop to 0 HP, you may take 1 Condition (Exhausted or Angry) to stay at 1 HP instead of Facing Death."
+     "text": "✦ You have #Block (1 Physical)\n✦ While you have 2 HP or less, #Foes' attacks deal 1 less ᴅᴍɢ to you\n✦ Once per Scene, when you would drop to 0 HP, take **1 Condition** (Exhausted or Angry) to stay at 1 HP"
     },
     {
      "name": "Unyielding Presence",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "You add 1 Boost die to **Pull Strings** to deter, intimidate, or discourage hostile creatures from attacking.\n\nWhen your #Companions travel through harsh or dangerous environments, take 1 Condition (Angry or Exhausted) to protect one #Companion from environmental ᴅᴍɢ or exhaustion."
+     "text": "✦ Add 1 Boost die when you *Pull Strings* to stop someone from attacking\n✦ When you travel somewhere harsh or dangerous, take **1 Condition** (Angry or Exhausted) to protect 1 #Companion from its ᴅᴍɢ or from Exhausted"
     },
     {
      "name": "Second Skin",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "Your armor gains +1 Use. At the start of each Scene, restore 1 Use of your armor."
+     "text": "Your armor has 1 more Use. At the start of each Scene, restore 1 Use of it."
     },
     {
      "name": "Unshakeable Core",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Camp***, clear 1 Condition and gain #Block (1 All) until the end of the Scene. If you use this at 1 or fewer HP left, also restore 1 HP."
+     "text": "Once per Camp, clear 1 Condition and have #Block (1 All) until the Scene ends. If you're at 1 HP or less, also regain 1 HP."
     },
     {
      "name": "Shield Wall",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Angry) to plant yourself and raise your guard. Until the Scene ends or you move, every #Companion within #Step of you gains #Block (1 Physical), and no #Foe can move past you without the Oracle spending 2 Threat."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) to plant yourself and raise your guard. Until the Scene ends or you move, every #Companion within #Step has #Block (1 Physical), and a #Foe can't pass you unless the Oracle spends 2 Threat."
     },
     {
      "name": "Take the Hit",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "When a #Companion within #Room would lose HP from an attack, you can mark 1 Use of armor and 1 Condition to take the attack in their place. Take 1 less ᴅᴍɢ from it."
+     "text": "**Reaction.** When an attack would cost a #Companion within #Room HP, mark 1 Use of armor and take **1 Condition** (Exhausted or Angry) to take it in their place. It deals 1 less ᴅᴍɢ to you."
     },
     {
      "name": "Anchor",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When a #Foe would push, pull, or force you or a #Companion within #Touch to move, spend 2 Advantage. It can't."
+     "text": "**Reaction.** When a #Foe would force you or a #Companion within #Touch to move, spend **2 Advantage**. It can't."
     },
     {
      "name": "Scarred Veteran",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Each time you lose HP from an attack, check a box on this card. Uncheck 1 to add 2 Boost dice on a Battle Move. When you Make Camp, uncheck them all."
+     "text": "When you lose HP from an attack, check a box on this card. Uncheck 1 to add 2 Boost dice to a Battle Move. When you *Make Camp*, uncheck them all."
     },
     {
      "name": "Bastion-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Bastion, gain:\n✦ Add 1 Boost die when you roll Brawn.\n✦ When you mark a Use of armor, a #Companion within #Step clears 1 Condition."
+     "text": "While 4 or more of your Domain cards are from Bastion:\n✦ Add 1 Boost die when you roll Brawn\n✦ When you mark a Use of armor, a #Companion within #Step clears 1 Condition"
     },
     {
      "name": "Reinforced Plating",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "When you **Make Camp** or **Enjoy Downtime**, restore 2 additional Uses of armor, split between yourself and #Companions within #Touch."
+     "text": "When you *Make Camp* or *Enjoy Downtime*, add 2 Uses of armor, split between you and #Companions within #Touch. They last until you next *Make Camp*."
     },
     {
      "name": "Last Bulwark",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, when a #Companion within #Step would **Face Death**, you can lose 2 HP to let them stay at 1 HP instead. They clear 1 Condition."
+     "text": "**Reaction.** Once per Camp, when a #Companion within #Step would have to *Face Death*, lose 2 HP. They stay at 1 HP and clear 1 Condition."
     },
     {
      "name": "Unmoving",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, choose a #Foe within #Touch. It can't move away from you or past you until it deals ᴅᴍɢ to you."
+     "text": "Once per Scene, choose a #Foe within #Touch. It can't get away from you or past you until it deals ᴅᴍɢ to you."
     },
     {
      "name": "Fortress of Flesh",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Angry) to become a fortress until the Scene ends. Gain #Block (1 Physical), reduce all ᴅᴍɢ taken by #Companions within #Touch of you by 1, and every #Foe that hits you takes 1 physical ᴅᴍɢ."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) to become a fortress until the Scene ends:\n✦ You have #Block (1 Physical)\n✦ #Companions within #Touch of you take 1 less ᴅᴍɢ\n✦ Every #Foe that hits you takes 1 physical ᴅᴍɢ"
     },
     {
      "name": "Immortal Wall",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "***Once per Camp***, when you would drop to 0 HP, you stay at 1 HP instead, clear all your Conditions, and every #Foe within #Step takes 1 Condition (Exhausted or Afraid) as it realizes you won't fall."
+     "text": "Once per Camp, when you would drop to 0 HP, stay at 1 HP and clear all your Conditions. Every #Foe within #Step marks 1 [[Escalation]]."
     }
    ],
    "color": "#6B5B3E"
@@ -46670,217 +46670,217 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you take 3 or more ᴅᴍɢ from one source, take 1 Condition (Exhausted or Torn) to take 2 less."
+     "text": "**Reaction.** When you take 3 or more ᴅᴍɢ from one source, take **1 Condition** (Exhausted or Torn) to take 2 less."
     },
     {
      "name": "Not Good Enough",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, after you roll an attack, reroll up to 2 dice that show nothing."
+     "text": "Once per Scene, after you roll an attack, reroll up to 2 dice that show nothing."
     },
     {
      "name": "Whirlwind",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you hit a #Foe within #Step with an attack, spend 2 Advantage to hit every other #Foe within #Step too. They take a quarter of the physical ᴅᴍɢ, rounded down. If your weapon has #Sweep, they take half instead."
+     "text": "When you hit a #Foe within #Step with an attack, spend **2 Advantage** to hit every other #Foe within #Step for 1 physical ᴅᴍɢ. If your weapon has #Sweep, they take half the ᴅᴍɢ instead."
     },
     {
      "name": "Countermeasure",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, you and another #Player plan your next strike together. Each of you takes 1 Condition (Exhausted or Angry). Each of you adds 2 Boost dice to your next attack against the same #Foe."
+     "text": "Once per Scene, you and another #Player plan a strike on 1 #Foe. You each take **1 Condition** (Exhausted or Angry) and add 2 Boost dice to your next attack against it."
     },
     {
      "name": "A Soldier's Bond",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Aid Another gains a new choice when you comfort or support someone: you both add 1 Boost die to your next Move."
+     "text": "When you *Aid Another* by comforting them, you both add 1 Boost die to your next Move."
     },
     {
      "name": "Reckless",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to add 1 Boost die to an attack."
+     "text": "Take **1 Condition** (Exhausted or Angry) to add 1 Boost die to an attack."
     },
     {
      "name": "You're Next",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you take a #Foe out, point your weapon at another #Foe within #Field that saw it. The Oracle's next Move with that #Foe must be a soft Move, and your next attack against it adds 1 Boost die."
+     "text": "When you defeat a #Foe, point your weapon at another within #Field that saw it. The Oracle's next Move with it must be a soft Move, and your next attack against it adds 1 Boost die."
     },
     {
      "name": "Piercing Charge",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, take 1 Condition (Exhausted or Angry) to charge in a straight line up to #Step and make an attack against the first #Foe in your path. On a hit, add +1 ᴅᴍɢ and knock it back one range.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (bleeding)."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) to charge in a straight line up to #Step and attack the first #Foe in your path. If you hit, deal +1 ᴅᴍɢ and [[Suffering]] (bleeding), and knock it back 1 range."
     },
     {
      "name": "Scramble",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when a #Foe within #Touch would deal ᴅᴍɢ to you, you avoid the attack and take no ᴅᴍɢ from it, then move anywhere within #Step of your position."
+     "text": "**Reaction.** Once per Scene, when a #Foe within #Touch would deal ᴅᴍɢ to you, take none of it and move anywhere within #Step."
     },
     {
      "name": "Versatile Warrior",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "attacks with your equipped weapon can roll +any Stat instead of its listed Stat.\n\n***Once per Scene***, when you hit with an **attack**, take 1 Condition (Exhausted or Angry) to deal +2 ᴅᴍɢ."
+     "text": "✦ You can roll any Stat when you attack with your weapon\n✦ Once per Scene, when you hit with an attack, take **1 Condition** (Exhausted or Angry) to deal +2 ᴅᴍɢ"
     },
     {
      "name": "Training Regimen",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When you Make Camp, check all 3 boxes on this card. Before you roll an attack, you can uncheck a box to add 1 Boost die."
+     "text": "When you *Make Camp*, check all 3 boxes on this card. Uncheck 1 before you roll an attack to add 1 Boost die."
     },
     {
      "name": "Deadly Focus",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Scene, fix your focus on one #Foe. Until you attack another #Foe, defeat it, or the fight ends, your attacks against it inflict +1 physical ᴅᴍɢ."
+     "text": "Once per Scene, fix your focus on 1 #Foe. Your attacks against it deal +1 physical ᴅᴍɢ until you attack another, you defeat it or the fight ends."
     },
     {
      "name": "Fortified Armor",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "While you wear armor, gain #Block (1 Physical/Magical)."
+     "text": "While you wear armor, you have #Block (1 Physical/Magical)."
     },
     {
      "name": "Blade Lock",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Foe within #Touch deals ᴅᴍɢ to you, spend 3 Advantage to lock blades with it. Halve that ᴅᴍɢ, then make an attack against it right away. On a Success, it is also [[Restrained]] until your next Move."
+     "text": "**Reaction.** When a #Foe within #Touch deals ᴅᴍɢ to you, spend **3 Advantage** to halve it and attack that #Foe at once. If you hit, it's also [[Restrained]] until your next Move."
     },
     {
      "name": "Champion's Edge",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Success on an attack, you can spend Advantage. For each Advantage spent, choose an option (you can repeat options):\n✦ You regain 1 HP.\n✦ You clear 1 marked Condition.\n✦ The #Foe loses 1 extra HP."
+     "text": "When you roll a Success on an attack, spend any amount of Advantage. Choose 1 for each, and you can repeat them:\n✦ You regain 1 HP\n✦ You clear 1 Condition\n✦ The #Foe loses 1 more HP"
     },
     {
      "name": "Vitality",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, permanently choose two:\n✦ +1 Use on any armor you wear\n✦ you can hold 1 more Condition before you *Reach Your Limit*\n✦ #Block (1 Physical) on any armor you wear\n\nThen this card leaves your loadout for good and no longer takes up a loadout slot."
+     "text": "When you take this card, choose 2 for good:\n✦ Any armor you wear has 1 more Use\n✦ Any armor you wear has #Block (1 Physical)\n✦ When you *Make Camp*, clear 1 more Condition\n\nThen this card leaves your loadout for good and no longer takes up a loadout slot."
     },
     {
      "name": "Carve Through",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, after you roll a Success on an attack, take 1 Condition (Exhausted or Angry) to deal +3 ᴅᴍɢ."
+     "text": "Once per Scene, after you roll a Success on an attack, take **1 Condition** (Exhausted or Angry) to deal +3 ᴅᴍɢ."
     },
     {
      "name": "Battle-Hardened",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, when you Face Death, spend 2 Advantage to regain 1 HP and stay on your feet instead."
+     "text": "Once per Camp, when you would have to *Face Death*, spend **2 Advantage** to regain 1 HP and stay on your feet instead."
     },
     {
      "name": "Overdrive",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when you hit with a physical **attack**, take 1 Condition (Exhausted or Angry) to add twice your Brawn (min 1) to its ᴅᴍɢ."
+     "text": "Once per Scene, when you hit with a physical attack, take **1 Condition** (Exhausted or Angry) to add twice your Brawn to its ᴅᴍɢ."
     },
     {
      "name": "Outmatched",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "While 3 or more #Foes and no other #Players are within #Step of you, you add 1 Boost die on attacks and Face the Odds, and you add 1 Boost die to your next Move each time you take a #Foe out."
+     "text": "While 3 or more #Foes and no other #Players are within #Step of you:\n✦ Add 1 Boost die to attacks and when you *Face the Odds*\n✦ When you defeat a #Foe, add 1 Boost die to your next Move"
     },
     {
      "name": "Blade-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Blade, gain:\n✦ Once per Scene, before you roll an attack, add 1 Boost die.\n✦ #Block (1 Physical)"
+     "text": "While 4 or more of your Domain cards are from Blade:\n✦ Once per Scene, add 1 Boost die to an attack\n✦ You have #Block (1 Physical)"
     },
     {
      "name": "Glancing Blow",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Failure on an attack, take 1 Condition (Exhausted or Angry). You still inflict 1 less ᴅᴍɢ, but the ᴅᴍɢ you take from the consequences is halved, rounded down."
+     "text": "When you roll a Failure on an attack, take **1 Condition** (Exhausted or Angry) to hit anyway for 1 less ᴅᴍɢ. You also take half the ᴅᴍɢ that comes back at you, rounded down."
     },
     {
      "name": "Death Rattle",
      "lv": 12,
      "type": "Ability",
      "recall": "0",
-     "text": "Once per Session, when you would become [[Helpless]], first make one more Move as if you weren't. Then you are [[Helpless]]."
+     "text": "Once per Session, when you would become [[Helpless]], make 1 more Move first."
     },
     {
      "name": "Battle Cry",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, while you charge into danger, let out a rousing call. Each #Player who can hear you clears 1 Condition and adds 1 Boost die to their next Move. Then #Players roll attacks with 1 Boost die until you or another #Player rolls a Failure on one."
+     "text": "Once per Camp, charge into danger with a rousing call. Every #Player who can hear you clears 1 Condition and adds 1 Boost die to their next Move.\n\nThen #Players add 1 Boost die to attacks until one of you rolls a Failure on one."
     },
     {
      "name": "Frenzy",
      "lv": 14,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Camp, go into a Frenzy until no #Foes are within sight. While Frenzied, your armor gives you no benefits, add 1 Boost die to your **attacks**, and you gain #Block (1 Physical) that costs no Use."
+     "text": "Once per Camp, go into a Frenzy until no #Foes are in sight. Add 1 Boost die to your attacks, and hits on you deal 1 less physical ᴅᴍɢ. Your armor does nothing for you."
     },
     {
      "name": "Brutalize",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Your weapons deal +1 ᴅᴍɢ. A Triumph with them deals +1 more on top of the Critical."
+     "text": "Your weapons deal +1 ᴅᴍɢ, and +2 on a Triumph."
     },
     {
      "name": "Gore and Glory",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "When you roll a Success on an attack, add 1 Boost die to your next Move or clear 1 Condition.\n\nWhen your physical ᴅᴍɢ defeats a #Foe, add 1 Boost die to your next Move or clear 1 Condition."
+     "text": "When you roll a Success on an attack, or defeat a #Foe with physical ᴅᴍɢ, add 1 Boost die to your next Move or clear 1 Condition."
     },
     {
      "name": "Reaper's Strike",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Camp, spend 2 Advantage and make an attack. The Oracle tells you which #Foes within range it would succeed against. Choose one of them; it loses 5 HP."
+     "text": "Once per Camp, spend **2 Advantage** and attack. The Oracle says which #Foes in range the roll beats. Choose 1, and it loses 5 HP."
     },
     {
      "name": "Eternal War",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Session, take 1 Condition (Exhausted or Torn) and check this box to enter Eternal War until the Scene ends. Each time you take a #Foe out, clear 1 Condition and your attacks deal +1 ᴅᴍɢ for the rest of the Scene (max +3)."
+     "text": "Once per Session, take **1 Condition** (Exhausted or Torn) to enter Eternal War until the Scene ends. Check this box. Each time you defeat a #Foe, clear 1 Condition and your attacks deal +1 ᴅᴍɢ (up to +3)."
     },
     {
      "name": "Battle Monster",
      "lv": 18,
      "type": "Ability",
      "recall": "0",
-     "text": "When you hit a #Foe with an attack, you can take 1 Condition (Exhausted or Angry). Instead of dealing ᴅᴍɢ, the #Foe loses HP equal to the HP you are missing (max 6)."
+     "text": "When you hit a #Foe with an attack, take **1 Condition** (Exhausted or Angry) to make it lose HP equal to the HP you're missing (max 6) instead of taking ᴅᴍɢ."
     },
     {
      "name": "Onslaught",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Your attacks that hit never inflict less than 2 physical ᴅᴍɢ, even after #Block.\n\nWhen a #Foe within your weapon's range deals ᴅᴍɢ to a #Companion with an attack that doesn't include you, take 1 Condition (Exhausted or Angry) to make it lose 4 HP."
+     "text": "✦ Your hits always deal at least 2 physical ᴅᴍɢ, even after #Block\n✦ When a #Foe your weapon can reach attacks a #Companion and not you, and deals ᴅᴍɢ, take **1 Condition** (Exhausted or Angry) to make it lose 4 HP"
     }
    ],
    "color": "#073763"
@@ -46894,147 +46894,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Room.\n**✷On a Success**, spend 2 Advantage to deal 2 magical ᴅᴍɢ, inflict [[Suffering]] (bleeding), and it takes 1 Condition (Torn or Exhausted). If you've lost at least 3 HP, deal 3 instead. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or only [[Suffering]] (bleeding)."
+     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** spend **2 Advantage** to deal 2 magical ᴅᴍɢ and [[Suffering]] (bleeding), and make it mark 1 [[Escalation]]. If you've lost 3 HP or more, deal 3 instead.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (bleeding)."
     },
     {
      "name": "Lifeblood Talisman",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "Take 1 **Direct ᴅᴍɢ** to conjure a talisman infused with your life essence. When the bearer would take ᴅᴍɢ, they can destroy the talisman to take 2 less. Otherwise, it disappears when you Take a Breather or cast this again."
+     "text": "Take 1 Direct ᴅᴍɢ to make a talisman of your blood, and give it to someone. When its bearer would take ᴅᴍɢ, they can destroy it to take 2 less. It fades when you *Take a Breather* or cast this again."
     },
     {
      "name": "Power Through Pain",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you lose HP, check a box on this card (up to your Key Stat). When you hit with an attack, uncheck any number of boxes to deal +1 ᴅᴍɢ for each. Uncheck them all when you Make Camp."
+     "text": "When you lose HP, check a box on this card (up to your Key Stat). When you hit with an attack, uncheck any number to deal +1 ᴅᴍɢ for each. Uncheck them all when you *Make Camp*."
     },
     {
      "name": "Brand of Castigation",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "When you hit a #Foe with an **attack**, you can take 1 Condition (Exhausted or Torn) to Brand it until you **Make Camp** or cast this again. You always know the direction of the Branded #Foe. If it deals ᴅᴍɢ to you, you can remove the Brand to make it take 1 Condition (Exhausted or Afraid)."
+     "text": "When you hit a #Foe with an attack, take **1 Condition** (Exhausted or Torn) to Brand it until you *Make Camp* or cast this again. You always know which way it is.\n\nWhen it deals ᴅᴍɢ to you, you can remove the Brand to make it mark 1 [[Escalation]]."
     },
     {
      "name": "Palpitations",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "When you or another #Player makes a roll to frighten or intimidate a creature within #Room, spend 2 Advantage to give it 1 Boost die. On a Success, the target takes 1 Condition (Afraid). **✷On a Success with Threat**, it works, but take 1 Condition (Afraid or Torn).\n\nAlso, once per Camp, spend 2 Advantage to calm yourself or a willing creature within #Room. The target clears 1 Condition."
+     "text": "When you or another #Player rolls to scare a creature within #Room, spend **2 Advantage** to add 1 Boost die.\n✷ **Success:** it marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn).\n\nOnce per Camp, spend **2 Advantage** to calm yourself or a willing creature within #Room. They clear 1 Condition."
     },
     {
      "name": "Blood Puppet",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Unleash a Spell** and target a #Foe within #Room.\n**✷On a Success**, spend 2 Advantage to do any of these, in the order you choose:\n✦ Move it up to #Room from where it stands. Moving it into dangerous terrain costs 1 more Advantage.\n✦ It makes a standard attack against another target of your choice within the attack's range.\n**✷On a Success with Threat**, it works, but take 1 Condition (Angry or Exhausted)."
+     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** spend **2 Advantage** to do both, in any order: move it up to #Room, and make it attack a target you choose within its reach. Moving it into dangerous ground costs 1 more Advantage.\n✷ **Success with Threat:** the same, but take **1 Condition** (Angry or Exhausted)."
     },
     {
      "name": "Burning Gore",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "3",
-     "text": "**Unleash a Spell**. **✷On a Success**, lose 1 HP to inflame the lifeblood of a group of #Foes within #Field. Each loses 1 HP. If you've lost at least 3 HP, each loses 2 HP instead. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Unleash a Spell* at a group of #Foes within #Field.\n✷ **Success:** lose 1 HP to set their blood alight. Each loses 1 HP, or 2 HP if you've lost 3 HP or more.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Grisly Harpoon",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, take 1 Condition (Exhausted or Torn) to throw a conjured harpoon of magic blood, dealing 2 magical ᴅᴍɢ. Then pull yourself to #Touch of the target, or pull it to #Touch of you. **✷On a Success with Threat**, half ᴅᴍɢ.\n\nAlternatively, target an unheld object or terrain within #Field. **✷On a Success**, you pull the object to you, or yourself to the terrain. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** take **1 Condition** (Exhausted or Torn) to throw a harpoon of blood for 2 magical ᴅᴍɢ. Pull it to #Touch, or pull yourself to it.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nYou can also *Cast a Spell* on a loose object or a spot within #Field.\n✷ **Success:** pull the object to you, or yourself to the spot.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Weave the Flesh",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "***Once per Camp***, lose 1 HP to clot, suture, and fortify others with your own lifeblood. Each willing creature within #Step restores 1 HP and clears 1 marked Use of armor."
+     "text": "Once per Camp, lose 1 HP to mend others with your blood. Every willing creature within #Step regains 1 HP and restores 1 Use of armor."
     },
     {
      "name": "Parasite of the Will",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "**Unleash a Spell** and target a #Foe within #Room.\n**✷On a Success**, once per Scene, lose 1 HP to Infect it with a tiny magical bloodworm. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nYou add 1 Boost die to Moves against the Infected #Foe. When it would attack, spend 2 Advantage to make that attack deal 1 less ᴅᴍɢ. The Infection lasts until you Take a Breather, or until you sacrifice the bloodworm to make it lose 1 HP."
+     "text": "Once per Scene, *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** lose 1 HP to put a bloodworm in it. It's **Infected** until you *Take a Breather*.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n**Infected:** you add 1 Boost die to Moves against it. When it attacks, spend **2 Advantage** to make it deal 1 less ᴅᴍɢ. You can kill the bloodworm to make it lose 1 HP, which ends this."
     },
     {
      "name": "Viscous Form",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) to transform into a pool of blood and check boxes on this card equal to your Key Stat (min 2). Uncheck 1 each time you make a Move or take ᴅᴍɢ; you return to your body when the last one is unchecked. While in blood form, you are Resilient to physical ᴅᴍɢ and can slither through any space a liquid can."
+     "text": "Take **1 Condition** (Exhausted or Torn) to turn into a pool of blood. You're Resilient to physical ᴅᴍɢ and can go anywhere a liquid can.\n\nCheck boxes on this card equal to your Key Stat. Uncheck 1 each time you make a Move or take ᴅᴍɢ. When none are left, you turn back."
     },
     {
      "name": "Blood Bind",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Room.\n**✷On a Success**, take 1 Condition (Exhausted or Torn) as you slow its vitality. It is **[[Restrained]]** and **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it. Each time the Oracle makes a soft Move with it while either condition lasts, it takes 1 Condition (Torn or Exhausted). **✷On a Success with Threat**, choose 1: not **[[Restrained]]**, or it ends after your next Move."
+     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** take **1 Condition** (Exhausted or Torn). It's [[Restrained]] and [[Vulnerable]] until the Scene ends or the Oracle spends a Move. Until then, it marks 1 [[Escalation]] each time the Oracle makes a soft Move with it.\n✷ **Success with Threat:** choose 1: not [[Restrained]], or it ends after your next Move."
     },
     {
      "name": "Life Link",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "Once per Scene, **Cast a Spell**. **✷On a Success**, conjure a magical tether between you and a willing creature within #Room that lasts until the Scene ends. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nWhen either tethered creature would lose HP, the other can lose that HP instead."
+     "text": "Once per Scene, *Cast a Spell* on a willing creature within #Room.\n✷ **Success:** you're linked until the Scene ends. When one of you would lose HP, the other can lose it instead.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Blood-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Blood, gain:\n✦ Add 1 Boost die to your next Move when you take 3 or more ᴅᴍɢ from one hit.\n✦ When you **Cast a Spell**, spend 2 Advantage to add the number of HP you have marked (max 3) to the roll."
+     "text": "While 4 or more of your Domain cards are from Blood:\n✦ When you take 3 or more ᴅᴍɢ from one hit, add 1 Boost die to your next Move\n✦ When you *Cast a Spell*, spend **2 Advantage** to add 1 Boost die for each HP you've lost (max 3)"
     },
     {
      "name": "Vampiric Strike",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "When a hit of yours makes a #Foe within #Room lose 2 or more HP, you drink its life: regain 1 HP, no cost. If it lost 3 HP, also clear 1 Condition. You can regain up to your Key Stat in HP this way each Scene (minimum 1)."
+     "text": "When your hit costs a #Foe within #Room 2 HP or more, regain 1 HP. If it cost 3 or more, also clear 1 Condition.\n\nEach Scene, you can regain HP up to your Key Stat this way."
     },
     {
      "name": "Bleeding Tree",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Once per Camp, when a #Foe within #Room is defeated, you can make its body erupt (the body has to be fresh: dead no more than a few minutes) with a twisting, veiny tree that oozes life force. Check boxes on this card equal to your Key Stat.\n\nA #Player within #Touch of the tree can uncheck 1 to siphon life force and restore 1 HP."
+     "text": "Once per Camp, when a #Foe within #Room is defeated, or was in the last few minutes, a tree of veins grows from its body. Check boxes on this card equal to your Key Stat.\n\nAny #Player within #Touch of the tree can uncheck 1 to regain 1 HP."
     },
     {
      "name": "Vital Ward",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "Choose physical or magical ᴅᴍɢ, then **Cast a Spell**. **✷On a Success**, trace a #Step circle of blood on the ground around you. Creatures of your choice inside it are Resilient to that type of ᴅᴍɢ. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nThe circle lasts until you take 3 or more ᴅᴍɢ from one hit, move outside it, or cast this again."
+     "text": "Choose physical or magical ᴅᴍɢ, then *Cast a Spell* to draw a circle of blood around you, out to #Step.\n✷ **Success:** creatures you choose are Resilient to that ᴅᴍɢ while inside.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nIt lasts until you take 3 or more ᴅᴍɢ from one hit, leave it or cast this again."
     },
     {
      "name": "Glyph of Hemorrhaging",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "**Unleash a Spell** and target a #Foe within #Room.\n**✷On a Success**, spend 2 Advantage to mark it with a glyph and inflict [[Suffering]] (bleeding) on it. It bleeds profusely. Until the glyph fades, hits against it deal +1 ᴅᴍɢ. **✷On a Success with Threat**, it works, but only [[Suffering]] (bleeding).\n\nThe glyph fades when you Make Camp, cast this again, or the #Foe drops below half its HP."
+     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** spend **2 Advantage** to mark it with a glyph and give it [[Suffering]] (bleeding). Hits against it deal +1 ᴅᴍɢ until the glyph fades.\n✷ **Success with Threat:** it only takes [[Suffering]] (bleeding).\n\nThe glyph fades when you *Make Camp*, cast this again, or the #Foe drops below half its HP."
     },
     {
      "name": "Ichor Wave",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Take 1 **Direct ᴅᴍɢ** and **Unleash a Spell** against every #Foe within #Room in front of you.\n**✷On a Success**, each takes 1 magical ᴅᴍɢ for each 2 HP you've lost (max 4). **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take 1 Direct ᴅᴍɢ and *Unleash a Spell* at every #Foe within #Room in front of you.\n✷ **Success:** each takes 1 magical ᴅᴍɢ for every 2 HP you've lost (max 4).\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Sanguine Feast",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "**Unleash a Spell** and target a #Foe within #Room.\n**✷On a Success**, once per Scene, roll a 1 for each HP you have marked, and you can lose 1 HP to reroll any number of them. The #Foe loses 1 HP for each result of 4 or higher. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Once per Scene, *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** roll 1d6 for each HP you've lost. You can lose 1 HP to reroll any of them. It loses 1 HP for each 4 or higher.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Scabrous Adamance",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "Your wounds seal into armored scabs. When you lose 2 or more HP from an attack, clear 1 marked Use of armor."
+     "text": "When an attack costs you 2 HP or more, your wounds harden and you restore 1 Use of armor."
     }
    ],
    "color": "#9B1B30"
@@ -47048,147 +47048,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Angry) to sprint anywhere within #Field without a roll. If you end within #Touch of a #Foe and immediately attack it, add 1 Boost die on that **attack**."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) to sprint anywhere within #Field without a roll. If you end within #Touch of a #Foe and attack it at once, add 1 Boost die."
     },
     {
      "name": "I See It Coming",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When an attack from beyond #Touch targets you, take 1 Condition (Exhausted or Angry) to add 1 Boost die to your Battle Move against it."
+     "text": "**Reaction.** When an attack from beyond #Touch targets you, take **1 Condition** (Exhausted or Angry) to add 1 Boost die to your Battle Move against it."
     },
     {
      "name": "Untouchable",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Add 1 Boost die to your Battle Moves (2 while your Agility is 4 or more)."
+     "text": "Add 1 Boost die to your Battle Moves, or 2 if your Agility is 4 or more."
     },
     {
      "name": "Ferocity",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When you make a #Foe lose 1 or more HP, spend 3 Advantage to add 1 Boost die to Battle Moves (2 if it lost 2 or more HP). It lasts until you make your next Face the Odds roll. It doesn't stack: replace it with the higher bonus."
+     "text": "When you make a #Foe lose HP, spend **3 Advantage** to add 1 Boost die to Battle Moves until you next *Face the Odds*, or 2 if it lost 2 HP or more. This doesn't add up: keep the higher one."
     },
     {
      "name": "Strategic Approach",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you Make Camp, check boxes on this card equal to your Key Stat. The first time you move within #Room of a #Foe and make an attack against it, uncheck 1 to choose one:\n✦ The attack adds 1 Boost die.\n✦ A #Companion within #Touch of the #Foe clears 1 Condition.\n✦ Add a 1 to your ᴅᴍɢ."
+     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat. The first time you move within #Room of a #Foe and attack it, uncheck 1 to choose 1:\n✦ Add 1 Boost die to the attack\n✦ Deal +1 ᴅᴍɢ\n✦ A #Companion within #Touch of the #Foe clears 1 Condition"
     },
     {
      "name": "Armor Surge",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When you mark a Use of armor to reduce ᴅᴍɢ, you can take 1 Condition (Exhausted or Angry) to reduce it by 2 more."
+     "text": "When you mark a Use of armor, take **1 Condition** (Exhausted or Angry) to take 2 less ᴅᴍɢ on top."
     },
     {
      "name": "Coordinated Aid",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When you Aid Another, the #Player you help can spend 2 Advantage to add one of your Traits to their roll alongside your 1 Boost die."
+     "text": "When you *Aid Another*, they can spend **2 Advantage** to add 1 of your Traits to their roll, on top of your Boost die."
     },
     {
      "name": "Boost",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to boost off a willing #Companion within #Room, fling yourself into the air, and make an aerial **attack** against a #Foe within #Field. You roll with 1 Boost die, add a 2 to your ᴅᴍɢ, and end within #Touch of the target."
+     "text": "Take **1 Condition** (Exhausted or Angry) to leap off a willing #Companion within #Room and attack a #Foe within #Field from the air. Add 1 Boost die, deal +2 ᴅᴍɢ, and land within #Touch of it."
     },
     {
      "name": "Redirect",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Success on **Face the Odds** against an attack from beyond #Touch, take 1 Condition (Exhausted or Angry) to redirect it at a #Foe within #Step of you."
+     "text": "When you *Face the Odds* against an attack from beyond #Touch and roll a Success, take **1 Condition** (Exhausted or Angry) to send it at a #Foe within #Step of you."
     },
     {
      "name": "Know Thy Enemy",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "When you observe a creature, you can Unearth Secrets. **✷On a Success**, spend 2 Advantage and ask the Oracle one set of information about it:\n✦ Its HP left and Conditions.\n✦ Its armor.\n✦ Its attacks and Tricks.\n✦ Its Drives and Resources.\n**✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nAlso on a success, take 1 Condition (Exhausted or Torn) to cancel 1 Threat on that roll."
+     "text": "When you watch a creature, you can *Unearth Secrets* about it.\n✷ **Success:** spend **2 Advantage** to learn 1 of the things below. You can also take **1 Condition** (Exhausted or Torn) to cancel 1 Threat on that roll.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Health:* its HP and Escalations\n✦ *Defenses:* its armor\n✦ *Dangers:* its attacks and Tricks\n✦ *Nature:* its Drives and Resources"
     },
     {
      "name": "Signature Move",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Name and describe your signature combat move. ***Once per Scene***, when you perform it as part of a Move, roll with 1 Boost die. On a Success, clear 1 Condition."
+     "text": "Name your signature move and say what it looks like. Once per Scene, use it as part of a Move to add 1 Boost die. On a Success, clear 1 Condition."
     },
     {
      "name": "Field Recovery",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, outside of Camp, you can use a Camp Move. Spend 2 Advantage to let a #Companion do the same."
+     "text": "Once per Scene, use a Camp Move without camping. Spend **2 Advantage** to let a #Companion do the same."
     },
     {
      "name": "Rapid Riposte",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "When you roll a Success on **Face the Odds** against an attack from within #Touch, you can take 1 Condition (Exhausted or Angry) to strike back with the ᴅᴍɢ of one of your active weapons."
+     "text": "When you *Face the Odds* against an attack from within #Touch and roll a Success, take **1 Condition** (Exhausted or Angry) to deal your weapon's ᴅᴍɢ back."
     },
     {
      "name": "Bone-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Bone, gain:\n✦ Add 1 Boost die when you roll Agility.\n✦ ***Once per Scene***, spend 3 Advantage from a Move you just rolled to stop an attack that hit you."
+     "text": "While 4 or more of your Domain cards are from Bone:\n✦ Add 1 Boost die when you roll Agility\n✦ Once per Scene, spend **3 Advantage** from a Move you just rolled to stop an attack that hit you"
     },
     {
      "name": "Cruel Precision",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "When you hit with a weapon **attack**, deal +1 ᴅᴍɢ. ***Once per Scene***, add your Agility (min 1) instead."
+     "text": "Your weapon hits deal +1 ᴅᴍɢ. Once per Scene, add your Agility instead."
     },
     {
      "name": "Breaking Blow",
      "lv": 14,
      "type": "Ability",
      "recall": "3",
-     "text": "When you hit with an attack, you can take 1 Condition (Exhausted or Angry) to make the next hit on that same #Foe deal 2 extra ᴅᴍɢ of the same type."
+     "text": "When you hit with an attack, take **1 Condition** (Exhausted or Angry) to make the next hit on that #Foe deal +2 ᴅᴍɢ."
     },
     {
      "name": "Wrangle",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Face the Odds using Agility against all #Foes within #Room. **✷On a Success**, spend 2 Advantage to move each #Foe you succeeded against, and any willing #Companions within #Room, to another point within #Room. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Exhausted)."
+     "text": "*Face the Odds* with Agility against every #Foe within #Room.\n✷ **Success:** spend **2 Advantage** to move each #Foe you beat, and any willing #Companions within #Room, anywhere within #Room.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted)."
     },
     {
      "name": "On the Brink",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "While you have a quarter of your max HP or less (rounded down) left, the first hit each Scene that would deal 8 or less ᴅᴍɢ to you deals none."
+     "text": "While you have a quarter of your max HP or less, the first hit each Scene that would deal 3 ᴅᴍɢ or less to you deals none."
     },
     {
      "name": "Splintering Strike",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "Spend 2 Advantage and make an attack against all #Foes within your weapon's range. Once per Camp, on a Success against any of them, split your weapon's ᴅᴍɢ, +2, however you like among the #Foes you hit. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Once per Camp, spend **2 Advantage** and attack every #Foe your weapon can reach.\n✷ **Success:** split your weapon's ᴅᴍɢ +2 between the #Foes you hit.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Deathrun",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 4 Advantage to run a straight path through the battlefield to a point within #Field, making an **attack** against every #Foe within your weapon's range along the path. Choose the order you hit them. The first takes your weapon's ᴅᴍɢ +2, the next 1 less, and so on, until the ᴅᴍɢ or the #Foes run out. You can't target the same #Foe twice per attack."
+     "text": "Spend **4 Advantage** to run in a straight line within #Field and attack every #Foe your weapon can reach on the way, once each, in any order.\n\nThe first takes your weapon's ᴅᴍɢ +2, the next 1 less, and so on until it reaches 0."
     },
     {
      "name": "Swift Step",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "When you succeed on **Face the Odds** against an attack, clear 1 Condition. If you can't, add 1 Boost die to your next Move."
+     "text": "When you *Face the Odds* against an attack and roll a Success, clear 1 Condition. If you have none, add 1 Boost die to your next Move."
     }
    ],
    "color": "#683A2C"
@@ -47202,147 +47202,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you Make Camp, set this card's counter to your Key Stat. When you hit a #Foe within #Touch, lower it by any amount to add that many 1s to your ᴅᴍɢ."
+     "text": "When you *Make Camp*, set this card's counter to your Key Stat. When you hit a #Foe within #Touch, lower it by any amount to deal that much more ᴅᴍɢ."
     },
     {
      "name": "Meditative Disposition",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you **Enjoy Downtime**, you gain a new option: Meditate. Add 1 Boost die to your next Move, and also clear 1 Condition or restore 1 HP."
+     "text": "When you *Enjoy Downtime*, you can Meditate. Add 1 Boost die to your next Move, and clear 1 Condition or regain 1 HP."
     },
     {
      "name": "Wall Running, Water Skipping",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "You can Move up to #Field without a roll as long as there is a traversable path. You can also take 1 Condition (Exhausted or Angry) to succeed at any climbing challenge without a roll."
+     "text": "✦ You can move up to #Field without a roll, as long as there's a way through\n✦ Take **1 Condition** (Exhausted or Angry) to climb anything without a roll"
     },
     {
      "name": "Cloud Hands",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "When you hit a #Foe, spend 2 Advantage to move it anywhere within #Step of its position and make it **[[Vulnerable]]** until it clears this on its turn."
+     "text": "When you hit a #Foe, spend **2 Advantage** to move it anywhere within #Step and make it [[Vulnerable]] until its next turn ends."
     },
     {
      "name": "Stonebreaking Blow",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Spend 2 Advantage to focus your inner force into an attack against an object or a **[[Vulnerable]]** #Foe. The ᴅᴍɢ is physical and ignores #Block. It deals +1 ᴅᴍɢ."
+     "text": "Spend **2 Advantage** to focus your inner force into an attack on an object or a [[Vulnerable]] #Foe. It deals +1 physical ᴅᴍɢ and ignores #Block."
     },
     {
      "name": "Monkey Clutches the Plum",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "When you hit a #Foe, spend 2 Advantage to immediately make one unarmed **attack** against the same #Foe."
+     "text": "When you hit a #Foe, spend **2 Advantage** to attack it again at once, unarmed."
     },
     {
      "name": "Rebalance Qi",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, spend up to 3 Advantage as an action to restore that much HP."
+     "text": "**Action.** Once per Scene, spend up to **3 Advantage** to regain that much HP."
     },
     {
      "name": "Cloud Step",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Spend 2 Advantage, roll a d6, and set this card's counter to the result. While it's above 0, you can fly. Each time you make a Move, lower it by 1. When it reaches 0, you touch down lightly."
+     "text": "Spend **2 Advantage**, roll 1d6 and set this card's counter to the result. You can fly while it's above 0. Lower it by 1 after each Move you make. At 0, you land lightly."
     },
     {
      "name": "Pinpoint Accuracy",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "When you hit a #Foe, take 1 Condition (Exhausted or Angry) to deal +1 ᴅᴍɢ. With a Triumph on the roll, deal +3 instead."
+     "text": "When you hit a #Foe, take **1 Condition** (Exhausted or Angry) to deal +1 ᴅᴍɢ, or +3 on a Triumph."
     },
     {
      "name": "Evasive Footwork",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "When you **Face the Odds** against an attack, take 1 Condition (Exhausted or Angry) to add 2 Boost dice to the roll."
+     "text": "When you *Face the Odds* against an attack, take **1 Condition** (Exhausted or Angry) to add 2 Boost dice."
     },
     {
      "name": "Yin-Yang Fist",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "When you hit a #Foe with a #Touch attack, **Cast a Spell**. **✷On a Success**, spend 2 Advantage so that you or a #Companion within #Room restores HP equal to the HP the #Foe lost. **✷On a Success with Threat**, half as much (min 1)."
+     "text": "When you hit a #Foe within #Touch, *Cast a Spell*.\n✷ **Success:** spend **2 Advantage**. You or a #Companion within #Room regains as much HP as the #Foe lost.\n✷ **Success with Threat:** the same, but half as much (min 1)."
     },
     {
      "name": "Hidden Darts",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When you make a #Touch attack with a Primary or Secondary weapon, take 1 Condition (Exhausted or Angry) to extend its range to #Room."
+     "text": "When you attack with a #Touch weapon, take **1 Condition** (Exhausted or Angry) to reach out to #Room."
     },
     {
      "name": "Redirect Force",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "When you Face the Odds against a #Foe's attack, you can spend 2 Advantage. On a Success, deal 2 ᴅᴍɢ back to the attacker. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry)."
+     "text": "When you *Face the Odds* against a #Foe's attack, spend **2 Advantage** to turn its force around.\n✷ **Success:** deal 2 ᴅᴍɢ back to it.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Breath-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Breath, gain:\n✦ You can hold 1 more Condition before you *Reach Your Limit*.\n✦ #Block (1 Physical/Magical)."
+     "text": "While 4 or more of your Domain cards are from Breath:\n✦ When you *Make Camp*, clear 1 more Condition\n✦ You have #Block (1 Physical/Magical)"
     },
     {
      "name": "Golden Bell Exercise",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Torn) to gain 1 extra Use of armor and #Block (1 Physical). This lasts until you mark your last Use of armor or until you next **Make Camp**."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) to gain 1 more Use of armor and #Block (1 Physical). It lasts until you mark your last Use of armor or next *Make Camp*."
     },
     {
      "name": "Diamond Soul",
      "lv": 14,
      "type": "Ability",
      "recall": "0",
-     "text": "While this card is in your loadout, gain #Block (1 Physical). Your body stiffens, so you roll **Sneak Past** with 1 Setback die."
+     "text": "Your body hardens like stone. While this card is in your loadout:\n✦ You have #Block (1 Physical)\n✦ Add 1 Setback die when you *Sneak Past* someone"
     },
     {
      "name": "Not Even Worms Should Perish",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "When a #Foe hits a #Companion within #Room, take 1 Condition (Exhausted or Angry) to change places with them. You become the target of the attack, and the attack deals 1 less ᴅᴍɢ to you."
+     "text": "**Reaction.** When a #Foe hits a #Companion within #Room, take **1 Condition** (Exhausted or Angry) to change places with them. The attack hits you instead and deals 1 less ᴅᴍɢ."
     },
     {
      "name": "Death Touch",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "***Once per Camp***, when you hit a #Foe with an unarmed **attack**, you can have it lose HP equal to twice your Key Stat (min 1) instead of dealing ᴅᴍɢ."
+     "text": "Once per Camp, when you hit a #Foe unarmed, make it lose HP equal to twice your Key Stat instead of taking ᴅᴍɢ."
     },
     {
      "name": "Dragon Subduing Palms",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "When a #Foe deals ᴅᴍɢ to you, **Unleash a Spell**. **✷On a Success**, it takes that ᴅᴍɢ instead of you, then roll a d6. On a 5 or 6, this card goes to your vault. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "**Reaction.** When a #Foe deals ᴅᴍɢ to you, *Unleash a Spell* at it.\n✷ **Success:** it takes that ᴅᴍɢ instead of you. Then roll 1d6. On a 5 or 6, this card goes to your vault.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Celestial Cultivation",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "When you Enjoy Downtime, gain +1 Downtime."
+     "text": "When you *Enjoy Downtime*, you have 1 more Downtime."
     },
     {
      "name": "Nine Yin Bone Claws",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Your unarmed strikes gain #Refined (3)."
+     "text": "Your unarmed strikes have #Refined (3)."
     }
    ],
    "color": "#117A8B"
@@ -47356,133 +47356,133 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Mark **1 Strain** to reduce incoming physical ᴅᴍɢ by your [[Fortitude]] until your next Move."
+     "text": "Mark **1 Strain** to take less physical ᴅᴍɢ, by your [[Fortitude]], until your next Move."
     },
     {
      "name": "Counter Carapace",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When a #Foe hits you with a melee attack, spend 3 Advantage to deal ᴅᴍɢ back to it equal to double your [[Fortitude]], without making an **attack**."
+     "text": "**Reaction.** When a #Foe hits you in melee, spend **3 Advantage** to deal ᴅᴍɢ back to it equal to double your [[Fortitude]]."
     },
     {
      "name": "Unbreakable Stance",
      "lv": 2,
      "type": "Ability",
      "recall": "3",
-     "text": "Mark **1 Strain** to brace against a single incoming attack, reducing its ᴅᴍɢ by double your [[Fortitude]]. You must use this before ᴅᴍɢ is rolled."
+     "text": "**Reaction.** When an attack is about to hit you, mark **1 Strain** to take less ᴅᴍɢ from it, by double your [[Fortitude]]."
     },
     {
      "name": "Ward the Line",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "Mark **1 Strain** to extend your Fortitude's protection to a #Companion within #Room, reducing the physical ᴅᴍɢ they take by half your [[Fortitude]] (rounded up, min 1) until your next Move."
+     "text": "Mark **1 Strain** to shield a #Companion within #Room. They take less physical ᴅᴍɢ, by half your [[Fortitude]] (rounded up), until your next Move."
     },
     {
      "name": "Thorned Hide",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 3 Advantage to coat your [[Fortitude]] in jagged, blade-like protrusions until your next Move. Any #Foe that hits you with a melee attack during this time takes ᴅᴍɢ equal to your [[Fortitude]], and any #Foe that tries to grapple or restrain you fails automatically."
+     "text": "Spend **3 Advantage** to cover yourself in spikes until your next Move. Any #Foe that hits you in melee takes ᴅᴍɢ equal to your [[Fortitude]], and any that tries to grab or restrain you fails."
     },
     {
      "name": "Shared Shield",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Extend your Fortitude's protection to every #Companion within #Room, reducing the physical ᴅᴍɢ each takes by half your [[Fortitude]] (rounded up, min 1) until your next Move. Mark **1 Strain** per person."
+     "text": "Mark **1 Strain** for each #Companion within #Room you want to shield. They take less physical ᴅᴍɢ, by half your [[Fortitude]] (rounded up), until your next Move."
     },
     {
      "name": "Stone Reprisal",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Foe hits you with a melee attack, spend 2 Advantage to deal 2 physical ᴅᴍɢ back to it automatically."
+     "text": "**Reaction.** When a #Foe hits you in melee, spend **2 Advantage** to deal 2 physical ᴅᴍɢ back to it."
     },
     {
      "name": "Ground Slam",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Angry) to slam the ground, pushing every #Foe within #Room back to #Field and knocking them prone."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) to slam the ground. Every #Foe within #Room is pushed back to #Field and knocked Prone."
     },
     {
      "name": "Living Fortress",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage and brace yourself, gaining 3 temporary HP. They absorb ᴅᴍɢ before your real HP is affected, and fade at the end of the Scene if unused."
+     "text": "Spend **2 Advantage** to brace yourself and gain 3 Temp HP. They're lost before your own HP, and fade when the Scene ends."
     },
     {
      "name": "Defiant Stand",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you would drop to 0 HP, you can remain standing at 1 HP and immediately gain the effect of Living Fortress for free. This card only works if Living Fortress is also in your loadout."
+     "text": "When you would drop to 0 HP, stay at 1 HP and gain Living Fortress's Temp HP for free. This only works while Living Fortress is in your loadout too."
     },
     {
      "name": "Sealed Hide",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Mark **1 Strain** to harden your [[Fortitude]] against magical energy until your next Move. Reduce magical ᴅᴍɢ you take (spells and other magical attacks) by your [[Fortitude]]. It doesn't apply to physical ᴅᴍɢ."
+     "text": "Mark **1 Strain** to take less magical ᴅᴍɢ, by your [[Fortitude]], until your next Move."
     },
     {
      "name": "Haul to Safety",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) and choose up to two #Companions within #Room. Move yourself and them to any point within #Field. #Foe attacks against the moved #Companions deal 1 less ᴅᴍɢ until your next Move."
+     "text": "Take **1 Condition** (Exhausted or Angry) to move yourself and up to 2 #Companions within #Room anywhere within #Field. #Foes' attacks on them deal 1 less ᴅᴍɢ until your next Move."
     },
     {
      "name": "Reflective Hide",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "When a magical attack hits you, spend 2 Advantage and **Cast a Spell**. **✷On a Success**, take half the ᴅᴍɢ and deal the other half back to the attacker. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "**Reaction.** When a magical attack hits you, spend **2 Advantage** and *Cast a Spell*.\n✷ **Success:** take half the ᴅᴍɢ, and deal the other half back to the attacker.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Obsidian Hide",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry). Until your next Move, you are **Resilient** to physical ᴅᴍɢ and can't be knocked prone or moved against your will."
+     "text": "Take **1 Condition** (Exhausted or Angry). Until your next Move, you're Resilient to physical ᴅᴍɢ and can't be moved or knocked Prone."
     },
     {
      "name": "War Cry",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage. You and every #Player within #Room clear 1 Condition and add 1 Boost die on Battle Moves until your next Move."
+     "text": "Spend **2 Advantage**. You and every #Player within #Room clear 1 Condition and add 1 Boost die to Battle Moves until your next Move."
     },
     {
      "name": "Living Wall",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage. Until your next Move, each time a #Companion within #Room would take ᴅᴍɢ, you can take it instead, reduced by your [[Fortitude]]."
+     "text": "Spend **2 Advantage**. Until your next Move, when a #Companion within #Room would take ᴅᴍɢ, you can take it instead, lowered by your [[Fortitude]]."
     },
     {
      "name": "Plowing Charge",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) and move in a straight line up to #Field. Make an attack against each #Foe you pass. On each Success, that #Foe takes 3 physical ᴅᴍɢ and is knocked prone. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Angry) to charge in a straight line up to #Field, and attack each #Foe you pass.\n✷ **Success:** it takes 3 physical ᴅᴍɢ and is knocked Prone.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Seismic Slam",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage and make an attack against every #Foe within #Field. On each Success, that #Foe takes 4 physical ᴅᴍɢ, is knocked prone, and can't react until your next Move. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Spend **2 Advantage** and attack every #Foe within #Field.\n✷ **Success:** each takes 4 physical ᴅᴍɢ, is knocked Prone, and can't react until your next Move.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Unbroken Body",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage. Until the Scene ends, each time you would take 3 or more ᴅᴍɢ from one hit, you take none and take 1 Condition (Exhausted or Torn) instead. This ends when you have no Condition to mark."
+     "text": "Spend **2 Advantage**. Until the Scene ends, when you would take 3 or more ᴅᴍɢ from one hit, take **1 Condition** (Exhausted or Torn) instead. It ends when you can't take either."
     }
    ],
    "color": "#5F6B73"
@@ -47496,147 +47496,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "You have a curious device that shoots slime. Roll +AGI. **✷On a Success**, create a puddle-sized blob of slime and stick it to any surface within #Step. When you create it, choose whether it is slippery, sticky, or gross. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry).\n\nWhen used against a #Foe, roll against it instead. **✷On a Success**, it is **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it and takes 1 Condition (Exhausted or Afraid). **✷On a Success with Threat**, choose 1: not **[[Restrained]]**, or it ends after your next Move."
+     "text": "You have a device that shoots slime. Choose slippery, sticky or gross, and roll +AGI.\n✷ **Success:** stick a puddle-sized blob to a surface within #Step.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\nTo hit a #Foe instead, roll +AGI against it.\n✷ **Success:** it's [[Restrained]] until the Scene ends or the Oracle spends a Move, and marks 1 [[Escalation]].\n✷ **Success with Threat:** choose 1: not [[Restrained]], or it ends after your next Move."
     },
     {
      "name": "Special Ammo",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Before you make an attack with a weapon of #Room range or farther, you can take 1 Condition (Exhausted or Angry) to choose one benefit:\n✦ Homing Ammo: Add 1 Boost die to the roll.\n✦ Net Ammo: On a hit, the target is **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it.\n✦ Magic Ammo: On a hit, deal +1 ᴅᴍɢ and the target takes 1 Condition (Torn or Exhausted)."
+     "text": "Before you attack with a weapon of #Room range or farther, take **1 Condition** (Exhausted or Angry) to choose 1:\n✦ *Homing:* add 1 Boost die\n✦ *Net:* a hit leaves the target [[Restrained]] until the Scene ends or the Oracle spends a Move\n✦ *Magic:* a hit deals +1 ᴅᴍɢ and makes the target mark 1 [[Escalation]]"
     },
     {
      "name": "Stim Pack",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "You maintain a supply of distinctive medication that can keep a #Companion in the fight. ***Once per Camp***, you can administer it to yourself or a #Companion you can touch. They regain 1 HP, clear 1 Condition, and add 1 Boost die to your next Move."
+     "text": "Once per Camp, give medicine to yourself or a #Companion within #Touch. They regain 1 HP, clear 1 Condition and add 1 Boost die to their next Move."
     },
     {
      "name": "Bits 'n Bolts",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "You have a pack filled with assorted tools. ***Once per Camp***, you can rummage through your pack to find a tool or mundane item ideal for the situation. The next #Player who makes a Move with that item can reroll either die.\n\nWhen you **Enjoy Downtime**, you can spend 1 Downtime to restock this card."
+     "text": "Once per Camp, find a tool or everyday item in your pack that suits the moment. The next #Player who makes a Move with it can reroll 1 die.\n\nWhen you *Enjoy Downtime*, spend 1 Downtime to restock this card."
     },
     {
      "name": "Recon Drone",
      "lv": 2,
      "type": "Ability",
      "recall": "3",
-     "text": "You have a small flying drone that can navigate the world independently. It can move within #Field of you and relay what it sees and hears.\n\nIf you have it follow you closely in a fight, it can warn you or a #Companion of an incoming attack: when you or a #Companion within #Step of the drone is attacked, you can spend 2 Advantage to add 1 Boost die to their Move against that attack.\n\nIf the drone is attacked, it falls to the ground and you place this card in your vault."
+     "text": "You have a small flying drone. It moves within #Field of you and tells you what it sees and hears.\n\n**Reaction.** When you or a #Companion within #Step of it is attacked, spend **2 Advantage** to add 1 Boost die to their Move against the attack.\n\nIf it's attacked, it falls and you place this card in your vault."
     },
     {
      "name": "Mold Metal",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +AGI to temporarily superheat a metal object within #Touch that is no larger than you. **✷On a Success**:\n✦ If you target a metal object in the environment, you can mold it into a different shape.\n✦ If you target a metal object that is touching a #Foe, it takes 2 physical ᴅᴍɢ. Each time it ends a Move still touching the hot metal, it takes 1 physical ᴅᴍɢ.\n**✷On a Success with Threat**, half ᴅᴍɢ.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (burning)."
+     "text": "Roll +AGI to superheat a metal object within #Touch, no bigger than you.\n✷ **Success:** bend it into another shape, or burn a #Foe touching it. The #Foe takes 2 physical ᴅᴍɢ and [[Suffering]] (burning), and 1 physical ᴅᴍɢ more each time it ends a Move still touching it.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Wild Spark",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +AGI. **✷On a Success**, fire an arc of glowing electricity within #Step. This might break fragile objects, be used as a signal flare, or make machinery become energized or malfunction. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Torn).\n\nWhen used as an attack against a #Foe, ✷on a Success, it takes 2 magical ᴅᴍɢ and gains [[Suffering]] (shock), and you can spend 2 Advantage to add any number of additional Conductive #Foes within range. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or no [[Suffering]] (shock).\n\nCreatures are Conductive if they are airborne, wielding man-made items, or exposed to moisture or metal."
+     "text": "Roll +AGI to fire an arc of electricity within #Step. It can break fragile things, send a signal, or make a machine start or fail.\n✷ **Success:** it does what you want.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn).\n\nTo hit a #Foe instead, roll +AGI against it.\n✷ **Success:** deal 2 magical ᴅᴍɢ and [[Suffering]] (shock). Spend **2 Advantage** to also hit any number of Conductive #Foes in range.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or no [[Suffering]] (shock).\n\n**Conductive:** in the air, wet, or holding or touching metal or machines."
     },
     {
      "name": "Augmented Specs",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "You own a mechanically sophisticated set of goggles. Activate them to see in the dark with heat vision until the end of the Scene.\n\nWhile this effect is active, you can roll +CUN. **✷On a Success**, you see through a solid object, learn the properties of something unusual, or use the goggles as a telescope or microscope."
+     "text": "You have clever goggles. Turn them on to see heat in the dark until the Scene ends. While they're on, you can roll +CUN.\n✷ **Success:** see through a solid object, learn what something strange does, or zoom in near or far.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Finally, a Jetpack",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "You have a personal flying device anyone can wear. It can be outfitted to a character when you **Make Camp** (no Downtime needed).\n\nAfter its wearer makes a Move, the Oracle can spend 2 Threat to have it run out of fuel. Its wearer descends safely to the ground, and you place this card in your vault."
+     "text": "You have a jetpack anyone can wear. Choose who when you *Make Camp*.\n\nAfter its wearer makes a Move, the Oracle can spend 2 Threat to run it out of fuel. They land safely, and you place this card in your vault."
     },
     {
      "name": "Demolitions Expert",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +BRA against a #Foe within #Room. Once per Camp, ✷on a Success, you lob a grenade. Every creature within #Step of the target takes 4 physical ᴅᴍɢ. The explosion is very loud and destroys most solid objects in the blast radius. **✷On a Success with Threat**, half ᴅᴍɢ.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (burning)."
+     "text": "Once per Camp, roll +BRA to throw a grenade at a #Foe within #Room. It's very loud, and it destroys most solid things near it.\n✷ **Success:** every creature within #Step of the target takes 4 physical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Esoteric Invention",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, place it in your vault permanently, then take a Domain card of level 3 or lower from any Domain. You can use that card, using Intellect if it requires **Cast a Spell** (even if you don't normally **Cast a Spell**). Describe the esoteric invention that makes all this possible."
+     "text": "When you take this card, place it in your vault for good, then take a Domain card of level 3 or lower from any Domain. Say what strange invention makes that possible.\n\nYou can use that card, and you roll Intellect if it casts a Spell, even if you don't normally cast."
     },
     {
      "name": "Flying Machine",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Camp, while you're in a sufficiently open area, spend 3 Advantage to call in a flying machine that can carry you and up to 4 #Companions. It lasts until you next Make Camp or until it loses 4 HP.\n\nTrack its HP on this card's counter (starting at 4). It's restored when you Make Camp. The flying machine uses your Face the Odds bonuses and armor #Block, but not your Uses of armor or other features that reduce ᴅᴍɢ."
+     "text": "Once per Camp, in an open area, spend **3 Advantage** to call a flying machine that carries you and up to 4 #Companions. It lasts until you next *Make Camp* or it runs out of HP.\n\nSet this card's counter to 4. This is its HP. It uses your armor's #Block and your bonuses when you *Face the Odds*, but not your Uses of armor."
     },
     {
      "name": "Repair Service",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Each time you **Make Camp**, roll a d6. Choose one of these and lower the die by 1, repeating until it reaches 0:\n✦ Clear 1 Use of armor on yourself or a #Companion.\n✦ Repair a mundane item belonging to yourself or a #Companion.\n\nThis doesn't cost any Downtime."
+     "text": "When you *Make Camp*, roll 1d6 and split that many between you and your #Companions. It costs no Downtime:\n✦ Someone's armor has 1 more Use until you next *Make Camp* (once per person)\n✦ Someone's everyday item is repaired"
     },
     {
      "name": "Carbon-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Carbon, gain:\n✦ Add 1 Boost die when you roll Intellect.\n✦ ***Once per Camp***, you can swap a card in from your vault without paying its Recall."
+     "text": "While 4 or more of your Domain cards are from Carbon:\n✦ Add 1 Boost die when you roll Intellect\n✦ Once per Camp, swap a card in from your vault without paying its Recall"
     },
     {
      "name": "Try, Try Again",
      "lv": 12,
      "type": "Ability",
      "recall": "0",
-     "text": "***Once per Scene***, reroll a failed Move and keep the new result. A Despair can't be rerolled."
+     "text": "Once per Scene, reroll a Failure and keep the new result. A Despair can't be rerolled."
     },
     {
      "name": "Live Wire",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +AGI against a #Foe within #Room. **✷On a Success**, spend 2 Advantage to deal it 5 magical ᴅᴍɢ (it gains [[Suffering]] (shock)), and temporarily leave a line of electrified conduit on the ground between your position and the target's current position. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, no [[Suffering]] (shock), or it ends after your next Move.\n\nAny #Foe that willingly moves through the conduit takes 3 magical ᴅᴍɢ, gains [[Suffering]] (shock), and immediately ends its movement. The Oracle can spend 2 Threat to let it take half ᴅᴍɢ and keep moving instead."
+     "text": "Roll +AGI against a #Foe within #Room.\n✷ **Success:** spend **2 Advantage** to deal 5 magical ᴅᴍɢ and [[Suffering]] (shock), and leave a live wire on the ground between you.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, no [[Suffering]] (shock), or the wire is gone after your next Move.\n\nAny #Foe that crosses the wire takes 3 magical ᴅᴍɢ and [[Suffering]] (shock), and stops moving. The Oracle can spend 2 Threat to halve the ᴅᴍɢ and let it keep going."
     },
     {
      "name": "Physical Augment",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "You have a device that can augment a person's physical capabilities. It can be outfitted to you or a #Companion when you **Make Camp** (no Downtime needed). Whoever has it equipped gains 2 Uses of armor. They can also take 1 Condition (Exhausted or Afraid) to sprint within #Field without a **Face the Odds**+AGI roll."
+     "text": "You have a device that makes a body stronger. When you *Make Camp*, fit it to yourself or a #Companion:\n✦ They have 2 more Uses of armor\n✦ They can take **1 Condition** (Exhausted or Afraid) to sprint within #Field without a roll"
     },
     {
      "name": "Force Shield",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Roll +AGI. ***Once per Camp***, ✷on a Success, summon a stationary bubble of protective energy around you, covering everything within #Step. Set this card's counter to 6. While in the bubble, you and your #Companions:\n✦ Are **Resilient** to magical ᴅᴍɢ.\n✦ Can lower the counter by 1 instead of marking 1 Use of armor against incoming ᴅᴍɢ.\n\nThe bubble lasts until the counter reaches 0."
+     "text": "Once per Camp, roll +AGI to raise a bubble of energy that covers everything within #Step.\n✷ **Success:** set this card's counter to 6. It stays where it is until the counter reaches 0.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nInside it, you and your #Companions are Resilient to magical ᴅᴍɢ, and can lower the counter by 1 instead of marking a Use of armor."
     },
     {
      "name": "Teleportation Gun",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "When you fire this gun, you can temporarily open a portal to wherever you last fired it. When one or more #Companions pass through the portal, spend 2 Advantage.\n\nWhen you use it on a #Foe within #Field, roll +AGI against it. ***Once per Camp***, ✷on a Success, you teleport it somewhere far, far away from this realm. The Oracle must spend Threat equal to half your Intellect (rounded up, min 1) to make it return."
+     "text": "Fire this gun to open a portal to wherever you last fired it. Spend **2 Advantage** when any #Companions go through.\n\nOnce per Camp, roll +AGI to fire it at a #Foe within #Field.\n✷ **Success:** it's sent far, far away. To bring it back, the Oracle must spend Threat equal to half your Intellect, rounded up.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Air Raid",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "You can unleash an entire battlefield's worth of devastation from an unseen source. Once per Camp, spend 2 Advantage and roll +AGI. **✷On a Success**, every #Foe within #Horizon takes 6 physical ᴅᴍɢ. Choose a number of targets equal to your Agility: roll a 3 and add it to the ᴅᴍɢ against those targets. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only.\n\nIf you succeed against no targets, this ability isn't used up.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (burning)."
+     "text": "Once per Camp, spend **2 Advantage** and roll +AGI against every #Foe within #Horizon.\n✷ **Success:** each takes 6 physical ᴅᴍɢ and [[Suffering]] (burning). Choose #Foes equal to your Agility, and they take 3 more.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only.\n\nIf you hit nobody, you can use this again."
     },
     {
      "name": "Masterwork",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "You have completed your engineering Masterwork: describe what it is and how it works. Choose two other Domain cards of level 7 or lower from any one Domain and write their names here. You have access to those cards while this card is in your loadout. If any of them require **Cast a Spell**, use your Intellect as your Key Stat for them. You can't choose any cards that can be permanently placed in the vault."
+     "text": "You've finished your Masterwork. Say what it is and how it works.\n\nChoose two other Domain cards of level 7 or lower from 1 Domain and write their names here. You have them while this card is in your loadout, and you roll Intellect if they cast a Spell. You can't choose cards that go to your vault for good."
     }
    ],
    "color": "#424242"
@@ -47650,133 +47650,133 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, if you roll a Failure on a Move, you can take 1 Condition (Exhausted or Angry) to treat it as a Success with Threat instead, at no additional cost."
+     "text": "Once per Scene, when you roll a Failure, take **1 Condition** (Exhausted or Angry) to make it a Success with Threat, at no other cost."
     },
     {
      "name": "Double Take",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, immediately after making any roll, you can reroll it. You must use the new result, even if it's worse."
+     "text": "Once per Scene, reroll a roll you just made. Keep the new result, even if it's worse."
     },
     {
      "name": "Long Shot",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, you can ignore 1 Setback die on a Move, rolling as though it weren't there."
+     "text": "Once per Scene, ignore 1 Setback die on a Move."
     },
     {
      "name": "Discourage",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, take 1 Condition (Angry or Exhausted) and give words of discouragement to a #Being within #Step. A #Player's next roll adds 1 Setback die, and a #Foe's next attack deals 1 less ᴅᴍɢ."
+     "text": "Once per Scene, take **1 Condition** (Angry or Exhausted) to discourage a #Being within #Step. A #Player adds 1 Setback die to their next roll, and a #Foe's next attack deals 1 less ᴅᴍɢ."
     },
     {
      "name": "Hot Streak",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when you roll a Triumph, you can spend 2 Advantage to give another #Player within #Step 1 Boost die on their next Move."
+     "text": "Once per Scene, when you roll a Triumph, spend **2 Advantage** to add 1 Boost die to the next Move of another #Player within #Step."
     },
     {
      "name": "Double or Nothing",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, before an attack, you can take 1 Condition (Exhausted or Angry) to go all in: a hit deals double ᴅᴍɢ, but if the roll shows any Threat, the attack deals no ᴅᴍɢ at all."
+     "text": "Once per Scene, before you attack, take **1 Condition** (Exhausted or Angry) to go all in. A hit deals double ᴅᴍɢ, but if the roll shows any Threat, it deals none."
     },
     {
      "name": "Loaded Dice",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when you or another #Player within #Step rolls a Move, reroll 1 die that shows no symbol."
+     "text": "Once per Scene, when you or another #Player within #Step makes a Move, reroll 1 die that shows nothing."
     },
     {
      "name": "All In",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, before making a roll, you can spend 3 or more Advantage to gain a bonus equal to the Advantage spent plus your Key Stat (min 1)."
+     "text": "Once per Scene, spend **3 Advantage** to add 3 Boost dice to your next roll."
     },
     {
      "name": "When It Counts",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "While you have 2 or fewer HP left, you add 1 Boost die to Battle Moves."
+     "text": "While you have 2 HP or less, add 1 Boost die to Battle Moves."
     },
     {
      "name": "A Twist of Fate",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, when a #Foe within #Field makes a Move, spend 2 Advantage to force the Oracle to choose a different Move for it. If the new Move is an attack, it deals 1 less ᴅᴍɢ."
+     "text": "**Reaction.** Once per Scene, when a #Foe within #Field makes a Move, spend **2 Advantage** to make the Oracle choose another. If the new one is an attack, it deals 1 less ᴅᴍɢ."
     },
     {
      "name": "Bluff",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "When you make a roll, take 1 Condition (Ashamed or Torn) to conceal the result from the Oracle.\n\nAfter rolling, you may lie about the result and risk losing it all, or tell the truth to possibly gain a bonus.\n\nIf you lie and the Oracle doesn't call it, clear 1 Condition and use the value you lied about.\n\nIf you lie and the Oracle calls your bluff, take 1 Condition (Ashamed or Torn) and fail the roll.\n\nIf you tell the truth and they call it, treat the roll as a Success.\n\nIf you tell the truth and the Oracle doesn't call it, nothing happens."
+     "text": "When you roll, take **1 Condition** (Ashamed or Torn) to hide the dice from the Oracle, and say what you got:\n✦ *You lie and they believe you:* clear 1 Condition and use the result you said\n✦ *You lie and they call it:* take **1 Condition** (Ashamed or Torn), and the roll fails\n✦ *You tell the truth and they call it:* it's a Success\n✦ *You tell the truth and they believe you:* nothing changes"
     },
     {
      "name": "Cruel Twist",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, when a #Foe is about to make a Move against you or a #Companion within #Step, you can take 1 Condition (Exhausted or Torn) to make it fail, unless the Oracle spends 2 more Threat from a #Player's roll this Scene to let it happen."
+     "text": "**Reaction.** Once per Scene, when a #Foe is about to make a Move against you or a #Companion within #Step, take **1 Condition** (Exhausted or Torn) to make it fail. The Oracle can spend 2 more Threat to let it happen anyway."
     },
     {
      "name": "Gambler-Touched",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Chance, gain:\n✦ Add 1 Boost die when you roll Presence.\n✦ ***Once per Scene***, you can spend 3 Advantage to make any #Player reroll a Move they just made."
+     "text": "While 4 or more of your Domain cards are from Chance:\n✦ Add 1 Boost die when you roll Presence\n✦ Once per Scene, spend **3 Advantage** to make any #Player reroll a Move they just made"
     },
     {
      "name": "Once More",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, immediately regain all spent uses of By the Skin of My Teeth, Long Shot, and Double Take."
+     "text": "Once per Camp, get back your uses of By the Skin of My Teeth, Long Shot and Double Take."
     },
     {
      "name": "Rigged Game",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, before a fight begins, you can declare one #Foe “marked by ill fate.” For the rest of the Scene, whenever the Oracle would spend Threat on a Move involving that #Foe, they must spend 2 additional Threat beyond the normal cost."
+     "text": "Once per Camp, before a fight starts, mark 1 #Foe for ill fate. For the rest of the Scene, Moves with it cost the Oracle 2 more Threat."
     },
     {
      "name": "Call the Shot",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, before you roll, you can declare a Success and take 1 Condition (Exhausted or Torn). If you roll it, add 2 Boost dice to your next Move. If not, the roll counts as a Failure."
+     "text": "Once per Scene, before you roll, take **1 Condition** (Exhausted or Torn) and call a Success. If you get it, add 2 Boost dice to your next Move. If you don't, the roll is a Failure."
     },
     {
      "name": "Snake Eyes",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, when your Move shows 2 or more Advantage and any Threat, treat it as a Triumph. It can't turn a Despair into anything else."
+     "text": "Once per Scene, when your roll shows 2 or more Advantage and any Threat, treat it as a Triumph. It can't change a Despair."
     },
     {
      "name": "House Edge",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, after any #Player's roll, spend 4 Advantage from your own roll to change one of its dice to a face of your choice. It can't remove a Despair."
+     "text": "Once per Scene, after any #Player rolls, spend **4 Advantage** from your own roll to turn 1 of their dice to any face. It can't remove a Despair."
     },
     {
      "name": "All or Nothing",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, declare your next roll all or nothing. On a Success, every #Player within #Field adds 2 Boost dice to their next Move and clears 1 Condition. On a Failure, you take 1 Condition (Exhausted or Torn) and the Oracle makes a hard Move."
+     "text": "Once per Camp, say that your next roll is all or nothing.\n✷ **Success:** every #Player within #Field adds 2 Boost dice to their next Move and clears 1 Condition.\n✷ **Success with Threat:** the same, but only 1 of the two.\n✷ **Failure:** take **1 Condition** (Exhausted or Torn), and the Oracle makes a hard Move."
     }
    ],
    "color": "#AD1457"
@@ -47790,147 +47790,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Slumber: Unleash a Spell against a target within #Step. ✷On a Success, it is Asleep until it takes ᴅᴍɢ or the Oracle spends 2 Threat to clear this. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn).\n\nArcane Barrage: Once per Scene, spend any amount of Advantage and shoot magical projectiles at a target within #Room. Deal 1 magical ᴅᴍɢ per Advantage spent.\n\nTelepathy: Spend 2 Advantage to open a line of mental communication with one target you can see, until you Make Camp or cast it again."
+     "text": "**Slumber:** *Unleash a Spell* at a target within #Step.\n✷ **Success:** it falls asleep until it takes ᴅᴍɢ or the Oracle spends 2 Threat.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n**Arcane Barrage:** once per Scene, spend any amount of Advantage to deal that much magical ᴅᴍɢ to a target within #Room.\n\n**Telepathy:** spend **2 Advantage** to talk mind to mind with 1 target you can see, until you *Make Camp* or cast this again."
     },
     {
      "name": "Book of Force",
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Power Push: Unleash a Spell against a target within #Touch. ✷On a Success, it is knocked back to #Field and takes 2 magical ᴅᴍɢ. ✷On a Success with Threat, half ᴅᴍɢ.\n\nTova's Armor: Spend 2 Advantage to give a creature you touch #Block (1 Physical) until you next Make Camp or cast it again.\n\nIce Spike: Unleash a Spell to summon a large ice spike within #Field. If you use it as a weapon, ✷On a Success, deal 1 physical ᴅᴍɢ. ✷On a Success with Threat, half ᴅᴍɢ."
+     "text": "**Power Push:** *Unleash a Spell* at a target within #Touch.\n✷ **Success:** deal 2 magical ᴅᴍɢ and knock it back to #Field.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Tova's Armor:** spend **2 Advantage** to give a creature within #Touch #Block (1 Physical), until you *Make Camp* or cast this again.\n\n**Ice Spike:** *Unleash a Spell* to raise a large spike of ice within #Field.\n✷ **Success:** as a weapon, it deals 1 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Book of Sparks",
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Wild Flame: Unleash a Spell against up to three #Foes within #Touch. ✷On a Success, each takes 1 magical ᴅᴍɢ gains [[Suffering]] (burning), and takes 1 Condition (Torn or Exhausted) as flames erupt from your hand. ✷On a Success with Threat, choose 1: half ᴅᴍɢ, or no [[Suffering]] (burning).\n\nMagic Hand: Conjure a magical hand the same size and strength as your own within #Field.\n\nMysterious Mist: Cast a Spell. ✷On a Success, a thick fog gathers in a stationary area within #Step, heavily obscuring it and everything in it. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "**Wild Flame:** *Unleash a Spell* at up to 3 #Foes within #Touch.\n✷ **Success:** each takes 1 magical ᴅᴍɢ and [[Suffering]] (burning), and marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but no [[Suffering]] (burning).\n\n**Magic Hand:** conjure a hand within #Field, as big and strong as your own.\n\n**Mysterious Mist:** *Cast a Spell* to call up thick fog.\n✷ **Success:** it fills an area within #Step and hides everything inside.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Book of Masks",
      "lv": 2,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Adjust Appearance: Magically shift your appearance and clothing to avoid recognition.\n\nParallecta: Spend 3 Advantage to cast this on yourself or a #Companion within #Room. The target's next attack can also hit one additional target within range that the roll would succeed against. You can hold this on one creature at a time.\n\nIllusion: Cast a Spell. ✷On a Success, create a visual illusion no larger than you within #Room, lasting as long as you look at it. It holds up until an observer is within #Touch. ✷On a Success with Threat, it works, but take 1 Condition (Ashamed or Torn)."
+     "text": "**Adjust Appearance:** change how you and your clothes look, so nobody recognizes you.\n\n**Parallecta:** spend **3 Advantage** and choose yourself or a #Companion within #Room. Their next attack also hits 1 more target in range, if the roll beats it too. You can hold this on 1 creature at a time.\n\n**Illusion:** *Cast a Spell* to make an image within #Room, no bigger than you.\n✷ **Success:** it lasts while you look at it, and fools anyone who isn't within #Touch.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn)."
     },
     {
      "name": "Book of Secrets",
      "lv": 2,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Runic Lock: Once per Scene, Cast a Spell on a closable object you touch (a lock, chest, or box). ✷On a Success, it can only be opened by creatures you choose. Someone with magic and an hour of study can break it. ✷On a Success with Threat, it works, but take 1 Condition (Ashamed or Torn).\n\nArcane Door: When no #Foes are within #Touch, Cast a Spell. ✷On a Success, spend 2 Advantage to open a portal from where you are to a point within #Field that you can see. It closes once a creature passes through. ✷On a Success with Threat, it works, but take 1 Condition (Ashamed or Torn).\n\nReveal: Cast a Spell. Anything magically hidden within #Room is revealed."
+     "text": "**Runic Lock:** once per Scene, touch something that closes, like a door or a chest, and *Cast a Spell*.\n✷ **Success:** only creatures you choose can open it. Anyone else needs magic and an hour of study.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn).\n\n**Arcane Door:** when no #Foe is within #Touch, *Cast a Spell*.\n✷ **Success:** spend **2 Advantage** to open a portal to a point you can see within #Field. It closes once a creature passes through.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn).\n\n**Reveal:** *Cast a Spell* to reveal everything hidden by magic within #Room."
     },
     {
      "name": "Book of Havoc",
      "lv": 4,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Mystic Tether: Unleash a Spell against a target within #Field. ✷On a Success, it is [[Restrained]] until the Scene ends or the Oracle spends a Move to end it and takes 1 Condition (Exhausted or Afraid). A flying target is grounded and [[Restrained]]. ✷On a Success with Threat, choose 1: not [[Restrained]], or it ends after your next Move.\n\nFireball: Unleash a Spell against a target within #Horizon. ✷On a Success, a sphere of fire explodes on impact. The target and every creature within #Step of it takes 2 magical ᴅᴍɢ and gains [[Suffering]] (burning). #Players can Face the Odds to take half and avoid the [[Suffering]] (burning). ✷On a Success with Threat, choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
+     "text": "**Mystic Tether:** *Unleash a Spell* at a target within #Field.\n✷ **Success:** it marks 1 [[Escalation]], and it's [[Restrained]] until the Scene ends or the Oracle spends a Move. A flying target falls to the ground.\n✷ **Success with Threat:** choose 1: it isn't [[Restrained]], or it ends after your next Move.\n\n**Fireball:** *Unleash a Spell* at a target within #Horizon.\n✷ **Success:** the target and every creature within #Step of it take 2 magical ᴅᴍɢ and [[Suffering]] (burning). A #Player can *Face the Odds* to take half and no [[Suffering]].\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
     },
     {
      "name": "Book of Runes",
      "lv": 4,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Levitation: Cast a Spell to lift a target you can see into the air and move it within #Room of where it was.\n\nRecant: Spend 2 Advantage. A #Being within #Touch forgets the last minute of your conversation.\n\nRune Circle: Take 1 Condition (Exhausted or Torn) to create a magic circle on the ground where you stand. Every #Foe within #Touch, or that enters #Touch, takes 2 magical ᴅᴍɢ and is knocked back to #Step."
+     "text": "**Levitation:** *Cast a Spell* to lift a target you can see and move it up to #Room.\n\n**Recant:** spend **2 Advantage**. A #Being within #Touch forgets the last minute of your conversation.\n\n**Rune Circle:** take **1 Condition** (Exhausted or Torn) to draw a magic circle where you stand. Every #Foe that is or comes within #Touch takes 2 magical ᴅᴍɢ and is knocked back to #Step."
     },
     {
      "name": "Book of Artifice",
      "lv": 6,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "3",
-     "text": "Repudiate: Once per Scene, interrupt a magical effect by Casting a Spell. **✷On a Success**, the effect stops and its consequences are avoided. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nCreate Construct: Spend 2 Advantage to make an animated construct (#Summoned) from #Objects around you. It obeys basic commands. **Cast a Spell** to command it in action. It shares your Stats and Face the Odds, and its attacks deal 2 physical ᴅᴍɢ. You can keep one construct at a time, and it falls apart when it takes ᴅᴍɢ."
+     "text": "**Repudiate:** once per Scene, *Cast a Spell* as a Reaction to interrupt a magical effect.\n✷ **Success:** it stops, and its consequences don't happen.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n**Create Construct:** spend **2 Advantage** to build a #Summoned construct from #Objects around you. It follows simple orders, and you *Cast a Spell* to command it in action. It uses your Stats, and its attacks deal 2 physical ᴅᴍɢ. You can keep 1 at a time, and it falls apart when it takes ᴅᴍɢ."
     },
     {
      "name": "Book of Barriers",
      "lv": 6,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Arcane Deflection: Once per Camp, spend 2 Advantage to negate the ᴅᴍɢ of an attack targeting you or a #Companion within #Step.\n\nTime Lock: Target an object within #Field. It stops in time and space where it is until you next Make Camp. If a creature tries to move it, Cast a Spell against it; on a Success the lock holds. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn).\n\nWall of Flame: Unleash a Spell. ✷On a Success, create a wall of magical flame between two points within #Field. Creatures in its path choose a side, and anything that later passes through takes 2 magical ᴅᴍɢ. ✷On a Success with Threat, choose 1: half ᴅᴍɢ, or it ends after your next Move."
+     "text": "**Arcane Deflection:** once per Camp, spend **2 Advantage** as a Reaction to cancel the ᴅᴍɢ of an attack on you or a #Companion within #Step.\n\n**Time Lock:** freeze an object within #Field in place until you next *Make Camp*. When a creature tries to move it, *Cast a Spell*.\n✷ **Success:** it doesn't move.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n**Wall of Flame:** *Unleash a Spell* to raise a wall of fire between two points within #Field.\n✷ **Success:** anyone in the way chooses a side, and whoever passes through it later takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or it ends after your next Move."
     },
     {
      "name": "Manifest Wall",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Once per Scene, **Cast a Spell**. **✷On a Success**, spend 2 Advantage to create a magical wall between two points within #Field, up to as high as #Room, at any angle. Creatures or objects in its path are shunted to a side of their choice. It stays up until the Scene ends or you cast it again. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "Once per Scene, *Cast a Spell* to raise a magical wall.\n✷ **Success:** spend **2 Advantage**. It runs between two points within #Field, at any angle and up to #Room high. Anyone in the way chooses a side. It lasts until the Scene ends or you cast it again.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Teleport",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Once per Camp, you can teleport yourself and any number of willing targets within #Room to a place you've been before. **Cast a Spell**. How well you know the place changes the roll:\n✦ Know it very well: add 2 Boost dice\n✦ Visited it often: add 1 Boost die\n✦ Visited it rarely: no change\n✦ Been there once: add 1 Setback die\n**✷On a Success**, you arrive where you intended. **✷On a Failure**, you arrive off course; the more Threat, the farther off.\n**✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Once per Camp, *Cast a Spell* to take yourself and any willing targets within #Room to a place you've been. How well do you know it?\n✦ **Very well:** add 2 Boost dice\n✦ **Visited often:** add 1 Boost die\n✦ **Visited rarely:** no change\n✦ **Been there once:** add 1 Setback die\n\n✷ **Success:** you arrive where you meant to.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n✷ **Failure:** you arrive off course. The more Threat, the farther off."
     },
     {
      "name": "Banish",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "**Unleash a Spell** against a target within #Room. **✷On a Success with Threat**, it takes 1 Condition (Torn or Exhausted) but isn't banished. **✷On a Success**, once per Scene, it is banished from this realm. A banished creature returns whenever any #Player rolls a Success with Threat."
+     "text": "*Unleash a Spell* at a target within #Room.\n✷ **Success:** once per Scene, it's banished from this realm. It comes back when any #Player rolls a Success with Threat.\n✷ **Success with Threat:** it marks 1 [[Escalation]] instead."
     },
     {
      "name": "Sigil of Retribution",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Mark a #Foe within #Room with a sigil. The Oracle makes a soft Move. When the marked #Foe deals ᴅᴍɢ to you or your #Companions, raise this card's counter by 1 (max 4). When you hit the marked #Foe, add +1 ᴅᴍɢ per point, then set the counter to 0. This ends when the #Foe is defeated or you cast it again."
+     "text": "Mark a #Foe within #Room with a sigil. The Oracle makes a soft Move.\n\nWhen it deals ᴅᴍɢ to you or your #Companions, raise this card's counter by 1 (max 4). When you hit it, deal +1 ᴅᴍɢ per point, then set the counter to 0. The sigil ends when the #Foe is defeated or you cast this again."
     },
     {
      "name": "Book of Gates",
      "lv": 12,
      "type": "❖ Grimoire · ᴍᴀɢ 4",
      "recall": "0",
-     "text": "Pass Through: Once per Scene, **Cast a Spell**. **✷On a Success**, you and everyone touching you can pass through a wall or door within #Room. The effect ends once everyone is on the other side. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nPlane Gate: Once per Camp, **Cast a Spell**. **✷On a Success**, open a gateway to a location in another dimension or plane you've been to before. It lasts until you next Make Camp. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "**Pass Through:** once per Scene, *Cast a Spell* on a wall or door within #Room.\n✷ **Success:** you and everyone touching you walk through it. It closes once you're all across.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Plane Gate:** once per Camp, *Cast a Spell* to open a gate to a place you've been in another plane.\n✷ **Success:** it lasts until you next *Make Camp*.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Codex-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Codex, gain:\n✦ Take 1 Condition (Exhausted or Angry) to add 1 Boost die on a Move.\n✦ Once per Scene, replace this card with any card from your vault without paying its Recall."
+     "text": "While 4 or more of your Domain cards are from Codex:\n✦ Take **1 Condition** (Exhausted or Angry) to add 1 Boost die to a Move\n✦ Once per Scene, swap this card for any card in your vault without paying its Recall"
     },
     {
      "name": "Book of Minds",
      "lv": 14,
      "type": "❖ Grimoire · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Memory Delve: Cast a Spell against a target within #Field. ✷On a Success, peer into its mind and ask the Oracle a question. The Oracle describes any memories it has that relate to the answer. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn).\n\nShared Clarity: Once per Camp, spend 2 Advantage to choose two willing creatures. When one of them would take 1 Condition (Exhausted or Torn), they choose which of the two marks it. This lasts until you next Make Camp."
+     "text": "**Memory Delve:** *Cast a Spell* on a target within #Field.\n✷ **Success:** look into its mind and ask the Oracle 1 question. They describe any memories it has about the answer.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n**Shared Clarity:** once per Camp, spend **2 Advantage** and choose 2 willing creatures. Until you next *Make Camp*, when one of them would take Exhausted or Torn, they choose which of them takes it."
     },
     {
      "name": "Safe Haven",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "3",
-     "text": "When you have a few minutes of calm to focus, spend 3 Advantage to summon your Safe Haven, a large interdimensional home where you and your #Companions can shelter. A magical door appears within #Room, and only creatures you choose can enter. Once inside, you can make the entrance invisible. Anyone inside can always exit. Once you leave, the door must be summoned again.\n\nWhen you **Make Camp** inside your Safe Haven, you can choose an additional Camp Move."
+     "text": "When you have a few calm minutes, spend **3 Advantage** to summon your Safe Haven, a large home between worlds. Its door appears within #Room, and only creatures you choose can enter. From inside, you can make the door invisible. Anyone can leave at any time, and once you do, you must summon it again.\n\nWhen you *Make Camp* inside, nothing can approach, so nobody has to *Keep Watch*."
     },
     {
      "name": "Book of Shapes",
      "lv": 16,
      "type": "❖ Grimoire · ᴍᴀɢ 5",
      "recall": "4",
-     "text": "Transform: Cast a Spell. ✷On a Success, transform into an inanimate object no larger than twice your normal size. You can stay in this shape until you take ᴅᴍɢ. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn).\n\nEternal Enervation: Once per Camp, Unleash a Spell against a target within #Room. ✷On a Success, it becomes permanently [[Vulnerable]] and can't clear this by any means. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "**Transform:** *Cast a Spell* to become an object, no bigger than twice your size.\n✷ **Success:** you can stay that way until you take ᴅᴍɢ.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n**Eternal Enervation:** once per Camp, *Unleash a Spell* at a target within #Room.\n✷ **Success:** it's [[Vulnerable]] forever, and nothing can clear it.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Disintegration Wave",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "4",
-     "text": "Once per Camp, **Unleash a Spell**. **✷On a Success**, the Oracle tells you which #Foes within #Field this spell can kill. Take 1 Condition (Exhausted or Angry) for each one you want to hit. They are killed and can't come back to life by any means. A #Mythic or #Boss #Foe (or anything Epic) can't be killed outright this way: it loses 3 HP instead. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn). **✷On a Failure**, the wave turns back on you: you're killed instead, and can't come back to life by any means."
+     "text": "Once per Camp, *Unleash a Spell* at the #Foes within #Field.\n✷ **Success:** the Oracle says which ones this can kill. Take **1 Condition** (Exhausted or Angry) for each one you want to hit. They die and can't come back. A #Mythic, #Boss or Epic #Foe loses 3 HP instead.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n✷ **Failure:** the wave turns back on you. You die and can't come back."
     },
     {
      "name": "Book of Time",
      "lv": 18,
      "type": "❖ Grimoire · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Timejammer: Cast a Spell. ✷On a Success, time slows to a halt for everyone within #Field except you. It resumes the next time you make a Move that targets another creature. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn).\n\nMagic Resilience: Spend 4 Advantage to become Resilient to magical ᴅᴍɢ until you next Make Camp."
+     "text": "**Timejammer:** *Cast a Spell* to stop time for everyone within #Field except you.\n✷ **Success:** it starts again when you make a Move that targets someone else.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n**Magic Resilience:** spend **4 Advantage** to be Resilient to magical ᴅᴍɢ until you next *Make Camp*."
     },
     {
      "name": "Transcendent Union",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "***Once per Camp***, spend 4 Advantage to cast this on two or more willing creatures. Until you next **Make Camp**, when a creature connected by this union would take 1 Condition (Exhausted or Torn) or lose HP, the connected creatures choose who takes it."
+     "text": "Once per Camp, spend **4 Advantage** to join 2 or more willing creatures. Until you next *Make Camp*, when one of them would take Exhausted or Torn, or lose HP, they choose together who takes it."
     }
    ],
    "color": "#7B4B00"
@@ -47944,154 +47944,154 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you take ᴅᴍɢ meant for a #Companion, your next hit deals +1 ᴅᴍɢ (max +3) for each HP you lost, and add 1 Boost die on your Battle Moves until the Scene ends. When you stop a #Companion from taking ᴅᴍɢ or restore their HP, clear 1 Condition."
+     "text": "✦ When you take ᴅᴍɢ meant for a #Companion, your next hit deals +1 ᴅᴍɢ for each HP you lost (up to +3), and you add 1 Boost die to Battle Moves until the Scene ends\n✦ When you stop a #Companion from taking ᴅᴍɢ, or they regain HP because of you, clear 1 Condition"
     },
     {
      "name": "Hearth & Home",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you Enjoy Downtime, spend 1 Downtime to share stories, tend to the camp, and lift morale. **Pull Strings**. **✷On a Success**, every #Member present clears 1 Condition, and every #Player present adds 1 Boost die to their next Move this Session. **✷On a Success with no Threat**, every #Player present also adds 1 Boost die to their next Move, and any #Nonplayers present become friendly or neutral toward the group."
+     "text": "When you *Enjoy Downtime*, spend 1 Downtime to share stories and lift spirits, and *Pull Strings*.\n✷ **Success:** every #Member there clears 1 Condition, and every #Player adds 2 Boost dice to their next Move this Session. Any #Nonplayers there become friendly, or at least neutral.\n✷ **Success with Threat:** every #Member there clears 1 Condition, and every #Player adds 1 Boost die to their next Move this Session."
     },
     {
      "name": "Hero's Reputation",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you perform a conspicuously heroic act in front of #Nonplayers, Pull Strings. **✷On a Success**, you add 1 Boost die to Moves against the witnesses for the rest of the Scene, and the Oracle describes how they react. You also add 1 Boost die to Moves to inspire or rally demoralized #Companions. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Exhausted)."
+     "text": "When #Nonplayers see you do something heroic, *Pull Strings*.\n✷ **Success:** for the rest of the Scene, add 1 Boost die to Moves against them and to Moves that rally your #Companions. The Oracle says how they react.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted)."
     },
     {
      "name": "Heroic Strike",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you hit a #Foe that has dealt ᴅᴍɢ to a #Companion this Scene, deal +1 ᴅᴍɢ. If your roll shows a Triumph, all #Companions within #Room clear 1 Condition."
+     "text": "When you hit a #Foe that dealt ᴅᴍɢ to a #Companion this Scene, deal +1 ᴅᴍɢ. On a Triumph, every #Companion within #Room clears 1 Condition."
     },
     {
      "name": "Crest's Reward",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "While a #Companion is within #Step of you, your hits deal +1 ᴅᴍɢ.\n\n***Once per Camp***, when you do something heroic that puts you at real risk to protect a #Companion, add 2 Boost dice to your next Move."
+     "text": "✦ While a #Companion is within #Step, your hits deal +1 ᴅᴍɢ\n✦ Once per Camp, when you risk yourself to protect a #Companion, add 2 Boost dice to your next Move"
     },
     {
      "name": "Sacrifice and Surge",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when you lose 2 or more HP from a single attack, immediately make a free attack against the attacker if it is within #Room. It deals your normal ᴅᴍɢ +1. If your roll shows a Triumph, every #Player within #Room adds 1 Boost die to their next Move."
+     "text": "**Reaction.** Once per Scene, when an attack costs you 2 HP or more, attack back at once if the attacker is within #Room. Deal +1 ᴅᴍɢ. On a Triumph, every #Player within #Room adds 1 Boost die to their next Move."
     },
     {
      "name": "Retaliating Blow",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Foe deals ᴅᴍɢ to a #Companion within #Room, you can immediately make a free **attack** against it if it is within your weapon's range. If it already dealt ᴅᴍɢ to a #Companion this Scene, it also takes 1 Condition (Exhausted or Afraid). Spend 2 Advantage to also knock it back to #Field."
+     "text": "**Reaction.** When a #Foe deals ᴅᴍɢ to a #Companion within #Room and your weapon can reach it, attack it at once.\n\nIf it already hurt a #Companion this Scene, it also marks 1 [[Escalation]]. Spend **2 Advantage** to knock it back to #Field."
     },
     {
      "name": "Unbreakable Will",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Cast a Spell** and choose a #Companion within #Room. **✷On a Success**, until the Scene ends or they lose their last HP, they gain #Block (1 Physical), and when they roll a Success with no Threat on a hit, they gain 1 extra Advantage. When this ends naturally, you and the protected #Companion clear 1 Condition."
+     "text": "*Cast a Spell* on a #Companion within #Room.\n✷ **Success:** they have #Block (1 Physical) until the Scene ends or they lose their last HP. When they hit without any Threat, they gain 1 more Advantage. If it lasts the whole Scene, you both clear 1 Condition.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Crest Incarnate",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, until the Scene ends: when you deal ᴅᴍɢ to a #Foe that has dealt ᴅᴍɢ to a #Companion, add 1 Boost die to your ᴅᴍɢ; when you stop a #Companion from taking ᴅᴍɢ, add 1 Boost die to your next Move; and no single attack can drop you below 1 HP."
+     "text": "Once per Camp, until the Scene ends:\n✦ You deal +1 ᴅᴍɢ to #Foes that dealt ᴅᴍɢ to a #Companion\n✦ When you stop a #Companion from taking ᴅᴍɢ, add 1 Boost die to your next Move\n✦ No single attack can drop you below 1 HP"
     },
     {
      "name": "Final Stand",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Once per Camp, **Cast a Spell**. **✷On a Success**, until the Scene ends or you lose your last HP, all attacks aimed at #Companions within #Step must target you instead if you are a valid target, and when you take ᴅᴍɢ this way, take 1 less. When this ends, all #Players within #Room clear 1 Condition and add 1 Boost die to your next Move. **✷On a Success with Threat**, choose 1: half as much (min 1), or it ends after your next Move."
+     "text": "Once per Camp, *Cast a Spell* to draw every attack to you.\n✷ **Success:** until the Scene ends or you lose your last HP, attacks on #Companions within #Step must target you if they can, and deal 1 less ᴅᴍɢ to you. When this ends, every #Player within #Room clears 1 Condition and adds 1 Boost die to their next Move.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Rallying Cry",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, spend 3 Advantage to rally those around you. Every #Companion within #Field clears 1 Condition, and the next **attack** each of them makes adds 1 Boost die."
+     "text": "Once per Scene, spend **3 Advantage**. Every #Companion within #Field clears 1 Condition and adds 1 Boost die to their next attack."
     },
     {
      "name": "Shield of the Faithful",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Foe deals ᴅᴍɢ to a #Companion within #Touch of you, take 1 Condition (Exhausted or Angry) to take that ᴅᴍɢ instead, 1 less. Add 1 Boost die to your next Move."
+     "text": "**Reaction.** When a #Foe deals ᴅᴍɢ to a #Companion within #Touch, take **1 Condition** (Exhausted or Angry) to take it instead, 1 less. Add 1 Boost die to your next Move."
     },
     {
      "name": "Bleeding Banner",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "While you've lost any HP, each #Companion within #Room deals +1 ᴅᴍɢ with their hits. If you've lost 3 or more HP, +2 instead."
+     "text": "While you've lost any HP, #Companions within #Room deal +1 ᴅᴍɢ with their hits, or +2 if you've lost 3 HP or more."
     },
     {
      "name": "Hallowed Ground",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "**Cast a Spell** and choose a point within #Field. **✷On a Success**, take 1 Condition (Exhausted or Torn) to consecrate an area within #Step of that point until the Scene ends. #Players inside add 1 Boost die on their Moves, and the first time each of them takes ᴅᴍɢ there, they clear 1 Condition. **✷On a Success with Threat**, choose 1: half as much (min 1), or it ends after your next Move."
+     "text": "*Cast a Spell* on a point within #Field.\n✷ **Success:** take **1 Condition** (Exhausted or Torn) to bless everything within #Step of it until the Scene ends. #Players inside add 1 Boost die to Moves. The first time each takes ᴅᴍɢ there, they clear 1 Condition.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Crest-Bound",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Crest, gain:\n✦ +1 Use on any armor you wear.\n✦ When you take ᴅᴍɢ meant for a #Companion, clear 1 Condition.\n✦ While a #Companion is within #Step, 1 Boost die on your Battle Moves."
+     "text": "While 4 or more of your Domain cards are from Crest:\n✦ Any armor you wear has 1 more Use\n✦ When you take ᴅᴍɢ meant for a #Companion, clear 1 Condition\n✦ While a #Companion is within #Step, add 1 Boost die to Battle Moves"
     },
     {
      "name": "Last Line",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, when a #Companion within #Room would drop to 0 HP, take 1 Condition (Exhausted or Angry). Instead they stay at 1 HP, and you lose 1 HP."
+     "text": "**Reaction.** Once per Camp, when a #Companion within #Room would drop to 0 HP, take **1 Condition** (Exhausted or Angry). They stay at 1 HP, and you lose 1 HP."
     },
     {
      "name": "Avenging Strike",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "When a #Companion within #Room drops to 0 HP, you can immediately make a free **attack** against the #Foe that caused it, if it is within your weapon's range. It rolls with 1 Boost die and deals +2 ᴅᴍɢ."
+     "text": "**Reaction.** When a #Companion within #Room drops to 0 HP and your weapon can reach the #Foe that did it, attack it at once. Add 1 Boost die and deal +2 ᴅᴍɢ."
     },
     {
      "name": "Mantle of Mercy",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Cast a Spell** and choose a #Companion within #Room. **✷On a Success**, take 1 Condition (Exhausted or Angry) to restore 2 HP to them. If they were at 0 HP, restore 3 HP instead and they are no longer Facing Death. If you took ᴅᴍɢ for them this Scene, restore 1 more. **✷On a Success with Threat**, half as much (min 1)."
+     "text": "*Cast a Spell* on a #Companion within #Room.\n✷ **Success:** take **1 Condition** (Exhausted or Angry). They regain 2 HP, or 3 if they were at 0 HP, and get back up. If you took ᴅᴍɢ for them this Scene, they regain 1 more.\n✷ **Success with Threat:** the same, but half as much (min 1)."
     },
     {
      "name": "Blazing Vengeance",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Once per Camp, **Unleash a Spell**. **✷On a Success**, every #Foe within #Step of you that has dealt ᴅᴍɢ to a #Companion this Scene takes 3 magical ᴅᴍɢ and is knocked back to #Field. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only."
+     "text": "Once per Camp, *Unleash a Spell* at every #Foe within #Step that dealt ᴅᴍɢ to a #Companion this Scene.\n✷ **Success:** each takes 3 magical ᴅᴍɢ and is knocked back to #Field.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only."
     },
     {
      "name": "Guardian's Oath",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "When you take this card, choose one #Companion as your sworn ward. While they are within #Room, you can take ᴅᴍɢ meant for them without taking 1 Condition, and they add 1 Boost die on their Battle Moves. You can change your ward when you Make Camp."
+     "text": "Choose 1 #Companion as your sworn ward. You can choose again when you *Make Camp*. While they're within #Room:\n✦ You can take ᴅᴍɢ meant for them without taking a Condition for it\n✦ They add 1 Boost die to Battle Moves"
     },
     {
      "name": "Crest Ascendant",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Angry) to become a beacon until the Scene ends. Every #Companion within #Field rolls their ᴅᴍɢ with 1 Boost die, and when one of them would take ᴅᴍɢ, you can take 1 Condition (Exhausted or Angry) to take it instead."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) to become a beacon until the Scene ends. Every #Companion within #Field deals +1 ᴅᴍɢ. When one of them would take ᴅᴍɢ, you can take **1 Condition** (Exhausted or Angry) to take it instead."
     },
     {
      "name": "Hero Eternal",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Camp, when you would Face Death, instead clear all your Conditions, restore 3 HP, and add 3 Boost dice to your next Move. Every #Player within #Field also adds 2 Boost dice to their next Move."
+     "text": "Once per Camp, when you would have to *Face Death*, clear all your Conditions, regain 3 HP and add 3 Boost dice to your next Move instead. Every #Player within #Field adds 2 Boost dice to their next Move."
     }
    ],
    "color": "#C0392B"
@@ -48105,147 +48105,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "**Cast a Spell** to wreathe yourself in crimson flame until the Scene ends or you take 3 or more ᴅᴍɢ from one hit.\n**✷On a Success**, when a #Foe hits you while the aura is active, you can take 1 Condition (Exhausted or Angry) to make it burn until the Scene ends or the Oracle spends a Move to end it. A burning #Foe takes 1 magical ᴅᴍɢ each time the Oracle makes a soft Move with it. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or it ends after your next Move."
+     "text": "*Cast a Spell* to wrap yourself in crimson flame until the Scene ends or you take 3 or more ᴅᴍɢ from one hit.\n✷ **Success:** when a #Foe hits you, you can take **1 Condition** (Exhausted or Angry) to make it burn until the Scene ends or the Oracle spends a Move. It takes 1 magical ᴅᴍɢ each time the Oracle makes a soft Move with it.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Crimson Bolt",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, deal 1 magical ᴅᴍɢ. If you rolled a Success with Threat, take 1 Condition (Exhausted or Angry) to add 1 to the ᴅᴍɢ."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, and you can take **1 Condition** (Exhausted or Angry) to deal 1 more."
     },
     {
      "name": "Crimson Sparks",
      "lv": 0,
      "type": "Ability",
      "recall": "2",
-     "text": "When you **Cast a Spell**, you can lose 1 HP to deal 1 magical ᴅᴍɢ to a #Foe within #Room. If you rolled a Success with Threat, take 1 Condition (Exhausted or Torn) to deal 1 more."
+     "text": "When you *Cast a Spell*, lose 1 HP to deal 1 magical ᴅᴍɢ to a #Foe within #Room. If you rolled a Success with Threat, you can take **1 Condition** (Exhausted or Torn) to deal 1 more."
     },
     {
      "name": "Consuming Flames",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "**Cast a Spell** against a destructible object or a small location.\n**✷On a Success**, it is completely wreathed in crimson flame, burning to ash within 3 hours. Any creature that enters the location or touches the object while it burns gains [[Suffering]] (burning). **✷On a Success with Threat**, it works, but only [[Suffering]] (burning)."
+     "text": "*Cast a Spell* on something you can destroy, or a small place.\n✷ **Success:** it burns to ash within 3 hours. Any creature that enters or touches it takes [[Suffering]] (burning).\n✷ **Success with Threat:** it burns whoever enters or touches it, but it isn't destroyed."
     },
     {
      "name": "Vision of Doom",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "When you **Enjoy Downtime**, you can lose 1 HP and use your shed blood as kindling for a crimson flame, seeing a vision of doom in the fire. Before making any one roll later, describe how you foresaw this moment in the flame, then add 1 Boost die to that Move."
+     "text": "When you *Enjoy Downtime*, lose 1 HP to see a vision of doom in a crimson flame. Before 1 roll later, say how you foresaw this moment, and add 1 Boost die."
     },
     {
      "name": "Inferno Blast",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against a #Foe within #Room.\n**✷On a Success**, deal 1 magical ᴅᴍɢ and inflict [[Suffering]] (burning). If you rolled a Success with Threat, make an additional Inferno Blast without taking 1 Condition. If this happens three times in a row, lose 1 HP and make no more **Unleash a Spell** rolls this Move. Combine all ᴅᴍɢ dealt to the same #Foe this way."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 1 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** the same, and you cast this again at once for free. After the third in a row, lose 1 HP and stop.\n\nAdd up all the ᴅᴍɢ on the same #Foe before armor."
     },
     {
      "name": "Invigorating Sacrifice",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "Before you **Cast a Spell**, lose 1 HP to add 1 Boost die to the roll. If the roll is a Success with Threat, take 1 Condition (Exhausted or Torn)."
+     "text": "Before you *Cast a Spell*, lose 1 HP to add 1 Boost die. If you roll a Success with Threat, take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Crimson Eruption",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Unleash a Spell** against every #Foe within #Step.\n**✷On a Success**, deal 2 magical ᴅᴍɢ to each. If you rolled a Success with Threat, lose 1 HP to inflict [[Suffering]] (burning) on all of them."
+     "text": "*Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, and you can lose 1 HP to give them all [[Suffering]] (burning)."
     },
     {
      "name": "Crimson Vow",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Unleash a Spell** against a #Foe within #Room.\n**✷On a Success**, its soul is tethered to you by crimson chains until the Scene ends or the Oracle spends a Move to end it. When you lose HP, every #Foe tethered by you takes 1 Condition (Afraid or Torn). If you rolled a Success with Threat, you can lose 1 HP to add 1 Boost die to all Moves against the tethered #Foe."
+     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** crimson chains tie its soul to you until the Scene ends or the Oracle spends a Move. When you lose HP, it marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, and you can lose 1 HP to add 1 Boost die to all Moves against it."
     },
     {
      "name": "Crimson Bite",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Once per Scene, **Unleash a Spell** against a #Foe within #Step.\n**✷On a Success**, lose 1 HP as the visage of a flaming dragon bursts from your body and deals 2 magical ᴅᴍɢ and inflicts [[Suffering]] (bleeding). If you rolled a Success with Threat, the #Foe also takes 1 Condition (Torn or Exhausted)."
+     "text": "Once per Scene, *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** lose 1 HP. A flaming dragon bursts from you and deals 2 magical ᴅᴍɢ and [[Suffering]] (bleeding).\n✷ **Success with Threat:** the same, and it marks 1 [[Escalation]]."
     },
     {
      "name": "Crimson Wall",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "**Unleash a Spell**. **✷On a Success**, lose 1 HP and mark a point within #Field, then another. A wall of crimson fire appears between those points. Any #Foe that starts a Move in the wall or passes through it takes 2 magical ᴅᴍɢ and must take 1 Condition (Torn or Exhausted) or begin to burn until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or it ends after your next Move."
+     "text": "*Unleash a Spell* to raise a wall of crimson fire between two points within #Field.\n✷ **Success:** lose 1 HP. Any #Foe that starts a Move in the wall or crosses it takes 2 magical ᴅᴍɢ, and either marks 1 [[Escalation]] or burns until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or it ends after your next Move."
     },
     {
      "name": "Burnout",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "While your HP is at half your maximum or less, you can mark an equal number of Conditions when you would mark any number of HP. Also, while your HP is at half your maximum or less, add your Key Stat to your ᴅᴍɢ."
+     "text": "While you have half your max HP or less:\n✦ When you would lose HP, you can take that many Conditions instead\n✦ Add your Key Stat to your ᴅᴍɢ"
     },
     {
      "name": "Crimson Hearth",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you Enjoy Downtime and choose not to spend any Downtime tending your wounds, you and all #Players add 1 Boost die to your next Move."
+     "text": "When you *Enjoy Downtime* and spend none of it on treating your wounds, you and every #Player add 1 Boost die to your next Move."
     },
     {
      "name": "Crimson Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "3",
-     "text": "While 4 or more of your Domain cards are from Crimson, gain:\n✦ Once per Scene, after you roll **Cast a Spell**, add 1 Boost die to your next Move.\n✦ ***Once per Scene***, when you roll a Failure on an attack or **Cast a Spell**, lose 1 HP to treat it as a Success with Threat. A Despair still counts."
+     "text": "While 4 or more of your Domain cards are from Crimson:\n✦ Once per Scene, after you *Cast a Spell*, add 1 Boost die to your next Move\n✦ Once per Scene, when you roll a Failure on an attack or when you *Cast a Spell*, lose 1 HP to make it a Success with Threat. A Despair still counts"
     },
     {
      "name": "Flaming Mantle",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Cast a Spell**. **✷On a Success**, lose 1 HP to wreathe yourself in a mantle of crimson flame until you take a **Critical** or the Scene ends. While it is active, gain:\n✦ 1 Boost die on all Moves to intimidate or scare.\n✦ 1 Boost die on your Moves.\n✦ When you deal 3 or more ᴅᴍɢ to a #Foe in one hit, you can regain 1 HP.\n**✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "*Cast a Spell* to wear a mantle of crimson flame until the Scene ends or a Critical hits you.\n✷ **Success:** lose 1 HP. You add 1 Boost die to your Moves, and 2 to Moves to scare someone. When you deal 3 or more ᴅᴍɢ to a #Foe in one hit, regain 1 HP.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Dark Eater",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "3",
-     "text": "**Cast a Spell**. **✷On a Success**, lose 1 HP to wreathe yourself in a crimson aura until you take 3 or more ᴅᴍɢ from one hit. While it is active, gain:\n✦ 1 Boost die on all Moves against #Foes within #Room.\n✦ Whenever a #Foe within #Step attacks you, the Oracle chooses: it takes 1 Condition (Torn or Exhausted) or takes 1 magical ᴅᴍɢ.\n**✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "*Cast a Spell* to wear a crimson aura until you take 3 or more ᴅᴍɢ from one hit.\n✷ **Success:** lose 1 HP. You add 1 Boost die to Moves against #Foes within #Room. When a #Foe within #Step attacks you, it marks 1 [[Escalation]] or takes 1 magical ᴅᴍɢ. The Oracle chooses.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Napalm Blast",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Unleash a Spell** against a #Foe within #Room.\n**✷On a Success**, deal 2 magical ᴅᴍɢ. The area within #Touch of the #Foe is coated with a napalm-like crimson substance. It counts as difficult terrain and deals 2 magical ᴅᴍɢ to any creature that starts a Move or acts in it. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 2 magical ᴅᴍɢ and coat everything within #Touch of it in burning slime. It's difficult terrain, and any creature that starts a Move or acts there takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Crimson Meteor",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Once per Session, **Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, lose 1 HP to summon a crimson meteor, crashing it down on the target for 3 magical ᴅᴍɢ. Every other #Foe within #Step of the target takes 2 magical ᴅᴍɢ. #Players there can Face the Odds to avoid it. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Once per Session, *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** lose 1 HP to drop a crimson meteor on it for 3 magical ᴅᴍɢ. Every other #Foe within #Step of it takes 2 magical ᴅᴍɢ. #Players there can *Face the Odds* to avoid it.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Flamethrower",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "For each Success you roll on **Cast a Spell** this Scene, check a box on this card (max 3). Add 1 Boost die on your Moves for each box checked. At the end of the Scene, uncheck them all, or lose 1 HP to keep them. Uncheck them all at the end of the Session. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "When you *Cast a Spell* and roll a Success, check a box on this card (max 3). Add 1 Boost die to your Moves for each box checked. If the Success had Threat, take **1 Condition** (Exhausted or Torn).\n\nWhen the Scene ends, uncheck them all, or lose 1 HP to keep them until the Session ends."
     },
     {
      "name": "Crimson Apocalypse",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Mark all your HP and immediately Go Out in a Blaze of Glory, bursting in a crimson explosion. It instantly levels all terrain and structures within #Field and kills every creature within #Field that isn't a #Boss or #Mythic. Then send a shockwave out to #Horizon, leveling most structures and soft terrain and dealing 5 magical ᴅᴍɢ to every creature within #Horizon."
+     "text": "Lose all your HP and Go Out in a Blaze of Glory, in a crimson explosion. It flattens everything within #Field and kills every creature there that isn't a #Boss or #Mythic.\n\nThen a shockwave out to #Horizon flattens most buildings and soft ground, and deals 5 magical ᴅᴍɢ to every creature there."
     },
     {
      "name": "Herald of Destruction",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Each time a #Player's roll shows a Despair this Scene, add 1 Boost die to your Moves and +1 to your ᴅᴍɢ until the Scene ends (max 3). Also, when you roll a Success with Threat on a **Cast a Spell**, you can let the Oracle make a soft Move to immediately repeat the same **Cast a Spell**, once per Scene. When you Go Out in a Blaze of Glory, you can succeed on two actions instead of one."
+     "text": "✦ Each time a #Player rolls a Despair this Scene, add 1 more Boost die to your Moves and deal +1 more ᴅᴍɢ until the Scene ends (max 3)\n✦ Once per Scene, when you *Cast a Spell* and roll a Success with Threat, let the Oracle make a soft Move to cast the same Spell again at once\n✦ When you Go Out in a Blaze of Glory, you do 2 last deeds instead of 1"
     }
    ],
    "color": "#FF1434"
@@ -48259,168 +48259,168 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When a Move involves a #Being who could be bought, you can spend coins to give yourself 1 Boost die on it. The Oracle sets the price, and it doubles each time you bribe the same #Being in a Scene."
+     "text": "When a Move involves a #Being who can be bought, spend Coin to add 1 Boost die. The Oracle sets the price, and it doubles each time you bribe the same #Being in a Scene."
     },
     {
      "name": "Inspiration",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Your words can touch the heart, for better or worse.\n\nWhen you Aid Another for a #Player within #Step, you add 2 Boost dice instead of 1.\n\nWhen a #Foe within #Step makes an attack, you can spend 2 Advantage to make it deal 1 less ᴅᴍɢ."
+     "text": "✦ When you *Aid Another* for a #Player within #Step, add 2 Boost dice instead of 1\n✦ When a #Foe within #Step attacks, spend **2 Advantage** to make it deal 1 less ᴅᴍɢ"
     },
     {
      "name": "Pressure",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "You radiate intense pressure, giving you 1 Boost die on your Moves to spot a lie, intimidate a target, or gather information.\n\nWhen you add a Trait to a roll that benefits from this, you can add an extra 2 Boost dice on the Move, but the #Beings you interact with find you unforgettable. When you do, the Oracle makes a soft Move.\n\nYou can also take 1 Condition (Afraid or Torn) and roll +PRE against a #Foe within #Step. **✷On a Success**, it takes 1 Condition (Afraid). **✷On a Success with Threat**, it works, but take 1 Condition (Afraid or Torn)."
+     "text": "Add 1 Boost die to Moves to spot a lie, threaten someone or gather information. If that roll also uses a Trait, you can add 2 more. If you do, they never forget you, and the Oracle makes a soft Move.\n\nYou can also take **1 Condition** (Afraid or Torn) and roll +PRE against a #Foe within #Step.\n✷ **Success:** it marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Praise",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Your soothing words can help your #Companions deal with mental anguish. Spend 3 Advantage to let a #Companion within #Step clear 1 Condition.\n\n***Once per Camp***, offer heartfelt praise or emotional support. Describe what your character does, then a #Companion within #Step can clear 1 Condition."
+     "text": "✦ Spend **3 Advantage**: a #Companion within #Step clears 1 Condition\n✦ Once per Camp, praise or comfort a #Companion within #Step. They clear 1 Condition"
     },
     {
      "name": "Protect Me!",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you are hit by an attack, you can spend 2 Advantage to target a willing #Companion within #Step. They immediately move to #Touch of you and mark 1 Use of armor. The ᴅᴍɢ you take is then halved.\n\nYou can still mark Uses of armor as usual to reduce the ᴅᴍɢ further."
+     "text": "**Reaction.** When an attack hits you, spend **2 Advantage** and choose a willing #Companion within #Step. They move to #Touch with you and mark 1 Use of armor, and you take half the ᴅᴍɢ. You can still use your own armor."
     },
     {
      "name": "Intimidating Gaze",
      "lv": 4,
      "type": "Ability",
      "recall": "0",
-     "text": "Your intense willpower can scare just about anyone.\n\nRoll +PRE against a #Foe within #Step. **✷On a Success**, it must move away from you to #Room. You can spend 2 Advantage to force it up to #Field and make it take 1 Condition (Afraid). **✷On a Success with Threat**, it works, but take 1 Condition (Afraid or Torn)."
+     "text": "Roll +PRE against a #Foe within #Step.\n✷ **Success:** it backs away to #Room. Spend **2 Advantage** to drive it to #Field instead and make it mark 1 [[Escalation]].\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn)."
     },
     {
      "name": "Show the Way",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When you hit a #Foe that is within weapon range of at least one #Companion, you can add 1 to your ᴅᴍɢ as they help you.\n\nWhen you Aid Another and that #Companion then hits with an attack, add your Key Stat (min 1) to their ᴅᴍɢ."
+     "text": "✦ When you hit a #Foe that a #Companion could also reach with their weapon, deal +1 ᴅᴍɢ\n✦ When you *Aid Another* and that #Companion hits with an attack, add your Key Stat to their ᴅᴍɢ"
     },
     {
      "name": "Captivate",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "You captivate a crowd with your words and authority. When you have a few minutes of peaceful interaction, spend 2 Advantage and roll +PRE against every #Being within #Step. Those you succeed against are Captivated until you stop interacting peacefully with them, they take ᴅᴍɢ, or the Oracle spends 2 Threat to end it.\n\nCaptivated #Beings add 1 Setback die to all Moves that don't involve you, and a Captivated #Foe's attacks deal 1 less ᴅᴍɢ unless they target you."
+     "text": "When you have a few peaceful minutes with a crowd, spend **2 Advantage** and roll +PRE against every #Being within #Step. If you succeed, they're **Captivated** until the peaceful talk stops, they take ᴅᴍɢ, or the Oracle spends 2 Threat.\n\n**Captivated:** they add 1 Setback die to Moves that don't involve you, and a #Foe's attacks deal 1 less ᴅᴍɢ unless they target you."
     },
     {
      "name": "Sidekick",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "This card doesn't take up a loadout slot. When you take it, you secure a Sidekick permanently. Decide its appearance (for example, a Necromancer could have an undead knight, a Bard a fan, and a Noble a squire). You can also choose its name.\n\nPick one of the Sidekick role cards (Archer, Fighter, or Spellcaster). You can change the chosen role when you level up or when it makes sense in the story.\n\nWhen your Sidekick drops to 0 HP, it is knocked out until it regains 1 HP or 6 hours pass. Place this card in your vault while it is knocked out."
+     "text": "This card doesn't take up a loadout slot. You gain a Sidekick for good. Choose their name and look, like a Necromancer's undead knight, a Bard's fan or a Noble's squire.\n\nGive them 1 role card, Archer, Fighter or Spellcaster. You can change it when you *Level Up*, or when it fits the story.\n\nAt 0 HP, your Sidekick is knocked out until they regain 1 HP or 6 hours pass. Place this card in your vault until then."
     },
     {
      "name": "Sidekick: Archer",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "This card doesn't take up a loadout slot and can only be used through the Sidekick card.\n\nYour Archer has HP equal to 3 + your Key Stat (min 1), 1 Condition, #Block (1 Physical), and 2 Uses of armor.\n\nThe Archer stays within #Step of its focus and adds 1 ᴅᴍɢ to the ᴅᴍɢ its focus deals. It focuses you by default.\n\nSpend 2 Advantage to have the Archer focus another #Companion within #Step. ***Once per Scene***, when its focus deals ᴅᴍɢ, you can mark 2 Sidekick Conditions to make the target lose 1 extra HP."
+     "text": "This card doesn't take up a loadout slot, and it only works with your Sidekick card.\n\nThey have HP equal to 3 + your Key Stat, #Block (1 Physical), and 2 Uses of armor. They have 3 [[Escalations]], and clear them all when you *Make Camp*.\n\n✦ **Focus:** you, at first. Spend **2 Advantage** to focus another #Companion within #Step. They stay within #Step of their focus\n✦ **Always:** their focus deals +1 ᴅᴍɢ\n✦ **Once per Scene:** when their focus deals ᴅᴍɢ, mark 2 of their Escalations to make the target lose 1 more HP"
     },
     {
      "name": "Sidekick: Fighter",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "This card doesn't take up a loadout slot and can only be used through the Sidekick card.\n\nYour Fighter has HP equal to 4 + your Key Stat (min 1), 1 Condition, #Block (1 Physical), and a number of Uses of armor equal to your Key Stat (min 1).\n\nThe Fighter stays within #Touch of its focus and reduces each hit its focus takes by 1. It focuses you by default.\n\nSpend 2 Advantage to have the Fighter focus another #Companion within #Step. Once per Move, you can mark 1 Sidekick Condition to deal 2 physical ᴅᴍɢ to a #Foe within #Touch of its focus."
+     "text": "This card doesn't take up a loadout slot, and it only works with your Sidekick card.\n\nThey have HP equal to 4 + your Key Stat, #Block (1 Physical), and Uses of armor equal to your Key Stat. They have 3 [[Escalations]], and clear them all when you *Make Camp*.\n\n✦ **Focus:** you, at first. Spend **2 Advantage** to focus another #Companion within #Step. They stay within #Touch of their focus\n✦ **Always:** hits on their focus deal 1 less ᴅᴍɢ\n✦ **Once per Move:** mark 1 of their Escalations to deal 2 physical ᴅᴍɢ to a #Foe within #Touch of their focus"
     },
     {
      "name": "Sidekick: Spellcaster",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "This card doesn't take up a loadout slot and can only be used through the Sidekick card.\n\nYour Spellcaster has HP equal to 2 + your Key Stat (min 1), 1 Condition, #Block (1 Physical), and 1 Use of armor.\n\nThe Spellcaster stays within #Step of its focus and reduces each hit its focus takes by 1. It focuses you by default.\n\nSpend 2 Advantage to have the Spellcaster focus you or another #Companion within #Step. ***Once per Scene***, you can mark 3 Sidekick Conditions to let its focus regain 1 HP and clear 1 Condition."
+     "text": "This card doesn't take up a loadout slot, and it only works with your Sidekick card.\n\nThey have HP equal to 2 + your Key Stat, #Block (1 Physical), and 1 Use of armor. They have 3 [[Escalations]], and clear them all when you *Make Camp*.\n\n✦ **Focus:** you, at first. Spend **2 Advantage** to focus another #Companion within #Step. They stay within #Step of their focus\n✦ **Always:** hits on their focus deal 1 less ᴅᴍɢ\n✦ **Once per Scene:** mark 2 of their Escalations to let their focus regain 1 HP and clear 1 Condition"
     },
     {
      "name": "Rousing Speech",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, you can take 1 Condition (Ashamed or Exhausted) to give a rousing speech to your #Companions. Describe how you do it, then set this card's counter to 8.\n\nUntil the Scene ends, when another #Player rolls a Failure, they can add the counter's value to the roll, then lower it by 1.\n\nWhen it reaches 0, the effect stops."
+     "text": "Once per Camp, take **1 Condition** (Ashamed or Exhausted) to give your #Companions a rousing speech. Set this card's counter to 8.\n\nUntil the Scene ends, when another #Player rolls a Failure, they can lower the counter by up to 3 to add that many Boost dice to the roll."
     },
     {
      "name": "Sound the Attack",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "When a #Foe moves to #Touch or #Step of another #Player, you can spend 2 Advantage to interrupt the action. That #Player can immediately make an attack against it, dealing their weapon ᴅᴍɢ on a Success. Then the Oracle continues. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry).\n\nOnce per Camp, spend 4 Advantage to designate a #Foe within #Field. Every #Player within weapon range of it can make an attack against it. On a Success, they each deal their weapon ᴅᴍɢ. Total all ᴅᴍɢ before applying it. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "✦ When a #Foe moves to #Touch or #Step of another #Player, spend **2 Advantage**. That #Player attacks it at once, before it acts. If they roll a Success with Threat, take **1 Condition** (Exhausted or Angry)\n✦ Once per Camp, spend **4 Advantage** and point out a #Foe within #Field. Every #Player who can reach it with a weapon attacks it at once, and a Success with Threat deals half ᴅᴍɢ. Add up all the ᴅᴍɢ before armor"
     },
     {
      "name": "Threatening Glare",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "You sap the will to fight with a simple look.\n\nWhen a #Foe hits you with an attack, you can roll +PRE. **✷On a Success**, you can spend 2 Advantage to halve the ᴅᴍɢ. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry)."
+     "text": "**Reaction.** When a #Foe's attack hits you, roll +PRE.\n✷ **Success:** spend **2 Advantage** to halve the ᴅᴍɢ.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "You Can Do It!",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you Make Camp, set this card's counter to your Presence.\n\nWhen another #Player within #Step rolls a Failure on a Move, you can describe how you encourage them and lower the counter by 1 to let them roll again. If they succeed, it counts as a Success with Threat at most, and if they fail, they add 1 Boost die to their next Move."
+     "text": "When you *Make Camp*, set this card's counter to your Presence.\n\nWhen another #Player within #Step rolls a Failure, cheer them on and lower the counter by 1. They roll again, and a Success counts as a Success with Threat. If they fail again, they add 1 Boost die to their next Move."
     },
     {
      "name": "Authority Figure",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "You can now work on this special project:\n\nCrowning Dominion: Embed yourself in the power structure of a place, such as a castle, an organization, a local government, or a neighborhood. Set this card's counter to 10. Each time you spend 1 Downtime on it, lower the counter by 1 (by 2 if you roll a Success on Presence).\n\nWhen it reaches 0, you always have help available while you're in that place, and you can mobilize it for your interests. Work with the Oracle to determine how that help manifests, the goals of the power structure, and how you permanently change it.\n\nOnce the project is completed, it is permanent, but you lose all progress if you place this card in your vault."
+     "text": "You can work on a special project, **Crowning Dominion:** become part of what runs a place, like a castle, an organization or a neighborhood.\n\nSet this card's counter to 10. Each 1 Downtime you spend lowers it by 1, or by 2 if you roll a Success with +PRE. At 0, you always have help to call on there. Decide with the Oracle what the help is, what they want, and how you've changed the place for good.\n\nOnce it's done, it's permanent. Until then, you lose all progress if you place this card in your vault."
     },
     {
      "name": "Crown-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Crown, gain:\n✦ Once per Scene each, another #Player within #Step can add 1 Boost die on a Move after rolling.\n✦ When you roll a Triumph, another #Player within #Step adds 1 Boost die to their next Move or clears 1 Condition."
+     "text": "While 4 or more of your Domain cards are from Crown:\n✦ Once per Scene each, another #Player within #Step can add 1 Boost die to a Move after rolling\n✦ When you roll a Triumph, another #Player within #Step clears 1 Condition or adds 1 Boost die to their next Move"
     },
     {
      "name": "Words of Healing",
      "lv": 14,
      "type": "Ability",
      "recall": "0",
-     "text": "When you Tend Wounds, you also clear 1 Condition on the target.\n\nWhen you Comfort someone, they also clear 1 Condition."
+     "text": "✦ When you *Tend Wounds*, your patient also clears 1 Condition\n✦ When you *Comfort or Support* someone, they also clear 1 Condition"
     },
     {
      "name": "Words of Hurt",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "You can destroy a group of #Foes' confidence with a few nasty words. Spend 2 Advantage and roll +PRE against every #Foe in front of you within #Step.\n**✷On a Success**, each takes 1 Condition (Ashamed or Angry).\n**✷On a Success with Threat**, each takes 1 Condition (Ashamed or Angry)."
+     "text": "Spend **2 Advantage** and roll +PRE against every #Foe in front of you within #Step.\n✷ **Success:** each marks 2 [[Escalations]].\n✷ **Success with Threat:** each marks 1 [[Escalation]]."
     },
     {
      "name": "A Stupid Mistake",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "When a #Foe attacks a #Companion, you can roll +PRE. **✷On a Success**, take 1 Condition (Exhausted or Angry) to redirect the attack to another #Foe within its reach: it hits its new target instead. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry).\n\nArea attacks can't be redirected."
+     "text": "**Reaction.** When a #Foe attacks a #Companion, roll +PRE. This can't redirect an area attack.\n✷ **Success:** take **1 Condition** (Exhausted or Angry). The attack hits another #Foe within its reach instead.\n✷ **Success with Threat:** the same, but take both Exhausted and Angry."
     },
     {
      "name": "Heavy Is the Crown",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "When you make a social mistake, you can call on your political and social clout to sort of erase it, though perhaps not completely.\n\nTake 1 Condition (Ashamed or Exhausted) to explain how you persuade any #Being you're interacting with to disregard the last minute of conversation. The Oracle makes a soft Move."
+     "text": "When you make a social mistake, take **1 Condition** (Ashamed or Exhausted) and say how you talk your way out of it. Whoever you're talking to lets the last minute go. The Oracle makes a soft Move."
     },
     {
      "name": "A Loyal Following",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "You are very popular among a fraction of the population, and can count on there being a follower anywhere to help you.\n\nWork with the Oracle to determine who these people are, how they can help you, what their goals are, and how they align with yours.\n\nWhile this card is in your loadout, you can get direct, immediate help during a Scene by spending 2 Advantage."
+     "text": "Part of the population adores you, and you can find a follower anywhere. Decide with the Oracle who they are, what they want and how they can help you.\n\nWhile this card is in your loadout, spend **2 Advantage** to get help from one right away."
     },
     {
      "name": "Crowning Achievement",
      "lv": 18,
      "type": "Ability",
      "recall": "0",
-     "text": "***Once per Camp***, you can declare that your next roll is a Triumph.\n\n***Once per Session***, you can spend 4 Advantage to regain the use of this power."
+     "text": "Once per Camp, say that your next roll is a Triumph. Once per Session, spend **4 Advantage** to do it again."
     }
    ],
    "color": "#B8860B"
@@ -48434,147 +48434,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "2",
-     "text": "When you're targeted by an attack, you can spend 2 Advantage to add 1 Boost die to your Battle Move against it."
+     "text": "**Reaction.** When an attack targets you, spend **2 Advantage** to add 1 Boost die to your Battle Move against it."
     },
     {
      "name": "Daring Stunt",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you make an attack and aren't [[Reckless]], you can describe it as a daring action to make the roll with 1 Boost die. You become [[Reckless]] until you roll a Success."
+     "text": "When you attack and aren't [[Reckless]], make it a daring stunt to add 1 Boost die. You're [[Reckless]] until you roll a Success."
     },
     {
      "name": "Trick Up My Sleeve",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "You can take 1 Condition (Exhausted or Torn) to immediately clear **[[Restrained]]** or [[Reckless]] on yourself or on a #Companion within #Step.\n\nYou can't clear [[Reckless]] from a #Companion who has all their Conditions marked."
+     "text": "Take **1 Condition** (Exhausted or Torn) to clear [[Restrained]] or [[Reckless]] from yourself or a #Companion within #Step. You can't clear [[Reckless]] from someone who can't take another Condition."
     },
     {
      "name": "No Time for Henchmen",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "You always know whether a #Foe is a #Minion or an ordinary #Foe (not a #Boss). When attacking a #Minion or ordinary #Foe, you can declare that you have no time for it. If you roll a Success with Threat on the attack, treat it as a Success instead. If you roll a Failure, take 1 Condition (Exhausted or Torn)."
+     "text": "You always know if a #Foe is a #Minion, an ordinary #Foe or a #Boss.\n\nWhen you attack one that isn't a #Boss, you can say you have no time for it. A Success with Threat counts as a Success, but on a Failure, take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Not Left-Handed",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when you roll a Failure on a Move, spend 2 Advantage to reveal how you were actually handicapping yourself on purpose the whole time. Reroll the Move with 1 Boost die. If you succeed, clear 1 Condition."
+     "text": "Once per Scene, when you roll a Failure, spend **2 Advantage** to reveal you were holding back all along. Reroll with 1 Boost die. If you succeed, clear 1 Condition."
     },
     {
      "name": "Deadly One-Liner",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Camp***, when one of your attacks makes a #Foe lose its last HP, make a snarky comment to add 1 Boost die to your next Move."
+     "text": "Once per Camp, when your attack takes a #Foe's last HP, make a snarky comment to add 1 Boost die to your next Move."
     },
     {
      "name": "Good Ol' Switcheroo",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "You can switch your active weapons with one in your inventory without taking 1 Condition.\n\nMoreover, when a #Companion tries to use an item you had the chance to handle earlier, roll +AGI. **✷On a Success**, once per Camp, describe how you actually tampered with the item or swapped it for a similar one."
+     "text": "You can switch your active weapon with one in your inventory for free.\n\nOnce per Camp, when a #Companion uses an item you could have handled earlier, roll +AGI.\n✷ **Success:** say how you tampered with it, or swapped it for something like it.\n✷ **Success with Threat:** the same, but they work it out later."
     },
     {
      "name": "Quick Draw",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "The first attack you make each Scene is made with 1 Boost die. If it hits, you can spend 2 Advantage to deal 1 extra ᴅᴍɢ."
+     "text": "Add 1 Boost die to your first attack each Scene. If it hits, spend **2 Advantage** to deal +1 ᴅᴍɢ."
     },
     {
      "name": "Teachings of Grace",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, choose an Ability card from the Grace Domain of level 3 or lower and add it to your loadout. Then place this card in your vault permanently. If you later choose to replace that Grace Ability when you level up, you can replace it with another Grace Ability of level 3 or lower."
+     "text": "When you take this card, choose an Ability card from the Grace Domain of level 3 or lower and add it to your loadout. Then place this card in your vault for good.\n\nWhen you *Level Up*, you can replace it with another Grace Ability of level 3 or lower."
     },
     {
      "name": "Controlled Advantage",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When you Make Camp, set this card's counter to 6. After you make a Move with 1 Boost die, you can swap any of your 1 Boost die dice with the counter's value, then set the counter to the die you swapped out."
+     "text": "When you *Make Camp*, set this card's counter to 3. After you roll with a Boost die, lower it by 1 to reroll 1 of your Boost dice."
     },
     {
      "name": "Duelist's Claim",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "When you hit a #Foe with an attack, you can spend 2 Advantage to make it Claimed until the Scene ends or the Oracle spends a Move to end it. While Claimed, the Oracle must use that #Foe's Moves to try to attack you. Each time its attack fails or is prevented, it takes 1 Condition (Torn or Exhausted). The condition ends when it deals ᴅᴍɢ to you or the Scene ends."
+     "text": "When you hit a #Foe with an attack, spend **2 Advantage** to Claim it until the Scene ends or the Oracle spends a Move, or until it deals ᴅᴍɢ to you.\n\n**Claimed:** the Oracle must use its Moves to attack you. Each time its attack fails or is stopped, it marks 1 [[Escalation]]."
     },
     {
      "name": "Almost Caught Me",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, when you find yourself in danger, describe how you attempt a daring escape using the environment, or how you had prepared an escape plan for this exact occasion. Take 1 Condition (Angry or Exhausted) and roll +AGI. **✷On a Success**, you and up to your Agility #Players clear any condition, add 1 Boost die to your next Move, and can move anywhere within #Horizon."
+     "text": "Once per Camp, when you're in danger, say how you escape, or how you planned for exactly this. Take **1 Condition** (Angry or Exhausted) and roll +AGI.\n✷ **Success:** you and #Players up to your Agility each clear 1 Condition, add 1 Boost die to your next Move, and can move anywhere within #Horizon.\n✷ **Success with Threat:** the same, but only for you."
     },
     {
      "name": "Flamboyant Chase",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +PRE to flamboyantly provoke or taunt every #Foe within #Field. **✷On a Success**, the #Foes you succeeded against focus on you: the Oracle must use their next Move to try to attack you, if possible. You then add 2 Boost dice to any roll made to flee for the rest of the Scene. **✷On a Success with Threat**, it works, but take 1 Condition (Angry or Exhausted)."
+     "text": "Roll +PRE to taunt every #Foe within #Field.\n✷ **Success:** the Oracle must use the next Move of each one you beat to attack you, if it can. For the rest of the Scene, add 2 Boost dice to rolls to flee.\n✷ **Success with Threat:** the same, but take **1 Condition** (Angry or Exhausted)."
     },
     {
      "name": "Baited Opening",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "When a #Foe within #Touch attacks you while you are [[Reckless]], take 1 Condition (Exhausted or Angry) to make that attack deal no extra ᴅᴍɢ from [[Reckless]]. If it still deals no ᴅᴍɢ to you, the attacker takes 1 Condition (Exhausted or Afraid) and becomes **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it."
+     "text": "**Reaction.** When a #Foe within #Touch attacks you while you're [[Reckless]], take **1 Condition** (Exhausted or Angry) to take no extra ᴅᴍɢ for being [[Reckless]]. If the attack deals no ᴅᴍɢ, the #Foe marks 1 [[Escalation]] and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move."
     },
     {
      "name": "Dare-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Dare, gain:\n✦ While you are [[Reckless]] and there are #Foes in the Scene, add 1 Boost die on your Moves.\n✦ ***Once per Scene***, when you take a Condition for a Move, take none."
+     "text": "While 4 or more of your Domain cards are from Dare:\n✦ While you're [[Reckless]] and there are #Foes in the Scene, add 1 Boost die to your Moves\n✦ Once per Scene, when you would take a Condition for a Move, don't"
     },
     {
      "name": "Dancing on the Edge",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "While you have 2 or fewer Conditions left unmarked, whenever you would take 1 Condition, roll a d6 for each Condition you would mark. On a 4 or higher, you don't mark that Condition."
+     "text": "While you have 2 or more Conditions, roll 1d6 when you would take another. On a 4 or higher, you don't take it."
     },
     {
      "name": "Fearless Momentum",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Success with Threat on a Move, you can take 1 Condition (Exhausted or Angry) to have the Oracle skip the complication and make no Move, then place this card in your vault. If the next #Player Move is a Failure, you add 1 Setback die to your next Move."
+     "text": "When you roll a Success with Threat, take **1 Condition** (Exhausted or Angry) to skip its cost. Then place this card in your vault. If the next #Player's Move is a Failure, add 1 Setback die to your next Move."
     },
     {
      "name": "Turning Tide",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "Whenever you or another #Player within #Step rolls a Failure on a Move, raise this card's counter by 1 (max your Presence). Lower it by any amount to add 1 Boost die per point to a Move (max 2)."
+     "text": "When you or another #Player within #Step rolls a Failure, raise this card's counter by 1 (max your Presence). Lower it by 1 or 2 to add that many Boost dice to a Move."
     },
     {
      "name": "Whirling Stand",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, when 3 or more #Foes are within #Step of you, you can take 1 Condition (Exhausted or Angry) to become Elusive until the Scene ends or you take a **Critical**. While Elusive, #Foes' attacks against you deal 1 less ᴅᴍɢ, and every #Foe that fails to hurt you loses 1 HP."
+     "text": "Once per Camp, when 3 or more #Foes are within #Step, take **1 Condition** (Exhausted or Angry) to become **Elusive** until the Scene ends or a Critical hits you.\n\n**Elusive:** #Foes' attacks deal 1 less ᴅᴍɢ to you, and each #Foe that fails to hurt you loses 1 HP."
     },
     {
      "name": "Against All Odds",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "When you make an attack, you can declare it an impossible roll: it only succeeds on a Triumph. On a Triumph, the target loses 6 HP instead of taking ᴅᴍɢ. ***Once per Camp***, if you roll a Success, you can treat it as a Triumph instead. In both cases, you and every other #Player within #Field adds 1 Boost die to their next Move."
+     "text": "Before you attack, you can call it impossible: only a Triumph hits. If you roll one, the target loses 6 HP instead of taking ᴅᴍɢ, and you and every #Player within #Field add 1 Boost die to your next Move.\n\nOnce per Camp, you can treat a Success as that Triumph."
     },
     {
      "name": "Triumphant Comeback",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Camp***, when you would mark your last HP, you don't mark any, but you are temporarily removed from the Scene (you might seem dead, or hang from a cliff). Describe how you survive the ᴅᴍɢ, and have the Oracle set a countdown equal to the number of #Players. You can mark any amount of Conditions to lower the countdown by that much. When it reaches 1, you immediately return and take an action that counts as a Triumph."
+     "text": "Once per Camp, when you would lose your last HP, lose none, but you're gone from the Scene. You might seem dead, or hang from a cliff. Say how you survive.\n\nSet this card's counter to the number of #Players. The Oracle lowers it as time passes, and you can take any number of Conditions to lower it by that much. At 1, you return at once with a Move that counts as a Triumph."
     }
    ],
    "color": "#EF6C00"
@@ -48588,147 +48588,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you **Make Camp** in the open or at sunrise, clear 1 additional Condition and add 1 Boost die to your next Move."
+     "text": "When you *Make Camp* in the open or at sunrise, add 2 Boost dice to your next Move."
     },
     {
      "name": "Dawn Light",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Cast a Spell**. **✷On a Success**, a steady glow surrounds you out to #Room until the Scene ends or you dismiss it. Creatures hiding in shadow within it can't Sneak Past, and you add 1 Boost die to spot them. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "*Cast a Spell* to glow out to #Room.\n✷ **Success:** it lasts until the Scene ends or you end it. Nobody can hide in shadow or *Sneak Past* inside it, and you add 1 Boost die to spot them.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Daybreak Scout",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you Unearth Secrets about a place in daylight or bright light, you add 1 Boost die. The Oracle also tells you which nearby path, hiding place, or approach is least safe."
+     "text": "When you *Unearth Secrets* about a place in bright light, add 1 Boost die. The Oracle also tells you which path, hiding place or way in is the least safe."
     },
     {
      "name": "Sunbeam",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field. **✷On a Success**, it takes 1 magical ᴅᴍɢ and is dazzled; the next Move you or another #Player make against it adds 1 Boost die. On a Triumph, also clear 1 Condition."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ. The next Move you or another #Player makes against it adds 1 Boost die. On a Triumph, also clear 1 Condition.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Warm Hands",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, touch a #Companion within #Touch. They clear 1 Condition. In bright light, they regain 1 HP instead."
+     "text": "Once per Scene, touch a #Companion within #Touch. They clear 1 Condition, or regain 1 HP instead if you're in bright light."
     },
     {
      "name": "Open Hand",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When you **Pull Strings** by speaking honestly, you add 1 Boost die. On a Triumph, they also drop one lie, secret, or pretense of your choice, Oracle's call."
+     "text": "When you *Pull Strings* by speaking honestly, add 1 Boost die. On a Triumph, they also drop 1 lie, secret or pretense. The Oracle chooses which."
     },
     {
      "name": "Sunlit Ward",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) to wrap a #Companion within #Step in sunlight until the Scene ends. #Foes' attacks against them deal 1 less ᴅᴍɢ, and the first time they would lose HP, they lose 1 less."
+     "text": "Take **1 Condition** (Exhausted or Torn) to wrap a #Companion within #Step in sunlight until the Scene ends. #Foes' attacks deal 1 less ᴅᴍɢ to them. The first time they would lose HP, they lose 1 less."
     },
     {
      "name": "Mirror Flash",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Unleash a Spell** against a #Foe within #Field. **✷On a Success**, you reflect a blinding flash: it is **[[Harried]]** until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with no Threat**, another #Foe within #Step of it is [[Harried]] too."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** a blinding flash leaves it and another #Foe within #Step of it [[Harried]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but only for the target."
     },
     {
      "name": "Unveil",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Cast a Spell**. **✷On a Success**, choose an illusion, a disguise, or a hidden creature within #Field. Dispel the illusion or reveal the disguise or creature, and it can't hide again until the Scene ends. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "*Cast a Spell* on an illusion, a disguise or a hidden creature within #Field.\n✷ **Success:** the illusion ends, or the disguise or creature is revealed and can't hide again until the Scene ends.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "High Noon",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, take 1 Condition (Afraid or Torn) to declare High Noon until the Scene ends. No one within #Field can be hidden by shadow or darkness, and you and each #Player within #Room add 1 Boost die on your Moves."
+     "text": "Once per Camp, take **1 Condition** (Afraid or Torn) to call High Noon until the Scene ends. Nobody within #Field can hide in shadow, and you and every #Player within #Room add 1 Boost die to Moves."
     },
     {
      "name": "Radiant Shield",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Spend 2 Advantage to cast a shield of light on a #Companion within #Step until the Scene ends, and check boxes on this card equal to your Key Stat. When they take ᴅᴍɢ, uncheck any number to reduce it by 1 each. Uncheck them all when the Scene ends."
+     "text": "Spend **2 Advantage** to shield a #Companion within #Step until the Scene ends. Check boxes on this card equal to your Key Stat. When they take ᴅᴍɢ, uncheck any number to take that much less."
     },
     {
      "name": "Harvest Light",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you **Make Camp** in daylight, spend 2 Advantage. Every #Companion sharing the Camp clears 1 additional HP."
+     "text": "When you *Make Camp* in daylight, spend **2 Advantage**. Every #Companion at camp regains 1 more HP."
     },
     {
      "name": "Sun-Kissed Blade",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "***Once per Camp***, spend 2 Advantage to set a weapon you touch aglow until the Scene ends. Its hits deal 1 extra magical ᴅᴍɢ, or 3 against #Undead and #Shadow."
+     "text": "Once per Camp, spend **2 Advantage** to make a weapon within #Touch glow until the Scene ends. Its hits deal +1 magical ᴅᴍɢ, or +3 to #Undead and #Shadow."
     },
     {
      "name": "Burning Truth",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Cast a Spell** against a #Being within #Step. **✷On a Success**, it can't lie to you until the Scene ends, and any illusion or disguise on it is dispelled. A #Foe also takes 1 Condition (Ashamed). **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "*Cast a Spell* on a #Being within #Step.\n✷ **Success:** it can't lie to you until the Scene ends, and any illusion or disguise on it ends. A #Foe also marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Daylight-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Daylight, gain:\n✦ 1 Boost die on your Moves in bright light.\n✦ #Block (1 Magical).\n✦ Once per Camp, when a #Companion within #Room takes 1 Condition (Torn or Exhausted), you may mark 1 of it instead."
+     "text": "While 4 or more of your Domain cards are from Daylight:\n✦ Add 1 Boost die to your Moves in bright light\n✦ You have #Block (1 Magical)\n✦ Once per Camp, when a #Companion within #Room would take Torn or Exhausted, you can take it instead"
     },
     {
      "name": "Golden Hour",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, take 1 Condition (Exhausted or Angry). Until the Scene ends, #Players within #Field add 1 Boost die on all Moves (max 3) and clear 1 Condition when they roll a Triumph."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry). Until the Scene ends, #Players within #Field add 1 Boost die to every Move, and clear 1 Condition when they roll a Triumph."
     },
     {
      "name": "Solar Flare",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Unleash a Spell**. **✷On a Success**, every #Foe within #Step takes 2 magical ᴅᴍɢ and takes 1 Condition (Torn or Exhausted). **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only."
+     "text": "*Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and marks 1 [[Escalation]].\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only."
     },
     {
      "name": "Daybreak Vow",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, when a #Companion within #Field would **Face Death**, spend 4 Advantage. They instead stay at 1 HP, add 1 Boost die to your next Move, and are bathed in dawn light, clearing all their Conditions."
+     "text": "**Reaction.** Once per Camp, when a #Companion within #Field would have to *Face Death*, spend **4 Advantage**. They stay at 1 HP, clear all their Conditions and add 1 Boost die to their next Move."
     },
     {
      "name": "Zenith Beam",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Once per Camp, spend 3 Advantage and **Unleash a Spell**. **✷On a Success**, a beam of concentrated light strikes a #Foe within #Horizon for 5 magical ᴅᴍɢ, and every other #Foe within #Step of it takes half. #Undead and #Shadow take double. **✷On a Success with Threat**, it works, but take 1 Condition (Afraid or Torn)."
+     "text": "Once per Camp, spend **3 Advantage** and *Unleash a Spell* at a #Foe within #Horizon.\n✷ **Success:** deal 5 magical ᴅᴍɢ, and half to every other #Foe within #Step of it. #Undead and #Shadow take double.\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn)."
     },
     {
      "name": "Dawn Incarnate",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Once per Camp, **Cast a Spell**. **✷On a Success**, until the Scene ends, daylight floods the area within #Field. Each time you make a Move in it, clear 1 Condition. #Foe attacks against you deal 1 less ᴅᴍɢ while you are in it, and shadow or darkness cannot exist there. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or it ends after your next Move."
+     "text": "Once per Camp, *Cast a Spell* to flood everything within #Field with daylight.\n✷ **Success:** until the Scene ends, no shadow can exist there. While you're in it, clear 1 Condition each time you make a Move, and #Foes' attacks deal 1 less ᴅᴍɢ to you.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Eternal Noon",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Once per Camp, spend 4 Advantage and take 1 Condition (Afraid or Torn). Until the Scene ends, no shadow falls within #Horizon of you. #Players in that area add 1 Boost die to Moves, and every #Foe inside takes 1 magical ᴅᴍɢ each time the Oracle makes a soft Move with it."
+     "text": "Once per Camp, spend **4 Advantage** and take **1 Condition** (Afraid or Torn). Until the Scene ends, no shadow falls within #Horizon. #Players there add 1 Boost die to Moves, and a #Foe there takes 1 magical ᴅᴍɢ each time the Oracle makes a soft Move with it."
     }
    ],
    "color": "#F7DC6F"
@@ -48742,147 +48742,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Your glare marks the target, signaling to your team exactly where the weakness lies. The first time you engage a #Foe in a Scene, roll +PRE against it. **✷On a Success**, the next #Player to make an attack against it adds 2 Boost dice. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Torn)."
+     "text": "The first time you face a #Foe each Scene, roll +PRE against it to show your team its weakness.\n✷ **Success:** the next #Player to attack it adds 2 Boost dice.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn)."
     },
     {
      "name": "Commanding Glare",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Spend 2 Advantage and make eye contact with a #Foe within #Step. It becomes [[Harried]] until the Scene ends or the Oracle spends a Move to end it, and it can't move further away from you until it deals ᴅᴍɢ to you or a #Companion."
+     "text": "Spend **2 Advantage** and lock eyes with a #Foe within #Step. It's [[Harried]] until the Scene ends or the Oracle spends a Move, and it can't move away from you until it deals ᴅᴍɢ to you or a #Companion."
     },
     {
      "name": "Weight of Authority",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "You are an unquestioned paragon of conflict. When a #Foe moves to attack you, spend 2 Advantage to make that attack deal 1 less ᴅᴍɢ. If you take no ᴅᴍɢ from it, the #Foe must take 1 Condition (Exhausted or Afraid) before it can attack you again."
+     "text": "**Reaction.** When a #Foe moves to attack you, spend **2 Advantage** to make it deal 1 less ᴅᴍɢ. If you take none, it must mark 1 [[Escalation]] before it can attack you again."
     },
     {
      "name": "Ironbound Presence",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "#Foes treat the area around you (#Step) as difficult terrain. The first #Foe to enter it each Scene takes 2 physical ᴅᴍɢ from stumbling or tripping, and only falls [[Prone]] if the Oracle spends 2 Threat.\n\nEach #Foe that takes ᴅᴍɢ from this card also takes **[[Afraid]]**."
+     "text": "Everything within #Step of you is difficult terrain for #Foes. The first #Foe to enter it each Scene takes 2 physical ᴅᴍɢ and marks 1 [[Escalation]]. The Oracle can spend 2 Threat to have it fall [[Prone]]."
     },
     {
      "name": "Voice That Cannot Be Ignored",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "You are the rock upon which your #Companions' morale is built. While you are conscious, #Companions within #Step can't be frightened. When another #Player within #Step rolls a Failure against a fear effect, you can spend 2 Advantage to let them ignore its consequence (though the failure still stands)."
+     "text": "✦ While you're conscious, #Companions within #Step can't be frightened\n✦ When another #Player within #Step rolls a Failure against something frightening, spend **2 Advantage** to spare them what it does"
     },
     {
      "name": "Dread Mandate",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "In your presence, #Foes feel small, weak, and vulnerable. Any #Foe within #Step of you has no #Block. If it leaves the area, the effect lingers until the end of its next Move."
+     "text": "#Foes within #Step of you have no #Block. If one leaves, this lasts until its next Move ends."
     },
     {
      "name": "Sovereign's Stance",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "You aren't just standing there; you are becoming a living piece of cover, a mobile fortress for your team. Spend 3 Advantage to enter this stance. While it is active, you can't be moved or pushed. Furthermore, any #Companion within #Step can use your armor's #Block and Uses instead of their own."
+     "text": "Spend **3 Advantage** to become living cover. You can't be moved, and any #Companion within #Step can use your armor's #Block and Uses instead of their own. It lasts until you move or the Scene ends."
     },
     {
      "name": "Crown of Threats",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "You issue a mandate to every #Foe within #Step. Spend 2 Advantage. For the rest of the Scene, any time one of those #Foes deals ᴅᴍɢ to you or a #Companion, it must immediately take 1 Condition (Torn or Exhausted) or lose 1 HP."
+     "text": "Spend **2 Advantage** to threaten every #Foe within #Step. For the rest of the Scene, when one deals ᴅᴍɢ to you or a #Companion, it marks 1 [[Escalation]] or loses 1 HP."
     },
     {
      "name": "Unyielding Command",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Your voice carries such terrifying authority that a #Foe's body literally refuses to move against your wishes. Spend 2 Advantage and roll +PRE against a #Foe within #Field that is about to make a Move. **✷On a Success**, it is **[[Stunned]]** until the Oracle next makes a Move with it. **✷On a Success with Threat**, it works, but not **[[Stunned]]**."
+     "text": "**Reaction.** When a #Foe within #Field is about to make a Move, spend **2 Advantage** and roll +PRE against it.\n✷ **Success:** it doesn't make that Move, and it's [[Stunned]].\n✷ **Success with Threat:** it doesn't make that Move, but it isn't [[Stunned]]."
     },
     {
      "name": "Bow or Be Broken",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) and choose up to 3 #Foes within #Field. Roll +PRE against each.\n**✷On a Success**, the #Foe falls [[Prone]], is [[Harried]] until the end of its next Move, and can't take aggressive actions.\n**✷On a Success with Threat**, it takes 2 magical ᴅᴍɢ as it struggles against your commanding presence.\n\nEach #Foe that takes ᴅᴍɢ from this card also takes **[[Afraid]]**."
+     "text": "Take **1 Condition** (Exhausted or Torn) and roll +PRE against up to 3 #Foes within #Field.\n✷ **Success:** it falls [[Prone]], it's [[Harried]], and it can't attack until its next Move ends.\n✷ **Success with Threat:** it fights your will, takes 2 magical ᴅᴍɢ and marks 1 [[Escalation]]."
     },
     {
      "name": "Tyrant's Pulse",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage, take 1 Condition (Exhausted or Angry), and make an attack against a #Foe within #Step. **✷On a Success**, a pulse of force radiates from the point of impact: it and every other #Foe within #Step of it takes an additional 2 ᴅᴍɢ. You are Resilient to this wave, but your #Companions are not. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (shock)."
+     "text": "Spend **2 Advantage**, take **1 Condition** (Exhausted or Angry) and attack a #Foe within #Step.\n✷ **Success:** a pulse of force hits it and everyone else within #Step of it, #Companions too. Each takes 2 more ᴅᴍɢ and [[Suffering]] (shock). You don't.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only."
     },
     {
      "name": "Kneel to Power",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "You exert a localized gravitational force of pure authority. Spend 3 Advantage and make a rage-filled utterance while attacking a #Foe within #Step. **✷On a Success**, every creature within #Step is weakened: #Foes have no #Block, and #Players add 2 Setback dice on Moves, until the end of the Scene. **✷On a Success with Threat**, it works, but take 1 Condition (Angry or Exhausted)."
+     "text": "Spend **3 Advantage** and shout in rage as you attack a #Foe within #Step.\n✷ **Success:** until the Scene ends, #Foes within #Step have no #Block, and other #Players there add 2 Setback dice to Moves.\n✷ **Success with Threat:** the same, but take **1 Condition** (Angry or Exhausted)."
     },
     {
      "name": "Storm of Orders",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "If you deal ᴅᴍɢ to a #Foe during your Move, you can take 1 Condition (Exhausted or Angry) to raise the Storm and pass it to another #Player at the end of your Move. While a #Player holds the Storm, they gain #Block (1 Physical) and deal +1 ᴅᴍɢ, and at the end of their Move they must pass it to a #Player who hasn't held it this Scene. The Storm fades if the Oracle makes a soft Move before it's passed, or if no one is left to take it."
+     "text": "After you deal ᴅᴍɢ to a #Foe on your Move, take **1 Condition** (Exhausted or Angry) to raise the Storm and pass it to another #Player.\n\nWhoever holds it has #Block (1 Physical) and deals +1 ᴅᴍɢ. After their Move, they pass it to a #Player who hasn't held it this Scene. It fades when nobody is left, or if the Oracle makes a soft Move before it's passed."
     },
     {
      "name": "Dread Sync",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn). For the rest of the Scene, any #Foe feature that requires the Oracle to spend Threat costs 1 more Threat to activate. Environments are not affected by this ability."
+     "text": "Take **1 Condition** (Exhausted or Torn). For the rest of the Scene, anything a #Foe does that costs the Oracle Threat costs 1 more."
     },
     {
      "name": "The World Holds Its Breath",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when the Oracle would make a Move, spend 2 Advantage, take 1 Condition (Exhausted or Angry), and roll +CUN. **✷On a Success**, the Oracle doesn't make that Move. Instead, you choose any #Player (including yourself) to act immediately."
+     "text": "**Reaction.** Once per Scene, when the Oracle would make a Move, spend **2 Advantage**, take **1 Condition** (Exhausted or Angry) and roll +CUN.\n✷ **Success:** the Oracle doesn't make it. Choose any #Player to act at once instead, even yourself.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Authority Made Flesh",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Afraid or Torn). For the rest of the Scene, you are a Dead Zone for chaos. Any #Foe within #Step of you can't use Tricks that cost Threat and can't benefit from cover, concealment, or bonuses.\n\nFurthermore, if another #Player within #Step rolls a Failure, you can spend 2 Advantage to turn it into a Success with Threat instead."
+     "text": "Take **1 Condition** (Afraid or Torn). For the rest of the Scene:\n✦ #Foes within #Step can't use Tricks that cost Threat, and get nothing from cover, hiding or bonuses\n✦ When another #Player within #Step rolls a Failure, spend **2 Advantage** to make it a Success with Threat"
     },
     {
      "name": "Master of the Field",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when you make a Move, you can spend 4 Advantage to designate up to 3 #Companions. Each of them can immediately take an action. During these actions, the Oracle can't make a Move, even on a Failure. The Oracle makes their Move only after all three have acted, and only if the final roll warrants it. You can't act again until all three have finished."
+     "text": "Once per Scene, when you make a Move, spend **4 Advantage** to choose up to 3 #Companions. Each acts at once.\n\nThe Oracle can't make a Move until all of them are done, and then only if the last roll calls for it. You can't act again until then either."
     },
     {
      "name": "Sovereign's Shadow",
      "lv": 16,
      "type": "Ability",
      "recall": "0",
-     "text": "You no longer have to take a Move to command the battlefield. Take 1 Condition (Ashamed or Exhausted), select a #Foe, and utter a command to it. Roll +PRE. **✷On a Success**, it must perform a different, non-lethal action of your choosing instead."
+     "text": "Take **1 Condition** (Ashamed or Exhausted) to give a #Foe a command without using your Move. Roll +PRE.\n✷ **Success:** it does what you say instead of what it planned, as long as that isn't deadly to it.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "The Will That Does Not Bend",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Pain is an opinion you can decline to share. Take 1 Condition (Exhausted or Angry) and spend up to 3 Advantage to reduce the HP a creature within #Step of you (including yourself) would lose from a single attack by 1 per Advantage spent."
+     "text": "**Reaction.** When an attack would cost you or a creature within #Step HP, take **1 Condition** (Exhausted or Angry) and spend up to **3 Advantage**. They lose that much less."
     },
     {
      "name": "Dominion Ascendant",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "Your presence on the battlefield bolsters your #Companions. ***Once per Camp***, take 1 Condition (Exhausted or Torn): you and every #Player within #Field add Boost dice to your next Move until it holds 3."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn). You and every #Player within #Field add 3 Boost dice to your next Move."
     },
     {
      "name": "The Final Word",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "Your actions garner an uncanny amount of reverence among your foes. Take 1 Condition (Afraid or Torn) to add 2 Boost dice on *Pull Strings* against a single #Foe, or take 1 Condition (Afraid or Torn) to affect multiple #Foes within #Field."
+     "text": "When you *Pull Strings* on a #Foe, take **1 Condition** (Afraid or Torn) to choose 1:\n✦ Add 2 Boost dice\n✦ Affect any number of #Foes within #Field"
     }
    ],
    "color": "#7F0000"
@@ -48896,147 +48896,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** against a target within #Field. **✷On a Success**, if you rolled a Success, it takes 1 magical ᴅᴍɢ. If you rolled a Success with Threat, it takes 2 magical ᴅᴍɢ. Either way, it gains [[Suffering]] (acid) and its next hit deals half ᴅᴍɢ. **✷On a Failure**, spend 2 Advantage or take 1 Condition (Exhausted or Torn)."
+     "text": "*Unleash a Spell* at a target within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ and [[Suffering]] (acid), and its next hit deals half ᴅᴍɢ.\n✷ **Success with Threat:** the same, but deal 2 magical ᴅᴍɢ.\n✷ **Failure:** take **1 Condition** (Exhausted or Torn) or spend **2 Advantage**."
     },
     {
      "name": "Umbral Veil",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Once per Scene, take 1 Condition (Afraid or Torn) to encase yourself in shadowy energy, and set this card's counter to 3, +1 for each #Foe in the Scene (max 6). When you Face the Odds against an attack, lower it by up to 2 to add 1 Boost die per point to your roll. At the end of the Scene, set it to 0."
+     "text": "Once per Scene, take **1 Condition** (Afraid or Torn) to wrap yourself in shadow. Set this card's counter to 3, +1 for each #Foe in the Scene (max 6). When you *Face the Odds* against an attack, lower it by 1 or 2 to add that many Boost dice. When the Scene ends, set it to 0."
     },
     {
      "name": "Voice of Dread",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "You can magically speak to a creature you can see, tormenting it with your words. **Unleash a Spell** against it. **✷On a Success**, it takes 1 Condition (Exhausted or Afraid) and is frozen with terror, **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "*Unleash a Spell* at a creature you can see to speak in its mind.\n✷ **Success:** it marks 1 [[Escalation]], and it's [[Restrained]] with terror until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Hideous Retribution",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "When a #Companion within #Room takes ᴅᴍɢ from a #Foe you can see, you can **Unleash a Spell** against it. **✷On a Success**, take 1 Condition (Exhausted or Torn) to deal 1 magical ᴅᴍɢ to it. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "**Reaction.** When a #Foe you can see deals ᴅᴍɢ to a #Companion within #Room, *Unleash a Spell* at it.\n✷ **Success:** take **1 Condition** (Exhausted or Torn) to deal 1 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Siphon Essence",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Once per Camp, **Unleash a Spell** against a target within #Step. **✷On a Success**, it takes 2 magical ᴅᴍɢ. If you rolled a Success with Threat, this attack inflicts +1 ᴅᴍɢ. You regain HP equal to the HP it lost from this attack."
+     "text": "Once per Camp, *Unleash a Spell* at a target within #Step.\n✷ **Success:** deal 2 magical ᴅᴍɢ, and regain as much HP as it lost.\n✷ **Success with Threat:** the same, but deal +1 ᴅᴍɢ."
     },
     {
      "name": "Shared Trauma",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "You can transfer suffering from one creature to another. ***Once per Scene***, a willing creature within #Touch loses any amount of HP to restore an equal amount on another willing creature within #Touch."
+     "text": "Once per Scene, a willing creature within #Touch loses any amount of HP, and another willing creature within #Touch regains that much."
     },
     {
      "name": "Terrify",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Unleash a Spell** against a target within #Room. **✷On a Success**, it takes 1 Condition (Torn or Exhausted), and you can make it flee one range away from you (such as #Step to #Room). If you rolled a Success with Threat, it also becomes **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it."
+     "text": "*Unleash a Spell* at a target within #Room.\n✷ **Success:** it marks 1 [[Escalation]], and you can make it flee 1 range away from you.\n✷ **Success with Threat:** the same, and it's [[Vulnerable]] until the Scene ends or the Oracle spends a Move."
     },
     {
      "name": "Chains of Affliction",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) to Chain a target within #Room until the Scene ends or the Oracle spends a Move to end it. When a Chained creature deals ᴅᴍɢ, the target of its attack loses 1 less HP than it normally would. You can have one creature Chained at a time."
+     "text": "Take **1 Condition** (Exhausted or Angry) to Chain a target within #Room until the Scene ends or the Oracle spends a Move. When it deals ᴅᴍɢ, whoever it hits loses 1 less HP. You can have 1 creature Chained at a time."
     },
     {
      "name": "Summon Horror",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Torn) and **Unleash a Spell** to summon an otherworldly creature (#Summoned) that deals 2 magical ᴅᴍɢ to a target within #Field. If the target loses any HP from this attack, it also marks an equal amount of Conditions. After attacking, the creature dissipates. It also gains [[Suffering]] (withering)."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* to call a #Summoned creature from elsewhere at a target within #Field.\n✷ **Success:** it deals 2 magical ᴅᴍɢ and [[Suffering]] (withering), then it's gone. The target marks 1 [[Escalation]] for each HP it loses.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Dire Strike",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "When a target loses HP from an attack you make, you can spend 2 Advantage to drain power from it. Clear 1 Condition."
+     "text": "When your attack costs a target HP, spend **2 Advantage** to clear 1 Condition."
     },
     {
      "name": "Spectral Mist",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "Spend 3 Advantage to conjure an eerie mist that makes you and #Companions of your choice within #Room briefly incorporeal. An incorporeal creature can move through solid objects and is **Resilient** to physical ᴅᴍɢ. It becomes corporeal again after it passes through a solid object or makes a Move. Otherwise, this lasts until the Scene ends."
+     "text": "Spend **3 Advantage**. You and the #Companions you choose within #Room become **Incorporeal** until the Scene ends.\n\n**Incorporeal:** you can move through solid objects, and you're Resilient to physical ᴅᴍɢ. It ends once you've passed through something or made a Move."
     },
     {
      "name": "Darkfire",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Once per Scene, spend any amount of Advantage to target that many #Foes within #Room. Each takes 2 magical ᴅᴍɢ and gains [[Suffering]] (burning) as it is engulfed in dark fire."
+     "text": "Once per Scene, spend any amount of Advantage to choose that many #Foes within #Room. Each takes 2 magical ᴅᴍɢ and [[Suffering]] (burning)."
     },
     {
      "name": "Jump Scare",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "When you deal magical ᴅᴍɢ to a target, you can take 1 Condition (Exhausted or Torn) to teleport within #Touch of it. It becomes **[[Vulnerable]]** until it loses 1 or more HP."
+     "text": "When you deal magical ᴅᴍɢ to a target, take **1 Condition** (Exhausted or Torn) to teleport within #Touch of it. It's [[Vulnerable]] until it loses HP."
     },
     {
      "name": "Dread-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Dread, gain:\n✦ When you roll a Success with Threat, you can take 1 Condition (Afraid or Torn) to cancel 1 Threat on that roll.\n✦ ***Once per Scene***, when you make a roll, add 1 Boost die for each Afraid #Foe within #Room (max 3)."
+     "text": "While 4 or more of your Domain cards are from Dread:\n✦ When you roll a Success with Threat, take **1 Condition** (Afraid or Torn) to cancel 1 Threat\n✦ Once per Scene, add 1 Boost die to a roll for each #Foe within #Room that has marked an Escalation (max 3)"
     },
     {
      "name": "Wall of Hunger",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Cast a Spell**. **✷On a Success**, spend 2 Advantage to create a visible wall of writhing necrotic energy between two points within #Field. It lasts until you lose HP or cast this again. A creature inside the wall when it appears, or that passes through it, takes 1 Condition (Afraid or Torn). **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "*Cast a Spell* to raise a wall of writhing dark between two points within #Field.\n✷ **Success:** spend **2 Advantage**. Any #Player who is in it when it appears, or who crosses it, takes Afraid or Torn. A #Nonplayer marks 1 [[Escalation]] instead. It lasts until you lose HP or cast this again.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Dark Army",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Once per Camp, **Cast a Spell**. **✷On a Success**, summon fiends (#Summoned) that surround and move with you, and set this card's counter to 6. When you deal ᴅᴍɢ to a #Foe within #Step, lower it by up to 2 to add 1 per point to your ᴅᴍɢ. When you take ᴅᴍɢ, lower it by up to 2 to reduce the ᴅᴍɢ by 1 per point. Each point spent is a fiend that acts for you, then vanishes. When you Make Camp, set it to 0. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Once per Camp, *Cast a Spell* to surround yourself with #Summoned fiends.\n✷ **Success:** set this card's counter to 6. When you deal ᴅᴍɢ to a #Foe within #Step, or take ᴅᴍɢ, lower it by 1 or 2 to deal that much more or take that much less.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nEach point is a fiend that acts for you, then vanishes. When you *Make Camp*, set the counter to 0."
     },
     {
      "name": "Eldritch Flesh",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Gain #Block (1 Physical) for every 1 Condition you have marked (max 3).\n\nWhen you roll a Success with Threat, you can spend 3 Advantage to restore 1 Use of your armor."
+     "text": "✦ You have #Block (1 Physical) for each Condition you have (max 3)\n✦ When you roll a Success with Threat, spend **3 Advantage** to restore 1 Use of your armor"
     },
     {
      "name": "Damnation",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "**Unleash a Spell** against a target within #Field. **✷On a Success**, take any number of Conditions (Exhausted or Torn): it takes 2 magical ᴅᴍɢ for each. If this defeats it, every #Foe within #Field of it takes 1 Condition (Torn or Exhausted). **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only."
+     "text": "*Unleash a Spell* at a target within #Field.\n✷ **Success:** take Exhausted, Torn or both. It takes 2 magical ᴅᴍɢ for each. If that defeats it, every #Foe within #Field of it marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Savor the Anguish",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Foe within #Room takes a single hit of 3 or more ᴅᴍɢ (physical or magical), you can clear 1 Condition."
+     "text": "When a #Foe within #Room takes 3 or more ᴅᴍɢ from one hit, clear 1 Condition."
     },
     {
      "name": "Avatar of Terror",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Take 1 Condition (Afraid or Torn) to transform into a creature fueled by fear. While in this form, your hits deal +1 ᴅᴍɢ for each Afraid #Foe within #Room (max +3). You also add 1 Boost die to your next Move when the Oracle spends Threat on a #Foe within #Step of you. Before you make a roll, you must spend 2 Advantage. If you can't, you revert to your normal form."
+     "text": "Take **1 Condition** (Afraid or Torn) to become a creature of fear:\n✦ Your hits deal +1 ᴅᴍɢ for each #Foe within #Room that has marked an Escalation (max +3)\n✦ When the Oracle spends Threat on a #Foe within #Step, add 1 Boost die to your next Move\n✦ Before each roll, spend **2 Advantage**. If you can't, you turn back"
     },
     {
      "name": "Invoke Torment",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "You deal double ᴅᴍɢ to #Foes that have all their Conditions marked. When a #Foe within #Room is defeated with all its Conditions marked, add 1 Boost die to your next Move."
+     "text": "✦ You deal double ᴅᴍɢ to #Foes that have marked 2 or more Escalations\n✦ When one of those #Foes is defeated within #Room, add 1 Boost die to your next Move"
     }
    ],
    "color": "#41877B"
@@ -49050,133 +49050,133 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to draw and strike in one motion against a #Foe within #Touch. Make an **attack**, dealing physical ᴅᴍɢ. If this is your first Move in a fight, you add 1 Boost die to the Move."
+     "text": "Take **1 Condition** (Exhausted or Angry) to draw and strike a #Foe within #Touch in one motion. Attack it, and add 1 Boost die if this is your first Move in the fight."
     },
     {
      "name": "Parting Blow",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When you roll a Success on **Face the Odds** against an attack from within #Touch, take 1 Condition (Exhausted or Angry) to make a free **attack** against the attacker."
+     "text": "When you *Face the Odds* against an attack from within #Touch and roll a Success, take **1 Condition** (Exhausted or Angry) to attack back for free."
     },
     {
      "name": "Reaping Arc",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to sweep your blade in an arc. Make an **attack** against every #Foe within #Touch, dealing physical ᴅᴍɢ to each you hit."
+     "text": "Take **1 Condition** (Exhausted or Angry) to sweep your blade and attack every #Foe within #Touch."
     },
     {
      "name": "Deep Cut",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to open a deep cut on a #Foe within #Touch. Make an **attack**. On a hit, it is **[[Vulnerable]]** until it clears the affliction, the Scene ends, or the Oracle spends a Move to end it."
+     "text": "Take **1 Condition** (Exhausted or Angry) to attack a #Foe within #Touch. If you hit, it's also [[Vulnerable]] until the Scene ends or the Oracle spends a Move."
     },
     {
      "name": "Phantom Step",
      "lv": 4,
      "type": "Ability",
      "recall": "3",
-     "text": "Take 1 Condition (Exhausted or Angry) to move to any location within #Field and make an **attack** against a #Foe within #Touch of your new position, dealing physical ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Angry) to move anywhere within #Field and attack a #Foe within #Touch of where you end up."
     },
     {
      "name": "Helm Splitter",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "Make an attack against a #Foe within #Touch. **✷On a Success**, deal 2 physical ᴅᴍɢ and reduce its #Block by 1 for the rest of the Scene. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Attack a #Foe within #Touch.\n✷ **Success:** deal 2 physical ᴅᴍɢ, and its #Block is 1 lower for the rest of the Scene.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Parrying Stance",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "Enter a defensive stance until your next Move. The next attack that would hit you is parried or deflected toward someone close to you instead (Oracle's choice, including #Companions)."
+     "text": "Take a defensive stance until your next Move. The next attack that would hit you hits someone close to you instead. The Oracle chooses who, and it can be a #Companion."
     },
     {
      "name": "False Opening",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "You can do nothing else with this Move. Feint against a #Foe within #Touch, exposing an opening. The next attack any #Player makes against it before your next Move adds 1 Boost die."
+     "text": "Use your whole Move to feint at a #Foe within #Touch. The next attack any #Player makes against it before your next Move adds 1 Boost die."
     },
     {
      "name": "Steel Cutter",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) and make an attack. **✷On a Success**, deal 3 physical ᴅᴍɢ, ignoring the #Foe's #Block entirely. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and attack.\n✷ **Success:** deal 3 physical ᴅᴍɢ, ignoring #Block.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Unshaken",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "You and one #Companion within #Step become **Resilient** to fear-based effects and can't be frightened until the Scene ends, or until the Oracle spends 6 Threat."
+     "text": "You and 1 #Companion within #Step can't be frightened, until the Scene ends or the Oracle spends 6 Threat."
     },
     {
      "name": "Whirlwind Cut",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Make an attack against every #Foe within #Room. ✷On each Success, that #Foe takes 3 physical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Attack every #Foe within #Room.\n✷ **Success:** each takes 3 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Finishing Blow",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and make an attack against a #Foe within #Touch. **✷On a Success**, it takes 4 physical ᴅᴍɢ. If it is at or below half its HP, it takes 6 instead. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and attack a #Foe within #Touch.\n✷ **Success:** deal 4 physical ᴅᴍɢ, or 6 if it has half its HP or less.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Flash Step",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry). Move to any point within #Field. Up to two #Companions within #Room of you move with you."
+     "text": "Take **1 Condition** (Exhausted or Angry) to move anywhere within #Field. Up to 2 #Companions within #Room come with you."
     },
     {
      "name": "Blade Resonance",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry). You and every #Player within #Room add 1 Boost die to the next attack each of you makes before your next Move."
+     "text": "Take **1 Condition** (Exhausted or Angry). You and every #Player within #Room add 1 Boost die to your next attack, if you make it before your next Move."
     },
     {
      "name": "Dashing Slash",
      "lv": 14,
      "type": "Ability",
      "recall": "0",
-     "text": "Take 1 Condition (Exhausted or Angry) and dash in a straight line up to #Field. Make an attack against each #Foe in the line. ✷On each Success, that #Foe takes 4 physical ᴅᴍɢ and gains [[Suffering]] (bleeding). **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or only [[Suffering]] (bleeding)."
+     "text": "Take **1 Condition** (Exhausted or Angry) to dash in a straight line up to #Field, and attack each #Foe in the line.\n✷ **Success:** each takes 4 physical ᴅᴍɢ and [[Suffering]] (bleeding).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (bleeding)."
     },
     {
      "name": "Cleaving Stroke",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and make an attack against a #Foe within #Touch. **✷On a Success**, it takes 5 physical ᴅᴍɢ and its next attack deals 1 less ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and attack a #Foe within #Touch.\n✷ **Success:** deal 5 physical ᴅᴍɢ, and its next attack deals 1 less ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Master's Command",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage and choose a #Companion within #Field. They immediately take one extra Move."
+     "text": "Spend **2 Advantage** and choose a #Companion within #Field. They make 1 extra Move at once."
     },
     {
      "name": "Final Strike",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and make an attack against a #Foe within #Field. **✷On a Success**, it takes 6 physical ᴅᴍɢ. If 4 or more of your Domain cards are from Duel, it takes 9 instead. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and attack a #Foe within #Field.\n✷ **Success:** deal 6 physical ᴅᴍɢ, or 9 if 4 or more of your Domain cards are from Duel.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Immovable Guard",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage. Until the Scene ends, you can't be moved against your will. Each time you would take a **Critical**, reduce it by 1 (min 1)."
+     "text": "Spend **2 Advantage**. Until the Scene ends, you can't be moved against your will, and Criticals deal 1 less ᴅᴍɢ to you (min 1)."
     }
    ],
    "color": "#6A1B9A"
@@ -49190,147 +49190,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "You take control of an element in an area within #Step and can shape, move, destroy, or temporarily create it freely within #Step. If you use it as a weapon, **Unleash a Spell** against a #Foe within #Step. **✷On a Success**, it takes 2 physical or magical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ.\n\nYou can spend 2 Advantage to choose one:\n✦ The range becomes #Horizon.\n✦ ***Once per Scene***, used as a weapon, you can target an area or a number of additional #Foes equal to your Key Stat, and the ᴅᴍɢ increases by your Key Stat."
+     "text": "Shape, move, destroy or briefly create an element within #Step. To hurt a #Foe within #Step with it, *Unleash a Spell*.\n✷ **Success:** deal 2 physical or magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nSpend **2 Advantage** to choose 1:\n✦ The range becomes #Horizon\n✦ Once per Scene, hit an area, or as many more #Foes as your Key Stat, and deal extra ᴅᴍɢ equal to your Key Stat"
     },
     {
      "name": "Elemental Cataplasm",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "When you Make Camp, check boxes on this card equal to your Key Stat (min 1).\n\nSpend 2 Advantage and uncheck 1 to target a #Companion within #Step, or yourself. They regain 1 HP."
+     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat. Spend **2 Advantage** and uncheck 1 to let yourself or a #Companion within #Step regain 1 HP."
     },
     {
      "name": "Elemental Wonder",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "***Once per Camp***, you can take a few minutes of peace to produce a marvelous elemental show. Describe the show.\n\nYou and every #Companion who witnesses it clear Conditions equal to your Key Stat, divided among them as you choose.\n\nWhen you place this card in your vault, add 2 Boost dice to your next Move."
+     "text": "Once per Camp, take a few quiet minutes to put on a show with the elements. Say what it looks like. You and every #Companion who watches clear Conditions equal to your Key Stat in all, split however you like.\n\nWhen you place this card in your vault, add 2 Boost dice to your next Move."
     },
     {
      "name": "Dispersion",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "You can teleport yourself within #Step. You don't need to see the destination, but if you teleport to an occupied space, you must take 1 Condition (Exhausted or Torn) and place this card in your vault instead of moving. You can also choose one improvement:\n✦ Take 1 Condition (Exhausted or Torn) to teleport a willing target from and to within #Step of you.\n✦ Take 1 Condition (Exhausted or Torn) and **Unleash a Spell**. **✷On a Success**, every #Foe within #Touch of your starting or arrival point that you succeeded against takes 2 magical ᴅᴍɢ. #Companions in that range reduce the next ᴅᴍɢ they take by your Key Stat instead.\n**✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Teleport within #Step, even somewhere you can't see. If something is already there, take **1 Condition** (Exhausted or Torn) and place this card in your vault instead.\n\nYou can also take **1 Condition** (Exhausted or Torn) to choose 1:\n✦ *Bring someone:* a willing target within #Step comes with you\n✦ *Burst:* *Unleash a Spell* at every #Foe within #Touch of where you left or arrived\n\n✷ **Success:** each takes 2 magical ᴅᴍɢ. #Companions in reach take less ᴅᴍɢ from the next hit, by your Key Stat.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Flames of Courage",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "You can take 1 Condition (Exhausted or Torn) to add 1 Boost die to your next Move.\n\nOnce per Camp, you can cancel 1 Threat on that roll, clear 1 Condition, and let another #Player within #Step add 1 Boost die to your next Move. Describe how your words or magic help your #Companion and you find renewed strength."
+     "text": "Take **1 Condition** (Exhausted or Torn) to add 1 Boost die to your next Move.\n\nOnce per Camp, you can also cancel 1 Threat on that roll, clear 1 Condition and add 1 Boost die to the next Move of another #Player within #Step. Say how you encourage them."
     },
     {
      "name": "Elemental Weapon",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Cast a Spell**. **✷On a Success**, you send a wisp of elemental power to a #Companion. Set this card's counter to your Key Stat + 2. Until the Scene ends, you use this spell again, or the counter runs out, when the target makes an attack, they add 1 Boost die on the Move and your Key Stat (min 1) to their ᴅᴍɢ as magical ᴅᴍɢ, then lower the counter by 1. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Cast a Spell* to send a wisp of elemental power to a #Companion.\n✷ **Success:** set this card's counter to your Key Stat + 2. When they attack, lower it by 1. They add 1 Boost die and deal extra magical ᴅᴍɢ equal to your Key Stat. It lasts until the Scene ends or you cast this again.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Intensity",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When you affect a #Foe with a spell, you can mark any amount of Conditions to add one effect to that many affected #Foes. They last until the Scene ends, or until the Oracle spends 2 Threat for each target to end them. Choose among:\n✦ Mark or clear 1 Condition.\n✦ On Fire!: The target gains [[Suffering]] (burning).\n✦ **[[Restrained]]**.\n✦ **[[Vulnerable]]**."
+     "text": "When your Spell affects #Foes, take any number of Conditions to give that many of them 1 of these. It lasts until the Scene ends or the Oracle spends 2 Threat for each:\n✦ It takes [[Suffering]] (burning)\n✦ It's [[Restrained]]\n✦ It's [[Vulnerable]]\n✦ It takes or clears 1 Condition"
     },
     {
      "name": "Elemental Armor",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "While this card is in your loadout, you gain 1 extra Use of armor and #Block (1 Physical).\n\nSpend 3 Advantage to grant yourself and a #Companion within #Step a temporary Use of armor. When this Use of armor is marked because of an attack or ᴅᴍɢ, the source of the attack or ᴅᴍɢ takes 1 magical ᴅᴍɢ."
+     "text": "✦ While this card is in your loadout, you have 1 more Use of armor and #Block (1 Physical)\n✦ Spend **3 Advantage** to give yourself and a #Companion within #Step 1 extra Use of armor for now. When it's marked, the attacker takes 1 magical ᴅᴍɢ"
     },
     {
      "name": "Elemental Spear",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell**. **✷On a Success**, every #Foe in a line extending from you to #Horizon takes 4 magical or physical ᴅᴍɢ (your choice). **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* in a line out to #Horizon.\n✷ **Success:** every #Foe in it takes 4 magical or physical ᴅᴍɢ.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only."
     },
     {
      "name": "Crushing Power",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "When you **Cast a Spell** and add a Trait to the roll, you also add double that Trait's bonus to the spell's ᴅᴍɢ.\n\nIn addition, your spells ignore 1 point of a #Foe's #Block."
+     "text": "✦ When a Trait helps you *Cast a Spell*, the Spell deals +1 ᴅᴍɢ\n✦ Your Spells ignore 1 point of #Block"
     },
     {
      "name": "Regenerative Mist",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "***Once per Camp***, you can conjure a thin magical mist over everything within #Step of you. Everyone in the mist when it appears regains 1 HP.\n\nYou can spend 2 Advantage or take 1 Condition (Exhausted or Angry) to make the mist last until the Scene ends, you die, you place this card in your vault, or you take a **Critical**. If you do, everyone in the mist when it appears also clears HP and/or Conditions equal to your Key Stat, spread among them as you wish. The mist follows you when you move, and everyone you choose in the mist also gains #Block (1 Physical) while it lasts."
+     "text": "Once per Camp, fill everything within #Step with a thin mist. Everyone in it regains 1 HP.\n\nSpend **2 Advantage** or take **1 Condition** (Exhausted or Angry) to keep it going until the Scene ends or a Critical hits you. It follows you, and everyone you choose inside has #Block (1 Physical). They also regain HP and clear Conditions equal to your Key Stat in all, split however you like."
     },
     {
      "name": "Elemental Movement",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "You can move unharmed in any element. You can breathe underwater, swim, climb, fly, and walk on lava.\n\nYou can take a few minutes of peace to take 1 Condition (Exhausted or Angry) and share that benefit with your #Companions until you next **Make Camp**."
+     "text": "You can move through any element unharmed. You can breathe underwater, swim, climb, fly and walk on lava.\n\nTake a few quiet minutes and take **1 Condition** (Exhausted or Angry) to share this with your #Companions until you next *Make Camp*."
     },
     {
      "name": "Elemental Veil",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "**Unleash a Spell**. **✷On a Success**, create a temporary veil of one element between two points within #Field. All creatures in its path must choose a side to be on. Choose one:\n✦ Veil of Air or Water: The veil blocks ranged attacks, and crossing it takes a Success with no Threat on a Face the Odds+AGI roll.\n✦ Veil of Earth or Ice: The veil has 5 HP and reduces ᴅᴍɢ it takes by 6. This version is permanent (though ice may melt).\n✦ Veil of [[Suffering]] (acid), Fire, or Lightning: Anything that passes through the veil takes 2 magical ᴅᴍɢ."
+     "text": "*Unleash a Spell* to raise a veil between two points within #Field. Anyone in the way chooses a side.\n✷ **Success:** choose 1 of the veils below.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n✦ *Air or Water:* it blocks ranged attacks. To cross it, *Face the Odds* with +AGI and roll a Success with no Threat\n✦ *Earth or Ice:* it has 5 HP, takes 1 less ᴅᴍɢ from each hit, and stays for good. Ice can melt\n✦ *Acid, Fire or Lightning:* anything that crosses it takes 2 magical ᴅᴍɢ"
     },
     {
      "name": "Elemental Blast",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "The Recall Cost of this card is always 1.\n\nTake 1 Condition (Exhausted or Torn) and **Unleash a Spell**. **✷On a Success**, every #Foe within #Step takes 3 physical or magical ᴅᴍɢ. **✷On a Success with Threat**, they take half. You must then place a card from your loadout in your vault.\n\nWhen you place this card in your vault, add 1 Boost die to your next Move."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 3 physical or magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ, and you place a card from your loadout in your vault.\n\nWhen you place this card in your vault, add 1 Boost die to your next Move. Its Recall is always 1."
     },
     {
      "name": "Elements-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Elements, gain:\n✦ When you cast a spell, you can teleport to within #Step of any target of the spell.\n✦ When you successfully apply a condition to a #Foe, it takes 1 Condition (Torn or Exhausted)."
+     "text": "While 4 or more of your Domain cards are from Elements:\n✦ When you cast a Spell, you can teleport within #Step of any of its targets\n✦ When your Spell leaves a #Foe [[Suffering]], it also marks 1 [[Escalation]]"
     },
     {
      "name": "Sunder, Melt, and Rust",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "Once per Camp, you can take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against every #Foe within #Step. **✷On a Success**, every #Foe you succeeded against is Sundered until the Oracle spends 2 Threat to end this condition. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nA Sundered #Foe's attacks deal 1 less ᴅᴍɢ and it has no #Block."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each is **Sundered** until the Oracle spends 2 Threat.\n✷ **Success with Threat:** the same, but take the other Condition too.\n\n**Sundered:** it has no #Block, and its attacks deal 1 less ᴅᴍɢ."
     },
     {
      "name": "Terraformation",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "3",
-     "text": "If you have a few minutes of peace, you can take 1 Condition (Ashamed or Exhausted) to perform a ritual. You can then mold the terrain as you see fit, including creating buildings of rock, metal, lava, or ice, or caves, within #Step.\n\nYou can improve the range to #Field by spending 2 Advantage, and to #Horizon by spending 4 Advantage."
+     "text": "Take a few quiet minutes and take **1 Condition** (Ashamed or Exhausted) to reshape the land within #Step. You can make caves, or buildings of rock, metal, lava or ice.\n\nSpend **2 Advantage** to reach out to #Field, or **4 Advantage** for #Horizon."
     },
     {
      "name": "Ethereal Creation",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "You can create and shape Ether, a material that turns into the material it is connected to. When you have a few minutes of peace, you can create any item of Grade 2 (Improved) or lower, provided you have seen such an item before. You must spend Advantage equal to the item's Grade.\n\nAlternatively, you can:\n✦ Spend 2 Advantage to repair a mundane object or building.\n✦ Spend 3 Advantage to clear 1 Use of armor on yourself or a #Companion within #Step.\n✦ Spend 4 Advantage to regain 2 HP on yourself or a #Companion within #Step."
+     "text": "You shape Ether, which turns into whatever it touches. In a few quiet minutes, spend Advantage equal to an item's Grade to make it. It must be an item you've seen, of Grade 2 or lower.\n\nYou can also spend:\n✦ **2 Advantage:** repair an everyday object or a building\n✦ **3 Advantage:** you or a #Companion within #Step restores 1 Use of armor\n✦ **4 Advantage:** you or a #Companion within #Step regains 2 HP"
     },
     {
      "name": "The Floor Is Lava",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) to coat 1 #Step area within #Room with lava. The terrain becomes difficult, and a creature that moves or makes a Move while inside it must lose 1 HP.\n\nThe spell lasts until the end of the Scene (at which point the lava cools in a few minutes)."
+     "text": "Take **1 Condition** (Exhausted or Torn) to cover an area the size of #Step, within #Room, in lava until the Scene ends. It's difficult terrain, and any creature that moves or makes a Move there loses 1 HP."
     },
     {
      "name": "Elemental Deluge",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "**Unleash a Spell**. **✷On a Success**, spend any number of Advantage and mark any number of Conditions and HP to flood the area with elemental power. Every #Foe within #Field that you succeeded against takes physical or magical ᴅᴍɢ equal to 3 per resource spent or marked. If a #Foe loses at least 1 HP, it also takes 1 Condition (Torn or Exhausted).\n\nYou can mark any number of Uses of armor to shield that many #Companions from the ᴅᴍɢ.\n\nOnce you cast this spell successfully, place this card in your vault. You can immediately recall another card with a Recall Cost of 1 from your vault for free."
+     "text": "*Unleash a Spell* at every #Foe within #Field.\n✷ **Success:** spend any amount of Advantage, Conditions and HP. Each takes 3 physical or magical ᴅᴍɢ for each one you spent. Any that lose HP also mark 1 [[Escalation]].\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nMark any number of Uses of armor to shield that many #Companions from it.\n\nThen place this card in your vault. You can swap in a card with Recall 1 for free."
     },
     {
      "name": "Elemental Dragon",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "Once per Camp, you can turn into a dragon of an element of your choice until the end of the Scene.\n\nWhile in this form, you can fly, you don't need a Face the Odds+AGI roll to move to #Field or #Horizon, all your Stats and Key Stat increase by 1 (max 3), you are Resilient to all ᴅᴍɢ, you treat #Step as if it were #Touch, and you deal 1 extra magical ᴅᴍɢ on every attack (including your dragon breath below).\n\nOnce while in this form, **Unleash a Spell** against a #Foe or group within #Step to shower them in your elemental breath. **✷On a Success**, each takes 2 magical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Once per Camp, become a dragon of any element until the Scene ends:\n✦ You can fly, and move to #Field or #Horizon without a roll\n✦ All your Stats go up by 1\n✦ You're Resilient to all ᴅᴍɢ\n✦ You reach out to #Step as if it were #Touch\n✦ Your attacks deal +1 magical ᴅᴍɢ\n\nOnce in this form, *Unleash a Spell* your breath at #Foes within #Step.\n✷ **Success:** each takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     }
    ],
    "color": "#00BBCC"
@@ -49344,133 +49344,133 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "3",
-     "text": "Take 1 Condition (Exhausted or Torn) to throw a prepared vial of essence at another #Player within #Field, giving their next roll 1 Boost die."
+     "text": "Take **1 Condition** (Exhausted or Torn) to throw a vial to another #Player within #Field. They add 1 Boost die to their next roll."
     },
     {
      "name": "Cleansing Vial",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) to throw a vial at a #Companion within #Field, removing one restraining or debilitating effect on them."
+     "text": "Take **1 Condition** (Exhausted or Torn) to throw a vial to a #Companion within #Field. It ends 1 thing that restrains or weakens them."
     },
     {
      "name": "Mending Draught",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) to throw a vial that bursts into restorative essence on a #Companion within #Field. They restore 2 HP."
+     "text": "Take **1 Condition** (Exhausted or Torn) to throw a vial to a #Companion within #Field. They regain 2 HP."
     },
     {
      "name": "Gilded Breath",
      "lv": 4,
      "type": "Ability",
      "recall": "0",
-     "text": "Take 1 Condition (Exhausted or Angry) to throw a vial at a #Companion within #Field who is at 0 HP, restoring 2 HP and letting them make a Move immediately."
+     "text": "Take **1 Condition** (Exhausted or Angry) to throw a vial to a #Companion within #Field who's at 0 HP. They regain 2 HP and make a Move at once."
     },
     {
      "name": "Warding Vial",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to throw a vial that bursts into a protective barrier around a #Companion within #Field and everyone within #Room of them. The next ᴅᴍɢ each takes is reduced by your Key Stat (min 1)."
+     "text": "Take **1 Condition** (Exhausted or Angry) to throw a vial to a #Companion within #Field. They and everyone within #Room of them take less ᴅᴍɢ from the next hit, by your Key Stat."
     },
     {
      "name": "Piercing Vial",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) to throw a vial that shatters into a burst of condensed essence at a #Foe within #Room. **Unleash a Spell**. **✷On a Success**, deal 2 physical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) to throw a vial at a #Foe within #Room, and *Unleash a Spell*.\n✷ **Success:** deal 2 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Vigilance Vial",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to throw a vial at another #Player within #Field that bursts into a sharp, bracing scent. They add 1 Boost die to their next two Moves."
+     "text": "Take **1 Condition** (Exhausted or Angry) to throw a vial to another #Player within #Field. They add 1 Boost die to their next 2 Moves."
     },
     {
      "name": "Regeneration Vial",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage to throw a vial at a #Companion within #Field, restoring 3 HP. You can use this on multiple #Companions, depending on how much Advantage you spend."
+     "text": "Spend **2 Advantage** for each #Companion within #Field you throw a vial to. Each regains 3 HP."
     },
     {
      "name": "Silencing Vial",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) to throw a vial at a #Foe within #Field. **Unleash a Spell**. **✷On a Success**, it can't use spells or other magical techniques until your next Move. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Take **1 Condition** (Exhausted or Torn) to throw a vial at a #Foe within #Field, and *Unleash a Spell*.\n✷ **Success:** it can't use spells or other magic until your next Move.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Chain Vial",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage to throw a vial that bursts and arcs between up to three #Companions within #Field of each other (including yourself, if you choose). Each restores 2 HP."
+     "text": "Spend **2 Advantage** to throw a vial that jumps between up to 3 #Companions within #Field of each other. You can be one of them. Each regains 2 HP."
     },
     {
      "name": "Last Vial",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage to throw a vial at a #Companion within #Field who is at 0 HP, restoring 3 HP and letting them make a Move immediately."
+     "text": "Spend **2 Advantage** to throw a vial to a #Companion within #Field who's at 0 HP. They regain 3 HP and make a Move at once."
     },
     {
      "name": "Healing Spring",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage and choose a point within #Field. Until the Scene ends, the first time each #Companion within #Room of that point makes a Move, they restore 1 HP and clear 1 Condition. This can happen up to three times in total."
+     "text": "Spend **2 Advantage** and choose a point within #Field. Until the Scene ends, the first time each #Companion within #Room of it makes a Move, they regain 1 HP and clear 1 Condition. This works up to three times in total."
     },
     {
      "name": "Reserve Vial",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) and hand a #Companion (or keep for yourself) a prepared vial. Once this Scene, that character can drink it as part of any Move to restore 4 HP and clear all their Conditions. It spoils when the Scene ends if unused."
+     "text": "Take **1 Condition** (Exhausted or Angry) to keep a vial ready, or give it to a #Companion. Whoever has it can drink it as part of any Move this Scene to regain 4 HP and clear all their Conditions. It spoils when the Scene ends."
     },
     {
      "name": "Fortifying Vial",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) and choose up to three #Companions within #Field. Each clears 1 Condition, adds 2 Boost dice on their next **attack**, and deals +1 ᴅᴍɢ with their next hit."
+     "text": "Take **1 Condition** (Exhausted or Angry) and choose up to 3 #Companions within #Field. Each clears 1 Condition, adds 2 Boost dice to their next attack and deals +1 ᴅᴍɢ with their next hit."
     },
     {
      "name": "Full Restoration",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage. A creature within #Field restores 5 HP and clears all their Conditions."
+     "text": "Spend **2 Advantage**. A creature within #Field regains 5 HP and clears all their Conditions."
     },
     {
      "name": "Antidote",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn). Remove every condition and ongoing effect from all #Companions within #Field. Until the Scene ends, they are **Resilient** to conditions, ᴅᴍɢ over time, and stat penalties."
+     "text": "Take **1 Condition** (Exhausted or Torn). Every #Companion within #Field is freed of every condition and lasting effect. Until the Scene ends, they're Resilient to new ones and to ᴅᴍɢ over time."
     },
     {
      "name": "Ruinous Vial",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage and choose a #Foe within #Field. **Unleash a Spell** against every #Foe within #Room of it.\n**✷On a Success**, each takes 5 physical ᴅᴍɢ and is **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, not **[[Vulnerable]]**, or it ends after your next Move."
+     "text": "Spend **2 Advantage** and *Unleash a Spell* at a #Foe within #Field and every other #Foe within #Room of it.\n✷ **Success:** each takes 5 physical ᴅᴍɢ and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, not [[Vulnerable]], or it ends after your next Move."
     },
     {
      "name": "Final Rescue",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage and choose a #Player within #Field who fell this Scene. They immediately return at full HP and clear all their Conditions."
+     "text": "Spend **2 Advantage** and choose a #Player within #Field who fell this Scene. They return at once with full HP and no Conditions."
     },
     {
      "name": "Master Alchemist",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, while 4 or more of your Domain cards are from Elixir, spend 4 Advantage. Tear away essence from the environment and your foes. Restore 4 HP and clear all your Conditions. Until the Scene ends, all your Elixir and Maneuver cards cost 1 Condition, and your Moves add 1 Boost die."
+     "text": "Once per Camp, while 4 or more of your Domain cards are from Elixir, spend **4 Advantage** to draw essence from everything around you. Regain 4 HP and clear all your Conditions.\n\nUntil the Scene ends, your Elixir and Maneuver cards cost only 1 Condition, and you add 1 Boost die to your Moves."
     }
    ],
    "color": "#1E88E5"
@@ -49484,147 +49484,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Spend 2 Advantage to add 1 Boost die to a Move to see through illusions or sense impending danger."
+     "text": "Spend **2 Advantage** to add 1 Boost die to a Move to see through an illusion or sense danger."
     },
     {
      "name": "Stroke of Unluck",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, spend 2 Advantage to subtly alter its fortune. Choose one:\n✦ It is **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it.\n✦ The next Move you or another #Player make against it adds 1 Boost die.\n**✷On a Success with Threat**, choose 1: not **[[Vulnerable]]**, or it ends after your next Move."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** spend **2 Advantage** to twist its luck. It's [[Vulnerable]] until the Scene ends or the Oracle spends a Move, or the next Move you or another #Player makes against it adds 1 Boost die.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "What Comes Next",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "***Once per Camp***, **Cast a Spell**. **✷On a Success**, take 1 Condition (Exhausted or Torn) to glimpse an event pertaining to you or someone you know that will occur within 24 hours.\n**✷On a Success**, you also learn an important factor in how the event will come to pass.\n**✷On a Success with Threat**, take 1 Condition (Exhausted or Torn)."
+     "text": "Once per Camp, *Cast a Spell* to glimpse something that will happen to you or someone you know within 24 hours.\n✷ **Success:** take **1 Condition** (Exhausted or Torn). You also learn 1 important thing that leads to it.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "The Wheel Turns",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Success on **Face the Odds** against an attack from within #Touch, take 1 Condition (Exhausted or Angry) to add 1 Boost die to your next **attack**."
+     "text": "When you *Face the Odds* against an attack from within #Touch and roll a Success, take **1 Condition** (Exhausted or Angry) to add 1 Boost die to your next attack."
     },
     {
      "name": "Threading the Needle",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you or another #Player within #Field makes a Move, take 1 Condition (Exhausted or Angry) to add your Key Stat to it."
+     "text": "When you or another #Player within #Field makes a Move, take **1 Condition** (Exhausted or Angry) to add 2 Boost dice to it."
     },
     {
      "name": "Destined Reverie",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when you or another #Player rolls a Triumph on a Move, you fall into a brief reverie inspired by the moment and add 3 Boost dice to your next Move."
+     "text": "Once per Scene, when you or another #Player rolls a Triumph, add 3 Boost dice to your next Move."
     },
     {
      "name": "Redirect Fate",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Torn) to turn a Move you or a #Companion makes into a Triumph. Read it as a Triumph with nothing else on it."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) to turn a Move you or a #Companion makes into a Triumph, with nothing else on it."
     },
     {
      "name": "A Person Yet Met",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "3",
-     "text": "Spend 4 Advantage to reach out to the forces beyond and become fated to meet a person you've already met. For a moment, the present falls away and you see the location you are fated to meet them at.\n\nPlace this card in your vault. It can't return to your loadout until the fated meeting takes place."
+     "text": "Spend **4 Advantage** to become fated to see someone you've met again. You glimpse the place where it will happen.\n\nPlace this card in your vault. It can't return to your loadout until you've met."
     },
     {
      "name": "Guiding Hand",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Once per Scene, **Cast a Spell**. **✷On a Success**, take 1 Condition (Exhausted or Torn) and choose yourself or a #Companion within #Touch to become Guided until they next Make Camp. You can have only one creature Guided at a time. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nWhen a Guided creature rolls a Failure on a Move, before the consequences take place, you or they can spend 2 Advantage to roll 1 Boost die and add what it shows."
+     "text": "Once per Scene, *Cast a Spell* on yourself or a #Companion within #Touch.\n✷ **Success:** take **1 Condition** (Exhausted or Torn). They're **Guided** until they next *Make Camp*. Only 1 creature can be Guided at a time.\n✷ **Success with Threat:** the same, but take the other Condition too.\n\n**Guided:** when they roll a Failure, you or they can spend **2 Advantage** to add 1 Boost die to that roll."
     },
     {
      "name": "Fate's Design",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "At the start of each Session, roll a d6 for each point of your Key Stat, check that many boxes, and write each result beside a box. These are your Destiny Dice.\n\nWhen you or another #Player makes a Move, you can spend 3 Advantage or take 1 Condition (Exhausted or Angry) to replace one of the rolled dice with one of your Destiny Dice.\n\nAt the end of each Session, uncheck the rest."
+     "text": "When a Session starts, check boxes on this card equal to your Key Stat. These are your Destiny Dice.\n\nWhen you or another #Player makes a Move, uncheck 1 and spend **3 Advantage** or take **1 Condition** (Exhausted or Angry) to turn 1 of the dice to any face. It can't remove a Despair. When the Session ends, uncheck the rest."
     },
     {
      "name": "Portented Victories",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Make Camp, roll a d6 for each point of your Key Stat. For each 5 or 6, check a box on this card (up to 3).\n\n**Reaction.** Take 1 Condition (Exhausted or Torn) and uncheck 1 when a #Foe's attack targets you or a #Companion within #Room to reduce its ᴅᴍɢ to min ᴅᴍɢ."
+     "text": "When you *Make Camp*, roll 1d6 per point of your Key Stat. For each 5 or 6, check a box on this card (up to 3).\n\n**Reaction.** When a #Foe's attack targets you or a #Companion within #Room, take **1 Condition** (Exhausted or Torn) and uncheck 1 to make it deal only 1 ᴅᴍɢ."
     },
     {
      "name": "Unfettered Gaze",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you are targeted by an attack, spend 2 Advantage to gain a bonus to your Battle Move against it equal to your Cunning (max 3)."
+     "text": "**Reaction.** When an attack targets you, spend **2 Advantage** to add Boost dice equal to your Cunning (max 3) to your Battle Move against it."
     },
     {
      "name": "Your Move",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "Once per Camp, **Cast a Spell** and target a #Foe within #Horizon. **✷On a Success**, spend any number of Advantage or mark any number of Conditions to ask the Oracle that many of these:\n✦ What are its motives here?\n✦ What are its current short-term goals?\n✦ Where is it heading next?\n**✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nWhen you encounter a #Foe you've used this spell against, add 1 Boost die on your Moves against it."
+     "text": "Once per Camp, *Cast a Spell* on a #Foe within #Horizon.\n✷ **Success:** spend any amount of Advantage and Conditions to ask the Oracle that many of the questions below.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ What does it want here?\n✦ What are its goals for now?\n✦ Where is it going next?\n\nWhen you meet a #Foe you've cast this on, add 1 Boost die to your Moves against it."
     },
     {
      "name": "Fate-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Fate, gain:\n✦ Add 1 Boost die when you roll Cunning.\n✦ ***Once per Scene***, add 1 Boost die to a Move."
+     "text": "While 4 or more of your Domain cards are from Fate:\n✦ Add 1 Boost die when you roll Cunning\n✦ Once per Scene, add 1 Boost die to a Move"
     },
     {
      "name": "Path of Fortune",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "Once per Camp, **Cast a Spell**. **✷On a Success**, spend 2 Advantage to peer into multiple futures and learn the best possible path to a destination of your choice. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Once per Camp, *Cast a Spell* to look into many futures.\n✷ **Success:** spend **2 Advantage** to learn the best path to any place you choose.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Foresight",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "When a #Foe's attack would deal ᴅᴍɢ to you, **Cast a Spell**. **✷On a Success**, take 1 Condition (Exhausted or Torn) to avoid the attack. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "**Reaction.** When a #Foe's attack would deal ᴅᴍɢ to you, *Cast a Spell*.\n✷ **Success:** take **1 Condition** (Exhausted or Torn) to avoid it.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Possibility Dive",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "When you roll a Failure on a Move, take 1 Condition (Exhausted or Torn) and roll 2 Boost dice. If either shows a Success, treat the roll as a Success with Threat instead."
+     "text": "When you roll a Failure, take **1 Condition** (Exhausted or Torn) and roll 2 Boost dice. If either shows a Success, it's a Success with Threat instead."
     },
     {
      "name": "Absolute Faith",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "At the start of each Session, roll a d6 and note the result. When you make a Move, you can spend the noted d6 to replace one of your rolled dice with it.\n\nWhen you have a few minutes of silence to focus, take 1 Condition (Exhausted or Angry) to reroll it, replacing the recorded result."
+     "text": "When a Session starts, check this card's box. After you roll, uncheck it to turn 1 of your dice to any face. It can't remove a Despair.\n\nIn a few silent minutes, take **1 Condition** (Exhausted or Angry) to check it again."
     },
     {
      "name": "Written In The Stars",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Session, spend 4 Advantage to ask the Oracle one question about anything within the narrative. The Oracle answers plainly, then take 1 Condition (Exhausted or Torn) as this knowledge burdens your mind.\n\nUntil the end of the Session, you can spend 4 Advantage to change one aspect of the question you asked or the answer you were given. Work with the Oracle to decide what this change can be."
+     "text": "Once per Session, spend **4 Advantage** to ask the Oracle 1 question about anything in the story. They answer plainly, and the answer weighs on you: take **1 Condition** (Exhausted or Torn).\n\nUntil the Session ends, you can spend **4 Advantage** to change 1 part of the question or the answer. Work out with the Oracle what that can be."
     },
     {
      "name": "Envoy of Fate",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Take 1 Condition (Exhausted or Angry) to become Fated until the Scene ends, gaining:\n✦ You can reroll any die showing a 1 or 2 on your Moves.\n✦ When your two dice show numbers one apart from each other (such as 3 and 4), treat the roll as a Success."
+     "text": "Take **1 Condition** (Exhausted or Angry) to become Fated until the Scene ends:\n✦ Once per roll, reroll any dice that show nothing\n✦ When your Successes and Failures cancel out, it's a Success"
     },
     {
      "name": "Freeze Fate",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "When you or another #Player Faces Death, you can spend 3 Advantage to roll a d4 instead and note the result.\n\nWhile the die is active, the creature doesn't **Face Death**. It marks its last HP, can't take ᴅᴍɢ, and can't die. After it makes a Move, lower the noted number by 1. When the value reaches 0, the creature dies unless it has unmarked HP.\n\nThen place this card in your vault."
+     "text": "**Reaction.** When you or another #Player would have to *Face Death*, spend **3 Advantage**. Roll 1d4 and set this card's counter to the result.\n\nUntil it reaches 0, they can't take ᴅᴍɢ or die. Lower it by 1 after each Move they make. At 0, they die if they still have no HP. Then place this card in your vault."
     }
    ],
    "color": "#9E9D24"
@@ -49638,147 +49638,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Whenever a #Foe's attack makes you lose 1 or more HP, add 1 Boost die on your next **attack** and your next ᴅᴍɢ."
+     "text": "When a #Foe's attack costs you HP, your next attack adds 1 Boost die and deals +1 ᴅᴍɢ."
     },
     {
      "name": "Intimidating Presence",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend any number of Advantage and Pull Strings against that many #Foes within #Room.\n**✷On a Success**, each is cowed until the Scene ends or the Oracle spends a Move to end it. A cowed #Foe's attacks against you deal 1 less ᴅᴍɢ. **✷On a Success with Threat**, it ends after your next Move."
+     "text": "Spend any amount of Advantage and *Pull Strings* on that many #Foes within #Room.\n✷ **Success:** each is cowed until the Scene ends or the Oracle spends a Move. Its attacks deal 1 less ᴅᴍɢ to you.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Irish Whip",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Whenever you hit with an **attack** within #Touch, you can spend 2 Advantage to force the target to move away from you, up to #Step."
+     "text": "When you hit with an attack within #Touch, spend **2 Advantage** to throw the target up to #Step away."
     },
     {
      "name": "Graceful Exit",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "Once per Session, when you Face Death, every other #Player within #Field adds 2 Boost dice to their next Move."
+     "text": "Once per Session, when you have to *Face Death*, every other #Player within #Field adds 2 Boost dice to their next Move."
     },
     {
      "name": "Submission Hold",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Success on an **attack** within #Touch, you can take 1 Condition (Exhausted or Angry) to lock the #Foe in a hold. It is **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it. While it is **[[Restrained]]** like this, whenever anyone hits it with an **attack**, it takes an additional 1 ᴅᴍɢ."
+     "text": "When you roll a Success on an attack within #Touch, take **1 Condition** (Exhausted or Angry) to lock the #Foe in a hold. It's [[Restrained]] until the Scene ends or the Oracle spends a Move. While you hold it, hits against it deal +1 ᴅᴍɢ."
     },
     {
      "name": "Empowered Momentum",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "Whenever you roll a Triumph, choose another #Player within #Field. They add 1 Boost die to your next Move and clear 1 Condition. You can do this a number of times per Session equal to your Key Stat."
+     "text": "When you roll a Triumph, choose another #Player within #Field. They clear 1 Condition and add 1 Boost die to their next Move. You can do this a number of times per Session equal to your Key Stat."
     },
     {
      "name": "Play the Crowd",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Session, Pull Strings to convince a person or a group of something.\n**✷On a Success**, you and every #Player present add 1 Boost die to all Moves until the Scene ends.\n**✷On a Failure**, you and every #Player present add 1 Setback die to all Moves until the Scene ends.\n**✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "Once per Session, *Pull Strings* to convince a person or a group of something.\n✷ **Success:** you and every #Player there add 1 Boost die to all Moves until the Scene ends.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n✷ **Failure:** you all add 1 Setback die to all Moves until the Scene ends."
     },
     {
      "name": "Battle Senses",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Whenever you hit a #Foe with an attack, you can spend 2 Advantage to add 1 Boost die to your next Move against its attacks."
+     "text": "When you hit a #Foe with an attack, spend **2 Advantage** to add 1 Boost die to your next Move against its attacks."
     },
     {
      "name": "Distracting Attack",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Success on an **attack** against a #Foe, you can spend 2 Advantage. Until the Scene ends or the Oracle spends a Move to end it, its attacks against anyone but you deal 1 less ᴅᴍɢ."
+     "text": "When you roll a Success on an attack, spend **2 Advantage**. The #Foe's attacks on anyone but you deal 1 less ᴅᴍɢ until the Scene ends or the Oracle spends a Move."
     },
     {
      "name": "One-Upmanship",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Whenever a #Foe's attack deals ᴅᴍɢ to you, take 1 Condition (Exhausted or Angry). Your next **attack** against it adds 1 Boost die, and on a hit it deals +1 ᴅᴍɢ."
+     "text": "When a #Foe's attack deals ᴅᴍɢ to you, take **1 Condition** (Exhausted or Angry). Your next attack against it adds 1 Boost die and deals +1 ᴅᴍɢ."
     },
     {
      "name": "Zen-Like Trance",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Camp, take 1 Condition (Exhausted or Angry) to enter a Zen-like trance. Choose one:\n✦ Regain 1 HP or clear 2 Conditions.\n✦ Add 1 Boost die to your Battle Moves (max 3) until you next Make Camp.\n✦ Every #Companion within #Field adds 1 Boost die to their next Move."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) to enter a trance and choose 1:\n✦ Regain 1 HP or clear 2 Conditions\n✦ Add 1 Boost die to your Battle Moves until you next *Make Camp*\n✦ Every #Companion within #Field adds 1 Boost die to their next Move"
     },
     {
      "name": "Hammering Blow",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When you roll a Success on an **attack** within #Touch, you can take 1 Condition (Exhausted or Angry) to make the #Foe lose 1 additional HP."
+     "text": "When you roll a Success on an attack within #Touch, take **1 Condition** (Exhausted or Angry) to make the #Foe lose 1 more HP."
     },
     {
      "name": "Leap of Faith",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "You can give yourself 1 Setback die on a Move. If you still roll a Success, add 1 Boost die to your next Move or clear 1 Condition. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "Add 1 Setback die to your own Move. If you still roll a Success, clear 1 Condition or add 1 Boost die to your next Move."
     },
     {
      "name": "Chokeslam",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "When you roll a Success on an attack within #Touch, you can take 1 Condition (Exhausted or Angry). The #Foe takes an additional 2 physical ᴅᴍɢ and is **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it."
+     "text": "When you roll a Success on an attack within #Touch, take **1 Condition** (Exhausted or Angry) to deal +2 physical ᴅᴍɢ. The #Foe is [[Vulnerable]] until the Scene ends or the Oracle spends a Move."
     },
     {
      "name": "Flair-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Flair, gain:\n✦ Spend 2 Advantage to add 1 Boost die to your next Move.\n✦ Whenever you hit with an attack within #Touch, deal +1 ᴅᴍɢ."
+     "text": "While 4 or more of your Domain cards are from Flair:\n✦ Spend **2 Advantage** to add 1 Boost die to your next Move\n✦ Your hits within #Touch deal +1 ᴅᴍɢ"
     },
     {
      "name": "Confounding Dodge",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Success on **Face the Odds** against an attack from within #Touch, spend 2 Advantage. The attacking #Foe takes the attack's ᴅᴍɢ itself."
+     "text": "When you *Face the Odds* against an attack from within #Touch and roll a Success, spend **2 Advantage**. The attacker takes the ᴅᴍɢ itself."
     },
     {
      "name": "Words As A Weapon",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Whenever you roll a Success on **Pull Strings** against a #Foe, spend 2 Advantage to make it take 1 Condition (Exhausted or Afraid)."
+     "text": "When you *Pull Strings* on a #Foe and roll a Success, spend **2 Advantage** to make it mark 1 [[Escalation]]."
     },
     {
      "name": "All Eyes On Me",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and Pull Strings. **✷On a Success**, every #Player within #Field adds 1 {boost} die to their attacks until the next time you take ᴅᴍɢ. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Pull Strings*.\n✷ **Success:** every #Player within #Field adds 1 Boost die to their attacks until you next take ᴅᴍɢ.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "The Show Must Go On",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "While you have 2 or fewer unmarked HP, #Foe attacks against you deal 1 less ᴅᴍɢ."
+     "text": "While you have 2 HP or less, #Foes' attacks deal 1 less ᴅᴍɢ to you."
     },
     {
      "name": "Emboldened Strikes",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Spend 4 Advantage. Whenever you hit with an **attack**, your next **attack** adds 1 Boost die and deals +1 ᴅᴍɢ. This keeps growing by 1 more with every hit (max 3), until you miss or the Scene ends."
+     "text": "Spend **4 Advantage**. Your next attack after a hit adds 1 Boost die and deals +1 ᴅᴍɢ, and both grow by 1 with every hit (max 3). It lasts until you miss or the Scene ends."
     },
     {
      "name": "Fire In Your Eyes",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "When you roll a Success on an **attack** within #Touch, spend 2 Advantage. Until the Scene ends, you roll against the #Foe with 1 Boost die, its attacks against you deal 1 less ᴅᴍɢ, and each time you hit it, it takes 1 Condition (Torn or Exhausted). The Oracle can spend 2 Threat to end this."
+     "text": "When you roll a Success on an attack within #Touch, spend **2 Advantage**. Until the Scene ends or the Oracle spends 2 Threat, you add 1 Boost die against that #Foe, its attacks deal 1 less ᴅᴍɢ to you, and the next time you hit it, it marks 1 [[Escalation]]."
     }
    ],
    "color": "#E91E63"
@@ -49792,140 +49792,140 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Once per Camp, spend 2 Advantage to conjure small flames around you, and set this card's counter to 2 + your Key Stat. When you make a Move, or a #Foe attacks you from within #Field, you can lower the counter by 1 or 2 to **Unleash a Spell** against a #Foe within #Field as you send the flames toward it. **✷On a Success**, deal 1 magical ᴅᴍɢ per point spent. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Once per Camp, spend **2 Advantage** to surround yourself with small flames. Set this card's counter to 2 + your Key Stat.\n\nWhen you make a Move, or a #Foe within #Field attacks you, lower the counter by 1 or 2 to *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ per point you spent.\n✷ **Success with Threat:** half ᴅᴍɢ."
     },
     {
      "name": "Emberstride",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you move within #Field, you can take 1 Condition (Exhausted or Angry) to roll with your Key Stat instead of Agility as you propel yourself forward with flaming jets. While moving, one #Foe you pass within #Touch takes 1 Condition (Exhausted or Afraid)."
+     "text": "When you move within #Field, take **1 Condition** (Exhausted or Angry) to ride jets of flame. Roll your Key Stat instead of Agility, and 1 #Foe you pass within #Touch marks 1 [[Escalation]]."
     },
     {
      "name": "Warmth",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Cast a Spell**. Once per Scene, ✷on a Success, spend 2 Advantage to create a gentle, warming fire. Every #Companion within #Step either regains 1 HP or clears 1 Condition (choose 1). **✷On a Success with Threat**, half as much (min 1).\n\nWhen you Enjoy Downtime, you can spend 1 Downtime to cast this spell. Every #Member present regains HP or clears Conditions equal to your Key Stat (min 1)."
+     "text": "Once per Scene, *Cast a Spell* to light a gentle fire.\n✷ **Success:** spend **2 Advantage**. Every #Companion within #Step regains 1 HP or clears 1 Condition.\n✷ **Success with Threat:** the same, but only for 1 #Companion.\n\nOr spend 1 Downtime on it when you *Enjoy Downtime*. Then every #Member there regains HP or clears Conditions equal to your Key Stat."
     },
     {
      "name": "Bonfire",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "Once per Camp, when you have a few minutes of Downtime, you can create a warming bonfire. **Cast a Spell**.\n**✷On a Success**, you and every #Player within #Step add 1 Boost die to your next Move and clear 1 Condition.\n**✷On a Success with Threat**, you and every #Player within #Room clear 1 Condition."
+     "text": "Once per Camp, when you have a few quiet minutes, *Cast a Spell* to light a bonfire.\n✷ **Success:** you and every #Player within #Step clear 1 Condition and add 1 Boost die to your next Move.\n✷ **Success with Threat:** you and every #Player within #Step clear 1 Condition."
     },
     {
      "name": "Magma",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell**. **✷On a Success**, take 1 Condition (Exhausted or Torn) to create a melted line of magma between two points within #Step. Every #Foe in the line takes 2 magical ᴅᴍɢ gains [[Suffering]] (burning), and becomes Magma-touched until the Scene ends or the Oracle spends a Move to end it. A Magma-touched creature must take 1 Condition (Exhausted or Afraid) when it moves more than #Step. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, only [[Suffering]] (burning), or it ends after your next Move.\n\nThe magma lingers and deals ᴅᴍɢ to any #Foe that passes through it until it is cooled or extinguished."
+     "text": "*Unleash a Spell* to melt a line between two points within #Step.\n✷ **Success:** take **1 Condition** (Exhausted or Torn). Every #Foe in the line takes 2 magical ᴅᴍɢ and [[Suffering]] (burning), and is **Magma-touched** until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, only [[Suffering]] (burning), or it ends after your next Move.\n\nUntil it cools, the magma deals the same ᴅᴍɢ to any #Foe that crosses it.\n\n**Magma-touched:** it marks 1 [[Escalation]] when it moves more than #Step."
     },
     {
      "name": "Magma Sphere",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "**Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, a roiling sphere of magma deals 2 magical ᴅᴍɢ and the target gains [[Suffering]] (burning) and becomes Magma-touched until the Scene ends or the Oracle spends a Move to end it. A Magma-touched creature must take 1 Condition (Exhausted or Afraid) when it moves more than #Step.\n**✷On a Success with no Threat**, every other #Foe in a line between you and the target takes 3 magical ᴅᴍɢ as well."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ and [[Suffering]] (burning), and it's **Magma-touched** until the Scene ends or the Oracle spends a Move. Every other #Foe in a line between you takes 3 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but only the target is hit.\n\n**Magma-touched:** it marks 1 [[Escalation]] when it moves more than #Step."
     },
     {
      "name": "Power Within",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Camp, take 1 Condition (Exhausted or Angry) and check boxes on this card equal to your Key Stat. While any are checked, your hits deal +1 ᴅᴍɢ. When you make a Move, uncheck 1. When all are unchecked, you can keep this going by taking 1 Condition (Exhausted or Angry) after each Move; otherwise, it ends."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) and check boxes on this card equal to your Key Stat. While any are checked, your hits deal +1 ᴅᴍɢ.\n\nUncheck 1 after each Move you make. When none are left, it ends, unless you take **1 Condition** (Exhausted or Angry) after each Move to keep it going."
     },
     {
      "name": "Flame Step",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "When you can see an open flame within #Horizon, **Cast a Spell**. **✷On a Success**, spend 2 Advantage to engulf yourself in fire and reappear within #Touch of that flame. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Cast a Spell* when you can see an open flame within #Horizon.\n✷ **Success:** spend **2 Advantage** to vanish in fire and reappear within #Touch of that flame.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Pyroclastic Decay",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against a #Foe within #Step. **✷On a Success**, check boxes on this card equal to your Key Stat as specks of flame and magma swirl around it, weakening its defenses. While any are checked, you add 1 Boost die to Moves against it. Uncheck 1 each time you make a Move against it. When all are unchecked, the spell ends. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** embers eat at its defenses. Check boxes on this card equal to your Key Stat. While any are checked, add 1 Boost die to your Moves against it, and uncheck 1 after each.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Fissure",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Spend 3 Advantage to create a fissure within #Step of you. When it opens, **Unleash a Spell** against every #Foe within #Touch of it. **✷On a Success**, each takes 2 magical ᴅᴍɢ and gains [[Suffering]] (burning) as the fissure erupts with lava. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning).\n\nThe fissure lingers and can be reactivated by taking 1 Condition (Exhausted or Torn), repeating the effect. When you end this spell, the fissure closes, leaving no trace."
+     "text": "Spend **3 Advantage** to open a fissure within #Step, and *Unleash a Spell* at every #Foe within #Touch of it.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning).\n\nIt stays open until you close it. Take **1 Condition** (Exhausted or Torn) to make it erupt again, with a new roll."
     },
     {
      "name": "Kindling",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When you **Cast a Spell**, you can take 1 Condition (Exhausted or Torn) to add 1 Boost die to the roll."
+     "text": "When you *Cast a Spell*, take **1 Condition** (Exhausted or Torn) to add 1 Boost die."
     },
     {
      "name": "Foresight of Flame",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Camp***, when you have a few minutes of peace, create a small fire to try to read the future. Spend 3 Advantage and ask a question about the near future. Roll 1d6:\n✦ 1-2: You smell a scent relating to your question.\n✦ 3-4: You see a burning image relating to your question.\n✦ 5-6: You hear a crackling noise related to your question."
+     "text": "Once per Camp, when you have a few quiet minutes, light a small fire, spend **3 Advantage** and ask 1 question about the near future. Roll 1d6 to see how it answers:\n✦ **1-2:** with a scent\n✦ **3-4:** with an image in the flames\n✦ **5-6:** with a sound in the crackling"
     },
     {
      "name": "Smokescreen",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Camp, **Cast a Spell**. **✷On a Success**, take 1 Condition (Exhausted or Torn) to create a large puff of smoke that obscures everything within #Step of you. You and every #Companion you choose within the smoke are Obscured until the Scene ends or the Oracle spends a Move to end it. The Oracle must spend 2 Threat for a #Foe to single out an Obscured creature. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nWhen you leave the smoke, you can ignite it, dealing 4 magical ᴅᴍɢ to every #Foe inside. Once ignited, the smokescreen disappears."
+     "text": "Once per Camp, *Cast a Spell* to fill the air with smoke.\n✷ **Success:** take **1 Condition** (Exhausted or Torn). Smoke covers everything within #Step until the Scene ends or the Oracle spends a Move. Inside it, you and the #Companions you choose are **Obscured**.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\nWhen you leave the smoke, you can ignite it: it deals 4 magical ᴅᴍɢ to every #Foe inside, and it's gone.\n\n**Obscured:** the Oracle must spend 2 Threat for a #Foe to single you out."
     },
     {
      "name": "Flame-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Flame, gain:\n✦ While you are at half HP or less, gain a bonus to your Moves equal to your Key Stat (min 1).\n✦ When you mark HP from magical ᴅᴍɢ, clear 1 Condition."
+     "text": "While 4 or more of your Domain cards are from Flame:\n✦ At half HP or less, add 1 Boost die to your Moves\n✦ When magical ᴅᴍɢ costs you HP, clear 1 Condition"
     },
     {
      "name": "Ring of Fire",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Unleash a Spell**. **✷On a Success**, spend 2 Advantage to create a ring of fire around you that follows you as you move, covering everything within #Step. You and every #Companion inside the ring gain +1 magical ᴅᴍɢ.\nWhen you cast it, every #Foe inside the ring takes 2 magical ᴅᴍɢ and gains [[Suffering]] (burning). **✷On a Success with Threat**, they take half and gain [[Suffering]] (burning).\n\nSet this card's counter to 8. Each time you or another #Player makes a Move while inside the ring, lower it by 1. When it would drop below 1, the spell ends."
+     "text": "*Unleash a Spell* to raise a ring of fire around you.\n✷ **Success:** spend **2 Advantage**. The ring covers everything within #Step and moves with you. Every #Foe inside takes 2 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nWhile inside, you and your #Companions deal +1 magical ᴅᴍɢ. Set this card's counter to 8, and lower it by 1 each time a #Player inside makes a Move. At 0, the ring ends."
     },
     {
      "name": "Fire Beam",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Unleash a Spell** against a #Foe within #Horizon. Once per Camp, ✷on a Success, you send a beam of flames in a straight line, dealing 3 magical ᴅᴍɢ to the target, inflicting [[Suffering]] (burning), and Blasting it until the Scene ends or the Oracle spends a Move to end it. The Oracle must spend 3 Threat for a Blasted #Foe to make a Move, and rolls against it add 1 Boost die.\n**✷On a Success**, every other #Foe in the line takes 2 magical ᴅᴍɢ."
+     "text": "Once per Camp, *Unleash a Spell* at a #Foe within #Horizon.\n✷ **Success:** deal 3 magical ᴅᴍɢ and [[Suffering]] (burning), and it's **Blasted** until the Scene ends or the Oracle spends a Move. Every other #Foe in the line takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but only the target is hit.\n\n**Blasted:** rolls against it add 1 Boost die, and the Oracle must spend 3 Threat to make a Move with it."
     },
     {
      "name": "Heated",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Unleash a Spell** against a #Foe within #Step. Once per Camp, ✷on a Success, it takes 2 magical ᴅᴍɢ and becomes Heated. A Heated #Foe takes 1 Condition (Torn or Exhausted) each time the Oracle makes a soft Move with it. **✷On a Success with Threat**, half ᴅᴍɢ.\n\nSet this card's counter to 4. Each time the Oracle makes a soft Move with the #Foe, or spends 2 Threat to cool it, lower it by 1. When it reaches 0, the spell ends."
+     "text": "Once per Camp, *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 2 magical ᴅᴍɢ, and it's **Heated**. Set this card's counter to 4.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Heated:** each time the Oracle makes a soft Move with it, it marks 1 [[Escalation]] and you lower the counter by 1. The Oracle can also spend 2 Threat to lower it by 1. At 0, the spell ends."
     },
     {
      "name": "Eruption",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Once per Camp, choose a point within #Field as magma and flames erupt from the ground. **Unleash a Spell** against every #Foe within #Step of the point. **✷On a Success**, mark any amount of Conditions. Every #Foe hit loses 1 HP per Conditions marked and gains [[Suffering]] (burning). **✷On a Success with Threat**, it works, but only [[Suffering]] (burning)."
+     "text": "Once per Camp, choose a point within #Field and *Unleash a Spell* at every #Foe within #Step of it.\n✷ **Success:** take any number of Conditions (Angry, Exhausted, Ashamed, Afraid or Torn). Each #Foe loses 1 HP per Condition and takes [[Suffering]] (burning).\n✷ **Success with Threat:** they only take [[Suffering]] (burning)."
     },
     {
      "name": "Molten Storm",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "**Unleash a Spell** against every #Foe within #Field. **✷On a Success** against any, spend 3 Advantage to deal 2 magical ᴅᴍɢ and [[Suffering]] (burning) to each of them as a storm of magma falls around the area. Every other #Foe within #Touch of a hit #Foe takes 1 magical ᴅᴍɢ, or half if you rolled a Success with no Threat."
+     "text": "*Unleash a Spell* at every #Foe within #Field.\n✷ **Success:** spend **3 Advantage**. Each takes 2 magical ᴅᴍɢ and [[Suffering]] (burning), and any other #Foe within #Touch of them takes 1 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but nobody else is hit."
     },
     {
      "name": "Perfect Warmth",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Make Camp, set this card's counter to your Key Stat (your Warmth Dice). You can lower it by 1 to rejuvenate yourself or a #Companion within #Step: clear 2 in all, split between Conditions and HP however you wish."
+     "text": "When you *Make Camp*, set this card's counter to your Key Stat. Lower it by 1 to warm yourself or a #Companion within #Step. They clear Conditions and regain HP, 2 in all, split however you like."
     }
    ],
    "color": "#D4380D"
@@ -49939,147 +49939,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "2",
-     "text": "You make good armor and also easily maintain what you wear. When you repair your armor during Downtime, your #Companions also clear 1 marked Use of armor.\n\n*Once per Scene*, you can use this card instead of marking a Use of armor to reduce ᴅᴍɢ with your armor."
+     "text": "✦ When you *Enjoy Downtime*, you work on your #Companions' armor too. Each has 1 more Use until you next *Make Camp*\n✦ Once per Scene, lower a hit with your armor without marking a Use"
     },
     {
      "name": "Gunsmith",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "While this card is in your loadout, give 2 out of 4 bonuses to a single physical ranged weapon you possess:\n✦ Visor: 2 Boost dice on **attacks** with it, but it becomes #Two-Handed.\n✦ Magazine: It must have #Stocked. Its #Stocked value is increased by 2.\n✦ Fine Tune: Add 1 Boost die to its ᴅᴍɢ.\n✦ Range Finder: Its longest range becomes one step longer.\n\nYou can change which of your weapons it applies to, and which bonuses it has, with a Craft & Repair.\n\nYou can't recall this card except during Downtime."
+     "text": "While this card is in your loadout, 1 physical ranged weapon of yours has 2 of these:\n✦ *Visor:* add 2 Boost dice to attacks with it, but it's #Two-Handed\n✦ *Magazine:* its #Stocked goes up by 2, if it has it\n✦ *Fine Tune:* it deals +1 ᴅᴍɢ\n✦ *Range Finder:* its longest range is 1 step longer\n\nChange the weapon or the bonuses when you *Craft & Repair*. You can only swap this card in during Downtime."
     },
     {
      "name": "Spring Loader Gear",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "During Downtime, you can equip an extra Primary or Secondary weapon. It isn't readily available, but once per Scene you can activate the Spring Loader Gear to immediately ready that weapon, dropping whatever you had in your hand.\n\nWhen retracted, the weapon is otherwise hard to spot. Noticing it on you requires a Success on Unearth Secrets.\n\nYou can't recall this card except during Downtime."
+     "text": "During Downtime, hide an extra Primary or Secondary weapon on you. Once per Scene, ready it at once, dropping whatever you held.\n\nWhile it's hidden, someone must *Unearth Secrets* and roll a Success to notice it. You can only swap this card in during Downtime."
     },
     {
      "name": "Artificer",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Craft & Repair, you can make little packets of pyrotechnics: set this card's counter to your Agility + 2 (Powder). Keep Powder until spent.\n\nWhen you hit with an attack using a physical ranged weapon, you can spend 1 Powder to add one of these:\n✦ Explosive: Also deals half the ᴅᴍɢ as magical ᴅᴍɢ to every creature within #Step of the target.\n✦ Fire: The next time the target acts, it takes half this ᴅᴍɢ as magical ᴅᴍɢ.\n✦ Flash: The target and every #Foe with sight within #Step of the impact deal 1 less ᴅᴍɢ with their next attack.\n✦ Smoke: Everyone within #Step of the impact is **[[Hidden]]** until they move or act."
+     "text": "When you *Craft & Repair*, you can make packets of Powder: set this card's counter to your Agility + 2. They keep until you spend them.\n\nWhen you hit with a physical ranged weapon, spend 1 Powder to choose 1:\n✦ *Explosive:* every creature within #Step of the target takes half the ᴅᴍɢ, as magical ᴅᴍɢ\n✦ *Fire:* the next time the target acts, it takes half the ᴅᴍɢ again, as magical ᴅᴍɢ\n✦ *Flash:* the target and every #Foe within #Step that can see deals 1 less ᴅᴍɢ with its next attack\n✦ *Smoke:* everyone within #Step of the target is [[Hidden]] until they move or act"
     },
     {
      "name": "Between Breaths",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "As long as you don't move and don't switch weapons this Move, you can take 1 Condition (Exhausted or Torn) to attack with a weapon at #Field or #Horizon, adding the weapon's stat to the roll a second time and adding it to the ᴅᴍɢ."
+     "text": "If you don't move or switch weapons, take **1 Condition** (Exhausted or Torn) to attack at #Field or #Horizon with 2 more Boost dice and +1 ᴅᴍɢ."
     },
     {
      "name": "Mechanized Weapon",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "One of your weapons is now Mechanized! You can only use it while this card is in your loadout. When you Make Camp, raise this card's counter by 3 (Fuel, max 6). Keep Fuel until spent.\n\nWhen you make an attack with the Mechanized weapon, you can spend 1 Fuel to deal +1 ᴅᴍɢ and add your Key Stat (min 1). You can spend a second Fuel to apply this twice.\n\nWithout Fuel, the Mechanized weapon only deals half ᴅᴍɢ.\n\nYou can change which weapon is Mechanized with a Craft & Repair."
+     "text": "One of your weapons is Mechanized, and only works while this card is in your loadout. When you *Make Camp*, raise this card's counter by 3 (max 6). This is Fuel, and it keeps until you spend it.\n\nWhen you attack with it, spend 1 Fuel to deal extra ᴅᴍɢ equal to 1 + your Key Stat, or 2 Fuel to do that twice. Without Fuel, it only deals half ᴅᴍɢ.\n\nChange which weapon it is when you *Craft & Repair*."
     },
     {
      "name": "Pocket Workshop",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "You have a carry-around, small magical set of light tools to work on the go.\n\nWhen you repair your armor during Downtime, you can do it one additional time for free.\n\nAlso, once per Camp, you can fulfill 1 additional requirement of a Craft & Repair for free, if it involves crafting or repairing something."
+     "text": "You carry a small set of magical tools.\n✦ When you *Enjoy Downtime*, your armor has 1 more Use until you next *Make Camp*\n✦ Once per Camp, when you *Craft & Repair*, meet 1 of its requirements for free"
     },
     {
      "name": "Machinist",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "You can create complex mechanical items, like hand-cranked tools, articulated toys, or prosthetic limbs.\n\nWith a Craft & Repair of 3 requirements, you can also create a pet-size automaton construct running on heat and steam. It needs 1 Fuel (from any Forge card) each time you **Make Camp** to keep going, or it falls apart and must be recreated.\n\nEach automaton has your Brawn and Agility. It can equip and use 1 weapon and rolls ᴅᴍɢ with one fewer die. It can endure 2 hits of more than 10 ᴅᴍɢ before collapsing on the 3rd. It only acts on your command."
+     "text": "You can build complex machines, like hand-cranked tools, moving toys or false limbs.\n\nWhen you *Craft & Repair* with 3 requirements, you can also build an automaton the size of a pet. It has your Brawn and Agility, can use 1 weapon for 1 less ᴅᴍɢ, and only acts when you say so. It falls apart the third time a hit deals it 3 or more ᴅᴍɢ.\n\nEach time you *Make Camp*, it needs 1 Fuel from a Forge card, or it falls apart."
     },
     {
      "name": "Tempered Coating",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "Working with melted metals and blazing furnaces all day long, you've learned the hard way how to protect yourself from the heat and hazardous projections.\n\nWhile this card is in your loadout, you are **Resilient** to ᴅᴍɢ from heat and fire sources and gain #Block (1 Physical)."
+     "text": "While this card is in your loadout, you're Resilient to heat and fire, and you have #Block (1 Physical)."
     },
     {
      "name": "Grenadier",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Craft & Repair, you can make explosives: set this card's counter to your Agility (min 1). Keep them until spent.\n\nSpend 1 explosive to deal 2 magical ᴅᴍɢ using your Intellect in one of these ways:\n✦ Grenade: Throw it up to #Room and make an attack using Agility. **✷On a Success**, also deal half ᴅᴍɢ to every #Foe within #Step of the impact.\n✦ Trap: Set a simple trap that blasts a #Step area. Roll Agility. **✷On a Success**, it triggers as you intended.\n✦ Demolition: Roll Intellect. **✷On a Success**, you destroy a wall or small building, and deal double ᴅᴍɢ within #Touch.\n**✷On a Success with Threat**, choose 1: half ᴅᴍɢ, it ends after your next Move, or one #Foe only."
+     "text": "When you *Craft & Repair*, you can make explosives: set this card's counter to your Agility. They keep until you spend them.\n\nSpend 1 to deal 2 magical ᴅᴍɢ in 1 of these ways:\n✦ *Grenade:* throw it up to #Room and attack with your Agility. A Success also deals half ᴅᴍɢ to every #Foe within #Step of the target\n✦ *Trap:* roll Agility to rig an area the size of #Step. On a Success, it goes off when you want\n✦ *Demolition:* roll Intellect. A Success destroys a wall or small building, and deals double ᴅᴍɢ within #Touch\n\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, it ends after your next Move, or 1 #Foe only."
     },
     {
      "name": "Steampack",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "You are equipped with a Steampack, a large backpack contraption that shoots scorching jets of steam to make you jump far. When you Make Camp, raise this card's counter by 3 (Fuel, max 6).\n\nWhen you move as part of an action, you can spend 1 Fuel to go up to #Field, jumping over obstacles. When you're attacked, you can spend 1 Fuel to shift within #Step and add 1 Boost die on your Battle Move against that attack.\n\nYou can only swap this card in or out when you Enjoy Downtime."
+     "text": "You wear a big pack that shoots jets of steam. When you *Make Camp*, raise this card's counter by 3 (max 6). This is Fuel. Spend 1 Fuel to choose 1:\n✦ When you move, go up to #Field and jump over anything in the way\n✦ When you're attacked, move within #Step and add 1 Boost die to your Battle Move against it\n\nYou can only swap this card when you *Enjoy Downtime*."
     },
     {
      "name": "Alchemical Charge",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "When you Craft & Repair, you can move Powder, explosives, or Fuel from your other Forge cards into this card's boxes (up to your Intellect, max 3). Note which kind each box holds. Keep them until spent.\n\nSpend 2 Advantage and uncheck 1 box. Its kind decides the effect:\n✦ Powder: Use it on a ranged attack like normal Powder. It also reveals everything invisible and **[[Hidden]]** within #Room of the impact.\n✦ Explosive: Use it like a normal explosive, but double the ᴅᴍɢ.\n✦ Fuel: Shoot a cone of flame up to #Room, dealing 4 magical ᴅᴍɢ to every creature inside. Anything flammable catches fire."
+     "text": "When you *Craft & Repair*, you can move Powder, explosives or Fuel from your other Forge cards into this card's boxes (up to your Intellect, max 3). Note which kind each box holds.\n\nSpend **2 Advantage** and uncheck 1 box to use it:\n✦ *Powder:* use it as usual. It also reveals everything invisible or [[Hidden]] within #Room of the target\n✦ *Explosive:* use it as usual, for double ᴅᴍɢ\n✦ *Fuel:* a cone of flame out to #Room deals 4 magical ᴅᴍɢ to every creature in it, and sets fire to anything that burns"
     },
     {
      "name": "Refurbishing Touch",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "By collecting broken pieces, spending a little time to match them, and a little magic, you can mend what was broken or shattered.\n\nDuring Downtime, you can spend 2 Advantage to repair your armor one more time, or fulfill 1 more requirement of a Craft & Repair if it's about fixing something.\n\nOutside Downtime, you can spend 2 Advantage to clear 1 marked Use of armor on your own armor, or on someone else's that you can touch within #Touch."
+     "text": "A little time and magic can mend what was broken.\n✦ Spend **2 Advantage** to restore 1 Use of your armor, or of someone's within #Touch\n✦ During Downtime, spend **2 Advantage** to meet 1 requirement when you *Craft & Repair* to fix something"
     },
     {
      "name": "Forge Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Forge, gain:\n✦ Add 1 Boost die when you roll Brawn.\n✦ Once per Scene, when you would spend Ammunition, don't.\n✦ Gain +1 Downtime each time you Enjoy Downtime."
+     "text": "While 4 or more of your Domain cards are from Forge:\n✦ Add 1 Boost die when you roll Brawn\n✦ Once per Scene, when you would spend Ammunition, don't\n✦ When you *Enjoy Downtime*, you have 1 more Downtime"
     },
     {
      "name": "Volcanic Heart",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "While this card is in your loadout, you are Resilient to cold ᴅᴍɢ.\n\nSpend 2 Advantage to cast a temporary Warm aura within #Step, giving Resilience to cold ᴅᴍɢ to every #Companion inside, and melting any ice into liquid water.\n\nWhile your Warm aura is active, you can take 1 Condition (Exhausted or Torn) to temporarily extend the aura and its effects to #Room. When you do, every #Foe within #Step takes 1 magical ᴅᴍɢ from the intense heat each time the Oracle makes a soft Move with it."
+     "text": "While this card is in your loadout, you're Resilient to cold.\n\nSpend **2 Advantage** to give off a warm aura out to #Step until the Scene ends. It melts ice, and every #Companion inside is Resilient to cold.\n\nWhile it's on, take **1 Condition** (Exhausted or Torn) to spread it out to #Room. Then a #Foe within #Step takes 1 magical ᴅᴍɢ each time the Oracle makes a soft Move with it."
     },
     {
      "name": "Fusecore",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "You have built a powerful Fusecore, a bag-size magical device that can power your machines. It holds Fuel on this card's counter, up to your Intellect + 1. When you Enjoy Downtime, spend 1 Downtime to refill it.\n\nAt any time, spend 2 Advantage to either raise the counter by 1, OR move 2 Fuel from it to your other Forge cards that use Fuel.\n\nIf you take a **Critical** while you have no Uses of armor left, or if someone sets an explosive on it, the Fusecore explodes after your next Move. It deals 5 magical ᴅᴍɢ to everything within #Horizon, plus 3 for each Fuel left. Then place this card in your vault permanently."
+     "text": "You've built a Fusecore, a bag-sized device that powers your machines. this card's counter holds its Fuel, up to your Intellect + 1. When you *Enjoy Downtime*, spend 1 Downtime to refill it.\n\nSpend **2 Advantage** to add 1 Fuel to it, or to move 2 Fuel from it to your other Forge cards.\n\nIf a Critical hits you while your armor has no Uses left, or someone sets an explosive on it, it explodes after your next Move. It deals 5 magical ᴅᴍɢ to everything within #Horizon, +3 for each Fuel left. Then place this card in your vault for good."
     },
     {
      "name": "Masterpiece",
      "lv": 14,
      "type": "Ability",
      "recall": "0",
-     "text": "With a Craft & Repair of 4 requirements, you can create an object of unprecedented quality, beyond all expectations: a very unique work of art, your own Masterpiece. It can be a weapon, armor, or an item that can be manipulated and carried around. It is equivalent to, or better than, the best gear. It has its own unique name. Add this Masterpiece to your inventory.\n\nYou only have so much creativity to offer. When you're done, place this card in your vault permanently."
+     "text": "When you *Craft & Repair* with 4 requirements, you can make your Masterpiece: a weapon, armor or item you can carry, as good as the best gear or better. Name it, and add it to your inventory.\n\nThen place this card in your vault for good."
     },
     {
      "name": "Oblivion Detonator",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "After a Craft & Repair of 4 requirements spent preparing Oblivion Detonator, you can spend 1 Powder, 1 explosive, AND 1 Fuel from your other Forge cards to check this card's box (the Oblivion charge). It holds only one, and it's lost if this card goes to your vault.\n\nUse the Oblivion charge as an explosive or a hand grenade. When it explodes:\n✦ Every #Foe within #Field is engulfed in a sphere of absolute darkness and silence until the end of its next Move, and takes 3 magical ᴅᴍɢ using your Intellect from the freezing cold.\n✦ Every #Foe beyond #Field but within #Horizon takes 2 magical ᴅᴍɢ using your Intellect from the fiery blast.\n\n#Players within #Horizon can Face the Odds to take half ᴅᴍɢ."
+     "text": "When you *Craft & Repair* with 4 requirements to prepare this, spend 1 Powder, 1 explosive and 1 Fuel from your other Forge cards to check this card's box. This is the Oblivion charge, and it's lost if this card goes to your vault.\n\nUse the charge as an explosive or a grenade. When it goes off:\n✦ Every #Foe within #Field is lost in darkness and silence until its next Move ends, and takes 3 magical ᴅᴍɢ\n✦ Every #Foe from there out to #Horizon takes 2 magical ᴅᴍɢ\n\n#Players within #Horizon can *Face the Odds* to take half."
     },
     {
      "name": "War Machine",
      "lv": 16,
      "type": "Ability",
      "recall": "0",
-     "text": "You are now wearing a hefty exoskeleton, made of metal and fury. When you Make Camp, raise this card's counter by 3 (Fuel, max 6).\n\nThe War Machine is your armor now, giving you #Block (1 Physical) and 4 Uses of armor. You can spend 1 Fuel to use one of these:\n✦ Double your Brawn until the Scene ends. This doesn't stack with itself.\n✦ Clear 1 marked Use of armor.\n✦ End a **[[Restrained]]** condition affecting you.\n✦ Add 1 Boost die to the ᴅᴍɢ of a Brawn-based attack.\n✦ Push a #Foe you hit back up to #Room.\n\nYou can only swap this card in or out when you Enjoy Downtime."
+     "text": "You wear an exoskeleton as your armor. It has #Block (1 Physical) and 4 Uses. When you *Make Camp*, raise this card's counter by 3 (max 6). This is Fuel. Spend 1 Fuel to choose 1:\n✦ Double your Brawn until the Scene ends (only once)\n✦ Restore 1 Use of armor\n✦ End [[Restrained]] on you\n✦ Deal +1 ᴅᴍɢ with a Brawn attack\n✦ Push a #Foe you hit back up to #Room\n\nYou can only swap this card when you *Enjoy Downtime*."
     },
     {
      "name": "Blood Fuel",
      "lv": 18,
      "type": "Ability",
      "recall": "6",
-     "text": "When you pick this card, add it to your loadout. Whenever this card leaves your loadout, you must lose 4 HP immediately.\n\nThe most powerful source of energy is life. You plug yourself into your own machines, fusing with them. Whenever you would spend 1 Fuel from any of your Forge cards, you can lose 1 HP instead.\n\nYou can also spend 2 Advantage and 1 Fuel from any of your Forge cards to restore 1 HP."
+     "text": "When you take this card, add it to your loadout. When it leaves your loadout, lose 4 HP.\n\nYou're plugged into your own machines:\n✦ When you would spend 1 Fuel, you can lose 1 HP instead\n✦ Spend **2 Advantage** and 1 Fuel to regain 1 HP"
     },
     {
      "name": "Deus Ex Machina",
      "lv": 18,
      "type": "Ability",
      "recall": "0",
-     "text": "With a Craft & Repair of 4 requirements, you can create and animate a new sentient, mechanical being. You can even go as far as to think of them as your child.\n\nEach time you do so, permanently lose 1 HP slot, for life needs life to live.\n\nWork with the Oracle to figure out how this new person will fit in your Story."
+     "text": "When you *Craft & Repair* with 4 requirements, you can build a new mechanical being with a mind of its own, even a child of yours. Work out with the Oracle how they fit in your story.\n\nEach time you do, lower your max HP by 1 for good."
     }
    ],
    "color": "#B77539"
@@ -50093,147 +50093,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "**Cast a Spell** against a #Foe within #Room. **✷On a Success**, you bind a small gemstone to it. As long as the gem remains, you always know the direction of the bound creature relative to you. You can take 1 Condition (Exhausted or Torn) to watch or listen to the target and its surroundings. The gem disappears after one hour or when you use this spell again. Spend 2 Advantage per extra hour to increase the duration. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Cast a Spell* to stick a small gemstone to a #Foe within #Room.\n✷ **Success:** you always know which way it is. Take **1 Condition** (Exhausted or Torn) to watch or listen through the gem. It lasts an hour, or until you cast this again. Spend **2 Advantage** for each hour more.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Glistening Speed",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll to move beyond #Room, you can spend 2 Advantage to add 1 Boost die to the Move. On a Success, you also add your Key Stat to your Battle Moves until the next time you are attacked. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "When you roll to move beyond #Room, spend **2 Advantage** to add 1 Boost die.\n✷ **Success:** add 2 Boost dice to your Battle Moves until you're next attacked.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Hearthstone Gems",
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Ruby: Unleash a Spell against a #Foe within #Field. ✷On a Success, you summon a red gemstone covered in sparkling reflections and deal 2 magical ᴅᴍɢ. You can then spend 2 Advantage to also hurt every #Foe of your choice within #Step of the target. They take the same ᴅᴍɢ as flames erupt from all sides.\n\n\nGarnet: Take 1 Condition (Exhausted or Torn) and Unleash a Spell. ✷On a Success, you summon a deep red gemstone with brown hues and a waxy sheen within #Field. Every #Foe within #Room of it takes 2 magical ᴅᴍɢ when the crystal explodes. ✷On a Success with Threat, they take half."
+     "text": "**Ruby:** *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ. Spend **2 Advantage** to deal the same to every #Foe you choose within #Step of it.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Garnet:** take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Room of a point within #Field.\n✷ **Success:** a red crystal explodes, and each takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Crystal Clear",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Whenever you add 1 Setback die imposed on you, you can take 1 Condition (Exhausted or Torn) to ignore it. Take 1 Condition (Exhausted or Torn) to gain 1 Boost die instead."
+     "text": "When you would add a Setback die to a roll, take **1 Condition** (Exhausted or Torn) to ignore it. Take both to add 1 Boost die instead."
     },
     {
      "name": "Moonstone Gems",
      "lv": 2,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Sapphire: Spend 2 Advantage to summon a deep velvety blue gemstone within #Room that lasts until the Scene ends. While it is active, you can spend 2 Advantage to cast your spells as if they originate from this gemstone. You can **Cast a Spell** to move it within #Room. The spell ends when the Scene ends or you take a **Critical**.\n\n\nAquamarine: Take 1 Condition (Exhausted or Torn) and **Cast a Spell**. **✷On a Success**, you summon a crystal-clear pale-blue gemstone and restore 1 HP to a target of your choice within #Room. Spend 2 Advantage per extra target you want to heal. **✷On a Success with Threat**, half as much (min 1)."
+     "text": "**Sapphire:** spend **2 Advantage** to place a blue gemstone within #Room until the Scene ends or a Critical hits you. Spend **2 Advantage** to cast a Spell as if you stood there. *Cast a Spell* to move it within #Room.\n\n**Aquamarine:** take **1 Condition** (Exhausted or Torn) and *Cast a Spell* on a target within #Room.\n✷ **Success:** they regain 1 HP. Spend **2 Advantage** for each target more.\n✷ **Success with Threat:** the same, but only for 1 target."
     },
     {
      "name": "Fieldstone Gems",
      "lv": 4,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Emerald: Unleash a Spell against a #Foe within #Field. ✷On a Success, you summon an intense, sparkling green gemstone and deal 2 physical ᴅᴍɢ. On a Success with no Threat, you can also spend 2 Advantage to Restrain it until the Scene ends or the Oracle spends a Move to end it.\n\n\nOnyx: Take 1 Condition (Exhausted or Torn) and Unleash a Spell against a #Foe within #Field. ✷On a Success, you summon a deep black gemstone with a shiny polish and lower its #Block by your Key Stat until the Scene ends."
+     "text": "**Emerald:** *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 physical ᴅᴍɢ. Spend **2 Advantage** to leave it [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it can't be [[Restrained]].\n\n**Onyx:** take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** its #Block is lower by your Key Stat until the Scene ends.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Refraction",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Whenever a creature within #Room takes ᴅᴍɢ, you can spend 2 Advantage to reduce it by 1, +1 more for each further 2 Advantage you spend."
+     "text": "**Reaction.** When a creature within #Room takes ᴅᴍɢ, spend **2 Advantage** to lower it by 1. You can pay again to lower it further."
     },
     {
      "name": "Flowstone Gems",
      "lv": 6,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Quartz: Spend 2 Advantage to summon a humble white gemstone with a discreet shine that produces a powerful gale of wind. **Unleash a Spell** against a #Foe of your choice. **✷On a Success**, you can move it anywhere within #Field. Alternatively, push another #Player within #Field. They add 1 Boost die to their next attack and add 3 to their next ᴅᴍɢ. After you use either effect, the spell ends. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\n\nTopaz: Take 1 Condition (Exhausted or Torn) and **Cast a Spell**. **✷On a Success**, you summon a bright gold gemstone within #Room. While another #Player is within #Room of it, they add your Key Stat to their attacks, Casts, and Face the Odds rolls. You can **Cast a Spell** to move it within #Room. The spell ends when the Scene ends or you take a **Critical**. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "**Quartz:** spend **2 Advantage** to call a gale, then choose 1:\n✦ *Push a #Player within #Field:* they add 1 Boost die to their next attack and deal +3 ᴅᴍɢ with it\n✦ *Push a #Foe:* *Unleash a Spell* at it\n\n✷ **Success:** move it anywhere within #Field.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n**Topaz:** take **1 Condition** (Exhausted or Torn) and *Cast a Spell* to place a gold gemstone within #Room until the Scene ends or a Critical hits you.\n✷ **Success:** other #Players within #Room of it add 1 Boost die when they attack, cast or *Face the Odds*. *Cast a Spell* to move it within #Room.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Polished Refinement",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Whenever you hit, you can take 1 Condition (Exhausted or Angry) to deal +1 ᴅᴍɢ."
+     "text": "When you hit, take **1 Condition** (Exhausted or Angry) to deal +1 ᴅᴍɢ."
     },
     {
      "name": "Amethyst's Advice",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Cast a Spell** against a creature within #Room. **✷On a Success**, you bind a small gemstone to it. Until the Scene ends, it adds 1 Boost die to its Moves. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Cast a Spell* to stick a small gemstone to a creature within #Room.\n✷ **Success:** it adds 1 Boost die to its Moves until the Scene ends.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Sparkling Determination",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Once per Session, take 1 Condition (Exhausted or Torn) and **Cast a Spell**. **✷On a Success**, you can spend Advantage instead of marking Strain to swap in Domain cards, as long as this card remains in your loadout, or until you next Make Camp. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "Once per Session, take **1 Condition** (Exhausted or Torn) and *Cast a Spell*.\n✷ **Success:** while this card is in your loadout, spend Advantage instead of Strain to swap in Domain cards, until you next *Make Camp*.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Crystal Conduit",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "Whenever you roll a Success on an **attack**, you can spend 2 Advantage to make another **attack** against a different creature, from the position of the target."
+     "text": "When you roll a Success on an attack, spend **2 Advantage** to attack a different creature from where the target stands."
     },
     {
      "name": "Malachite's Protection",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Camp***, you can mend your armor, or the armor of a #Companion within #Room. Take 1 Condition (Exhausted or Torn) to restore 1 Use of armor."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) to restore 1 Use of your armor, or of a #Companion's within #Room."
     },
     {
      "name": "Fate of the Adventurine",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "At the start of each Session, check boxes on this card equal to your Key Stat. Uncheck 1 to let you, or another #Player within #Room, reroll one die of a Move. At the end of the Session, uncheck the rest."
+     "text": "When a Session starts, check boxes on this card equal to your Key Stat. Uncheck 1 to let you or another #Player within #Room reroll 1 die. When the Session ends, uncheck the rest."
     },
     {
      "name": "Glisten-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Glisten, gain:\n✦ The range of your Domain card abilities extends out one step, up to #Horizon (#Touch to #Step, #Step to #Room, and so on).\n✦ Once per Scene, after you roll **Cast a Spell**, add 1 Boost die on the total."
+     "text": "While 4 or more of your Domain cards are from Glisten:\n✦ Your Domain cards reach 1 range farther, up to #Horizon\n✦ Once per Scene, after you *Cast a Spell*, add 1 Boost die to the roll"
     },
     {
      "name": "Diffraction",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Whenever a #Companion within #Step targets a #Foe with an attack, you can take 1 Condition (Exhausted or Torn) to also target 1 other #Foe within #Field of you with the same attack."
+     "text": "When a #Companion within #Step attacks a #Foe, take **1 Condition** (Exhausted or Torn) to have the attack also target another #Foe within #Field of you."
     },
     {
      "name": "Keystone Gems",
      "lv": 14,
      "type": "❖ Grimoire · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Diamond: Once per Session, **Cast a Spell**. **✷On a Success**, you summon the sturdiest gemstone, a crystal-clear prism reflecting every color. Then spend up to 3 Advantage. Every creature of your choice within #Horizon restores that many HP. **✷On a Success with Threat**, half as much (min 1).\n\n\nJadeite: Take 1 Condition (Exhausted or Torn) and **Cast a Spell**. **✷On a Success**, you summon an incredibly rare gemstone with an incomparable green hue, adhered to a creature of your choice within #Room. As long as it is adhered, their hits deal +1 ᴅᴍɢ. It lasts until you next Make Camp or use this spell again. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "**Diamond:** once per Session, *Cast a Spell* to call a flawless prism.\n✷ **Success:** spend up to **3 Advantage**. Every creature you choose within #Horizon regains that much HP.\n✷ **Success with Threat:** the same, but half as much (min 1).\n\n**Jadeite:** take **1 Condition** (Exhausted or Torn) and *Cast a Spell* to stick a rare green gemstone to a creature within #Room.\n✷ **Success:** its hits deal +1 ᴅᴍɢ until you next *Make Camp* or cast this again.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Glistening Dread",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Whenever the Oracle spends Threat, you can spend 2 Advantage to check a box on this card (up to your Key Stat). The next time you hit, you can uncheck them all to deal +1 ᴅᴍɢ for each. At the end of the Session, uncheck the rest."
+     "text": "When the Oracle spends Threat, spend **2 Advantage** to check a box on this card (up to your Key Stat). When you next hit, uncheck them all to deal +1 ᴅᴍɢ for each. When the Session ends, uncheck the rest."
     },
     {
      "name": "Truly, Truly Outrageous",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, as your Maneuver, you and your fellow #Players within #Room add 1 Boost die on all Moves until the Scene ends. When you or another #Player rolls a Success on Pull Strings, they also clear 1 Condition. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry)."
+     "text": "**Maneuver.** Once per Scene, you and every other #Player within #Room add 1 Boost die to all Moves until the Scene ends. When one of you rolls a Success to *Pull Strings*, they also clear 1 Condition."
     },
     {
      "name": "Chromatic Shattering",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against every #Foe within #Horizon.\n**✷On a Success**, each takes 3 physical ᴅᴍɢ. On a Success with no Threat, every #Foe within #Step of you also loses 1 additional HP."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Horizon.\n✷ **Success:** each takes 3 physical ᴅᴍɢ, and any within #Step of you lose 1 more HP.\n✷ **Success with Threat:** they only take 3 physical ᴅᴍɢ."
     },
     {
      "name": "Enhanced Shine",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "When you Make Camp, you can spend a Downtime and **Cast a Spell**. **✷On a Success**, give every #Companion resting with you one of these until you next Make Camp:\n✦ Hearthstone Weapon: The weapon deals an additional 2 physical ᴅᴍɢ.\n✦ Moonstone Weapon: When you hit with the weapon, restore 1 HP or clear 1 Condition.\n✦ Fieldstone Armor: Whenever you mark a Use of armor, the attacking #Foe loses 1 HP.\n✦ Flowstone Armor: 1 Boost die on your Battle Moves.\n**✷On a Failure**, you lose your Downtime.\n**✷On a Success with Threat**, it ends after your next Move."
+     "text": "When you *Enjoy Downtime*, spend 1 Downtime and *Cast a Spell* on your #Companions' gear.\n✷ **Success:** each #Companion gets 1 of the gems below until you next *Make Camp*.\n✷ **Success with Threat:** the same, but only for 1 #Companion.\n✷ **Failure:** the Downtime is wasted.\n\n✦ *Hearthstone weapon:* it deals +2 physical ᴅᴍɢ\n✦ *Moonstone weapon:* when it hits, regain 1 HP or clear 1 Condition\n✦ *Fieldstone armor:* when you mark a Use, the attacker loses 1 HP\n✦ *Flowstone armor:* add 1 Boost die to your Battle Moves"
     }
    ],
    "color": "#7E57C2"
@@ -50247,126 +50247,126 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you talk with someone face to face, you can take 1 Condition (Afraid or Torn) to sense one feeling they're hiding right now (fear, longing, shame, pride...). The Oracle tells you which. Your next Move to sway them by playing on it rolls with 1 Boost die."
+     "text": "When you talk with someone face to face, take **1 Condition** (Afraid or Torn) to sense 1 feeling they're hiding, like fear, longing, shame or pride. Your next Move that plays on it adds 1 Boost die."
     },
     {
      "name": "Enrapture",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Cast a Spell** and target a #Foe within #Room. **✷On a Success**, it becomes [[Enraptured]] until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nIt also ends at once if you or a #Companion harm or threaten it. When it ends, it knows it was charmed."
+     "text": "*Cast a Spell* on a #Foe within #Room.\n✷ **Success:** it's [[Enraptured]] until the Scene ends or the Oracle spends a Move. It also ends if you or a #Companion harm or threaten it.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\nWhen it ends, it knows it was charmed."
     },
     {
      "name": "Heartsong",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Once per Scene, **Cast a Spell** to fill everyone within #Room with one feeling you choose: courage, calm, joy, sorrow, or dread. **✷On a Success**, they all feel it. Each #Player who shares a hopeful feeling adds 1 Boost die to their next Move, other #Companions clear 1 Condition, and each #Foe struck with dread or sorrow takes 1 Condition (Afraid). **✷On a Success with Threat**, it works, but the feeling takes you too: take 1 Condition (Afraid or Torn)."
+     "text": "Once per Scene, *Cast a Spell* to fill everyone within #Room with 1 feeling: courage, calm, joy, sorrow or dread.\n✷ **Success:** with a hopeful feeling, #Players add 1 Boost die to their next Move and other #Companions clear 1 Condition. With dread or sorrow, #Foes mark 1 [[Escalation]].\n✷ **Success with Threat:** the same, but you feel it too: take **1 Condition** (Afraid or Torn)."
     },
     {
      "name": "Heart's Question",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Cast a Spell** and target a #Being within #Step. Ask what it most wants, fears, or loves right now. **✷On a Success**, the Oracle tells you the true answer, and it never notices. **✷On a Success with Threat**, you learn it, but it feels something brush its mind and grows wary of you."
+     "text": "*Cast a Spell* on a #Being within #Step to ask what it most wants, fears or loves right now.\n✷ **Success:** the Oracle tells you the truth, and it never notices.\n✷ **Success with Threat:** you learn it, but it feels something in its mind and grows wary of you."
     },
     {
      "name": "Beguiling Presence",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Scene, when a #Foe within #Room attacks you, take 1 Condition (Exhausted or Angry): it falters for a heartbeat, struck by you. It picks another target if it can. If it can't, its attack deals half ᴅᴍɢ."
+     "text": "**Reaction.** Once per Scene, when a #Foe within #Room attacks you, take **1 Condition** (Exhausted or Angry) to make it falter. It attacks someone else if it can. If it can't, it deals half ᴅᴍɢ."
     },
     {
      "name": "Hypnotic Shimmer",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Once per Scene, **Unleash a Spell** against all #Foes in front of you within #Room. **✷On a Success**, an illusion of flashing colors and lights Stuns each and makes it take 1 Condition (Torn or Exhausted). The Oracle can't make Moves with a **[[Stunned]]** #Foe until the end of the next #Player's Move. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Once per Scene, *Unleash a Spell* at every #Foe in front of you within #Room.\n✷ **Success:** flashing lights leave each one [[Stunned]], and it marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Invisibility",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Cast a Spell**. **✷On a Success**, take 1 Condition (Exhausted or Torn) and choose yourself or a #Companion within #Touch to become **[[Invisible]]**. An **[[Invisible]]** creature can't be seen except by magic, and #Foe attacks against it deal 1 less ᴅᴍɢ. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nCheck boxes on this card equal to your Key Stat. When the **[[Invisible]]** creature takes an action, uncheck 1. After the action that unchecks the last one resolves, the effect ends. You can hold Invisibility on one creature at a time."
+     "text": "*Cast a Spell* on yourself or a #Companion within #Touch.\n✷ **Success:** take **1 Condition** (Exhausted or Torn). They're [[Invisible]]. Check boxes on this card equal to your Key Stat, and uncheck 1 after each thing they do. When none are left, it ends.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\nYou can keep 1 creature [[Invisible]] at a time."
     },
     {
      "name": "Calm Emotions",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Cast a Spell** on everyone within #Step of you. **✷On a Success**, anger and fear drain out of them: nobody there can start a fight until the Scene ends or someone is attacked, and each #Companion there clears 1 Condition. **✷On a Success with Threat**, it works, but it lasts only until your next Move."
+     "text": "*Cast a Spell* on everyone within #Step.\n✷ **Success:** nobody there can start a fight until the Scene ends or someone is attacked, and each #Companion there clears 1 Condition.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Through Your Eyes",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Choose a target within #Horizon. You can see through its eyes and hear through its ears, switching freely between your senses and its, until you cast another spell or **Make Camp**."
+     "text": "Choose a target within #Horizon. You can see and hear through it whenever you like, until you cast another Spell or *Make Camp*."
     },
     {
      "name": "Thought Delver",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Spend 2 Advantage to read the vague surface thoughts of a target within #Field. **Cast a Spell** against it to delve for deeper, hidden thoughts. If you rolled a Success with Threat, the Oracle may let it notice you reading its thoughts."
+     "text": "Spend **2 Advantage** to read what's on the mind of a target within #Field. To dig deeper, *Cast a Spell*.\n✷ **Success:** you find its hidden thoughts.\n✷ **Success with Threat:** the same, but the Oracle can let it notice."
     },
     {
      "name": "Turn Hearts",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "**Cast a Spell** and target an [[Enraptured]] #Foe within #Room. **✷On a Success**, its heart turns: until the Scene ends or you or a #Companion harm it, it fights on your side as a #Companion (it never rolls; it does what you ask and the Oracle says how well). **✷On a Success with Threat**, it won't fight for you, but it stops fighting and stands aside until harmed.\n\nWhen it ends, it knows what you did. The next time you cast this on it, you roll with 1 Setback die."
+     "text": "*Cast a Spell* on an [[Enraptured]] #Foe within #Room.\n✷ **Success:** it fights for you as a #Companion until the Scene ends, or you or a #Companion harm it. It never rolls: it does what you ask, and the Oracle says how well.\n✷ **Success with Threat:** it won't fight for you, but it stands aside until it's harmed.\n\nWhen it ends, it knows what you did. If you cast this on it again, add 1 Setback die."
     },
     {
      "name": "Never Upstaged",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When you lose HP from an attack, you can take 1 Condition (Exhausted or Angry) to set this card's counter to the HP you lost (max 6). On your next hit, gain +2 ᴅᴍɢ of its usual type for each point, then set it to 0."
+     "text": "When an attack costs you HP, take **1 Condition** (Exhausted or Angry) to set this card's counter to the HP you lost (max 6). Your next hit deals +1 ᴅᴍɢ for each point. Then set it to 0."
     },
     {
      "name": "Share the Burden",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "***Once per Scene***, take on Conditions from a willing creature within #Touch. The target describes what intimate knowledge or emotions telepathically leak from their mind in this moment between you. Transfer any amount of their taken 1 Condition to you, then add 1 Boost die to your next Move for each Condition transferred."
+     "text": "Once per Scene, touch a willing creature within #Touch and take on any of its Conditions. It says what private thought or feeling slips from its mind to yours. Add 1 Boost die to your next Move for each Condition."
     },
     {
      "name": "Unforgettable",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "Anyone you've [[Enraptured]] remembers you fondly long after the spell is gone. When you meet them again, they start out friendly, and your first Move to sway them rolls with 1 Boost die. Once per Session, you can spend 2 Advantage to reroll one die on a Move to charm, comfort, or win over someone."
+     "text": "✦ Anyone you've [[Enraptured]] remembers you fondly. When you meet again, they start out friendly, and your first Move to sway them adds 1 Boost die\n✦ Once per Session, spend **2 Advantage** to reroll 1 die on a Move to charm, comfort or win someone over"
     },
     {
      "name": "Grace-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Grace, gain:\n✦ You can mark a Use of your armor instead of taking 1 Condition (Exhausted or Torn).\n✦ When you would make a #Foe lose HP, you can have it take 1 Condition (Torn or Exhausted) instead."
+     "text": "While 4 or more of your Domain cards are from Grace:\n✦ When you would take Exhausted or Torn, you can mark a Use of your armor instead\n✦ When you would make a #Foe lose HP, you can make it mark 1 [[Escalation]] instead"
     },
     {
      "name": "Astral Projection",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "0",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Torn) to create a projected copy of yourself that can appear anywhere you've been before. You see and hear through it and affect the world as if you were there. A creature investigating it can tell it's magical. It lasts until you next **Make Camp** or it takes ᴅᴍɢ."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) to send a copy of yourself anywhere you've been before. You see, hear and act through it as if you were there. Anyone who looks closely can tell it's magic. It lasts until you next *Make Camp* or it takes ᴅᴍɢ."
     },
     {
      "name": "Mass Enrapture",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "3",
-     "text": "**Cast a Spell** against every #Foe within #Field. **✷On a Success**, they all become [[Enraptured]] until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nFor each one, it also ends at once if you or a #Companion harm or threaten it."
+     "text": "*Cast a Spell* on every #Foe within #Field.\n✷ **Success:** each is [[Enraptured]] until the Scene ends or the Oracle spends a Move. It also ends for any that you or a #Companion harm or threaten.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Copycat",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "***Once per Camp***, this card can mimic another player's loaded Domain card of Level 7 or lower. Spend Advantage equal to half that card's Level to use its feature. It lasts until you next **Make Camp** or they put the card in their vault."
+     "text": "Once per Camp, this card copies a Domain card of Level 7 or lower in another #Player's loadout. Spend Advantage equal to half its Level to use it. It lasts until you next *Make Camp* or they put it in their vault."
     },
     {
      "name": "Master of the Craft",
@@ -50380,14 +50380,14 @@ window.BH_RULES = {
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "Once per Scene, **Unleash a Spell** against an [[Enraptured]] #Foe within #Room. You shatter the spell and its heart with it. **✷On a Success**, it takes 1 Condition (Torn or Exhausted). **✷On a Success with Threat**, it takes the Condition and this card goes to your vault."
+     "text": "Once per Scene, *Unleash a Spell* at an [[Enraptured]] #Foe within #Room to shatter the spell, and its heart with it.\n✷ **Success:** it marks 1 [[Escalation]], and loses 3 HP.\n✷ **Success with Threat:** the same, but this card goes to your vault."
     },
     {
      "name": "Beloved",
      "lv": 18,
      "type": "Ability",
      "recall": "0",
-     "text": "People who meet you want to like you. Once per Session, a #Nonplayer who isn't hostile does you one reasonable favor without asking anything in return. When a Move would give you a Setback die because someone turns against you, take 1 Condition (Exhausted or Angry) instead.\n\nThis card doesn't take up a loadout slot and can't leave your loadout."
+     "text": "This card doesn't take up a loadout slot and can't leave your loadout. People want to like you:\n✦ Once per Session, a #Nonplayer who isn't hostile does you 1 reasonable favor for nothing\n✦ When you would add a Setback die because someone turns on you, take **1 Condition** (Exhausted or Angry) instead"
     }
    ],
    "color": "#81214B"
@@ -50401,133 +50401,133 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** to fire a rapid burst of raw energy at a #Foe within #Field. It takes 2 magical ᴅᴍɢ. Unlike a full Havoc Blast, this needs no wind-up."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Piercing Shot",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "3",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** to fire a piercing shot of raw energy at a #Foe within #Room. It takes 3 magical ᴅᴍɢ, ignoring its #Block."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 3 magical ᴅᴍɢ, ignoring #Block.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Twin Blast",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** to fire two blasts of raw energy at two different #Foes within #Field. Each takes 2 magical ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at 2 #Foes within #Field.\n✷ **Success:** each takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Dark Sphere",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** to detonate a sphere of raw energy at a point within #Field. Every #Foe within #Room of that point takes 2 magical ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a point within #Field.\n✷ **Success:** every #Foe within #Room of it takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Havoc Blast",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** to charge and unleash a concentrated blast of raw energy at a #Foe within #Field. **✷On a Success**, it takes 3 magical ᴅᴍɢ. This needs a brief wind-up: if the Oracle makes a soft Move that interrupts you before it fires, the attack fails and the Conditions is still spent. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) to charge up, then *Unleash a Spell* at a #Foe within #Field. If the Oracle interrupts you with a soft Move first, it fails and you still pay.\n✷ **Success:** deal 3 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Bending Blast",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Spend 3 Advantage to fire a blast that bends unnaturally toward its target. **Unleash a Spell** against a #Foe within #Field with 2 Boost dice on your Move.\n**✷On a Success**, deal 2 magical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Spend **3 Advantage** and *Unleash a Spell* at a #Foe within #Field with 2 more Boost dice.\n✷ **Success:** the blast bends toward it and deals 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Blast Mantle",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Spend 2 Advantage to wreathe yourself in unstable blast energy until your next Move. Reduce incoming physical ᴅᴍɢ by your Key Stat (min 1), and any #Foe that hits you within #Touch takes 1 ᴅᴍɢ in return."
+     "text": "Spend **2 Advantage** to wrap yourself in wild energy until your next Move. You take less physical ᴅᴍɢ, by your Key Stat, and any #Foe that hits you within #Touch takes 1 ᴅᴍɢ."
     },
     {
      "name": "Resonance",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 3 Advantage to mark a #Foe within #Field. Until your next Move, the first attack each #Companion makes against it deals an additional 1 ᴅᴍɢ."
+     "text": "Spend **3 Advantage** to mark a #Foe within #Field. The first attack each #Companion makes against it before your next Move deals +1 ᴅᴍɢ."
     },
     {
      "name": "Searing Blast",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, it takes 3 magical ᴅᴍɢ immediately, and gains [[Suffering]] (burning). **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 3 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
     },
     {
      "name": "Scatter Blast",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "**Unleash a Spell** against every #Foe within #Room in front of you.\n**✷On a Success**, each takes 4 magical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at every #Foe within #Room in front of you.\n✷ **Success:** each takes 4 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Silent Pulse",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) to release a silent pulse of raw pressure within #Room. Every #Foe caught in it is pushed back to #Field and can't use spells or similar magical techniques until your next Move."
+     "text": "Take **1 Condition** (Exhausted or Torn) to push every #Foe within #Room back to #Field. They can't use spells or other magic until your next Move."
     },
     {
      "name": "Bellowing Roar",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against every #Foe within #Field.\n**✷On a Success**, each takes 1 Condition (Exhausted or Afraid) and its next attack deals 1 less ᴅᴍɢ. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Field.\n✷ **Success:** each marks 1 [[Escalation]] and can't move closer to you until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** they only mark the Escalation."
     },
     {
      "name": "Synced Blast",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "When another #Player within #Field hits a #Foe, take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against it.\n**✷On a Success**, it takes 4 magical ᴅᴍɢ. Add this to the #Companion's ᴅᴍɢ before #Block applies. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "**Reaction.** When another #Player within #Field hits a #Foe, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at it.\n✷ **Success:** deal 4 magical ᴅᴍɢ. Add it to theirs before #Block.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Blast Lance",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, it takes 5 magical ᴅᴍɢ. If it has taken 1 Condition this Scene, it takes 7 instead. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 5 magical ᴅᴍɢ, or 7 if it has marked an Escalation this Scene.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Release Burst",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) to release a burst of raw pressure within #Room. You and every #Companion in range clear one condition. Every #Foe in range is pushed back to #Field."
+     "text": "Take **1 Condition** (Exhausted or Angry) to release a burst of pressure within #Room. You and every #Companion there clear 1 Condition, and every #Foe there is pushed back to #Field."
     },
     {
      "name": "Energy Sense",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn). Until the Scene ends, you and every #Player within #Room sense all magical energy within a mile, add 1 Boost die to Moves to track or find hidden #Foes, and can't be surprised."
+     "text": "Take **1 Condition** (Exhausted or Torn). Until the Scene ends, you and every #Player within #Room sense all magic within a mile, can't be surprised, and add 1 Boost die to Moves to find #Foes."
     },
     {
      "name": "Sovereign Blast",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "Take 1 Direct ᴅᴍɢ and 1 Condition (Exhausted or Torn), then **Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, it takes 5 magical ᴅᴍɢ. Because this beam warps the space around it, the ᴅᴍɢ ignores #Block, barriers, and Resilience.\n**✷On a Triumph**, it is also **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it."
+     "text": "Take 1 Direct ᴅᴍɢ, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 5 magical ᴅᴍɢ. Nothing can lower it: not #Block, barriers or being Resilient. On a Triumph, it's also [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Apocalypse Blast",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn), then **Unleash a Spell** against every #Foe in a cone up to #Field.\n**✷On a Success**, each takes 6 magical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe in a cone out to #Field.\n✷ **Success:** each takes 6 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Second Form",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Havoc, spend 4 Advantage. Until the Scene ends, your Havoc cards deal an additional 1 ᴅᴍɢ, and you add 2 Boost dice on your Moves."
+     "text": "While 4 or more of your Domain cards are from Havoc, spend **4 Advantage**. Until the Scene ends, your Havoc cards deal +1 ᴅᴍɢ and you add 2 Boost dice to your Moves."
     }
    ],
    "color": "#D77253"
@@ -50541,147 +50541,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you roll to detect traps, hidden passages, or any obscured danger, add 1 Boost die to the roll."
+     "text": "Add 1 Boost die when you look for traps, hidden ways or other unseen danger."
     },
     {
      "name": "Land Mine",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "At the start of each Session, check boxes on this card equal to your Key Stat. **Unleash a Spell** to set an explosive trap within #Touch. **✷On a Success**, uncheck 1. The explosive goes off when a #Foe comes within #Step of it, dealing 2 physical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ.\n\nTake 1 Condition (Exhausted or Torn) to check them all again (up to your Key Stat). At the end of each Session, uncheck the rest."
+     "text": "When a Session starts, check boxes on this card equal to your Key Stat. *Unleash a Spell* to set a mine within #Touch.\n✷ **Success:** uncheck 1. It explodes when a #Foe comes within #Step of it, for 2 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nTake **1 Condition** (Exhausted or Torn) to check them all again. When the Session ends, uncheck the rest."
     },
     {
      "name": "Werg's Kit",
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Smoke Bomb: Throw a smoke bomb on the ground. The smoke temporarily obscures a #Step area and everything in it.\n\n\nTripwire: Take 1 Condition (Exhausted or Angry) to rig a wire between two points within #Step. When a #Foe moves between them, it can't complete its movement.\n\n\nCaltrops: Once per Scene, toss a handful of caltrops that cover a #Step area. A #Foe moving through the area takes 1 physical ᴅᴍɢ."
+     "text": "**Smoke Bomb:** smoke hides an area the size of #Step, and everything in it.\n\n**Tripwire:** take **1 Condition** (Exhausted or Angry) to rig a wire between two points within #Step. The first #Foe that moves between them is stopped.\n\n**Caltrops:** once per Scene, cover an area the size of #Step. A #Foe that moves through it takes 1 physical ᴅᴍɢ."
     },
     {
      "name": "Gladion's Kit",
      "lv": 2,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "**Darts:** Take 1 Condition (Exhausted or Torn) to rig a trap that fires poisoned darts in a straight line up to #Room. A #Foe that walks in front of the trap is Poisoned until the Scene ends or the Oracle spends a Move to end it.\n\n\n**Flameburst:** Spend 2 Advantage to have fire erupt from a spot within #Touch, dealing 1 magical ᴅᴍɢ.\n\n\n**Oilslick:** Coat a #Step area you can see with a layer of slippery, flammable oil."
+     "text": "**Darts:** take **1 Condition** (Exhausted or Torn) to rig a trap that shoots poisoned darts in a line out to #Room. The #Foe that walks in front of it is Poisoned until the Scene ends or the Oracle spends a Move.\n\n**Flameburst:** spend **2 Advantage** to make fire burst from a spot within #Touch, for 1 magical ᴅᴍɢ.\n\n**Oilslick:** cover an area you can see, the size of #Step, in slippery oil that burns."
     },
     {
      "name": "Rig and Run",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Whenever you roll a Success on a Move, you can immediately move up to #Field without a roll. If this Move came from a Hazard Domain card, clear 1 Condition. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "When you roll a Success on a Move, you can move up to #Field at once without a roll. If the Move came from a Hazard card, clear 1 Condition."
     },
     {
      "name": "Double Trouble",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Spend 2 Advantage to create a temporary illusion of yourself or a #Companion within #Step. The double looks exactly like its target and can only be discerned as an illusion within #Touch. It can't physically interact with the world, but it moves freely when you move it.\n\nWhile your double is active, attacks targeting you deal 1 less ᴅᴍɢ. You can only maintain one double at a time, and it disappears if it is found to be illusory."
+     "text": "Spend **2 Advantage** to make an illusion of yourself or a #Companion within #Step. It moves as you like but can't touch anything, and only someone within #Touch can tell it's fake. You can have 1 at a time.\n\nWhile your double lasts, attacks on you deal 1 less ᴅᴍɢ. It vanishes when someone finds it out."
     },
     {
      "name": "Repel",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Unleash a Spell** to conjure a powerful burst of energy within #Field that pushes anything not secured back to #Room in a straight line.\n**✷On a Success**, #Foes caught in the burst are pushed as well. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Unleash a Spell* a burst of energy within #Field. It pushes anything loose back to #Room.\n✷ **Success:** #Foes in the way are pushed too.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Giro's Kit",
      "lv": 6,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Front: Take 1 Condition (Exhausted or Angry) to make a #Foe within #Step deal 1 less ᴅᴍɢ with its attacks against you.\n\n\nTaunt: Pull Strings against a #Foe that can see or hear you. **✷On a Success**, it must move directly toward you. **✷On a Success with Threat**, it works, but take 1 Condition (Angry or Exhausted).\n\n\nSwitchstep: When a #Foe within #Room moves farther than #Touch, spend 2 Advantage and Face the Odds. **✷On a Success**, you swap places with it. **✷On a Success with Threat**, it works, but take 1 Condition (Angry or Exhausted)."
+     "text": "**Front:** take **1 Condition** (Exhausted or Angry) to make a #Foe within #Step deal 1 less ᴅᴍɢ when it attacks you.\n\n**Taunt:** *Pull Strings* on a #Foe that can see or hear you.\n✷ **Success:** it must move straight toward you.\n✷ **Success with Threat:** the same, but take **1 Condition** (Angry or Exhausted).\n\n**Switchstep:** when a #Foe within #Room moves farther than #Touch, spend **2 Advantage** and *Face the Odds*.\n✷ **Success:** you swap places with it.\n✷ **Success with Threat:** the same, but take **1 Condition** (Angry or Exhausted)."
     },
     {
      "name": "Glyph Jump",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Spend 3 Advantage to create two temporary glyphs within #Horizon of each other, on any points you can see. The glyphs are linked and can transport a creature or a number of objects from one glyph to the other. If you use them this way, take 1 Condition (Exhausted or Torn). Both glyphs vanish after a single use.\n\nThe glyphs can be placed in any orientation and on any surface, such as solid ground, mid-air, or the top of water, and can be used as platforms."
+     "text": "Spend **3 Advantage** to place 2 linked glyphs on any points you can see within #Horizon of each other, even in the air or on water. You can stand on them.\n\nTake **1 Condition** (Exhausted or Torn) to send a creature or a few objects from one to the other. Then both vanish."
     },
     {
      "name": "Destroy Earth",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "**Unleash a Spell** to destroy the ground around you. **✷On a Success**, spend up to 3 Advantage to determine the reach of this destruction:\n✦ 1 Advantage: #Step.\n✦ 2 Advantage: #Room.\n✦ 3 Advantage: #Field.\n**✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\n#Foes in the affected area take 3 physical ᴅᴍɢ and can only move up to #Step. If the reach is #Field, they are also **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it."
+     "text": "*Unleash a Spell* to break the ground around you.\n✷ **Success:** spend up to **3 Advantage**. Every #Foe in reach takes 3 physical ᴅᴍɢ and can only move up to #Step.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ **1 Advantage:** it reaches #Step\n✦ **2 Advantage:** it reaches #Room\n✦ **3 Advantage:** it reaches #Field, and those #Foes are [[Vulnerable]] until the Scene ends or the Oracle spends a Move"
     },
     {
      "name": "Disruptor",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When the Oracle makes a soft Move with a #Foe within #Room, you can take 1 Condition (Exhausted or Torn) and **Cast a Spell**. **✷On a Success**, describe how you interrupt its Move: it doesn't happen. If it would have hurt a #Companion, cancel 1 Threat on that roll. On a Triumph, cancel 2 Threat on that roll instead."
+     "text": "**Reaction.** When the Oracle makes a soft Move with a #Foe within #Room, take **1 Condition** (Exhausted or Torn) and *Cast a Spell*.\n✷ **Success:** say how you stop it. It doesn't happen. If it would have hurt a #Companion, cancel 1 Threat on that roll, or 2 on a Triumph.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Waiting Snare",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "If you remain stationary during your Move, spend 2 Advantage and describe how you fade into your surroundings and become [[Hidden]] even if you are in plain sight. While you are [[Hidden]] this way, a #Foe can't find you unless it spends a Move searching.\n\nIf you make a Move against a #Foe within #Step, you make it with 1 Boost die."
+     "text": "If you don't move, spend **2 Advantage** and say how you blend in. You're [[Hidden]], even in plain sight, and a #Foe can only find you by using its Move to search.\n\nAdd 1 Boost die to Moves against #Foes within #Step."
     },
     {
      "name": "Time Bomb",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend any amount of Advantage to place a hidden time bomb on a surface within #Touch. When you place it, start a Clock of 2, 4, 6 or 8 segments. You determine what causes the countdown to progress.\n\nAt the end of the countdown, the bomb goes off in #Step, reaching one range farther for every 2 Advantage spent. The explosion deals 3 magical ᴅᴍɢ, +1 for every 2 Advantage spent."
+     "text": "Spend any amount of Advantage to hide a bomb on a surface within #Touch. Start a Clock of 2, 4, 6 or 8 segments, and choose what fills it.\n\nWhen it's full, the bomb deals 3 magical ᴅᴍɢ to everyone within #Step. For every 2 Advantage you spent, it deals +1 ᴅᴍɢ and reaches 1 range farther."
     },
     {
      "name": "Hazard-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Hazard, gain:\n✦ When in a hazardous environment, your attacks and **Cast a Spell** rolls reach one range farther.\n✦ Once per Scene, add 1 Boost die to your Moves for each Clock still ticking (max 3)."
+     "text": "While 4 or more of your Domain cards are from Hazard:\n✦ Somewhere hazardous, your attacks and Spells reach 1 range farther\n✦ Once per Scene, add 1 Boost die to a Move for each Clock still ticking (max 3)"
     },
     {
      "name": "Meraxes' Kit",
      "lv": 12,
      "type": "❖ Grimoire · ᴍᴀɢ 4",
      "recall": "3",
-     "text": "**Sentry:** Spend 2 Advantage to deploy a sentry within #Step that shares your **Face the Odds** bonus and the traits of a weapon you have equipped. **Unleash a Spell** to attack with your sentry. It falls apart when it takes any ᴅᴍɢ.\n\n\n**Construct Wall:** Take 1 Condition (Exhausted or Torn) to set up a temporary wall between two points within #Field. It dissipates after taking any ᴅᴍɢ."
+     "text": "**Sentry:** spend **2 Advantage** to set up a sentry within #Step. It shares your bonuses when you *Face the Odds*, and has the traits of 1 of your weapons. *Unleash a Spell* to attack with it. It falls apart when it takes ᴅᴍɢ.\n\n**Construct Wall:** take **1 Condition** (Exhausted or Torn) to raise a wall between two points within #Field. It falls when it takes ᴅᴍɢ."
     },
     {
      "name": "Gravity Well",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "3",
-     "text": "Once per Session, **Unleash a Spell**. **✷On a Success**, spend 3 Advantage to temporarily cause a spot you can see to implode, sucking all nearby #Foes and unsecured objects within #Horizon inward by one range. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\n#Foes within #Room take 5 magical ᴅᴍɢ. A #Foe at the center of the gravity well takes Direct ᴅᴍɢ."
+     "text": "Once per Session, *Unleash a Spell* at a spot you can see.\n✷ **Success:** spend **3 Advantage**. Every #Foe and loose object within #Horizon of it is pulled 1 range closer. #Foes within #Room of it take 5 magical ᴅᴍɢ, and one right in the center takes it as Direct ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Overactive Imagination",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "4",
-     "text": "Once per Session, **Cast a Spell**. **✷On a Success**, spend 4 Advantage to create an illusion that can fill a #Step area you can see. This illusion is highly convincing and enchants a viewer's senses, allowing them to interact with it as though it were a physical construct. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Exhausted).\n\nThe illusion can resemble something moving and makes the appropriate sounds of what it resembles. It can only be proven to be an illusion when something occurs to destroy the viewer's suspension of disbelief."
+     "text": "Once per Session, *Cast a Spell* to make an illusion you can see, up to the size of #Step.\n✷ **Success:** spend **4 Advantage**. It moves, makes sounds, and feels solid to anyone who touches it. It only breaks when something happens that nobody could believe.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted)."
     },
     {
      "name": "Amalthine's Kit",
      "lv": 16,
      "type": "❖ Grimoire · ᴍᴀɢ 5",
      "recall": "4",
-     "text": "Polarity Field: Cast a Spell to conjure a #Room area where attacks against #Foes add 2 Boost dice.\n\n\nNo Man's Land: Spend 2 Advantage to make a #Step area where every hit deals +2 ᴅᴍɢ. The Oracle makes a soft Move.\n\n\nSpelljammer: Cast a Spell to generate a #Step area around you where spells and other magic effects are impossible. It lasts until you take ᴅᴍɢ."
+     "text": "**Polarity Field:** *Cast a Spell* on an area the size of #Room. Attacks on #Foes there add 2 Boost dice.\n\n**No Man's Land:** spend **2 Advantage** to make every hit in an area the size of #Step deal +2 ᴅᴍɢ. The Oracle makes a soft Move.\n\n**Spelljammer:** *Cast a Spell* to stop all magic within #Step of you. It lasts until you take ᴅᴍɢ."
     },
     {
      "name": "Oppressive Beam",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Once per Session, spend 2 Advantage to begin charging an Oppressive Beam. Every time you deal magical ᴅᴍɢ, check a box on this card (max 3).\n\nAt any time, **Unleash a Spell** against every #Foe within a #Step area you can see. **✷On a Success**, spend 2 Advantage and deal 3 magical ᴅᴍɢ for each box checked, then uncheck them all. A #Foe that takes 6 or more ᴅᴍɢ and doesn't drop to 0 HP is **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, not **[[Vulnerable]]**, or it ends after your next Move."
+     "text": "Once per Session, spend **2 Advantage** to start charging. Each time you deal magical ᴅᴍɢ, check a box on this card (max 3).\n\nAt any time, *Unleash a Spell* at every #Foe in an area you can see, the size of #Step.\n✷ **Success:** spend **2 Advantage**. Each takes 3 magical ᴅᴍɢ for each box checked. Any that take 6 or more and still stand are [[Vulnerable]] until the Scene ends or the Oracle spends a Move. Then uncheck them all.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or not [[Vulnerable]]."
     },
     {
      "name": "Permeating Sick",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Choose a #Horizon area you can see and **Unleash a Spell**. **✷On a Success**, spend all your Advantage and describe why you've resorted to such drastic measures.\n\n#Foes within the area become sick, losing 1 HP each time the Oracle makes a soft Move with them, up to the Advantage you spent in total. On a Success with no Threat, they also become **[[Vulnerable]]** and their movement is limited to #Touch, and the Oracle can't spend Threat to clear this.\n\nThis effect lasts in the area and affects anyone who enters it for no shorter than 100 years."
+     "text": "*Unleash a Spell* at an area you can see, up to the size of #Horizon. Say why you've resorted to this.\n✷ **Success:** spend all your Advantage. #Foes there are [[Vulnerable]], can only move within #Touch, and take 1 Direct ᴅᴍɢ each time the Oracle makes a soft Move with them, up to the Advantage you spent in all. The Oracle can't spend Threat to end it.\n✷ **Success with Threat:** the same, but they aren't [[Vulnerable]] and can move.\n\nThe sickness stays in the area for at least 100 years, and affects anyone who enters."
     },
     {
      "name": "Watch Your Step",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "When you use a Hazard Domain card, you can take 1 Condition (Exhausted or Angry) to make every #Foe that saw it wary of its surroundings. They grow wary until you roll a Failure that they can see. A wary #Foe can't move farther than #Step, and its attacks deal 1 less ᴅᴍɢ."
+     "text": "When you use a Hazard card, take **1 Condition** (Exhausted or Angry) to make every #Foe that saw it **Wary** until it sees you roll a Failure.\n\n**Wary:** it can't move farther than #Step, and its attacks deal 1 less ᴅᴍɢ."
     }
    ],
    "color": "#00A692"
@@ -50695,140 +50695,140 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll +PRE, you can add half your Key Stat (rounded up, min 1) to the total."
+     "text": "Add 1 Boost die when you roll Presence."
     },
     {
      "name": "Rise to the Occasion",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, after you roll a Failure, you can add your marked HP and taken 1 Condition combined to the roll, possibly turning it into a success."
+     "text": "Once per Scene, when you roll a Failure, add 1 Boost die to the roll for each HP you've lost and each Condition you have (max 3)."
     },
     {
      "name": "Tenacious",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "While you've lost any HP, your hits deal +1 ᴅᴍɢ. ***Once per Scene***, while you're at half your max HP or less, one of them adds twice your Key Stat (min 2) instead."
+     "text": "While you've lost any HP, your hits deal +1 ᴅᴍɢ. Once per Scene, while you have half your max HP or less, one of them deals extra ᴅᴍɢ equal to twice your Key Stat instead."
     },
     {
      "name": "Debilitating Strike",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you would make a #Foe lose HP from an attack, you can spend 3 Advantage to make it take 1 Condition (Exhausted or Afraid) instead."
+     "text": "When your attack would cost a #Foe HP, spend **3 Advantage** to make it mark 1 [[Escalation]] instead."
     },
     {
      "name": "Hateful Strike",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you hit with a melee weapon **attack**, add 1 Boost die to the ᴅᴍɢ."
+     "text": "Your hits with melee weapons deal +1 ᴅᴍɢ."
     },
     {
      "name": "Expose",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when you roll a Triumph on an attack, make the target **[[Vulnerable]]** for the rest of the Scene."
+     "text": "Once per Scene, when you roll a Triumph on an attack, the target is [[Vulnerable]] until the Scene ends."
     },
     {
      "name": "Inspirational",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when you roll a Triumph on an attack, you and every #Player within #Step can clear 1 Condition or add 1 Boost die to your next Move."
+     "text": "Once per Scene, when you roll a Triumph on an attack, you and every #Player within #Step clear 1 Condition or add 1 Boost die to your next Move."
     },
     {
      "name": "Persistent",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Failure, you can spend 3 Advantage to reroll one of your dice."
+     "text": "When you roll a Failure, spend **3 Advantage** to reroll 1 of your dice."
     },
     {
      "name": "Taunt",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Describe how you taunt a #Foe within #Step, then roll +PRE against it. **✷On a Success**, it takes 1 Condition (Angry). The next time the Oracle makes a soft Move with it, it must target you with an attack, and that attack deals 1 less ᴅᴍɢ. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "Say how you taunt a #Foe within #Step, and roll +PRE against it.\n✷ **Success:** it marks 1 [[Escalation]]. The Oracle's next soft Move with it must be an attack on you.\n✷ **Success with Threat:** the same, but it doesn't mark the Escalation."
     },
     {
      "name": "Bottle It Up",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "When you lose 1 or more HP, you can take 1 Condition (Exhausted or Angry) to set this card's counter to the HP you lost (max 6). On your next hit, the target loses HP equal to the counter, then set it to 0."
+     "text": "When you lose HP, take **1 Condition** (Exhausted or Angry) to set this card's counter to the HP you lost (max 6). Your next hit costs the target that much more HP. Then set it to 0."
     },
     {
      "name": "Coup de Grâce",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when you roll a Triumph on an attack, you and every #Companion who can see or hear you can regain 1 HP or clear 2 Conditions."
+     "text": "Once per Scene, when you roll a Triumph on an attack, you and every #Companion who can see or hear you regain 1 HP or clear 2 Conditions."
     },
     {
      "name": "For the Cause",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "Gain #Block (1 Physical).\n\nWhen you lose 1 or more HP from an attack, add 1 Boost die to your next Move."
+     "text": "✦ You have #Block (1 Physical)\n✦ When an attack costs you HP, add 1 Boost die to your next Move"
     },
     {
      "name": "Relentless",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When you roll a Failure on a Move, your next Move adds 1 Boost die."
+     "text": "When you roll a Failure, add 1 Boost die to your next Move."
     },
     {
      "name": "Heart-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Heart, gain:\n✦ Add 1 Boost die when you roll Presence.\n✦ ***Once per Scene***, when you mark HP, clear 1 Condition."
+     "text": "While 4 or more of your Domain cards are from Heart:\n✦ Add 1 Boost die when you roll Presence\n✦ Once per Scene, when you lose HP, clear 1 Condition"
     },
     {
      "name": "Kill Every Last One",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, immediately after a successful attack, take 1 Condition (Exhausted or Angry) to treat it as a Triumph."
+     "text": "Once per Camp, right after you roll a Success on an attack, take **1 Condition** (Exhausted or Angry) to make it a Triumph."
     },
     {
      "name": "Adrenaline",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "When you roll with 1 Boost die and have 1 or more HP marked, you add a second Boost die.\n\nAdditionally, after you make a Move, you can take 1 Condition (Exhausted or Angry) to add 1 Boost die to that roll before you read it."
+     "text": "✦ When you've lost any HP and add a Boost die to a roll, add 1 more\n✦ After you roll, take **1 Condition** (Exhausted or Angry) to add 1 Boost die to it"
     },
     {
      "name": "Final Charge",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Angry) to push your body to its limits. Until the Scene ends, add 2 Boost dice to every Move you make."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) to push your body to its limits. Until the Scene ends, add 2 Boost dice to every Move you make."
     },
     {
      "name": "Spite Fuel",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when a #Foe makes you lose HP, add 1 Boost die to your next Move and clear 1 Condition."
+     "text": "Once per Scene, when a #Foe costs you HP, clear 1 Condition and add 1 Boost die to your next Move."
     },
     {
      "name": "Titan Slayer",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Angry). Your next attack against a #Foe larger or stronger than you counts as a Triumph, and deals +2 ᴅᴍɢ."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry). Your next attack against a #Foe bigger or stronger than you counts as a Triumph and deals +2 ᴅᴍɢ."
     },
     {
      "name": "Undying Hate",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, when you would **Face Death**, you can instead stay at 1 HP and clear all your Conditions. Until the Scene ends, you add 2 Boost dice on attacks and ᴅᴍɢ."
+     "text": "Once per Camp, when you would have to *Face Death*, stay at 1 HP and clear all your Conditions instead. Until the Scene ends, add 2 Boost dice to attacks and deal +1 ᴅᴍɢ."
     }
    ],
    "color": "#812F2F"
@@ -50842,147 +50842,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "While you wear no armor, add 2 Boost dice on Battle Moves and 1 Use of armor.\n\nWith or without armor, you can spend 2 Advantage or burn 1 Seal to add 1 Boost die on Battle Moves until the Scene ends."
+     "text": "✦ While you wear no armor, add 2 Boost dice to Battle Moves and you have 1 Use of armor\n✦ Spend **2 Advantage** or burn 1 Seal to add 1 Boost die to Battle Moves until the Scene ends"
     },
     {
      "name": "Brutal Strikes",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you hit a #Foe with a melee weapon and spend 2 Advantage or burn 1 Seal, deal 1 extra ᴅᴍɢ and Restrain it until the Scene ends or the Oracle spends a Move to end it."
+     "text": "When you hit a #Foe with a melee weapon, spend **2 Advantage** or burn 1 Seal to deal +1 ᴅᴍɢ. It's also [[Restrained]] until the Scene ends or the Oracle spends a Move."
     },
     {
      "name": "Chains of Suffering",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "**Unleash a Spell** against a #Foe within #Field. **✷On a Success**, deal 2 magical ᴅᴍɢ. **✷On a Triumph**, it is also **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it and you take 1 Condition (Exhausted or Angry)."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ. On a Triumph, it's also [[Restrained]] until the Scene ends or the Oracle spends a Move, and you take **1 Condition** (Exhausted or Angry).\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Battlefield of the Mind",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "By the time my armies meet yours, you'll be filled with terror and doubt your own strength. I won't have to lift a finger to defeat you. Confer with the demons of Hell to get extra information about your opponent. You add 1 Boost die to Moves involving the information and history of a #Foe, including its possible secrets and weaknesses."
+     "text": "You ask the demons of Hell about your enemies. Add 1 Boost die to Moves to learn a #Foe's history, secrets and weaknesses."
     },
     {
      "name": "Hellish Vigor",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "Spend 2 Advantage to clear 1 Condition. Burn 1 Seal to regain 1 HP."
+     "text": "✦ Spend **2 Advantage** to clear 1 Condition\n✦ Burn 1 Seal to regain 1 HP"
     },
     {
      "name": "Hellfire",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "You create an eruption of smoldering hellfire around a #Foe you can see within #Field. **Unleash a Spell**. **✷On a Success**, it takes 1 magical ᴅᴍɢ. **✷On a Success with Threat**, it takes half. Spend 2 Advantage to also Restrain it until the Scene ends or the Oracle spends a Move to end it."
+     "text": "*Unleash a Spell* at a #Foe you can see within #Field.\n✷ **Success:** hellfire erupts around it for 1 magical ᴅᴍɢ. Spend **2 Advantage** to also leave it [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it can't be [[Restrained]]."
     },
     {
      "name": "Vengeful Blade",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Foe hits you or a #Companion within #Step with an attack, you can spend 2 Advantage or burn 1 Seal to place a Seal on that #Foe. Your next attack against it deals 1 extra ᴅᴍɢ."
+     "text": "**Reaction.** When a #Foe's attack hits you or a #Companion within #Step, spend **2 Advantage** or burn 1 Seal to place a Seal on it. Your next attack against it deals +1 ᴅᴍɢ."
     },
     {
      "name": "Maligned Weapon",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "You imbue a weapon you touch with an infernal blessing. Until you take a **Critical** or the Oracle spends 2 Threat, the weapon extinguishes any mundane source of light within #Step. In addition, attacks made with the weapon deal 1 extra ᴅᴍɢ on a hit. Spend 2 Advantage to add another 1 ᴅᴍɢ."
+     "text": "Bless a weapon within #Touch with infernal power, until a Critical hits you or the Oracle spends 2 Threat. It deals +1 ᴅᴍɢ and puts out any ordinary light within #Step. Spend **2 Advantage** to deal 1 more ᴅᴍɢ with a hit."
     },
     {
      "name": "Wall of Despair",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Unleash a Spell**. **✷On a Success**, you create a wall of necrotic energy on a surface within #Room, or between two points within #Field. The wall is opaque. **✷On a Success**, every #Foe in its area takes 3 magical ᴅᴍɢ. **✷On a Success with Threat**, they take half. **✷On a Triumph**, every #Foe within #Step of the wall is also pulled into it and takes 3 magical ᴅᴍɢ."
+     "text": "*Unleash a Spell* to raise a dark wall on a surface within #Room, or between two points within #Field. Nobody can see through it.\n✷ **Success:** every #Foe where it appears takes 3 magical ᴅᴍɢ. On a Triumph, every #Foe within #Step of it is pulled in and takes it too.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Aura of Desecration",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Life-defiling energy radiates from you in an aura within #Step. Until you take ᴅᴍɢ or the Oracle spends 2 Threat, the aura moves with you, centered on you. Whenever a #Foe of your choice enters the area, or the Oracle makes a soft Move with a #Foe inside it, it takes 1 magical ᴅᴍɢ. Spend 2 Advantage to make it 3."
+     "text": "A foul aura covers everything within #Step of you, until you take ᴅᴍɢ or the Oracle spends 2 Threat. A #Foe you choose takes 1 magical ᴅᴍɢ when it enters, and each time the Oracle makes a soft Move with it inside. Spend **2 Advantage** to make it 3."
     },
     {
      "name": "Mote of Hell",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "You manifest a pocket of Hell: a #Step sphere of darkness, brimstone, and blasting heat centered on a point within #Field. It lasts until the Scene ends or you cast this again. The cloud echoes with the cries of damned souls. No light, even magical, can illuminate it, and any creature fully inside is blinded. The cloud warps time and space, making its area difficult terrain.\n\nA #Foe that starts a Move inside takes 1 magical ᴅᴍɢ. A #Foe that ends a Move inside takes 1 magical ᴅᴍɢ as the voices of the damned crowd its mind. A #Player that does so must roll a Success on Face the Odds+PRE or take the same ᴅᴍɢ. A #Foe that takes ᴅᴍɢ from the Mote also gains [[Suffering]] (burning)."
+     "text": "Open a pocket of Hell at a point within #Field, out to #Step, until the Scene ends or you cast this again. It's difficult terrain, no light works in it, and anyone fully inside can't see.\n\nA #Foe takes 1 magical ᴅᴍɢ and [[Suffering]] (burning) when it starts a Move inside, and again when it ends one there. A #Player who ends a Move inside takes the same, unless they *Face the Odds* with +PRE and roll a Success."
     },
     {
      "name": "Blood Tithe",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "You can strengthen your defenses at the cost of your Conditions. Whenever you roll a Failure on a Face the Odds roll, you can take 1 Condition (Exhausted or Angry) to reroll it. You can lose 1 HP to add 2 Boost dice on Battle Moves until you next Make Camp (this doesn't stack)."
+     "text": "✦ When you *Face the Odds* and roll a Failure, take **1 Condition** (Exhausted or Angry) to reroll it\n✦ Lose 1 HP to add 2 Boost dice to Battle Moves until you next *Make Camp*. This doesn't add up"
     },
     {
      "name": "Infernal Challenge",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "You offer a #Foe a compelling challenge. Roll Presence against it. **✷On a Success**, it answers your challenge and fights you. You add 2 Boost dice on Moves against it, its attacks against anyone other than you deal 1 less ᴅᴍɢ, and the first time it tries to move away from you, it is held in place until you take ᴅᴍɢ from any source. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "Challenge a #Foe and roll +PRE against it.\n✷ **Success:** it fights you. You add 2 Boost dice to Moves against it, and its attacks on anyone else deal 1 less ᴅᴍɢ. The first time it tries to get away, it's held in place until you take ᴅᴍɢ.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Slippery Ploy",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "When a #Foe targets you with an attack, spell, or other magical effect, you can place a Seal on it and **Cast a Spell**. **✷On a Success**, it must choose a new target or lose the attack or effect. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "**Reaction.** When a #Foe targets you with an attack or magic, place a Seal on it and *Cast a Spell*.\n✷ **Success:** it must choose a new target, or lose the attack.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Superior Interdict",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "The ᴅᴍɢ from your Seals is increased by 1 extra die. This can be used 3 times per Camp.\n\nIn addition, you can spend 3 Advantage to regain 3 Seals if you have none left. Once you regain Seals this way, you can't do so again until you next **Make Camp**."
+     "text": "✦ Your Seals deal 1 more ᴅᴍɢ when you burn them on a #Foe. You can do this 3 times per Camp\n✦ Once per Camp, when you have no Seals left, spend **3 Advantage** to get all 3 back"
     },
     {
      "name": "Hell Mage",
      "lv": 14,
      "type": "Ability",
      "recall": "0",
-     "text": "When you or another #Player within #Step succeeds on a Face the Odds roll against a spell or other magical effect imposed by a #Foe, you can immediately place one or more Seals on that #Foe, up to your Key Stat. You can spend 2 Advantage and burn those Seals to trigger their effect. Each additional Advantage spent triggers a different effect: ᴅᴍɢ, or its next attack dealing min ᴅᴍɢ."
+     "text": "When you or another #Player within #Step uses *Face the Odds* against a #Foe's magic and rolls a Success, place Seals on it, up to your Key Stat.\n\nSpend **2 Advantage** to burn them all, for 1 magical ᴅᴍɢ each. Spend 1 more Advantage to also make its next attack deal only 1 ᴅᴍɢ."
     },
     {
      "name": "Infernal Majesty",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Your patron bestows on you the ability to don a measure of its power. Once per Camp, channel the might of Hell until the Scene ends or the Oracle spends a Move to end it:\n✦ You are Resilient to all ᴅᴍɢ.\n✦ Wings appear on your back, granting you flight.\n✦ When you hit with a weapon attack, deal 2 extra ᴅᴍɢ.\n\nFor the duration, if you would Face Death, you can choose to have your body disappear in a burst of flame, leaving behind only your equipment. If you do, your body reforms a few days later somewhere in Hell. Once it reforms, you return to life and regain all your HP."
+     "text": "Once per Camp, take on your patron's power until the Scene ends or the Oracle spends a Move:\n✦ You're Resilient to all ᴅᴍɢ\n✦ You have wings and can fly\n✦ Your weapon hits deal +2 ᴅᴍɢ\n\nIf you would have to *Face Death* before it ends, you can vanish in flame instead, leaving your gear behind. A few days later, you return to life somewhere in Hell with all your HP."
     },
     {
      "name": "Foul Interchange",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "0",
-     "text": "**Cast a Spell**. **✷On a Success**, choose a #Being you can see within #Step and burn 1 Seal to end one of these conditions afflicting it: **[[Restrained]]** or **[[Vulnerable]]**. Another #Being you can see within #Step of you suffers that same condition: a #Foe suffers it automatically, and another #Player avoids it with a Success with no Threat on Face the Odds+PRE."
+     "text": "*Cast a Spell* on a #Being you can see within #Step.\n✷ **Success:** burn 1 Seal to end [[Restrained]] or [[Vulnerable]] on it. Another #Being you can see within #Step takes it instead. A #Player can *Face the Odds* with +PRE to avoid it, and needs a Success with no Threat.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Infernal Exchange",
      "lv": 16,
      "type": "Ability",
      "recall": "0",
-     "text": "You have mastered the ability to drain #Foes and empower #Companions. When a #Foe with at least 1 Seal on it within #Step of you makes an attack, you can burn one of those Seals to transfer its power: the attack's ᴅᴍɢ is reduced by 1. You then empower another #Player within #Step of you. The next time they make an attack or a Face the Odds roll, they add 1 Boost die to the roll."
+     "text": "**Reaction.** When a #Foe within #Step with a Seal on it attacks, burn 1 Seal on it. The attack deals 1 less ᴅᴍɢ, and another #Player within #Step adds 1 Boost die the next time they attack or *Face the Odds*."
     },
     {
      "name": "Master of Hell",
      "lv": 18,
      "type": "Ability",
      "recall": "0",
-     "text": "You learn to tear open a rift to Hell and wreak its fury on your foes. Once per Camp, summon a Hellstorm centered on a point you can see within #Horizon. Choose one effect, filling a #Room sphere centered on that point:\n✦ Inferno: Hellfire rains down on your foes. **Unleash a Spell**. **✷On a Success**, every #Foe in the area takes 5 magical ᴅᴍɢ and is **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, they take half and are not **[[Vulnerable]]**.\n✦ Pestilence: A foul miasma swirls around your foes. **Unleash a Spell**. **✷On a Success**, every #Foe in the area takes 5 magical ᴅᴍɢ and is **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, they take half and are not **[[Restrained]]**."
+     "text": "Once per Camp, *Unleash a Spell* a Hellstorm at every #Foe within #Room of a point you can see within #Horizon. Choose *Inferno:* [[Vulnerable]], or *Pestilence:* [[Restrained]].\n✷ **Success:** each takes 5 magical ᴅᴍɢ and that condition until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** each takes half ᴅᴍɢ, without the condition."
     },
     {
      "name": "Quid Pro Quo",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "You can whisper to the legions of Hell, ensnaring #Foes and calling aid. ***Once per Camp***, **Unleash a Spell** against a #Foe within #Step. **✷On a Success**, it is banished to the wastes of Hell until the Scene ends or the Oracle spends a Move to end it, then returns to the unoccupied space nearest the one it left. When a #Foe is banished this way, a Devil appears in its place. This Devil acts as a #Companion and follows your commands until the banished #Foe returns, at which time the Devil disappears. **✷On a Success with Threat**, it resists, and you can't affect it with this spell again until you next **Make Camp**."
+     "text": "Once per Camp, *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** it's banished to Hell until the Scene ends or the Oracle spends a Move, then returns close to where it stood. While it's gone, a Devil takes its place and serves you as a #Companion.\n✷ **Success with Threat:** it resists."
     }
    ],
    "color": "#D22040"
@@ -50996,147 +50996,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Pull Strings against a #Foe within #Room.\n**✷On a Success**, it becomes [[Captivated]] until the Scene ends or the Oracle spends a Move to end it. Its attention is fixed on you, narrowing its field of view and drowning out any sound but your voice, broadcast, performance, or projection. Once per Scene, take 1 Condition (Ashamed or Exhausted) to force a [[Captivated]] #Foe to take 1 Condition (Ashamed or Angry) as well. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "*Pull Strings* on a #Foe within #Room.\n✷ **Success:** it's [[Captivated]] until the Scene ends or the Oracle spends a Move. Once per Scene, take **1 Condition** (Ashamed or Exhausted) to make a [[Captivated]] #Foe mark 1 [[Escalation]].\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Rally Broadcast",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you Make Camp, check boxes on this card equal to your Presence (min 1). When you speak with a #Companion or give them direct encouragement, uncheck 1 to give them one of these:\n✦ They clear 1 Condition.\n✦ They restore 1 HP.\n✦ They add 1 Boost die to their next Move (#Players only)."
+     "text": "When you *Make Camp*, check boxes on this card equal to your Presence. When you encourage a #Companion, uncheck 1 to let them choose 1:\n✦ Clear 1 Condition\n✦ Regain 1 HP\n✦ Add 1 Boost die to their next Move (#Players only)"
     },
     {
      "name": "Smooth Operator",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Spend 2 Advantage to add 1 Boost die to a Move to deceive, mislead, bluff, trick, or convince someone into believing a lie you tell them."
+     "text": "Spend **2 Advantage** to add 1 Boost die to a Move to lie, bluff or trick someone."
     },
     {
      "name": "Public Provocation",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When you provoke, taunt, expose, or bait a #Foe within #Field, Pull Strings against it.\n**✷On a Success**, once per Scene, it takes 1 Condition (Ashamed). **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Torn)."
+     "text": "Once per Scene, *Pull Strings* to taunt, expose or bait a #Foe within #Field.\n✷ **Success:** it marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn)."
     },
     {
      "name": "Truth Filter",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Pull Strings against a #Foe within #Step.\n**✷On a Success**, it can't lie to you while it stays within #Room, but isn't compelled to speak. If you ask a question and it refuses to answer, it takes 1 Condition (Ashamed) and the effect ends. It is typically unaware this protocol is active on it until it utters the truth. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Torn)."
+     "text": "*Pull Strings* on a #Foe within #Step.\n✷ **Success:** it can't lie to you while it's within #Room, and it won't notice until it blurts out the truth. If it refuses to answer a question, it marks 1 [[Escalation]] and this ends.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn)."
     },
     {
      "name": "Sensory Overload",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Pull Strings against every #Foe within #Room of you.\n**✷On a Success**, once per Scene, create an overwhelming display of flashing lights, droning noise, sickly colors, or false shapes that Stuns each of them and makes them take 1 Condition (Exhausted or Afraid). While **[[Stunned]]**, they can't react or take any other Move until they clear this condition. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry)."
+     "text": "Once per Scene, *Pull Strings* on every #Foe within #Room with lights, noise and false shapes.\n✷ **Success:** each is [[Stunned]] and marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Voice of Authority",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "You speak with unmatched confidence, command presence, or cultivated authority. You add 1 Boost die to Moves to de-escalate violent situations or convince someone to follow your lead.\n\nYou're emboldened in moments of duress. While you hold your most Conditions, your hits deal +1 ᴅᴍɢ."
+     "text": "✦ Add 1 Boost die to Moves to calm a violent situation or get someone to follow you\n✦ While you have 3 or more Conditions, your hits deal +1 ᴅᴍɢ"
     },
     {
      "name": "Bait the Mark",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Describe how you taunt, challenge, humiliate, expose, or bait a #Foe within #Room, then Pull Strings against it.\n**✷On a Success**, it takes 1 Condition (Torn or Exhausted), and the next time the Oracle makes a soft Move with it, it must attack you, and that attack deals 1 less ᴅᴍɢ. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "Say how you bait a #Foe within #Room, and *Pull Strings* on it.\n✷ **Success:** it marks 1 [[Escalation]]. The Oracle's next soft Move with it must be an attack on you.\n✷ **Success with Threat:** the same, but it doesn't mark the Escalation."
     },
     {
      "name": "Crisis Counseling",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "When you Take a Breather and spend it comforting, stabilizing, coaching, or emotionally supporting another character, they restore 1 additional HP, and you restore 2 HP."
+     "text": "When you *Take a Breather* and spend it comforting someone, they regain 1 more HP, and you regain 2 HP."
     },
     {
      "name": "Discord Trigger",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Whisper words of discord, pass on a false order, exploit a rivalry, or speak a planted command word to a #Foe within #Touch, and Pull Strings.\n**✷On a Success**, it takes 1 Condition (Exhausted or Afraid) and attacks another #Foe instead of you or your #Companions. When this attack is over, it realizes what happened. The next time you use Discord Trigger on it, you roll with 1 Setback die. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Exhausted)."
+     "text": "Whisper a false order, an old rivalry or a planted word to a #Foe within #Touch, and *Pull Strings*.\n✷ **Success:** it marks 1 [[Escalation]], and attacks another #Foe instead of you or your #Companions.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted).\n\nThen it knows what happened. The next time you use this on it, add 1 Setback die."
     },
     {
      "name": "Thought Profile",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "You can read patterns in others through the flicker of a face, a tremor in the voice, a nervous hand, or what they keep glancing at. Spend 2 Advantage to read the vague surface thoughts of a #Foe within #Field. **Pull Strings** against it to delve for deeper, more hidden thoughts. If you rolled a Success with Threat, the Oracle can decide it becomes aware you're reading it."
+     "text": "Spend **2 Advantage** to read what's on the mind of a #Foe within #Field from its face, voice and hands. To dig deeper, *Pull Strings* on it.\n✷ **Success:** you find its hidden thoughts.\n✷ **Success with Threat:** the same, but the Oracle can let it notice."
     },
     {
      "name": "Never Off Camera",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When you lose 1 or more HP from an attack, you can take 1 Condition (Exhausted or Angry) to check that many boxes on this card (max 3). On your next hit, deal +1 ᴅᴍɢ for each box checked, then uncheck them all."
+     "text": "When an attack costs you HP, take **1 Condition** (Exhausted or Angry) to check that many boxes on this card (max 3). Your next hit deals +1 ᴅᴍɢ for each. Then uncheck them all."
     },
     {
      "name": "Talk To Me",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "***Once per Scene***, take on the Conditions of a willing creature within #Touch. They describe what intimate knowledge, emotional static, personal fear, or private memory leaks from their mind in this moment between you. Transfer any number of their taken 1 Condition to you, then add 1 Boost die to your next Move for each Condition transferred (max 3)."
+     "text": "Once per Scene, take on any of the Conditions of a willing creature within #Touch. It says what private fear or memory it lets slip. Add 1 Boost die to your next Move for each Condition (max 3)."
     },
     {
      "name": "Boundless Charm",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "After you make a Move to persuade, lie, negotiate, perform, command, manipulate, or garner favor, spend 2 Advantage to reroll one of the dice."
+     "text": "After you roll to persuade, lie, bargain, perform, command or win favor, spend **2 Advantage** to reroll 1 of the dice."
     },
     {
      "name": "Influence-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Influence, gain:\n✦ You can mark 1 Use of armor instead of taking 1 Condition (Exhausted or Torn).\n✦ When you would make a #Foe lose HP, you can have it mark that many Conditions instead."
+     "text": "While 4 or more of your Domain cards are from Influence:\n✦ When you would take Exhausted or Torn, you can mark a Use of armor instead\n✦ When you would make a #Foe lose HP, you can make it mark 1 [[Escalation]] instead, or 2 if it would lose 3 HP or more"
     },
     {
      "name": "Mass Captivation",
      "lv": 14,
      "type": "Ability",
      "recall": "3",
-     "text": "Pull Strings against every #Foe within #Field.\n**✷On a Success**, they become [[Captivated]] until the Scene ends or the Oracle spends a Move to end it. A [[Captivated]] #Foe's attention is fixed on you, narrowing its field of view and drowning out any sound but your voice, broadcast, performance, or projection. Take 1 Condition (Ashamed or Exhausted) to make all [[Captivated]] #Foes take 1 Condition (Ashamed or Exhausted), ending this protocol. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "*Pull Strings* on every #Foe within #Field.\n✷ **Success:** each is [[Captivated]] until the Scene ends or the Oracle spends a Move. Take **1 Condition** (Ashamed or Exhausted) to make each one mark 1 [[Escalation]], which ends this.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Remote Persona",
      "lv": 14,
      "type": "Ability",
      "recall": "0",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Torn) to create a projected copy, a shimmering double, a borrowed body, or a voice in someone's ear that can appear anywhere you've been before. You see and hear through it as though it were you and affect the world as though you were there. A creature investigating it can tell it isn't really you. This lasts until your next Camp or until the projection takes any ᴅᴍɢ."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) to send a copy, a borrowed body or a voice anywhere you've been before. You see, hear and act through it as if you were there. Anyone who looks closely can tell it isn't you. It lasts until you next *Make Camp* or it takes ᴅᴍɢ."
     },
     {
      "name": "Adaptive Persona",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "***Once per Camp***, this card can mimic the features of another Domain card of Level 14 or lower in another #Player's loadout. Spend Advantage equal to half that card's level (rounded down, min 1) to gain access to the feature. It lasts until your next Camp or until they place the card in their vault."
+     "text": "Once per Camp, this card copies a Domain card of Level 14 or lower in another #Player's loadout. Spend Advantage equal to half its Level to use it. It lasts until you next *Make Camp* or they put it in their vault."
     },
     {
      "name": "Master of Sway",
      "lv": 16,
      "type": "Ability",
      "recall": "0",
-     "text": "Gain 2 new Traits. Then place this card in your vault permanently."
+     "text": "Gain 2 new Traits. Then place this card in your vault for good."
     },
     {
      "name": "Infamous",
      "lv": 18,
      "type": "Ability",
      "recall": "0",
-     "text": "People know who you are and what you've done, and they treat you differently because of it. When you leverage your notoriety to get what you want, you can take 1 Condition (Angry or Exhausted) before you roll to add 3 Boost dice on the result. Your food and drinks are always free wherever you go, and everything else you buy costs 1 Coin less, to a minimum of 1 Coin.\n\nThis card doesn't count against your loadout's Domain card maximum and can't be placed in your vault."
+     "text": "This card doesn't take up a loadout slot and can't be placed in your vault. Everyone knows who you are:\n✦ When you use your name to get what you want, take **1 Condition** (Angry or Exhausted) before you roll to add 3 Boost dice\n✦ Your food and drink are always free, and everything else costs you 1 Coin less (min 1)"
     },
     {
      "name": "Signal Boost",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Companion within #Room deals ᴅᴍɢ to a #Foe, you can **Pull Strings** against that same #Foe.\n**✷On a Success**, you deal the same ᴅᴍɢ to it that your #Companion dealt. If you rolled a Success with Threat, place this card in your vault."
+     "text": "When a #Companion within #Room deals ᴅᴍɢ to a #Foe, *Pull Strings* on it.\n✷ **Success:** you deal the same ᴅᴍɢ to it.\n✷ **Success with Threat:** the same, but place this card in your vault."
     }
    ],
    "color": "#AB47BC"
@@ -51150,147 +51150,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you make a Move and roll a Success with Threat, you can set one of your dice to 6. If you do, check a box on this card and write the original value next to it as a Balance die. You can hold up to your Key Stat Balance dice. Later, spend 2 Advantage to swap a Balance die with one of your dice on a Move, before the outcome is decided.\n\nWhenever you take 1 Condition, you must discard one Balance die."
+     "text": "When you roll a Success with Threat, you can make it a plain Success: check a box on this card (up to your Key Stat).\n\nThe scales even out later. When you take a Condition, uncheck 1. You can also spend **2 Advantage** to uncheck 1."
     },
     {
      "name": "Read the Currents",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you roll a Success with Threat, you can take 1 Condition (Exhausted or Torn) to cancel 1 Threat."
+     "text": "When you roll a Success with Threat, take **1 Condition** (Exhausted or Torn) to cancel 1 Threat."
     },
     {
      "name": "Step Between Moments",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you make a Move and roll a Success, you can move one range step in any direction as part of that action. This doesn't count as a normal move. This is not teleportation, just serendipity."
+     "text": "When you roll a Success on a Move, you can also move 1 range in any direction. It doesn't count as your normal move."
     },
     {
      "name": "Follow the Hidden Way",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage and roll +CUN to point out a path only you can see. **✷On a Success**, up to 3 #Players can immediately move up to #Field without a Face the Odds roll. This movement ignores difficult terrain, and the Oracle can't interrupt it, as you are moving through a blind spot in their perception. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry)."
+     "text": "Spend **2 Advantage** and roll +CUN to point out a path only you can see.\n✷ **Success:** up to 3 #Players move up to #Field at once. They ignore difficult terrain, need no roll, and the Oracle can't interrupt them.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Slip the Snare",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When you are targeted by an attack or effect that would impose a condition (such as **[[Restrained]]** or **[[Stunned]]**), you can spend 2 Advantage to add 1 Boost die to your Battle Move against it."
+     "text": "When an attack or effect would give you something like [[Restrained]] or [[Stunned]], spend **2 Advantage** to add 1 Boost die to your Battle Move against it."
     },
     {
      "name": "Traveler's Mercy",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "When a #Companion within #Field would lose HP from an attack or hazard, spend 3 Advantage. The ᴅᴍɢ is negated as the ground or shadows shift to pull them through a temporary pocket-space. They immediately reappear anywhere within #Step of their original position."
+     "text": "**Reaction.** When a #Companion within #Field would lose HP from an attack or a hazard, spend **3 Advantage**. They fall through a pocket in the ground, take no ᴅᴍɢ, and appear within #Step of where they were."
     },
     {
      "name": "Whispered Crossroads",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage and roll +CUN against a #Being to see the crossroads of its current motivation. **✷On a Success**, the Oracle tells you one thing it desperately wants to happen and one thing it is terrified will happen. You add 1 Boost die to all Moves to persuade, intimidate, or deceive it using this information for the rest of the Scene. **✷On a Success with Threat**, it works, but take 1 Condition (Afraid or Torn)."
+     "text": "Spend **2 Advantage** and roll +CUN against a #Being.\n✷ **Success:** the Oracle tells you 1 thing it badly wants to happen, and 1 thing it's terrified will happen. Until the Scene ends, add 1 Boost die to Moves that use this to sway, scare or trick it.\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn)."
     },
     {
      "name": "Lantern of the Lost",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "Spend 3 Advantage. For the rest of the Scene, you radiate a guiding light to #Field. Inside this light, #Players can ignore the first Failure they roll (treat it as a Success with Threat instead). Additionally, hidden hazards, hidden #Foes, and invisible #Foes inside the light can't stay [[Hidden]] or **Sneak Past**."
+     "text": "Spend **3 Advantage** to give off a guiding light out to #Field until the Scene ends. Inside it:\n✦ The first Failure each #Player rolls becomes a Success with Threat\n✦ Nothing can stay hidden: not #Foes, not hazards, not anything invisible"
     },
     {
      "name": "Whispers for Tomorrow",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "When you roll a Failure on a Move, you can take 1 Condition (Exhausted or Torn) to treat that timeline as a whisper of what might have been. The action doesn't happen, the Oracle doesn't make a Move, and no resources other than the 1 Condition are spent. You must immediately take a different action using a different Stat."
+     "text": "When you roll a Failure, take **1 Condition** (Exhausted or Torn) to turn it into a whisper of what might have been. It never happened: the Oracle makes no Move, and anything else you spent comes back. Then do something different, with a different Stat."
     },
     {
      "name": "Horizon's Bend",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Spend 2 Advantage to completely ignore distance for any target within #Horizon. The target can be a place, an object, or a creature. Range penalties don't affect you, and moving to that target is done as if it were within #Step.\n\nAlternatively, you can take 1 Condition (Exhausted or Torn) to halve travel time, and take a second Condition to halve travel time for every 5 other #Companions who travel with you."
+     "text": "✦ Spend **2 Advantage** to treat a place, object or creature within #Horizon as if it were within #Step\n✦ take **1 Condition** (Exhausted or Torn) to halve your travel time. Take both to bring up to 5 #Companions"
     },
     {
      "name": "Path of Least Sorrow",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Spend 3 Advantage. When you or a #Companion within #Field would mark HP, the target marks the same amount of Conditions instead, and any overflow beyond its remaining Conditions slots is negated as it dissipates into the path."
+     "text": "**Reaction.** When you or a #Companion within #Field would lose HP, spend **3 Advantage**. They take that many Conditions instead, and ignore any they have no room for."
     },
     {
      "name": "Fate Echo",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 3 Advantage to reveal that your current path was paved long ago. **Cast a Spell**. **✷On a Success**, you trigger a brief flashback. Describe a past action you took (planting a bribe, hiding a spare key, researching a secret) that now manifests in the present as a useful resource: money, equipment, or vital information."
+     "text": "Spend **3 Advantage** and *Cast a Spell* to find that you planned for this long ago.\n✷ **Success:** tell a short flashback, like planting a bribe, hiding a spare key or digging up a secret. It pays off now as money, gear or vital information.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "The Road Remembers",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Ashamed or Exhausted) and speak to the path you walk. **Cast a Spell**. **✷On a Success**, the environment reveals its history to you. Ask the Oracle 2 questions about the history of your current location (for example, “Who passed through here last?” or “Where is the hidden entrance?”)."
+     "text": "Take **1 Condition** (Ashamed or Exhausted) to speak to the path you walk, and *Cast a Spell*.\n✷ **Success:** ask the Oracle 2 questions about this place's past, like \"Who came through here last?\" or \"Where's the hidden door?\"\n✷ **Success with Threat:** ask 1."
     },
     {
      "name": "Compass of the Heart",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "You clear your mind and follow your heartbeat. **Cast a Spell**. **✷On a Success**, name a person or object you have a personal connection to. You even know if it has crossed the boundaries between worlds, planes, or dimensions. You immediately know the direction and approximate distance to it, regardless of distance or magical interference. For the rest of the Scene, you add 1 Boost die to all Moves made to reach it."
+     "text": "Clear your mind, follow your heartbeat, and *Cast a Spell*.\n✷ **Success:** name a person or object you have a bond with. You know which way it is and about how far, whatever is in the way, even in another world. Until the Scene ends, add 1 Boost die to Moves to reach it.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Veil-Thin Passage",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "Lose 1 HP to thin your physical presence. For the next 10 minutes, you are semi-intangible. You can move through solid objects, such as walls, doors, windows, and chains, as long as you move very slowly. You also can't be effectively **[[Restrained]]** while you move slowly, and you take half physical ᴅᴍɢ. You also add 2 Setback dice on Battle Moves."
+     "text": "Lose 1 HP to turn half-solid for 10 minutes. While you move slowly, you can pass through walls, doors and chains, and nothing can keep you [[Restrained]].\n\nYou take half physical ᴅᴍɢ, but add 2 Setback dice to Battle Moves."
     },
     {
      "name": "Omen-Treader",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Select a #Foe you can see. You are peppered with brief flashing images of its immediate future. For the rest of the Scene, you add 2 Boost dice on Battle Moves against that #Foe. This lasts until it is defeated, moves beyond #Horizon, or you use this ability again on a different #Foe."
+     "text": "Choose a #Foe you can see. You catch flashes of what it's about to do, and add 2 Boost dice to Battle Moves against it. This lasts until the Scene ends, it's beyond #Horizon, or you choose another #Foe."
     },
     {
      "name": "Walk the Unseen Line",
      "lv": 14,
      "type": "Ability",
      "recall": "0",
-     "text": "Spend 3 Advantage to step through the veil, momentarily exiting reality, and instantly reappear from any reflective surface larger than 3 inches across. The clarity of the surface determines the mental toll. The Oracle tells you its clarity before you commit:\n✦ Perfect (a fine mirror, calm deep water): take 1 Condition (Exhausted or Angry).\n✦ Distorted or dim (a polished shield, a glass window, a puddle): take 1 Condition (Exhausted or Angry).\n✦ Fractured or obscured (a cracked mirror, oil on water, a dirty blade): take 1 Condition (Exhausted or Angry)."
+     "text": "Spend **3 Advantage** to step out of the world, and back in through any reflection wider than your hand. The Oracle tells you how clear it is before you commit:\n✦ *Clear:* a fine mirror or calm water. Take **1 Condition** (Exhausted or Angry)\n✦ *Dim:* a window, a puddle or a polished shield. Take both\n✦ *Broken:* a cracked mirror or a dirty blade. Take both and lose 1 HP"
     },
     {
      "name": "Fate's Gentle Hand",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Spend 2 Advantage, take 1 Condition (Exhausted or Angry), and select a target within #Step. If it is a #Foe, decide whether the next attack it makes will hit or miss. If it is another #Player, decide what one of their dice will show on their next Move. These outcomes will come true."
+     "text": "Spend **2 Advantage** and take **1 Condition** (Exhausted or Angry) to decide what happens to a target within #Step. It will come true:\n✦ *A #Foe:* say if its next attack hits or misses\n✦ *Another #Player:* choose the face 1 of their dice shows on their next Move"
     },
     {
      "name": "The Way Opens",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Spend 3 Advantage and take 1 Condition (Exhausted or Torn), reaching into your perfect memory of the world to bridge the gap between where you are and where you've been. Roll Intellect to forge a magical portal to a location you have previously visited.\n✦ **✷On a Success**: places visited during the current campaign.\n✦ **✷On a Success with no Threat**: places visited narratively (in your backstory).\n\nThe portal stays open for 3 seconds. You and any #Beings in physical contact with you can pass through instantly. If you roll a Failure, the veil lashes back: you and all intended travelers take 2 magical ᴅᴍɢ."
+     "text": "Spend **3 Advantage**, take **1 Condition** (Exhausted or Torn) and roll Intellect to open a portal. It stays open for 3 seconds, and anyone touching you can come too.\n✷ **Success:** it leads to any place you've been, even in your backstory.\n✷ **Success with Threat:** it only leads to a place you've been during this campaign.\n✷ **Failure:** you and everyone coming with you take 2 magical ᴅᴍɢ."
     },
     {
      "name": "Between All Worlds",
      "lv": 18,
      "type": "Ability",
      "recall": "0",
-     "text": "Spend 3 Advantage to open a metaphysical lens into infinite parallel dimensions to search for something that doesn't currently exist in your location or reality. Set this card's counter by the complexity of what you seek:\n✦ 4: a mundane item or tool.\n✦ 5: critical information or a lost concept.\n✦ 6: a magical artifact or essence.\n\nTo keep the lens open, you must take 1 Condition (Exhausted or Torn) each time you make a Move. While the lens is open, you are anchored to your location and can only take a search action by Casting a Spell. **✷On a Success**, lower it by 2. **✷On a Success with Threat**, lower it by 1.\n\nThe veil is thin. Every time any #Player rolls a Failure while this ability is active, a Fell Minion (a #Summoned #Minion) is immediately summoned through the lens into your world, hostile to all. Once the counter reaches 0, you reach through the void and pull the object into your reality."
+     "text": "Spend **3 Advantage** to open a lens into other worlds and look for something that isn't here. Set this card's counter by what you want (max 6): 4 for an ordinary item, 5 for lost or vital information, 6 for a magical artifact.\n\nWhile the lens is open, you can't move, all you can do is search, and you take **1 Condition** (Exhausted or Torn) each time you make a Move. To search, *Cast a Spell*.\n✷ **Success:** lower the counter by 2.\n✷ **Success with Threat:** lower it by 1.\n\nAt 0, you pull it through into your world. Until then, each time any #Player rolls a Failure, a #Summoned #Minion that hates everyone comes through the lens."
     },
     {
      "name": "The Eternal Path",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "The maps of the world are now etched permanently into your mind. For you, movement is no longer about distance, but about uniting your current location with your destination. **Cast a Spell**. **✷On a Success**, you instantly teleport to any location that fits one of these:\n✦ Any place you have physically visited.\n✦ Any place you have intimate knowledge of (a detailed sketch, a lifelike painting, or a photograph).\n\nWhen you succeed, you simply arrive. You can bring any items you carry, or spend 1 Condition or 1 HP for each other person traveling with you."
+     "text": "*Cast a Spell* to join where you are with where you're going.\n✷ **Success:** you're there. It can be any place you've been, or one you know well from a detailed drawing, painting or photo.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nYou can bring what you carry. For each person you bring, take any 1 Condition or lose 1 HP."
     }
    ],
    "color": "#007955"
@@ -51304,133 +51304,133 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to fire a shot that roots a #Foe within #Field in place. It can't move until it spends a Move to break free or the Scene ends."
+     "text": "Take **1 Condition** (Exhausted or Angry) to fire a shot at a #Foe within #Field. It can't move until it spends a Move breaking free or the Scene ends."
     },
     {
      "name": "Blinding Volley",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to fire a burst of dazzling essence at a #Foe within #Field. Until your next Move, its attacks deal 1 less ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Angry) to fire dazzling light at a #Foe within #Field. Its attacks deal 1 less ᴅᴍɢ until your next Move."
     },
     {
      "name": "Ricochet Shot",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) to fire a shot that bounces between up to three #Foes within #Room of each other. Each takes 2 physical ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Angry) to fire a shot that bounces between up to 3 #Foes within #Room of each other. Each takes 2 physical ᴅᴍɢ."
     },
     {
      "name": "Absolute Stillness",
      "lv": 4,
      "type": "Ability",
      "recall": "0",
-     "text": "***Once per Scene***, spend 3 Advantage to completely freeze a #Foe within #Field until the Scene ends or the Oracle spends a Move to end it. It can't act until it breaks free."
+     "text": "Once per Scene, spend **3 Advantage** to freeze a #Foe within #Field. It can't act until the Scene ends or the Oracle spends a Move."
     },
     {
      "name": "Force Cage",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) to erect a dome of solidified essence around a point within #Field. #Foes inside can't leave, and #Foes outside can't enter, until the cage breaks or the Scene ends. The cage breaks when it takes 12 ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Angry) to raise a dome around a point within #Field. No #Foe can get in or out until the Scene ends or the dome takes 12 ᴅᴍɢ."
     },
     {
      "name": "Ghost Step",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "Take 1 Condition (Exhausted or Angry) to move instantly to any location within #Field without a Face the Odds roll, and the Oracle can't interrupt the move."
+     "text": "Take **1 Condition** (Exhausted or Angry) to appear anywhere within #Field. You need no roll, and the Oracle can't interrupt you."
     },
     {
      "name": "Light Tether",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) to fire a tether of light at a #Foe within #Field. It becomes tethered to you and its attention is fixed on you. **Unleash a Spell**. **✷On a Success**, any #Player who attacks it adds 1 Boost die until your next Move. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* to tie a #Foe within #Field to you with light.\n✷ **Success:** it only pays attention to you, and any #Player who attacks it adds 1 Boost die, until your next Move.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Time Rend",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) to fire a shot that marks a #Foe within #Field. **Unleash a Spell**. **✷On a Success**, the next time the Oracle makes a soft Move with it, it is rooted in place for that Move, as if time briefly skipped around it. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* to mark a #Foe within #Field.\n✷ **Success:** time skips around it. The next time the Oracle makes a soft Move with it, it's stuck in place for that Move.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Veil of Light",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage to bend light around yourself and up to two #Companions within #Room, becoming difficult to detect or target for three Moves per person (tell the Oracle what your Moves will be). The first attack against anyone under the veil misses automatically."
+     "text": "Spend **2 Advantage** to bend light around yourself and up to 2 #Companions within #Room, for 3 Moves each. You're hard to spot or target, and the first attack against each of you misses."
     },
     {
      "name": "Field Command",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage to flood the battlefield with essence. **Unleash a Spell** against every #Foe within #Field. **✷On a Success**, each moves at half speed, and you and your #Companions add 1 Boost die on attacks against them until your next Move. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Spend **2 Advantage** and *Unleash a Spell* at every #Foe within #Field.\n✷ **Success:** until your next Move, they can only move half as far, and you and your #Companions add 1 Boost die to attacks against them.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Swap Step",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 3 Advantage to instantly swap positions with a #Companion anywhere within #Field, regardless of obstacles between you."
+     "text": "Spend **3 Advantage** to swap places with a #Companion within #Field, whatever is in the way."
     },
     {
      "name": "Mass Bind",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage and choose a point within #Field. **Unleash a Spell** against every #Foe within #Room of that point.\n**✷On a Success**, each is **[[Restrained]]** and silenced (can't use spells or special features) until you next make a Move. **✷On a Success with Threat**, it works, but not **[[Restrained]]**."
+     "text": "Spend **2 Advantage**, choose a point within #Field, and *Unleash a Spell* at every #Foe within #Room of it.\n✷ **Success:** until your next Move, each is [[Restrained]] and can't use spells or special features.\n✷ **Success with Threat:** the same, but they aren't [[Restrained]]."
     },
     {
      "name": "Sky Bridge",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry). Until the Scene ends, you and every #Player within #Field can walk on air, ignore terrain, add 1 Boost die on Battle Moves, and move within #Field without a Face the Odds roll."
+     "text": "Take **1 Condition** (Exhausted or Angry). Until the Scene ends, you and every #Player within #Field can walk on air, ignore terrain, add 1 Boost die to Battle Moves, and move within #Field without a roll."
     },
     {
      "name": "Light Leap",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage. Teleport yourself and every #Companion within #Field to any point within #Field. Up to two #Foes within #Room of your landing point are knocked prone and take 2 physical ᴅᴍɢ."
+     "text": "Spend **2 Advantage** to teleport yourself and every #Companion within #Field to a point within #Field. Up to 2 #Foes within #Room of where you land are [[Prone]] and take 2 physical ᴅᴍɢ."
     },
     {
      "name": "Shard Hail",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against up to four #Foes within #Field.\n**✷On a Success**, each takes 5 physical ᴅᴍɢ, gains [[Suffering]] (bleeding), and has its #Block reduced by 2 until your next Move. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or only [[Suffering]] (bleeding)."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at up to 4 #Foes within #Field.\n✷ **Success:** each takes 5 physical ᴅᴍɢ and [[Suffering]] (bleeding), and has 2 less #Block until your next Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (bleeding)."
     },
     {
      "name": "Mirror Trap",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, trap it in a mirror of dense essence until the Scene ends or the Oracle spends a Move to end it. While trapped, it can't act or move, and any ᴅᴍɢ dealt to the mirror transfers directly to it as Direct ᴅᴍɢ. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it's trapped in a mirror until the Scene ends or the Oracle spends a Move. It can't move or act, and any ᴅᴍɢ dealt to the mirror hits it as Direct ᴅᴍɢ.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Waypoint",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Ashamed or Exhausted) and mark your current location. Until the Scene ends, whenever an attack targets you or a #Companion within #Field, that target can instantly teleport to the marked location as a free action, causing the attack to miss. Usable twice per Scene."
+     "text": "Take **1 Condition** (Ashamed or Exhausted) to mark where you stand until the Scene ends. Twice per Scene, when an attack targets you or a #Companion within #Field, that person can teleport to the mark, and the attack misses."
     },
     {
      "name": "Sky Dome",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage. Raise an impenetrable dome of compressed essence over yourself and #Companions within #Field. Until the Scene ends, attacks from outside can't penetrate the dome, and #Companions inside are **Resilient** to all ᴅᴍɢ and their hits deal +1 ᴅᴍɢ."
+     "text": "Spend **2 Advantage** to raise a dome over yourself and your #Companions within #Field until the Scene ends. No attack from outside can get in. #Companions inside are Resilient to all ᴅᴍɢ, and their hits deal +1 ᴅᴍɢ."
     },
     {
      "name": "Storm Rush",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage and speed through every #Foe within #Field. **Unleash a Spell** against each #Foe you pass.\n**✷On a Success**, each takes 6 physical ᴅᴍɢ and is knocked prone. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Spend **2 Advantage** to speed through every #Foe within #Field, and *Unleash a Spell* at each one you pass.\n✷ **Success:** each takes 6 physical ᴅᴍɢ and is [[Prone]].\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     }
    ],
    "color": "#25E4D2"
@@ -51444,147 +51444,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you Enjoy Downtime, you can craft a device. It is a non-magical object no larger than your hand. Describe what it is and its intended purpose. The device can't initiate an action by itself, like creating a fire or attacking as a weapon, and it disappears if you craft a new one.\n\nWhen anyone carrying the device performs an action related to its purpose, they can add 1 Boost die on the Move, and the device is depleted. Spend 2 Advantage while touching the device to recharge it."
+     "text": "When you *Enjoy Downtime*, you can craft a device: an ordinary object no bigger than your hand. Say what it's for. It can't act by itself, like starting a fire or attacking, and you can only have 1.\n\nWhen anyone carrying it does something it's made for, they add 1 Boost die and use it up. Touch it and spend **2 Advantage** to recharge it."
     },
     {
      "name": "Runic Shot",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, deal 1 magical ᴅᴍɢ, and you can spend 2 Advantage to make it Inscribed until the Scene ends or the Oracle spends a Move to end it. While Inscribed, it can't benefit from cover, concealment, or being **[[Hidden]]**. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or it ends after your next Move.\n\nIf you use this spell when you Aid Another, deal 2 magical ᴅᴍɢ instead."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ, or 2 if you're using *Aid Another*. Spend **2 Advantage** to make it **Inscribed** until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it can't be Inscribed.\n\n**Inscribed:** it can't use cover or be [[Hidden]]."
     },
     {
      "name": "Shared Dreams",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you Make Camp, you and any number of other #Players can share a dream. Work together to describe what happens in the dream, then choose one dreamer to add 1 Boost die to your next Move.\n\nUntil you next Make Camp, when someone **Aids Another** who shared the dream with the person they're helping, they don't choose a cost from Aid Another: the help is free."
+     "text": "When you *Make Camp*, you and any other #Players can share a dream. Tell it together, then choose 1 dreamer to add 1 Boost die to their next Move.\n\nUntil you next *Make Camp*, *Aid Another* costs nothing when you help someone from the dream."
     },
     {
      "name": "Runebound",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Spend 2 Advantage to touch a surface or object and create a flickering magical ripple no larger than #Touch. When a #Foe interacts with or moves through the ripple, it takes 2 magical ᴅᴍɢ and is **[[Restrained]]** until it spends an action breaking free. You can only have one ripple at a time; it lasts until triggered or until you next Make Camp.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (shock)."
+     "text": "Spend **2 Advantage** to leave a ripple of magic on a surface or object within #Touch. It lasts until you next *Make Camp*, and you can only have 1.\n\nThe first #Foe that touches it takes 2 magical ᴅᴍɢ and [[Suffering]] (shock), and is [[Restrained]] until it spends a Move breaking free."
     },
     {
      "name": "Winds of Change",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "When another #Player within #Room rolls a Failure, describe how you bolster their confidence. You can spend 2 Advantage to let them add 1 Boost die to their next Move."
+     "text": "When another #Player within #Room rolls a Failure, spend **2 Advantage** and say how you cheer them on. They add 1 Boost die to their next Move."
     },
     {
      "name": "Diverging Lens",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) to conjure a magical lens within #Field. It stays in place until the Scene ends or you're at half HP or less.\n\nWhen a #Foe hits a #Companion within #Room of the lens, the #Foe takes 2 magical ᴅᴍɢ and is pushed back just outside #Room of that #Companion. Each attack only triggers one lens, the closest one.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (shock)."
+     "text": "Take **1 Condition** (Exhausted or Torn) to place a magical lens within #Field. It lasts until the Scene ends or you have half your max HP or less.\n\nWhen a #Foe hits a #Companion within #Room of the lens, it takes 2 magical ᴅᴍɢ and [[Suffering]] (shock), and is pushed just outside #Room. If you have more than 1 lens, only the closest works."
     },
     {
      "name": "Magnum Opus",
      "lv": 4,
      "type": "Ability",
      "recall": "0",
-     "text": "When you Enjoy Downtime to work on a project, you can choose to work on a Magnum Opus. It starts with a value of 0. Each time you spend 1 Downtime on it, add 25 Coin to its value, then add 1 Boost die to your next Move. When its value reaches 200 Coin, it's finished: choose any Stat to gain +1 (max 3), and place this card in your vault permanently.\n\nYou can also sell your Magnum Opus for its current value, at which point you lose its Stat bonus and can start a new one."
+     "text": "When you *Enjoy Downtime*, you can work on your Magnum Opus. Each Downtime you spend makes it worth 25 Coin more, and adds 1 Boost die to your next Move.\n\nAt 200 Coin, it's finished. Raise any Stat by 1 (max 3), and place this card in your vault for good.\n\nYou can sell it for what it's worth at any time, and start a new one. If you do, you lose the Stat it gave you."
     },
     {
      "name": "Dream Signal",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "0",
-     "text": "Once per Scene, spend 2 Advantage to send a mind image to another #Player within #Field when they make a Move, adding 2 Boost dice to it. If they roll a Success, they gain clarity on their actions and can also clear 1 Condition. If they roll a Failure, they receive a disturbing vision instead and take a Condition (Exhausted or Angry)."
+     "text": "Once per Scene, when another #Player within #Field makes a Move, spend **2 Advantage** to send them a vision. They add 2 Boost dice.\n\nIf they roll a Success, they also clear 1 Condition. If they roll a Failure, the vision turns dark, and they take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Fidgety Bolt",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, take 1 Condition (Exhausted or Torn) to send a magic bolt that deals 2 magical ᴅᴍɢ.\n**✷On a Success**, the bolt leaps to a second #Foe of your choice within #Room of the first. **✷On a Success with Threat**, the Oracle chooses a creature within #Room of the first to be hit too. Each additional target takes half the original ᴅᴍɢ.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (shock)."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it takes 2 magical ᴅᴍɢ and [[Suffering]] (shock). The bolt leaps to another #Foe within #Room of it, for half the ᴅᴍɢ.\n✷ **Success with Threat:** the same, but the Oracle chooses which creature it leaps to, even one of you."
     },
     {
      "name": "Aerial Strike",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "You conjure a magical pattern within #Field that floats above the ground. It lasts until the Scene ends or you conjure another pattern.\n\nWhile it is active, you can take 1 Condition (Exhausted or Torn) to move it within #Room of where it is and **Unleash a Spell**. **✷On a Success**, every #Foe within #Step of the pattern takes 2 magical ᴅᴍɢ. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, it ends after your next Move, or one #Foe only.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (burning)."
+     "text": "Draw a magical pattern in the air within #Field. It lasts until the Scene ends or you draw another.\n\nWhile it's there, take **1 Condition** (Exhausted or Torn) to move it up to #Room, and *Unleash a Spell* at every #Foe within #Step of it.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, 1 #Foe only, or the pattern fades."
     },
     {
      "name": "Gemology",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "When you Enjoy Downtime, spend 3 Advantage to give yourself or another #Player +1 Downtime."
+     "text": "When you *Enjoy Downtime*, spend **3 Advantage** to give yourself or another #Player 1 more Downtime."
     },
     {
      "name": "Moon Shield",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) to create a field within #Step that lasts until the Scene ends or you're at half HP or less. The field moves with you, and while it's active you gain #Block (1 Physical).\n\nWhen you create it, set this card's counter to 2 (your Lunar charges). You can spend 2 Advantage to raise it by 2 (max 6). When a #Companion within the field takes ᴅᴍɢ, lower the counter by any amount to reduce that ᴅᴍɢ by 1 per point. When the spell ends, set the counter to 0."
+     "text": "Take **1 Condition** (Exhausted or Torn) to make a field within #Step that moves with you. It lasts until the Scene ends or you have half your max HP or less. While it's up, you have #Block (1 Physical).\n\nWhen you make it, set this card's counter to 2. These are Lunar charges. Spend **2 Advantage** to add 2 more (max 6). When a #Companion in the field takes ᴅᴍɢ, spend any number of charges to lower it by 1 each. When the field ends, set the counter to 0."
     },
     {
      "name": "Twinned Minds",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Once per Scene, you and another #Player within #Field can both take 1 Condition (Exhausted or Torn) to synchronize your thoughts. Until the Scene ends or one of you marks your last HP, you gain:\n✦ You both gain access to Domain cards of level 3 or lower from either loadout. If a card requires a **Cast a Spell**, it uses your Key Stat.\n✦ Once for the duration of the spell, when one of you rolls a Triumph, you both add 1 Boost die to your next Move and clear 1 Condition."
+     "text": "Once per Scene, you and another #Player within #Field can both take **1 Condition** (Exhausted or Torn) to link your thoughts, until the Scene ends or one of you has no HP left:\n✦ You can both use Domain cards of Level 3 or lower from either loadout. If a card needs a roll, use your Key Stat\n✦ Once, when one of you rolls a Triumph, you both clear 1 Condition and add 1 Boost die to your next Move"
     },
     {
      "name": "Aurora Blast",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, spend up to 3 Advantage. The effects are cumulative per Advantage you spend:\n✦ 1 Advantage: It takes 2 magical ᴅᴍɢ.\n✦ 2 Advantage: It is **[[Harried]]**.\n✦ 3 Advantage: The spell refracts to two other #Foes of your choice within #Room of the first, dealing half the ᴅᴍɢ and leaving them **[[Harried]]**.\n**✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or not **[[Harried]]**.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (freezing)."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it takes 2 magical ᴅᴍɢ and [[Suffering]] (freezing). You can also spend Advantage:\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or spend no Advantage.\n\n✦ **2 Advantage:** it's [[Harried]]\n✦ **3 Advantage:** it's [[Harried]], and 2 other #Foes within #Room of it take half the ᴅᴍɢ, [[Suffering]] (freezing), and are [[Harried]]"
     },
     {
      "name": "Marvel-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Marvel, gain:\n✦ You can take 1 Condition (Exhausted or Torn) instead of spending 2 Advantage on a Marvel card.\n✦ Once per Camp, when you would mark your last Conditions, clear Conditions equal to your Key Stat instead. You must still mark any remaining Conditions."
+     "text": "While 4 or more of your Domain cards are from Marvel:\n✦ You can take **1 Condition** (Exhausted or Torn) instead of spending **2 Advantage** on a Marvel card\n✦ Once per Camp, when you would have to *Reach Your Limit*, clear 1 Condition instead"
     },
     {
      "name": "Archive of Possibilities",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "0",
-     "text": "Place this card in your vault to open a shimmering rift to an imagined archive of ideas. You and all #Companions within #Field can recall a card from their vault without paying its Recall Cost.\n\nThis card can only be recalled into your loadout when you **Make Camp**."
+     "text": "Place this card in your vault to open a rift to an archive of ideas. You and every #Companion within #Field can recall a card from your vaults without its Recall Cost.\n\nYou can only recall this card when you *Make Camp*."
     },
     {
      "name": "Breakthrough",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Cast a Spell**. **✷On a Success**, you inspire a breakthrough discovery for you and every #Companion within #Field. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Exhausted).\n\nEvery target can select a card of level 5 or lower from a Domain they have access to and take 1 Condition (Ashamed or Angry). The chosen card is then placed in their loadout until the Scene ends or this spell is cast again. Selected cards don't count towards the maximum number of cards in their loadout and can't be exchanged for a card in their vault.\n\nAfter you successfully use this spell, place this card in your vault."
+     "text": "*Cast a Spell* to inspire a great discovery in yourself and every #Companion within #Field.\n✷ **Success:** each of you can take **1 Condition** (Ashamed or Angry) to pick a card of Level 5 or lower from a Domain you have access to. It's in your loadout until the Scene ends or this is cast again. It doesn't count toward your loadout limit, and you can't swap it.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted).\n\nThen place this card in your vault."
     },
     {
      "name": "Cosmic Inspiration",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "When another #Player within #Field rolls a Failure on a Move, you can spend 2 Advantage to let them reroll one of their dice."
+     "text": "When another #Player within #Field rolls a Failure, spend **2 Advantage** to let them reroll 1 of their dice."
     },
     {
      "name": "Rule of Six",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "**Unleash a Spell** against up to six #Foes within #Room.\n**✷On a Success**, take up to 2 Conditions (Exhausted or Torn): each target takes 1 magical ᴅᴍɢ for each. **✷On a Success with Threat**, half ᴅᴍɢ.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (a curse)."
+     "text": "*Unleash a Spell* at up to 6 #Foes within #Room.\n✷ **Success:** take **1 Condition** (Exhausted or Torn) to deal 1 magical ᴅᴍɢ and [[Suffering]] (a curse) to each. Take both to deal 2.\n✷ **Success with Threat:** the same, but only to 3 of them."
     },
     {
      "name": "Imaginarium",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "**Cast a Spell**. **✷On a Success**, you create an Imaginarium that extends within #Horizon and lasts until the Scene ends or this spell is cast again. Choose two Domains. Pick up to 5 cards of level 7 or lower from those Domains and take 1 Condition (Exhausted or Torn) for each card chosen. They become the Imaginarium's loadout. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nWhile in the area, every #Player can use a card from the Imaginarium's loadout as if it were in their own loadout, spending any other resources normally required. If a card requires a **Cast a Spell**, it uses your Key Stat.\n\nThe Oracle can spend 2 Threat to force you to remove a card of your choice from the loadout. If this removes the last card, the spell ends."
+     "text": "*Cast a Spell* to fill everything within #Horizon with a world of your own, until the Scene ends or this is cast again.\n✷ **Success:** choose 2 Domains, then up to 5 cards of Level 7 or lower from them. Take any 1 Condition for each card. Any #Player in the area can use them as if they were in their own loadout, and pays their costs. If a card needs a roll, use your Key Stat.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\nThe Oracle can spend 2 Threat to make you remove 1 of the cards. When none are left, the Spell ends."
     },
     {
      "name": "Paradox Flux",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "***Once per Camp***, you can enter a state of entropic energy that lasts until the Scene ends. While in this state, you can spend Threat on your own rolls as if it were Advantage, up to 3 per Scene. In turn, the Oracle can spend Advantage on your rolls as if it were Threat, once per Move."
+     "text": "Once per Camp, let chaos in until the Scene ends:\n✦ You can spend Threat on your own rolls as if it were Advantage, up to 3 in total\n✦ The Oracle can spend Advantage on your rolls as if it were Threat, once per Move"
     }
    ],
    "color": "#FF4106"
@@ -51598,147 +51598,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "You roll with 1 Boost die to pick nonmagical locks, disarm nonmagical traps, or steal items from a target, either by stealth or by force."
+     "text": "Add 1 Boost die when you pick a lock, disarm a trap or steal something, as long as it isn't magical."
     },
     {
      "name": "Rain of Blades",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell**. **✷On a Success**, throwing blades strike every #Foe within #Step, each taking 2 magical ᴅᴍɢ. A #Foe that is **[[Vulnerable]]** takes 1 extra. **✷On a Success with Threat**, choose 1: not **[[Vulnerable]]**, or one #Foe only."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** thrown blades deal 2 magical ᴅᴍɢ to each, or 3 if it's [[Vulnerable]].\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Uncanny Disguise",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "When you have a few minutes to prepare, take 1 Condition (Ashamed or Torn) to don the facade of any humanoid you can picture clearly. While disguised, you roll Pull Strings and Sneak Past to avoid scrutiny with 1 Boost die.\n\nCheck boxes on this card equal to your Key Stat. When you take an action while disguised, uncheck 1. After the action that unchecks the last one resolves, the disguise drops."
+     "text": "With a few minutes to prepare, take **1 Condition** (Ashamed or Torn) to look like any humanoid you can picture clearly. Add 1 Boost die to *Pull Strings* and *Sneak Past* to avoid being found out.\n\nCheck boxes on this card equal to your Key Stat. Each time you do something while disguised, uncheck 1. When none are left, the disguise drops."
     },
     {
      "name": "Midnight Spirit",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Spend 2 Advantage to summon a humanoid-sized spirit (#Summoned) that moves or carries things for you until you next Make Camp. You can send it to attack a #Foe within #Horizon: **Unleash a Spell**. **✷On a Success**, the spirit moves within #Touch of it, deals magical ᴅᴍɢ equal to your Key Stat (min 1). Then it dissipates. You can have one spirit at a time. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Spend **2 Advantage** to call a human-sized spirit (#Summoned) that moves and carries things for you until you next *Make Camp*. You can have 1 at a time.\n\nTo send it at a #Foe within #Horizon, *Unleash a Spell*.\n✷ **Success:** it deals magical ᴅᴍɢ equal to your Key Stat (min 1), then fades.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Shadowbind",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "**Unleash a Spell** against all #Foes within #Step. **✷On a Success**, each is **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it as its shadow binds it in place. **✷On a Success with Threat**, choose 1: not **[[Restrained]]**, or it ends after your next Move."
+     "text": "*Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** their own shadows hold them. They're [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Chokehold",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When you position yourself behind a creature about your size, take 1 Condition (Exhausted or Angry) to pull it into a chokehold, making it **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it. When a creature attacks a target that is **[[Vulnerable]]** this way, it deals 1 extra ᴅᴍɢ of its usual type."
+     "text": "When you're behind a creature about your size, take **1 Condition** (Exhausted or Angry) to get it in a chokehold. It's [[Vulnerable]] until the Scene ends or the Oracle spends a Move, and attacks on it deal +1 ᴅᴍɢ."
     },
     {
      "name": "Veil of Night",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Cast a Spell**. **✷On a Success**, create a curtain of darkness between two points within #Field. Only you can see through it. You count as **[[Hidden]]** to #Foes on the other side, and you attack through it with 1 Boost die. It stays until you cast another spell. **✷On a Success with Threat**, it works, but take 1 Condition (Afraid or Torn)."
+     "text": "*Cast a Spell* to hang a curtain of darkness between 2 points within #Field. It stays until you cast another Spell.\n✷ **Success:** only you can see through it. You're [[Hidden]] from #Foes on the other side, and add 1 Boost die to attacks through it.\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn)."
     },
     {
      "name": "Glyph of Nightfall",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Unleash a Spell** against a target within #Step. **✷On a Success**, spend 2 Advantage to conjure a dark glyph on its body that exposes its weak points. Until the Scene ends or the Oracle spends a Move to end it, its armor can't #Block. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Torn)."
+     "text": "*Unleash a Spell* at a target within #Step.\n✷ **Success:** spend **2 Advantage** to place a dark glyph on it that shows its weak points. Its armor can't #Block until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn)."
     },
     {
      "name": "Stealth Expertise",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "When you roll a Success with Threat while you try to move unnoticed through a dangerous area, take 1 Condition (Angry or Exhausted) to treat it as a Success. If another #Player within #Room is also moving unnoticed and rolls a Success with Threat, you can take 1 Condition (Angry or Exhausted) to change their result the same way."
+     "text": "When you or another #Player within #Room rolls a Success with Threat to move unnoticed, take **1 Condition** (Angry or Exhausted) to make it a plain Success."
     },
     {
      "name": "Hush",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "**Unleash a Spell** against a target within #Room. **✷On a Success**, spend 2 Advantage to conjure suppressive magic around it and everything within #Step of it, following it as it moves. They are Silenced until the Oracle spends 2 Threat, you cast Hush again, or you take a heavy hit (Oracle's call). While Silenced, they can't make noise or cast spells. **✷On a Success with Threat**, it works, but not Silenced."
+     "text": "*Unleash a Spell* at a target within #Room.\n✷ **Success:** spend **2 Advantage**. It and everything within #Step of it is **Silenced** until the Oracle spends 2 Threat, a Critical hits you, or you cast this again. The silence follows it.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Silenced:** can't make a sound or cast Spells."
     },
     {
      "name": "Phantom Retreat",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Spend 2 Advantage to activate Phantom Retreat where you stand. Before you next **Make Camp**, spend 1 more Advantage at any time to vanish and reappear where you activated it. The spell then ends."
+     "text": "Spend **2 Advantage** to leave a mark where you stand. Once, before you next *Make Camp*, spend 1 Advantage at any time to vanish and appear there."
     },
     {
      "name": "Dark Whispers",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "You can speak into the mind of anyone you've touched. Once a channel is open, they can speak back. Also, you can take 1 Condition (Exhausted or Torn) and **Cast a Spell** against them. **✷On a Success**, ask the Oracle one of these questions and get an answer:\n✦ Where are they?\n✦ What are they doing?\n✦ What are they afraid of?\n✦ What do they cherish most in the world?\n**✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Exhausted)."
+     "text": "You can speak into the mind of anyone you've touched, and they can answer. Take **1 Condition** (Exhausted or Torn) and *Cast a Spell* on one of them to look deeper.\n✷ **Success:** ask the Oracle 1 of these questions.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted).\n\n✦ Where are they?\n✦ What are they doing?\n✦ What are they afraid of?\n✦ What do they cherish most in the world?"
     },
     {
      "name": "Mass Disguise",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "When you have a few minutes of silence to focus, take 1 Condition (Ashamed or Torn) to change the appearance of all willing creatures within #Room. Their new forms must share a general body structure and size, and can be someone you've seen or entirely made up. A disguised creature rolls **Pull Strings** and **Sneak Past** to avoid scrutiny with 1 Boost die.\n\nStart a track of 8. The Oracle ticks it down as a consequence they choose. When it triggers, the disguise drops."
+     "text": "With a few quiet minutes to focus, take **1 Condition** (Ashamed or Torn) to change how every willing creature within #Room looks. You can copy people you've seen or make them up, but they keep about the same shape and size. They add 1 Boost die to *Pull Strings* and *Sneak Past* to avoid being found out.\n\nStart a Clock of 8 segments, which the Oracle can fill as a cost. When it's full, the disguises drop."
     },
     {
      "name": "Midnight-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Midnight, gain:\n✦ ***Once per Scene***, when you roll a Success with Threat, add 1 Boost die to your next Move.\n✦ When you hit, take 1 Condition (Exhausted or Angry) to deal +1 ᴅᴍɢ."
+     "text": "While 4 or more of your Domain cards are from Midnight:\n✦ Once per Scene, when you roll a Success with Threat, add 1 Boost die to your next Move\n✦ When you hit, take **1 Condition** (Exhausted or Angry) to deal +1 ᴅᴍɢ"
     },
     {
      "name": "Vanishing Dodge",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "When you roll a Success on **Face the Odds** against an attack that would deal physical ᴅᴍɢ, spend 2 Advantage to envelop yourself in shadow, becoming [[Hidden]] and teleporting to a point within #Room of the attacker. You stay [[Hidden]] until your next Move roll."
+     "text": "When you roll a Success to *Face the Odds* against a physical attack, spend **2 Advantage** to teleport within #Room of the attacker. You're [[Hidden]] until your next Move."
     },
     {
      "name": "Shadowhunter",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "While you are shrouded in low light or darkness, add 1 Boost die on your Battle Moves and roll your attacks with 1 Boost die."
+     "text": "While you're in dim light or darkness, add 1 Boost die to Battle Moves, or 2 if it's an attack."
     },
     {
      "name": "Spellcharge",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "When you take magical ᴅᴍɢ, check boxes on this card equal to the HP you lost (up to your Key Stat). When you hit, uncheck any number to add 1 per box to your ᴅᴍɢ."
+     "text": "When you take magical ᴅᴍɢ, check boxes on this card equal to the HP you lost (up to your Key Stat). When you hit, uncheck any number to deal +1 ᴅᴍɢ for each."
     },
     {
      "name": "Night Terror",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "***Once per Camp***, choose any #Foes within #Step to see you as a nightmarish horror. They become Horrified until the Scene ends or the Oracle spends a Move to end it, and Horrified #Foes are **[[Vulnerable]]**. Each Horrified #Foe takes 1 magical ᴅᴍɢ for each Horrified #Foe (max 3)."
+     "text": "Once per Camp, choose any #Foes within #Step to see you as a nightmare. They're [[Vulnerable]] until the Scene ends or the Oracle spends a Move, and each takes 1 magical ᴅᴍɢ for every #Foe you chose (max 3)."
     },
     {
      "name": "Twilight Toll",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "Choose a #Foe within #Field. When you succeed on a Move against it that doesn't lead to a ᴅᴍɢ, raise this card's counter by 1 (max 6). When you deal ᴅᴍɢ to that #Foe, lower it by any amount to add 2 per point to your ᴅᴍɢ. You can hold Twilight Toll on one #Foe at a time. When you choose a new target or Make Camp, set it to 0."
+     "text": "Choose a #Foe within #Field. When you roll a Success against it with a Move that deals no ᴅᴍɢ, raise this card's counter by 1 (max 6). When you hit it, lower the counter by any amount to deal +2 ᴅᴍɢ for each point.\n\nYou can only have 1 target. When you choose a new one or *Make Camp*, set the counter to 0."
     },
     {
      "name": "Eclipse",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Once per Camp, **Cast a Spell**. **✷On a Success**, plunge the entire area within #Field into complete darkness that only you and your #Companions can see through. You and your fellow #Players roll Face the Odds with 1 Boost die against attacks while in the shadow. When you or a #Companion hits a #Foe in the shadow on a Success with no Threat, it takes 1 Condition (Afraid or Torn). This lasts until the Oracle spends 2 Threat or you take a heavy hit (Oracle's call)."
+     "text": "Once per Camp, *Cast a Spell* to put everything within #Field in total darkness, until the Oracle spends 2 Threat or a Critical hits you.\n✷ **Success:** only you and your #Companions can see.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\nIn the dark:\n✦ #Players add 1 Boost die to *Face the Odds* against attacks\n✦ A #Foe that one of you hits with no Threat marks 1 [[Escalation]]"
     },
     {
      "name": "Specter of the Dark",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to become Spectral until you make a Move that targets another creature. While Spectral, you are **Resilient** to physical ᴅᴍɢ and can float and pass through solid objects. Other creatures can still see you."
+     "text": "Take **1 Condition** (Exhausted or Angry) to turn into a ghost until you make a Move that targets another creature. You're Resilient to physical ᴅᴍɢ, and can float and pass through solid objects. Others can still see you."
     }
    ],
    "color": "#192E42"
@@ -51752,147 +51752,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Touch.\n**✷On a Success**, it is **[[Stunned]]** and takes 1 Condition (Torn or Exhausted). While **[[Stunned]]**, it can't react or take any other Move until it clears this condition. **✷On a Success with Threat**, it works, but not **[[Stunned]]**."
+     "text": "*Unleash a Spell* at a #Foe within #Touch.\n✷ **Success:** it's [[Stunned]] and marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but it isn't [[Stunned]]."
     },
     {
      "name": "Inquisition",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "You have a supernatural mastery over detecting falsehoods and finding truth. When you Make Camp, check boxes on this card equal to your Cunning (min 1). When you spend at least 5 minutes in conversation with someone, uncheck 1 to ask the Oracle one of these. The Oracle must answer to the best of their ability:\n✦ What do they want?\n✦ What do they fear?\n✦ What are they hiding from themselves?"
+     "text": "When you *Make Camp*, check boxes on this card equal to your Cunning (min 1). After you talk with someone for 5 minutes, uncheck 1 to ask the Oracle:\n✦ What do they want?\n✦ What do they fear?\n✦ What are they hiding from themselves?"
     },
     {
      "name": "Read the Heart",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Spend 2 Advantage to add 1 Boost die to a Move to detect deception, illusions, and tricks."
+     "text": "Spend **2 Advantage** to add 1 Boost die to a Move to see through a lie, an illusion or a trick."
     },
     {
      "name": "Seal Area",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Once per Scene, **Cast a Spell** and target a point within #Field.\n**✷On a Success**, create a cordoned-off area within #Step of the point. Attacks can't be made against or by anyone inside the perimeter. The zone is destroyed when attacked, unless you spend 2 Advantage. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nMoves made inside the area add 1 Boost die."
+     "text": "Once per Scene, *Cast a Spell* on a point within #Field.\n✷ **Success:** nobody within #Step of it can attack or be attacked. Moves made inside add 1 Boost die. If someone attacks the area itself, it ends, unless you spend **2 Advantage**.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Subdue",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "**Unleash a Spell** and target a #Foe within #Touch.\n**✷On a Success**, you bind it: it is **[[Restrained]]** and takes 1 Condition (Torn or Exhausted). **✷On a Success with Threat**, it works, but not **[[Restrained]]**."
+     "text": "*Unleash a Spell* at a #Foe within #Touch.\n✷ **Success:** it's [[Restrained]] and marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but it isn't [[Restrained]]."
     },
     {
      "name": "Arcane Sense",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "You enhance your senses to perceive the imperceptible. Take 1 Condition (Exhausted or Torn) and check boxes on this card equal to your Cunning (min 1). Uncheck 1 to detect magic, illusions, or anything invisible near you. Once detected, the source is outlined so anyone else can perceive it too. This doesn't tell you what spells or illusions were cast, but formerly invisible targets can be seen and interacted with as normal."
+     "text": "Take **1 Condition** (Exhausted or Torn) to check boxes on this card equal to your Cunning (min 1). Uncheck 1 to find any magic, illusion or invisible thing near you. It gets an outline that everyone can see, so you can act on it as normal. You don't learn which Spell it is."
     },
     {
      "name": "Pursuit",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, it is Marked until the Scene ends or the Oracle spends a Move to end it. When it moves, you can freely move along with it, ending no closer to it than when you started if possible. This ends if it moves beyond #Field of you. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** when it moves, you can move with it for free, as long as you end no closer than you started. This lasts until the Scene ends or the Oracle spends a Move, or until it's beyond #Field.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Object Reading",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "0",
-     "text": "**Cast a Spell** against an item you're touching.\n**✷On a Success**, choose up to three questions below. **✷On a Success with Threat**, choose one. The Oracle answers them to the best of their ability:\n✦ Who has owned this object?\n✦ Where has this object been?\n✦ When was this object made?\n✦ How was this object made?\n✦ What does this object do?"
+     "text": "*Cast a Spell* on an item you're touching.\n✷ **Success:** ask the Oracle up to 3 of these.\n✷ **Success with Threat:** ask 1.\n\n✦ Who has owned it?\n✦ Where has it been?\n✦ When was it made?\n✦ How was it made?\n✦ What does it do?"
     },
     {
      "name": "Stack the Odds",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "When you roll a Success with Threat, check a box on this card (up to 3). Uncheck all 3 at any time to add 1 Boost die to your next Move."
+     "text": "When you roll a Success with Threat, check a box on this card (up to 3). Uncheck all 3 to add 1 Boost die to your next Move."
     },
     {
      "name": "Circle of Binding",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "**Unleash a Spell** and target every #Foe within #Room.\n**✷On a Success**, they are **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it and take 1 Condition (Exhausted or Angry). A flying #Foe is grounded. **✷On a Success with Threat**, choose 1: not **[[Restrained]]**, or it ends after your next Move."
+     "text": "*Unleash a Spell* at every #Foe within #Room.\n✷ **Success:** each marks 1 [[Escalation]] and is [[Restrained]] until the Scene ends or the Oracle spends a Move. Any that fly are brought to the ground.\n✷ **Success with Threat:** choose 1: they aren't [[Restrained]], or it ends after your next Move."
     },
     {
      "name": "Maze",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "**Unleash a Spell** and target a #Foe within #Step.\n**✷On a Success**, it is teleported to a labyrinth dimension. It returns after your next Move, is **[[Vulnerable]]**, and takes 1 Condition (Exhausted or Afraid).\n**✷On a Success with Threat**, as above, but it isn't **[[Vulnerable]]**.\n\nYou can sustain this by spending 3 Advantage on your next Move."
+     "text": "*Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** it vanishes into a labyrinth until after your next Move. When it returns, it's [[Vulnerable]] and marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but it isn't [[Vulnerable]].\n\nSpend **3 Advantage** on your next Move to keep it there for 1 Move more."
     },
     {
      "name": "Object Lore",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "You grant a form of life to inanimate objects. **Cast a Spell** on an object you can touch.\n**✷On a Success**, it can move on its own and speak a language you know until the Scene ends, and you open a psychic link with sentient objects. **✷On a Success with Threat**, it is unhelpful or hostile."
+     "text": "*Cast a Spell* on an object you can touch to wake it up until the Scene ends.\n✷ **Success:** it can move by itself and speaks a language you know. You can also talk mind to mind with any object that thinks.\n✷ **Success with Threat:** the same, but it's unhelpful or hostile."
     },
     {
      "name": "Peacebind",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "**Unleash a Spell** and target every #Foe within #Step.\n**✷On a Success**, they are Peace-bound and sheathe their weapons. A Peace-bound #Foe can't attack with a weapon without taking 1 Condition. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** they put their weapons away. If one attacks with a weapon anyway, it marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Mystery-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Mystery, gain:\n✦ Add 1 Boost die when you roll Cunning.\n✦ Gain +1 Downtime when you Enjoy Downtime."
+     "text": "While 4 or more of your Domain cards are from Mystery:\n✦ Add 1 Boost die when you roll Cunning\n✦ When you *Enjoy Downtime*, you have 1 more Downtime"
     },
     {
      "name": "Sight beyond Sight",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "After you make a Move to investigate, persuade, or research, spend 2 Advantage to reroll one of the dice."
+     "text": "After you roll to investigate, research or persuade, spend **2 Advantage** to reroll 1 of the dice."
     },
     {
      "name": "J'Accuse!",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "**Cast a Spell** to force a #Foe within #Room to admit a damning secret.\n**✷On a Success with Threat**, it admits the secret and takes 1 Condition (Ashamed).\n**✷On a Success**, it admits its greatest shame and guilt, and takes 1 Condition (Ashamed)."
+     "text": "*Cast a Spell* on a #Foe within #Room to make it admit something damning.\n✷ **Success:** it admits its greatest shame and guilt, and marks 1 [[Escalation]].\n✷ **Success with Threat:** it admits a smaller secret, and marks 1 [[Escalation]]."
     },
     {
      "name": "Legend Lore",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Spend 3 Advantage and declare a person, place, or object. You learn a brief summary of the significant lore about the thing you named. The lore might be current tales, forgotten stories, or even secret lore never widely known. This information can't be hidden except by divine power."
+     "text": "Spend **3 Advantage** and name a person, place or object. The Oracle tells you the most important lore about it, even if it's forgotten or secret. Only divine power can hide this from you."
     },
     {
      "name": "Item Restoration",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "**Cast a Spell**. **✷On a Success**, check boxes on this card equal to your Key Stat. When you touch an object, choose a timeframe (one day, one week, or one month) and uncheck 1. The item reverts to the condition it was in then. Uncheck 3 to instead revert an object to its condition one year, a decade, or a century ago. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Cast a Spell*, and check boxes on this card equal to your Key Stat.\n✷ **Success:** touch an object and uncheck 1 to return it to how it was a day, a week or a month ago. Uncheck 3 to go back a year, a decade or a century.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Memory Purge",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "At the end of the Scene, **Cast a Spell** and target up to your Cunning creatures within #Field.\n**✷On a Success**, they forget everything that happened in the last Scene. **✷On a Success with Threat**, they remember it only as a blur.\n\nYou can spend 4 Advantage to erase an entire day instead of a Scene on a Success."
+     "text": "When a Scene ends, *Cast a Spell* on up to your Cunning creatures within #Field.\n✷ **Success:** they forget everything that happened in it. Spend **4 Advantage** to erase the whole day instead.\n✷ **Success with Threat:** they remember the Scene as a blur."
     },
     {
      "name": "Mystery No More",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, spend 4 Advantage to ask the Oracle any 3 questions. You will receive truthful answers. This information can cause up to 1 Condition depending on the questions. If you use this to gain access to greater domains or equivalent power, place this card in your vault permanently."
+     "text": "Once per Camp, spend **4 Advantage** to ask the Oracle any 3 questions. The answers are true, but a terrible one can make you take **1 Condition** (Afraid or Torn).\n\nIf you use this to reach greater Domains or power like them, place this card in your vault for good."
     },
     {
      "name": "Obscure Truth",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "***Once per Camp***, spend 4 Advantage and take 1 Condition (Exhausted or Torn) to hide a person, place, or object from memory and knowledge. #Nonplayers can't recall it, and #Players must succeed on a Recall Lore roll with 1 Setback die to remember it. This effect has no duration, but gives you a Flaw."
+     "text": "Once per Camp, spend **4 Advantage** and take **1 Condition** (Exhausted or Torn) to hide a person, place or object from all memory. #Nonplayers can't recall it, and #Players need a Success to *Recall Lore* with 1 Setback die. It lasts forever, and gives you a Flaw."
     }
    ],
    "color": "#385471"
@@ -51906,147 +51906,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "When you or another #Player within #Step makes a #Foe lose HP, you can spend up to that much Advantage and immediately **Unleash a Spell** against it, with 1 Boost die if it is within #Touch. **✷On a Success**, the harm inflicted reverberates, and the #Foe takes 1 Condition (Torn or Exhausted) for each 2 Advantage spent. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "When you or another #Player within #Step makes a #Foe lose HP, *Unleash a Spell* at it. Add 1 Boost die if it's within #Touch.\n✷ **Success:** spend **2 Advantage** to make it mark 1 [[Escalation]]. If it lost 4 or more HP, you can spend **4 Advantage** to make it mark 2.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Disturbing Burst",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against every #Foe within #Step, sending out a wave of reality's tremor. **✷On a Success**, each takes 2 magical ᴅᴍɢ and takes 1 Condition (Torn or Exhausted). **✷On a Success with Threat**, half ᴅᴍɢ.\n\nWhen you roll a Failure against all targets, you can take 1 Condition (Exhausted or Torn) to stop the Oracle making a Move on that Failure, as the burst implodes back onto you."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n✷ **Failure:** you can take the other Condition too. If you do, the Oracle makes no Move."
     },
     {
      "name": "What Still Lingers",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Camp, when a Scene ends, you can harvest its residue. Choose one:\n✦ Add 2 Boost dice to your next Move.\n✦ Clear 1 Condition.\n✦ Choose a Stat and place a lingering mark bound to it in this location. Until you next Make Camp, if any of you come back here, you or another #Player can invoke the mark for 1 Boost die on a Move using that Stat. On a success, the mark quietly lingers; on a Failure, it disappears with a sizzling sound."
+     "text": "Once per Camp, when a Scene ends, choose 1:\n✦ Add 2 Boost dice to your next Move\n✦ Clear 1 Condition\n✦ Leave a mark here tied to 1 Stat. Until you next *Make Camp*, any #Player who comes back here can add 1 Boost die when they roll that Stat. It fades when someone rolls a Failure with it"
     },
     {
      "name": "Causal Chain",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Cast a Spell** against two creatures within #Step. If at least one of them is another #Player, you add 1 Boost die. **✷On a Success**, take 1 Condition (Exhausted or Torn) to Chain the targets together. Whenever a Chained creature marks or clears HP or Conditions, its Chained counterpart marks or clears 1 point of that resource, respectively. **✷On a Success with Threat**, half as much (min 1).\n\nAdditionally, you can spend 2 Advantage to make the Chain manifest physically, keeping Chained creatures from moving farther from each other than their initial distance."
+     "text": "*Cast a Spell* on 2 creatures within #Step. Add 1 Boost die if one is another #Player.\n✷ **Success:** take **1 Condition** (Exhausted or Torn). They're **Chained**.\n✷ **Success with Threat:** the same, but only for HP, or only for Conditions and Escalations. The Oracle picks.\n\n**Chained:** when one loses or regains HP, the other loses or regains 1. When one takes a Condition or marks an Escalation, so does the other. Spend **2 Advantage** to make the chain real, so they can't move farther apart."
     },
     {
      "name": "Weight of Responsibility",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "Once per Camp, if you have at least 1 Condition marked, you can describe how you find inspiration to fulfill your duty. Gain a bonus to your attacks and a penalty to your other Battle Moves, both equal to your Key Stat (min 1). This lasts until the Scene ends or you have fewer than 1 Condition marked."
+     "text": "Once per Camp, while you have a Condition, say what drives you to do your duty. Until the Scene ends or you have no Conditions, add 2 Boost dice to attacks and 2 Setback dice to your other Battle Moves."
     },
     {
      "name": "Blaze of Old",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Unleash a Spell** against a #Foe within #Field. **✷On a Success**, a part of history is conjured in a flash of light. Choose how, +1 more choice for every 2 Advantage:\n✦ 1: A historic environmental hazard manifests through the blaze. The target is **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it.\n✦ 2: The burden of history that is doomed to repeat itself manifests through the blaze. The target takes 1 Condition (Torn or Exhausted).\n✦ 3: Pure chaos manifests through the blaze. The target takes 3 magical ᴅᴍɢ.\n✦ 4: Your attunement to the echoes of events manifests through the blaze. The target and #Foes you choose within #Step of it take 2 magical ᴅᴍɢ.\n**✷On a Success with Threat**, choose 1: half ᴅᴍɢ, not **[[Vulnerable]]**, or it ends after your next Move."
+     "text": "*Unleash a Spell* at a #Foe within #Field to call up a piece of history.\n✷ **Success:** choose 1, and 1 more for each **2 Advantage** you spend.\n✷ **Success with Threat:** choose 1, and take **1 Condition** (Exhausted or Torn).\n\n✦ *An old disaster:* it's [[Vulnerable]] until the Scene ends or the Oracle spends a Move\n✦ *An old burden:* it marks 1 [[Escalation]]\n✦ *Pure chaos:* it takes 3 magical ᴅᴍɢ\n✦ *Echoes:* it and any #Foes you choose within #Step of it take 2 magical ᴅᴍɢ"
     },
     {
      "name": "Reweave",
      "lv": 4,
      "type": "Ability",
      "recall": "3",
-     "text": "You can call on the mystical weave to force the Oracle to take back a Move a #Foe within #Step just made, and choose a different one. Then place this card in your vault."
+     "text": "Make the Oracle take back a Move a #Foe within #Step just made, and choose a different one. Then place this card in your vault."
     },
     {
      "name": "Convergence",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Unleash a Spell** against up to 3 #Foes within #Field. **✷On a Success**, pull them to #Touch of the first one. Each takes 2 magical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at up to 3 #Foes within #Field.\n✷ **Success:** they're pulled within #Touch of each other, and each takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Echo Strike",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "When you hit a #Foe, you can spend 2 Advantage to echo the blow. The next #Companion within #Step of it who hits it deals 1 extra ᴅᴍɢ."
+     "text": "When you hit a #Foe, spend **2 Advantage**. The next #Companion within #Step of it to hit it deals +1 ᴅᴍɢ."
     },
     {
      "name": "Entangle Fate",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, bind your fate to a #Companion within #Step until the Scene ends. When either of you rolls a Failure, the other can spend 2 Advantage to let the roller reroll it with 1 Boost die."
+     "text": "Once per Scene, tie your fate to a #Companion within #Step until the Scene ends. When one of you rolls a Failure, the other can spend **2 Advantage** to let them reroll with 1 Boost die."
     },
     {
      "name": "Ripple Effect",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "When a #Foe within #Field loses HP, **Unleash a Spell**. **✷On a Success**, take 1 Condition (Exhausted or Torn): another #Foe within #Step of it loses 1 HP too. **✷On a Success with no Threat**, it loses 2 HP."
+     "text": "When a #Foe within #Field loses HP, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at another #Foe within #Step of it.\n✷ **Success:** it loses 2 HP.\n✷ **Success with Threat:** it loses 1 HP."
     },
     {
      "name": "Borrowed Moment",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Camp, when another #Player within #Field rolls a Failure, spend 3 Advantage. You take their action instead, as if you had made it, using your own Stats."
+     "text": "Once per Camp, when another #Player within #Field rolls a Failure, spend **3 Advantage** to make that Move yourself instead, with your own Stats."
     },
     {
      "name": "Mirror Event",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "**Cast a Spell**. **✷On a Success**, take 1 Condition (Exhausted or Angry) to repeat an event from earlier in the Scene: a #Companion's last successful Move happens again, with the same result, against a new target within its range. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Take **1 Condition** (Exhausted or Angry) and *Cast a Spell* to repeat something from earlier in the Scene.\n✷ **Success:** a #Companion's last Success happens again, with the same result, against a new target within its range.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Nexus-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Nexus, gain:\n✦ When you Aid Another, you add 2 Boost dice instead of 1.\n✦ ***Once per Scene***, when you clear 1 Condition or HP on yourself, a #Companion within #Step clears 1 Condition too."
+     "text": "While 4 or more of your Domain cards are from Nexus:\n✦ When you *Aid Another*, add 2 Boost dice instead of 1\n✦ Once per Scene, when you clear a Condition or regain HP, a #Companion within #Step clears 1 Condition too"
     },
     {
      "name": "Transmute State",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Cast a Spell** against a nonmagical object or substance within #Room, no bigger than a wagon. **✷On a Success**, change its state (solid, liquid, or gas) until the Scene ends or the Oracle spends a Move to end it. Spend 2 Advantage to make the change permanent. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "*Cast a Spell* on a nonmagical object or substance within #Room, no bigger than a wagon.\n✷ **Success:** it turns solid, liquid or gas until the Scene ends or the Oracle spends a Move. Spend **2 Advantage** to make it last forever.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Thread Snip",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Unleash a Spell** against a #Foe within #Field. **✷On a Success**, you sever it from something connected to it. End one condition, bond, effect, or summon on it, or cut it off so it can't benefit from other #Foes' features until the Scene ends."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** end 1 condition, bond, effect or summon on it. Or cut it off from other #Foes until the Scene ends, so their features can't help it.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Web of Consequence",
      "lv": 14,
      "type": "Ability",
      "recall": "3",
-     "text": "***Once per Camp***, name an outcome you want. Set this card's counter to 6 and describe the chain of cause and effect that leads there. Each time you or another #Player succeeds on a Move that serves that chain, lower it by 1. At 0, the outcome comes to pass, within reason. The Oracle decides how."
+     "text": "Once per Camp, name something you want to happen, and set this card's counter to 6. Say what chain of events leads there. Each time a #Player rolls a Success on a Move that helps, lower it by 1. At 0, it happens, within reason, and the Oracle says how."
     },
     {
      "name": "Rewrite",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, when another #Player within #Field rolls a Failure or would lose HP, spend 3 Advantage and take 1 Condition (Exhausted or Torn). You choose: they reroll that roll, or the HP loss is negated."
+     "text": "Once per Camp, when another #Player within #Field rolls a Failure or would lose HP, spend **3 Advantage** and take **1 Condition** (Exhausted or Torn). They reroll, or lose no HP."
     },
     {
      "name": "Simultaneity",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Torn) and **Cast a Spell**. **✷On a Success**, you and one #Companion each take a Move at the same time. Both resolve before the Oracle responds, and the Oracle makes no Move in between."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) and *Cast a Spell*.\n✷ **Success:** you and 1 #Companion each make a Move at the same time. The Oracle can't make a Move until both are done.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "All Threads Meet",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell**. **✷On a Triumph**, every #Foe within #Horizon is drawn to within #Step of a point you choose, and every condition and Chain you placed this Scene triggers on them at once. Each takes 3 magical ᴅᴍɢ. **✷On a Success**, half."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Horizon.\n✷ **Success:** they're all pulled to within #Step of a point you choose, and each takes 3 magical ᴅᴍɢ. Any Chain or other effect you put on them this Scene happens again.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Fate Knot",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "***Once per Camp***, **Unleash a Spell** against up to 3 creatures within #Field. **✷On a Success**, tie their fates together until the Scene ends. Whenever one loses HP, the others lose 1 HP too, or a #Companion takes 1 Condition (Torn or Exhausted) instead."
+     "text": "Once per Camp, *Unleash a Spell* at up to 3 creatures within #Field.\n✷ **Success:** their fates are tied until the Scene ends.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\nWhen one loses HP, the others lose 1 HP too. A #Companion can take Torn or Exhausted instead."
     }
    ],
    "color": "#5824C1"
@@ -52060,147 +52060,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "You swear to speak plainly and without deliberate deception. While this card is in your loadout:\n✦ Gain 1 Boost die on Moves to persuade, negotiate, or testify while being honest.\n✦ ***Once per Camp***, you can openly admit a hard truth or personal fault to a #Companion. If you do, you both add 1 Boost die to your next Move.\n\nYou break this Oath if you purposefully tell a lie or half-truth. When your Oath is broken, take 1 Condition (Ashamed or Torn), even if it is in your vault."
+     "text": "You swear to speak plainly and never deceive.\n✦ Add 1 Boost die when you persuade, bargain or testify honestly\n✦ Once per Camp, admit a hard truth or a fault to a #Companion. You both add 1 Boost die to your next Move\n\n**Broken** if you tell a lie or a half-truth on purpose. Then take **1 Condition** (Ashamed or Torn), even with this card in your vault."
     },
     {
      "name": "Oath of Protection",
      "lv": 0,
      "type": "Ability",
      "recall": "2",
-     "text": "You swear to stand between danger and those who cannot defend themselves. While this card is in your loadout:\n✦ When a #Companion within #Step takes ᴅᴍɢ, you can Aid Another: spend 2 Advantage and roll your 1 Boost die, reducing the ᴅᴍɢ they take by the result.\n✦ ***Once per Camp***, you can recite a promise of protection to a #Companion. Until you next **Make Camp**, while you and that #Companion are within #Step of each other, you each gain #Block (1 Physical).\n\nYou break this Oath if you purposefully harm an innocent. When your Oath is broken, take 1 Condition (Angry or Exhausted), even if it is in your vault."
+     "text": "You swear to stand between danger and those who can't defend themselves.\n✦ When a #Companion within #Step takes ᴅᴍɢ, spend **2 Advantage** to lower it by 1\n✦ Once per Camp, promise to protect a #Companion. Until you next *Make Camp*, while you're within #Step of each other, you both have #Block (1 Physical)\n\n**Broken** if you harm an innocent on purpose. Then take **1 Condition** (Angry or Exhausted), even with this card in your vault."
     },
     {
      "name": "Oath of Retribution",
      "lv": 0,
      "type": "Ability",
      "recall": "2",
-     "text": "You swear to bring harm to those who harm you and your #Companions. While this card is in your loadout:\n✦ Your hits deal +1 ᴅᴍɢ to #Foes that have already hurt you or a #Companion. ***Once per Scene***, one of them adds your Key Stat (min 1) instead.\n✦ ***Once per Scene***, when you deal 6 or more ᴅᴍɢ in one hit to a #Foe that has hurt you or a #Companion, it also loses 1 more HP.\n\nYou break this Oath if you let a #Foe that hurt you or a #Companion go unpunished. When your Oath is broken, take 1 Condition (Exhausted or Angry), even if it is in your vault."
+     "text": "You swear to hurt anyone who hurts you or your #Companions.\n✦ Your hits deal +1 ᴅᴍɢ to a #Foe that has hurt one of you. Once per Scene, one of them deals extra ᴅᴍɢ equal to your Key Stat (min 1) instead\n✦ Once per Scene, when you deal 6 or more ᴅᴍɢ in one hit to such a #Foe, it loses 1 more HP\n\n**Broken** if you let such a #Foe go unpunished. Then take **1 Condition** (Exhausted or Angry), even with this card in your vault."
     },
     {
      "name": "Rebuke Evil",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "When you witness a #Foe within #Step insult, harm, or lie to another, you can utter a rebuke to it. You and that #Foe both take 1 Condition (Ashamed or Torn). You can spend any number of Advantage. For each Advantage spent, you take 1 fewer Condition."
+     "text": "When you see a #Foe within #Step insult, harm or lie to someone, rebuke it. It marks 1 [[Escalation]], and you take **1 Condition** (Angry or Torn). Spend **2 Advantage** to not take yours."
     },
     {
      "name": "Stand Together",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Torn) and describe how you prepare yourself and your #Companions against the #Foes' onslaught. You and every #Companion within #Step of you gain #Block (1 Physical) with Uses equal to your Key Stat, shared, until the end of the Scene."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Torn) and say how you ready everyone for the attack. Until the Scene ends, you and every #Companion within #Step share a #Block (1 Physical) with Uses equal to your Key Stat."
     },
     {
      "name": "Oath of Prowess",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "You swear to perform grueling feats of strength, speed, and endurance in the pursuit of glory. While this card is in your loadout:\n✦ You add 1 Boost die to Moves involving carrying, climbing, or other athletic activity.\n✦ ***Once per Camp***, when you roll a Failure on a Move, you can boast of how you have succeeded at something similar before. If you do, reroll it with 1 Boost die.\n\nYou break this Oath if you fail a test or challenge in front of an audience. When your Oath is broken, you add 1 Setback die to your next Move."
+     "text": "You swear to seek glory through feats of strength, speed and endurance.\n✦ Add 1 Boost die when you climb, carry or do anything athletic\n✦ Once per Camp, when you roll a Failure, boast about a time you did something like it. Then reroll with 1 Boost die\n\n**Broken** if you fail a test or challenge in front of a crowd. Then add 1 Setback die to your next Move."
     },
     {
      "name": "Oath of Stewardship",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "You swear to aid and guide others before yourself. While this card is in your loadout:\n✦ When you Aid Another, you add 2 Boost dice instead of 1.\n✦ ***Once per Camp***, you can Aid Another as a free action.\n\nYou break this Oath if you refuse to help a #Companion when they ask. When your Oath is broken, take 1 Condition (Exhausted or Torn), even if it is in your vault."
+     "text": "You swear to help others before yourself.\n✦ When you *Aid Another*, add 2 Boost dice instead of 1\n✦ Once per Camp, you can *Aid Another* without using your Action\n\n**Broken** if you refuse to help a #Companion who asks. Then take **1 Condition** (Exhausted or Torn), even with this card in your vault."
     },
     {
      "name": "Defy Defeat",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, when you mark any number of HP, add 1 Boost die to your next Move for each HP marked."
+     "text": "Once per Camp, when you lose HP, add 1 Boost die to your next Move for each HP you lost (max 3)."
     },
     {
      "name": "Inspiring Strike",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "You deliver a strike to a #Foe that inspires your #Companions to fight harder. Make an attack against a #Foe within #Touch. **✷On a Success**, you can spend 2 Advantage to give every #Player within #Step of you 1 Boost die on their next attack. **✷On a Success with no Threat**, you can also let another #Player within #Step of you add 1 Boost die to your next Move."
+     "text": "When you hit a #Foe within #Touch, spend **2 Advantage**. Every #Player within #Step of you adds 1 Boost die to their next attack. If your roll had no Threat, 1 of them also adds 1 Boost die to their next Move."
     },
     {
      "name": "Oath of Atonement",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "You swear to always make up for your shortcomings and failures of duty. While this card is in your loadout:\n✦ When you would take 1 Condition for breaking an Oath, you can instead place that Oath card in your vault and mark HP equal to that card's Recall Cost. You can't clear HP marked this way.\n✦ You gain a new Enjoy Downtime activity, Seek Atonement (1 Downtime). When you do it, you regain all HP marked by this card.\n\nYou break this Oath if you don't Seek Atonement while you have HP marked by this card. When your Oath is broken, permanently place this card in your vault."
+     "text": "You swear to make up for your failures.\n✦ When you would take a Condition for breaking an Oath, you can place that Oath card in your vault and lose HP equal to its Recall Cost instead. Nothing else can restore this HP\n✦ You have a new activity when you *Enjoy Downtime*. **Seek Atonement** (1 Downtime): you regain all the HP you lost this way\n\n**Broken** if you don't Seek Atonement while you're missing this HP. Then place this card in your vault for good."
     },
     {
      "name": "Oath of Generosity",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "You swear to care for those in need and those less fortunate than yourself. While this card is in your loadout:\n✦ You can take 1 Condition (Exhausted or Torn) to give any amount of your Advantage to another #Player within #Field.\n✦ When you spend Downtime helping another #Player with an activity that needs a roll, they add 1 {boost} die.\n\nYou break this Oath if you refuse to provide for others in need when given the opportunity. When your Oath is broken, take 1 Condition (Exhausted or Torn), even if it is in your vault."
+     "text": "You swear to care for anyone with less than you.\n✦ take **1 Condition** (Exhausted or Torn) to give any amount of your Advantage to another #Player within #Field\n✦ When you spend Downtime helping another #Player with something that needs a roll, they add 1 Boost die\n\n**Broken** if you refuse to give to someone in need when you could. Then take **1 Condition** (Exhausted or Torn), even with this card in your vault."
     },
     {
      "name": "Assist the Team",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Aid Another, you can take 1 Condition (Exhausted or Angry) to give that #Player 1 Boost die on their Move as well."
+     "text": "When you *Aid Another*, take **1 Condition** (Exhausted or Angry) to add 1 more Boost die to their Move."
     },
     {
      "name": "Spare Thy Foe",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "***Once per Scene***, when you hit a #Foe with an attack, you can make it take 1 Condition (Ashamed or Angry) instead of losing HP. It takes 1 Condition (Ashamed or Angry) for every HP it would have lost."
+     "text": "Once per Scene, when you hit a #Foe, you can make it mark Escalations instead of costing it HP: 1, or 2 if it would have lost 3 HP or more."
     },
     {
      "name": "Armor of Conviction",
      "lv": 12,
      "type": "Ability",
      "recall": "3",
-     "text": "Faith bolsters your resolve and sharpens your defenses. While this card is in your loadout:\n✦ While you have no Conditions, gain #Block (1 Physical).\n✦ When you roll a Success, you can spend 3 Advantage to clear 1 Use of armor."
+     "text": "✦ While you have no Conditions, you have #Block (1 Physical)\n✦ When you roll a Success, you can spend **3 Advantage** to restore 1 Use of your armor"
     },
     {
      "name": "Oath-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "0",
-     "text": "While 4 or more of your Domain cards are from Oath, gain:\n✦ Once per Scene, after you roll an attack, add 1 Boost die on the total.\n✦ +1 Use of armor.\n✦ #Block (1 Physical)."
+     "text": "While 4 or more of your Domain cards are from Oath:\n✦ Once per Scene, after you roll an attack, add 1 Boost die to it\n✦ Your armor has 1 more Use\n✦ You have #Block (1 Physical)"
     },
     {
      "name": "Oath of Courage",
      "lv": 14,
      "type": "Ability",
      "recall": "3",
-     "text": "You swear to live courageously and inspire bravery in others. While this card is in your loadout:\n✦ Whenever you roll a Success with Threat, you still add 1 Boost die to your next Move.\n✦ ***Once per Camp***, describe how you encourage your #Companions. Every #Companion within #Step of you chooses one: add 3 Boost dice to your next Move, clear 1 Condition, or clear 2 Uses of armor.\n\nYou break this Oath if you refuse or run from a challenge you had previously agreed to. When your Oath is broken, take 1 Condition (Angry or Exhausted), even if it is in your vault."
+     "text": "You swear to live bravely and make others brave.\n✦ When you roll a Success with Threat, add 1 Boost die to your next Move\n✦ Once per Camp, say how you encourage your #Companions. Each one within #Step can add 3 Boost dice to their next Move, clear 1 Condition, or restore 2 Uses of armor\n\n**Broken** if you refuse or run from a challenge you agreed to. Then take **1 Condition** (Angry or Exhausted), even with this card in your vault."
     },
     {
      "name": "Oath of Vigilance",
      "lv": 14,
      "type": "Ability",
      "recall": "3",
-     "text": "You swear to be ever alert and wary of danger that may harm you or your #Companions. While this card is in your loadout:\n✦ Gain +1 Downtime whenever you Enjoy Downtime.\n✦ Once per Camp, you can issue words of warning to your #Companions: take 1 Condition (Ashamed or Exhausted). Attacks from #Foes against you and every #Player within #Field deal 1 less ᴅᴍɢ until you or another #Player rolls a Failure.\n\nYou break this Oath if you don't warn your #Companions of approaching danger you are aware of. When your Oath is broken, take 1 Condition (Angry or Exhausted), even if it is in your vault."
+     "text": "You swear to watch for anything that might harm your #Companions.\n✦ When you *Enjoy Downtime*, you have 1 more Downtime\n✦ Once per Camp, warn everyone and take **1 Condition** (Ashamed or Exhausted). Attacks on every #Player within #Field, you too, deal 1 less ᴅᴍɢ until one of you rolls a Failure\n\n**Broken** if you don't warn your #Companions of a danger you know about. Then take **1 Condition** (Angry or Exhausted), even with this card in your vault."
     },
     {
      "name": "Devastating Charge",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Angry) to sprint anywhere within #Field without a **Face the Odds**+AGI roll. If you end this movement within #Touch of a #Foe, you can immediately make an **attack** against it with 1 Boost die on the Move. If you deal ᴅᴍɢ to it, add 1 Boost die to your next Move or clear 1 Condition."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) to run anywhere within #Field without a roll. If you end within #Touch of a #Foe, attack it at once with 1 Boost die. If you deal ᴅᴍɢ, clear 1 Condition or add 1 Boost die to your next Move."
     },
     {
      "name": "Exalt the Deeds of Others",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, after another #Player has used an ability that has a Used limit, you can spend 3 Advantage to let them use that feature again."
+     "text": "Once per Camp, when another #Player has used something with limited uses, spend **3 Advantage** to let them use it again."
     },
     {
      "name": "Oath of Honor",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "You swear to be a paragon of Honor and uphold as many Oaths as possible. While this card is in your loadout:\n✦ Add 1 to your ᴅᴍɢ for each other Oath card in your loadout (max 3).\n✦ ***Once per Camp***, when you would make an attack against a #Foe, you can choose to make it a Triumph instead.\n\nYou break this Oath if you break another Oath. When your Oath is broken, take 1 Condition (Exhausted or Angry), even if it is in your vault."
+     "text": "You swear to live by honor, and by as many Oaths as you can.\n✦ Your hits deal +1 ᴅᴍɢ for each other Oath card in your loadout (max 3)\n✦ Once per Camp, when you would attack a #Foe, count it as a Triumph instead of rolling\n\n**Broken** if you break another Oath. Then take **1 Condition** (Exhausted or Angry), even with this card in your vault."
     },
     {
      "name": "Oath of Mastery",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "You swear to dedicate your life to the pursuit of mastery over a chosen aspect of yourself. While this card is in your loadout:\n✦ Add 1 Boost die on a Stat of your choice (max 3).\n✦ Once per Scene, you can offer a word of sage advice when another #Player would make a Move. If you do, that #Companion can use your bonus to the applicable Stat in place of their own for that roll.\n\nYou break this Oath if you refuse to mentor someone who has proven worthy of your expertise. When your Oath is broken, take 1 Condition (Ashamed or Exhausted), even if it is in your vault."
+     "text": "You swear to spend your life mastering 1 part of yourself.\n✦ Choose a Stat. Add 1 Boost die when you roll it\n✦ Once per Scene, when another #Player is about to roll, give them wise advice. They use your Stat instead of theirs\n\n**Broken** if you refuse to teach someone who has earned it. Then take **1 Condition** (Ashamed or Exhausted), even with this card in your vault."
     }
    ],
    "color": "#1B2462"
@@ -52214,147 +52214,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "You know how to manipulate your own presence to calm those around you or emphasize your meaning. You add 1 Boost die to Moves to calm, soothe, or de-escalate a #Being."
+     "text": "Add 1 Boost die to Moves to calm, soothe or talk down a #Being."
     },
     {
      "name": "Primordial Burst",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "You pull the primordial magic inward before unleashing it in a quick burst of force. **Unleash a Spell** against a #Foe within #Step. **✷On a Success**, deal 2 physical ᴅᴍɢ and make it take 1 Condition (Exhausted or Afraid). **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** it takes 2 physical ᴅᴍɢ and marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Reinforce Armor",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "You quickly draw a primordial rune of protection and reinforcement on a creature's armor within #Touch. You can take 1 Condition (Exhausted or Torn) to clear 1 Use of armor on a willing target."
+     "text": "Take **1 Condition** (Exhausted or Torn) to draw a rune that restores 1 Use of armor to someone willing within #Touch."
     },
     {
      "name": "Backlash",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "You can use a #Foe's magic to empower your weapon. When you mark HP from magical ᴅᴍɢ, if its source is within range, you can spend 3 Advantage to immediately make an **attack** against the caster."
+     "text": "**Reaction.** When magical ᴅᴍɢ costs you HP, spend **3 Advantage** to attack whoever cast it at once, if they're in range."
     },
     {
      "name": "Distracting Ebb",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "Spend 2 Advantage, choose a #Foe within #Step, and describe how you distract it. The next attack it makes deals 1 less ᴅᴍɢ."
+     "text": "Spend **2 Advantage** and say how you distract a #Foe within #Step. Its next attack deals 1 less ᴅᴍɢ."
     },
     {
      "name": "Force Assist",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "If another #Player within #Step of you would need a Face the Odds+AGI roll to close the distance between themselves and a #Foe, you can take 1 Condition (Exhausted or Angry) to have them succeed at the movement and add 1 Boost die to their next attack."
+     "text": "When another #Player within #Step would have to roll to reach a #Foe, take **1 Condition** (Exhausted or Angry). They get there without a roll, and add 1 Boost die to their next attack."
     },
     {
      "name": "Precise Force",
      "lv": 4,
      "type": "Ability",
      "recall": "0",
-     "text": "You are an expert at understanding the magic coursing through your casting focus and how to use it in just the right way as a weapon. When you deal ᴅᴍɢ with your casting focus, you can spend 2 Advantage to deal +2 ᴅᴍɢ."
+     "text": "When you deal ᴅᴍɢ with your casting focus, spend **2 Advantage** to deal +2 ᴅᴍɢ."
     },
     {
      "name": "Awakened Potential",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "***Once per Camp***, you can spend 4 Advantage to reach into the primordial forces that surround a weapon and make it bloom with magic. Until the end of the Scene, the weapon's attacks count as magical and add 1 to their ᴅᴍɢ."
+     "text": "Once per Camp, spend **4 Advantage** to make a weapon bloom with magic until the Scene ends. Its attacks count as magical and deal +1 ᴅᴍɢ."
     },
     {
      "name": "Binding Chains",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "After you deal ᴅᴍɢ to a #Foe, you can take 1 Condition (Exhausted or Angry) to make it **[[Vulnerable]]** and [[Prone]] until the Scene ends or the Oracle spends a Move to end it. Its next attack also deals 1 less ᴅᴍɢ unless it targets you."
+     "text": "After you deal ᴅᴍɢ to a #Foe, take **1 Condition** (Exhausted or Angry). It's [[Vulnerable]] and [[Prone]] until the Scene ends or the Oracle spends a Move. Its next attack deals 1 less ᴅᴍɢ, unless it's against you."
     },
     {
      "name": "Overwhelming Strength",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "Channel your strength into your casting focus after taking ᴅᴍɢ from one large attack. After a #Foe hits you with a magical attack, before ᴅᴍɢ is dealt, you can spend 2 Advantage to become **Resilient** to the attack. After the attack's ᴅᴍɢ is determined, you can add the amount of ᴅᴍɢ it was reduced by to your next attack's ᴅᴍɢ during the current Scene."
+     "text": "**Reaction.** When a #Foe's magical attack hits you, spend **2 Advantage** to be Resilient to it. Your next attack this Scene deals extra ᴅᴍɢ equal to what you didn't take."
     },
     {
      "name": "Scholar's Knowledge",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Anytime you roll a Success with Threat on an attack, your next Move adds 1 Boost die."
+     "text": "When you roll a Success with Threat on an attack, add 1 Boost die to your next Move."
     },
     {
      "name": "Spark of Creation",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "Reach deep into the well of magic with your casting focus and unleash a powerful surge. Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against every #Foe within #Step. **✷On a Success**, each is pushed to #Field, takes 2 magical ᴅᴍɢ, and takes 1 Condition (Torn or Exhausted). **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 2 magical ᴅᴍɢ, marks 1 [[Escalation]] and is pushed back to #Field.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Stardust Snare",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Torn) to trap a #Foe in a magical loop of twitches and whimsical stardust. Rolls against it add 1 Boost die, and it can't make Moves until the Oracle spends 2 Threat to unbind it."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Torn) to trap a #Foe in a loop of twitches and stardust. Rolls against it add 1 Boost die, and it can't make Moves until the Oracle spends 2 Threat."
     },
     {
      "name": "After Image",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "Whenever you move from a spot during a fight, you can take 1 Condition (Exhausted or Torn) to leave a magical image of yourself there. Images can't be targeted or hurt, but the Oracle can spend 2 Threat to remove one within #Step of a #Foe that is acting. You have line of sight to anything a magical image sees. Anytime you attack with your casting focus, you can choose to do so from an image."
+     "text": "When you move during a fight, you can take **1 Condition** (Exhausted or Torn) to leave an image of yourself behind. You see what it sees, and you can attack from it with your casting focus.\n\nImages can't be targeted or hurt. The Oracle can spend 2 Threat to remove one within #Step of a #Foe that's acting."
     },
     {
      "name": "Primordial-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "0",
-     "text": "While 4 or more of your Domain cards are from Primordial, gain:\n✦ Attacks with your casting focus that you roll a Success with Threat on add 1 to their ᴅᴍɢ.\n✦ ***Once per Camp***, you can lose 1 HP to make another attack after rolling a Success with Threat, before the Oracle makes a soft Move."
+     "text": "While 4 or more of your Domain cards are from Primordial:\n✦ When you roll a Success with Threat on an attack with your casting focus, deal +1 ᴅᴍɢ\n✦ Once per Camp, when you roll a Success with Threat, lose 1 HP to attack again before the Oracle makes a soft Move"
     },
     {
      "name": "Leyline Eruption",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "3",
-     "text": "**Unleash a Spell** to call a massive charge of primordial magic up from beneath you. All terrain within #Field of you becomes rough, and every #Foe in that range takes 1 magical ᴅᴍɢ for every unmarked Conditions slot you have, and falls [[Prone]]. A #Player in range falls [[Prone]] and takes the same ᴅᴍɢ unless they roll a Success on a Face the Odds+AGI roll."
+     "text": "*Unleash a Spell* at every #Foe within #Field to call up the magic under your feet. The ground there turns rough.\n✷ **Success:** each is [[Prone]] and takes 5 magical ᴅᴍɢ, 1 less for each Condition you have.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nAny other #Player there must *Face the Odds* and roll a Success, or it happens to them too."
     },
     {
      "name": "Path Never Traveled",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "When you take magical ᴅᴍɢ, check boxes on this card equal to the HP you marked (up to your Key Stat). Whenever you would take magical ᴅᴍɢ, reduce it by the number of boxes checked. Uncheck them all when you Make Camp."
+     "text": "When you take magical ᴅᴍɢ, check boxes on this card equal to the HP you lost (up to your Key Stat). While they're checked, you take that much less magical ᴅᴍɢ. When you *Make Camp*, uncheck them all."
     },
     {
      "name": "Anti-Magic Bloom",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) to shroud everything within #Step of you in an anti-magic shell. Spells can't be cast through the area, magical ᴅᴍɢ is reduced to zero within it, and the zone persists until you move out of it or the Oracle spends 2 Threat to remove it."
+     "text": "Take **1 Condition** (Exhausted or Torn) to block all magic within #Step of you. No Spell can be cast into, out of or inside the area, and nobody there takes magical ᴅᴍɢ. It lasts until you leave the area or the Oracle spends 2 Threat."
     },
     {
      "name": "Weight of Presence",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Your presence alone on the battlefield holds weight. Anytime another #Player takes 1 Condition (Torn or Exhausted), you can spend 2 Advantage to clear it and let them move to anywhere within #Step of themselves."
+     "text": "When another #Player takes Torn or Exhausted, spend **2 Advantage** to clear it. They can also move within #Step."
     },
     {
      "name": "Another Harmony",
      "lv": 18,
      "type": "Ability",
      "recall": "0",
-     "text": "Once per roll, you can lose 1 HP to reroll any of its dice and choose which outcome to use. On a Triumph, you also clear 1 Condition along with other outcomes."
+     "text": "Once per roll, lose 1 HP to reroll any of its dice, and keep the result you prefer. On a Triumph, you also clear 1 Condition."
     },
     {
      "name": "New Dawn",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "**Unleash a Spell** against every #Foe within #Step. Spend any number of Advantage to make their spirits bloom with devastating, harsh eruptions of magic from the birth of creation. Every #Foe you succeed against takes 3 magical ᴅᴍɢ for each 2 Advantage spent."
+     "text": "*Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 3 magical ᴅᴍɢ, and 3 more for each **2 Advantage** you spend.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     }
    ],
    "color": "#33691E"
@@ -52368,147 +52368,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Spend 2 Advantage to create a ball of force that follows you, and check boxes on this card equal to your Key Stat. While any are checked, you can uncheck 1 to cause one of these:\n✦ Give yourself 1 Boost die on a Move.\n✦ **Unleash a Spell** against a #Foe within #Step. **✷On a Success**, it's launched #Step straight up, or in a direction you choose. If it can't fly, it takes 1 extra ᴅᴍɢ from the fall.\n✦ A #Foe attacking you from #Step or farther deals 1 less ᴅᴍɢ with that attack.\n**✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Spend **2 Advantage** to make a ball of force that follows you, and check boxes on this card equal to your Key Stat. Uncheck 1 to choose 1:\n✦ *Lift:* add 1 Boost die to a Move\n✦ *Shield:* a #Foe that attacks you from #Step or farther deals 1 less ᴅᴍɢ\n✦ *Launch:* *Unleash a Spell* at a #Foe within #Step\n\n✷ **Success:** it's launched #Step straight up, or any way you like. If it can't fly, the fall deals it 1 ᴅᴍɢ.\n✷ **Success with Threat:** the same, but the fall doesn't hurt it."
     },
     {
      "name": "Tip the Scales",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you make a Move, you can spend 2 Advantage to raise one die by 1 (max 6). A Triumph rolled this way doesn't clear 1 Condition, and the Oracle makes a soft Move."
+     "text": "After you roll a Move, spend **2 Advantage** to turn 1 of your dice to any face. If that makes it a Triumph, the Oracle makes a soft Move."
     },
     {
      "name": "Wane",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** against a #Foe. **✷On a Success**, it is [[Slowed]] until the Scene ends or the Oracle spends a Move to end it. When this condition is removed, the first attack against it adds 1 Boost die. **✷On a Success with Threat**, choose 1: not [[Slowed]], or it ends after your next Move."
+     "text": "*Unleash a Spell* at a #Foe.\n✷ **Success:** it's [[Slowed]] until the Scene ends or the Oracle spends a Move. When that ends, the first attack against it adds 1 Boost die.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Gravity Oscillation",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "When you see a creature falling, **Cast a Spell**. **✷On a Success**, choose one:\n✦ Diminish: The creature lands harmlessly on the ground.\n✦ Intensify: The fall deals an additional 2 ᴅᴍɢ.\n**✷On a Success with Threat**, half ᴅᴍɢ.\n\nYou can target a flying #Foe by casting against it. **✷On a Success**, it falls to the ground harmlessly, becomes **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it, and can't fly until this condition ends. **✷On a Success with Threat**, choose 1: not **[[Vulnerable]]**, or it ends after your next Move."
+     "text": "**Falling creature:** *Cast a Spell* when you see it fall.\n✷ **Success:** it lands unharmed, or the fall deals it 2 more ᴅᴍɢ.\n✷ **Success with Threat:** it takes half ᴅᴍɢ from the fall, or 1 more.\n\n**Flying #Foe:** *Cast a Spell* on it.\n✷ **Success:** it falls to the ground unharmed. It's [[Vulnerable]] and can't fly until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it isn't [[Vulnerable]]."
     },
     {
      "name": "Hover",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "You can take 1 Condition (Exhausted or Angry) to begin hovering a few feet off the ground, gaining 1 Boost die on Moves. While hovering, you can spend 2 Advantage to launch yourself #Step in any direction. If you launch yourself at a #Foe, **Unleash a Spell** against it. **✷On a Success**, deal 2 magical ᴅᴍɢ. This spell lasts until you deal ᴅᴍɢ or next Make Camp. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or it ends after your next Move."
+     "text": "Take **1 Condition** (Exhausted or Angry) to hover just off the ground until you deal ᴅᴍɢ or next *Make Camp*. While you hover, add 1 Boost die to Moves, and spend **2 Advantage** to launch yourself up to #Step in any direction. If you launch at a #Foe, *Unleash a Spell*.\n✷ **Success:** deal 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Gravity Zone",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Unleash a Spell** against a #Foe within #Step. **✷On a Success**, you create a zone of pulling gravity on the ground around it. Creatures and items within #Step of the #Foe are [[Slowed]], and treat the area directly outside the zone as #Field. Creatures that try to move out of the zone must take 1 Condition (Exhausted or Afraid). Creatures still within the zone take 1 Condition (Exhausted or Torn) after each Move they make (a #Foe: each time the Oracle makes a soft Move with it). The spell ends if no creatures are in the zone at the end of your action. **✷On a Success with Threat**, choose 1: not [[Slowed]], or it ends after your next Move."
+     "text": "*Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** everything within #Step of it is pulled to the ground. While a creature is in this zone:\n\n✦ It's [[Slowed]]\n✦ It marks 1 [[Escalation]] if it tries to leave\n✦ It marks 1 [[Escalation]] after each Move it makes, or each soft Move the Oracle makes with it\n\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\nThe zone ends when nobody is in it."
     },
     {
      "name": "Wax",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Combo Card: Only works while Wane is also in your loadout.\n\nWhen a #Foe [[Slowed]] by Wane makes a Move, you add 2 Boost dice on your Moves until the end of your next action."
+     "text": "**Combo Card:** only works while Wane is also in your loadout.\n\nWhen a #Foe that Wane [[Slowed]] makes a Move, add 2 Boost dice to your Moves until the end of your next Action."
     },
     {
      "name": "Alacrity",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Spend 4 Advantage to give a #Companion within #Step a boost of speed until the Scene ends or they roll a Failure. They treat #Field as #Step for movement, and the Oracle can't spend Threat on their rolls."
+     "text": "Spend **4 Advantage** to speed up a #Companion within #Step until the Scene ends or they roll a Failure. They can move up to #Field as easily as #Step, and the Oracle can't spend Threat on their rolls."
     },
     {
      "name": "Energy Vessel",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "0",
-     "text": "Once per Camp, you can take 1 Condition (Exhausted or Torn) to summon a hovering object. It can extend out to #Step and is strong enough to carry multiple carriages. It lifts everything in range just enough to gently hover over the ground or any obstacles, then moves at a normal or fast pace. #Players on it add 1 Boost die to group Moves relating to movement. You ignore any negative effects of the ground, such as ice, poisonous plants, water, or swampy muck. This spell lasts until you next Make Camp or disembark."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) to call a floating vessel up to #Step wide, strong enough to carry several carriages. It lasts until you next *Make Camp* or step off.\n\nIt floats over anything on the ground, like ice, water, muck or poisonous plants, at a normal or fast pace. #Players on it add 1 Boost die to group Moves to travel."
     },
     {
      "name": "Bring to Balance",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Combo Card: Only works while Tip the Scales is also in your loadout.\n\nWhenever you raise a die with Tip the Scales, raise this card's counter by 1. When you make a Move, you can spend 2 Advantage to lower the counter by any amount and add 1 Boost die on that Move per point. When you Make Camp, set it to 0."
+     "text": "**Combo Card:** only works while Tip the Scales is also in your loadout.\n\nWhen you use Tip the Scales, raise this card's counter by 1 (max 3). When you make a Move, spend **2 Advantage** to lower it by any amount and add 1 Boost die for each point. When you *Make Camp*, set it to 0."
     },
     {
      "name": "Coil",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Spend 2 Advantage to conjure a pillar of energy within #Field. **Unleash a Spell** against every #Foe within #Step of the pillar. **✷On a Success with no Threat**, they are pulled to #Touch of it. While #Foes are within #Step of the pillar, they are [[Slowed]], and you can use your action to **Unleash a Spell** against targets of your choice. **✷On a Success**, deal 2 magical ᴅᴍɢ and pull them back to #Touch of the pillar. This spell ends when you take an action and there are no #Foes within #Step of the pillar."
+     "text": "Spend **2 Advantage** to raise a pillar of energy within #Field, then *Unleash a Spell* at every #Foe within #Step of it.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and is pulled to #Touch of the pillar.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n#Foes within #Step of the pillar are [[Slowed]], and you can use your Action to *Unleash a Spell* at them again. The pillar ends when you act and no #Foe is near it."
     },
     {
      "name": "Burst",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "You channel raw energy into a #Foe. **Unleash a Spell** against a #Foe within #Step. **✷On a Success**, you can take 1 Condition (Exhausted or Torn) to deal 2 magical ᴅᴍɢ. If this ᴅᴍɢ is enough to defeat it, you can take 1 Condition (Exhausted or Angry) to target another #Foe within range with the same roll and ᴅᴍɢ. This repeats until you miss a target or the ᴅᴍɢ isn't enough to defeat a #Foe. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 2 magical ᴅᴍɢ. If that defeats it, take **1 Condition** (Exhausted or Angry) to deal the same to another #Foe in reach. Repeat until one survives.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Flitter",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "If you have 1 Condition marked, add 2 Boost dice on Battle Moves. When you stop a #Foe's warned attack on you, you can spend 2 Advantage to clear 1 Condition."
+     "text": "While you have any Conditions, add 2 Boost dice to Battle Moves. When you stop a #Foe's warned attack on you, spend **2 Advantage** to clear 1 Condition."
     },
     {
      "name": "Drain",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Unleash a Spell** against a #Foe within #Step. **✷On a Success**, the Oracle can spend 2 Threat to give you 1 Boost die on their next Move. If the Oracle doesn't, the #Foe loses 1 HP and is [[Slowed]] and **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, choose 1: not [[Slowed]], or it ends after your next Move."
+     "text": "*Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** it loses 1 HP, and is [[Slowed]] and [[Vulnerable]] until the Scene ends or the Oracle spends a Move. The Oracle can spend 2 Threat to stop this. If they do, add 1 Boost die to your next Move.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Pulse-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Pulse, gain:\n✦ You can treat #Field as if it were #Step for the purposes of movement.\n✦ When you roll a Triumph on an attack against a #Foe, it is launched #Step into the air unless the Oracle spends 2 Threat. If it can't fly, it takes an additional 3 ᴅᴍɢ from the fall."
+     "text": "While 4 or more of your Domain cards are from Pulse:\n✦ You can move up to #Field as easily as #Step\n✦ When you roll a Triumph on an attack, the #Foe is launched #Step into the air, unless the Oracle spends 2 Threat. If it can't fly, the fall deals it 3 ᴅᴍɢ"
     },
     {
      "name": "Matter Shaping",
      "lv": 14,
      "type": "Ability",
      "recall": "0",
-     "text": "You can create mundane items at will. You can make exact copies of any object you have seen, including books, keys, or flags. You can also make items you have only imagined, but they must be physically possible. Items must be of a size you can carry, and you can only have a number of them equal to your Key Stat. At any distance and without line of sight, you can dematerialize an item you have made."
+     "text": "You can make ordinary objects out of nothing. They can be exact copies of things you've seen, like books, keys or flags, or things you imagine that could really exist.\n\nYou must be able to carry each one, and you can have as many at once as your Key Stat. You can unmake one from any distance."
     },
     {
      "name": "Waste",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Combo Card: Only works while Flitter is also in your loadout.\n\nWhen you clear 1 Condition because you stopped a #Foe's warned attack, the attacker takes 1 Condition (Exhausted or Afraid)."
+     "text": "**Combo Card:** only works while Flitter is also in your loadout.\n\nWhen you use Flitter to clear a Condition, the attacker marks 1 [[Escalation]]."
     },
     {
      "name": "Mind Break",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "**Unleash a Spell** against a #Foe within #Step. **✷On a Success**, set this card's counter to 4, +1 for every 2 Advantage (max 6). The #Foe has the following conditions until the counter runs out (the Oracle can spend 2 Threat to lower it by 1), and the conditions change as the die is reduced. Each time you complete an action, lower it by 1.\n✦ 6: **[[Restrained]]**, [[Slowed]], and **[[Vulnerable]]**.\n✦ 5: **[[Restrained]]** and [[Slowed]].\n✦ 4: [[Slowed]] and **[[Vulnerable]]**.\n✦ 3: It can act normally.\n✦ 2: [[Slowed]].\n✦ 1: **[[Vulnerable]]**.\n**✷On a Success with Threat**, it works, but not **[[Vulnerable]]**."
+     "text": "*Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** set this card's counter to 4, plus 1 for each **2 Advantage** you spend (max 6). The counter says what's wrong with it.\n✷ **Success with Threat:** the same, but it's never [[Vulnerable]].\n\n✦ **6:** [[Restrained]], [[Slowed]] and [[Vulnerable]]\n✦ **5:** [[Restrained]] and [[Slowed]]\n✦ **4:** [[Slowed]] and [[Vulnerable]]\n✦ **3:** nothing\n✦ **2:** [[Slowed]]\n✦ **1:** [[Vulnerable]]\n\nLower the counter by 1 after each Action you take. The Oracle can spend 2 Threat to lower it by 1."
     },
     {
      "name": "Pulse Armor",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Once per Camp, you can summon an empowered suit of armor around you. While in this suit, you can't **Cast a Spell**. Each time you take an action, you must take 1 Condition (Exhausted or Torn). You gain these benefits while this spell lasts:\n✦ Your weapons use a Stat of your choice, have #Step range, deal 2 ᴅᴍɢ, are two-handed, and are Powerful.\n✦ Gain a bonus to Battle Moves equal to half your Key Stat (rounded up).\n✦ When a #Foe hits you with an attack, you can spend 2 Advantage to make it take 2 magical ᴅᴍɢ.\n\nThis spell ends if you lose HP because you had to take 1 Condition (Exhausted or Torn) with every slot full, or if you choose to end it."
+     "text": "Once per Camp, call a suit of empowered armor around you. While you wear it, you can't cast Spells, and you take **1 Condition** (Exhausted or Torn) each time you take an Action. In return:\n✦ Your weapons use any Stat you like, reach #Step, deal 3 ᴅᴍɢ, and are #Two-Handed and #Powerful\n✦ Add 1 Boost die to Battle Moves\n✦ When a #Foe hits you, spend **2 Advantage** to deal it 2 magical ᴅᴍɢ\n\nThe suit is gone when you choose, or when you can't pay the Condition."
     },
     {
      "name": "Rewind",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Spend 2 Advantage to start a Rewind: set this card's counter to 6, and note each HP you mark while it runs. Each time you make a Move or mark a Use of armor, lower the counter by 1. When it would drop below 1, clear HP equal to the HP you noted, and the spell ends.\n\nIf you Face Death while the counter is above 1, the spell ends with no effect. If it's at 1 when you Face Death, this spell restores you to life at the end of that Move."
+     "text": "Spend **2 Advantage** to set this card's counter to 6, and keep note of any HP you lose from now on. Lower the counter by 1 each time you make a Move or mark a Use of armor. At 0, regain all the HP you noted, and the Spell ends.\n\nIf you have to *Face Death* before then, the Spell ends and does nothing. If the counter was at 1, you return to life after that Move."
     },
     {
      "name": "Time Freeze",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "4",
-     "text": "Spend 2 Advantage to set this card's counter to 10. While this spell is in effect, the Oracle can't make Moves, all attacks against #Foes add 1 Boost die, and #Foes' attacks deal 1 less ᴅᴍɢ. Lower the counter in these cases:\n✦ By 1 whenever a Move succeeds.\n✦ By 1 whenever a creature moves without making a Move.\n✦ By 2 whenever ᴅᴍɢ is rolled.\n✦ By 4 whenever a Failure is rolled.\n\nWhen it reaches 1, the spell ends. Place this card in your vault until you next **Make Camp**."
+     "text": "Spend **2 Advantage** to set this card's counter to 10. Until it reaches 0, the Oracle can't make Moves, attacks against #Foes add 1 Boost die, and #Foes deal 1 less ᴅᴍɢ. Lower the counter by:\n✦ **1** when a Move succeeds\n✦ **1** when a creature moves without making a Move\n✦ **2** when anyone deals ᴅᴍɢ\n✦ **4** when anyone rolls a Failure\n\nAt 0, place this card in your vault until you next *Make Camp*."
     }
    ],
    "color": "#1572AA"
@@ -52522,147 +52522,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Blood Link: You can lose 1 HP to target a #Companion within #Step. They regain 1 HP. If something stops you from losing that HP, they don't clear it.\n\nVitality Excess: Spend 2 Advantage to check boxes on this card equal to your Key Stat for another #Player; they last until the Scene ends or you cast this again. When they make a roll, they can uncheck any number to add 1 Boost die per box (max 2)."
+     "text": "**Blood Link:** lose 1 HP, and a #Companion within #Step regains 1 HP.\n\n**Vitality Excess:** spend **2 Advantage** to check boxes on this card equal to your Key Stat for another #Player. When they roll, they can uncheck up to 2 to add 1 Boost die for each. The boxes last until the Scene ends or you cast this again."
     },
     {
      "name": "Thesis of Wounds",
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Wound: Spend Advantage and take 1 Condition (Exhausted or Torn) or HP in any combination, up to 4, to wound a #Foe within #Step. Every 2 resources spent deal 2 magical ᴅᴍɢ.\n\nBreath of Death: Take 1 Condition (Exhausted or Torn) to target a 90° cone extending to #Step from you. **Unleash a Spell**. **✷On a Success**, every #Foe in the cone takes 2 magical ᴅᴍɢ. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only."
+     "text": "**Wound:** pay up to 4 in any mix of Advantage, HP and Conditions (Exhausted or Torn). A #Foe within #Step takes 2 magical ᴅᴍɢ for every 2 you pay.\n\n**Breath of Death:** take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe in front of you within #Step.\n✷ **Success:** each takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only."
     },
     {
      "name": "Undead Minions",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "When you Make Camp, check boxes on this card equal to your Key Stat.\n\nUncheck any number to target that many #Foes within #Field, summoning an undead minion (a skeleton, a ghost, a chimera; #Summoned) within #Touch of each. Any ᴅᴍɢ dealt to an affected target is increased by 1 as the undead attacks in tandem. They stay with their target, lasting until the Scene ends, their target is defeated, or they are attacked.\n\nTake 1 Condition (Afraid or Torn) to check them all again."
+     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat. Take **1 Condition** (Afraid or Torn) to check them all again.\n\nUncheck any number to send an undead minion (#Summoned), like a skeleton, ghost or chimera, at that many #Foes within #Field. ᴅᴍɢ dealt to those #Foes is 1 higher. A minion lasts until the Scene ends, its target is defeated, or someone attacks it."
     },
     {
      "name": "Student of Death",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "When a #Foe dies within #Step of you, roll a d6. On a 5 or 6, clear 1 Condition.\n\nWhen you deal ᴅᴍɢ with a spell, you can take 1 Condition (Exhausted or Torn) to add 1 magical ᴅᴍɢ to the ᴅᴍɢ."
+     "text": "✦ When a #Foe dies within #Step, roll a d6. On a 5 or 6, clear 1 Condition\n✦ When you deal ᴅᴍɢ with a Spell, take **1 Condition** (Exhausted or Torn) to deal +1 magical ᴅᴍɢ"
     },
     {
      "name": "Thesis of Blood",
      "lv": 2,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Blood Torrent: Unleash a Spell against a #Foe within #Step. ✷On a Success, you can lose 1 HP to push it to #Field. It also marks or clears 1 Condition (your choice). ✷On a Success with Threat, half as much (min 1).\n\nBlood Shield: Lose 1 HP to surround yourself or a #Companion with a shield of blood. The next 2 hits against the target that deal 2 or more ᴅᴍɢ deal 1 less, and then the spell ends. It also ends when the Scene ends or you cast this again."
+     "text": "**Blood Torrent:** *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** lose 1 HP to push it back to #Field and make it mark 1 [[Escalation]].\n✷ **Success with Threat:** the same, but choose 1 of the two.\n\n**Blood Shield:** lose 1 HP to cover yourself or a #Companion in blood. The next 2 hits that would deal them 2 or more ᴅᴍɢ deal 1 less. It ends after that, when the Scene ends, or when you cast this again."
     },
     {
      "name": "Ectoplasmic Guise",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "You have learned to take on a ghostly form for a brief moment. When you take a **Critical**, you can take 1 Condition (Exhausted or Angry) to turn partly ectoplasmic and reduce it by 1 (min 1).\n\nIn addition, when you have a few minutes, you can take 1 Condition (Exhausted or Angry). Until the Scene ends or you take ᴅᴍɢ, you can pass through solids, are Resilient to physical ᴅᴍɢ, and can fly."
+     "text": "✦ When a Critical hits you, take **1 Condition** (Exhausted or Angry) to turn half ghost and lower its ᴅᴍɢ by 1 (min 1)\n✦ With a few minutes to focus, take **1 Condition** (Exhausted or Angry) to turn into a ghost until the Scene ends or you take ᴅᴍɢ. You can fly, pass through solid things, and you're Resilient to physical ᴅᴍɢ"
     },
     {
      "name": "Waste No Blood",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "***Once per Camp***, when a #Foe is defeated within #Step of you, you can spend 2 Advantage to let every #Companion within #Touch of it regain 1 HP.\n\nYou can lose 1 HP to let them also clear 1 Condition.\n\nLose 3 HP to regain the use of this ability without Making Camp."
+     "text": "Once per Camp, when a #Foe is defeated within #Step, spend **2 Advantage**. Every #Companion within #Touch of it regains 1 HP. Lose 1 HP to let them also clear 1 Condition.\n\nLose 3 HP to use this again before you *Make Camp*."
     },
     {
      "name": "Eye of Death",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "While this card is in your loadout, you can see and pinpoint the exact position of every living creature within #Step, even in darkness, behind walls, [[Hidden]], or cloaked.\n\nYou also add your Key Stat (min 1) to your ᴅᴍɢ on a Triumph."
+     "text": "You always know exactly where every living creature within #Step is, even in darkness, behind walls or [[Hidden]].\n\nWhen you roll a Triumph on an attack, it deals extra ᴅᴍɢ equal to your Key Stat (min 1)."
     },
     {
      "name": "Thesis of Renewal",
      "lv": 6,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "3",
-     "text": "Vital Surge: Once per Camp, a #Companion within #Step regains 1 HP and clears 1 Condition. Take 1 Condition (Exhausted or Torn) to regain the use of this power.\n\nWard of Renewal: Spend 3 Advantage and **Cast a Spell**. **✷On a Success**, a #Companion within #Step receives a Ward that knits their wounds as they appear. Set this card's counter to 4. While the spell lasts, when the target takes ᴅᴍɢ, they regain 1 HP and the counter goes down by 1. The spell ends when it reaches 0, you cast it again, the Scene ends, or the target Faces Death. **✷On a Success with Threat**, choose 1: half as much (min 1), or it ends after your next Move."
+     "text": "**Vital Surge:** once per Camp, a #Companion within #Step regains 1 HP and clears 1 Condition. Take **1 Condition** (Exhausted or Torn) to use this again.\n\n**Ward of Renewal:** spend **3 Advantage** and *Cast a Spell* on a #Companion within #Step.\n✷ **Success:** set this card's counter to 4. Each time they take ᴅᴍɢ, they regain 1 HP, and you lower the counter by 1. It ends at 0, when the Scene ends, when they *Face Death*, or when you cast it again.\n✷ **Success with Threat:** the same, but set it to 2."
     },
     {
      "name": "Necrotic Bolt",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "**Unleash a Spell** against a #Foe within #Field. **✷On a Success**, it takes 2 magical ᴅᴍɢ. If it is defeated this way, you can spend 2 Advantage to immediately raise it as an undead servant under your control until the Scene ends. When you attack a #Foe within #Step of an undead servant, it moves to #Touch of the target and adds your Key Stat (min 1) to your ᴅᴍɢ. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or it ends after your next Move.\n\nUndead servants are destroyed when attacked."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ. If that defeats it, spend **2 Advantage** to raise it as an **Undead Servant** until the Scene ends.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Undead Servant:** when you attack a #Foe within #Step of it, it moves up to that #Foe, and you deal extra ᴅᴍɢ equal to your Key Stat (min 1). It's destroyed when attacked."
     },
     {
      "name": "Thesis of Warding",
      "lv": 8,
      "type": "❖ Grimoire · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "**Vital Report:** Spend 2 Advantage to target a number of #Companions equal to your Key Stat. You know their status (roughly how wounded and worn down they are), and they gain #Block (1 Physical) with Uses equal to your Key Stat, shared, until you **Make Camp** or cast this again.\n\n**Deathly Rebuke:** Take 1 Condition (Afraid or Torn) to envelop yourself or a #Companion within #Touch in a dark shroud lasting until the Scene ends, you cast this again, or they take a **Critical**. Whenever a #Foe attacks them from within #Touch, the attacker takes 1 magical ᴅᴍɢ if it hits."
+     "text": "**Vital Report:** spend **2 Advantage** and choose #Companions, up to your Key Stat. You know about how hurt and worn down they are. They share a #Block (1 Physical) with Uses equal to your Key Stat, until you *Make Camp* or cast this again.\n\n**Deathly Rebuke:** take **1 Condition** (Afraid or Torn) to wrap yourself or a #Companion within #Touch in a dark shroud. When a #Foe within #Touch hits them, it takes 1 magical ᴅᴍɢ. It lasts until the Scene ends, a Critical hits them, or you cast this again."
     },
     {
      "name": "Reanimation",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "You can reanimate the dead and use their bodies. When a #Foe dies or there's a corpse within #Step, you can spend 2 Advantage to reanimate it and check boxes on this card up to your Key Stat. Choose the undead's form.\n\nUncheck boxes for these benefits:\n✦ Any number on a Move: 1 Boost die on the Move per box.\n✦ 1 on a ᴅᴍɢ you make: add 1 physical ᴅᴍɢ.\n✦ 3 instead of marking a Use of armor when you take ᴅᴍɢ.\n\nWhen you Make Camp, uncheck them all."
+     "text": "When a #Foe dies within #Step, or there's a corpse there, spend **2 Advantage** to raise it in a form you choose, and check boxes on this card up to your Key Stat. Uncheck them for these:\n✦ *Any number:* add 1 Boost die to a Move for each\n✦ *1 box:* deal +1 physical ᴅᴍɢ\n✦ *3 boxes:* lower a hit with your armor without marking a Use\n\nWhen you *Make Camp*, uncheck them all."
     },
     {
      "name": "Soul Net",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you deal ᴅᴍɢ to a living #Foe, it's caught in a Soul Net until the Scene ends or the Oracle spends a Move to end it. A caught #Foe is **[[Vulnerable]]**, and when it's defeated, raise this card's counter by 1.\n\nWhen you make a Move without adding a Trait, you can take 1 Condition (Exhausted or Angry) to add a bonus equal to the counter, then lower it by 1.\n\nWhen you Make Camp, halve the counter (round down)."
+     "text": "When you deal ᴅᴍɢ to a living #Foe, it's caught in a Soul Net and [[Vulnerable]] until the Scene ends or the Oracle spends a Move. When a caught #Foe is defeated, raise this card's counter by 1.\n\nWhen you make a Move without using a Trait, take **1 Condition** (Exhausted or Angry) to add Boost dice equal to the counter (up to 3), then lower it by 1. When you *Make Camp*, halve it (round down)."
     },
     {
      "name": "Remains-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Remains, gain:\n✦ When you or another #Player regain 1 HP, that creature adds 1 Boost die to its next Move before the Scene ends.\n✦ When you make a #Foe lose HP, it is **[[Vulnerable]]** to the next attack that targets it."
+     "text": "While 4 or more of your Domain cards are from Remains:\n✦ When a #Player regains HP, you too, they add 1 Boost die to their next Move this Scene\n✦ When you make a #Foe lose HP, it's [[Vulnerable]] to the next attack against it"
     },
     {
      "name": "Thesis of Spirits",
      "lv": 12,
      "type": "❖ Grimoire · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Spiritism: Spend 3 Advantage to ask a question of a dead body, or of the spirit of a famous creature defeated where you stand. The Oracle gives you a truthful answer from its perspective.\n\nSoul Animation: Spend 3 Advantage to set this card's counter to your Presence (animated souls). When a #Being within #Step takes ᴅᴍɢ, you can lower the counter by 1 to send a soul to raise or lower that ᴅᴍɢ by 1. The soul is destroyed in the process. When you Make Camp, set it to 0."
+     "text": "**Spiritism:** spend **3 Advantage** to ask 1 question of a dead body, or of the spirit of someone famous who fell where you stand. The Oracle answers truthfully, from its point of view.\n\n**Soul Animation:** spend **3 Advantage** to set this card's counter to your Presence. These are souls. When a #Being within #Step takes ᴅᴍɢ, lower the counter by 1 to raise or lower that ᴅᴍɢ by 1. When you *Make Camp*, set it to 0."
     },
     {
      "name": "Regeneration",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Whenever a new Scene begins, you can regain 1 HP or clear 1 Condition."
+     "text": "When a new Scene starts, regain 1 HP or clear 1 Condition."
     },
     {
      "name": "Thesis of Surges",
      "lv": 14,
      "type": "❖ Grimoire · ᴍᴀɢ 4",
      "recall": "3",
-     "text": "**Vital Blast:** Release a surge of vital energy. ***Once per Camp***, **Cast a Spell**. **✷On a Success**, every #Companion within #Step regains 2 HP. You can lose 3 HP to have everyone regain 1 extra HP.\n\n**Lethal Blast:** Release a surge of necrotic energy. ***Once per Camp***, **Unleash a Spell** and take 1 Condition (Exhausted or Torn). **✷On a Success**, every #Foe within #Step takes 3 magical ᴅᴍɢ. **✷On a Success with Threat**, they take half."
+     "text": "**Vital Blast:** once per Camp, *Cast a Spell* to heal every #Companion within #Step.\n✷ **Success:** each regains 2 HP. Lose 3 HP to make it 3.\n✷ **Success with Threat:** each regains 1 HP.\n\n**Lethal Blast:** once per Camp, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 3 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Deathly Fog",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "You release a sickly fog over a #Step area within #Field. Once per Camp, **Unleash a Spell**. **✷On a Success**, you can take 1 Condition (Exhausted or Torn) to deal 4 magical ᴅᴍɢ to every #Foe in the area. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only.\n\n#Foes inside the fog take 2 magical ᴅᴍɢ each time the Oracle makes a soft Move with them there, and their next attack deals 1 less ᴅᴍɢ.\n\nThe fog persists until the Scene ends or the Oracle spends 2 Threat to clear it."
+     "text": "Once per Camp, *Unleash a Spell* to spread a sickly fog within #Field, the size of #Step.\n✷ **Success:** take **1 Condition** (Exhausted or Torn) to deal 4 magical ᴅᴍɢ to every #Foe in it.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only.\n\nEach time the Oracle makes a soft Move with a #Foe in the fog, it takes 2 magical ᴅᴍɢ and its next attack deals 1 less. The fog stays until the Scene ends or the Oracle spends 2 Threat."
     },
     {
      "name": "Vital Reboot",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Spend 4 Advantage, take 1 Condition (Exhausted or Torn), and **Cast a Spell**. **✷On a Triumph**, a creature within #Touch that has been dead for less than a minute is brought back to life with a Flaw. **✷On a Success**, it is brought back imperfectly, gaining 2 Flaws.\n\nYou can attempt this on someone dead less than an hour by also taking 1 Condition (Afraid or Torn), or dead less than a day by also taking 1 Condition (Afraid or Torn) and spending 2 more Advantage."
+     "text": "Spend **4 Advantage**, take **1 Condition** (Exhausted or Torn) and *Cast a Spell* on a creature within #Touch that died less than a minute ago.\n✷ **Success:** it returns to life with 2 Flaws, or only 1 on a Triumph.\n✷ **Success with Threat:** the same, but take the other Condition too.\n\nYou can go back further in time:\n✦ *Less than an hour:* also take **1 Condition** (Afraid or Torn)\n✦ *Less than a day:* also take **1 Condition** (Afraid or Torn) and spend **2 Advantage** more"
     },
     {
      "name": "Eternity Awaits",
      "lv": 18,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, immediately apply its effects, choose one appearance, then place this card in your vault permanently.\n\nYou won. You have conquered your own mortality. Time will never hurt you, and death will never come for you unless by the hands of powerful rituals and magic on your remains, but your mind is permanently twisted.\n\nGain 2 permanent HP slots and you can take 6 Conditions before you Reach Your Limit. When you would **Face Death**, you instead gain a Flaw and are unconscious until you regain 1 HP or 6 hours pass.\n\nChoose if your appearance becomes that of an archlich, a specter, or a greater vampire, or if you remain as you were, unable to die of old age but still growing old."
+     "text": "You've beaten death. Time can't hurt you, and only powerful rituals and magic on your remains can end you. But your mind is twisted for good.\n✦ Raise your max HP by 2\n✦ When you *Make Camp*, clear 2 more Conditions\n✦ When you would *Face Death*, gain a Flaw instead. You're out cold until you regain 1 HP or 6 hours pass\n\nChoose how you look: an archlich, a specter, a greater vampire, or as you were, still growing old but never dying of it. Then place this card in your vault for good."
     },
     {
      "name": "New Soul",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Mark all your Conditions, spend all your Advantage, and **Cast a Spell**. **✷On a Triumph**, you create a new soul. Add together all the resources spent.\n\nThe soul starts with 1 in all Stats, and you can raise each of them up to 3 by spending from those resources. Choose if your new soul is incarnated or not. Work with the Oracle to determine its other statistics.\n\nOnce you cast this spell successfully, place this card in your vault until the new soul dies or a year has passed."
+     "text": "Take every Condition you don't have, spend all your Advantage, and *Cast a Spell*. This only works on a Triumph.\n\nYou make a new soul. It starts with 1 in every Stat. For each Condition you took and Advantage you spent, raise 1 of them by 1 (max 3). Choose if it has a body, and work out the rest with the Oracle.\n\nThen place this card in your vault until the new soul dies or a year passes."
     }
    ],
    "color": "#2E2345"
@@ -52676,147 +52676,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you track a creature or group by signs of their passage, spend any amount of Advantage and ask the Oracle that many questions:\n✦ Which direction did they go?\n✦ How long ago did they pass through?\n✦ What were they doing here?\n✦ How many were here?\n\nWhen you meet creatures you tracked this way, add 1 Boost die on Moves against them."
+     "text": "When you follow someone's trail, spend any amount of Advantage to ask the Oracle that many of these:\n✦ Which way did they go?\n✦ How long ago were they here?\n✦ What were they doing?\n✦ How many were there?\n\nWhen you meet them, add 1 Boost die to Moves against them."
     },
     {
      "name": "Nature's Tongue",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "You can speak the language of the natural world. To speak to the plants and animals around you, Unearth Secrets. **✷On a Success**, they give you the information they know. **✷On a Success with Threat**, their knowledge is limited or comes at a cost.\n\nBefore you **Cast a Spell** in a natural environment, take 1 Condition (Exhausted or Torn) to add 1 Boost die on the Move."
+     "text": "You speak the language of plants and animals. *Unearth Secrets* to ask those around you what they know.\n✷ **Success:** they tell you.\n✷ **Success with Threat:** they don't know much, or want something for it.\n\nBefore you *Cast a Spell* somewhere wild, take **1 Condition** (Exhausted or Torn) to add 1 Boost die."
     },
     {
      "name": "Vicious Entangle",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** against a target within #Field. **✷On a Success**, roots and vines deal 2 physical ᴅᴍɢ and Restrain it until the Scene ends or the Oracle spends a Move to end it. Also spend 2 Advantage to Restrain another #Foe within #Step of it until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or it ends after your next Move."
+     "text": "*Unleash a Spell* at a target within #Field.\n✷ **Success:** roots and vines deal it 2 physical ᴅᴍɢ, and it's [[Restrained]] until the Scene ends or the Oracle spends a Move. Spend **2 Advantage** to also leave another #Foe within #Step of it [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or it ends after your next Move."
     },
     {
      "name": "Conjure Swarm",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Armored Beetles: Take 1 Condition (Exhausted or Torn) to conjure armored beetles (a #Summoned #Swarm) that encircle you. When you next take ᴅᴍɢ, reduce it by 2. Spend 2 Advantage to keep the beetles after they take a hit.\n\nFire Flies: Unleash a Spell against all #Foes within #Room. ✷On a Success, spend 2 Advantage to deal 2 magical ᴅᴍɢ to each. ✷On a Success with Threat, half ᴅᴍɢ."
+     "text": "**Armored Beetles:** take **1 Condition** (Exhausted or Torn) to call beetles (a #Summoned #Swarm) that circle you. The next time you take ᴅᴍɢ, lower it by 2 and they're gone. Spend **2 Advantage** to keep them.\n\n**Fire Flies:** spend **2 Advantage** and *Unleash a Spell* at every #Foe within #Room.\n✷ **Success:** each takes 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Natural Familiar",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Spend 2 Advantage to summon a small nature spirit or forest critter (#Summoned) until you next **Make Camp**, cast this again, or it is attacked. Spend 1 more Advantage for a flying one. You can talk to it, **Cast a Spell** to command it in simple tasks, and take 1 Condition (Ashamed or Exhausted) to see through its eyes.\n\nWhen you deal ᴅᴍɢ to a #Foe within #Touch of your familiar, add 1 to your ᴅᴍɢ."
+     "text": "Spend **2 Advantage** to call a small nature spirit or forest critter (#Summoned), or **3 Advantage** for one that flies. You can have 1 at a time. It lasts until you next *Make Camp* or it's attacked.\n✦ You can talk with it, and *Cast a Spell* to have it do simple tasks\n✦ take **1 Condition** (Ashamed or Exhausted) to see through its eyes\n✦ You deal +1 ᴅᴍɢ to #Foes within #Touch of it"
     },
     {
      "name": "Corrosive Projectile",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Unleash a Spell** against a target within #Field. **✷On a Success**, deal 1 magical ᴅᴍɢ and inflict [[Suffering]] (acid). You can also take 1 Condition (Exhausted or Torn) to make it permanently Corroded: its armor can't #Block. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or only [[Suffering]] (acid)."
+     "text": "*Unleash a Spell* at a target within #Field.\n✷ **Success:** deal 1 magical ᴅᴍɢ and [[Suffering]] (acid). You can also take **1 Condition** (Exhausted or Torn) to eat through its armor for good, so it can't #Block.\n✷ **Success with Threat:** choose 1: only the ᴅᴍɢ, or only [[Suffering]] (acid)."
     },
     {
      "name": "Towering Stalk",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Once per Scene, conjure a thick, twisting stalk within #Room that is easy to climb and can grow up to #Field tall. Take 1 Condition (Exhausted or Torn) to use it as an attack: **Unleash a Spell** against a #Foe or group within #Room. **✷On a Success**, the stalk lifts them and drops them, dealing 1 physical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Once per Scene, grow a thick stalk within #Room, up to #Field tall and easy to climb.\n\nTo attack with it, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe or group within #Room.\n✷ **Success:** it lifts them up and drops them for 1 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Death Grip",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Unleash a Spell** against a target within #Room and choose one:\n✦ Pull it into #Touch, or pull yourself into #Touch of it.\n✦ It takes 1 Condition (Torn or Exhausted) as you constrict it.\n✦ Every #Foe between you and it is hit by vines and takes 2 physical ᴅᴍɢ.\n**✷On a Success**, vines reach from your hands, cause the chosen effect, and Restrain the target until the Scene ends or the Oracle spends a Move to end it.\n**✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "*Unleash a Spell* vines from your hands at a target within #Room.\n✷ **Success:** it's [[Restrained]] until the Scene ends or the Oracle spends a Move. Also choose 1 of the options below.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n✦ *Pull:* it's pulled to #Touch of you, or you to it\n✦ *Squeeze:* it marks 1 [[Escalation]]\n✦ *Sweep:* every #Foe between you takes 2 physical ᴅᴍɢ"
     },
     {
      "name": "Healing Field",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "***Once per Camp***, conjure a field of healing plants around you. Everywhere within #Room of you bursts with life, and you and all #Companions in the area regain 1 HP. Spend 3 Advantage to regain 2 HP instead."
+     "text": "Once per Camp, fill everything within #Room with healing plants. You and every #Companion there regain 1 HP, or 2 HP if you spend **3 Advantage**."
     },
     {
      "name": "Thorn Skin",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Once per Scene, spend 2 Advantage to sprout thorns all over your body, and check boxes on this card equal to your Key Stat. When you take ᴅᴍɢ, uncheck any number to roll that many 1s and reduce the ᴅᴍɢ by their total. If the attacker is within #Touch, it takes that much ᴅᴍɢ back. Uncheck the rest when the Scene ends."
+     "text": "Once per Scene, spend **2 Advantage** to grow thorns, and check boxes on this card equal to your Key Stat. When you take ᴅᴍɢ, uncheck any number to lower it by 1 each. An attacker within #Touch takes that much ᴅᴍɢ. When the Scene ends, uncheck the rest."
     },
     {
      "name": "Wild Fortress",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "**Cast a Spell**. **✷On a Success**, spend 3 Advantage to grow a natural barricade in the shape of a dome that you and one #Companion can take cover in. While inside, a creature can't be targeted by attacks and can't make attacks. Attacks on the dome automatically hit. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nThe dome has 3 HP and #Block (1 Physical/Magical) with Uses equal to your Key Stat, and lasts until it loses all its HP."
+     "text": "*Cast a Spell* to grow a dome of branches around you and 1 #Companion.\n✷ **Success:** spend **3 Advantage**. Nobody inside can attack or be attacked. The dome has 3 HP and a #Block (1 Physical/Magical) with Uses equal to your Key Stat. Attacks on it always hit, and it lasts until it's destroyed.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Conjured Steeds",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "Spend any amount of Advantage to conjure that many magical steeds (#Summoned #Mounts: horses, camels, elephants, and so on) that you and your #Companions can ride until you next **Make Camp** or a steed takes ᴅᴍɢ. They double your land speed while traveling and, in danger, let you move within #Field without a roll. Riders add 1 Setback die on **attacks** and gain +1 ᴅᴍɢ."
+     "text": "Spend any amount of Advantage to call that many magical mounts (#Summoned #Mounts), like horses, camels or elephants, for you and your #Companions. Each lasts until you next *Make Camp* or it takes ᴅᴍɢ.\n\nThey double your speed when you travel, and let you move within #Field without a roll when you're in danger. Riders add 1 Setback die to attacks, but deal +1 ᴅᴍɢ."
     },
     {
      "name": "Forager",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you Enjoy Downtime, you can spend 1 Downtime to forage: roll a d6 to see what you find. Work with the Oracle to describe it and add it to your inventory as a consumable. The group can carry up to five foraged consumables at once.\n\n1: An unusual flower (clear 1 Condition)\n\n2: A beautiful relic (add 2 Boost dice to your next Move)\n\n3: An arcane rune (1 Boost die on a Move)\n\n4: A healing vial (regain 2 HP)\n\n5: A keepsake (reroll any die)\n\n6: Choose one of the above"
+     "text": "When you *Enjoy Downtime*, spend 1 Downtime to forage. Roll a d6, and add what you find to your inventory. Anyone can use it up. The group can carry 5 at once.\n✦ **1:** an unusual flower. Clear 1 Condition\n✦ **2:** a beautiful relic. Add 2 Boost dice to your next Move\n✦ **3:** an arcane rune. Add 1 Boost die to a Move\n✦ **4:** a healing vial. Regain 2 HP\n✦ **5:** a keepsake. Reroll any die\n✦ **6:** choose any of these"
     },
     {
      "name": "Sage-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Sage, gain:\n✦ While in a natural environment, 1 Boost die on your Moves.\n✦ Once per Scene, before you roll +AGI or Cunning, double that Stat for the roll."
+     "text": "While 4 or more of your Domain cards are from Sage:\n✦ Somewhere wild, add 1 Boost die to your Moves\n✦ Once per Scene, double your Agility or Cunning for 1 roll"
     },
     {
      "name": "Wild Surge",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Torn) to channel the natural world and enhance yourself. Describe how you change, then set this card's counter to 1. While active, add the counter to every roll you make, then raise it by 1. When it would pass 6, or you **Make Camp**, the form drops and you take 1 Condition (Exhausted or Torn)."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) to fill yourself with the power of the wild. Say how you change, and set this card's counter to 1. While you're changed, add 1 Boost die to every roll, or 2 once the counter is at 4. After each roll, raise it by 1.\n\nWhen it would pass 6, or you *Make Camp*, you change back and take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Forest Sprites",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Cast a Spell**. **✷On a Success**, spend any amount of Advantage to create that many small forest sprites at points you choose within #Field. They give these benefits:\n✦ #Companions add 1 Boost die on attacks against a #Foe within #Touch of a sprite.\n✦ A #Companion who marks a Use of armor within #Touch of a sprite can mark an extra Use.\n**✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nA sprite vanishes after granting a benefit or being hurt."
+     "text": "*Cast a Spell* to call small forest sprites.\n✷ **Success:** spend any amount of Advantage to place that many within #Field. Each fades once it helps or gets hurt.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Attack:* a #Companion adds 1 Boost die against a #Foe within #Touch of a sprite\n✦ *Defend:* a #Companion within #Touch of a sprite who marks a Use of armor can mark 1 more"
     },
     {
      "name": "Rejuvenation Barrier",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "Once per Scene, **Cast a Spell**. **✷On a Success**, create a barrier of protective energy around you out to #Step. You and all #Companions inside regain 1 HP. While it is up, you and #Companions inside gain #Block (1 Physical) against attacks from outside, with Uses equal to your Key Stat, shared. It follows you when you move. **✷On a Success with Threat**, half as much (min 1)."
+     "text": "Once per Scene, *Cast a Spell* to raise a barrier around you, out to #Step, that moves with you.\n✷ **Success:** you and every #Companion inside regain 1 HP. You share a #Block (1 Physical) against attacks from outside, with Uses equal to your Key Stat.\n✷ **Success with Threat:** the same, but nobody regains HP."
     },
     {
      "name": "Fane of the Wilds",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Make Camp, set this card's counter to the number of Sage cards in your loadout and vault (max 3). After you roll **Cast a Spell**, lower it by any amount to add 1 Boost die per point. When you roll a Success on **Cast a Spell** for a Sage spell, raise it by 1 (max 3)."
+     "text": "When you *Make Camp*, set this card's counter to the number of Sage cards in your loadout and vault (max 3). After you *Cast a Spell*, lower it by any amount to add 1 Boost die for each. When you roll a Success with a Sage Spell, raise it by 1."
     },
     {
      "name": "Plant Dominion",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "Once per Camp, **Cast a Spell**. **✷On a Success**, you reshape the natural world, changing plant life anywhere within #Field of you. For example, grow trees instantly, clear a path through dense vines, or create a wall of roots. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "Once per Camp, *Cast a Spell* to reshape the plants anywhere within #Field.\n✷ **Success:** they do as you say. Grow a grove, open a path through thick vines, or raise a wall of roots.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Force of Nature",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) to transform into a hulking nature spirit, gaining:\n✦ When you hit with an **attack** or **Cast a Spell**, add 1 to your ᴅᴍɢ.\n✦ When you defeat a creature within #Room, you absorb it and clear 1 Condition.\n✦ You can't be **[[Restrained]]**.\n\nAfter each Move you roll, spend 2 Advantage, or you revert to normal at the end of that Move."
+     "text": "Take **1 Condition** (Exhausted or Torn) to turn into a hulking nature spirit:\n✦ Your attacks and Spells deal +1 ᴅᴍɢ\n✦ When you defeat a creature within #Room, you absorb it and clear 1 Condition\n✦ You can't be [[Restrained]]\n\nAfter each Move you roll, spend **2 Advantage** or you change back."
     },
     {
      "name": "Tempest",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Choose one tempest and **Unleash a Spell** against all targets within #Field. **✷On a Success**, they suffer its effects until the Oracle spends 2 Threat to end it:\n✦ Blizzard: 2 magical ᴅᴍɢ, and they gain [[Suffering]] (freezing) and ar**e [[Vulnerable]]**.\n✦ Hurricane: 3 magical ᴅᴍɢ. Choose a wind direction; they can't move against it.\n✦ Sandstorm: 2 magical ᴅᴍɢ. You roll Face the Odds with 1 Boost die against attacks from beyond #Touch.\n**✷On a Success with Threat**, choose 1: no [[Suffering]] (freezing), or not Vu**lnerable.**"
+     "text": "Choose a storm, and *Unleash a Spell* at every #Foe within #Field.\n✷ **Success:** the storm lasts until the Oracle spends 2 Threat.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n✦ *Blizzard:* each takes 2 magical ᴅᴍɢ and [[Suffering]] (freezing), and is [[Vulnerable]]\n✦ *Hurricane:* each takes 3 magical ᴅᴍɢ. Choose which way the wind blows: they can't move against it\n✦ *Sandstorm:* each takes 2 magical ᴅᴍɢ. Add 1 Boost die to *Face the Odds* against attacks from beyond #Touch"
     }
    ],
    "color": "#218A26"
@@ -52830,147 +52830,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Cast a Spell** against a #Being within #Step. **✷On a Success**, it believes the next thing you tell it. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nOnce per Camp, take 1 Condition (Exhausted or Torn) to affect every #Being within #Step you succeeded against.\n\nYou add 1 Setback die to the Move against #Beings you are fighting against or with."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Cast a Spell* on a #Being within #Step. Add 1 Setback die if you're in a fight.\n✷ **Success:** it believes the next thing you tell it.\n✷ **Success with Threat:** the same, but take the other Condition too.\n\nOnce per Camp, take both Conditions to affect every #Being within #Step."
     },
     {
      "name": "Scroll of the Breaker",
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Attrition: Unleash a Spell. ✷On a Success, every #Foe in a #Step area you choose is either [[Restrained]] or [[Vulnerable]] (your choice) until the Scene ends or the Oracle spends a Move to end it. ✷On a Success with Threat, it works, but it ends after your next Move.\n\nPain: Unleash a Spell against a #Foe within #Field. ✷On a Success, deal 2 magical ᴅᴍɢ. Take 1 Condition (Exhausted or Torn) to give it Lingering Pain: it takes 2 extra ᴅᴍɢ from every hit until the Oracle spends 2 Threat to clear it. ✷On a Success with Threat, half ᴅᴍɢ.\n\nDiseased Hand: Spend 2 Advantage and touch a #Foe. It is Diseased and [[Vulnerable]] until the Scene ends or the Oracle spends 2 Threat."
+     "text": "**Attrition:** *Unleash a Spell* at every #Foe in an area the size of #Step.\n✷ **Success:** they're all [[Restrained]] or all [[Vulnerable]] until the Scene ends or the Oracle spends a Move. You choose which.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Pain:** *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ. Take **1 Condition** (Exhausted or Torn) to also give it **Lingering Pain**.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Diseased Hand:** spend **2 Advantage** and touch a #Foe. It's [[Vulnerable]] until the Scene ends or the Oracle spends 2 Threat.\n\n**Lingering Pain:** every hit deals it +2 ᴅᴍɢ until the Oracle spends 2 Threat."
     },
     {
      "name": "Scroll of the Duplicates",
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Clone: You can create an almost perfect illusory clone of yourself within #Step. It lasts until the Scene ends. It moves when you move and uses your stats. If it takes ᴅᴍɢ, you must take 1 Condition (Exhausted or Angry) or it vanishes. Only one clone can exist at a time. All your actions can use the clone as their source.\n\nTransposition: Swap places with your clone.\n\nMirror Reflections: Spend 2 Advantage to create illusory copies around you that mirror everything you do, until the Scene ends or a #Foe's attack doesn't land. You add 2 Boost dice on Battle Moves while they last."
+     "text": "**Clone:** make a near-perfect illusion of yourself within #Step until the Scene ends. You can have 1 at a time. It moves when you move, uses your Stats, and you can act from where it stands. When it takes ᴅᴍɢ, take **1 Condition** (Exhausted or Angry) or it vanishes.\n\n**Transposition:** swap places with your clone.\n\n**Mirror Reflections:** spend **2 Advantage** to surround yourself with copies that mirror you. Add 2 Boost dice to Battle Moves until the Scene ends or a #Foe's attack misses you."
     },
     {
      "name": "Magic Burn",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** against a #Foe within #Step. **✷On a Success**, it takes 2 magical ᴅᴍɢ and is [[Drained]] until the Scene ends or the Oracle spends a Move to end it. **✷On a Failure**, it takes half ᴅᴍɢ and no condition. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, not [[Drained]], or it ends after your next Move.\n\nA [[Drained]] #Foe's features cost the Oracle 1 extra Threat to use.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (burning)."
+     "text": "*Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 2 magical ᴅᴍɢ and [[Suffering]] (burning), and it's **Drained** until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it isn't Drained.\n✷ **Failure:** it still takes 1 magical ᴅᴍɢ.\n\n**Drained:** its features cost the Oracle 1 more Threat."
     },
     {
      "name": "Scroll of Shadows",
      "lv": 2,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Obfuscate: Cast a Spell. ✷On a Success, a target area within #Field becomes heavily obscured until the Scene ends or you cast this again. Take 1 Condition (Exhausted or Angry) to Restrain every #Foe in the area until the Scene ends or the Oracle spends a Move to end it. ✷On a Success with Threat, it works, but it ends after your next Move.\n\nDarkfire: Unleash a Spell against a #Foe within #Field. ✷On a Success, it takes 2 magical ᴅᴍɢ and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move to end it. Spend 2 Advantage to spread half the ᴅᴍɢ to every #Foe within #Step of it. ✷On a Success with Threat, choose 1: half ᴅᴍɢ, not [[Vulnerable]], it ends after your next Move, or one #Foe only.\n\nThreatening Aura: Spend 2 Advantage to wrap yourself in a dark aura until you take a **Critical**. Weapon attacks against you deal 1 less ᴅᴍɢ."
+     "text": "**Obfuscate:** *Cast a Spell* on an area within #Field.\n✷ **Success:** it's hard to see in or through, until the Scene ends or you cast this again. Take **1 Condition** (Exhausted or Angry) to also leave every #Foe inside [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Darkfire:** *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ, and it's [[Vulnerable]] until the Scene ends or the Oracle spends a Move. Spend **2 Advantage** to deal half to every #Foe within #Step of it.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or it isn't [[Vulnerable]].\n\n**Threatening Aura:** spend **2 Advantage** to wrap yourself in darkness until a Critical hits you. Weapon attacks deal you 1 less ᴅᴍɢ."
     },
     {
      "name": "Disappear",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Cast a Spell**. **✷On a Success**, you can take 1 Condition (Exhausted or Torn) to become **[[Cloaked]]** until the Scene ends. The Cloak ends early if you roll a Failure or take 6 or more ᴅᴍɢ from one hit. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nWhile **[[Cloaked]]**, you are **[[Hidden]]**, even in plain sight."
+     "text": "*Cast a Spell* to vanish.\n✷ **Success:** take **1 Condition** (Exhausted or Torn). You're [[Hidden]] until the Scene ends, even in plain sight. It ends early if you roll a Failure or take 6 or more ᴅᴍɢ from 1 hit.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Scroll of the Mindworm",
      "lv": 4,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Inspire Hatred and Terror: Unleash a Spell against a #Being within #Field. ✷On a Success, it moves to #Touch or #Step of you, or to #Field of you (your choice).\n\nInspire Ecstasy: Cast a Spell. ✷On a Success, a #Companion within #Step clears 1 Condition and adds 1 Boost die to their next Move.\n\nControl Illusion: Cast a Spell. ✷On a Success, you can spend 2 Advantage to create an illusion no larger than a cabin or to disguise yourself, or take 1 Condition (Exhausted or Torn) to alter or destroy an existing illusion you know about. To see through it from within #Step, someone must roll a Success with no Threat on Cunning."
+     "text": "**Inspire Hatred and Terror:** *Unleash a Spell* at a #Being within #Field.\n✷ **Success:** it rushes to #Touch of you, or flees out to #Field. You choose.\n✷ **Success with Threat:** the same, but the Oracle chooses.\n\n**Inspire Ecstasy:** *Cast a Spell* on a #Companion within #Step.\n✷ **Success:** they clear 1 Condition and add 1 Boost die to their next Move.\n✷ **Success with Threat:** the same, but only 1 of the two.\n\n**Control Illusion:** *Cast a Spell*.\n✷ **Success:** spend **2 Advantage** to disguise yourself or make an illusion up to the size of a cabin. Or take **1 Condition** (Exhausted or Torn) to change or destroy an illusion you know about.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\nTo see through it, someone within #Step must roll Cunning and get a Success with no Threat."
     },
     {
      "name": "Scroll of Charm and Pain",
      "lv": 6,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Painful Strike: When you hit with a weapon attack, you can take 1 Condition (Exhausted or Torn) to add 1 magical ᴅᴍɢ per condition on the target.\n\nCharm: Cast a Spell against a #Being within #Step. ✷On a Success, it is Charmed until the Scene ends, it is attacked, or the Oracle spends 2 Threat. A Charmed #Being sees you as a friend, and you add 1 Boost die to Moves to persuade or lie to it. In a fight, you add 1 Setback die to the Move. ✷On a Success with Threat, choose 1: not Charmed, or it ends after your next Move."
+     "text": "**Painful Strike:** when you hit with a weapon, take **1 Condition** (Exhausted or Torn) to deal +1 magical ᴅᴍɢ for each Escalation the target has marked (max 3).\n\n**Charm:** *Cast a Spell* on a #Being within #Step. Add 1 Setback die if you're in a fight.\n✷ **Success:** it sees you as a friend, until the Scene ends, someone attacks it, or the Oracle spends 2 Threat. Add 1 Boost die to Moves to persuade or lie to it.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Simulacrum",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "When you have a few minutes of peace, spend 3 Advantage and **Cast a Spell**. **✷On a Success**, you create an illusory copy of a creature you can see, if it is willing or you succeeded against it. The simulacrum obeys your commands and can produce sounds. You can use its senses as if they were yours. It lasts until you **Make Camp** or an attack hits it. To realize it's an illusion from within #Step, someone must roll a Success with no Threat on Cunning.\n\nAs long as a #Foe hasn't spotted the illusion, your simulacrum can attack it: **Unleash a Spell** against the #Foe. **✷On a Success**, it takes 1 Condition (Torn or Exhausted)."
+     "text": "With a few quiet minutes, spend **3 Advantage** and *Cast a Spell* to copy a creature you can see. If it isn't willing, this is a Move against it.\n✷ **Success:** the copy obeys you and can make sounds, and you can use its senses.\n✷ **Success with Threat:** the same, but it can't make sounds.\n\nIt lasts until you *Make Camp* or an attack hits it. To see that it's fake, someone within #Step must roll Cunning and get a Success with no Threat.\n\nYour copy can attack a #Foe that hasn't seen through it. *Unleash a Spell* to have it strike.\n✷ **Success:** the #Foe marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but it sees that the copy is fake."
     },
     {
      "name": "Magic Extraction",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "3",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against every #Foe within #Step. **✷On a Success**, each takes 3 magical ᴅᴍɢ and is [[Drained]] until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, not [[Drained]], or it ends after your next Move.\n\nA [[Drained]] #Foe's features cost the Oracle 1 extra Threat to use.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (withering)."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 3 magical ᴅᴍɢ and [[Suffering]] (withering), and is **Drained** until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or not Drained.\n\n**Drained:** its features cost the Oracle 1 more Threat."
     },
     {
      "name": "Scroll of Falsehood",
      "lv": 8,
      "type": "❖ Grimoire · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Ephemerality: Cast a Spell. ✷On a Success with no Threat, take 1 Condition (Exhausted or Torn) to make an illusion temporarily real.\n\nTell No Truths: Cast a Spell against a #Being within #Touch. ✷On a Success, it is cursed until the Scene ends or the Oracle spends 2 Threat: it is forced to lie. Take 1 Condition (Afraid or Torn) to make the curse permanent.\n\nMosquito Bites: Spend 2 Advantage to infect a #Foe within #Step with an itching disease. It is [[Vulnerable]] until the Scene ends or the Oracle spends 2 Threat."
+     "text": "**Ephemerality:** *Cast a Spell* on an illusion.\n✷ **Success:** take **1 Condition** (Exhausted or Torn) to make it real for a while.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Tell No Truths:** *Cast a Spell* on a #Being within #Touch.\n✷ **Success:** it can only lie, until the Scene ends or the Oracle spends 2 Threat. Take **1 Condition** (Afraid or Torn) to make it last forever.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Mosquito Bites:** spend **2 Advantage** to give a #Foe within #Step an itching disease. It's [[Vulnerable]] until the Scene ends or the Oracle spends 2 Threat."
     },
     {
      "name": "Scroll of Dark Fire",
      "lv": 10,
      "type": "❖ Grimoire · ᴍᴀɢ 3",
      "recall": "3",
-     "text": "Darkfire Conflagration: Unleash a Spell against every #Foe within #Step. ✷On a Success, spend 3 Advantage to deal 2 magical ᴅᴍɢ to each and inflict [[Suffering]] (burning). On a Success with no Threat, they are also [[Vulnerable]] until the Scene ends or the Oracle spends a Move to end it.\n\nSecret Poison: Spend 3 Advantage to inflict [[Suffering]] (acid) on a #Foe within #Step.\n\nShush: Unleash a Spell against a #Being within #Step. ✷On a Success, a #Player's next Move adds 1 Setback die, and a #Foe's next magical feature costs the Oracle 1 extra Threat. ✷On a Success with no Threat, it is Silenced until the Scene ends or the Oracle spends a Move to end it: it can't cast spells or speak."
+     "text": "**Darkfire Conflagration:** spend **3 Advantage** and *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and [[Suffering]] (burning), and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but they aren't [[Vulnerable]].\n\n**Secret Poison:** spend **3 Advantage** to give a #Foe within #Step [[Suffering]] (acid).\n\n**Shush:** *Unleash a Spell* at a #Being within #Step.\n✷ **Success:** it can't speak or cast Spells until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** its next magical feature costs the Oracle 1 more Threat. If it's a #Player, they add 1 Setback die to their next Move."
     },
     {
      "name": "Scroll of Illusory Flight",
      "lv": 10,
      "type": "❖ Grimoire · ᴍᴀɢ 3",
      "recall": "0",
-     "text": "Illusory Flight: Spend 3 Advantage to wrap yourself in a flying illusion so convincing it fools the laws of physics. Until the Scene ends, you can fly. Every time you take ᴅᴍɢ, you must take 1 Condition (Exhausted or Torn) or lose your confidence and crash down.\n\nDelusion: Spend 2 Advantage and **Cast a Spell** against a #Being or group within #Step. **✷On a Success**, they believe something you implant in their mind until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "**Illusory Flight:** spend **3 Advantage** on an illusion so good that even the laws of nature believe it. You can fly until the Scene ends. Each time you take ᴅᴍɢ, take **1 Condition** (Exhausted or Torn) or crash down.\n\n**Delusion:** spend **2 Advantage** and *Cast a Spell* on a #Being or group within #Step.\n✷ **Success:** they believe something you plant in their minds until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Scourge-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Scourge, gain:\n✦ When you **Make Camp**, you can create a permanent illusory clone of yourself that your spells and attacks can originate from. It uses your stats and is destroyed if an attack hits it, unless you take 1 Condition (Exhausted or Angry). You can swap places with it.\n✦ When you Aid Another, add 1 more Boost die and +1 ᴅᴍɢ for every clone and simulacrum you have in the Scene (max 2)."
+     "text": "While 4 or more of your Domain cards are from Scourge:\n✦ When you *Make Camp*, you can make a lasting clone of yourself. It uses your Stats, your attacks and Spells can come from it, and you can swap places with it. If an attack hits it, take **1 Condition** (Exhausted or Angry) or it's destroyed\n✦ When you *Aid Another*, add 1 Boost die and deal +1 ᴅᴍɢ for each clone or simulacrum you have in the Scene (max 2)"
     },
     {
      "name": "Scroll of Memory",
      "lv": 12,
      "type": "❖ Grimoire · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Memory Seizure: When you spend a few minutes chatting with a #Being, Cast a Spell. ✷On a Success with no Threat, the Oracle makes a soft Move and you tear a memory pertaining to your conversation from its mind forever. A #Player can resist by rolling a Success with no Threat on a Face the Odds+PRE roll.\n\nTorture: Unleash a Spell. ✷On a Success, every #Foe within #Step you succeeded against takes 1 Condition (Afraid) and suffers Lingering Pain: it takes 2 extra ᴅᴍɢ from every hit until the Oracle spends 2 Threat to clear it."
+     "text": "**Memory Seizure:** talk with a #Being for a few minutes, then *Cast a Spell*.\n✷ **Success:** you tear a memory you talked about from its mind forever, and the Oracle makes a soft Move.\n✷ **Success with Threat:** the same, but the memory returns in a day.\n\nA #Player can *Face the Odds* with +PRE, and stops it on a Success with no Threat.\n\n**Torture:** *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each marks 1 [[Escalation]] and has **Lingering Pain**.\n✷ **Success with Threat:** the same, but only 1 of the two.\n\n**Lingering Pain:** every hit deals it +2 ᴅᴍɢ until the Oracle spends 2 Threat."
     },
     {
      "name": "Illusory Conviction",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "While this card is in your loadout, whenever you would take 1 Condition outside of your own actions, you can mark 1 Use of armor to take 1 fewer Condition.\n\nIn addition, you can take 5 Conditions before you Reach Your Limit.\n\n***Once per Scene***, when you roll a Failure, add 1 Boost die to your next Move."
+     "text": "✦ When something other than your own choice gives you a Condition, you can mark a Use of armor to not take it\n✦ When you *Make Camp*, clear 1 more Condition\n✦ Once per Scene, when you roll a Failure, add 1 Boost die to your next Move"
     },
     {
      "name": "My Perfect Simulacrum",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, spend 3 Advantage to create an illusory clone of yourself within #Step so perfect the universe can't tell it from you. It lasts until you **Make Camp**. It acts on its own, and you share your stats (including HP) and Domain cards. For all intents and purposes, you are both yourself and your clone.\n\nAs long as your clone exists, if you would **Face Death**, the effect that took your last HP is cancelled: it hit the clone instead, and the spell ends.\n\nWhen the spell ends, one of you disappears. You choose which one was the real one."
+     "text": "Once per Camp, spend **3 Advantage** to make a clone of yourself within #Step, so perfect that the universe can't tell you apart. It acts on its own. You share HP, Stats and Domain cards, and you're both really you.\n\nIf you would *Face Death*, undo what took your last HP: it hit the clone instead, and the clone is gone. Otherwise it lasts until you *Make Camp*. When it ends, choose which one was real."
     },
     {
      "name": "Scroll of Dark Rays",
      "lv": 16,
      "type": "❖ Grimoire · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Darkfire Ray: Unleash a Spell. ✷On a Success, spend 2 Advantage to blast every #Foe in a line extending to #Step. ✷On a Success, each takes 6 magical ᴅᴍɢ and its next attack deals 1 less ᴅᴍɢ. ✷On a Success with Threat, each takes half ᴅᴍɢ.\n\nMaster Puppeteer: Take 1 Condition (Exhausted or Torn) and Unleash a Spell against every #Foe within #Step. ✷On a Success, they treat their fellow #Foes as hostile and #Companions as friendly. ✷On a Success with Threat, they treat everyone as hostile. The spell lasts until the Scene ends or they take ᴅᴍɢ.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (burning)."
+     "text": "**Darkfire Ray:** spend **2 Advantage** and *Unleash a Spell* at every #Foe in a line out to #Step.\n✷ **Success:** each takes 6 magical ᴅᴍɢ and [[Suffering]] (burning), and its next attack deals 1 less ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Master Puppeteer:** take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** until the Scene ends or they take ᴅᴍɢ, they think other #Foes are enemies and your #Companions are friends.\n✷ **Success with Threat:** they think everyone is an enemy."
     },
     {
      "name": "Scroll of the Untold",
      "lv": 16,
      "type": "❖ Grimoire · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Mind Fortress: Spend 2 Advantage to gain Resilience to mind-altering spells until the Scene ends.\n\nDespair: Unleash a Spell against a #Being within #Horizon. ✷On a Success, the next time the Oracle would make a Move with it, the Oracle makes a soft Move and instead describes how it is paralyzed by the depth of its despair.\n\nCompulsion: Take 1 Condition (Exhausted or Torn) and Cast a Spell against a #Being within #Step. ✷On a Success with no Threat, you implant a compulsion in its mind, which it doesn't remember. Give it a trigger and an action. When it next meets the trigger, it must try to perform the action. It can't be made to harm itself."
+     "text": "**Mind Fortress:** spend **2 Advantage** to be Resilient to magic that affects the mind until the Scene ends.\n\n**Despair:** *Unleash a Spell* at a #Being within #Horizon.\n✷ **Success:** the next time the Oracle would make a Move with it, it's frozen by despair and does nothing.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n**Compulsion:** take **1 Condition** (Exhausted or Torn) and *Cast a Spell* on a #Being within #Step.\n✷ **Success:** plant a trigger and an action in its mind. It won't remember.\n✷ **Success with Threat:** the same, but it remembers.\n\nWhen the trigger comes, it must try to do the action. You can't make it hurt itself."
     },
     {
      "name": "Mind Wipe",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Spend 4 Advantage and **Cast a Spell** against a #Being within #Step. **✷On a Success**, its memories since the last time it woke up are wiped, as if it had just woken up. **✷On a Success with Threat**, they are wiped except for the last minute."
+     "text": "Spend **4 Advantage** and *Cast a Spell* on a #Being within #Step.\n✷ **Success:** it forgets everything since it last woke up, as if it had just opened its eyes.\n✷ **Success with Threat:** the same, but it remembers the last minute."
     },
     {
      "name": "Scroll of the Darkness",
      "lv": 18,
      "type": "❖ Grimoire · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Greater Vulnerability: Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against a #Foe within #Field. **✷On a Success**, it is **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it, and its armor can't #Block physical or magical ᴅᴍɢ (your choice). **✷On a Success with Threat**, choose 1: not **[[Vulnerable]]**, or it ends after your next Move.\n\nCondemn to Oblivion: Once per Camp, take 1 Condition (Exhausted or Torn) to Condemn a #Foe within #Step until the Scene ends or you spend 2 Advantage. Each time the Oracle makes a soft Move with a Condemned #Foe, it takes 1 Condition (Afraid), and its Tricks cost the Oracle 1 more Threat."
+     "text": "**Greater Vulnerability:** take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** choose physical or magical. It's [[Vulnerable]] and its armor can't #Block that kind of ᴅᴍɢ until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Condemn to Oblivion:** once per Camp, take **1 Condition** (Exhausted or Torn) to condemn a #Foe within #Step until the Scene ends. Each time the Oracle makes a soft Move with it, it marks 1 [[Escalation]], and its Tricks cost the Oracle 1 more Threat. Spend **2 Advantage** to end it early."
     }
    ],
    "color": "#3F241E"
@@ -52984,105 +52984,105 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Spend 2 Advantage to pull a mundane tool or simple weapon out of your shadow. It is real until the Scene ends or you let it go, can't be taken from you, and returns to your shadow if thrown or dropped. Once per Scene, a weapon made this way adds +1 ᴅᴍɢ to one attack."
+     "text": "Spend **2 Advantage** to pull an ordinary tool or simple weapon out of your shadow. It's real until the Scene ends or you let it go. Nobody can take it, and it returns to your shadow if it's thrown or dropped. Once per Scene, such a weapon deals +1 ᴅᴍɢ with 1 attack."
     },
     {
      "name": "Bound Shadow",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Unleash a Spell against a #Being within #Room that casts a shadow. ✷On a Success, you nail its shadow in place: it is [[Restrained]] until it takes ᴅᴍɢ or the light around it changes. ✷On a Success with Threat, only until the Oracle's next Move with it."
+     "text": "*Unleash a Spell* at a #Being within #Room that casts a shadow.\n✷ **Success:** you nail its shadow in place. It's [[Restrained]] until it takes ᴅᴍɢ or the light around it changes.\n✷ **Success with Threat:** the same, but only until the Oracle's next Move with it."
     },
     {
      "name": "Loose Shadow",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Your shadow can leave you. Spend 2 Advantage to send it anywhere within #Room. You see and hear through it, and it can carry or push small things. It returns when you take ᴅᴍɢ or call it back."
+     "text": "Spend **2 Advantage** to send your shadow anywhere within #Room. You see and hear through it, and it can carry or push small things. It returns when you call it or take ᴅᴍɢ."
     },
     {
      "name": "Shadowstep",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Cast a Spell. ✷On a Success, step into any shadow within #Field and out of any other shadow within #Field, bringing one willing creature you touch. ✷On a Success with Threat, it works, but take 1 Condition (Afraid or Torn)."
+     "text": "*Cast a Spell* to step into any shadow within #Field.\n✷ **Success:** you step out of another shadow within #Field. You can bring 1 willing creature you touch.\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn)."
     },
     {
      "name": "Umbral Blade",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, spend 3 Advantage to draw a weapon of solid shadow, shaped like any weapon you know how to use. Until the Scene ends, its hits deal +1 ᴅᴍɢ and ignore armor #Block."
+     "text": "Once per Scene, spend **3 Advantage** to draw a weapon of solid shadow, shaped like any weapon you know how to use. Until the Scene ends, its hits deal +1 ᴅᴍɢ and ignore #Block."
     },
     {
      "name": "Swallowing Dark",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Cast a Spell at a point within #Field. ✷On a Success, darkness fills everything within #Step of it until the Scene ends. Only you can see through it, and #Foes inside it are [[Vulnerable]]. ✷On a Success with Threat, it lasts until your next Move."
+     "text": "*Cast a Spell* on a point within #Field.\n✷ **Success:** darkness fills everything within #Step of it until the Scene ends. Only you can see through it, and #Foes inside are [[Vulnerable]].\n✷ **Success with Threat:** the same, but only until your next Move."
     },
     {
      "name": "Shadow Double",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "0",
-     "text": "Cast a Spell. ✷On a Success, spend 2 Advantage and take 1 Condition (Exhausted or Angry) to raise a shadow copy of yourself until the Scene ends. It can't speak, attack, or carry things, but it goes where you command and fools anyone who doesn't look closely. While it's near you, you add 1 Boost die to hide and to Face the Odds by misdirection. ✷On a Success with Threat, it fades after your next Move."
+     "text": "Take **1 Condition** (Exhausted or Angry) and *Cast a Spell* to raise a shadow copy of yourself.\n✷ **Success:** spend **2 Advantage**. Until the Scene ends, it goes where you tell it, and fools anyone who doesn't look closely. It can't speak, attack or carry things. While it's near you, add 1 Boost die to hide, and to *Face the Odds* by misdirection.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Glyphs of the Veil",
      "lv": 6,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) to draw one glyph:\n✦ Sight: until the Scene ends, you see magic, hidden things, and invisible creatures within #Room.\n✦ Hush: until the Scene ends, no sound leaves #Step of you.\n✦ Slip: move to any point within #Room; nothing can stop or catch you on the way."
+     "text": "Take **1 Condition** (Exhausted or Torn) to draw 1 of these:\n✦ *Sight:* until the Scene ends, you see all magic, hidden things and invisible creatures within #Room\n✦ *Hush:* until the Scene ends, no sound gets out beyond #Step of you\n✦ *Slip:* move anywhere within #Room, and nothing can stop or catch you"
     },
     {
      "name": "Shadow Ward",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Cast a Spell. ✷On a Success, spend 3 Advantage to give a #Player a shard of your shadow. When they would take ᴅᴍɢ, they can shatter it to take none. It fades when you Make Camp or cast this again. ✷On a Success with Threat, it only halves the ᴅᴍɢ."
+     "text": "Spend **3 Advantage** and *Cast a Spell* to give a #Player a shard of your shadow. It fades when you *Make Camp* or cast this again.\n✷ **Success:** when they would take ᴅᴍɢ, they can break it to take none.\n✷ **Success with Threat:** the same, but it only halves the ᴅᴍɢ."
     },
     {
      "name": "Puppet Strings",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "***Once per Scene***, cast a Spell against a #Foe within #Room. ✷On a Success, you seize its shadow and its body follows. You choose the Oracle's next Move with it: move it, make it drop what it holds, or make it strike another #Foe. ✷On a Success with Threat, you only choose where it moves."
+     "text": "Once per Scene, *Cast a Spell* on a #Foe within #Room.\n✷ **Success:** you grab its shadow, and its body follows. Choose the Oracle's next Move with it: move it, make it drop what it holds, or make it attack another #Foe.\n✷ **Success with Threat:** the same, but you can only move it."
     },
     {
      "name": "Shadow-Touched",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Shadow, gain:\n✦ You see perfectly in darkness, and darkness never hides anything from you.\n✦ Once per Scene, check this box to cast Shadowstep without rolling, as if you rolled a Success."
+     "text": "While 4 or more of your Domain cards are from Shadow:\n✦ You see perfectly in darkness, and nothing can hide from you in it\n✦ Once per Scene, check this box to use Shadowstep without a roll, as if you rolled a Success"
     },
     {
      "name": "Night Swallows",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Unleash a Spell against a #Foe within #Room that stands in shadow. ✷On a Success, it sinks into its shadow and is gone until the next Scene or until you release it. A #Boss comes back after the Oracle's next Move with it, taking 5 magical ᴅᴍɢ. ✷On a Success with Threat, it takes 3 magical ᴅᴍɢ instead and stays."
+     "text": "*Unleash a Spell* at a #Foe within #Room that stands in shadow.\n✷ **Success:** it sinks into its shadow, and is gone until the next Scene or until you let it out. A #Boss returns after the Oracle's next Move with it, and takes 5 magical ᴅᴍɢ.\n✷ **Success with Threat:** it stays, and takes 3 magical ᴅᴍɢ."
     },
     {
      "name": "Valley of the Shadow",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Scene, spend 3 Advantage and take 1 Condition (Afraid or Torn) to walk the world beneath the shadows. Move to any place within #Horizon that you can picture, and add 1 Boost die to your next Move."
+     "text": "Once per Scene, spend **3 Advantage** and take **1 Condition** (Afraid or Torn) to walk the world beneath the shadows. Move to any place within #Horizon that you can picture, and add 1 Boost die to your next Move."
     },
     {
      "name": "Total Eclipse",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Once per Session, Cast a Spell. ✷On a Success, every light within #Horizon dies until the Scene ends. #Foes are [[Vulnerable]] while they can't see; #Players and #Companions see through it. ✷On a Success with Threat, it lasts until your next Move."
+     "text": "Once per Session, *Cast a Spell* to put out every light within #Horizon.\n✷ **Success:** until the Scene ends, only you and your #Companions can see. #Foes are [[Vulnerable]] while they can't.\n✷ **Success with Threat:** the same, but only until your next Move."
     },
     {
      "name": "Shadow Sovereign",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Session, become your shadow until the Scene ends. You are Resilient to physical ᴅᴍɢ, you pass through any shadow freely, and every Shadow card you use counts as rolling a Success. When it ends, take 1 Condition (Exhausted or Torn)."
+     "text": "Once per Session, become your shadow until the Scene ends:\n✦ You're Resilient to physical ᴅᴍɢ\n✦ You can pass through any shadow\n✦ Every Shadow card you use counts as a Success\n\nWhen it ends, take **1 Condition** (Exhausted or Torn)."
     }
    ],
    "color": "#682575"
@@ -53096,147 +53096,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you make an **attack** against a single target, you may take 1 Condition (Exhausted or Angry) to deal +1 ᴅᴍɢ on a hit. If you roll a Triumph, clear that Condition.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (bleeding)."
+     "text": "When you attack 1 target, take **1 Condition** (Exhausted or Angry) first to deal +1 ᴅᴍɢ and [[Suffering]] (bleeding) if you hit. On a Triumph, clear that Condition."
     },
     {
      "name": "Marksman's Eye",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "You add 1 Boost die to *Unearth Secrets* by observing, measuring, or detecting things in your environment. The Oracle always tells you the exact range between you and any target you can see."
+     "text": "Add 1 Boost die to *Unearth Secrets* when you watch, measure or spot things. The Oracle always tells you the exact range to anything you can see."
     },
     {
      "name": "Steady Aim",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you haven't moved since your last action, add 2 Boost dice on your next **attack**. If you use this bonus, you can't move until the end of your next action."
+     "text": "If you haven't moved since your last Action, add 2 Boost dice to your next attack. Then you can't move until the end of your next Action."
     },
     {
      "name": "Calm Before",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "When you roll a Triumph on an **attack**, clear 1 Condition.\n\n***Once per Camp***, during a moment of calm, clear 1 Condition."
+     "text": "✦ When you roll a Triumph on an attack, clear 1 Condition\n✦ Once per Camp, in a moment of calm, clear 1 Condition"
     },
     {
      "name": "Piercing Round",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, make a second attack with 1 Setback die against the next #Foe directly behind it within #Horizon. On a Success against the second target, deal half your ᴅᴍɢ to it. This attack ignores Resilience to physical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal your weapon's ᴅᴍɢ. Then attack the next #Foe right behind it within #Horizon, with 1 Setback die. If you hit, it takes half ᴅᴍɢ. Being Resilient to physical ᴅᴍɢ doesn't help against either shot.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or no second attack."
     },
     {
      "name": "Overwatch",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "As part of any action, declare you are entering Overwatch. The first time any #Foe within #Field moves or acts, make an attack against it before its action resolves, with 2 Boost dice on the Move. Overwatch ends after that attack.\n\nYou can enter Overwatch a number of times per Camp equal to your Cunning (minimum 1)."
+     "text": "When you act, you can also go on Overwatch. The first time a #Foe within #Field moves or acts, attack it before it does, with 2 Boost dice. Then Overwatch ends.\n\nYou can do this a number of times per Camp equal to your Cunning (min 1)."
     },
     {
      "name": "Shooter's Instinct",
      "lv": 4,
      "type": "Ability",
      "recall": "0",
-     "text": "When you observe a creature or group before engaging, you may Unearth Secrets about them. Ask the Oracle one of: Are they hostile or peaceful? Is someone here hiding something? What is the general mood of this group?\n\n***Once per Camp***, when you observe a social situation from a distance before entering it, add 1 Boost die to your first **Pull Strings** or Unearth Secrets when you engage."
+     "text": "When you watch a creature or group before you approach, *Unearth Secrets* to ask the Oracle 1 of these:\n✦ Are they hostile or peaceful?\n✦ Is someone here hiding something?\n✦ What's the mood of this group?\n\nOnce per Camp, when you watch people from afar before you join them, add 1 Boost die to your first *Pull Strings* or *Unearth Secrets* with them."
     },
     {
      "name": "One Shot",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, make an attack against a single target within #Horizon. Before rolling, mark any number of Conditions. On a Success, add +3 ᴅᴍɢ per Condition marked. This attack can't miss due to cover or concealment. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry).\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (bleeding) for each Condition marked."
+     "text": "Once per Camp, attack 1 target within #Horizon. First, take any number of Conditions. Cover and hiding don't help it.\n✷ **Success:** deal +3 ᴅᴍɢ and [[Suffering]] (bleeding) for each Condition you took.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Tracer Round",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, until the end of the Scene, attacks against it add 1 Boost die, hits against it deal +1 ᴅᴍɢ, and it can't benefit from hiding or concealment. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** until the Scene ends, it can't hide. Attacks against it add 1 Boost die and deal +1 ᴅᴍɢ.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Called Shot",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Before an **attack** with a #Ranged weapon against a #Foe, take 1 Condition (Exhausted or Angry) and call your shot. On a hit, choose one:\n✦ It drops what it holds.\n✦ It is **[[Restrained]]** until it spends a Move to break free.\n✦ This hit ignores its armor's #Block.\n\nOn a Success, choose two."
+     "text": "Before you attack a #Foe with a #Ranged weapon, take **1 Condition** (Exhausted or Angry) and call your shot.\n✷ **Success:** choose 2 of the options below.\n✷ **Success with Threat:** choose 1.\n\n✦ It drops what it holds\n✦ It's [[Restrained]] until it spends a Move breaking free\n✦ This hit ignores #Block"
     },
     {
      "name": "Cover Fire",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, as part of an **attack** with a #Ranged weapon, spend 2 Advantage and choose a #Companion within #Field. The next #Foe attack against them deals 1 less ᴅᴍɢ."
+     "text": "Once per Scene, when you attack with a #Ranged weapon, spend **2 Advantage** and choose a #Companion within #Field. The next attack a #Foe makes against them deals 1 less ᴅᴍɢ."
     },
     {
      "name": "Bank Shot",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, make a second **attack** against a different #Foe within #Step of the first. It deals half your ᴅᴍɢ, or full ᴅᴍɢ if you rolled a Success with no Threat."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal your weapon's ᴅᴍɢ, and the shot bounces to another #Foe within #Step of it for the same.\n✷ **Success with Threat:** the same, but the second #Foe takes half."
     },
     {
      "name": "Breath Control",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you haven't moved since your last action, your #Ranged weapons deal +1 ᴅᴍɢ and ignore cover."
+     "text": "If you haven't moved since your last Action, your #Ranged weapons deal +1 ᴅᴍɢ and ignore cover."
     },
     {
      "name": "Quickdraw",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "At the start of a fight, if you weren't surprised, make a free **attack** with a #Ranged weapon against a #Foe you can see. It deals +1 ᴅᴍɢ."
+     "text": "When a fight starts and you aren't surprised, attack a #Foe you can see with a #Ranged weapon for free. It deals +1 ᴅᴍɢ."
     },
     {
      "name": "Sharpshooter Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Sharpshooter, gain:\n✦ Once per Scene, reroll an attack with a #Ranged weapon.\n✦ The first hit you make each Scene deals +1 ᴅᴍɢ."
+     "text": "While 4 or more of your Domain cards are from Sharpshooter:\n✦ Once per Scene, reroll an attack with a #Ranged weapon\n✦ Your first hit each Scene deals +1 ᴅᴍɢ"
     },
     {
      "name": "Dead Eye",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Angry) before an **attack** with a #Ranged weapon. Treat your roll as a Success, and it ignores the #Block of the #Foe's armor."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) before you attack with a #Ranged weapon. The attack counts as a Success, without a roll, and ignores #Block."
     },
     {
      "name": "Disabling Shot",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, it takes your normal ᴅᴍɢ and is **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it.\n**✷On a Success with no Threat**, it is also **[[Vulnerable]]** until it loses 1 or more HP."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal your weapon's ᴅᴍɢ, and it's [[Restrained]] until the Scene ends or the Oracle spends a Move. It's also [[Vulnerable]] until it loses HP.\n✷ **Success with Threat:** the same, but it isn't [[Vulnerable]]."
     },
     {
      "name": "Clear Sight",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage to see through smoke, darkness, and foliage until the Scene ends. Your **attacks** with #Ranged weapons ignore cover and concealment, and you can target a #Foe you can't see if a #Companion can."
+     "text": "Spend **2 Advantage** to see through smoke, darkness and leaves until the Scene ends. Your #Ranged weapons ignore cover and hiding, and you can target a #Foe that only a #Companion can see."
     },
     {
      "name": "Rain of Arrows",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Camp, spend 4 Advantage and make one attack with a #Ranged weapon against a number of #Foes within #Field equal to your Intellect (min 2). On a Success, each takes your weapon's ᴅᴍɢ +1. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry).\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (bleeding)."
+     "text": "Once per Camp, spend **4 Advantage** and make 1 attack with a #Ranged weapon against #Foes within #Field, up to your Intellect (min 2).\n✷ **Success:** each takes your weapon's ᴅᴍɢ +1 and [[Suffering]] (bleeding).\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Legend of the Long Shot",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Camp, spend 4 Advantage and name a #Foe you can see within #Horizon. Make an attack with a #Ranged weapon. On a Success, it takes 6 physical ᴅᴍɢ, ignoring Resilience. If it survives, it takes 1 Condition. **✷On a Success with Threat**, half ᴅᴍɢ.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (bleeding)."
+     "text": "Once per Camp, spend **4 Advantage**, name a #Foe you can see within #Horizon, and attack it with a #Ranged weapon.\n✷ **Success:** it takes 6 physical ᴅᴍɢ and [[Suffering]] (bleeding), even if it's Resilient. If it survives, it marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Perfect Shot",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "***Once per Camp***, when you hit a #Foe with an **attack** with a #Ranged weapon from #Field or beyond, take 1 Condition (Exhausted or Angry). Instead of rolling ᴅᴍɢ, it loses HP equal to twice your Key Stat (min 1)."
+     "text": "Once per Camp, when you hit a #Foe at #Field or farther with a #Ranged weapon, take **1 Condition** (Exhausted or Angry). Instead of your ᴅᴍɢ, it loses HP equal to twice your Key Stat (min 1)."
     }
    ],
    "color": "#315223"
@@ -53250,161 +53250,161 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to bind the limbs of a #Foe within #Room, restraining it from physical actions until it spends a Move to break free or the effect ends."
+     "text": "Take **1 Condition** (Exhausted or Angry) to bind a #Foe within #Room. It can't act with its body until it spends a Move breaking free."
     },
     {
      "name": "Force Burst",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** to unleash a short burst of magical force at a #Foe within #Room. It takes 1 magical ᴅᴍɢ, or you can shove it back one range instead."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 1 magical ᴅᴍɢ, or push it back 1 range.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Light Lance",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** to fire a thin lance of light at a #Foe within #Field. It deals 1 magical ᴅᴍɢ, the full 1 even on a Success with Threat."
+     "text": "Take **1 Condition** (Exhausted or Torn) to fire a thin lance of light at a #Foe within #Field. It never misses: deal 1 magical ᴅᴍɢ without a roll."
     },
     {
      "name": "Sealing Rope",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Take 1 Condition (Ashamed or Exhausted) to bind a #Foe within #Field with a magical rope that stops it using spells or other magical techniques until it breaks free or the effect ends. It can still move and make physical attacks."
+     "text": "Take **1 Condition** (Ashamed or Exhausted) to bind a #Foe within #Field with a magical rope. It can't use Spells or other magic until it spends a Move breaking free. It can still move and attack with its body."
     },
     {
      "name": "Deep Freeze",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Take 1 Condition (Ashamed or Exhausted) to completely freeze a #Foe within #Field, preventing all actions, including movement and speech, until it breaks free."
+     "text": "Take **1 Condition** (Ashamed or Exhausted) to freeze a #Foe within #Field. It can't move, act or speak until it spends a Move breaking free."
     },
     {
      "name": "Fireball",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** to launch a ball of fire at a point within #Field. Every #Foe within #Room of that point takes 1 magical ᴅᴍɢ plus your Key Stat (min 1), and gains [[Suffering]] (burning)."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a point within #Field.\n✷ **Success:** every #Foe within #Room of it takes [[Suffering]] (burning) and magical ᴅᴍɢ equal to 1 + your Key Stat.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
     },
     {
      "name": "Mending Light",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Spend 2 Advantage to channel restorative magical energy into a #Companion within #Room, restoring 2 HP and cleansing one minor lingering effect (such as a bleed or poison)."
+     "text": "Spend **2 Advantage** to heal a #Companion within #Room. They regain 2 HP, and 1 small lasting effect on them ends, like bleeding or poison."
     },
     {
      "name": "Cyclone",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "4",
-     "text": "**Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, summon a localized cyclone around it, dealing 2 magical ᴅᴍɢ and pushing every #Foe within #Room of it back a significant distance. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it takes 2 magical ᴅᴍɢ, and every #Foe within #Room of it is pushed back to #Field.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only it is pushed back."
     },
     {
      "name": "Six Rods",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "4",
-     "text": "Spend 2 Advantage and **Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, pin it beneath six rods of solidified light, fully restraining it: no actions, no movement, and no breaking free early, until you next make a Move. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "Spend **2 Advantage** and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** 6 rods of light pin it in place. It can't move, act or break free until your next Move.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Lightning Bolt",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "4",
-     "text": "Spend 2 Advantage and **Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, fire a bolt of yellow lightning that deals 3 magical ᴅᴍɢ and it gains [[Suffering]] (shock). If it is a hollow or has a weapon, it takes 4 instead. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or no [[Suffering]] (shock)."
+     "text": "Spend **2 Advantage** and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 3 magical ᴅᴍɢ and [[Suffering]] (shock), or 4 if it's #Undead or carries a weapon.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or no [[Suffering]] (shock)."
     },
     {
      "name": "Locking Chains",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "4",
-     "text": "**Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, wrap it in locking chains. It is **[[Vulnerable]]** until it breaks free or the effect ends. **✷On a Success with Threat**, it works, but not **[[Vulnerable]]**."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** chains wrap around it. It's [[Vulnerable]] until it spends a Move breaking free.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Mind Link",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Establish a telepathic link between you and every #Companion within #Field, letting you communicate instantly regardless of distance or line of sight until the Scene ends. Once while active, you can relay an urgent warning or call for help, giving one #Player 1 Boost die on their next Move as they react to what you've told them."
+     "text": "Link your mind with every #Companion within #Field until the Scene ends. You can talk at once, however far apart you are. Once, send a warning or a call for help to give a #Player 1 Boost die on their next Move."
     },
     {
      "name": "Azure Flames",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Spend 2 Advantage and **Unleash a Spell** against up to two different #Foes within #Field.\n**✷On a Success**, each takes 3 magical ᴅᴍɢ and gains [[Suffering]] (burning). **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
+     "text": "Spend **2 Advantage** and *Unleash a Spell* at up to 2 #Foes within #Field.\n✷ **Success:** each takes 3 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
     },
     {
      "name": "Barrier Breaker",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, it takes 4 magical ᴅᴍɢ. Barriers and Resilience can't block, deflect, or reflect this attack. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 4 magical ᴅᴍɢ. Barriers and being Resilient can't stop it.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Light Wall",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Torn). Raise a wall of light around you and every #Companion within #Room. Until your next Move, Magical attacks against them are blocked completely."
+     "text": "Take **1 Condition** (Exhausted or Torn) to raise a wall of light around you and every #Companion within #Room. Until your next Move, it blocks all magical attacks against you."
     },
     {
      "name": "Thunder Beam",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Spend 2 Advantage. Fire a beam of lightning in a line up to #Field (Hiryu Gekizoku Shinten Raiho). **Unleash a Spell** against every #Foe in the line.\n**✷On a Success**, each takes 4 magical ᴅᴍɢ and gains [[Suffering]] (shock). **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or no [[Suffering]] (shock)."
+     "text": "Spend **2 Advantage** and *Unleash a Spell* at every #Foe in a line out to #Field.\n✷ **Success:** each takes 4 magical ᴅᴍɢ and [[Suffering]] (shock).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or no [[Suffering]] (shock)."
     },
     {
      "name": "Cannon of Light",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Spend 2 Advantage and **Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, it takes 5 magical ᴅᴍɢ, and every other #Foe within #Room of it takes half that. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only."
+     "text": "Spend **2 Advantage** and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it takes 5 magical ᴅᴍɢ, and every other #Foe within #Room of it takes half.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only."
     },
     {
      "name": "Veil of Refraction",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry). You and up to three #Companions within #Room become invisible until you attack or until your next Move. The first attack each invisible character makes adds 1 Boost die and adds 1 ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Angry) to make yourself and up to 3 #Companions within #Room invisible until your next Move. It ends early for anyone who attacks, but that attack adds 1 Boost die and deals +1 ᴅᴍɢ."
     },
     {
      "name": "Absolute Bind",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Spend 2 Advantage and **Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, it is **[[Restrained]]** and can't use special features until you next make a Move. **✷On a Success with Threat**, it works, but not **[[Restrained]]**."
+     "text": "Spend **2 Advantage** and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it's [[Restrained]] and can't use special features until your next Move.\n✷ **Success with Threat:** the same, but it isn't [[Restrained]]."
     },
     {
      "name": "Searing Pillar",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against a #Foe within #Field.\n**✷On a Success**, it takes 5 magical ᴅᴍɢ and gains [[Suffering]] (burning). **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 5 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
     },
     {
      "name": "Cataclysm",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Once per Camp, spend 4 Advantage and take 1 Condition (Exhausted or Torn). **Unleash a Spell** against every #Foe within #Field.\n**✷On a Success**, each takes 6 magical ᴅᴍɢ, gains [[Suffering]] (burning), and is knocked prone. Five colossal dragons of flame erupt across the battlefield and do not dissipate. Until the Scene ends, any #Foe within #Field takes 1 magical ᴅᴍɢ whenever it attacks or casts. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
+     "text": "Once per Camp, spend **4 Advantage**, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe within #Field.\n✷ **Success:** 5 huge dragons of flame erupt. Each #Foe takes 6 magical ᴅᴍɢ and [[Suffering]] (burning), and is [[Prone]]. The dragons stay until the Scene ends, and any #Foe within #Field takes 1 magical ᴅᴍɢ each time it attacks or casts.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
     },
     {
      "name": "Revive",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "***Once per Scene***, spend 4 Advantage and choose a #Companion within #Room who is at 0 HP. They return at half their max HP and clear all your Conditions."
+     "text": "Once per Scene, spend **4 Advantage** and choose a #Companion within #Room at 0 HP. They return with half their max HP and no Conditions."
     },
     {
      "name": "Shadow Coffin",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "6",
-     "text": "Spend 3 Advantage and take 1 Condition (Exhausted or Torn). A #Foe within #Field takes 8 magical ᴅᴍɢ and is **[[Restrained]]** until the Oracle spends 2 Threat to free it."
+     "text": "Spend **3 Advantage** and take **1 Condition** (Exhausted or Torn). A #Foe within #Field takes 8 magical ᴅᴍɢ and is [[Restrained]] until the Oracle spends 2 Threat."
     }
    ],
    "color": "#E18819"
@@ -53418,147 +53418,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Room.\n**✷On a Success**, it becomes Chaotic until the Scene ends or the Oracle spends a Move to end it. Whenever a Chaotic #Foe would deal ᴅᴍɢ, roll a d6 for each point of your Key Stat. If any show a 6, it takes that ᴅᴍɢ instead of dealing it. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, not Chaotic, or it ends after your next Move."
+     "text": "*Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** it's **Chaotic** until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Chaotic:** when it would deal ᴅᴍɢ, roll a d6 for each point of your Key Stat. If any show a 6, it takes the ᴅᴍɢ instead."
     },
     {
      "name": "Out of Body",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Torn) to separate your spirit from your body, leaving your body where it is. Your spirit can't be seen or heard and can fly through solid obstacles within #Field of your body. You can't attack or **Cast a Spell**, except to **Cast a Spell** to manipulate inanimate objects. Your spirit returns to your body after that Cast or when your body takes ᴅᴍɢ."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Torn) to send your spirit out of your body, up to #Field away. Nobody can see or hear it, and it can fly through solid things. It can't attack or use Spells, except to *Cast a Spell* once to move an object.\n\nIt returns after you do, or when your body takes ᴅᴍɢ."
     },
     {
      "name": "Soul-Siphon Bolt",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** and target a #Foe within #Field.\n**✷On a Success**, deal 2 magical ᴅᴍɢ. You can also spend 2 Advantage to siphon power from its soul. The Oracle tells you one of its Drives, which you record. You can only have one recorded at a time, replacing it when you record another. **✷On a Success with Threat**, half ᴅᴍɢ.\n\nWhen you make a Move, you can spend 2 Advantage to use the recorded Drive as a Trait."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ. Spend **2 Advantage** to learn 1 of its Drives from the Oracle, and write it down. You can only keep 1.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nWhen you make a Move, spend **2 Advantage** to use that Drive as a Trait."
     },
     {
      "name": "Guiding Wisp",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Cast a Spell**. **✷On a Success**, spend 2 Advantage to launch a wisp in a straight line up to #Field, passing through creatures and solid objects. You can then teleport to an unoccupied point along its path, causing it to dissipate. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Exhausted)."
+     "text": "Spend **2 Advantage** and *Cast a Spell* to send a wisp in a straight line up to #Field. It passes through creatures and solid things.\n✷ **Success:** teleport to any free spot along its path, and it fades.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted)."
     },
     {
      "name": "Memory Weave",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Cast a Spell** and target a #Foe within #Step.\n**✷On a Success**, implant a memory fragment related to one of your Traits into its mind. It temporarily believes the memory is its own. It eventually realizes something is wrong; on a Success with Threat, it realizes sooner."
+     "text": "*Cast a Spell* on a #Foe within #Step.\n✷ **Success:** put a memory about 1 of your Traits in its mind. It thinks the memory is its own, until it works out that something is wrong.\n✷ **Success with Threat:** the same, but it works it out sooner."
     },
     {
      "name": "Charged Blast",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "After you or another #Player makes a Move, you can take 1 Condition (Exhausted or Angry) to check a box on this card (up to 3). While any are checked, you roll Face the Odds with 1 Setback die.\n\n**Unleash a Spell** and target a #Foe within #Horizon. **✷On a Success**, uncheck them all. The number unchecked decides the effect:\n✦ 1: Deal 2 magical ᴅᴍɢ.\n✦ 2: Deal 3 magical ᴅᴍɢ.\n✦ 3: Deal 3 magical ᴅᴍɢ to the target and every #Foe between you and it.\n**✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "After any #Player makes a Move, you can take **1 Condition** (Exhausted or Angry) to check a box on this card (up to 3). While any are checked, add 1 Setback die to *Face the Odds*.\n\n*Unleash a Spell* at a #Foe within #Horizon.\n✷ **Success:** uncheck them all. The number you had decides what happens.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ **1:** deal 2 magical ᴅᴍɢ\n✦ **2:** deal 3 magical ᴅᴍɢ\n✦ **3:** deal 3 magical ᴅᴍɢ to it and every #Foe between you"
     },
     {
      "name": "Spirit Link",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Cast a Spell** and target up to a number of creatures within #Field equal to your Key Stat.\n**✷On a Success**, spend 2 Advantage to link their spirits until you next Make Camp or Cast this again. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nWhen an effect makes one linked creature gain a temporary condition or take 1 Condition (Exhausted or Torn) or HP, all other linked creatures gain the same condition or mark the same amount, then this spell ends."
+     "text": "Spend **2 Advantage** and *Cast a Spell* on creatures within #Field, up to your Key Stat.\n✷ **Success:** their spirits are linked until you next *Make Camp* or cast this again. When one takes a Condition, marks an Escalation or loses HP, all the others do too. Then the link ends.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Ancestral Whisper",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Camp***, spend 2 Advantage to ask the lingering spirits of a place one question. The Oracle answers truthfully, though perhaps cryptically."
+     "text": "Once per Camp, spend **2 Advantage** to ask the spirits of a place 1 question. The Oracle answers truthfully, but maybe in riddles."
     },
     {
      "name": "Spirit Ward",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) to ward a #Companion within #Step with a protective spirit until the Scene ends. The next attack against them deals 1 less ᴅᴍɢ, and then the ward fades."
+     "text": "Take **1 Condition** (Exhausted or Angry) to send a spirit to guard a #Companion within #Step until the Scene ends. The next attack against them deals 1 less ᴅᴍɢ, and then it fades."
     },
     {
      "name": "Borrowed Skill",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, spend 2 Advantage and touch a relic or call on a spirit to borrow a skill. You add 1 Boost die to Moves using that skill until the Scene ends."
+     "text": "Once per Camp, spend **2 Advantage** and touch a relic or call on a spirit to borrow a skill. Add 1 Boost die to Moves that use it until the Scene ends."
     },
     {
      "name": "Haunting Strike",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "**Unleash a Spell** against a #Foe within #Field. **✷On a Success**, a spirit claws at it for 2 magical ᴅᴍɢ, inflicts [[Suffering]] (withering), and it takes 1 Condition (Torn or Exhausted). If it is #Undead or #Specter, it takes double ᴅᴍɢ. **✷On a Success with Threat**, it works, but only [[Suffering]] (withering)."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** a spirit claws it for 2 magical ᴅᴍɢ and [[Suffering]] (withering), and it marks 1 [[Escalation]]. #Undead and #Specter #Foes take double ᴅᴍɢ.\n✷ **Success with Threat:** the same, but only [[Suffering]] (withering)."
     },
     {
      "name": "Spirit Tether",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Companion within #Field would **Face Death**, spend 3 Advantage. Their spirit lingers: they can take one more action before they collapse."
+     "text": "When a #Companion within #Field would *Face Death*, spend **3 Advantage**. Their spirit holds on, and they can take 1 more Action before they fall."
     },
     {
      "name": "Veil Walker",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) to step into the spirit world for a moment. Until your next Move, only #Specter creatures can see you, and you can pass through obstacles within #Step."
+     "text": "Take **1 Condition** (Exhausted or Angry) to step into the spirit world until your next Move. Only #Specter creatures can see you, and you can pass through anything within #Step."
     },
     {
      "name": "Echo of the Fallen",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "When a creature dies within #Field, **Unleash a Spell**. **✷On a Success**, its echo fights for you once: it deals 1 magical ᴅᴍɢ to a #Foe within #Step of the body, then fades. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "When a creature dies within #Field, *Unleash a Spell* its echo at a #Foe within #Step of the body.\n✷ **Success:** it deals 1 magical ᴅᴍɢ, then fades.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Spirit-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Spirit, gain:\n✦ Add 1 Boost die when you roll Cunning.\n✦ ***Once per Scene***, when a #Companion within #Field marks their last Conditions, clear 1 Condition on them."
+     "text": "While 4 or more of your Domain cards are from Spirit:\n✦ Add 1 Boost die when you roll Cunning\n✦ Once per Scene, when a #Companion within #Field would have to *Reach Your Limit*, they clear 1 Condition instead"
     },
     {
      "name": "Borrowed Body",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "3",
-     "text": "Spend 3 Advantage and **Unleash a Spell** against a #Being within #Step. **✷On a Success**, your spirit takes control of its next Move, then returns. It remembers nothing of what it did."
+     "text": "Spend **3 Advantage** and *Unleash a Spell* at a #Being within #Step.\n✷ **Success:** your spirit takes over its next Move, then returns. It remembers nothing.\n✷ **Success with Threat:** the same, but it remembers."
     },
     {
      "name": "Spirit Bond",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Make Camp, bind spirits to up to 3 other #Players and check all 3 boxes on this card. When a bound #Player rolls a Failure, you can uncheck 1 to let them reroll one die."
+     "text": "When you *Make Camp*, bind spirits to up to 3 other #Players and check all 3 boxes on this card. When one of them rolls a Failure, uncheck 1 to let them reroll 1 die."
     },
     {
      "name": "Beyond the Veil",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, spend 4 Advantage. You and every #Companion within #Step step into the spirit world and emerge anywhere within #Horizon that you can name by a landmark."
+     "text": "Once per Camp, spend **4 Advantage**. You and every #Companion within #Step walk through the spirit world to any landmark you can name within #Horizon."
     },
     {
      "name": "Sundering Cry",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Once per Camp, spend 3 Advantage and **Unleash a Spell** against every #Foe within #Field. **✷On a Success**, each takes 2 magical ᴅᴍɢ and takes 1 Condition (Torn or Exhausted). #Undead, #Specter, and #Etheric #Foes take double ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Once per Camp, spend **3 Advantage** and *Unleash a Spell* at every #Foe within #Field.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and marks 1 [[Escalation]]. #Undead, #Specter and #Etheric #Foes take double ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Choir of the Dead",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "***Once per Camp***, spend 4 Advantage. Every #Companion within #Field regains 2 HP and clears 1 Condition, and every #Foe within #Field takes 1 Condition (Afraid or Torn) as the voices of the dead sing for you."
+     "text": "Once per Camp, spend **4 Advantage** to have the dead sing for you. Every #Companion within #Field regains 2 HP and clears 1 Condition, and every #Foe there marks 1 [[Escalation]]."
     },
     {
      "name": "Spirit Incarnate",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "Once per Camp, spend 4 Advantage and take 1 Condition (Exhausted or Angry). Until the Scene ends, your spirit manifests in the world: you can fly, you are Resilient to physical ᴅᴍɢ, and you add 2 Boost dice on your Moves."
+     "text": "Once per Camp, spend **4 Advantage** and take **1 Condition** (Exhausted or Angry) to bring your spirit into the world until the Scene ends. You can fly, you're Resilient to physical ᴅᴍɢ, and you add 2 Boost dice to your Moves."
     }
    ],
    "color": "#5C6BC0"
@@ -53572,147 +53572,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** against a target within #Field. **✷On a Success**, spend 2 Advantage to send a bolt of shimmering light at it, dealing 2 magical ᴅᴍɢ. It becomes **[[Vulnerable]]** and glows brightly until this is cleared. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or not **[[Vulnerable]]**."
+     "text": "*Unleash a Spell* at a target within #Field.\n✷ **Success:** a bolt of light deals it 2 magical ᴅᴍɢ. Spend **2 Advantage** to also make it glow: it's [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or no glow."
     },
     {
      "name": "Mending Touch",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "You lay your hands on a creature and channel healing magic to close its wounds. When you can take a few minutes to focus on the target, spend 3 Advantage to restore 1 HP or clear 1 Condition on it.\n\n***Once per Camp***, when you spend this time learning something new about them or revealing something about yourself, restore 2 HP or clear 1 Condition instead."
+     "text": "With a few minutes to focus, lay your hands on a creature and spend **3 Advantage**. It regains 1 HP or clears 1 Condition.\n\nOnce per Camp, if you also learn something new about each other, it regains 2 HP and clears 1 Condition instead."
     },
     {
      "name": "Reassurance",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Once per Scene, after another #Player rolls but before the consequences take place, you can offer assistance or words of support. Your #Companion can reroll their dice."
+     "text": "Once per Scene, after another #Player rolls but before anything happens, say how you help or encourage them. They can reroll their dice."
     },
     {
      "name": "Final Words",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "You infuse a corpse with a moment of life to speak with it. **Cast a Spell**. **✷On a Success**, if you rolled a Success, the corpse answers up to 3 questions. If you rolled a Success with Threat, it answers 1. It answers truthfully, but can't share what it didn't know in life. **✷On a Failure**, or once it finishes answering, the body turns to dust."
+     "text": "*Cast a Spell* on a corpse to let it speak. It can't lie, but only knows what it knew in life.\n✷ **Success:** it answers up to 3 questions.\n✷ **Success with Threat:** it answers 1.\n✷ **Failure:** it turns to dust.\n\nWhen it's done answering, it turns to dust."
     },
     {
      "name": "Healing Hands",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Cast a Spell** and target a creature other than yourself within #Touch. **✷On a Success**, take 1 Condition (Exhausted or Torn) to restore 2 HP or clear 1 Condition on the target. **✷On a Failure**, take 1 Condition (Exhausted or Torn) to restore 1 HP or clear 1 Condition on the target. You can't heal the same target again until you next Make Camp. **✷On a Success with Threat**, choose 1: half as much (min 1), or it ends after your next Move."
+     "text": "take **1 Condition** (Exhausted or Torn) and *Cast a Spell* on a creature within #Touch, but not yourself.\n✷ **Success:** it regains 2 HP or clears 1 Condition.\n✷ **Success with Threat:** it regains 1 HP.\n✷ **Failure:** it still regains 1 HP, but you can't heal it with this again until you next *Make Camp*."
     },
     {
      "name": "Catch Your Breath",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, when you hit a #Foe, you can clear 1 Condition or regain 1 HP. If you rolled a Success, a #Companion within #Room also clears 1 Condition or regains 1 HP."
+     "text": "Once per Scene, when you hit a #Foe, regain 1 HP or clear 1 Condition. If your roll had no Threat, a #Companion within #Room does too."
     },
     {
      "name": "Voice of Reason",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "You speak with unmatched power and authority. You roll with 1 Boost die to de-escalate violent situations or convince someone to follow your lead.\n\nIn moments of duress you are emboldened. When all your Conditions is marked, your **attacks** inflict +1 ᴅᴍɢ of their usual type."
+     "text": "✦ Add 1 Boost die to calm a violent situation or get someone to follow you\n✦ While you have 3 or more Conditions, your hits deal +1 ᴅᴍɢ"
     },
     {
      "name": "Augury",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "***Once per Camp***, spend 4 Advantage to reach out to the forces beyond and ask one yes-or-no question about an event, person, place, or situation in the near future. For a moment, the present falls away and you see the answer before you."
+     "text": "Once per Camp, spend **4 Advantage** to ask 1 yes-or-no question about the near future: an event, person, place or situation. You see the answer."
     },
     {
      "name": "Life Ward",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Spend 4 Advantage and choose a #Companion within #Room. A glowing sigil of protection marks them. When they would **Face Death**, they regain 1 HP instead. This ends when it saves them, you cast Life Ward on another target, or you **Make Camp**."
+     "text": "Spend **4 Advantage** to mark a #Companion within #Room with a glowing sigil. When they would *Face Death*, they regain 1 HP instead. It lasts until it saves them, you *Make Camp*, or you cast this on someone else."
     },
     {
      "name": "Shape Material",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Spend 2 Advantage to shape a section of natural material you're touching (such as stone, ice, or wood) to suit your purpose. It can be no larger than you. For example, form a rudimentary tool or create a door. You can only affect material within #Room of where you touch it."
+     "text": "Spend **2 Advantage** to shape natural material you're touching, like stone, ice or wood, into anything you need, like a simple tool or a door. It can't be bigger than you, and must be within #Room."
     },
     {
      "name": "Smite",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "***Once per Scene***, spend 4 Advantage to charge a powerful smite. When you next hit with a weapon, double your ᴅᴍɢ. That attack deals magical ᴅᴍɢ, regardless of the weapon's ᴅᴍɢ type."
+     "text": "Once per Scene, spend **4 Advantage** to charge a smite. Your next hit with a weapon deals double ᴅᴍɢ, and it's magical."
     },
     {
      "name": "Restoration",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "When you Make Camp, check boxes on this card equal to your Key Stat. Touch a creature and uncheck any number to restore 2 HP or clear 1 Condition per box. You can also uncheck 1 while touching a creature to end 1 [[Suffering]] or heal a physical or magical ailment (the Oracle may require more for a strong one)."
+     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat. Touch a creature and uncheck any number, choosing 1 for each:\n✦ It regains 2 HP\n✦ It clears 1 Condition\n✦ 1 [[Suffering]] on it ends, or 1 physical or magical ailment. The Oracle may ask for more boxes for a strong one"
     },
     {
      "name": "Zone of Protection",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Once per Camp, **Cast a Spell**. **✷On a Success**, choose a point within #Field and create a visible zone of protection there for all #Companions within #Step of that point. Set this card's counter to 1. When a #Companion in the zone takes ᴅᴍɢ, reduce it by the counter, then raise the counter by 1. When it would pass 6, the effect ends. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "Once per Camp, *Cast a Spell* on a point within #Field.\n✷ **Success:** everything within #Step of it glows. Set this card's counter to 6. When a #Companion inside takes ᴅᴍɢ, lower it by 1, and lower the counter by 1. At 0, the zone ends.\n✷ **Success with Threat:** the same, but set it to 3."
     },
     {
      "name": "Healing Strike",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "1",
-     "text": "When you deal ᴅᴍɢ to a #Foe, you can spend 3 Advantage to restore 1 HP to a #Companion within #Room."
+     "text": "When you deal ᴅᴍɢ to a #Foe, spend **3 Advantage** to let a #Companion within #Room regain 1 HP."
     },
     {
      "name": "Splendor-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Splendor, gain:\n✦ #Block (1 Physical) with Uses equal to your Key Stat. They come back when you *Make Camp*.\n✦ ***Once per Camp***, when you would lose HP, you can take 1 Condition (Exhausted or Torn) or spend that much Advantage instead."
+     "text": "While 4 or more of your Domain cards are from Splendor:\n✦ You have #Block (1 Physical) with Uses equal to your Key Stat. They come back when you *Make Camp*\n✦ Once per Camp, when you would lose HP, you can take **1 Condition** (Exhausted or Torn) or spend that much Advantage instead"
     },
     {
      "name": "Shield Aura",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) to cast a protective aura on a target within #Step. When the target marks a Use of armor to reduce ᴅᴍɢ, it reduces it by 2 more. If this makes a creature that would take ᴅᴍɢ take none, the effect ends. You can hold Shield Aura on one creature at a time."
+     "text": "Take **1 Condition** (Exhausted or Torn) to place an aura on a target within #Step. When they mark a Use of armor, they take 2 less ᴅᴍɢ. The aura ends when that leaves them with no ᴅᴍɢ, or when you place it on someone else."
     },
     {
      "name": "Stunning Sunlight",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "***Once per Scene***, **Unleash a Spell** to unleash burning sunlight at all #Foes in front of you within #Field. **✷On a Success**, spend any amount of Advantage to choose that many #Foes you succeeded against. Each takes 3 magical ᴅᴍɢ, gains [[Suffering]] (burning), and is **[[Stunned]]** until the Scene ends or the Oracle spends a Move to end it. The Oracle can't make Moves with a **[[Stunned]]** #Foe until the end of the next #Player's Move. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, only [[Suffering]] (burning), not **[[Stunned]]**, or it ends after your next Move."
+     "text": "Once per Scene, *Unleash a Spell* burning sunlight at the #Foes in front of you within #Field.\n✷ **Success:** spend any amount of Advantage to choose that many of them. Each takes 3 magical ᴅᴍɢ and [[Suffering]] (burning), and is [[Stunned]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or they aren't [[Stunned]]."
     },
     {
      "name": "Overwhelming Aura",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "**Cast a Spell** to magically empower your aura. **✷On a Success**, spend 3 Advantage to make your Presence equal to your Key Stat until you next Make Camp. While this is active, a #Foe must take 1 Condition (Exhausted or Afraid) when it targets you with an attack. **✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "*Cast a Spell* to fill yourself with magic.\n✷ **Success:** spend **3 Advantage**. Until you next *Make Camp*, your Presence equals your Key Stat, and each #Foe marks 1 [[Escalation]] the first time it attacks you in a Scene.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Salvation Beam",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "**Cast a Spell**. **✷On a Success**, mark any amount of Conditions to target a line of #Companions within #Field. Restore HP to them equal to the Conditions marked, split among them however you like. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Cast a Spell* on a line of #Companions within #Field.\n✷ **Success:** take any number of Conditions. Your #Companions regain 1 HP for each, split between them as you like.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Invigoration",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "3",
-     "text": "When you or a #Companion within #Room has used a feature with a use limit (such as once per Scene or once per Camp), you can spend 3 Advantage from a Move you just rolled to let it be used again."
+     "text": "When you or a #Companion within #Room has used something with limited uses, spend **3 Advantage** to let it be used again."
     },
     {
      "name": "Resurrection",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "**Cast a Spell**. **✷On a Success**, restore one creature that has been dead no longer than 100 years to full strength. Then roll a d6. On a 5 or lower, this card goes to your vault permanently. **✷On a Failure**, you can't cast Resurrection again for a week. **✷On a Success with Threat**, it works, but take 1 Condition (Afraid or Torn)."
+     "text": "*Cast a Spell* on a creature that died less than 100 years ago.\n✷ **Success:** it returns to life with all its strength. Then roll a d6. On 1 to 5, place this card in your vault for good.\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn).\n✷ **Failure:** you can't cast this again for a week."
     }
    ],
    "color": "#8A741A"
@@ -53726,147 +53726,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Your help doesn't need your hands. You can **Aid Another** with only words, signals, or a plan, from wherever it makes sense that they can see or hear you. Once per Scene, when you do, you don't choose a cost."
+     "text": "You can *Aid Another* with only words, signals or a plan, from anywhere they can see or hear you. Once per Scene, it costs nothing."
     },
     {
      "name": "Strength in Numbers",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you or another #Player within #Step of you rolls a Success, you can choose a #Foe within #Step of them. It takes 1 Condition (Exhausted or Afraid)."
+     "text": "When you or another #Player within #Step rolls a Success, spend **2 Advantage** and choose a #Foe within #Step of them. It marks 1 [[Escalation]]."
     },
     {
      "name": "Sure Plan",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you state a clear plan or order aloud, you and any #Player who commits to following it gain a bonus to their next Move made in service of that plan equal to your Key Stat (min 1)."
+     "text": "Say a clear plan or order out loud. You and every #Player who agrees to follow it add 1 Boost die to your next Move that serves it."
     },
     {
      "name": "Battle Plan",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you **Make Camp**, check boxes on this card equal to your Intellect (min 1). When a #Companion within #Room of you makes an **attack**, you can uncheck 1 to call the play: they add 1 Boost die on the roll, or add 1 to their ᴅᴍɢ."
+     "text": "When you *Make Camp*, check boxes on this card equal to your Intellect (min 1). When a #Companion within #Room attacks, uncheck 1 to call the play. They add 1 Boost die or deal +1 ᴅᴍɢ."
     },
     {
      "name": "Knowledgeable Leader",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll +PRE, you can spend 2 Advantage to add 1 Boost die to the roll.\n\nAdditionally, once per Scene when you would gain a condition, you can describe how your bold presence helps and avoid it."
+     "text": "✦ When you roll Presence, spend **2 Advantage** to add 1 Boost die\n✦ Once per Scene, when something would give you a Condition, say how your bold presence helps you, and ignore it"
     },
     {
      "name": "Battle Planner",
      "lv": 4,
      "type": "Ability",
      "recall": "0",
-     "text": "When you Aid Another, the #Player you help can spend 2 Advantage to add one of your Traits to their roll alongside your 1 Boost die. Also, when you Aid Another you add 2 Boost dice instead of 1."
+     "text": "When you *Aid Another*, add 2 Boost dice instead of 1. They can also spend **2 Advantage** to use 1 of your Traits on the roll."
     },
     {
      "name": "Shoulder to Lean On",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Camp, when you console or inspire another #Player who rolled a Failure, you both clear 1 Condition."
+     "text": "Once per Camp, when you comfort or inspire another #Player who rolled a Failure, you both clear 1 Condition."
     },
     {
      "name": "Anticipation",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "Once per Scene, when a #Foe attacks another #Player within #Field, take 1 Condition (Exhausted or Angry) to call out a warning and choose one:\n✦ That #Player adds 1 Boost die to their Move.\n✦ That #Player gains a bonus to their Move equal to your Key Stat (min 1)."
+     "text": "Once per Scene, when a #Foe attacks another #Player within #Field, take **1 Condition** (Exhausted or Angry) to shout a warning. They add 2 Boost dice to their Move."
     },
     {
      "name": "Formation",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Camp, take 1 Condition (Exhausted or Angry) to lead a formation. Choose one to grant yourself and up to 4 #Members within #Field for the rest of the Scene:\n✦ Mobility: Immediately move up to #Horizon. You no longer need a Face the Odds+AGI roll to move to #Field or #Horizon.\n✦ Defensive: 1 Boost die on Battle Moves.\n✦ Offensive: 1 Boost die on attacks per point of the leader's Intellect (max 3).\n\nIf someone in the formation isn't within #Field of another member, it ends early for everyone. It also ends if a participant is defeated."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) to lead yourself and up to 4 #Members within #Field in a formation until the Scene ends. Choose 1:\n✦ *Mobility:* move up to #Horizon at once, and move to #Field or #Horizon without a roll\n✦ *Defensive:* add 1 Boost die to Battle Moves\n✦ *Offensive:* add Boost dice to attacks equal to the leader's Intellect (max 3)\n\nIt ends early for everyone if someone is defeated or gets farther than #Field from the rest."
     },
     {
      "name": "Not on My Watch",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "When another #Player within #Field rolls a Failure, you can spend 3 Advantage to let them reroll either of their dice."
+     "text": "When another #Player within #Field rolls a Failure, spend **3 Advantage** to let them reroll 1 of their dice."
     },
     {
      "name": "Studied Soldier",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When observing a #Foe, Unearth Secrets with Intellect against it. **✷On a Success**, spend 2 Advantage and ask the Oracle for one set of information about it:\n✦ Its remaining HP and Conditions.\n✦ Its #Block.\n✦ Its tactics and standard attack ᴅᴍɢ.\n✦ Its features and Traits.\n**✷On a Success with no Threat**, you can also take 1 Condition (Exhausted or Torn) to cancel 1 Threat on that roll."
+     "text": "Watch a #Foe and *Unearth Secrets* with Intellect.\n✷ **Success:** spend **2 Advantage** to learn 2 of these.\n✷ **Success with Threat:** the same, but only 1.\n\n✦ Its HP and Escalations\n✦ Its #Block\n✦ Its tactics and normal attack ᴅᴍɢ\n✦ Its features and Traits"
     },
     {
      "name": "Quick Recovery",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When the group takes a short break instead of a full Enjoy Downtime, you can spend 2 Advantage to do one Enjoy Downtime activity that costs 1 Downtime. Spend 1 more Advantage to let another #Player do the same."
+     "text": "When the group takes a short break instead of *Enjoy Downtime*, spend **2 Advantage** to do 1 activity that costs 1 Downtime. Spend 1 more Advantage to let another #Player do the same."
     },
     {
      "name": "Reading the Field",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, at the start of a fight, roll +CUN. **✷On a Success**, ask the Oracle which #Foe is the greatest threat and where the best cover or exit is. **✷On a Success with no Threat**, the first attack you or another #Player makes this Scene adds 1 Boost die."
+     "text": "Once per Scene, when a fight starts, roll +CUN.\n✷ **Success:** ask the Oracle which #Foe is the greatest threat, and where the best cover or way out is. The first attack a #Player makes this Scene adds 1 Boost die.\n✷ **Success with Threat:** the same, but without the Boost die."
     },
     {
      "name": "Flanking Orders",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Angry) and name two #Companions. While both are within #Step of the same #Foe, their attacks against it add 2 Boost dice on the Move."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) and name 2 #Companions. While both are within #Step of the same #Foe, their attacks on it add 2 Boost dice."
     },
     {
      "name": "Strategy-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Strategy, gain:\n✦ Add 1 Boost die when you roll Intellect.\n✦ ***Once per Camp***, you and every #Companion within #Field can freely swap positions within #Room."
+     "text": "While 4 or more of your Domain cards are from Strategy:\n✦ Add 1 Boost die when you roll Intellect\n✦ Once per Camp, you and every #Companion within #Field can change places with each other, or move within #Room"
     },
     {
      "name": "Counter-Stroke",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "When a #Foe hits another #Player within #Step, take 1 Condition (Exhausted or Angry). That #Player immediately makes an attack against it."
+     "text": "**Reaction.** When a #Foe hits another #Player within #Step, take **1 Condition** (Exhausted or Angry). They attack it at once."
     },
     {
      "name": "Fallback Plan",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, when the group is losing, spend 3 Advantage. You and every #Companion within #Field move to within #Step of a point you choose, and each clears 1 Condition."
+     "text": "Once per Camp, when the group is losing, spend **3 Advantage**. You and every #Companion within #Field move to within #Step of a point you choose, and each clears 1 Condition."
     },
     {
      "name": "Advance!",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "While this card is in your loadout, add 1 Boost die to every Move you make.\n\nWhen you would Face Death, you can instead regain 6 HP. Then every #Player within #Field adds 3 Boost dice to their next Move.\n\nThen place this card in your vault, and keep the Boost die until the Scene ends."
+     "text": "While this card is in your loadout, add 1 Boost die to every Move.\n\nWhen you would *Face Death*, you can regain 6 HP instead. Every #Player within #Field adds 3 Boost dice to their next Move. Then place this card in your vault, and keep the Boost die until the Scene ends."
     },
     {
      "name": "Lead the Charge",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "When you deal ᴅᴍɢ to a #Foe, you can take 1 Condition (Angry or Exhausted) and describe how you encourage your #Companions. The next #Player to attack that #Foe can clear 1 Condition or add 1 Boost die to your next Move."
+     "text": "When you deal ᴅᴍɢ to a #Foe, take **1 Condition** (Angry or Exhausted) and say how you cheer the others on. The next #Player to attack that #Foe clears 1 Condition or adds 1 Boost die to their next Move."
     },
     {
      "name": "Master Stratagem",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, spend 4 Advantage and name a plan. Until the Scene ends, every roll a #Companion makes in direct service of that plan adds 2 Boost dice."
+     "text": "Once per Camp, spend **4 Advantage** and name a plan. Until the Scene ends, every roll a #Companion makes to carry it out adds 2 Boost dice."
     },
     {
      "name": "Rally the Fallen",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Camp, spend 4 Advantage. Every #Player within #Field regains 2 HP, clears all their Conditions, and adds 1 Boost die to their next Move."
+     "text": "Once per Camp, spend **4 Advantage**. Every #Player within #Field regains 2 HP, clears all their Conditions, and adds 1 Boost die to their next Move."
     }
    ],
    "color": "#414A87"
@@ -53880,133 +53880,133 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, spend a moment tending a willing #Being within #Touch using bandages, herbs, or whatever's on hand: it regains 1 HP."
+     "text": "Once per Scene, take a moment to tend a willing #Being within #Touch with bandages, herbs or whatever you have. It regains 1 HP."
     },
     {
      "name": "Predator's Instinct",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "The first time each Scene you attack a #Foe that has already lost HP, you add 1 Boost die to the Move."
+     "text": "The first time each Scene you attack a #Foe that has lost HP, add 1 Boost die."
     },
     {
      "name": "Read the Trail",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll +CUN, gain a bonus to the Move equal to half your Key Stat (rounded up, min 1)."
+     "text": "Add 1 Boost die when you roll Cunning."
     },
     {
      "name": "Eyes Like a Hawk",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, designate a #Foe within #Field as Marked. Until it is defeated, you add 1 Boost die to Moves to track, predict, or intercept its movement, and the first attack you or another #Player makes against it each Scene adds 1 Boost die.\n\nYou can only have one #Foe Marked at a time."
+     "text": "Once per Scene, mark a #Foe within #Field until it's defeated. You can only mark 1 at a time.\n✦ Add 1 Boost die to Moves to track, predict or cut off its movement\n✦ The first attack a #Player makes against it each Scene adds 1 Boost die"
     },
     {
      "name": "Natural Remedy",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, treat a willing #Being within #Touch to remove a condition caused by poison, sickness, or exhaustion."
+     "text": "Once per Scene, treat a willing #Being within #Touch to end 1 effect from poison, sickness or exhaustion."
     },
     {
      "name": "Nothing Goes to Waste",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when you or a #Companion defeats a #Foe or successfully forages or scavenges, you can take 1 Condition (Angry or Exhausted) to immediately regain 1 HP or clear 1 Condition on a #Companion within #Step."
+     "text": "Once per Scene, when you or a #Companion defeats a #Foe, or finds something by foraging or scavenging, take **1 Condition** (Angry or Exhausted). A #Companion within #Step regains 1 HP or clears 1 Condition."
     },
     {
      "name": "Weathered",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "You add 1 Boost die to Moves to endure hunger, thirst, extreme weather, or exhaustion, and exhaustion-based effects never give you 1 Setback die."
+     "text": "Add 1 Boost die to Moves to endure hunger, thirst, harsh weather or exhaustion. Being worn out never gives you a Setback die."
     },
     {
      "name": "Keen Senses",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "You can't be given 1 Setback die from being surprised or unaware.\n\nAdditionally, once per Scene, when a #Foe is about to strike another #Player within #Field, you can call out a warning. That #Player adds 1 Boost die to their Move, or gains a bonus to it equal to your Cunning."
+     "text": "✦ You never add a Setback die for being surprised or unaware\n✦ Once per Scene, when a #Foe is about to strike another #Player within #Field, shout a warning. They add 2 Boost dice to their Move"
     },
     {
      "name": "Rope Trap",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, if you have a moment to prepare an area between two structures before a fight begins, you can set a Rope Trap. The first #Foe to enter that space is **[[Restrained]]** until it or another #Foe spends a Move to break free.\n\nThe rope needed scales with the #Foe's size: 10 ft for small, 20 ft for medium, 30 ft for large, 40 ft for huge, and 50 ft or more for anything bigger."
+     "text": "Once per Scene, before a fight, take a moment to rig a rope between two things. The first #Foe to step in is [[Restrained]] until it or another #Foe spends a Move to free it.\n\nYou need 10 ft of rope for a small #Foe, 20 for a medium one, 30 for a large one, 40 for a huge one, and 50 or more for anything bigger."
     },
     {
      "name": "Field Salvage",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, after a fight ends, spend a moment salvaging usable supplies from the aftermath. Up to 2 #Companions within #Step each clear 1 Condition or 1 HP."
+     "text": "Once per Scene, after a fight, take a moment to gather usable supplies. Up to 2 #Companions within #Step each regain 1 HP or clear 1 Condition."
     },
     {
      "name": "Hardened by the Wild",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, permanently gain two of the following:\n✦ +1 Use on any armor you wear\n✦ you can hold 1 more Condition before you *Reach Your Limit*\n✦ Add 1 Boost die when you roll Cunning\n\nThen this card leaves your loadout for good and no longer takes up a loadout slot."
+     "text": "When you take this card, gain 2 of these for good:\n✦ Any armor you wear has 1 more Use\n✦ When you *Make Camp*, clear 1 more Condition\n✦ Add 1 Boost die when you roll Cunning\n\nThen this card leaves your loadout for good and no longer takes up a loadout slot."
     },
     {
      "name": "Kindred of the Wild",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Survival, gain:\n✦ Add 1 Boost die when you roll Cunning.\n✦ ***Once per Camp***, you can spend 2 Advantage to trigger Field Dressing, Natural Remedy, or Rope Trap without using up that card's own once per Scene."
+     "text": "While 4 or more of your Domain cards are from Survival:\n✦ Add 1 Boost die when you roll Cunning\n✦ Once per Camp, spend **2 Advantage** to use Field Dressing, Natural Remedy or Rope Trap one more time"
     },
     {
      "name": "Take the Blow",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When a #Companion within #Step would lose 3 or more HP from a single source of ᴅᴍɢ, you can take 1 Condition (Exhausted or Angry) to halve that ᴅᴍɢ (rounded down) before it's applied. You take the other half (rounded up) and move to #Touch of them."
+     "text": "**Reaction.** When 1 hit would cost a #Companion within #Step 3 or more HP, take **1 Condition** (Exhausted or Angry) to move next to them and share it. They take half (round down), and you take the rest."
     },
     {
      "name": "Field Surgeon",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, outside of a fight, you can spend 4 Advantage to treat a willing #Companion within #Step. They clear all their Conditions, or all their HP."
+     "text": "Once per Camp, outside of a fight, spend **4 Advantage** to treat a willing #Companion within #Step. They regain all their HP, or clear all their Conditions."
     },
     {
      "name": "Killing Blow",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, when you attack a #Foe that has already lost HP, you can take 1 Condition (Exhausted or Angry) to treat the roll as a Triumph."
+     "text": "Once per Camp, when you attack a #Foe that has lost HP, take **1 Condition** (Exhausted or Angry) to count it as a Triumph."
     },
     {
      "name": "Last Ration",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, spend 4 Advantage to share what you've kept in reserve. Up to 4 #Companions within #Step each regain 2 HP or clear 1 Condition (chosen individually per #Companion)."
+     "text": "Once per Camp, spend **4 Advantage** to share what you've saved. Up to 4 #Companions within #Step each regain 2 HP or clear 1 Condition."
     },
     {
      "name": "Out for Blood",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) to enter a trance for the rest of the Scene. When you make an attack with 1 Boost die against a #Foe, add 1 more Boost die, and your Triumphs against such #Foes deal +2 more ᴅᴍɢ."
+     "text": "Take **1 Condition** (Exhausted or Angry) to enter a trance until the Scene ends. When an attack of yours adds a Boost die, add 1 more, and it deals +2 ᴅᴍɢ on a Triumph."
     },
     {
      "name": "Apex Hunter",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Angry). Until the Scene ends, your attacks against #Foes that have lost HP deal +1 ᴅᴍɢ, and you can't be Surprised."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry). Until the Scene ends, your attacks deal +1 ᴅᴍɢ to #Foes that have lost HP, and you can't be surprised."
     },
     {
      "name": "Legend of the Wild",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Camp, spend 4 Advantage. Nature itself aids you: every #Player within #Field regains 2 HP and clears 1 Condition, and adds 1 Boost die to their next Move."
+     "text": "Once per Camp, spend **4 Advantage** to call on nature itself. Every #Player within #Field regains 2 HP, clears 1 Condition, and adds 1 Boost die to their next Move."
     }
    ],
    "color": "#936758"
@@ -54020,147 +54020,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "You ignore difficult terrain.\n\nWhen you would be **[[Restrained]]**, roll a d6. On a 5 or 6, you are not.\n\nYou add 1 Boost die to Moves against environmental hazards."
+     "text": "✦ You ignore difficult terrain\n✦ When you would be [[Restrained]], roll a d6. On a 5 or 6, you aren't\n✦ Add 1 Boost die to Moves against hazards around you"
     },
     {
      "name": "Nice Footwork!",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "You add 1 Boost die to all Moves you make to move.\n\nWhen you roll to move, you can take 1 Condition (Exhausted or Angry) to deal 1 physical ᴅᴍɢ to every #Foe you pass within #Touch that your roll would have succeeded against."
+     "text": "✦ Add 1 Boost die to every Move you make to get somewhere\n✦ When you do, you can take **1 Condition** (Exhausted or Angry) to deal 1 physical ᴅᴍɢ to every #Foe you pass within #Touch, if you rolled a Success"
     },
     {
      "name": "Prey",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "You can spend 2 Advantage to make a #Foe within #Field your prey until you next **Make Camp** or choose a new prey.\n\nYour hits against your prey deal +1 ᴅᴍɢ (***once per Scene***, your Key Stat (min 1) instead), and you clear 1 Condition if you see your prey defeated.\n\nTake 1 Condition (Exhausted or Angry) to add the same bonus to any Move related to your prey."
+     "text": "Spend **2 Advantage** to make a #Foe within #Field your prey, until you next *Make Camp* or choose another.\n✦ Your hits deal it +1 ᴅᴍɢ. Once per Scene, one of them deals extra ᴅᴍɢ equal to your Key Stat (min 1) instead\n✦ take **1 Condition** (Exhausted or Angry) to add 1 Boost die to any Move about your prey\n✦ When you see it defeated, clear 1 Condition"
     },
     {
      "name": "Experienced Traveler",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "You clear 1 Condition each time you Make Camp.\n\nWhen you Enjoy Downtime, choose yourself or another #Player: they gain +1 Downtime. Describe how your experience helped them or saved #Companions time."
+     "text": "✦ When you *Make Camp*, add 1 Boost die to your next Move\n✦ When you *Enjoy Downtime*, you or another #Player has 1 more Downtime. Say how your experience saved everyone some time"
     },
     {
      "name": "I Got What We Need!",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 3 Advantage to choose one of these:\n✦ Present or find an object appropriate for your predicament (like a rope if you're trying to climb), which breaks after it's used or the Scene ends. It can grant 1 Boost die or enable an action.\n✦ Automatically clear a temporary condition on a #Being within #Touch without rolling.\n✦ Clear 1 Condition on a #Being within #Touch."
+     "text": "Spend **3 Advantage** to choose 1:\n✦ *The right thing:* pull out something useful, like a rope when you need to climb. It adds 1 Boost die or makes something possible, then breaks\n✦ *Shake it off:* end a temporary effect on a #Being within #Touch\n✦ *Cheer up:* a #Being within #Touch clears 1 Condition"
     },
     {
      "name": "Resourcefulness",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When you finish Making Camp, the Oracle gives you 3 common items, chosen at random.\n\nYou create all those objects in an imperfect form, and they break down when you next **Make Camp**."
+     "text": "When you *Make Camp*, the Oracle picks 3 common items at random. You put together a rough version of each. They fall apart when you next *Make Camp*."
     },
     {
      "name": "Tricks Up My Sleeves",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When you Make Camp, set this card's counter to your Cunning.\n\nLower it by 1 to clear 1 Condition on a #Being within #Touch, or to give a #Player within #Touch 1 Boost die on their next Move."
+     "text": "When you *Make Camp*, set this card's counter to your Cunning. Lower it by 1 to let a #Being within #Touch clear 1 Condition, or a #Player within #Touch add 1 Boost die to their next Move."
     },
     {
      "name": "Shared Effort",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "When you Aid Another, add 1 Boost die on the Move. You can take 1 Condition (Exhausted or Angry) to add another Boost die.\n\nWhen you and another #Player each roll for the same group effort, add 1 Boost die on the final result.\n\nWhen you Aid Another and the roll succeeds, you and that #Player each add 1 Boost die to your next Move and clear 1 Condition."
+     "text": "✦ When you *Aid Another*, add 1 more Boost die. Take **1 Condition** (Exhausted or Angry) to add another\n✦ If they roll a Success, you both clear 1 Condition and add 1 Boost die to your next Move\n✦ When you and another #Player both roll for the same group effort, add 1 Boost die to the result"
     },
     {
      "name": "Recalled Expertise",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "***Once per Camp***, spend 2 Advantage to add a Trait after a roll, or to flip one of your dice to its opposite face (1↔6, 2↔5, 3↔4).\n\nRecount how you've been in a similar situation before and how that helped you in this one."
+     "text": "Once per Camp, after a roll, spend **2 Advantage** and tell how you handled something like this before. Add a Trait to the roll, or turn 1 of your dice to any face."
     },
     {
      "name": "Enduring",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Gain #Block (1 Physical).\n\nWhen you would lose 1 HP, you can take 1 Condition (Exhausted or Torn) instead."
+     "text": "✦ You have #Block (1 Physical)\n✦ When you would lose 1 HP, you can take **1 Condition** (Exhausted or Torn) instead"
     },
     {
      "name": "Terminal Velocity",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When you move before an attack, add ᴅᴍɢ to the attack based on how far you moved:\n✦ #Step: +1\n✦ #Room: +1\n✦ #Field: +2\n✦ #Horizon: +2"
+     "text": "When you move right before an attack, it deals +1 ᴅᴍɢ if you moved #Step or #Room, or +2 ᴅᴍɢ if you moved #Field or farther."
     },
     {
      "name": "Better Tomorrow, Today",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "Take 1 Condition (Exhausted or Angry) to clear a temporary condition on yourself. If you successfully remove a condition this way, add 1 Boost die to your next Move.\n\n***Once per Camp***, you can take 1 Condition (Exhausted or Angry) to regain 1 HP."
+     "text": "✦ take **1 Condition** (Exhausted or Angry) to end a temporary effect on yourself. If it works, add 1 Boost die to your next Move\n✦ Once per Camp, take **1 Condition** (Exhausted or Angry) to regain 1 HP"
     },
     {
      "name": "Horrors of the Road",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "When you have a few minutes of peace to talk about a horrific experience and find solace to mitigate it, clear a Flaw on yourself or a #Companion. You both then add 2 Boost dice to your next Move or clear 1 Condition.\n\nWhen you use this card, you must place it in your vault until you next level up."
+     "text": "With a few quiet minutes, talk about something horrible you lived through, and find comfort. You or a #Companion loses a Flaw. Then you both clear 1 Condition or add 2 Boost dice to your next Move.\n\nPlace this card in your vault until you next *Level Up*."
     },
     {
      "name": "Elusiveness",
      "lv": 12,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, permanently add 1 Boost die on your Battle Moves, then place this card in your vault permanently."
+     "text": "From now on, add 1 Boost die to Battle Moves. Place this card in your vault for good."
     },
     {
      "name": "Sweat-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Sweat, gain:\n✦ Your Condition limit increases by 1, and any armor you wear has 1 more Use.\n✦ #Block (1 Physical)."
+     "text": "While 4 or more of your Domain cards are from Sweat:\n✦ When you *Make Camp*, clear 1 more Condition\n✦ Any armor you wear has 1 more Use\n✦ You have #Block (1 Physical)"
     },
     {
      "name": "All Will Be Well",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Make Camp, set this card's counter to 0.\n\nWhen you or another #Player within #Step rolls a Triumph or takes 1 Condition (Afraid), raise the counter by 1 (max 6).\n\nSpend 2 Advantage and lower the counter by 6 to empty 1 segment of a Clock."
+     "text": "When you or another #Player within #Step rolls a Triumph or takes Afraid, raise this card's counter by 1 (max 6).\n\nAt 6, spend **2 Advantage** and set it to 0 to empty 1 segment of a Clock. When you *Make Camp*, set it to 0."
     },
     {
      "name": "Turn of Events",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Make Camp, uncheck all boxes on this card.\n\nWhen you mark HP, check that many boxes, up to your Key Stat.\n\nWhen you clear HP or Conditions, you can uncheck 1 to also clear 1 Condition.\n\nWhen you hit with an attack, you can uncheck any number to add that many 1s to the ᴅᴍɢ."
+     "text": "When you lose HP, check that many boxes on this card (up to your Key Stat). Uncheck them for these:\n✦ *1 box:* when you regain HP or clear a Condition, clear 1 more Condition\n✦ *Any number:* when you hit, deal +1 ᴅᴍɢ for each\n\nWhen you *Make Camp*, uncheck them all."
     },
     {
      "name": "Athlete Emeritus",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, narrate how you focus yourself to reach a higher physical potential. Take 1 Condition (Exhausted or Angry) to gain these benefits until the Scene ends:\n✦ You can move to #Horizon without a roll or spending resources.\n✦ You can't fail a roll to catch up to a creature.\n✦ You climb and swim as well as you walk.\n✦ 2 Boost dice on Moves related to throwing something."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) and say how you focus. Until the Scene ends:\n✦ You can move up to #Horizon without a roll or a cost\n✦ You always catch up with anyone you chase\n✦ You climb and swim as well as you walk\n✦ Add 2 Boost dice when you throw something"
     },
     {
      "name": "Story",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Camp, share a story about a difficult moment you overcame in the past. You and every #Player within #Step regain 1 HP and clear 1 Condition, and add 1 Boost die to your next Move.\n\nWhen you use this card, you can place it in your vault to immediately recall a card with a Recall Cost of 2 or less for free."
+     "text": "Once per Camp, tell a story about something hard you overcame. You and every #Player within #Step regain 1 HP, clear 1 Condition, and add 1 Boost die to your next Move.\n\nThen you can place this card in your vault to recall a card with a Recall Cost of 2 or less for free."
     },
     {
      "name": "Superhuman Effort",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, you can take 1 Condition (Exhausted or Angry) to take an extra move right after your own action, as if a #Companion had joined you. The Oracle makes a soft Move.\n\nWhen you place this card in your vault, you can spend 2 Advantage to clear 1 Condition or 1 Use of armor."
+     "text": "✦ Once per Scene, take **1 Condition** (Exhausted or Angry) to take another turn right after your own. The Oracle makes a soft Move\n✦ When you place this card in your vault, spend **2 Advantage** to clear 1 Condition or restore 1 Use of armor"
     },
     {
      "name": "Unlimited Freedom",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "Add half your Key Stat (rounded down) to all your Moves.\n\nWhen you move, you can treat #Field as #Step and #Step as #Field, whichever benefits you."
+     "text": "✦ Add 1 Boost die to all your Moves\n✦ When you move, #Field can count as #Step, and #Step as #Field, whichever helps you"
     }
    ],
    "color": "#074955"
@@ -54174,147 +54174,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Choose a non-hostile #Being within #Step and take 1 Condition (Exhausted or Angry). You add 1 Boost die to all Moves against it when interacting with it socially. This benefit lasts until you next **Make Camp**."
+     "text": "Take **1 Condition** (Exhausted or Angry) and choose a #Being within #Step that isn't hostile. Until you next *Make Camp*, add 1 Boost die to every social Move with them."
     },
     {
      "name": "Helping Hand",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Camp***, you can Aid Another as a free action."
+     "text": "Once per Camp, you can *Aid Another* without using your Action."
     },
     {
      "name": "Where It Is Needed",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll Advantage, you can give 2 of it to another #Player instead: they add 1 Boost die to their next Move. The roll still succeeds or fails as normal."
+     "text": "When you roll Advantage, you can give **2 Advantage** of it to another #Player. They add 1 Boost die to their next Move."
     },
     {
      "name": "Keen Insight",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "When you interact socially with a #Being, you can spend any amount of Advantage and choose one of these to discern about it:\n✦ Whether it is being genuine.\n✦ Whether it is intent on violence.\n✦ Whether it is intent on escape.\n✦ Whether it is being tight-lipped.\n\nFor each Advantage spent, add 1 Boost die on your next Move against the target."
+     "text": "When you talk with a #Being, spend any amount of Advantage and ask 1 of these. Add that many Boost dice to your next Move against them (max 3).\n✦ Are they being honest?\n✦ Do they mean to fight?\n✦ Do they mean to run?\n✦ Are they holding something back?"
     },
     {
      "name": "Reposition",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When you move as part of another action, you can spend any amount of Advantage. For each Advantage spent, a #Companion of your choice can move up to #Step from their current position."
+     "text": "When you move as part of something else, spend any amount of Advantage. For each, 1 #Companion can move up to #Step."
     },
     {
      "name": "Choice Words",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, choose a non-hostile #Being within #Step that you're interacting with. You can mark any amount of Conditions to make the target take 1 Condition (Exhausted or Afraid) for every Conditions you marked."
+     "text": "Once per Scene, choose a #Being within #Step that you're talking with and that isn't hostile. Take any number of Conditions. They mark that many Escalations."
     },
     {
      "name": "Versatile Trickster",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "You can ignore the #Burdened tag when equipping Primary weapons.\n\nAdditionally, when a #Foe makes a Move that deals ᴅᴍɢ, you can take 1 Condition (Exhausted or Angry) to make that ᴅᴍɢ use the minimum value of one of its dice."
+     "text": "✦ Ignore #Burdened on Primary weapons\n✦ When a #Foe's Move deals ᴅᴍɢ, take **1 Condition** (Exhausted or Angry) to lower it by 1"
     },
     {
      "name": "Bait and Switch",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, you can swap places with a #Companion within #Step. After doing so, the next attack from each #Foe now within #Step of you deals 1 extra ᴅᴍɢ. "
+     "text": "Once per Scene, swap places with a #Companion within #Step. The next attack from each #Foe within #Step of you deals +1 ᴅᴍɢ."
     },
     {
      "name": "Cunning Edge",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Your weapon hits deal +1 ᴅᴍɢ. ***Once per Scene***, one of them adds your Intellect, Cunning or Presence instead."
+     "text": "Your weapon hits deal +1 ᴅᴍɢ. Once per Scene, one of them deals extra ᴅᴍɢ equal to your Intellect, Cunning or Presence instead."
     },
     {
      "name": "Backup Plan",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When swapping this card with a card in your vault, you can ignore the Recall Cost to swap the card. Once this card has been swapped into your vault, it can't be swapped out until you next **Make Camp**."
+     "text": "You can swap this card for one in your vault without paying the Recall Cost. Then you can't recall this card until you next *Make Camp*."
     },
     {
      "name": "Resourceful",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, describe how something you have on hand helps you in a pinch. If you do, you can spend 3 Advantage in place of marking 1 Use of armor, 1 Condition, or 1 HP."
+     "text": "Once per Camp, say how something you carry helps you. Spend **3 Advantage** instead of marking a Use of armor, taking a Condition or losing 1 HP."
     },
     {
      "name": "Opportunistic",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "When you deal ᴅᴍɢ to a #Foe that has a condition, it also takes 1 Condition (Ashamed or Angry) in addition to losing HP."
+     "text": "Once per Scene, when you deal ᴅᴍɢ to a #Foe that has already marked an Escalation, it marks 1 more."
     },
     {
      "name": "Second Chance",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Failure on a **Face the Odds** roll, you can reroll it and use the new result. If the reroll is still a Failure, the Oracle makes a soft Move."
+     "text": "When you roll a Failure to *Face the Odds*, you can reroll. If it's still a Failure, the Oracle makes a soft Move."
     },
     {
      "name": "Silver Tongue",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "When you add a Trait to a roll to interact socially with a #Being, you gain double the value of that Trait."
+     "text": "When you use a Trait to talk with a #Being, add 1 more Boost die."
     },
     {
      "name": "Tact-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "0",
-     "text": "While 4 or more of your Domain cards are from Tact, gain:\n✦ 1 Boost die on all your Traits.\n✦ ***Once per Camp***, you can Aid Another one extra time without spending Advantage."
+     "text": "While 4 or more of your Domain cards are from Tact:\n✦ When you use a Trait, add 1 more Boost die\n✦ Once per Camp, you can *Aid Another* 1 extra time for free"
     },
     {
      "name": "Coordinated Attack",
      "lv": 14,
      "type": "Ability",
      "recall": "3",
-     "text": "***Once per Camp***, spend 4 Advantage and choose two #Companions. Each makes an **attack** against the same #Foe with 1 Boost die, and their ᴅᴍɢ is added together before it is applied."
+     "text": "Once per Camp, spend **4 Advantage** and choose 2 #Companions. Each attacks the same #Foe with 1 Boost die, and their ᴅᴍɢ counts as 1 hit."
     },
     {
      "name": "Two to Tango",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 3 Advantage and choose a #Foe within #Horizon. Once each time the Oracle makes a soft Move with that #Foe, you can move to within #Step of your current position. This effect ends at the end of the Scene, when the #Foe loses its last HP, or when you use this ability on a new target."
+     "text": "Spend **3 Advantage** and choose a #Foe within #Horizon. Each time the Oracle makes a soft Move with it, you can move within #Step. This lasts until the Scene ends, the #Foe is defeated, or you choose another."
     },
     {
      "name": "Ear for Deceit",
      "lv": 16,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, automatically add it to your loadout. It doesn't take up a loadout slot. While this card is in your loadout, you always know when a creature tells a lie."
+     "text": "When you take this card, add it to your loadout. It doesn't take up a loadout slot. You always know when a creature tells a lie."
     },
     {
      "name": "The Best Laid Plans",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "You can spend Advantage instead of marking Strain to swap cards from your vault into your loadout. You can take 1 Condition (Exhausted or Torn) to let a #Companion do the same when they swap cards."
+     "text": "You can spend Advantage instead of marking Strain to swap cards from your vault into your loadout. Take **1 Condition** (Exhausted or Torn) to let a #Companion do the same."
     },
     {
      "name": "Calculated Gambit",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Make Camp, check boxes on this card equal to your Key Stat. When you or another #Player rolls a Success with Threat, you can uncheck 1 to stop the Oracle from making a Move. The Oracle can still spend Threat to interrupt as normal."
+     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat. When you or another #Player rolls a Success with Threat, uncheck 1 to stop the Oracle from making a Move. The Oracle can still spend Threat as normal."
     },
     {
      "name": "Daring Maneuver",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "At any time when the Oracle isn't making a Move, you can place this card in your vault. When you do, you and every #Companion can immediately move up to #Field from your current positions. Play then continues as normal."
+     "text": "When the Oracle isn't making a Move, you can place this card in your vault. You and every #Companion move up to #Field at once."
     }
    ],
    "color": "#E9B000"
@@ -54328,154 +54328,154 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "While you wear no armor, gain #Block (1 Physical/Magical) with Uses equal to your Key Stat. They come back when you *Make Camp*."
+     "text": "While you wear no armor, you have #Block (1 Physical/Magical) with Uses equal to your Key Stat. They come back when you *Make Camp*."
     },
     {
      "name": "Forceful Shove",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Make an **attack** with your Primary weapon against a #Foe within #Touch. **✷On a Success**, you deal ᴅᴍɢ and knock it [[Prone]]. **✷On a Success with no Threat**, it is also **[[Harried]]**."
+     "text": "Attack a #Foe within #Touch with your Primary weapon.\n✷ **Success:** deal your ᴅᴍɢ, and it's [[Prone]] and [[Harried]].\n✷ **Success with Threat:** the same, but it isn't [[Harried]]."
     },
     {
      "name": "I Am Your Shield",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Companion within #Step would take ᴅᴍɢ, take 1 Condition (Exhausted or Angry) to stand in the way and become the target of the attack instead. When you take ᴅᴍɢ from it, you can mark any number of Uses of your armor."
+     "text": "**Reaction.** When a #Companion within #Step would take ᴅᴍɢ, take **1 Condition** (Exhausted or Angry) to stand in the way. The attack hits you instead, and you can mark any number of Uses of armor against it."
     },
     {
      "name": "Body Basher",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "You use the full force of your body in a fight. When you hit with a weapon **attack** within #Touch, add 1 Boost die to your ᴅᴍɢ."
+     "text": "Your weapon hits within #Touch deal +1 ᴅᴍɢ."
     },
     {
      "name": "Bold Presence",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "When you **Pull Strings** by standing your ground or showing courage, you can roll +BRA instead of +PRE."
+     "text": "When you *Pull Strings* by standing your ground or showing courage, you can roll Brawn instead of Presence."
     },
     {
      "name": "Critical Inspiration",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "*Once per Scene*, when you take a #Foe out, every #Player within #Step adds 1 Boost die to their next Move."
+     "text": "Once per Scene, when you take a #Foe out, every #Player within #Step adds 1 Boost die to their next Move."
     },
     {
      "name": "Stand With Me",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "*Once per Scene*, when another #Player within #Step rolls a Failure, you can take **1 Condition** (Exhausted or Torn) to stand with them: they reroll one die and keep the new result."
+     "text": "Once per Scene, when another #Player within #Step rolls a Failure, take **1 Condition** (Exhausted or Torn) to stand with them. They reroll 1 die."
     },
     {
      "name": "Combat Recovery",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Triumph on a Battle Move, clear 1 marked Condition."
+     "text": "When you roll a Triumph on a Battle Move, clear 1 Condition."
     },
     {
      "name": "Goad Them On",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Describe how you taunt a #Foe within #Room and Pull Strings against it. **✷On a Success**, it takes 1 Condition (Angry). The next time it acts, it must target you with an attack, and you roll Face the Odds against it with 1 Boost die. **✷On a Success with Threat**, it works, but take 1 Condition (Angry or Exhausted)."
+     "text": "Say how you taunt a #Foe within #Room, and *Pull Strings* on it.\n✷ **Success:** it marks 1 [[Escalation]]. The next time it acts, it must attack you, and you add 1 Boost die to your Battle Move against it.\n✷ **Success with Threat:** the same, but take **1 Condition** (Angry or Exhausted)."
     },
     {
      "name": "Support Tank",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "When another #Player within #Room rolls a Failure, spend 3 Advantage to let them reroll either die."
+     "text": "When another #Player within #Room rolls a Failure, spend **3 Advantage** to let them reroll 1 of their dice."
     },
     {
      "name": "Armorer",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "While you wear armor, gain #Block (1 Physical). When you repair your armor while you **Make Camp**, your #Companions also restore 1 Use of their armor."
+     "text": "✦ While you wear armor, you have #Block (1 Physical)\n✦ When you *Make Camp*, each #Companion's armor has 1 more Use until you next do"
     },
     {
      "name": "Rousing Strike",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when you hit a #Boss or a #Foe bigger than you, every #Companion who sees it regains 1 HP."
+     "text": "Once per Scene, when you hit a #Boss or a #Foe bigger than you, every #Companion who sees it regains 1 HP."
     },
     {
      "name": "Inevitable",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you roll a Failure, your next roll adds 1 Boost die."
+     "text": "When you roll a Failure, add 1 Boost die to your next roll."
     },
     {
      "name": "Rise Up",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "Gain #Block (1 Physical). When you lose HP from an attack, clear 1 Condition."
+     "text": "✦ You have #Block (1 Physical)\n✦ When an attack costs you HP, clear 1 Condition"
     },
     {
      "name": "Shrug It Off",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "When ᴅᴍɢ would make you mark 1 **Condition**, you can take **1 Condition** (Exhausted or Angry) instead. When you do, roll a d6. On a 3 or lower, this card goes to your vault."
+     "text": "When you would lose HP, take **1 Condition** (Exhausted or Angry) to lose 1 less. Then roll a d6. On 1 to 3, this card goes to your vault."
     },
     {
      "name": "Valor-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Valor, gain:\n✦ #Block (1 Physical/Magical).\n✦ When you lose HP without marking a Use of armor, restore 1 Use of armor."
+     "text": "While 4 or more of your Domain cards are from Valor:\n✦ You have #Block (1 Physical/Magical)\n✦ When you lose HP without marking a Use of armor, restore 1 Use"
     },
     {
      "name": "Full Surge",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Camp***, take **1 Condition** (Exhausted or Angry) to throw everything you have into the fight. Until the Scene ends, your **attacks** add 1 Boost die and you can't be knocked [[Prone]], **[[Restrained]]**, or **[[Pinned]]**."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) to give the fight all you have. Until the Scene ends, your attacks add 1 Boost die, and you can't be [[Prone]], [[Restrained]] or [[Pinned]]."
     },
     {
      "name": "Ground Pound",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 3 Advantage to strike the ground where you stand and make an attack against all #Foes within #Step. **✷On a Success**, each is thrown back to #Field and takes 3 physical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Spend **3 Advantage** to strike the ground, and attack every #Foe within #Step.\n✷ **Success:** each takes 3 physical ᴅᴍɢ and is thrown back to #Field.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Stand Your Ground",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "Describe the stance you take and spend 2 Advantage. Until you move, roll a Failure, or the Oracle spends 3 Threat to end it, no #Foe can reach a #Companion behind you without getting past you first. A #Foe that tries is pulled to #Touch of you and takes 1 Condition (Afraid)."
+     "text": "Say what stance you take, and spend **2 Advantage**. No #Foe can reach a #Companion behind you without getting past you first. One that tries is pulled to #Touch of you and marks 1 [[Escalation]].\n\nThis lasts until you move, you roll a Failure, or the Oracle spends 3 Threat."
     },
     {
      "name": "First Into the Fray",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "When you're the first to make an **attack** against a #Foe in a Scene, every #Companion who attacks it before the Oracle's next Move with it deals +1 ᴅᴍɢ."
+     "text": "When you're the first to attack a #Foe in a Scene, every #Companion who attacks it before the Oracle's next Move with it deals +1 ᴅᴍɢ."
     },
     {
      "name": "Unbreakable",
      "lv": 18,
      "type": "Ability",
      "recall": "4",
-     "text": "When you drop to 0 HP, instead of Facing Death, you can roll a 1 and regain that much HP. Then this card goes to your vault."
+     "text": "When you would have to *Face Death*, regain 3 HP instead. Then this card goes to your vault."
     },
     {
      "name": "Unyielding Armor",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when you would mark a Use of armor, #Block without marking it."
+     "text": "Once per Scene, lower a hit with your armor without marking a Use."
     }
    ],
    "color": "#B96860"
@@ -54489,140 +54489,140 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you make an **attack** within #Touch, spend 2 Advantage to unleash a rapid succession of strikes. Divide your ᴅᴍɢ however you choose among any number of #Foes within #Touch."
+     "text": "When you attack within #Touch, spend **2 Advantage** to strike in a blur. Split your ᴅᴍɢ however you like between any #Foes within #Touch."
     },
     {
      "name": "Reflexive Blur",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "You vibrate and weave unpredictably. Add 1 Boost die on your Battle Moves. When an attack from beyond #Touch targets you, take 1 Condition (Exhausted or Angry) to add 2 more Boost dice to that roll."
+     "text": "Add 1 Boost die to Battle Moves. When an attack from beyond #Touch targets you, take **1 Condition** (Exhausted or Angry) to add 2 more."
     },
     {
      "name": "Slipstream",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "Take 1 Condition (Exhausted or Angry) to move up to #Field instead of #Step without a roll. You can also leave #Touch of a #Foe without it getting a free strike at you."
+     "text": "Take **1 Condition** (Exhausted or Angry) to move up to #Field without a roll. You can also leave #Touch of a #Foe without it getting a free strike at you."
     },
     {
      "name": "Supersonic Blitz",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Angry) to sprint up to #Field without a roll. If you pass within #Touch of any #Foes along the path, spend 2 Advantage to make a single **attack** against up to three of them, dealing your primary weapon's ᴅᴍɢ to each you hit."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) to run up to #Field without a roll. If you pass within #Touch of any #Foes, spend **2 Advantage** to make 1 attack against up to 3 of them. Each one you hit takes your Primary weapon's ᴅᴍɢ."
     },
     {
      "name": "Wall-Runner",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "You can run across liquids, vertical walls, and ceilings at full speed. As long as you don't end a Move on a vertical surface or liquid without support, treat sheer surfaces and water as flat open terrain."
+     "text": "You can run at full speed on walls, ceilings and water, as if they were flat ground. You can't end a Move there without something to hold you up."
     },
     {
      "name": "Catch and Return",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When a physical ranged attack or projectile targets you or a #Companion within #Room, take 1 Condition (Ashamed or Exhausted) and **Face the Odds** using Agility. **✷On a Success**, you snatch the projectile out of the air and the attack is stopped. **✷On a Success with no Threat**, you can also spend 2 Advantage to immediately throw it at a #Foe within #Field, dealing 2 physical ᴅᴍɢ."
+     "text": "**Reaction.** When a physical ranged attack targets you or a #Companion within #Room, take **1 Condition** (Ashamed or Exhausted) and *Face the Odds* with Agility.\n✷ **Success:** you snatch it out of the air, and the attack stops. Spend **2 Advantage** to throw it at a #Foe within #Field for 2 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but you can't throw it."
     },
     {
      "name": "Friction Vacuum",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 2 Advantage to sprint in a tight circle around a point within #Room. Make one attack against every #Foe within #Step of that point. **✷On a Success**, each takes 1 physical ᴅᴍɢ, loses its air, and is **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, not **[[Vulnerable]]**, or it ends after your next Move."
+     "text": "Spend **2 Advantage** to run in a tight circle around a point within #Room, and make 1 attack against every #Foe within #Step of it.\n✷ **Success:** each takes 1 physical ᴅᴍɢ, loses its breath, and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but they aren't [[Vulnerable]]."
     },
     {
      "name": "Molecular Phasing",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to vibrate your molecules at high frequency until your next Move resolves. While phasing, you can pass freely through solid barriers up to 5 feet thick. If you would take physical ᴅᴍɢ while phasing, spend 2 Advantage to ignore it entirely."
+     "text": "Take **1 Condition** (Exhausted or Angry) to vibrate so fast that you can pass through anything solid up to 5 ft thick, until your next Move is done. If you would take physical ᴅᴍɢ before then, spend **2 Advantage** to ignore it."
     },
     {
      "name": "Momentum Strike",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "When you move from #Field or #Horizon directly to #Touch of a #Foe and immediately make an **attack**, add your Agility plus 1 to your ᴅᴍɢ."
+     "text": "When you move from #Field or #Horizon straight to #Touch of a #Foe and attack it at once, deal extra ᴅᴍɢ equal to 1 + your Agility."
     },
     {
      "name": "Cyclone Barrage",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, spend 3 Advantage to spin your arms or run in a gale-force funnel. Make one attack against every #Foe within #Room. **✷On a Success**, each takes 2 physical ᴅᴍɢ, is knocked back to #Field, and falls [[Prone]]. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Once per Scene, spend **3 Advantage** to spin up a gale, and make 1 attack against every #Foe within #Room.\n✷ **Success:** each takes 2 physical ᴅᴍɢ, is thrown back to #Field, and is [[Prone]].\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Speed of Thought",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when the Oracle makes a soft Move or a #Foe is about to attack a #Companion, take 1 Condition (Exhausted or Angry) and spend 2 Advantage to act first, taking one full Move before it resolves."
+     "text": "Once per Scene, when the Oracle makes a soft Move or a #Foe is about to attack a #Companion, take **1 Condition** (Exhausted or Angry) and spend **2 Advantage** to act first. Take 1 full Move before it happens."
     },
     {
      "name": "Hyper-Accelerated Metabolism",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you Take a Breather, clear 1 additional HP and 2 additional Conditions as your cells regenerate in minutes. You are also **Resilient** to mundane toxins, diseases, and paralytics."
+     "text": "✦ When you *Take a Breather*, regain 1 more HP and clear 2 more Conditions\n✦ You're Resilient to ordinary toxins, diseases and paralysis"
     },
     {
      "name": "Intercept Hazard",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When an environmental hazard, trap, or collapsing structure threatens you or your #Companions within #Field, take 1 Condition (Ashamed or Exhausted) to sprint through the area and carry up to two #Companions or bystanders to safety within #Field before the hazard triggers."
+     "text": "**Reaction.** When a hazard, a trap or something collapsing threatens anyone within #Field, take **1 Condition** (Ashamed or Exhausted) to run in and carry up to 2 people to safety within #Field before it hits."
     },
     {
      "name": "Infinite Relay",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "When another #Player within #Field makes an **attack** or a physical Move, take 1 Condition (Exhausted or Angry) to instantly sprint to their side, give them 1 Boost die on that Move, and return to your original position without a Face the Odds roll."
+     "text": "When another #Player within #Field attacks or makes a physical Move, take **1 Condition** (Exhausted or Angry) to run to their side and back without a roll. They add 1 Boost die."
     },
     {
      "name": "Velocity-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Velocity, gain:\n✦ Add 1 Boost die when you roll Agility.\n✦ 1 Boost die on your Battle Moves.\n✦ Once per Scene, when you roll a Success with Threat on an Agility or movement roll, treat it as a Success."
+     "text": "While 4 or more of your Domain cards are from Velocity:\n✦ Add 1 Boost die when you roll Agility\n✦ Add 1 Boost die to Battle Moves\n✦ Once per Scene, when you roll a Success with Threat with Agility or to move, make it a plain Success"
     },
     {
      "name": "Relativistic Strike",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Scene, build up maximum speed across the battlefield. Spend 3 Advantage and make an attack against a #Foe within #Touch. **✷On a Success**, deal your weapon's ᴅᴍɢ plus 3 physical ᴅᴍɢ. **✷On a Success with no Threat**, the shock wave also leaves it **[[Stunned]]** until you or a #Companion next makes a Move."
+     "text": "Once per Scene, build up to full speed. Spend **3 Advantage** and attack a #Foe within #Touch.\n✷ **Success:** deal your weapon's ᴅᴍɢ +3, and it's [[Stunned]] until your side makes its next Move.\n✷ **Success with Threat:** the same, but it isn't [[Stunned]]."
     },
     {
      "name": "Afterimage Mirage",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "When an attack targets you, take 1 Condition (Angry or Exhausted) to project holographic speed-mirages and roll a d6. On a 3+, the attack strikes an empty afterimage and deals no ᴅᴍɢ. This lasts until you take ᴅᴍɢ or make your next Move."
+     "text": "**Reaction.** When an attack targets you, take **1 Condition** (Angry or Exhausted) to leave images of yourself behind, and roll a d6. On 3 or more, it hits an image and deals no ᴅᴍɢ. The images also work against other attacks until you take ᴅᴍɢ or make a Move."
     },
     {
      "name": "One with the Speedstream",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Camp, take 1 Condition (Exhausted or Torn) to unlock unchecked hyper-velocity until the Scene ends. You don't need to roll to cross any distance, you add 2 Boost dice on your Battle Moves, and each time you make an attack, you can also attack a second #Foe within range with the same roll."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) to break every speed limit until the Scene ends:\n✦ You can cross any distance without a roll\n✦ Add 2 Boost dice to Battle Moves\n✦ When you attack, the same roll also attacks a second #Foe in range"
     },
     {
      "name": "Chronal Rewind",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "When a catastrophe, the death of a #Companion, or a massive blast occurs, you can push past the light barrier. ***Once per Camp***, spend 4 Advantage and take 1 Condition (Exhausted or Torn) to rewind local time by a few seconds. The Scene resets to the moment before it: all ᴅᴍɢ, Conditions, and Threat the Oracle spent during that action are undone, and you act first."
+     "text": "Once per Camp, when a disaster, a huge blast or a #Companion's death happens, spend **4 Advantage** and take **1 Condition** (Exhausted or Torn) to turn time back a few seconds. The Scene returns to the moment before. All ᴅᴍɢ, Conditions and Threat spent since then are undone, and you act first."
     },
     {
      "name": "Hundred-Fist Tempest",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 4 Advantage to deliver a blinding barrage of thousands of punches in a fraction of a second. Make an attack against a #Foe within #Touch. **✷On a Success**, deal 6 physical ᴅᴍɢ and it takes 1 Condition (Exhausted or Afraid). **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Spend **4 Advantage** to land thousands of punches in a blink, and attack a #Foe within #Touch.\n✷ **Success:** deal 6 physical ᴅᴍɢ, and it marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     }
    ],
    "color": "#009FE0"
@@ -54636,154 +54636,154 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you have a few minutes of peace, roll +your Mixture Stat. **✷On a Success**, choose one option and apply it to a #Being within #Touch:\n✦ Warrior's Oil: Spend 2 Advantage: its weapon deals +1 ᴅᴍɢ until you next Make Camp, and ***once per Scene*** one of its hits adds your Key Stat (min 1) instead.\n✦ Stamina Unguent: Spend 2 Advantage to let it clear 1 Condition when it next Makes Camp. Once per #Companion.\n**✷On a Success with Threat**, choose 1: half as much (min 1), or it ends after your next Move."
+     "text": "With a few quiet minutes, roll +your Mixture Stat to make an oil for a #Being within #Touch.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\n✦ *Warrior's Oil:* spend **2 Advantage**. Until you next *Make Camp*, its weapon deals +1 ᴅᴍɢ. Once per Scene, 1 hit deals extra ᴅᴍɢ equal to your Key Stat (min 1) instead\n✦ *Stamina Unguent:* spend **2 Advantage**. It clears 1 Condition right away. This works once per #Companion until you next *Make Camp*"
     },
     {
      "name": "Improvised Mixture",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you spend a Mixture, you can raise this card's counter by 1, up to your Mixture Stat, even if this card is in your vault.\n\nRoll+your Mixture Stat against a #Foe within #Step. **✷On a Success**, it takes 2 magical ᴅᴍɢ and is Corroded until the Scene ends or the Oracle spends a Move to end it, and its armor can't #Block. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, not Corroded, or it ends after your next Move.\n\nYou can spend 2 Advantage to lower the counter by any amount (up to your Mixture Stat) to deal +1 ᴅᴍɢ for each. When you Make Camp, set it to 0."
+     "text": "When you spend a Mixture, you can raise this card's counter by 1 (up to your Mixture Stat), even while this card is in your vault. When you *Make Camp*, set it to 0.\n\nRoll +your Mixture Stat against a #Foe within #Step.\n✷ **Success:** deal 2 magical ᴅᴍɢ, and its armor can't #Block until the Scene ends or the Oracle spends a Move. Spend **2 Advantage** to lower the counter by any amount and deal +1 ᴅᴍɢ for each.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or its armor still works."
     },
     {
      "name": "Mixture",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "You can't take this as a Domain card. Take this card permanently if any of your Domains is Vial. It doesn't take up a loadout slot.\n\nMixture Stat: When you take this card, choose Agility, Intellect, Cunning, or your Key Stat as your Mixture Stat, used for all Vial rolls.\n\nMixtures: When you Make Camp, set this card's counter to your Mixture Stat. These are your Mixtures, and some Vial cards spend them.\n\nBetween Scenes, you can spend 2 Advantage to set the counter back to your Mixture Stat."
+     "text": "You get this card for free if one of your Domains is Vial. It can't be taken like other cards, and it doesn't take up a loadout slot.\n\n**Mixture Stat:** choose Agility, Intellect, Cunning or your Key Stat. You use it for every Vial roll.\n\n**Mixtures:** when you *Make Camp*, set this card's counter to your Mixture Stat. Some Vial cards spend these. Between Scenes, spend **2 Advantage** to refill them."
     },
     {
      "name": "Smoke Bomb",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +your Mixture Stat. **✷On a Success**, you can spend 1 Mixture to raise a smoke screen in a #Step area within #Room. Choose one:\n✦ Creatures inside suffer Vertigo until they make a Move: #Players add 1 Setback die to that Move, and a #Foe's next attack deals 1 less ᴅᴍɢ.\n✦ Creatures inside are **[[Hidden]]** until they make a Move.\n**✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Roll +your Mixture Stat.\n✷ **Success:** spend 1 Mixture to fill an area within #Room, the size of #Step, with smoke. Choose 1 of the options below.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\n✦ *Choking smoke:* until they make a Move, #Players inside add 1 Setback die to it, and #Foes inside deal 1 less ᴅᴍɢ with their next attack\n✦ *Thick smoke:* everyone inside is [[Hidden]] until they make a Move"
     },
     {
      "name": "Alchemical Poisons",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "While this card is in your loadout, when you add a Trait to an attack and spend a Mixture, the targets are **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it.\n\nWhen you have a few minutes of peace, roll +your Mixture Stat. **✷On a Success**, choose one and apply it to a #Being within #Touch:\n✦ Antidote: Spend 3 Advantage. Clear all poisons on the target and make it Resilient to Venom until the Scene ends.\n✦ Sluggish Toxin: Spend 2 Advantage. The target's next weapon hit also Restrains its victim until it next acts.\n✦ Instant Poison: Spend 2 Advantage. Add 1 physical ᴅᴍɢ to its weapon's next ᴅᴍɢ.\n**✷On a Success with Threat**, it works, but it ends after your next Move."
+     "text": "When you use a Trait on an attack and spend a Mixture, the targets are [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n\nWith a few quiet minutes, roll +your Mixture Stat to make something for a #Being within #Touch.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\n✦ *Antidote:* spend **3 Advantage**. Every poison on it ends, and it's Resilient to Venom until the Scene ends\n✦ *Sluggish Toxin:* spend **2 Advantage**. Its next weapon hit leaves the target [[Restrained]] until it next acts\n✦ *Instant Poison:* spend **2 Advantage**. Its next weapon hit deals +1 physical ᴅᴍɢ"
     },
     {
      "name": "Deflagration",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +your Mixture Stat against every #Foe in a #Step area within #Room. **✷On a Success**, you can spend 1 Mixture to push every #Foe you succeeded against out of the area, up to its own #Step range. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Angry).\n\nWhen you place this card in your vault, gain 1 Mixture."
+     "text": "Roll +your Mixture Stat against every #Foe in an area within #Room, the size of #Step.\n✷ **Success:** spend 1 Mixture to throw them all out of the area, up to #Step away.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\nWhen you place this card in your vault, gain 1 Mixture."
     },
     {
      "name": "Alchemical Balms",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "When you have a few minutes of peace, roll +your Mixture Stat. **✷On a Success**, choose one and apply it to a #Being within #Touch:\n✦ Repairing Balm: Spend 2 Advantage. The target regains 1 HP or 1 Use of armor.\n✦ Calming Balm: Spend 3 Advantage. The target gains +1 Downtime the next time it Enjoys Downtime.\n✦ Encouraging Balm: Spend 3 Advantage. The next time the target spends Advantage, it spends 1 less.\n**✷On a Success with Threat**, half as much (min 1)."
+     "text": "With a few quiet minutes, roll +your Mixture Stat to make a balm for a #Being within #Touch.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Repairing Balm:* spend **2 Advantage**. It regains 1 HP or restores 1 Use of armor\n✦ *Calming Balm:* spend **3 Advantage**. It has 1 more Downtime the next time it can *Enjoy Downtime*\n✦ *Encouraging Balm:* spend **3 Advantage**. The next time it spends Advantage, it spends 1 less"
     },
     {
      "name": "Demolition",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 1 Mixture and roll +your Mixture Stat. **✷On a Success**, every #Foe in a #Step area within #Room takes 2 magical ᴅᴍɢ and takes 1 Condition (Torn or Exhausted). It deals double ᴅᴍɢ to #Objects. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only.\n\nSpecial: If you have Deflagration in your loadout, you can apply it to the targets you succeeded against by taking 1 Condition (Exhausted or Torn)."
+     "text": "Spend 1 Mixture and roll +your Mixture Stat against every #Foe in an area within #Room, the size of #Step.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and marks 1 [[Escalation]]. #Objects take double ᴅᴍɢ.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only.\n\nIf you also have Deflagration in your loadout, take **1 Condition** (Exhausted or Torn) to throw them out of the area too."
     },
     {
      "name": "Alchemical Improv",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "When you Aid Another or add a Trait to a Move, after rolling you can take 1 Condition (Exhausted or Angry) to roll 1 Boost die and add what it shows. Its face can do more:\n✦ Blank: The target takes 1 Condition (Exhausted or Afraid).\n✦ Advantage: The target adds 1 Boost die to their next Move.\n✦ Success and Advantage: The target clears 1 Condition and adds 1 Boost die to their next Move."
+     "text": "After you roll to *Aid Another* or use a Trait, take **1 Condition** (Exhausted or Angry) to roll 1 more Boost die and add it. Its face also does something to whoever the Move is about:\n✦ *Blank:* a #Player takes Exhausted or Afraid, and a #Nonplayer marks 1 [[Escalation]]\n✦ *Advantage:* they add 1 Boost die to their next Move\n✦ *Success and Advantage:* they clear 1 Condition and add 1 Boost die to their next Move"
     },
     {
      "name": "Alchemical Potions",
      "lv": 6,
      "type": "Ability",
      "recall": "3",
-     "text": "When you have a few minutes of peace, roll +your Mixture Stat. **✷On a Success**, choose one option and create a consumable from this list, which lasts until you next **Make Camp**:\n✦ Stat Potion: Spend 2 Advantage for a Stat potion, or 3 Advantage for a major Stat potion.\n✦ Life or Stamina Potion: Spend 3 Advantage for a minor potion, or 4 Advantage for a regular one."
+     "text": "With a few quiet minutes, roll +your Mixture Stat to brew a potion. It lasts until you next *Make Camp*.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Stat potion:* spend **2 Advantage**, or **3 Advantage** for a major one\n✦ *Life or Stamina potion:* spend **3 Advantage** for a minor one, or **4 Advantage** for a regular one"
     },
     {
      "name": "Acid Flask",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "Roll +your Mixture Stat. **✷On a Success**, you can spend 1 Mixture to destroy a wall or some other non-magical solid surface or object within #Step, releasing a lot of acrid colored smoke in the process.\n\nYou can target a #Foe instead to inflict [[Suffering]] (acid) on it and make it [[Vulnerable]] until the Scene ends or the Oracle spends a Move to end it.\n\nWhen you use this card, you can place it in your vault instead of spending a Mixture."
+     "text": "Roll +your Mixture Stat.\n✷ **Success:** spend 1 Mixture to melt a wall or anything solid and nonmagical within #Step, with a lot of bitter, colored smoke. Or throw it at a #Foe: it takes [[Suffering]] (acid) and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\nYou can place this card in your vault instead of spending a Mixture."
     },
     {
      "name": "Alchemical Fumigations",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "When you have a few minutes of peace, roll +your Mixture Stat. **✷On a Success**, choose one and apply it to yourself and every #Companion within #Step:\n✦ Stimulating Incense: Spend 2 Advantage per target. The targets add 1 Boost die to your next Move. You gain 1 Mixture.\n✦ Serenity Incense: Spend 4 Advantage. The targets gain +1 Downtime the next time they Enjoy Downtime.\n✦ Grounding Incense: Spend 3 Advantage. The targets add 1 Boost die to their next Move.\n**✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "With a few quiet minutes, roll +your Mixture Stat to burn incense for yourself and every #Companion within #Step.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Stimulating:* spend **2 Advantage** for each target. They add 1 Boost die to their next Move, and you gain 1 Mixture\n✦ *Serenity:* spend **4 Advantage**. Everyone has 1 more Downtime the next time they *Enjoy Downtime*\n✦ *Grounding:* spend **3 Advantage**. Everyone adds 1 Boost die to their next Move"
     },
     {
      "name": "Glue",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you have a few minutes of peace, you can give yourself and your fellow #Players 1 Boost die on climbing a surface.\n\nIn addition, roll +your Mixture Stat. **✷On a Success**, you can spend 1 Mixture to fill a #Step area within #Room with glue. #Foes you succeeded against in the area, and any #Foe that enters it while it lasts, are **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it.\n\nWhen you use this, set this card's counter to your Mixture Stat. When a #Foe would break free of the glue, you can lower it by 1 to stop it, but the Oracle makes a soft Move."
+     "text": "✦ With a few quiet minutes, give every #Player 1 Boost die to climb a surface\n✦ Roll +your Mixture Stat to fill an area within #Room, the size of #Step, with glue\n\n✷ **Success:** spend 1 Mixture. Every #Foe in the glue, and any that enters, is [[Restrained]] until the Scene ends or the Oracle spends a Move. Set this card's counter to your Mixture Stat. When a #Foe would break free, lower it by 1 to stop it, but the Oracle makes a soft Move.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Quality Ingredients",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "Add your Mixture Stat to your ᴅᴍɢ with consumables, and when you spend Mixtures.\n\nOnce per Camp, when you have a few minutes of peace, raise your Mixture card's counter by 2. Describe what you find and how you use it to prepare extra alchemical goodies."
+     "text": "✦ When you use a consumable or spend a Mixture to deal ᴅᴍɢ, deal extra ᴅᴍɢ equal to your Mixture Stat\n✦ Once per Camp, with a few quiet minutes, gain 2 Mixtures. Say what you find and what you make"
     },
     {
      "name": "Here's Your Vial!",
      "lv": 12,
      "type": "Ability",
      "recall": "0",
-     "text": "Your abilities other than melee attacks get increased range, as shown below:\n\n#Touch → #Step → #Room → #Field.\n\nThis has no effect on abilities that already have a range of #Field or longer."
+     "text": "Your abilities reach 1 range farther, except melee attacks: #Touch becomes #Step, #Step becomes #Room, and #Room becomes #Field. #Field and farther stay the same."
     },
     {
      "name": "Vial-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Vial, gain:\n✦ 1 Boost die on your Mixture Stat (max 3).\n✦ When you use a consumable, roll a d8. On an 8, the consumable isn't used up."
+     "text": "While 4 or more of your Domain cards are from Vial:\n✦ Add 1 Boost die when you roll your Mixture Stat\n✦ When you use a consumable, roll a d8. On an 8, it isn't used up"
     },
     {
      "name": "Alchemical Leftovers",
      "lv": 14,
      "type": "Ability",
      "recall": "0",
-     "text": "When you **Make Camp**, every #Companion clears 1 Condition. Roll a d6 twice to find out which potions you managed to brew with your leftovers. If both match, you choose both potions instead:\n\n1. Brawn potion\n\n2. Agility potion\n\n3. Brawn potion\n\n4. Cunning potion\n\n5. Presence potion\n\n6. Intellect potion\n\nThe potions turn bad when you next **Make Camp**."
+     "text": "When you *Make Camp*, roll a d6 twice to see which potions you brewed from what's left. If both match, choose any 2 instead. They go bad when you next *Make Camp*.\n✦ **1 or 3:** Brawn potion\n✦ **2:** Agility potion\n✦ **4:** Cunning potion\n✦ **5:** Presence potion\n✦ **6:** Intellect potion"
     },
     {
      "name": "Master of All Alchemies",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "You immediately identify any potion you can see, taste, or smell. You also estimate its age and the region it was likely brewed in.\n\nYou also gain this Enjoy Downtime activity (1 Downtime):\n\n**Alchemical Improvements:** When you do it, upgrade any 2 consumables to the next rarity (for example, Fine to Grand). The upgrade lasts until you next **Make Camp**."
+     "text": "You know any potion you see, taste or smell, how old it is, and about where it was brewed.\n\nYou also have a new activity when you *Enjoy Downtime*. **Alchemical Improvements** (1 Downtime): raise any 2 consumables to the next rarity, like Fine to Grand, until you next *Make Camp*."
     },
     {
      "name": "Material Shift",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "When you have a few minutes of peace, roll +your Mixture Stat. **✷On a Triumph**, you can spend 4 Advantage and take 1 Condition (Exhausted or Torn) to temporarily change a non-magical object's or structure's material into another. The target must fit within a 3 ft cube.\n\nThis doesn't work on gold, and you can't turn anything into gold.\n\nSpend another 3 Advantage, take 1 Condition (Exhausted or Torn), and place this card in your vault: the change becomes permanent."
+     "text": "With a few quiet minutes, roll +your Mixture Stat. This only works on a Triumph.\n\nSpend **4 Advantage** and take **1 Condition** (Exhausted or Torn) to turn a nonmagical object into another material for a while. It must fit in a 3 ft cube, and gold doesn't work either way.\n\nTo make it last forever, spend **3 Advantage** more, take the other Condition too, and place this card in your vault."
     },
     {
      "name": "Your Papers, Please!",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 1 Mixture and roll +your Mixture Stat. **✷On a Success**, choose a #Foe in a #Step area within #Room and set this card's counter to 4, or 8 if you rolled a Success with no Threat.\n\nEvery time the affected #Foe takes ᴅᴍɢ, it takes extra ᴅᴍɢ equal to the counter + your Mixture Stat. Then lower it by 1. The effect ends when it reaches 0 or when you use this ability again."
+     "text": "Spend 1 Mixture and roll +your Mixture Stat against a #Foe within #Room.\n✷ **Success:** set this card's counter to 8.\n✷ **Success with Threat:** set it to 4.\n\nEach time it takes ᴅᴍɢ, it takes extra ᴅᴍɢ equal to your Mixture Stat (min 1), and you lower the counter by 1. It ends at 0, or when you use this again."
     },
     {
      "name": "Alchemical Elixirs",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "When you have a few minutes of peace, roll +your Mixture Stat. **✷On a Success**, choose one and apply it to a #Player within #Touch:\n✦ Elixir: Spend 3 Advantage. The target adds 1 Boost die to their next Move and 1 more Boost die on every Move until it next Makes Camp.\n✦ Supreme Elixir: Spend 3 Advantage. The target adds 2 Boost dice to their next Move, regains 1 HP, and adds 1 Boost die to every Move until it next Makes Camp. Also raise your Mixture card's counter by 1."
+     "text": "With a few quiet minutes, roll +your Mixture Stat to brew an elixir for a #Player within #Touch.\n✷ **Success:** spend **3 Advantage** and choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Elixir:* they add 1 Boost die to every Move until they next *Make Camp*, and 1 more to the first\n✦ *Supreme Elixir:* the same, but they also regain 1 HP and you gain 1 Mixture. You can only brew 1 per Camp"
     },
     {
      "name": "Diamond Concoction",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "Roll +your Mixture Stat. **✷On a Success**, spend 4 Advantage and take 1 Condition (Exhausted or Torn) to brew a concoction of liquid diamond and apply it to a #Being within #Touch. Until the Scene ends, it gains #Block (1 Physical) and can't be **[[Restrained]]**."
+     "text": "Roll +your Mixture Stat to brew liquid diamond for a #Being within #Touch.\n✷ **Success:** spend **4 Advantage** and take **1 Condition** (Exhausted or Torn). Until the Scene ends, it has #Block (1 Physical) and can't be [[Restrained]].\n✷ **Success with Threat:** the same, but take the other Condition too."
     }
    ],
    "color": "#9513CC"
@@ -54797,147 +54797,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, permanently remove a card from a different Domain (from your loadout or vault). Describe how that ability becomes internalized in your very soul. This card gains the effects of the removed card. When you use it, you can place it in your vault.\n\n***Once per Camp***, when you recall this card, add 1 Boost die to your next Move and 1 Boost die on the next Move you make using this ability.\n\nThis card's Recall Cost is equal to the removed card's Recall Cost + 1."
+     "text": "When you take this card, permanently remove a card from a different Domain (from your loadout or vault), and say how it becomes part of your soul. This card does what that card did. When you use it, you can place it in your vault.\n\nOnce per Camp, when you recall this card, add 1 Boost die to your next Move, or 2 if the Move uses this card.\n\nIts Recall Cost is the removed card's Recall Cost + 1."
     },
     {
      "name": "Contortion of the Body",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, permanently remove an Ability card from a different Domain. Describe how your physical form shapes itself to perform the chosen ability. This card gains the effects of the chosen card.\n\nAdditionally, once per Scene you can take 1 Condition (Ashamed or Exhausted) to use your new form and add 1 Boost die to a Move made using this ability.\n\nThis card's Recall Cost is equal to the removed card's Recall Cost."
+     "text": "When you take this card, permanently remove an Ability card from a different Domain, and say how your body changes to do what it did. This card does what that card did.\n\nOnce per Scene, take **1 Condition** (Ashamed or Exhausted) to add 1 Boost die to a Move that uses this card.\n\nIts Recall Cost is the removed card's Recall Cost."
     },
     {
      "name": "Gifts of the Heart",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "When you Make Camp, you can spend 2 Advantage to connect to the land and gather its divine magic into spiritual sustenance. **Cast a Spell**. **✷On a Success**, set this card's counter to 4. **✷On a Success with Threat**, set it to 2. **✷On a Failure**, set it to 1.\n\nAny #Member can lower it by 1 or more to partake. For each point, they clear 1 Condition or 1 HP. If you rolled a Success, they clear both."
+     "text": "When you *Make Camp*, spend **2 Advantage** and *Cast a Spell* to draw food for the spirit from the land.\n✷ **Success:** set this card's counter to 4.\n✷ **Success with Threat:** set it to 2.\n✷ **Failure:** set it to 1.\n\nAny #Member can lower the counter by 1 to regain 1 HP or clear 1 Condition. If you rolled a plain Success, they do both."
     },
     {
      "name": "Vitiated Mind",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "When you take this card, temporarily remove a Spell card of another Domain from your vault. Describe how the magic of the spell is warped into a new and strange effect. You can use your altered spell whenever you could normally use it, and add 1 Boost die on all Moves made with it. When you do, you can spend 2 Advantage to put it back in your vault and choose another Spell from your loadout or vault to be altered by this ability.\n\nThis card's Recall Cost is equal to the removed Spell card's Recall Cost."
+     "text": "When you take this card, temporarily remove a Spell card of another Domain from your vault, and say how its magic is warped into something strange. You can cast that Spell with this card, and add 1 Boost die to its rolls.\n\nAfter you do, spend **2 Advantage** to put it back in your vault and choose another Spell from your loadout or vault.\n\nThis card's Recall Cost is the removed card's Recall Cost."
     },
     {
      "name": "Echoing Heralds",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "***Once per Camp***, spend 4 Advantage and **Cast a Spell**. **✷On a Success**, you reach out to a powerful entity that resides in a warped place and ask one question about an event, person, place, item, or situation within it. It responds with a single-word answer. **✷On a Triumph**, the answer is truthful."
+     "text": "Once per Camp, spend **4 Advantage** and *Cast a Spell* to reach a powerful being in a warped place.\n✷ **Success:** ask it 1 question about an event, person, place, item or situation there. It answers with 1 word. On a Triumph, the answer is true.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Unnerving Visage",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you or another #Player within #Step would roll to charm or intimidate a #Being, you can spend 2 Advantage to accentuate your strange form or manner, giving that roll 1 Boost die."
+     "text": "When you or another #Player within #Step rolls to charm or scare a #Being, spend **2 Advantage** to show off how strange you are. The roll adds 1 Boost die."
     },
     {
      "name": "Grafted Limb",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Describe a strange extra limb or organ you have grown. ***Once per Scene***, you can use it to Aid Another without spending Advantage, or to make a free **attack** within #Touch. Take 1 Condition (Exhausted or Angry) afterward."
+     "text": "You've grown a strange extra limb or organ. Say what it is. Once per Scene, use it to *Aid Another* for free, or to make a free attack within #Touch. Then take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Whisper of Roots",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "In a warped or overgrown place, **Cast a Spell**. **✷On a Success**, the plants tell you what has passed here and what hides nearby. Ask the Oracle 2 questions about the area. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "*Cast a Spell* in a warped or overgrown place.\n✷ **Success:** the plants tell you what came through and what hides nearby. Ask the Oracle 2 questions about the area.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Living Armor",
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Angry) to grow bark, scales, or chitin until the Scene ends. Gain #Block (1 Physical). When you take a **Critical**, the skin cracks and the bonus ends."
+     "text": "Take **1 Condition** (Exhausted or Angry) to grow bark, scales or chitin until the Scene ends or a Critical hits you. You have #Block (1 Physical)."
     },
     {
      "name": "Tainted Bloom",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Unleash a Spell**. **✷On a Success**, a bloom of spores erupts at a point within #Field. Every #Foe within #Step of it takes 1 Condition (Torn or Exhausted) and gains [[Suffering]] (acid). **✷On a Success with Threat**, it works, but only [[Suffering]] (acid)."
+     "text": "*Unleash a Spell* a cloud of spores at a point within #Field.\n✷ **Success:** every #Foe within #Step of it takes [[Suffering]] (acid) and marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but only [[Suffering]] (acid)."
     },
     {
      "name": "Beast of Bark and Sinew",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "A formless beast of the warped wilds stalks you. Spend 3 Advantage to summon it to your aid for the rest of the Scene. Choose an ordinary beast for it to take the form and abilities of. It has 6 HP and counts as a #Summoned #Companion. When you would make a Move, it can act instead."
+     "text": "Something without a shape, from the warped wilds, follows you. Spend **3 Advantage** to call it to your side until the Scene ends. Choose an ordinary beast: it takes that form and what comes with it. It has 6 HP and is a #Summoned #Companion. When you would make a Move, it can act instead."
     },
     {
      "name": "Root Around",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "3",
-     "text": "While in a warped place, **Cast a Spell** to connect with the strange environment. **✷On a Success**, you transport yourself through it to any unobstructed location you can see within #Field. You can spend 2 Advantage to bring any willing creatures within #Step of you along."
+     "text": "*Cast a Spell* in a warped place to travel through it.\n✷ **Success:** you appear at any open spot you can see within #Field. Spend **2 Advantage** to bring willing creatures within #Step.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Warp-Touched",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "While 3 or more of your Domain cards are from Warp, gain:\n✦ Add 1 Boost die when you roll Presence.\n✦ You can speak with warped beasts.\n✦ ***Once per Camp***, when you take your last Condition before you *Reach Your Limit*, regain 3 HP."
+     "text": "While 3 or more of your Domain cards are from Warp:\n✦ Add 1 Boost die when you roll Presence\n✦ You can speak with warped beasts\n✦ Once per Camp, when you have to *Reach Your Limit*, regain 3 HP"
     },
     {
      "name": "Fungal Bond",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Spend 2 Advantage to link yourself to a #Companion within #Step with living threads until the Scene ends. When either of you would lose HP, you can split it evenly. When either of you rolls a Triumph, the other clears 1 Condition."
+     "text": "Spend **2 Advantage** to tie yourself to a #Companion within #Step with living threads until the Scene ends. When one of you would lose HP, you can split it evenly. When one of you rolls a Triumph, the other clears 1 Condition."
     },
     {
      "name": "Mutable Form",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Angry) to change your form until the Scene ends. Gain one: flight, swimming and breathing underwater, climbing walls, or burrowing."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) to change your form until the Scene ends. Choose 1:\n✦ *Wings:* you can fly\n✦ *Gills:* you can swim and breathe underwater\n✦ *Claws:* you can climb walls\n✦ *Diggers:* you can burrow"
     },
     {
      "name": "Wild Hunger",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "When you defeat a #Foe, you can take 1 Condition (Exhausted or Torn) to feed on it. Regain 1 HP and add 1 Boost die to your next Move. ***Once per Camp***, you can regain 3 HP instead."
+     "text": "When you defeat a #Foe, take **1 Condition** (Exhausted or Torn) to feed on it. Regain 1 HP and add 1 Boost die to your next Move. Once per Camp, regain 3 HP instead."
     },
     {
      "name": "Beat of the Heart",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Make Camp, check boxes on this card equal to your Key Stat or the number of Warp cards in your loadout and vault, whichever is greater (max 3). You can make the warped place thrum in time with your heartbeat: while any boxes are checked, you add 1 Boost die to Moves. Each time you make a Move, uncheck 1 and take 1 Condition (Exhausted or Torn). If you can't, the effect ends."
+     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat or the number of Warp cards in your loadout and vault, whichever is higher (max 3).\n\nWhile any are checked, you can make the warped place beat in time with your heart. Then you add 1 Boost die to each Move, and after it you uncheck 1 and take **1 Condition** (Exhausted or Torn). If you can't, it stops."
     },
     {
      "name": "Explosive Growth",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, spend 2 Advantage and **Unleash a Spell** against every #Foe within #Step. **✷On a Success**, each is knocked to the ground and takes 5 physical ᴅᴍɢ. **✷On a Success with no Threat**, each is also **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it. Take 1 Condition (Exhausted or Angry) to also make the terrain within #Step impassable until your next Move."
+     "text": "Once per Camp, spend **2 Advantage** and *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 5 physical ᴅᴍɢ and is [[Prone]] and [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but they aren't [[Vulnerable]].\n\nYou can also take **1 Condition** (Exhausted or Angry) to make the ground within #Step impassable until your next Move."
     },
     {
      "name": "Heartbound",
      "lv": 14,
      "type": "Ability",
      "recall": "0",
-     "text": "You gain a new Trait related to your time in a warped place. Its bonus is always equal to the number of Warp cards in your loadout and vault (max 3). Additionally, you no longer age while in a warped place.\n\nPlace this card in your vault permanently."
+     "text": "You gain a new Trait about your time in a warped place. When you use it, add 1 Boost die for each Warp card in your loadout and vault (max 3). You also don't age in warped places.\n\nPlace this card in your vault for good."
     },
     {
      "name": "Overgrowth",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Spend 3 Advantage and **Unleash a Spell**. **✷On a Success**, a #Room area within #Field erupts with thorned growth until the Scene ends. It is difficult terrain, every #Foe inside is **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it, and each takes 2 physical ᴅᴍɢ every time the Oracle makes a soft Move with it there. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, not **[[Restrained]]**, it ends after your next Move, or one #Foe only."
+     "text": "Spend **3 Advantage** and *Unleash a Spell* thorns at an area within #Field, the size of #Room.\n✷ **Success:** until the Scene ends, it's difficult terrain. Every #Foe inside is [[Restrained]] until the Scene ends or the Oracle spends a Move, and takes 2 physical ᴅᴍɢ each time the Oracle makes a soft Move with it there.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, they aren't [[Restrained]], or it ends after your next Move."
     },
     {
      "name": "Perfect Aberration",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Camp, take 1 Condition (Exhausted or Torn) to become a perfect aberration until the Scene ends. Add 2 Boost dice to every Move, regain 3 HP, and any #Foe that hits you takes 2 magical ᴅᴍɢ. When it ends, take 1 Condition (Exhausted or Torn)."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) to become perfectly strange until the Scene ends. Regain 3 HP, and add 2 Boost dice to every Move. Any #Foe that hits you takes 2 magical ᴅᴍɢ. When it ends, take **1 Condition** (Exhausted or Torn)."
     }
    ],
    "color": "#60B226"
@@ -54951,147 +54951,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When your #Companions give a combined 25 Coin to someone in need or to an organization you believe in, you add 2 Boost dice to your next Move."
+     "text": "When you and your #Companions give 25 Coin in total to someone in need or a cause you believe in, add 2 Boost dice to your next Move."
     },
     {
      "name": "Coin Toss",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 5 Coin to throw a hail of coinage at a #Foe within #Room. Make an attack using Agility. **✷On a Success**, deal 2 physical ᴅᴍɢ as it is buffeted. **✷On a Success with Threat**, half ᴅᴍɢ.\n\nThe next time you hit it with a weapon attack within #Touch, gain 5 Coin and it takes 1 Condition (Torn or Exhausted)."
+     "text": "Spend 5 Coin to throw a hail of coins at a #Foe within #Room. Attack with Agility.\n✷ **Success:** deal 2 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nThe next time you hit it with a weapon within #Touch, gain 5 Coin, and it marks 1 [[Escalation]]."
     },
     {
      "name": "Gold Rush",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "You add 1 Boost die to Moves during a chase in which you are pursuing someone holding something valuable, or trying to escape pursuers while holding something valuable."
+     "text": "Add 1 Boost die to Moves in a chase if you or the one you're after is carrying something valuable."
     },
     {
      "name": "Hustle",
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "When you **Enjoy Downtime**, you can take this option: gain 25 Coin as you make money doing something you excel at."
+     "text": "When you *Enjoy Downtime*, you can earn 25 Coin by doing something you excel at."
     },
     {
      "name": "Prized Possession",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you take this card, permanently choose an item in your inventory as your prized possession. ***Once per Camp***, when you show it to someone new and explain its importance, clear all your Conditions.\n\nIf your prized possession is destroyed, the Oracle makes a hard Move. You can spend 4 Advantage to choose a new prized possession, but only if the previous one has been destroyed."
+     "text": "When you take this card, choose an item you own as your prized possession. Once per Camp, when you show it to someone new and say why it matters, clear all your Conditions.\n\nIf it's destroyed, the Oracle makes a hard Move. Then spend **4 Advantage** to choose a new one."
     },
     {
      "name": "Barter",
      "lv": 4,
      "type": "Ability",
      "recall": "0",
-     "text": "You can offer an item of value as a bargaining chip when you try to persuade or impress. If it is accepted, you and your fellow #Players add 1 Boost die to Moves until the Scene ends."
+     "text": "When you try to persuade or impress someone, you can offer them something valuable. If they accept, every #Player adds 1 Boost die to Moves until the Scene ends."
     },
     {
      "name": "Bribe",
      "lv": 4,
      "type": "Ability",
      "recall": "0",
-     "text": "Pull Strings against a #Nonplayer within #Room. **✷On a Success**, once per Scene, you know exactly how many Coin to offer to convince them to do a reasonable task. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Exhausted)."
+     "text": "Once per Scene, *Pull Strings* on a #Nonplayer within #Room.\n✷ **Success:** you know exactly how much Coin will get them to do something reasonable.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted)."
     },
     {
      "name": "Death and Taxes",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Make an attack using Agility against a #Foe within #Step.\n**✷On a Success**, once per Scene, you can spend up to 100 Coin (in steps of 25) to deal 2 physical ᴅᴍɢ for each 25 Coin spent, as you wield the weight of your wealth as a weapon. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "Once per Scene, attack a #Foe within #Step with Agility, and the weight of your wealth.\n✷ **Success:** spend up to 100 Coin. It takes 2 physical ᴅᴍɢ for each 25 Coin.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Pay the Ultimate Price",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "When you Go Out in a Blaze of Glory, you can instead succeed on three actions. The Oracle can't interrupt them by spending Threat."
+     "text": "When you Go Out in a Blaze of Glory, you succeed at 3 things instead of 1. The Oracle can't spend Threat to interrupt them."
     },
     {
      "name": "Dividends",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, gain 100 Coin. Then place this card in your vault permanently."
+     "text": "Gain 100 Coin. Place this card in your vault for good."
     },
     {
      "name": "I Owe You",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "You can lend resources with confidence. Take 1 Condition (Exhausted or Torn) to let another #Player spend Advantage from your last roll on their own ability or spell. When you do, the next time that #Player would add a Boost die from a card, you add it instead."
+     "text": "Take **1 Condition** (Exhausted or Torn) to let another #Player spend the Advantage from your last roll on something of theirs. The next time a card would give them a Boost die, you add it instead."
     },
     {
      "name": "Expensive Tastes",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When you hit with a unique weapon, add 1 to your ᴅᴍɢ.\n\nWhile you are wearing unique armor, gain #Block (1 Physical)."
+     "text": "✦ Your hits with a unique weapon deal +1 ᴅᴍɢ\n✦ While you wear unique armor, you have #Block (1 Physical)"
     },
     {
      "name": "Loot",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When a #Foe within #Touch of you is defeated, gain 5 Coin."
+     "text": "When a #Foe within #Touch is defeated, gain 5 Coin."
     },
     {
      "name": "Financial Security",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While you hold 100 Coin or more, add 1 to your ᴅᴍɢ."
+     "text": "While you hold 100 Coin or more, your hits deal +1 ᴅᴍɢ."
     },
     {
      "name": "Wealth-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "0",
-     "text": "While 4 or more of your Domain cards are from Wealth, gain:\n✦ Add 1 Boost die when you roll Presence.\n✦ At the start of each Session, add 1 Boost die to your next Move and 25 Coin."
+     "text": "While 4 or more of your Domain cards are from Wealth:\n✦ Add 1 Boost die when you roll Presence\n✦ When a Session starts, gain 25 Coin and add 1 Boost die to your next Move"
     },
     {
      "name": "Hired Hand",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "When you **Make Camp** in a civilized place, you can take 1 Condition (Exhausted or Torn) and pay 25 Coin to employ a Hired Hand with the following ability:\n\n**Trigger:** When you roll a Failure.\n\n**Effect:** Describe how your Hired Hand assists you. Roll 2 Boost dice and add what they show to your roll.\n\nThis effect ends when you next **Make Camp**."
+     "text": "When you *Make Camp* in a town or other civilized place, take **1 Condition** (Exhausted or Torn) and pay 25 Coin to hire someone until you next *Make Camp*.\n\nWhen you roll a Failure, say how they help. Roll 2 Boost dice and add them to your roll."
     },
     {
      "name": "Not Too Big to Fail",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "When a #Foe within #Room uses a Relentless ability, you can spend 2 Advantage to make it **[[Vulnerable]]** until the Scene ends or the Oracle spends a Move to end it.\n\nWhen you hit a #Foe that is fighting alone, add 1 to your ᴅᴍɢ."
+     "text": "✦ When a #Foe within #Room uses a Trick, spend **2 Advantage** to make it [[Vulnerable]] until the Scene ends or the Oracle spends a Move\n✦ Your hits deal +1 ᴅᴍɢ to a #Foe that fights alone"
     },
     {
      "name": "Buy Happiness",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Camp***, when you buy something worth at least 25 Coin that brings you joy, clear 1 Condition and add 1 Boost die to your next Move.\n\n***Once per Camp***, when a #Companion buys something worth at least 25 Coin that brings them joy, they clear 1 Condition and add 1 Boost die to your next Move."
+     "text": "✦ Once per Camp, when you buy something worth 25 Coin or more that brings you joy, clear 1 Condition and add 1 Boost die to your next Move\n✦ Once per Camp, when a #Companion does, they get the same"
     },
     {
      "name": "Inspire Avarice",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, take 1 Condition (Exhausted or Angry) to make a #Foe within #Field Envious of you until the Scene ends or the Oracle spends a Move to end it. While Envious of you, the Oracle can't spend Threat on that #Foe."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) to make a #Foe within #Field envy you until the Scene ends or the Oracle spends a Move. The Oracle can't spend Threat on it."
     },
     {
      "name": "Get What You Pay For",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "You can spend 100 Coin to permanently check a box on this card (max 3). Gain #Block (1 Physical) for each box checked."
+     "text": "Spend 100 Coin to check a box on this card for good (max 3). You have #Block (1 Physical) for each one checked."
     },
     {
      "name": "Tycoon",
      "lv": 18,
      "type": "Ability",
      "recall": "0",
-     "text": "People know who you are and what you own, and they treat you differently because of it. When you leverage your wealth to get what you want, you can take 1 Condition (Angry or Exhausted) before you roll to add 3 Boost dice on the result. It is easy for you to make appointments with important people, and trade deals tend to go your way.\n\nThis card doesn't count against your loadout's Domain card maximum and can't be placed in your vault."
+     "text": "This card doesn't take up a loadout slot and can't be placed in your vault. People know who you are and what you own:\n✦ When you use your wealth to get what you want, take **1 Condition** (Angry or Exhausted) before you roll to add 3 Boost dice\n✦ Important people make time for you, and trade deals tend to go your way"
     }
    ],
    "color": "#E6AF56"
@@ -55105,147 +55105,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "You are protected at all times by a defensive spell fed by the attacks you take. While it's in your loadout, every time you take 3 or more ᴅᴍɢ from one hit, raise this card's counter by 1.\n\nWhen you take ᴅᴍɢ, you can lower it by 1 to halve that ᴅᴍɢ.\n\nWhen you have a few minutes of peace, you can lower it by 2 to regain 1 HP.\n\nWhen you Make Camp, or when this card goes to your vault, set it to 0."
+     "text": "A Spell protects you, and feeds on the attacks you take. When 1 hit deals you 3 or more ᴅᴍɢ, raise this card's counter by 1. Lower it for these:\n✦ *1:* when you take ᴅᴍɢ, halve it\n✦ *2:* with a few quiet minutes, regain 1 HP\n\nWhen you *Make Camp*, or this card goes to your vault, set it to 0."
     },
     {
      "name": "Tome of Bolts",
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Arcane Bolt: Unleash a Spell against a #Foe within #Field. ✷On a Success, it takes 2 magical ᴅᴍɢ and gains [[Suffering]] (shock). Spend 2 Advantage to deal half ᴅᴍɢ to every #Foe within #Touch of it.\n\nRune of Holding: Cast a Spell. ✷On a Success, you can manifest a glowing vertical rune between two points within #Step that blocks passage until the Scene ends or you cast another spell. A #Foe can only cross it if the Oracle spends 2 Threat, and a #Player must roll a Success with no Threat on Brawn to cross it.\n\nMinor Hand: You can levitate and move small objects within #Step, one object at a time."
+     "text": "**Arcane Bolt:** *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ and [[Suffering]] (shock). Spend **2 Advantage** to deal half ᴅᴍɢ to every #Foe within #Touch of it.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Rune of Holding:** *Cast a Spell* to place a glowing rune between two points within #Step.\n✷ **Success:** it blocks the way until the Scene ends or you cast another Spell. A #Foe can only cross if the Oracle spends 2 Threat. A #Player must roll Brawn and get a Success with no Threat.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Minor Hand:** lift and move 1 small object at a time within #Step."
     },
     {
      "name": "Tome of Songs",
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Create Sound: You can create any sound from any point within #Field. To imitate speech or music, spend 2 Advantage.\n\nBattle Song: Cast a Spell. ✷On a Success, add 1 Boost die on your weapon attacks until the Scene ends or you cast this again. Spend 2 Advantage to target every #Companion within range instead.\n\nWail: Unleash a Spell against every #Foe within #Touch. ✷On a Success, they take 1 Condition (Ashamed or Exhausted). ✷On a Success with no Threat, they are also [[Restrained]] until the Scene ends or the Oracle spends a Move to end it."
+     "text": "**Create Sound:** make any sound come from any point within #Field. Spend **2 Advantage** to copy speech or music.\n\n**Battle Song:** *Cast a Spell*.\n✷ **Success:** add 1 Boost die to your weapon attacks, until the Scene ends or you cast this again. Spend **2 Advantage** to include every #Companion within #Room.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Wail:** *Unleash a Spell* at every #Foe within #Touch.\n✷ **Success:** each marks 1 [[Escalation]] and is [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but they aren't [[Restrained]]."
     },
     {
      "name": "Tome of Blades",
      "lv": 2,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Blade Dance: Take 1 Condition (Exhausted or Torn), roll a d6, and set this card's counter to the result. While it lasts, add 1 {boost} die to your attacks. When a #Foe's attack doesn't land, lower it by 1. This spell ends when it reaches 0 or an attack hits you.\n\nTelekinetic Strike: When you hit a #Foe with a weapon attack, you can spend 2 Advantage to move it anywhere within its #Step range, adding 1 ᴅᴍɢ.\n\nForce Binds: Unleash a Spell against a #Foe within #Step. ✷On a Success, it is [[Restrained]] until the Scene ends or the Oracle spends a Move to end it. ✷On a Success with Threat, choose 1: not [[Restrained]], or it ends after your next Move."
+     "text": "**Blade Dance:** take **1 Condition** (Exhausted or Torn), roll a d6, and set this card's counter to the result. Add 1 Boost die to your attacks. When a #Foe's attack misses you, lower it by 1. It ends at 0, or when an attack hits you.\n\n**Telekinetic Strike:** when you hit a #Foe with a weapon, spend **2 Advantage** to deal +1 ᴅᴍɢ and move it anywhere within #Step.\n\n**Force Binds:** *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** it's [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Tome of Motes",
      "lv": 2,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Glowing Motes:** Spend 2 Advantage to generate numerous small magical particles around you. They stick to any magic item, consumable, active spell, magical phenomenon, or grimoire within #Field. The area moves with you and lasts until the Scene ends or you cast any other spell.\n\n**Study Spell:** Spend 2 Advantage to give a #Companion within #Touch 1 Boost die on Cunning, Intellect, or Presence rolls until the Scene ends or you cast this again.\n\n**Magic Gem:** When you have a few minutes of peace, spend 3 Advantage to create a magic gem lasting until you **Make Camp**. Destroy it to give 1 Boost die on their next Move to anyone within #Step."
+     "text": "**Glowing Motes:** spend **2 Advantage** to fill #Field around you with tiny lights. They stick to anything magical, like items, active Spells or grimoires. They move with you until the Scene ends or you cast another Spell.\n\n**Study Spell:** spend **2 Advantage** to help a #Companion within #Touch. They add 1 Boost die when they roll Cunning, Intellect or Presence, until the Scene ends or you cast this again.\n\n**Magic Gem:** with a few quiet minutes, spend **3 Advantage** to make a gem that lasts until you *Make Camp*. Break it to give anyone within #Step 1 Boost die on their next Move."
     },
     {
      "name": "Blade Whistle",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "The weapons you wield with #Touch or #Step range have #Room range instead, and now deal magical ᴅᴍɢ.\n\nYou can use your Key Stat for your weapon **attacks**."
+     "text": "✦ Your weapons that reach #Touch or #Step now reach #Room, and deal magical ᴅᴍɢ\n✦ You can attack with your Key Stat"
     },
     {
      "name": "Tome of Wards",
      "lv": 4,
      "type": "❖ Grimoire · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "Air Bubble: Spend 2 Advantage to let you and your #Members breathe underwater until you next Make Camp.\n\nArmor of Spells: Give yourself or a #Companion within #Touch Resilience to the next magical ᴅᴍɢ they take before the Scene ends or you cast this again.\n\nSpell Killer: When a spell is cast within #Field, you can **Cast a Spell**. **✷On a Success**, you can take 1 Condition (Exhausted or Torn) to immediately end the spell with no effect. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "**Air Bubble:** spend **2 Advantage** to let you and your #Members breathe underwater until you next *Make Camp*.\n\n**Armor of Spells:** you or a #Companion within #Touch is Resilient to the next magical ᴅᴍɢ they take, until the Scene ends or you cast this again.\n\n**Spell Killer:** **Reaction.** When someone casts a Spell within #Field, take **1 Condition** (Exhausted or Torn) and *Cast a Spell*.\n✷ **Success:** their Spell does nothing.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Calligraphy",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "**Cast a Spell**. **✷On a Success**, spend 2 Advantage to brandish your weapon, creating a floating symbol within #Room. It lasts until the Scene ends, you use this card again, or it is spent. Choose one:\n✦ Steel: All ᴅᴍɢ to any creature within #Step of the symbol is reduced by 4. It is spent after 3 attacks.\n✦ Wind: The next 2 creatures to touch the symbol can fly until the Scene ends.\n✦ Destruction: The next 3 times a #Foe within #Touch of the symbol takes ᴅᴍɢ, it takes an additional 2 ᴅᴍɢ.\n**✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or it ends after your next Move."
+     "text": "*Cast a Spell* to draw a floating symbol within #Room with your weapon.\n✷ **Success:** spend **2 Advantage** and choose 1 of the options below. It lasts until it's used up, the Scene ends, or you cast this again.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n✦ *Steel:* the next 3 attacks on anyone within #Step of it deal 2 less ᴅᴍɢ\n✦ *Wind:* the next 2 creatures to touch it can fly until the Scene ends\n✦ *Destruction:* the next 3 times a #Foe within #Touch of it takes ᴅᴍɢ, it takes 2 more"
     },
     {
      "name": "Magic Grapple",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "You can create a sticky rope of magical energy and change its length up to #Field at will. **Cast a Spell**. **✷On a Success**, you create the rope. Use one of these options:\n✦ You automatically climb up to #Field.\n✦ You automatically move up to #Field.\n✦ Spend 2 Advantage to give 2 Boost dice on everyone using your rope to climb.\n✦ Target a #Foe. It is **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it.\n**✷On a Success with Threat**, choose 1: not **[[Restrained]]**, or it ends after your next Move."
+     "text": "*Cast a Spell* to make a sticky rope of magic. You can change its length, up to #Field.\n✷ **Success:** choose 1 of the options below.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ Climb or move up to #Field, with no other roll\n✦ Spend **2 Advantage** to give everyone who climbs the rope 2 Boost dice\n✦ Leave a #Foe within #Field [[Restrained]] until the Scene ends or the Oracle spends a Move"
     },
     {
      "name": "Empowered Magic",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When you Make Camp or place this card in your loadout, set this card's counter to 6.\n\nWhenever you add 1 Boost die to your next Move, lower it by 1. When it reaches 0, add 1 Boost die to your next Move and set it back to 6."
+     "text": "When you *Make Camp* or place this card in your loadout, set this card's counter to 6. Each time you roll with a Boost die, lower it by 1. At 0, add 1 more Boost die to that roll and set it back to 6."
     },
     {
      "name": "Tome of Portals",
      "lv": 8,
      "type": "❖ Grimoire · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Portal: When you have a few minutes of peace, you can prepare a place as a portal anchor. You can have at most 3 anchors at a time. Spend 3 Advantage to open a portal from anywhere within #Step to any anchor you have. The portal works both ways and lasts until the Scene ends or you Cast a Spell to close it.\n\nMagic Blocker: Unleash a Spell against a #Foe within #Field. ✷On a Success, it is Blocked and can't use spells or magical features until the Scene ends or the Oracle spends 2 Threat to end it.\n\nMystic Occultation: Take 1 Condition (Exhausted or Torn) and Cast a Spell. An ongoing spell can't be detected, recognized, countered, or stolen, unless someone rolls a Triumph on Cast a Spell against it."
+     "text": "**Portal:** with a few quiet minutes, turn a place into an anchor. You can have at most 3 anchors at a time. Spend **3 Advantage** to open a portal within #Step to one of them. It works both ways, until the Scene ends or you *Cast a Spell* to close it.\n\n**Magic Blocker:** *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** it can't use Spells or magical features until the Scene ends or the Oracle spends 2 Threat.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Mystic Occultation:** take **1 Condition** (Exhausted or Torn) and *Cast a Spell* on a Spell that's still going.\n✷ **Success:** nobody can notice, recognize, counter or steal it, unless they *Cast a Spell* against it and roll a Triumph.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Tome of Flashes",
      "lv": 10,
      "type": "❖ Grimoire · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Magic Flash: Spend 3 Advantage and Unleash a Spell against every #Foe within #Step. ✷On a Success, each takes 2 magical ᴅᴍɢ and is Blinded until it loses HP. A Blinded #Foe is [[Vulnerable]] and its next attack deals 1 less ᴅᴍɢ. ✷On a Success with Threat, choose 1: half ᴅᴍɢ, or not [[Vulnerable]].\n\nStorm of Steel: Unleash a Spell. ✷On a Success, mark any amount of Conditions. Up to 1 + that much Conditions #Foes you succeeded against take your weapon ᴅᴍɢ + your Key Stat as magical ᴅᴍɢ. You can then teleport to #Touch of any target you hit. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "**Magic Flash:** spend **3 Advantage** and *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and is blinded: it's [[Vulnerable]] until it loses HP, and its next attack deals 1 less ᴅᴍɢ.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or they aren't blinded.\n\n**Storm of Steel:** *Unleash a Spell* at #Foes within #Field.\n✷ **Success:** take any number of Conditions, then hit 1 #Foe plus 1 more for each. Each takes your weapon's ᴅᴍɢ plus your Key Stat, as magical ᴅᴍɢ. Then you can teleport next to any of them.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Under the Dome",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "3",
-     "text": "**Cast a Spell**. **✷On a Success**, you can place this card in your vault and mark any amount of Conditions to create a translucent magical dome around you, within #Step, until the Scene ends, it is destroyed, you dismiss it, or you die. Creatures on its edge must choose which side they are on when it is raised. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nThe dome blocks all attacks and movement. It has HP equal to 1 + double the Conditions you marked, and reduces all ᴅᴍɢ it takes by 6."
+     "text": "*Cast a Spell* to raise a clear dome around you, out to #Step. Nothing can pass through, not even attacks. Anyone on the edge chooses a side.\n✷ **Success:** take any number of Conditions. The dome has 1 HP plus 2 for each, and takes 2 less ᴅᴍɢ from every hit. It lasts until the Scene ends, it's destroyed, or you end it.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\nThen place this card in your vault."
     },
     {
      "name": "Tome of Theft",
      "lv": 12,
      "type": "❖ Grimoire · ᴍᴀɢ 4",
      "recall": "3",
-     "text": "Spell Stealer: While there is an active spell within #Step, **Cast a Spell**. **✷On a Success with no Threat**, spend 3 Advantage to steal it. You can invert it or redefine its target.\n\nMorph: Spend 2 Advantage to turn a #Companion within #Step into something else until the Scene ends or the Oracle spends a Move to end it. Its statistics don't change.\n\nForce Blade: Spend 3 Advantage and **Unleash a Spell** against every #Foe in front of you within #Step. **✷On a Success**, you manifest a very long cutting blade made of translucent magical energy and slash each for an elegant 4 physical ᴅᴍɢ."
+     "text": "**Spell Stealer:** *Cast a Spell* on an active Spell within #Step.\n✷ **Success:** spend **3 Advantage** to steal it. You can reverse what it does or give it a new target.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n**Morph:** spend **2 Advantage** to turn a #Companion within #Step into something else until the Scene ends or the Oracle spends a Move. Their Stats stay the same.\n\n**Force Blade:** spend **3 Advantage** and *Unleash a Spell* a very long blade of force at every #Foe in front of you within #Step.\n✷ **Success:** each takes 4 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Weave-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Weave, gain:\n✦ Add 1 Boost die to your weapon and spell ᴅᴍɢ.\n✦ ***Once per Camp***, when you take less than 10 ᴅᴍɢ from one hit, you can ignore it."
+     "text": "While 4 or more of your Domain cards are from Weave:\n✦ Your weapons and Spells deal +1 ᴅᴍɢ\n✦ Once per Camp, ignore a hit that would deal you 3 ᴅᴍɢ or less"
     },
     {
      "name": "Tome of Time",
      "lv": 14,
      "type": "❖ Grimoire · ᴍᴀɢ 4",
      "recall": "3",
-     "text": "Time Shift: Take 1 Condition (Exhausted or Torn). You return to any position you occupied during the Scene. If your past self was in better condition than you are now, clear any combination of 2 HP, Conditions, or Uses of armor.\n\nSprint: Spend 3 Advantage. You and every #Player within #Step immediately move up to #Horizon without a roll.\n\nWeight of Ages: Unleash a Spell against a #Foe within #Field. ✷On a Success, you can spend 2 Advantage to weigh it down with time until the Oracle spends 2 Threat to end it. A time-weighted #Foe is [[Vulnerable]] and its attacks deal 1 less ᴅᴍɢ. ✷On a Success with Threat, choose 1: half ᴅᴍɢ, or not [[Vulnerable]]."
+     "text": "**Time Shift:** take **1 Condition** (Exhausted or Torn) to return to any spot you stood in this Scene. If you were in better shape back then, get back any 2 HP, Conditions or Uses of armor in total.\n\n**Sprint:** spend **3 Advantage**. You and every #Player within #Step move up to #Horizon at once, without a roll.\n\n**Weight of Ages:** *Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** spend **2 Advantage** to weigh it down with years, until the Oracle spends 2 Threat. It's [[Vulnerable]], and its attacks deal 1 less ᴅᴍɢ.\n✷ **Success with Threat:** the same, but it isn't [[Vulnerable]]."
     },
     {
      "name": "Tome of Wormholes",
      "lv": 14,
      "type": "❖ Grimoire · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Wormhole: Cast a Spell. ✷On a Success, spend 2 Advantage to temporarily connect two points you can see within #Horizon. You can end it at any time. ✷On a Success with Threat, it works, but it ends after your next Move.\n\nGravity: Cast a Spell. ✷On a Success, spend 3 Advantage to target a point within #Field. Every #Foe within #Step of the point that you succeeded against is [[Restrained]] until the Oracle spends 2 Threat to end the spell. ✷On a Success with Threat, it works, but not [[Restrained]].\n\nSpace Jam: You enlarge or shrink an enclosed space, like a bag or a house, doubling or halving its volume. Volumes up to half yours are free. Take 1 Condition (Exhausted or Torn) to affect up to a small cabin, 1 Condition up to a large house. Once per Camp, take 1 Condition (Exhausted or Torn) to make a casting permanent."
+     "text": "**Wormhole:** *Cast a Spell* to join 2 points you can see within #Horizon.\n✷ **Success:** spend **2 Advantage**. The way between them stays open until you end it.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Gravity:** *Unleash a Spell* at every #Foe within #Step of a point within #Field.\n✷ **Success:** spend **3 Advantage**. Each is [[Restrained]] until the Oracle spends 2 Threat.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Space Jam:** double or halve the space inside something closed, like a bag or a house. It's free up to half your size. Take **1 Condition** (Exhausted or Torn) for something up to a small cabin, or take both for a large house. Once per Camp, take **1 Condition** (Exhausted or Torn) to make it last forever."
     },
     {
      "name": "Magic Orbs",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "When you Make Camp, set this card's counter to your Key Stat (magic orbs). Once per action, you can lower it by 1 to do one of these:\n✦ Attack: Add 2 magical ᴅᴍɢ to a ᴅᴍɢ against a #Foe within #Step.\n✦ Protect: When you or a #Companion within #Step takes ᴅᴍɢ, halve it.\n✦ Restrain: Restrain a #Foe within #Step until the Scene ends or the Oracle spends a Move to end it."
+     "text": "When you *Make Camp*, set this card's counter to your Key Stat. These are magic orbs. Once per Action, lower it by 1 to choose 1:\n✦ *Attack:* deal +2 magical ᴅᴍɢ to a #Foe within #Step\n✦ *Protect:* when you or a #Companion within #Step takes ᴅᴍɢ, halve it\n✦ *Restrain:* leave a #Foe within #Step [[Restrained]] until the Scene ends or the Oracle spends a Move"
     },
     {
      "name": "Tome of Growth",
      "lv": 16,
      "type": "❖ Grimoire · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "**Living Mend:** Take 1 Condition (Exhausted or Torn) to target your #Companions within #Step and **Cast a Spell**. **✷On a Success**, you create organic matter that knits their wounds. Spend any number of Advantage to clear that many HP, spread among them as you see fit.\n\n**Far Sight:** Take 1 Condition (Exhausted or Torn) to spy on any place you've spent at least an hour committing to memory, as if you were there. It ends when you cast any other spell.\n\n**Veil:** Spend 2 Advantage and **Cast a Spell**. You protect everything within #Field from magical scrutiny until you **Make Camp** or cast this again. Anyone attempting it must roll a Triumph on **Cast a Spell**."
+     "text": "**Living Mend:** take **1 Condition** (Exhausted or Torn) and *Cast a Spell* on your #Companions within #Step.\n✷ **Success:** spend any amount of Advantage. They regain that much HP, split between them as you like.\n✷ **Success with Threat:** the same, but take the other Condition too.\n\n**Far Sight:** take **1 Condition** (Exhausted or Torn) to see a place you once spent an hour memorizing, as if you were there. It ends when you cast another Spell.\n\n**Veil:** spend **2 Advantage** and *Cast a Spell*.\n✷ **Success:** nobody can use magic to spy on anything within #Field, until you *Make Camp* or cast this again.\n✷ **Success with Threat:** the same, but only until the Scene ends.\n\nTo get through, they must *Cast a Spell* and roll a Triumph."
     },
     {
      "name": "Tome of Weaving",
      "lv": 18,
      "type": "❖ Grimoire · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "The Weaving: Once per Camp, spend 4 Advantage and **Unleash a Spell**. **✷On a Success**, you can move every #Foe within #Horizon you succeeded against. **✷On a Success**, you move them anywhere within #Horizon. **✷On a Success with Threat**, only within #Step of where they were. Targets that collide with each other or the environment take 5 physical ᴅᴍɢ, and none can end the move further than #Step above the ground.\n\nThe Mourning: Once per Camp, take 1 Condition (Exhausted or Torn) and **Unleash a Spell** against a #Foe within #Step. **✷On a Success**, it takes 2 magical ᴅᴍɢ."
+     "text": "**The Weaving:** once per Camp, spend **4 Advantage** and *Unleash a Spell* at every #Foe within #Horizon.\n✷ **Success:** move each one anywhere within #Horizon, up to #Step above the ground. Any that crash into something or each other take 5 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but only within #Step of where they stood.\n\n**The Mourning:** once per Camp, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal 3 magical ᴅᴍɢ, or take the other Condition too for 6.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Wall of Force",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Take 1 Condition (Exhausted or Torn) and **Cast a Spell**. **✷On a Success**, choose two points within #Field. A magical, indestructible wall forms between them. It doesn't limit vision, forms at any angle, and can be up to 100 ft high. Creatures on its edge must choose which side they are on when it appears.\n\nThe wall lasts until you next **Make Camp**."
+     "text": "Take **1 Condition** (Exhausted or Torn) and *Cast a Spell* to raise a wall between 2 points within #Field, at any angle and up to 100 ft high.\n✷ **Success:** nothing can break it until you next *Make Camp*.\n✷ **Success with Threat:** the same, but only until the Scene ends.\n\nYou can see through it. Anyone on the edge when it appears chooses a side."
     }
    ],
    "color": "#0672EE"
@@ -55259,147 +55259,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell**. **✷On a Success**, place a flytrap within #Room. It is **[[Hidden]]** until it attacks. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nWhen a #Foe moves within #Step of it, the flytrap sprouts and pounces: the #Foe takes 2 physical ᴅᴍɢ and is **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it. The flytrap lasts until it is triggered, the Scene ends, or you cast this again.\n\nSpend 2 Advantage to place a number of flytraps equal to your Key Stat at once.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (poison)."
+     "text": "*Unleash a Spell* to hide a flytrap within #Room. Spend **2 Advantage** to place as many as your Key Stat.\n✷ **Success:** it's [[Hidden]]. When a #Foe comes within #Step, it pounces for 2 physical ᴅᴍɢ and [[Suffering]] (poison), and the #Foe is [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nEach one lasts until it pounces, the Scene ends, or you cast this again."
     },
     {
      "name": "Nature's Claws",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "Using natural power, you partially transform, conjure, or animate claws, spines, whiplike roots, or thorny creepers.\n\n**Unleash a Spell** against a #Foe within #Step. **✷On a Success**, it takes 1 plus your Key Stat physical ᴅᴍɢ and gains [[Suffering]] (bleeding). **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or no [[Suffering]] (bleeding).\n\n***Once per Scene***, you can spend 2 Advantage to target every #Foe within range instead."
+     "text": "You grow or call up claws, spines, whipping roots or thorns. *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** deal physical ᴅᴍɢ equal to 1 + your Key Stat, and [[Suffering]] (bleeding). Once per Scene, spend **2 Advantage** to hit every #Foe within #Step.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or no [[Suffering]] (bleeding)."
     },
     {
      "name": "Nature's Focus",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "0",
-     "text": "You focus natural power to strengthen or weaken a target. **Cast a Spell**. **✷On a Success**, you can spend 2 Advantage and give a #Companion, a structure, or a #Foe within #Field +1 or −1 to their ᴅᴍɢ. ***Once per Scene***, make it your Key Stat instead. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nThe spell ends when the Oracle spends 2 Threat to stop it, you cast it again, or the Scene ends."
+     "text": "*Cast a Spell* on a #Companion, a #Foe or a structure within #Field.\n✷ **Success:** spend **2 Advantage**. All its hits deal 1 more or 1 less ᴅᴍɢ, until the Scene ends, the Oracle spends 2 Threat, or you cast this again. Once per Scene, 1 of those hits changes by your Key Stat instead.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Nature's Hide",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "While this card is in your loadout, your skin becomes more resistant. Describe the effect on your skin. Gain #Block (1 Physical).\n\n***Once per Scene***, when you take 3 or more ᴅᴍɢ from one hit, take 1 Condition (Exhausted or Angry) to halve it."
+     "text": "✦ Your skin grows tough. Say what it looks like. You have #Block (1 Physical)\n✦ Once per Scene, when 1 hit deals you 3 or more ᴅᴍɢ, take **1 Condition** (Exhausted or Angry) to halve it"
     },
     {
      "name": "Shielding Canopy",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "You conjure a whirlwind of hardened leaves or natural spirits around yourself or a #Companion within #Step. The next time an attack hits the target, reduce its ᴅᴍɢ by 2. The spell ends when an attack hits the target or you cast it again."
+     "text": "Wrap yourself or a #Companion within #Step in a whirl of hard leaves or spirits. The next attack that hits them deals 2 less ᴅᴍɢ, and then it ends. You can only have 1 at a time."
     },
     {
      "name": "Bestow with Aggression",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Spend 2 Advantage to give yourself or a #Companion within #Room these benefits until the Scene ends, the target takes 3 or more ᴅᴍɢ from one hit, or you cast this again:\n✦ The target can walk on walls as if they were the ground.\n✦ When they deal ᴅᴍɢ, they deal +1 ᴅᴍɢ.\n\nIf the spell is still active at the end of the Scene, the target clears 1 Condition."
+     "text": "Spend **2 Advantage** to help yourself or a #Companion within #Room, until the Scene ends, 1 hit deals them 3 or more ᴅᴍɢ, or you cast this again:\n✦ They can walk on walls\n✦ They deal +1 ᴅᴍɢ\n\nIf it's still going when the Scene ends, they clear 1 Condition."
     },
     {
      "name": "Imbue with Nature",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "Spend 2 Advantage to give yourself or a #Companion within #Room these benefits until the Scene ends, the target takes a **Critical**, or you cast this again:\n✦ The target can't be moved against their will.\n✦ They can take 1 Condition (Exhausted or Afraid) instead of a Use of armor when they take ᴅᴍɢ.\n\nIf the spell is still active at the end of the Scene, the target restores 1 HP."
+     "text": "Spend **2 Advantage** to help yourself or a #Companion within #Room, until the Scene ends, a Critical hits them, or you cast this again:\n✦ Nothing can move them against their will\n✦ When they take ᴅᴍɢ, they can take **1 Condition** (Exhausted or Afraid) instead of marking a Use of armor\n\nIf it's still going when the Scene ends, they regain 1 HP."
     },
     {
      "name": "Control over Animals",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "You take control of the fauna in an area within #Room and can shape, move, destroy, or temporarily create it freely. If you use it as a weapon, **Unleash a Spell** against a #Foe within #Room. **✷On a Success**, it takes 2 physical ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ.\n\nIf the target is an animal, you can instead spend 2 Advantage to take it under your control until it takes ᴅᴍɢ or makes an attack."
+     "text": "You can shape, move, destroy or make animals in an area within #Room. Spend **2 Advantage** to control a real animal until it takes ᴅᴍɢ or attacks.\n\nTo attack with them, *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 2 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Control over Plants",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "You take control of the flora in an area within #Room and can shape, move, destroy, or temporarily create it freely. If you use it as a weapon, **Unleash a Spell** against a #Foe within #Room. **✷On a Success**, it takes 2 physical ᴅᴍɢ and is **[[Restrained]]** until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, not **[[Restrained]]**, or it ends after your next Move.\n\nIf the target is a plant, you can instead spend 2 Advantage to take it under your control until it takes ᴅᴍɢ or makes an attack."
+     "text": "You can shape, move, destroy or make plants in an area within #Room. Spend **2 Advantage** to control a living plant creature until it takes ᴅᴍɢ or attacks.\n\nTo attack with them, *Unleash a Spell* at a #Foe within #Room.\n✷ **Success:** deal 2 physical ᴅᴍɢ, and it's [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or it isn't [[Restrained]]."
     },
     {
      "name": "Call of Nature",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Once per Session, **Cast a Spell**. **✷On a Success**, summon natural creatures, spirits, and plants (#Summoned) to do your bidding. Check boxes on this card up to your Key Stat; each box is one creature, spirit, or plant. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nWhen you make a Move, you can uncheck any number to have each one do something:\n✦ Add an extra die to a ᴅᴍɢ.\n✦ Push or pull one target within #Room of it.\n✦ Restrain a #Foe until the Scene ends or the Oracle spends a Move to end it."
+     "text": "Once per Session, *Cast a Spell* to call animals, spirits and plants (#Summoned) to your side.\n✷ **Success:** check boxes on this card up to your Key Stat. Each is 1 of them. When you make a Move, uncheck any number and choose 1 for each.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ Deal +1 ᴅᴍɢ\n✦ Push or pull a target within #Room of it\n✦ Leave a #Foe [[Restrained]] until the Scene ends or the Oracle spends a Move"
     },
     {
      "name": "Renewal Bud",
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Once per Session, **Cast a Spell**. **✷On a Success**, spend up to 3 Advantage to check that many boxes on this card, and encase yourself or a #Companion within #Field in natural power. Describe the form the bud takes, such as a giant flower swallowing the target or a spiritual hand grabbing it. While encased, the target can't act and is completely protected. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn).\n\nEach time the Oracle makes a soft Move, the target can uncheck 1 to restore 1 HP or clear 1 Condition. Uncheck 1 when the bud is attacked. It wilts away when the last is unchecked or the Scene ends."
+     "text": "Once per Session, *Cast a Spell* to wrap yourself or a #Companion within #Field in a bud. Say what it looks like, like a giant flower or a spirit's hand.\n✷ **Success:** spend up to **3 Advantage**, and check that many boxes on this card. While inside, they can't act, and nothing can hurt them.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nUncheck 1 each time someone attacks the bud. Each time the Oracle makes a soft Move, they can uncheck 1 to regain 1 HP or clear 1 Condition. It wilts when none are left or the Scene ends."
     },
     {
      "name": "Control the Weather",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Spend 3 Advantage to change the weather in the area until the Scene ends. If you change it to something dramatic, such as a tempest, hailstorm, sandstorm, or hurricane, you gain an attack for as long as you stay in it:\n\n**Unleash a Spell** against a group of #Foes within range. **✷On a Success**, they take 2 magical ᴅᴍɢ and take 1 Condition (Exhausted or Torn). **✷On a Success with Threat**, half ᴅᴍɢ.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (freezing) (hail or snow), [[Suffering]] (shock) (lightning), or [[Suffering]] (acid) (sandstorm), fitting the storm."
+     "text": "Spend **3 Advantage** to change the weather until the Scene ends. In a violent storm, you can also attack with it. *Unleash a Spell* at every #Foe in a group you can see.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and marks 1 [[Escalation]]. It also takes [[Suffering]] (freezing) from hail or snow, [[Suffering]] (shock) from lightning, or [[Suffering]] (acid) from a sandstorm.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Nature's Wings",
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "Take 1 Condition (Exhausted or Angry) to morph yourself and all creatures within #Step slightly, granting them flight until they take ᴅᴍɢ or take 1 Condition (Exhausted or Angry). Describe the morphing process."
+     "text": "Take **1 Condition** (Exhausted or Angry) to give wings to yourself and every creature you choose within #Step. Say how they change. Each can fly until they take ᴅᴍɢ or a Condition."
     },
     {
      "name": "Spring Sprouts",
      "lv": 12,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Once per Scene, **Unleash a Spell**. **✷On a Success**, you can take 1 Condition (Exhausted or Angry) to Restrain every #Foe within #Field until the Scene ends or the Oracle spends a Move to end it. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nYou can also spend 3 Advantage so you and all #Companions within #Room restore 1 HP."
+     "text": "Once per Scene, *Unleash a Spell* at every #Foe within #Field.\n✷ **Success:** take **1 Condition** (Exhausted or Angry) to leave them all [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\nYou can also spend **3 Advantage** to let yourself and every #Companion within #Room regain 1 HP."
     },
     {
      "name": "Wilds Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Wilds, gain:\n✦ When you **Cast a Spell**, you can spend 2 Advantage to clear 1 Condition.\n✦ You are unaffected by difficult terrain and can't be **[[Restrained]]**."
+     "text": "While 4 or more of your Domain cards are from Wilds:\n✦ When you *Cast a Spell*, spend **2 Advantage** to clear 1 Condition\n✦ You ignore difficult terrain and can't be [[Restrained]]"
     },
     {
      "name": "Heal the Land",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Once per Session, take 1 Condition (Exhausted or Torn) to clear all difficult terrain and all spells affecting the land or an area of it within #Horizon.\n\nWhen you do, you can spend 2 Advantage. Every #Member within #Horizon restores 1 HP.\n\nTalk to your Oracle to see if you can also cleanse corrupted land, possibly with additional costs."
+     "text": "Once per Session, take **1 Condition** (Exhausted or Torn) to clear all difficult terrain, and end all Spells on the land, in an area within #Horizon. Spend **2 Advantage** to also let every #Member within #Horizon regain 1 HP.\n\nAsk the Oracle if you can heal corrupted land too, and what it would cost."
     },
     {
      "name": "Winter's Embrace",
      "lv": 14,
      "type": "✦ Spell · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Once per Session, **Unleash a Spell**. **✷On a Success**, you can take 1 Condition (Exhausted or Torn). Every #Foe in front of you within #Room takes 2 magical ᴅᴍɢ and gains [[Suffering]] (freezing). The area becomes difficult terrain, water in the area is frozen until the Scene ends, and any fire in the area is extinguished. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, no [[Suffering]] (freezing), or it ends after your next Move.\n\nYou can also spend 2 Advantage so you and every #Member within #Room clear 1 marked Use of armor."
+     "text": "Once per Session, take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at every #Foe in front of you within #Room.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and [[Suffering]] (freezing). Until the Scene ends, the area is difficult terrain, and its water is frozen. All fire there goes out.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or no [[Suffering]] (freezing).\n\nYou can also spend **2 Advantage** to restore 1 Use of armor to yourself and every #Member within #Room."
     },
     {
      "name": "Autumn's Harvest",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "Once per Camp, **Unleash a Spell**. **✷On a Success**, every #Foe within #Room takes 1 magical ᴅᴍɢ. For each #Foe that marked HP, you can spend 2 Advantage to let a #Companion within #Room clear 1 Condition. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or one #Foe only.\n\nYou can also take 1 Condition (Exhausted or Torn) so you and all #Companions within #Room restore 1 HP.\n\nEach #Foe that takes ᴅᴍɢ from this card also gains [[Suffering]] (withering)."
+     "text": "Once per Camp, *Unleash a Spell* at every #Foe within #Room.\n✷ **Success:** each takes 1 magical ᴅᴍɢ and [[Suffering]] (withering). For each one that lost HP, you can spend **2 Advantage** to let a #Companion within #Room clear 1 Condition.\n✷ **Success with Threat:** the same, but only 1 #Foe.\n\nYou can also take **1 Condition** (Exhausted or Torn) to let yourself and every #Companion within #Room regain 1 HP."
     },
     {
      "name": "Cycle of Life",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "4",
-     "text": "Spend 2 Advantage and send this card to your vault to choose one:\n✦ Until the Scene ends or you take a **Critical**, whenever a creature within #Field loses 1 or more HP, choose a target within range. They restore 1 HP.\n✦ You wash the area within #Field with nature magic, making plants grow and maturing plants and animals in a few minutes. You decide the targets, affected areas, and patterns of growth."
+     "text": "Spend **2 Advantage** to choose 1. Then place this card in your vault.\n✦ *Mend:* until the Scene ends or a Critical hits you, each time a creature within #Field loses HP, someone you choose there regains 1 HP\n✦ *Grow:* everything you choose within #Field grows. Plants and animals mature in a few minutes"
     },
     {
      "name": "Cycle of Death",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "4",
-     "text": "Spend 3 Advantage and send this card to your vault to choose one:\n✦ Until the Scene ends or you take a **Critical**, whenever a creature within #Field loses 1 or more HP, choose a target within range. They take 1 Condition (Exhausted or Torn). If a creature dies while the spell lasts, you can recall this card at no cost.\n✦ You wash the area within #Field with decaying magic, making plants and animals wither, die, and decay in a few minutes. You decide the targets, affected areas, and patterns of decay."
+     "text": "Spend **3 Advantage** to choose 1. Then place this card in your vault.\n✦ *Wither:* until the Scene ends or a Critical hits you, each time a creature within #Field dies, a #Foe you choose there marks 2 [[Escalations]] and you can recall this card for free\n✦ *Decay:* everything you choose within #Field decays. Plants and animals wither and die in a few minutes"
     },
     {
      "name": "Summer's Heatwave",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "You call a heatwave around you up to #Field. **Unleash a Spell**. **✷On a Success**, you can take 1 Condition (Exhausted or Torn) to give the Heatstruck condition to every #Foe in the heatwave, unless it is Resilient to magic, heat, or fire, for the duration of the spell. It lasts for a number of #Player Moves equal to your Key Stat; count them down, and the spell ends at 0. **✷On a Success with Threat**, it works, but it ends after your next Move.\n\nWhen you use this power, the Oracle makes a soft Move.\n\nHeatstruck: Each time the Oracle makes a soft Move with a Heatstruck #Foe, it takes 1 Condition (Torn or Exhausted)."
+     "text": "*Unleash a Spell* a heatwave at every #Foe within #Field. The Oracle makes a soft Move.\n✷ **Success:** take **1 Condition** (Exhausted or Torn). Each is **Heatstruck** for as many #Player Moves as your Key Stat, unless it's Resilient to magic, heat or fire.\n✷ **Success with Threat:** the same, but it ends after your next Move.\n\n**Heatstruck:** each time the Oracle makes a soft Move with it, it marks 1 [[Escalation]]."
     }
    ],
    "color": "#689F38"
@@ -55413,147 +55413,147 @@ window.BH_RULES = {
      "lv": 0,
      "type": "❖ Grimoire · ᴍᴀɢ 1",
      "recall": "2",
-     "text": "Sleep: ***Once per Scene***, Unleash a Spell against a #Being within #Step. ✷On a Success, it falls Asleep until it takes ᴅᴍɢ, or until the Oracle spends 2 Threat on its Move to clear this condition. ✷On a Success with Threat, it works, but take 1 Condition (Exhausted or Torn).\n\nSubmit: Unleash a Spell against a #Being within #Room. ✷On a Success, spend 2 Advantage and it becomes [[Hypnotized]]. If it was Asleep, you succeed automatically instead. ✷On a Success with Threat, it works, but not [[Hypnotized]].\n\nObey: A [[Hypnotized]] #Being performs one action as you direct. Use its statistics, but otherwise treat it as your roll."
+     "text": "**Sleep:** once per Scene, *Unleash a Spell* at a #Being within #Step.\n✷ **Success:** it falls asleep until it takes ᴅᴍɢ or the Oracle spends 2 Threat.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n**Submit:** *Unleash a Spell* at a #Being within #Room. If it's asleep, you succeed without a roll.\n✷ **Success:** spend **2 Advantage**. It's [[Hypnotized]].\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n**Obey:** a [[Hypnotized]] #Being does 1 thing you say. Use its numbers, but it counts as your roll."
     },
     {
      "name": "Covert Induction",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "***Once per Scene***, when you succeed on a non-offensive Move against a #Being, you can take 1 Condition (Exhausted or Angry). When you do, it becomes [[Hypnotized]]. You can then implant a suggestion, giving it one compulsion to act upon within the next hour."
+     "text": "Once per Scene, when you roll a Success on a Move against a #Being that isn't an attack, take **1 Condition** (Exhausted or Angry) to leave it [[Hypnotized]]. Plant 1 suggestion that it must act on within the hour."
     },
     {
      "name": "Mind Spike",
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** against a #Foe within #Field. **✷On a Success**, spend 2 Advantage to deal 2 magical ᴅᴍɢ to it, and its next attack deals 1 less ᴅᴍɢ. **✷On a Success with Threat**, half ᴅᴍɢ."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ. Spend **2 Advantage** to make its next attack deal 1 less ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "By My Command",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 2 Advantage to give a command to a [[Hypnotized]] #Being, which it performs immediately. If it makes a Move, it adds 1 Boost die."
+     "text": "Spend **2 Advantage** to give a [[Hypnotized]] #Being a command. It obeys at once. If it makes a Move, it adds 1 Boost die."
     },
     {
      "name": "Freeze",
      "lv": 2,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "**Unleash a Spell** to Restrain a #Being in a particular position. If you take 1 Condition (Exhausted or Torn), it also becomes [[Hypnotized]]."
+     "text": "*Unleash a Spell* at a #Being you can see.\n✷ **Success:** it's [[Restrained]] in the position you choose until the Scene ends or the Oracle spends a Move. Take **1 Condition** (Exhausted or Torn) to also leave it [[Hypnotized]].\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Mind Fog",
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "**Unleash a Spell** against a #Foe within #Field. **✷On a Success**, its mind is muddled by your magic: it takes 2 magical ᴅᴍɢ and becomes **[[Hypnotized]]**. **✷On a Success with Threat**, choose 1: half ᴅᴍɢ, or not **[[Hypnotized]]**."
+     "text": "*Unleash a Spell* at a #Foe within #Field.\n✷ **Success:** deal 2 magical ᴅᴍɢ, and it's [[Hypnotized]].\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or it isn't [[Hypnotized]]."
     },
     {
      "name": "Willing Subjects",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "You can always count your #Companions as **[[Hypnotized]]** for Will Domain effects.\n\nWhen you Make Camp, check boxes on this card equal to your Key Stat (min 1). Uncheck 1 to:\n✦ Give another #Player 1 Boost die on a Move.\n✦ Have another #Player make an attack for half ᴅᴍɢ.\n✦ Receive a #Companion's help with an action, as if they had Aided Another."
+     "text": "Your #Companions can count as [[Hypnotized]] for your Will cards.\n\nWhen you *Make Camp*, check boxes on this card equal to your Key Stat (min 1). Uncheck 1 to choose 1:\n✦ Another #Player adds 1 Boost die to a Move\n✦ Another #Player attacks for half ᴅᴍɢ\n✦ A #Companion helps you, as if they used *Aid Another*"
     },
     {
      "name": "Mind Over Matter",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Whenever you roll against a [[Hypnotized]] #Foe, you can spend 3 Advantage to reroll one of the dice. Your ᴅᴍɢ doesn't cause [[Hypnotized]] to end."
+     "text": "✦ When you roll against a [[Hypnotized]] #Foe, spend **3 Advantage** to reroll 1 of the dice\n✦ Your ᴅᴍɢ doesn't wake a [[Hypnotized]] #Foe"
     },
     {
      "name": "Stop Thinking",
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "When the Oracle makes a soft Move with a **[[Hypnotized]]** #Foe, **Cast a Spell**. **✷On a Success**, the Move is interrupted, and the Oracle must choose a different Move. Then place this card in your vault. **✷On a Success with Threat**, it works, but take 1 Condition (Exhausted or Torn)."
+     "text": "**Reaction.** When the Oracle makes a soft Move with a [[Hypnotized]] #Foe, *Cast a Spell*.\n✷ **Success:** it stops, and the Oracle must choose a different Move.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nThen place this card in your vault."
     },
     {
      "name": "Brainwash",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Scene***, each time you affect a #Foe with a Will Domain card, raise this card's counter by 1. When you Make Camp, set it to 0.\n\nSpend 2 Advantage, choose a **[[Hypnotized]]** #Foe, lower the counter by any amount, and roll a d4. If the result is equal to or lower than the amount, it becomes enslaved, letting you mold its mind and change aspects of its personality, including loyalties, beliefs, morality, behaviors, and bonds."
+     "text": "Once per Scene, when you affect a #Foe with a Will card, raise this card's counter by 1 (max 4). When you *Make Camp*, set it to 0.\n\nSpend **2 Advantage**, choose a [[Hypnotized]] #Foe, lower the counter by any amount, and roll a d4. If you roll that amount or less, its mind is yours to shape: its loyalties, beliefs, morals, habits and bonds."
     },
     {
      "name": "Role Reversal",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "Whenever a #Foe deals ᴅᴍɢ to you, you can spend 3 Advantage. When you do, it takes 1 Condition and becomes [[Hypnotized]]."
+     "text": "When a #Foe deals you ᴅᴍɢ, spend **3 Advantage**. It's [[Hypnotized]] and marks 1 [[Escalation]]."
     },
     {
      "name": "Embedded Trigger",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, when the Oracle would make a Move with a #Foe, it performs an action of your choosing instead."
+     "text": "Once per Camp, when the Oracle would make a Move with a #Foe, choose what it does instead."
     },
     {
      "name": "Master of the Mind",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Whenever you deal ᴅᴍɢ to a #Foe, you can spend 2 Advantage. If you do, it becomes [[Hypnotized]]."
+     "text": "When you deal ᴅᴍɢ to a #Foe, spend **2 Advantage** to leave it [[Hypnotized]]."
     },
     {
      "name": "Book of Mesmerism",
      "lv": 12,
      "type": "❖ Grimoire · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "Mindquake: Unleash a Spell against every #Foe within #Field. ✷On a Success, each takes 3 magical ᴅᴍɢ, and the Oracle can't spend Threat to interrupt until a #Player rolls a Failure or Success with Threat.\n\nPawns, Advance!: Spend 2 Advantage. Every [[Hypnotized]] #Foe within #Step of you immediately performs a Move as you direct.\n\nGrovel at My Feet: ***Once per Scene***, Unleash a Spell against a #Foe within #Step. ✷On a Success, it becomes [[Hypnotized]], [[Restrained]], and [[Vulnerable]] until the Scene ends or the Oracle spends a Move to end it."
+     "text": "**Mindquake:** *Unleash a Spell* at every #Foe within #Field.\n✷ **Success:** each takes 3 magical ᴅᴍɢ, and the Oracle can't spend Threat to interrupt until a #Player rolls a Failure or a Success with Threat.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\n**Pawns, Advance!:** spend **2 Advantage**. Every [[Hypnotized]] #Foe within #Step makes a Move you choose at once.\n\n**Grovel at My Feet:** once per Scene, *Unleash a Spell* at a #Foe within #Step.\n✷ **Success:** it's [[Hypnotized]], [[Restrained]] and [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Will-Touched",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Will, gain:\n✦ ***Once per Scene***, when you roll a Failure on a **Face the Odds** roll, you can let the Oracle make a soft Move to treat it as a success instead.\n✦ ***Once per Camp***, a #Companion or a [[Hypnotized]] #Foe can take a Move without ending yours."
+     "text": "While 4 or more of your Domain cards are from Will:\n✦ Once per Scene, when you roll a Failure to *Face the Odds*, the Oracle can make a soft Move to make it a Success\n✦ Once per Camp, a #Companion or a [[Hypnotized]] #Foe can make a Move without ending your turn"
     },
     {
      "name": "Instant Induction",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "When a #Foe within #Step would hit you with an attack, you can spend 3 Advantage from a Move you just rolled: the #Foe becomes [[Hypnotized]] instead of hitting you."
+     "text": "**Reaction.** When a #Foe within #Step would hit you, spend **3 Advantage**. It's [[Hypnotized]], and the attack stops."
     },
     {
      "name": "Sublime Presence",
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 3 Advantage. When you do, every #Foe within #Step becomes [[Hypnotized]]. Then immediately make an **attack**."
+     "text": "Spend **3 Advantage**. Every #Foe within #Step is [[Hypnotized]]. Then attack at once."
     },
     {
      "name": "Crush Will",
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "1",
-     "text": "**Unleash a Spell**. **✷On a Success**, choose a [[Hypnotized]] #Foe. It takes 1 Condition (Torn or Exhausted)."
+     "text": "*Unleash a Spell* at a [[Hypnotized]] #Foe you can see.\n✷ **Success:** it marks 2 [[Escalations]].\n✷ **Success with Threat:** it marks 1 [[Escalation]]."
     },
     {
      "name": "Willing Slaves",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "When you Make Camp, set this card's counter to the number of Will Domain cards in your loadout and vault (max 6).\n\nWhenever another #Player makes a Move, you can lower it by 1 to give them 1 Boost die on that Move, or by 3 to give them 1 Boost die.\n\nWhen you roll a Triumph on **Cast a Spell** for a Will Domain card, raise it by 1."
+     "text": "When you *Make Camp*, set this card's counter to the number of Will cards in your loadout and vault (max 6). When another #Player makes a Move, lower it by up to 3 to give them that many Boost dice. When you roll a Triumph with a Will Spell, raise it by 1."
     },
     {
      "name": "Bow Before Me",
      "lv": 18,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Spend 4 Advantage and **Unleash a Spell** against every #Foe within #Step. **✷On a Success**, every #Foe you succeeded against and every #Companion within #Step of you immediately performs an action of your choosing. **✷On a Success with Threat**, it works, but take 1 Condition (Ashamed or Exhausted)."
+     "text": "Spend **4 Advantage** and *Unleash a Spell* at every #Foe within #Step.\n✷ **Success:** each of them, and every #Companion within #Step, does 1 thing you choose at once.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted)."
     },
     {
      "name": "Sleeper Agent",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "***Once per Camp***, take 1 Condition (Exhausted or Torn). A #Foe that isn't a #Boss becomes [[Hypnotized]] and immediately wakes with a new personality, loyalties, or beliefs as you choose."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn). A #Foe that isn't a #Boss is [[Hypnotized]], and wakes at once with a new personality, new loyalties or new beliefs. You choose."
     }
    ],
    "color": "#6D12E0"
