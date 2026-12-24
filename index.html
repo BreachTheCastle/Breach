@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798127302434">
+<meta name="bh-build" content="1798128311806">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3117,7 +3117,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798127302434"></script>
+<script src="rules.js?v=1798128311806"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4252,7 +4252,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798127302434"></script>
+<script src="cloud.js?v=1798128311806"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -11157,9 +11157,9 @@ const MK_MATS = ["Metal (Iron)", "Metal (Steel)", "Metal (Silver)", "Metal (Bras
 const MK_AMMO = ["Arrows", "Bolts", "Stones", "Darts", "Lead Shot", "Cartridges", "Shells", "Cannonballs", "Mana Shot", "Reagents"];
 const MK_HOLDS = [["", "Anything"], ["weapons", "Weapons"], ["small weapons", "1-slot weapons"], ["ammo", "Ammunition"], ["tools", "Tools and Books"], ["consumables", "Potions, vials and Medicine"], ["small items", "1-slot items, no weapons"]];
 /** What a Book does once you finish it: [choice, rule text]. Text that starts in lower case follows "When the Scene ends,". */
-const BOOK_EFFECTS = [["Clear Angry", "clear Angry."], ["Clear Exhausted", "clear Exhausted."], ["Clear Ashamed", "clear Ashamed."], ["Clear Afraid", "clear Afraid."], ["Clear Torn", "clear Torn."], ["Restore 3 HP", "restore 3 HP."], ["Clear 2 Strain", "clear 2 Strain."], ["Clear 1 Strain, and the same for listeners", "clear 1 Strain. So does each #Companion who listened."], ["Clear 1 Condition for a listener", "clear 1 Condition for a #Companion you read it to."], ["Clear 1 Suffering", "clear 1 [[Suffering]]."], ["Clear a spell on you", "clear 1 spell that is still affecting you."], ["Restore 1 Use of a Tool", "restore 1 Use of a Tool you carry."], ["Something else", ""]];
+const BOOK_EFFECTS = [["Clear Angry", "clear Angry."], ["Clear Exhausted", "clear Exhausted."], ["Clear Ashamed", "clear Ashamed."], ["Clear Afraid", "clear Afraid."], ["Clear Torn", "clear Torn."], ["Restore 3 HP", "restore 3 HP."], ["Clear 2 Strain", "clear 2 Strain."], ["Clear Afraid for listeners", "clear Afraid for every #Companion you read it to."], ["Clear 1 Condition for a listener", "clear 1 Condition for a #Companion you read it to."], ["Clear 1 Suffering", "clear 1 [[Suffering]]."], ["Swap a Prepared School", "swap 1 Prepared School for another (Schools of Magic)."], ["Something else", ""]];
 /** Choices the form no longer offers. Books already made with them keep their text. */
-const BOOK_OLD = [["Boost die on your next Move", "add 1 Boost die to your next Move."], ["Can't become Afraid next Scene", "you can't become Afraid until the end of the next Scene."], ["End a poison, sickness or curse", "end one [[Suffering]] caused by venom, sickness or a curse."]];
+const BOOK_OLD = [["Boost die on your next Move", "add 1 Boost die to your next Move."], ["Can't become Afraid next Scene", "you can't become Afraid until the end of the next Scene."], ["End a poison, sickness or curse", "end one [[Suffering]] caused by venom, sickness or a curse."], ["Clear 1 Strain, and the same for listeners", "clear 1 Strain. So does each #Companion who listened."], ["Clear a spell on you", "clear 1 spell that is still affecting you."], ["Restore 1 Use of a Tool", "restore 1 Use of a Tool you carry."]];
 const bookRule = c => {
   const e = [...BOOK_EFFECTS, ...BOOK_OLD].find(x => x[0] === c.study) || BOOK_EFFECTS[0];
   const own = String(c.studyOwn || "").trim(), t = e[1] || (own && !/[.!?*]$/.test(own) ? own + "." : own);
@@ -11500,7 +11500,7 @@ function drawItemDetail(p) {
       ${p.area !== "haul" ? `<button class="btn small outline" data-action="item-haul" data-tip="Carry it without a slot. You'll be Encumbered while anything is in Hauling.">Haul it</button>` : `<button class="btn small outline" data-action="item-set-down">Set it down</button>`}
       ${p.custom?.made ? (itemRules(p.name) && !itemRules(p.name).hidden ? `<button class="btn small outline" data-action="item-uncustom" data-tip="Go back to the printed version of this item.">↺ Back to original</button>` : "") : p.custom?.sig || p.custom?.gadget ? `<span class="hint">Change this one in its builder (${p.custom.sig ? "Paths" : "Class Options"}).</span>` : `<button class="btn small outline" data-action="item-customize" data-tip="Change anything about this item: its name, ᴅᴍɢ, range, Stats, tags, words, size and more.">✎ Edit item</button>`}
       <button class="btn small outline" data-action="item-pin" data-uid="${escapeHtml(p.uid)}">${isPinned(p) ? "Unpin from sheet" : ico("pin") + " Pin to sheet"}</button>
-      ${/Study a Book/i.test(info.details || "") ? `<button class="btn small" data-action="item-read" data-tip="Spend the Scene reading it, then clear what it names.">Finish reading</button>` : ""}
+      ${/Study a Book/i.test(info.details || "") ? `<button class="btn small" data-action="item-read" data-tip="Spend the Scene reading it, then take what it gives.">Finish reading</button>` : ""}
       ${p.coin == null ? `<button class="btn small outline" data-action="item-sell" data-tip="Trade it for Coin. You say the price.">Sell</button>` : ""}
       <button class="btn small" data-action="item-remove">Remove</button>
       <button class="btn small outline" data-action="item-close">Close</button>
