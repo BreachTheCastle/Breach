@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798121483586">
+<meta name="bh-build" content="1798121574427">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3114,7 +3114,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798121483586"></script>
+<script src="rules.js?v=1798121574427"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4249,7 +4249,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798121483586"></script>
+<script src="cloud.js?v=1798121574427"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6744,12 +6744,12 @@ function drawStartingMoveSection() {
   if (s.cls === "artist") { const L = +s.level || 1, ver = e2Version(), n = 2 + (L >= 5) + (L >= 9) + (ver === "Confidant") + !!has("Virtuoso");
     body += `<div class="hint keep art-now"><b>Right now:</b> choose <b>${n}</b> options on a Success. Your audience is ${ver === "Confidant" ? "1 person in Touch, and you" : has("Standing Ovation") ? "everyone within Field" : "everyone within Room"}.</div>`; }
   /** A Way's option: a list in groups, your own, and every option with its text to read before choosing. */
-  const way = (path, opts, name) => {
+  const way = (path, opts, name, readAll = true) => {
     const cur = getField(path) || "", o = opts.find(x => x.name === cur), groups = [...new Set(opts.map(x => x.g || ""))], txt = x => formatRules(x.text).replace(/^<p>|<\/p>$/g, "");
     const list = g => opts.filter(x => (x.g || "") === g).map(x => `<option${x.name === cur ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("");
     return `<select class="write pick-sel" data-path="${path}" data-redraw="1" aria-label="${escapeHtml(name)}"><option value="">Choose what it does…</option>${groups.map(g => g ? `<optgroup label="${escapeHtml(g)}">${list(g)}</optgroup>` : list(g)).join("")}${ownOpt(cur)}</select>`
       + (o ? `<div class="pick-text"><b>${escapeHtml(o.name)}.</b> ${txt(o)}</div>${onceTick(o.name, o.text)}` : ownBox(cur, path.replace("move.fields.", "move.ownpick."), "Write what it does, and agree it with the Oracle"))
-      + `<details class="way-all"><summary>Read all ${opts.length} options</summary>${groups.map(g => `${g ? `<div class="label">${escapeHtml(g)}</div>` : ""}${opts.filter(x => (x.g || "") === g).map(x => `<p><b>${escapeHtml(x.name)}.</b> ${txt(x)}</p>`).join("")}`).join("")}</details>`;
+      + (!readAll ? "" : `<details class="way-all"><summary>Read all ${opts.length} options</summary>${groups.map(g => `${g ? `<div class="label">${escapeHtml(g)}</div>` : ""}${opts.filter(x => (x.g || "") === g).map(x => `<p><b>${escapeHtml(x.name)}.</b> ${txt(x)}</p>`).join("")}`).join("")}</details>`);
   };
   move.blocks.forEach((b, i) => {
     // A block with its own key keeps its answers when the blocks around it change.
@@ -6780,6 +6780,10 @@ function drawStartingMoveSection() {
     if (b.t === "text") {
       // {T+1} and {HALF} show numbers worked out from the current Tier.
       const tier = +sheet()?.move?.tier || 1;
+      if (noClassArts() && !editingRules && /^\*\*Arcane Arts\*\*/.test(b.md)) {
+        if (pathArts()) body += `<div>${formatRules("**Arcane Arts:** you know only the ones your Paths teach. Before you cast a Spell of ᴍᴀɢ 1 or higher, apply up to 2. Tick yours on the Class Options tab.")}</div>`;
+        return;
+      }
       const html = tierText(ruleText(`${base}.blocks.${i}.md`), tier);
       body += `<div>${html}${tipIcon(b.tip)}${gmTools}</div>`;
       return;
@@ -6838,7 +6842,9 @@ function drawStartingMoveSection() {
     }
 
     if (b.ctl === "way") {
-      pickHtml = field(b.ph || "What it looks like") + way(`move.fields.${fk}p`, b.opts || [], stripMarks(b.label))
+      pickHtml = field(b.ph || "What it looks like") + way(`move.fields.${fk}p`, (b.opts || []).filter(o => !noClassArts() || o.name !== state.fields?.[fk + "q"]), stripMarks(b.label))
+        // An Untaught Conduit has a second option on each Way.
+        + (noClassArts() ? `<div class="label">Second option</div>` + way(`move.fields.${fk}q`, (b.opts || []).filter(o => o.name !== state.fields?.[fk + "p"]), stripMarks(b.label) + ", second option", false) : "")
         // What was written in the old Aspects box shows once, on the first Way, until it's cleared.
         + (fk === "w1" && String(state.fields?.[2] ?? "").trim() ? `<div class="hint keep">Your note: ${escapeHtml(String(state.fields[2]).trim())} <button class="btn small outline" data-action="clear-field" data-path="move.fields.2">Clear</button></div>` : "")
         + (editingRules ? `<details class="gm-bar" style="display:block"><summary>Edit the options</summary>${(b.opts || []).map((x, j) => `<div><b>${escapeHtml(x.name)}</b>${ruleText(`${base}.blocks.${i}.opts.${j}.text`)}</div>`).join("")}</details>` : "");
@@ -6854,7 +6860,7 @@ function drawStartingMoveSection() {
     const ways = move.blocks.filter(b => b.ctl === "way"), all = ways.flatMap(b => b.opts || []), F = state.fields || {}, keys = ways.map(b => b.k + "p");
     // Options beyond the first three: one from the Single-Minded version, one from the Another Way Feat.
     const extra = (title, key, other) => {
-      const taken = [...keys, other].map(x => F[x]);
+      const taken = [...keys, other, ...(noClassArts() ? ways.map(b => b.k + "q") : [])].map(x => F[x]);
       return `<div class="move-heading">${title}</div><div class="move-row has-write no-ctl"><span></span><span class="row-label">Your extra option</span><div class="stack">${textBox(`move.fields.${key}`, 'placeholder="What it looks like"')}${way(`move.fields.${key}p`, all.filter(o => !taken.includes(o.name)), title)}</div></div>`;
     };
     if (ver === "Arcanist" && keys.every(x => F[x])) body += `<div class="hint bad">An Arcanist casts in 2 Ways. Clear 1 of the 3.</div>`;
@@ -6924,7 +6930,7 @@ function drawStartingMoveSection() {
 function drawExtraSection(si, k = charClass(), foreign = false) {
   const ki = R.classes.indexOf(k);
   const sec = k.extras?.[si];
-  if (!sec) return "";
+  if (!sec || (!foreign && artsOff())) return "";
   const tp = bi => (foreign ? `xextra.${k.id}.${si}.${bi}` : `extra.${si}.${bi}`);
 
   const sh = sheet();
@@ -7028,8 +7034,10 @@ function drawClassOptions() {
   const extras = k.extras || [];
   const grid = cards => `<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(440px,100%), 1fr));gap:12px;align-items:start">${cards}</div>`;
 
-  const own = extras.length
-    ? grid(extras.map((_, si) => drawExtraSection(si)).join(""))
+  const own = extras.length && artsOff()
+    ? section("classOptionsEmpty", escapeHtml(k.name) + " · Class Options", `<div class="empty">An <b>Untaught</b> Conduit knows no Arcane Arts. If a Path teaches you some, they show here.</div>`, { notes: false, onBoard: false })
+    : extras.length
+    ? (noClassArts() ? `<div class="callout">You're <b>Untaught</b>, so you know only the Arts your Paths teach.</div>` : "") + grid(extras.map((_, si) => drawExtraSection(si)).join(""))
     : section(
         "classOptionsEmpty",
         escapeHtml(k.name) + " · Class Options",
@@ -9931,16 +9939,17 @@ function e2LevelsSection() {
     <button class="btn small" data-action="e2-levelup" ${(+e.xp || 0) < 5 ? "disabled" : ""}>Level Up</button></div>
     <div class="hint">Mark Experience from End the Session, and from Failures (2 a Session). Five boxes fill a Level. Each Level Up: choose 1 Advancement and take your Level's feature.</div>`;
   if (!k) return section("levels", "Levels", head + `<div class="callout">UNFINISHED: ${escapeHtml(charClass().name)}'s Feats and Class Features come with its rework. Until then its Starting Move and Class Options work as they are.</div>` + ownFeatsHtml() + e2TalentsHtml());
-  const table = k.levels.map((t, i) => `<div class="e2-lv${i + 1 <= lv ? " got" : ""}"><b>${i + 1}</b> ${escapeHtml(t)}</div>`).join("");
+  const table = k.levels.map(t => !noClassArts() ? t : t.split(" · ").filter(x => !/Minor Art/.test(x)).join(" · ").replace("Avatar, Limitless or Master of Arts", "Avatar or Limitless") || "An Advancement").map((t, i) => `<div class="e2-lv${i + 1 <= lv ? " got" : ""}"><b>${i + 1}</b> ${escapeHtml(t)}</div>`).join("");
   const usedTick = x => /first time each fight/i.test(x.text) && /^(Hard to Kill|Unbroken)$/.test(x.name) ? `<label class="row hint">${tickBox(x.name === "Unbroken" ? "e2.unb" : "e2.htk", false, `${x.name} used this fight`)} used this fight</label>` : /\bonce (?:per|a) (?:scene|camp|session|fight)\b/i.test(stripMarks(x.text)) ? (() => { const w = SCOPE_WORD[usedScope(x.text)]; return `<label class="row hint">${tickBox(`e2.used.${dotless(x.name)}`, false, `${x.name} used this ${w}`)} used this ${w}</label>`; })() : "";
   const needTxt = x => { const n = e2FeatNeeds(s.cls, x.name); return n && !Object.values(e.feats || {}).includes(n) && !e2Has(n) ? `<div class="hint bad">You need ${escapeHtml(n)} first: this Feat does nothing until you take it.</div>` : ""; };
-  const pick = (path, list, empty) => { const cur = getField(path); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint keep">${e2fmt(x.text)}</div>${needTxt(x)}${usedTick(x)}${e2PickNote(x)}` : ""); };
+  const needArts = x => noClassArts() && NEEDS_ARTS.includes(x.name) && !(x.name === "Deep Well" && pathArts());
+  const pick = (path, all, empty) => { const cur = getField(path), list = all.filter(f => f.name === cur || !needArts(f)); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint keep">${e2fmt(x.text)}</div>${needArts(x) ? `<div class="hint bad">An Untaught Conduit can't learn Arts from this. Choose another.</div>` : ""}${needTxt(x)}${usedTick(x)}${e2PickNote(x)}` : ""); };
   const feats = k.featLevels.filter(L => L <= lv).map(L => `<div class="stack"><span class="label">Level ${L} Feat</span>${pick(`e2.feats.${L}`, k.feats.filter(f => f.name === e.feats[L] || !Object.values(e.feats).includes(f.name)), "Choose a Feat…")}</div>`).join("");
   const picks = (k.styleLevels || []).filter(L => L <= lv).length - (e2Version() === "Commander" ? 1 : 0) + plusOf("styles"), used = [...Object.values(e.styles || {}), ...ownList("styles")].reduce((n, x) => n + (x?.l ? 1 : 0) + (x?.m ? 1 : 0), 0);
   const artsN = (si) => { const x = charClass().extras?.[si]; return x ? x.blocks.filter((b, bi) => b.ctl === "check" && getField(`extra.${si}.${bi}`)).length + (s.xown?.[si] || []).filter(o => +o.have).length : 0; };
-  const minorMax = k.arts ? Math.max(0, e2MinorArts(k, lv) + plusOf("minor")) : 0, majorMax = k.arts ? Math.max(0, e2MajorArts(k, e) + plusOf("major")) : 0;
-  const arts = k.arts ? `<div class="move-heading">${withTip("Arcane Arts", "Tick the Arts you know on the Class Options tab. Minor Arts: 3 at Level 1, and 1 more at Levels 3, 5, 7 and 9. Major Arts: only from a Feat, your Class Feature or your capstone (Paths can add more of either).", "label")}</div>
-    <div class="row e2-arts"><span><b>Minor Arts</b> <span class="${artsN(0) > minorMax ? "over" : ""}">${artsN(0)} of ${minorMax}</span> known</span><span><b>Major Arts</b> <span class="${artsN(1) > majorMax ? "over" : ""}">${artsN(1)} of ${majorMax}</span> known</span><button class="btn small outline" data-action="guide-go" data-t="classOptions" data-sec="">Open Class Options</button></div><div class="row">${plusStep("minor", "Extra Minor", "Change this if a Path or anything else teaches you more Minor Arts. Write your own Arts on Class Options.")}${plusStep("major", "Extra Major", "Change this if a Path or anything else teaches you more Major Arts. Write your own Arts on Class Options.")}</div>` : "";
+  const minorMax = k.arts ? Math.max(0, e2MinorArts(k, lv) + pathArtsN().minor) : 0, majorMax = k.arts ? Math.max(0, e2MajorArts(k, e) + pathArtsN().major) : 0;
+  const arts = k.arts && !artsOff() ? `<div class="move-heading">${withTip("Arcane Arts", noClassArts() ? "You know only the Arts your Paths teach. Tick yours on the Class Options tab." : "Tick the Arts you know on the Class Options tab. Minor Arts: 3 at Level 1, and 1 more at Levels 3, 5, 7 and 9. Major Arts: only from a Feat, your Class Feature or your capstone (Paths can add more of either).", "label")}</div>
+    <div class="row e2-arts"><span><b>Minor Arts</b> <span class="${artsN(0) > minorMax ? "over" : ""}">${artsN(0)} of ${minorMax}</span> known</span><span><b>Major Arts</b> <span class="${artsN(1) > majorMax ? "over" : ""}">${artsN(1)} of ${majorMax}</span> known</span><button class="btn small outline" data-action="guide-go" data-t="classOptions" data-sec="">Open Class Options</button></div><div class="row">${plusStep("minor", "Extra Minor", "The Magician's Arts are counted already. Set this to how many extra Minor Arts you know in all, Paths included. Write your own Arts on Class Options.")}${plusStep("major", "Extra Major", "The Magician's Arts are counted already. Set this to how many extra Major Arts you know in all, Paths included. Write your own Arts on Class Options.")}</div>` : "";
   const styles = !k.styles ? arts : `<div class="move-heading">${withTip("Fighting Styles", "Learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both.", "label")} <span class="hint"><span class="${used > picks ? "over" : ""}">${used} of ${picks} picks</span></span></div>
     <div class="e2-styles">${k.styles.map(st => { const x = e.styles?.[st.name] || {}; return `<div class="e2-style${x.l ? " on" : ""}"><div class="row"><b>${escapeHtml(st.name)}</b><label class="row hint">${tickBox(`e2.styles.${st.name}.l`, !x.l && used >= picks, st.name + " learned")} Learned</label><label class="row hint">${tickBox(`e2.styles.${st.name}.m`, !x.m && (!x.l || used >= picks || (e2Version() === "Adaptable" && lv < 5)), st.name + " mastered")} Mastered</label></div>
       <div class="e2-style-t${x.l ? " got" : ""}"><span class="e2-ends-k">Learned</span> ${e2fmt(st.learned)}</div><div class="e2-style-t${x.m ? " got" : ""}"><span class="e2-ends-k">Mastered</span> ${e2fmt(st.mastered)}</div></div>`; }).join("")}</div>${ownRows("styles", "Style", { ph: "What it does when Learned, and when Mastered", ticks: [["l", "Learned"], ["m", "Mastered"]] })}${plusStep("styles", "Extra picks", "Change this if something lets you learn or Master more Styles, or fewer.")}`;
@@ -9970,9 +9979,27 @@ function e2SigChoiceHtml(g, lv, e) {
   } else body += `<div class="hint keep">${g.choice.map(c => `<b>${escapeHtml(c.name)}:</b> ${e2fmt(sigBullets(c.text))}`).join("<br><br>")}</div>`;
   return `<div class="e2-feat">${head}${body}</div>`;
 }
+/** An Untaught Conduit learns no Arts from the class, so its Arts show only once a Path teaches some. */
+const noClassArts = () => sheet()?.cls === "conduit" && e2Version() === "Untaught";
+const NEEDS_ARTS = ["Greater Art", "Grander Art", "Arcane Mastery", "Deep Well", "Borrowed Art", "Master of Arts"];
+function pathArts() {
+  const s = sheet();
+  return plusOf("minor") > 0 || plusOf("major") > 0 || (s.paths || []).some(p => (((p.pid ? s.custom?.paths?.find(x => x.id === p.pid) : R.paths.find(x => x.name === p.name))?.moves) || [])
+    .some(m => p.moves?.[dotless(moveKey(m))]?.have && /\blearn (?!no\b)[^.]*\b(?:Minor|Major) Arts?\b/i.test(stripMarks(m.text))));
+}
+/** Arts the Magician's Moves teach. A number set by hand in Extras counts instead when it's higher. */
+function pathArtsN() {
+  const mv = (sheet().paths || []).find(p => p.name === "Magician" && !p.pid)?.moves || {}, a = mv["Arcane Artistry"] || {}, t = mv["Trade Secrets"] || {}, n = { minor: 0, major: 0 };
+  if (a.have) { if (noClassArts()) n.minor += 2; else n.major += 1; if (a.adv0) n.minor += 1; }
+  if (t.have) { n.minor += 2; if (t.adv0) n.major += 1; }
+  const top = k => (plusOf(k) < 0 ? n[k] + plusOf(k) : Math.max(n[k], plusOf(k)));
+  return { minor: top("minor"), major: top("major") };
+}
+const artsOff = () => noClassArts() && !pathArts();
 /** Arcane Arts a Conduit knows from the class alone (Paths can teach more). */
-function e2MinorArts(k, lv) { const a = k.arts || {}; return a.minorPerLevel ? Math.min(20, a.minorPerLevel * lv) : (+a.minorStart || 0) + (e2Version() === "Arcanist" ? 2 : 0) + (a.minorLevels || []).filter(L => L <= lv).length; }
+function e2MinorArts(k, lv) { if (noClassArts()) return 0; const a = k.arts || {}; return a.minorPerLevel ? Math.min(20, a.minorPerLevel * lv) : (+a.minorStart || 0) + (e2Version() === "Arcanist" ? 2 : 0) + (a.minorLevels || []).filter(L => L <= lv).length; }
 function e2MajorArts(k, e) {
+  if (noClassArts()) return 0;
   const a = k.arts || {}; if (a.majorLevels) return a.majorLevels.filter(L => L <= e2Lv()).length;
   const f = a.majorFrom || {}; let n = 0;
   for (const x of e2OwnedFeats(e)) n += +(f.feat || {})[x] || 0;
