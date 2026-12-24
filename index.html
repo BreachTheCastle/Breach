@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798122437095">
+<meta name="bh-build" content="1798123374379">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3114,7 +3114,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798122437095"></script>
+<script src="rules.js?v=1798123374379"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4249,7 +4249,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798122437095"></script>
+<script src="cloud.js?v=1798123374379"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -4662,7 +4662,7 @@ function upgradeCharacter(s) {
   }
   // A rebuilt class has one "My own" option: a saved "Custom" pick becomes it, with the text from its Custom box.
   { const bl = classById[s.cls]?.move?.blocks || [], F = s.move?.fields, at = bl.findIndex(b => b.old);
-    if (F && at >= 0) bl.forEach((b, i) => { if (b.grp && F[i] === "Custom") { F[i] = OWN_PICK; (s.move.ownpick = s.move.ownpick || {})[i] = s.move.ownpick[i] || String(F[at] || ""); } }); }
+    if (F) bl.forEach((b, i) => { if (b.grp && F[i] === "Custom") { F[i] = OWN_PICK; (s.move.ownpick = s.move.ownpick || {})[i] = s.move.ownpick[i] || String(at >= 0 && F[at] || ""); } }); }
   // v1.78: the Stolen Spell boxes from Sticky Fingers' Advance moved onto Arcane Larceny (which now has all six).
   for (const p of s.paths) if (p.name === "Spellthief") {
     const A = p.moves["Arcane Larceny"] = p.moves["Arcane Larceny"] || {}, B = p.moves["Sticky Fingers"] || {};
@@ -6790,6 +6790,8 @@ function drawStartingMoveSection() {
     }
     if (b.t === "h") {
       body += `<div class="move-heading">${ruleText(`${base}.blocks.${i}.md`, { line: true, tag: "span" })}${tipIcon(b.tip)} ${gmTools}</div>`;
+      // A heading that counts the number rows under it, like a Metamorph's Adaptations.
+      if (b.hold) { const held = move.blocks.reduce((n, x, j) => n + (x.ctl === "num" && !x.of ? +state.nums?.[j] || 0 : 0), 0), max = pipCount({ pips: b.hold, plus: b.plus }); body += `<div class="hint"><b class="${held > max ? "bad" : ""}">${held} of ${max}</b> held.</div>`; }
       if (isWeaver && schoolRows.length && i < schoolRows[0]) body += `${isSpec ? `<label class="row"><span class="label">Your School</span>${dropdown("move.fields.spec", schoolRows.map(j => stripMarks(move.blocks[j].label)), "Name 1 School…", 'data-redraw="1" aria-label="Your School"')}</label>` : ""}<div class="hint"><b class="${prepN > prepMax ? "over" : ""}">${prepN} of ${prepMax}</b> Schools Prepared. Tick the ones you have Prepared; mark one Forgotten when Casting costs it.</div>${plusStep("prep", "Extra Prepared", "Change this if something lets you Prepare more Schools, or fewer.")}`;
       if (isSavant && skillRows.length && i < skillRows[0]) body += `<div class="hint"><b class="${skillN > skillMax ? "bad" : ""}">${skillN} of ${skillMax}</b> Cunning Skills${ownList("lines").length ? `, and ${ownList("lines").length} extra` : ""}. More lines open at Levels 3, 5, 7 and 9${has("New Tricks") ? "" : ", and with New Tricks"}.</div>`;
       return;
@@ -6802,7 +6804,6 @@ function drawStartingMoveSection() {
       : tickBox(`move.checks.${i}`, schoolRows.includes(i) && !+state.checks?.[i] && prepN >= prepMax, stripMarks(b.label) || "Tick");
     // A Beast or a Crew starts at full HP, not at 0.
     if (b.ctl === "num" && b.of && getField(`move.nums.${i}`) == null) setField(`move.nums.${i}`, rowMax(b));
-    if (b.ctl === "num" && !b.of) control = stepper(`move.nums.${i}`, 0, rowMax(b), null, stripMarks(b.label));
     // "pips": a row of boxes whose count follows the Tier, like "T+2".
     const pipN = b.ctl === "pips" ? pipCount(b, s) : 0;
 
@@ -6818,6 +6819,7 @@ function drawStartingMoveSection() {
     if (isWeaver && schoolRows.includes(i) && !lockedSchool(i) && (+state.checks?.[i] || +state.forgot?.[i])) text += `<label class="row hint" style="gap:4px">${tickBox(`move.forgot.${i}`, false, stripMarks(b.label) + " Forgotten")} Forgotten until you Make Camp</label>`;
     if (isSavant && skillRows.indexOf(i) >= skillMax) text += `<div class="hint bad">Your Level hasn't unlocked this line yet.</div>`;
     if (pipN) text = `<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">${pips(`move.pips.${i}`, pipN, stripMarks(b.label) || "Boxes")}<span class="hint">${+getField(`move.pips.${i}`) || 0} / ${pipN}</span><button class="btn small outline" data-action="step" data-path="move.pips.${i}" data-d="-99" data-min="0" data-max="${pipN}">Clear</button></div>` + text;
+    if (b.ctl === "num" && !b.of) text = `<div class="row">${stepper(`move.nums.${i}`, 0, 99, null, stripMarks(b.label))}</div>` + text;
     if (b.ctl === "num" && b.of) text += `<div class="row hint" style="gap:8px;flex-wrap:wrap;align-items:center">${stepper(`move.nums.${i}`, 0, rowMax(b), null, stripMarks(b.label))}<span>of ${rowMax(b)}</span><button class="btn small outline" data-action="step" data-path="move.nums.${i}" data-d="99" data-min="0" data-max="${rowMax(b)}">Heal in full</button></div>`;
     let pickHtml = "";
     if (b.ctl === "pick") {

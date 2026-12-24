@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798122437095,
-  "version": "v2.70",
-  "vname": "Twelve Experts"
+  "stamp": 1798123374379,
+  "version": "v2.71",
+  "vname": "Every Class"
  },
  "ref": {
   "notes": {
@@ -2239,13 +2239,13 @@ window.BH_RULES = {
     "title": "The Binder",
     "blurb": "You make deals with spirits and carry them inside you. Their power is yours, as long as you keep your end of the bargain.",
     "namesHint": "e.g. Aldis, Corvin, Esk, Hesper, Mirel, Ottah, Sable, Vey",
-    "hopeFeature": "**Called Due:** Spend 4 Advantage to make a bound spirit act on its own for one Scene, as a #Companion with your HP and Key Stat.",
+    "hopeFeature": "**Called Due:** at Level 3. **Maneuver.** Once per Session, a spirit steps out of you and acts on its own until the Scene ends. It has 8 HP. Once per round, it deals 2 ᴅᴍɢ to a foe within #Room or does 1 thing its Gift allows.",
     "casting": "",
     "castMode": "key",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Binder",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Bound Spirits",
      "tierMax": 6,
@@ -2253,7 +2253,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You carry **Bound Spirits**. Each has a **Gift** it lends you and a **Want** it expects you to serve.\n\nYou can **Cast a Spell** (or **Unleash a Spell** on a foe) to do anything one of your spirits could, out to your Casting Limit. While a spirit's Want has been served since you last Made Camp, Spells using it add +1. When you ignore a chance to serve a spirit's Want, take **1 Condition** (Ashamed or Exhausted); if you deny it outright, it goes quiet and you lose its Gift until you make amends.\n\nYour unique Success with Threat option when you Cast a Spell:\n✦ ***The spirit takes its due;*** it acts on its Want right now, and the Oracle says how.\n\nYou hold **2 spirits**, and can bind 1 more each time your Tier rises."
+       "md": "You carry **Bound Spirits**. Each has a **Gift** it lends you and a **Want** it expects you to serve.\n\n**Their magic.** You can *Cast a Spell* to do anything one of your spirits could, or *Unleash a Spell* on a foe. You're a **Fullcaster**.\n\n**Keep your bargain.** When you serve a spirit's Want, your next 3 Spells with it each add 1 {boost} die. When you pass up a clear chance to serve it, choose: take Ashamed or Exhausted, or lose its Gift until you make it up to the spirit.\n\n**Your magic's own cost.** *The spirit takes its due:* it acts on its Want right now, and the Oracle says how.\n\nYou hold **2 spirits**, and bind 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -2261,38 +2261,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A spirit you carry, its Gift and its Want.",
+       "grp": "Bound Spirit",
+       "lv": 1,
        "opts": [
         {
          "name": "Spirit of the Storm",
-         "text": "**Gift:** your Spells can call lightning and wind; when they deal ᴅᴍɢ, add [[Suffering]] (shock). **Want:** to be let loose somewhere wild."
+         "text": "**Gift:** your Spells can call lightning and wind. When one hits, the foe is Suffering (shock) until the next round ends. **Want:** to be let loose somewhere wild."
         },
         {
          "name": "Spirit of the Grave",
-         "text": "**Gift:** you can speak with the dead and see the recently departed. **Want:** to be given a proper burial for someone forgotten."
+         "text": "**Gift:** you see and speak with the dead. **Want:** a proper burial for someone forgotten."
         },
         {
          "name": "Spirit of the Hearth",
-         "text": "**Gift:** when you Make Camp, every #Member clears 1 extra Condition. **Want:** a share of every feast."
+         "text": "**Gift:** when you *Take a Breather*, 1 #Companion clears 1 Condition on top of their choice. **Want:** a share of every feast."
         },
         {
          "name": "Spirit of the Hunt",
-         "text": "**Gift:** you always know the way to a #Foe you've wounded. **Want:** the first kill of every fight."
+         "text": "**Gift:** you always know the way to a foe you've wounded. **Want:** the first kill of every fight."
         },
         {
          "name": "Spirit of Secrets",
-         "text": "**Gift:** once per Scene, learn one lie that's been told in your hearing. **Want:** a secret, freely told to you."
+         "text": "**Gift:** once per Scene, learn if something you just heard is a lie. **Want:** a secret, freely told to you."
         },
         {
          "name": "Spirit of Iron",
-         "text": "**Gift:** gain #Block (1 Physical), and you can make metal ring, bend, or shatter as a Spell. **Want:** to be fed old weapons."
+         "text": "**Gift:** your Spells can make metal ring, bend or shatter. Once per Scene, take 2 less ᴅᴍɢ from a hit. **Want:** to be fed old weapons."
         },
         {
          "name": "Spirit of the Deep",
-         "text": "**Gift:** you breathe water and command currents with your Spells. **Want:** to see the sea again."
+         "text": "**Gift:** you breathe water, and your Spells command currents. **Want:** to see the sea again."
         },
         {
-         "name": "Custom",
-         "text": "Write your own spirit, its Gift, and its Want below."
+         "name": "Spirit of the Road",
+         "text": "**Gift:** you never get lost, and add 1 {boost} die to *Undertake a Perilous Journey*. **Want:** never to sleep twice in the same place."
+        },
+        {
+         "name": "Spirit of the Mask",
+         "text": "**Gift:** your Spells can change your face and voice. **Want:** to be applauded."
+        },
+        {
+         "name": "Spirit of the Ember",
+         "text": "**Gift:** your Spells can call and quiet fire, and flames never burn you. **Want:** something precious to burn."
         }
        ]
       },
@@ -2302,254 +2312,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A spirit you carry, its Gift and its Want.",
-       "opts": [
-        {
-         "name": "Spirit of the Storm",
-         "text": "**Gift:** your Spells can call lightning and wind; when they deal ᴅᴍɢ, add [[Suffering]] (shock). **Want:** to be let loose somewhere wild."
-        },
-        {
-         "name": "Spirit of the Grave",
-         "text": "**Gift:** you can speak with the dead and see the recently departed. **Want:** to be given a proper burial for someone forgotten."
-        },
-        {
-         "name": "Spirit of the Hearth",
-         "text": "**Gift:** when you Make Camp, every #Member clears 1 extra Condition. **Want:** a share of every feast."
-        },
-        {
-         "name": "Spirit of the Hunt",
-         "text": "**Gift:** you always know the way to a #Foe you've wounded. **Want:** the first kill of every fight."
-        },
-        {
-         "name": "Spirit of Secrets",
-         "text": "**Gift:** once per Scene, learn one lie that's been told in your hearing. **Want:** a secret, freely told to you."
-        },
-        {
-         "name": "Spirit of Iron",
-         "text": "**Gift:** gain #Block (1 Physical), and you can make metal ring, bend, or shatter as a Spell. **Want:** to be fed old weapons."
-        },
-        {
-         "name": "Spirit of the Deep",
-         "text": "**Gift:** you breathe water and command currents with your Spells. **Want:** to see the sea again."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own spirit, its Gift, and its Want below."
-        }
-       ]
+       "grp": "Bound Spirit",
+       "lv": 1,
+       "from": 1
       },
       {
        "t": "row",
-       "label": "Bound Spirit 3 (Tier 2)",
+       "label": "Bound Spirit 3",
        "ctl": "pick",
        "md": "",
        "tip": "A spirit you carry, its Gift and its Want.",
-       "opts": [
-        {
-         "name": "Spirit of the Storm",
-         "text": "**Gift:** your Spells can call lightning and wind; when they deal ᴅᴍɢ, add [[Suffering]] (shock). **Want:** to be let loose somewhere wild."
-        },
-        {
-         "name": "Spirit of the Grave",
-         "text": "**Gift:** you can speak with the dead and see the recently departed. **Want:** to be given a proper burial for someone forgotten."
-        },
-        {
-         "name": "Spirit of the Hearth",
-         "text": "**Gift:** when you Make Camp, every #Member clears 1 extra Condition. **Want:** a share of every feast."
-        },
-        {
-         "name": "Spirit of the Hunt",
-         "text": "**Gift:** you always know the way to a #Foe you've wounded. **Want:** the first kill of every fight."
-        },
-        {
-         "name": "Spirit of Secrets",
-         "text": "**Gift:** once per Scene, learn one lie that's been told in your hearing. **Want:** a secret, freely told to you."
-        },
-        {
-         "name": "Spirit of Iron",
-         "text": "**Gift:** gain #Block (1 Physical), and you can make metal ring, bend, or shatter as a Spell. **Want:** to be fed old weapons."
-        },
-        {
-         "name": "Spirit of the Deep",
-         "text": "**Gift:** you breathe water and command currents with your Spells. **Want:** to see the sea again."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own spirit, its Gift, and its Want below."
-        }
-       ]
+       "grp": "Bound Spirit",
+       "lv": 3,
+       "from": 1
       },
       {
        "t": "row",
-       "label": "Bound Spirit 4 (Tier 3)",
+       "label": "Bound Spirit 4",
        "ctl": "pick",
        "md": "",
        "tip": "A spirit you carry, its Gift and its Want.",
-       "opts": [
-        {
-         "name": "Spirit of the Storm",
-         "text": "**Gift:** your Spells can call lightning and wind; when they deal ᴅᴍɢ, add [[Suffering]] (shock). **Want:** to be let loose somewhere wild."
-        },
-        {
-         "name": "Spirit of the Grave",
-         "text": "**Gift:** you can speak with the dead and see the recently departed. **Want:** to be given a proper burial for someone forgotten."
-        },
-        {
-         "name": "Spirit of the Hearth",
-         "text": "**Gift:** when you Make Camp, every #Member clears 1 extra Condition. **Want:** a share of every feast."
-        },
-        {
-         "name": "Spirit of the Hunt",
-         "text": "**Gift:** you always know the way to a #Foe you've wounded. **Want:** the first kill of every fight."
-        },
-        {
-         "name": "Spirit of Secrets",
-         "text": "**Gift:** once per Scene, learn one lie that's been told in your hearing. **Want:** a secret, freely told to you."
-        },
-        {
-         "name": "Spirit of Iron",
-         "text": "**Gift:** gain #Block (1 Physical), and you can make metal ring, bend, or shatter as a Spell. **Want:** to be fed old weapons."
-        },
-        {
-         "name": "Spirit of the Deep",
-         "text": "**Gift:** you breathe water and command currents with your Spells. **Want:** to see the sea again."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own spirit, its Gift, and its Want below."
-        }
-       ]
+       "grp": "Bound Spirit",
+       "lv": 5,
+       "from": 1
       },
       {
        "t": "row",
-       "label": "Bound Spirit 5 (Tier 4)",
+       "label": "Bound Spirit 5",
        "ctl": "pick",
        "md": "",
        "tip": "A spirit you carry, its Gift and its Want.",
-       "opts": [
-        {
-         "name": "Spirit of the Storm",
-         "text": "**Gift:** your Spells can call lightning and wind; when they deal ᴅᴍɢ, add [[Suffering]] (shock). **Want:** to be let loose somewhere wild."
-        },
-        {
-         "name": "Spirit of the Grave",
-         "text": "**Gift:** you can speak with the dead and see the recently departed. **Want:** to be given a proper burial for someone forgotten."
-        },
-        {
-         "name": "Spirit of the Hearth",
-         "text": "**Gift:** when you Make Camp, every #Member clears 1 extra Condition. **Want:** a share of every feast."
-        },
-        {
-         "name": "Spirit of the Hunt",
-         "text": "**Gift:** you always know the way to a #Foe you've wounded. **Want:** the first kill of every fight."
-        },
-        {
-         "name": "Spirit of Secrets",
-         "text": "**Gift:** once per Scene, learn one lie that's been told in your hearing. **Want:** a secret, freely told to you."
-        },
-        {
-         "name": "Spirit of Iron",
-         "text": "**Gift:** gain #Block (1 Physical), and you can make metal ring, bend, or shatter as a Spell. **Want:** to be fed old weapons."
-        },
-        {
-         "name": "Spirit of the Deep",
-         "text": "**Gift:** you breathe water and command currents with your Spells. **Want:** to see the sea again."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own spirit, its Gift, and its Want below."
-        }
-       ]
+       "grp": "Bound Spirit",
+       "lv": 7,
+       "from": 1
       },
       {
        "t": "row",
-       "label": "Bound Spirit 6 (Tier 5)",
+       "label": "Bound Spirit 6",
        "ctl": "pick",
        "md": "",
        "tip": "A spirit you carry, its Gift and its Want.",
-       "opts": [
-        {
-         "name": "Spirit of the Storm",
-         "text": "**Gift:** your Spells can call lightning and wind; when they deal ᴅᴍɢ, add [[Suffering]] (shock). **Want:** to be let loose somewhere wild."
-        },
-        {
-         "name": "Spirit of the Grave",
-         "text": "**Gift:** you can speak with the dead and see the recently departed. **Want:** to be given a proper burial for someone forgotten."
-        },
-        {
-         "name": "Spirit of the Hearth",
-         "text": "**Gift:** when you Make Camp, every #Member clears 1 extra Condition. **Want:** a share of every feast."
-        },
-        {
-         "name": "Spirit of the Hunt",
-         "text": "**Gift:** you always know the way to a #Foe you've wounded. **Want:** the first kill of every fight."
-        },
-        {
-         "name": "Spirit of Secrets",
-         "text": "**Gift:** once per Scene, learn one lie that's been told in your hearing. **Want:** a secret, freely told to you."
-        },
-        {
-         "name": "Spirit of Iron",
-         "text": "**Gift:** gain #Block (1 Physical), and you can make metal ring, bend, or shatter as a Spell. **Want:** to be fed old weapons."
-        },
-        {
-         "name": "Spirit of the Deep",
-         "text": "**Gift:** you breathe water and command currents with your Spells. **Want:** to see the sea again."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own spirit, its Gift, and its Want below."
-        }
-       ]
+       "grp": "Bound Spirit",
+       "lv": 9,
+       "from": 1
       },
       {
        "t": "row",
-       "label": "Bound Spirit 7 (Tier 6)",
+       "label": "Bound Spirit 7",
        "ctl": "pick",
        "md": "",
        "tip": "A spirit you carry, its Gift and its Want.",
-       "opts": [
-        {
-         "name": "Spirit of the Storm",
-         "text": "**Gift:** your Spells can call lightning and wind; when they deal ᴅᴍɢ, add [[Suffering]] (shock). **Want:** to be let loose somewhere wild."
-        },
-        {
-         "name": "Spirit of the Grave",
-         "text": "**Gift:** you can speak with the dead and see the recently departed. **Want:** to be given a proper burial for someone forgotten."
-        },
-        {
-         "name": "Spirit of the Hearth",
-         "text": "**Gift:** when you Make Camp, every #Member clears 1 extra Condition. **Want:** a share of every feast."
-        },
-        {
-         "name": "Spirit of the Hunt",
-         "text": "**Gift:** you always know the way to a #Foe you've wounded. **Want:** the first kill of every fight."
-        },
-        {
-         "name": "Spirit of Secrets",
-         "text": "**Gift:** once per Scene, learn one lie that's been told in your hearing. **Want:** a secret, freely told to you."
-        },
-        {
-         "name": "Spirit of Iron",
-         "text": "**Gift:** gain #Block (1 Physical), and you can make metal ring, bend, or shatter as a Spell. **Want:** to be fed old weapons."
-        },
-        {
-         "name": "Spirit of the Deep",
-         "text": "**Gift:** you breathe water and command currents with your Spells. **Want:** to see the sea again."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own spirit, its Gift, and its Want below."
-        }
-       ]
+       "grp": "Bound Spirit",
+       "lv": 10,
+       "from": 1
       },
       {
        "t": "row",
        "label": "Custom Spirit",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write its name, Gift, and Want here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A spirit you carry, its Gift and its Want.",
+       "label": "Bound Spirit 8",
+       "grp": "Bound Spirit",
+       "feat": "Room for One More",
+       "from": 1
       }
-     ]
+     ],
+     "noun": "Bound Spirit"
     },
     "extras": [],
     "growth": {
@@ -2560,8 +2396,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#31748b",
-    "unfinished": true
+    "color": "#31748b"
    },
    {
     "id": "champion",
@@ -4014,13 +3849,13 @@ window.BH_RULES = {
     "title": "The Disciple",
     "blurb": "You serve a power far greater than yourself, and it answers your prayers, for as long as you keep faith.",
     "namesHint": "e.g. Abel, Benedetta, Cyrus, Hallam, Ione, Mother Agnes, Ruth, Thaddeus",
-    "hopeFeature": "**Answered Prayer:** Spend 4 Advantage to gain 2 Depth with your deity.",
+    "hopeFeature": "**Answered Prayer:** at Level 3. Once per Session, pray out loud. Fill your Depth, or clear all your Conditions.",
     "casting": "",
     "castMode": "key",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Disciple",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Invoke the Divine",
      "tierMax": 6,
@@ -4028,7 +3863,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You serve a **deity**. Name it, its **Spheres**, the **worshippers** it favors, and the **enemy** it hates.\n\nYou can **Cast a Spell** (or **Unleash a Spell** on a foe) to call on your deity for anything that fits its Spheres. You have **Depth** with your deity (0 to your Tier + 2), just like a Relationship. Gain 1 Depth when you act for your deity at a cost, or when you bring it a new worshipper; lose 1 when you defy it. You spend Depth on your **Divine Aspects**.\n\nYour unique Success with Threat option:\n✦ ***Your deity asks something of you;*** the Oracle names a task. Refuse it and lose 1 Depth.\n\nYour deity has **2 Spheres**, and gains 1 more at Tiers 3 and 5. You know **1 Divine Aspect**, and learn 1 more at Tiers 2, 4, and 6."
+       "md": "You serve a **deity**. Name it, the **worshippers** it favors and the **enemy** it hates.\n\n**Pray.** You can *Cast a Spell* to call on your deity for anything that fits its **Spheres**, or *Unleash a Spell* on a foe. You're a **Fullcaster**.\n\n**Depth.** You have Depth with your deity, up to **3**, and 1 more at Levels 3, 5, 7, 9 and 10. You start with 1. Gain 1 when you act for your deity at a cost, bring it a new worshipper, or pray as you *Make Camp*. Lose 1 when you defy it. Spend it on **Divine Aspects**.\n\n**Your magic's own cost.** *Your deity asks something of you:* the Oracle names a task. Refuse it and lose 1 Depth.\n\nYour deity has **2 Spheres**, and 1 more at Levels 5 and 9. You know **1 Divine Aspect**, and learn 1 more at Levels 3, 7 and 10."
       },
       {
        "t": "row",
@@ -4056,188 +3891,92 @@ window.BH_RULES = {
        "label": "Depth with your deity",
        "ctl": "pips",
        "md": "",
-       "tip": "Fill a box for each Depth you have.",
-       "pips": "R+2"
+       "tip": "Fill a box for each Depth you have with your deity. You start with 1.",
+       "pips": "L+2",
+       "plus": {
+        "Deep Faith": 2
+       }
       },
       {
        "t": "row",
-       "label": "Domain",
+       "label": "Sphere",
        "ctl": "pick",
        "md": "",
        "tip": "One of your deity's Spheres.",
+       "grp": "Sphere",
+       "lv": 1,
        "opts": [
         {
          "name": "Life",
-         "text": "Heal, grow, and restore. Spells that heal add +1 HP."
+         "text": "Heal, grow and restore. The first #Being you heal with a Spell each Scene regains 1 more HP."
         },
         {
          "name": "Light",
-         "text": "Reveal, purify, and burn. Spells that deal ᴅᴍɢ add [[Suffering]] (burning) against #Undead and #Fiends."
+         "text": "Reveal, purify and burn. Your Spells deal +1 ᴅᴍɢ to #Undead and #Fiends."
         },
         {
          "name": "War",
-         "text": "Strength, courage, and victory. Your attacks can roll your Key Stat."
+         "text": "Strength, courage and victory. Your attacks can roll your Key Stat."
         },
         {
          "name": "Death",
-         "text": "Endings and the dead. You can speak with the dead and see spirits."
+         "text": "Endings and the dead. You see spirits and speak with the dead."
         },
         {
          "name": "Knowledge",
-         "text": "Secrets and truth. Once per Scene, ask the Oracle one question your deity would know."
+         "text": "Secrets and truth. Once per Scene, ask the Oracle 1 question your deity would know."
         },
         {
          "name": "Nature",
-         "text": "Beasts, plants, and weather. Beasts never attack you first."
+         "text": "Beasts, plants and weather. Beasts never attack you first."
         },
         {
          "name": "Trickery",
-         "text": "Lies, luck, and shadow. You add 1 Boost die to deceive and to **Sneak Past**."
+         "text": "Lies, luck and shadow. Add 1 {boost} die when you lie or *Sneak Past*."
         },
         {
          "name": "Storm",
-         "text": "Thunder, sea, and wrath. Spells that deal ᴅᴍɢ add [[Suffering]] (shock)."
+         "text": "Thunder, sea and wrath. When your Spell hits, the foe is Suffering (shock) until the next round ends."
         },
         {
-         "name": "Custom",
-         "text": "Write your deity's own Domain below."
+         "name": "Forge",
+         "text": "Fire, metal and craft. Metal and fire obey you, and flames in your hands never burn you."
+        },
+        {
+         "name": "Love",
+         "text": "Hearts, beauty and peace. You know who loves whom. Once per Scene, clear 1 Strain from a #Companion you encourage."
         }
        ]
       },
       {
        "t": "row",
-       "label": "Domain 2",
+       "label": "Sphere 2",
        "ctl": "pick",
        "md": "",
        "tip": "One of your deity's Spheres.",
-       "opts": [
-        {
-         "name": "Life",
-         "text": "Heal, grow, and restore. Spells that heal add +1 HP."
-        },
-        {
-         "name": "Light",
-         "text": "Reveal, purify, and burn. Spells that deal ᴅᴍɢ add [[Suffering]] (burning) against #Undead and #Fiends."
-        },
-        {
-         "name": "War",
-         "text": "Strength, courage, and victory. Your attacks can roll your Key Stat."
-        },
-        {
-         "name": "Death",
-         "text": "Endings and the dead. You can speak with the dead and see spirits."
-        },
-        {
-         "name": "Knowledge",
-         "text": "Secrets and truth. Once per Scene, ask the Oracle one question your deity would know."
-        },
-        {
-         "name": "Nature",
-         "text": "Beasts, plants, and weather. Beasts never attack you first."
-        },
-        {
-         "name": "Trickery",
-         "text": "Lies, luck, and shadow. You add 1 Boost die to deceive and to **Sneak Past**."
-        },
-        {
-         "name": "Storm",
-         "text": "Thunder, sea, and wrath. Spells that deal ᴅᴍɢ add [[Suffering]] (shock)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your deity's own Domain below."
-        }
-       ]
+       "grp": "Sphere",
+       "lv": 1,
+       "from": 5
       },
       {
        "t": "row",
-       "label": "Domain 3 (Tier 3)",
+       "label": "Sphere 3",
        "ctl": "pick",
        "md": "",
        "tip": "One of your deity's Spheres.",
-       "opts": [
-        {
-         "name": "Life",
-         "text": "Heal, grow, and restore. Spells that heal add +1 HP."
-        },
-        {
-         "name": "Light",
-         "text": "Reveal, purify, and burn. Spells that deal ᴅᴍɢ add [[Suffering]] (burning) against #Undead and #Fiends."
-        },
-        {
-         "name": "War",
-         "text": "Strength, courage, and victory. Your attacks can roll your Key Stat."
-        },
-        {
-         "name": "Death",
-         "text": "Endings and the dead. You can speak with the dead and see spirits."
-        },
-        {
-         "name": "Knowledge",
-         "text": "Secrets and truth. Once per Scene, ask the Oracle one question your deity would know."
-        },
-        {
-         "name": "Nature",
-         "text": "Beasts, plants, and weather. Beasts never attack you first."
-        },
-        {
-         "name": "Trickery",
-         "text": "Lies, luck, and shadow. You add 1 Boost die to deceive and to **Sneak Past**."
-        },
-        {
-         "name": "Storm",
-         "text": "Thunder, sea, and wrath. Spells that deal ᴅᴍɢ add [[Suffering]] (shock)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your deity's own Domain below."
-        }
-       ]
+       "grp": "Sphere",
+       "lv": 5,
+       "from": 5
       },
       {
        "t": "row",
-       "label": "Domain 4 (Tier 5)",
+       "label": "Sphere 4",
        "ctl": "pick",
        "md": "",
        "tip": "One of your deity's Spheres.",
-       "opts": [
-        {
-         "name": "Life",
-         "text": "Heal, grow, and restore. Spells that heal add +1 HP."
-        },
-        {
-         "name": "Light",
-         "text": "Reveal, purify, and burn. Spells that deal ᴅᴍɢ add [[Suffering]] (burning) against #Undead and #Fiends."
-        },
-        {
-         "name": "War",
-         "text": "Strength, courage, and victory. Your attacks can roll your Key Stat."
-        },
-        {
-         "name": "Death",
-         "text": "Endings and the dead. You can speak with the dead and see spirits."
-        },
-        {
-         "name": "Knowledge",
-         "text": "Secrets and truth. Once per Scene, ask the Oracle one question your deity would know."
-        },
-        {
-         "name": "Nature",
-         "text": "Beasts, plants, and weather. Beasts never attack you first."
-        },
-        {
-         "name": "Trickery",
-         "text": "Lies, luck, and shadow. You add 1 Boost die to deceive and to **Sneak Past**."
-        },
-        {
-         "name": "Storm",
-         "text": "Thunder, sea, and wrath. Spells that deal ᴅᴍɢ add [[Suffering]] (shock)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your deity's own Domain below."
-        }
-       ]
+       "grp": "Sphere",
+       "lv": 9,
+       "from": 5
       },
       {
        "t": "row",
@@ -4245,117 +3984,85 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A way to spend Depth with your deity.",
+       "grp": "Divine Aspect",
+       "lv": 1,
        "opts": [
         {
          "name": "Divine Favor",
-         "text": "Spend 1 Depth with your deity: reroll any roll you or a #Companion within #Step just made."
+         "text": "Spend 1 Depth before you or a #Companion within #Step rolls. Upgrade 1 die."
         },
         {
          "name": "Holy Ground",
-         "text": "Spend 1 Depth: until the Scene ends, #Foes must mark 1 Escalation before attacking you."
+         "text": "**Maneuver.** Spend 1 Depth. Until the Scene ends, a foe must mark 1 Escalation before each attack on you."
         },
         {
          "name": "Holy Word",
-         "text": "Spend 1 Depth: every #Foe within #Room that opposes your deity is **[[Harried]]**."
+         "text": "**Maneuver.** Spend 1 Depth. Each foe within #Room that opposes your deity is **Harried**."
         },
         {
          "name": "Miracle",
-         "text": "Once per Session, spend 3 Depth: your deity does one impossible thing that fits its Spheres."
+         "text": "Once per Session, spend 3 Depth. Your deity does 1 impossible thing that fits its Spheres."
         },
         {
          "name": "Channel the Divine",
-         "text": "Spend 1 Depth to cast a Spell above your Casting Limit with no 1 Setback die."
+         "text": "Spend 1 Depth as you cast a Spell. Your Casting Limit is 1 higher for it."
+        },
+        {
+         "name": "Laying on Hands",
+         "text": "**Maneuver.** Once per Scene, spend 1 Depth. A #Being in #Touch regains 3 HP."
+        },
+        {
+         "name": "Sanctuary",
+         "text": "**Reaction.** Spend 1 Depth when a #Companion within #Step is hit. They take 2 less ᴅᴍɢ."
+        },
+        {
+         "name": "Voice from Above",
+         "text": "Spend 1 Depth to ask your deity 1 question. The answer is true, but never simple."
         }
        ]
       },
       {
        "t": "row",
-       "label": "Divine Aspect 2 (Tier 2)",
+       "label": "Divine Aspect 2",
        "ctl": "pick",
        "md": "",
        "tip": "A way to spend Depth with your deity.",
-       "opts": [
-        {
-         "name": "Divine Favor",
-         "text": "Spend 1 Depth with your deity: reroll any roll you or a #Companion within #Step just made."
-        },
-        {
-         "name": "Holy Ground",
-         "text": "Spend 1 Depth: until the Scene ends, #Foes must mark 1 Escalation before attacking you."
-        },
-        {
-         "name": "Holy Word",
-         "text": "Spend 1 Depth: every #Foe within #Room that opposes your deity is **[[Harried]]**."
-        },
-        {
-         "name": "Miracle",
-         "text": "Once per Session, spend 3 Depth: your deity does one impossible thing that fits its Spheres."
-        },
-        {
-         "name": "Channel the Divine",
-         "text": "Spend 1 Depth to cast a Spell above your Casting Limit with no 1 Setback die."
-        }
-       ]
+       "grp": "Divine Aspect",
+       "lv": 3,
+       "from": 9
       },
       {
        "t": "row",
-       "label": "Divine Aspect 3 (Tier 4)",
+       "label": "Divine Aspect 3",
        "ctl": "pick",
        "md": "",
        "tip": "A way to spend Depth with your deity.",
-       "opts": [
-        {
-         "name": "Divine Favor",
-         "text": "Spend 1 Depth with your deity: reroll any roll you or a #Companion within #Step just made."
-        },
-        {
-         "name": "Holy Ground",
-         "text": "Spend 1 Depth: until the Scene ends, #Foes must mark 1 Escalation before attacking you."
-        },
-        {
-         "name": "Holy Word",
-         "text": "Spend 1 Depth: every #Foe within #Room that opposes your deity is **[[Harried]]**."
-        },
-        {
-         "name": "Miracle",
-         "text": "Once per Session, spend 3 Depth: your deity does one impossible thing that fits its Spheres."
-        },
-        {
-         "name": "Channel the Divine",
-         "text": "Spend 1 Depth to cast a Spell above your Casting Limit with no 1 Setback die."
-        }
-       ]
+       "grp": "Divine Aspect",
+       "lv": 7,
+       "from": 9
       },
       {
        "t": "row",
-       "label": "Divine Aspect 4 (Tier 6)",
+       "label": "Divine Aspect 4",
        "ctl": "pick",
        "md": "",
        "tip": "A way to spend Depth with your deity.",
-       "opts": [
-        {
-         "name": "Divine Favor",
-         "text": "Spend 1 Depth with your deity: reroll any roll you or a #Companion within #Step just made."
-        },
-        {
-         "name": "Holy Ground",
-         "text": "Spend 1 Depth: until the Scene ends, #Foes must mark 1 Escalation before attacking you."
-        },
-        {
-         "name": "Holy Word",
-         "text": "Spend 1 Depth: every #Foe within #Room that opposes your deity is **[[Harried]]**."
-        },
-        {
-         "name": "Miracle",
-         "text": "Once per Session, spend 3 Depth: your deity does one impossible thing that fits its Spheres."
-        },
-        {
-         "name": "Channel the Divine",
-         "text": "Spend 1 Depth to cast a Spell above your Casting Limit with no 1 Setback die."
-        }
-       ]
+       "grp": "Divine Aspect",
+       "lv": 10,
+       "from": 9
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A way to spend Depth with your deity.",
+       "label": "Divine Aspect 5",
+       "grp": "Divine Aspect",
+       "feat": "Answered",
+       "from": 9
       }
-     ]
+     ],
+     "noun": "Sphere"
     },
     "extras": [],
     "growth": {
@@ -4366,8 +4073,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#842b23",
-    "unfinished": true
+    "color": "#842b23"
    },
    {
     "id": "doctor",
@@ -4554,13 +4260,13 @@ window.BH_RULES = {
     "title": "The Effigist",
     "blurb": "You bind souls to dolls, skulls, and carved totems, and whatever you do to the effigy, you can do to the soul inside it.",
     "namesHint": "e.g. Ama, Baptiste, Corvina, Desta, Mother Ruse, Obi, Solene, Tobin",
-    "hopeFeature": "**Cruel Goodbye:** Once per Scene, spend 2 Advantage to break one effigy you carry: its bound #Being takes Tier + 2 Direct ᴅᴍɢ, or regains that much HP (your choice).",
+    "hopeFeature": "**Cruel Goodbye:** at Level 3. **Maneuver.** Once per Scene, break an effigy you carry. The #Being bound to it takes 4 ᴅᴍɢ that armor can't lower, or regains 4 HP.",
     "casting": "",
     "castMode": "key",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Effigist",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Bind Effigy",
      "tierMax": 6,
@@ -4568,7 +4274,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You can **Cast a Spell** (or **Unleash a Spell** on a foe) through the spirits of the dead and the living. Your focus is an **effigy**: a stitched doll, carved totem, decorated skull, or any art made to look like someone.\n\n**Bind Effigy:** take **1 Condition** (Exhausted or Torn) and **Cast a Spell** against a #Being you can see or name, to bind it to an effigy you carry. You add 1 Boost die if you hold a piece of it (hair, a nail clipping, blood) or one of its secrets, and 1 more if you spent a Downtime carving the effigy in its likeness. A #Being stays bound until the effigy is destroyed or you bind it to someone new. You can carry effigies equal to your **Tier + 1**.\n\n**Spirit Points:** you have Spirit Points equal to your **Tier + 1**, refilled when you **Make Camp**. **Liberate Spirits:** once per Scene, touch someone who died in the last few days to regain half your Spirit Points and live their last moment.\n\n**Spiritual Casting:** when you **Cast a Spell** through your effigies, it can reach every #Being bound to an effigy you carry within your **effigy range** (#Room at Tier 1 and 2, #Field at Tier 3 and 4, #Horizon from Tier 5) instead of its normal targets. Spend 1 Spirit Point per target. Each one also takes or regains HP equal to your **Equilibrium**: 2 (Tiers 1-2), 3 (Tiers 3-4) or 4 (Tier 5 and up).\n\nYour unique Success with Threat option:\n✦ ***The effigy cracks;*** it breaks after this Spell, and the binding ends.\n\nChoose your **Sect** now. Choose a **Supernal Favor** at Tier 2, and another at Tiers 4 and 6."
+       "md": "Your arcane focus is an **effigy**: a doll, a totem, a skull or any likeness of someone. You can *Cast a Spell* through the spirits of the living and the dead, or *Unleash a Spell* on a foe. You're a **Fullcaster**.\n\n**Bind Effigy.** Choose a #Being you can see or name, take Exhausted or Torn, and *Cast a Spell*. On a Success, it's bound to an effigy you carry until the effigy breaks. A piece of it (hair, blood) or one of its secrets adds 1 {boost} die. You can carry **3** effigies.\n\n**Spirit Points.** You have **2**, and 1 more at Levels 3, 5, 7, 9 and 10. Fill them when you *Make Camp*. Spend 1 as a **Maneuver**, and choose a bound #Being within #Room (#Field from Level 5, #Horizon from Level 9):\n\n- *Mend the doll:* it regains 2 HP\n- *Pierce the doll:* it takes 2 ᴅᴍɢ that armor can't lower\n\n**Liberate Spirits.** Once per Scene, touch someone who died in the last few days. See their last moment and regain 1 Spirit Point.\n\n**Your magic's own cost.** *The effigy cracks:* it breaks after this Spell, and the binding ends.\n\nChoose your **Sect** now, and a **Supernal Favor** at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -4576,8 +4282,11 @@ window.BH_RULES = {
        "ctl": "pips",
        "md": "",
        "tip": "Fill a box each time you spend 1 Spirit Point. They clear when you Make Camp.",
-       "pips": "R+1",
-       "refill": "camp"
+       "pips": "L+1",
+       "refill": "camp",
+       "plus": {
+        "Restless Dead": 2
+       }
       },
       {
        "t": "row",
@@ -4592,152 +4301,134 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "How the spirits come to you.",
+       "grp": "Sect",
+       "lv": 1,
        "opts": [
         {
          "name": "Accursed: Right Path",
-         "text": "Hexes and rites of light. Your Spells that deal ᴅᴍɢ add [[Suffering]] (burning) equal to your Tier, and #Fiends and #Undead bound to your effigies are **[[Vulnerable]]** to you."
+         "text": "Rites of light. Once per round, your Spell that hits also leaves the foe Suffering (burning). #Fiends and #Undead bound to your effigies are **Vulnerable**."
         },
         {
          "name": "Accursed: Left Path",
-         "text": "Hexes and rites of rot. Your Spells that deal ᴅᴍɢ add [[Suffering]] (withering) equal to your Tier, and you can't be cursed against your will."
+         "text": "Rites of rot. Once per round, your Spell that hits also leaves the foe Suffering (withering). You can't be cursed."
         },
         {
          "name": "Necropath",
-         "text": "The veil is thin for you. You can speak with the dead and see spirits, and **Liberate Spirits** refills all your Spirit Points instead of half."
+         "text": "You see spirits and speak with the dead. *Liberate Spirits* gives you 2 Spirit Points."
         },
         {
          "name": "Feral",
-         "text": "Beasts obey you. You can command any beast that can hear you, and when a creature you summoned is destroyed, you regain 1 HP and see its memories."
+         "text": "Beasts that hear you obey simple orders. You can bind a beast without taking a Condition."
         },
         {
          "name": "Seer",
-         "text": "**Solemn Psychometry:** spend a minute holding a creature's effigy (or touching it) to learn its HP, one thing it plans to do soon, and one of its weaknesses. The Oracle's next Move against you with it must be a soft Move."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Sect below, worked out with the Oracle."
+         "text": "Hold a #Being's effigy for a minute to learn its HP, 1 thing it plans and 1 thing it's weak to. Once per #Being."
         }
        ]
       },
       {
        "t": "row",
-       "label": "Supernal Favor (Tier 2)",
+       "label": "Supernal Favor",
        "ctl": "pick",
        "md": "",
        "tip": "A gift from the spirits.",
+       "grp": "Supernal Favor",
+       "lv": 3,
        "opts": [
         {
          "name": "Seize Autonomy",
-         "text": "Spend 1 Spirit Point: a #Foe bound to an effigy you carry, within your effigy range, makes one attack or simple action right now, against a target you choose."
+         "text": "**Maneuver.** Once per Scene, spend 1 Spirit Point. A bound foe drops its warned attack, or makes it against a target you choose."
         },
         {
          "name": "Phrenic Interposition",
-         "text": "When a #Being bound to an effigy you carry would take ᴅᴍɢ within your effigy range, spend 1 Spirit Point to take it instead, as Direct ᴅᴍɢ."
+         "text": "**Reaction.** Spend 1 Spirit Point when a bound #Companion is hit, at any distance. You take the ᴅᴍɢ instead."
         },
         {
          "name": "Ephemeral Guidance",
-         "text": "Touch a willing #Being and spend 1 Spirit Point: until you next Make Camp, they gain a +1 Trait of your choice, or HP equal to your Tier + 2."
+         "text": "**Maneuver.** Spend 1 Spirit Point and touch a willing #Being. Until you *Make Camp*, it has 3 Temp HP or a Trait you name."
         },
         {
          "name": "Myriad Mind",
-         "text": "Once per Scene, enter a trance until the Scene ends: you can keep two Spells cast through your effigies going at once. It ends if you make an attack."
+         "text": "**Maneuver.** Once per Scene, enter a trance until the Scene ends. You can keep 2 lasting Spells going at once. It ends if you attack."
         },
         {
          "name": "Hallowed Shrine",
-         "text": "Spend a Downtime (or 8 hours) to build a shrine. Inside it, your Spells add +1, and you can cast without spending Spirit Points. You can keep shrines equal to your Tier."
+         "text": "Spend a Downtime to build a shrine. Inside it, your Spells add 1 {boost} die, and *Mend the doll* costs nothing out of danger. You can keep 3."
         },
         {
          "name": "Effigy Mastery",
-         "text": "Once per Make Camp, when a bound #Being deals or takes ᴅᴍɢ within your effigy range, break its effigy: raise or lower that ᴅᴍɢ by 1 per Tier."
+         "text": "**Reaction.** Once per Session, when a bound #Being deals or takes ᴅᴍɢ, break its effigy to raise or lower that ᴅᴍɢ by 3."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Supernal Favor below."
+         "name": "Puppet Strings",
+         "text": "**Maneuver.** Spend 1 Spirit Point. Move the effigy, and a bound #Being is dragged or thrown to #Step."
+        },
+        {
+         "name": "Whispering Skull",
+         "text": "Once per Session, ask the effigy of someone dead 3 questions. It answers honestly."
         }
        ]
       },
       {
        "t": "row",
-       "label": "Supernal Favor 2 (Tier 4)",
+       "label": "Supernal Favor 2",
        "ctl": "pick",
        "md": "",
        "tip": "A gift from the spirits.",
-       "opts": [
-        {
-         "name": "Seize Autonomy",
-         "text": "Spend 1 Spirit Point: a #Foe bound to an effigy you carry, within your effigy range, makes one attack or simple action right now, against a target you choose."
-        },
-        {
-         "name": "Phrenic Interposition",
-         "text": "When a #Being bound to an effigy you carry would take ᴅᴍɢ within your effigy range, spend 1 Spirit Point to take it instead, as Direct ᴅᴍɢ."
-        },
-        {
-         "name": "Ephemeral Guidance",
-         "text": "Touch a willing #Being and spend 1 Spirit Point: until you next Make Camp, they gain a +1 Trait of your choice, or HP equal to your Tier + 2."
-        },
-        {
-         "name": "Myriad Mind",
-         "text": "Once per Scene, enter a trance until the Scene ends: you can keep two Spells cast through your effigies going at once. It ends if you make an attack."
-        },
-        {
-         "name": "Hallowed Shrine",
-         "text": "Spend a Downtime (or 8 hours) to build a shrine. Inside it, your Spells add +1, and you can cast without spending Spirit Points. You can keep shrines equal to your Tier."
-        },
-        {
-         "name": "Effigy Mastery",
-         "text": "Once per Make Camp, when a bound #Being deals or takes ᴅᴍɢ within your effigy range, break its effigy: raise or lower that ᴅᴍɢ by 1 per Tier."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Supernal Favor below."
-        }
-       ]
+       "grp": "Supernal Favor",
+       "lv": 5,
+       "from": 4
       },
       {
        "t": "row",
-       "label": "Supernal Favor 3 (Tier 6)",
+       "label": "Supernal Favor 3",
        "ctl": "pick",
        "md": "",
        "tip": "A gift from the spirits.",
-       "opts": [
-        {
-         "name": "Seize Autonomy",
-         "text": "Spend 1 Spirit Point: a #Foe bound to an effigy you carry, within your effigy range, makes one attack or simple action right now, against a target you choose."
-        },
-        {
-         "name": "Phrenic Interposition",
-         "text": "When a #Being bound to an effigy you carry would take ᴅᴍɢ within your effigy range, spend 1 Spirit Point to take it instead, as Direct ᴅᴍɢ."
-        },
-        {
-         "name": "Ephemeral Guidance",
-         "text": "Touch a willing #Being and spend 1 Spirit Point: until you next Make Camp, they gain a +1 Trait of your choice, or HP equal to your Tier + 2."
-        },
-        {
-         "name": "Myriad Mind",
-         "text": "Once per Scene, enter a trance until the Scene ends: you can keep two Spells cast through your effigies going at once. It ends if you make an attack."
-        },
-        {
-         "name": "Hallowed Shrine",
-         "text": "Spend a Downtime (or 8 hours) to build a shrine. Inside it, your Spells add +1, and you can cast without spending Spirit Points. You can keep shrines equal to your Tier."
-        },
-        {
-         "name": "Effigy Mastery",
-         "text": "Once per Make Camp, when a bound #Being deals or takes ᴅᴍɢ within your effigy range, break its effigy: raise or lower that ᴅᴍɢ by 1 per Tier."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Supernal Favor below."
-        }
-       ]
+       "grp": "Supernal Favor",
+       "lv": 7,
+       "from": 4
       },
       {
        "t": "row",
        "label": "Custom Sect or Favor",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A gift from the spirits.",
+       "label": "Supernal Favor 4",
+       "grp": "Supernal Favor",
+       "lv": 9,
+       "from": 4
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A gift from the spirits.",
+       "label": "Supernal Favor 5",
+       "grp": "Supernal Favor",
+       "lv": 10,
+       "from": 4
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A gift from the spirits.",
+       "label": "Supernal Favor 6",
+       "grp": "Supernal Favor",
+       "feat": "Early Favor",
+       "from": 4
       }
-     ]
+     ],
+     "noun": "Supernal Favor"
     },
     "extras": [],
     "growth": {
@@ -4748,8 +4439,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#3b2f4a",
-    "unfinished": true
+    "color": "#3b2f4a"
    },
    {
     "id": "esper",
@@ -4758,13 +4448,13 @@ window.BH_RULES = {
     "title": "The Esper",
     "blurb": "Your mind reaches beyond your skull. You read, move, and break the world by thinking hard enough.",
     "namesHint": "e.g. Ari, Calder, Echo, Juno, Kirra, Nix, Sable, Theron",
-    "hopeFeature": "**Overclock:** Spend 4 Advantage to clear all your Overload.",
+    "hopeFeature": "**Overclock:** at Level 3. Once per Session, clear all your Overload. Until the Scene ends, you gain none.",
     "casting": "",
     "castMode": "key",
     "vig": -1,
     "hpBase": 6,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Esper",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Psionics",
      "tierMax": 6,
@@ -4772,16 +4462,20 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You can **Cast a Spell** (or **Unleash a Spell** on a foe) to do anything your **Disciplines** allow, with no words, gestures, or focus. No one can see you cast unless the effect is visible.\n\n**Overload:** each Spell you cast before you next Make Camp gives 1 **Overload** (max your Tier + 3). Each point of Overload is 1 Setback die on your next Cast a Spell. At max Overload, you can't cast until you Make Camp, and you take a nosebleed's worth of Direct ᴅᴍɢ (1).\n\nYour unique Success with Threat option:\n✦ ***Feedback;*** gain 2 Overload instead of 1.\n\nYou know **2 Disciplines**, and learn 1 more each time your Tier rises."
+       "md": "You can *Cast a Spell* to do anything your **Disciplines** allow, or *Unleash a Spell* on a foe, with no words, gestures or focus. Nobody can tell it was you unless they see the effect. You're a **Fullcaster**.\n\n**Overload.** You can hold up to **4**, and 1 more at Levels 3, 5, 7, 9 and 10. When your Spell fails or shows Threat, mark 1. You can also mark 1 before you roll a Spell, to add 1 {boost} die.\n\nWhen every box is full, your mind shuts: you can't cast until you clear some. Clear 2 when you *Take a Breather*, and all when you *Make Camp*.\n\n**Your magic's own cost.** *Feedback:* mark 2 Overload, not 1.\n\nYou know **2 Disciplines**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
        "label": "Overload",
        "ctl": "pips",
        "md": "",
-       "tip": "Fill a box for each Overload you have. They clear when you Make Camp.",
-       "pips": "R+3",
-       "refill": "camp"
+       "tip": "Fill a box for each Overload. 2 clear when you Take a Breather, and all when you Make Camp.",
+       "pips": "L+3",
+       "refill": "camp",
+       "breather": 2,
+       "plus": {
+        "Thick Skull": 2
+       }
       },
       {
        "t": "row",
@@ -4789,38 +4483,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A field of psionic power you've unlocked.",
+       "grp": "Discipline",
+       "lv": 1,
        "opts": [
         {
          "name": "Telepathy",
-         "text": "Read surface thoughts, speak mind to mind, or plant a feeling."
+         "text": "Read surface thoughts, speak mind to mind or plant a feeling. You can always speak silently to your #Companions within #Room."
         },
         {
          "name": "Psychokinesis",
-         "text": "Move, hold, crush, or hurl things with your mind."
+         "text": "Move, hold, crush or hurl things with your mind. You can move something light within #Room with no roll."
         },
         {
          "name": "Precognition",
-         "text": "See moments ahead: once per Scene, after the Oracle's Move, say you foresaw it and act first."
+         "text": "See moments ahead. Once per Scene, when the Oracle warns of an attack, say you foresaw it. The target takes 2 less ᴅᴍɢ from it."
         },
         {
          "name": "Pyrokinesis",
-         "text": "Kindle, control, or smother fire. Spells that deal ᴅᴍɢ add [[Suffering]] (burning)."
+         "text": "Kindle, control or smother fire. When your Spell hits, the foe is Suffering (burning) until the next round ends."
         },
         {
          "name": "Psychometry",
-         "text": "Read the past of objects and places by touch."
+         "text": "Read the past of objects and places by touch. Once per Scene, learn who last held something, with no roll."
         },
         {
          "name": "Biokinesis",
-         "text": "Mend, harden, or hurt bodies from the inside."
+         "text": "Mend, harden or hurt bodies from the inside. Once per Scene, a #Being in #Touch regains 2 HP."
         },
         {
          "name": "Mind Blade",
-         "text": "Your mind becomes a weapon: a Primary weapon, 2 magical ᴅᴍɢ, #Room, rolled +Key."
+         "text": "Your mind becomes a weapon in your hand that can't be taken away. It deals 2 magical ᴅᴍɢ, reaches #Step and rolls your Key Stat."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Discipline below."
+         "name": "Clairvoyance",
+         "text": "See and hear somewhere you've been, or near someone you know, as if you stood there."
+        },
+        {
+         "name": "Mind Shield",
+         "text": "Nothing can read your mind or control you. Once per Scene, keep a #Companion within #Room from being charmed or scared."
+        },
+        {
+         "name": "Blink",
+         "text": "**Maneuver.** Once per Scene, be somewhere else within #Room that you can see."
         }
        ]
       },
@@ -4830,254 +4534,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A field of psionic power you've unlocked.",
-       "opts": [
-        {
-         "name": "Telepathy",
-         "text": "Read surface thoughts, speak mind to mind, or plant a feeling."
-        },
-        {
-         "name": "Psychokinesis",
-         "text": "Move, hold, crush, or hurl things with your mind."
-        },
-        {
-         "name": "Precognition",
-         "text": "See moments ahead: once per Scene, after the Oracle's Move, say you foresaw it and act first."
-        },
-        {
-         "name": "Pyrokinesis",
-         "text": "Kindle, control, or smother fire. Spells that deal ᴅᴍɢ add [[Suffering]] (burning)."
-        },
-        {
-         "name": "Psychometry",
-         "text": "Read the past of objects and places by touch."
-        },
-        {
-         "name": "Biokinesis",
-         "text": "Mend, harden, or hurt bodies from the inside."
-        },
-        {
-         "name": "Mind Blade",
-         "text": "Your mind becomes a weapon: a Primary weapon, 2 magical ᴅᴍɢ, #Room, rolled +Key."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Discipline below."
-        }
-       ]
+       "grp": "Discipline",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Discipline 3 (Tier 2)",
+       "label": "Discipline 3",
        "ctl": "pick",
        "md": "",
        "tip": "A field of psionic power you've unlocked.",
-       "opts": [
-        {
-         "name": "Telepathy",
-         "text": "Read surface thoughts, speak mind to mind, or plant a feeling."
-        },
-        {
-         "name": "Psychokinesis",
-         "text": "Move, hold, crush, or hurl things with your mind."
-        },
-        {
-         "name": "Precognition",
-         "text": "See moments ahead: once per Scene, after the Oracle's Move, say you foresaw it and act first."
-        },
-        {
-         "name": "Pyrokinesis",
-         "text": "Kindle, control, or smother fire. Spells that deal ᴅᴍɢ add [[Suffering]] (burning)."
-        },
-        {
-         "name": "Psychometry",
-         "text": "Read the past of objects and places by touch."
-        },
-        {
-         "name": "Biokinesis",
-         "text": "Mend, harden, or hurt bodies from the inside."
-        },
-        {
-         "name": "Mind Blade",
-         "text": "Your mind becomes a weapon: a Primary weapon, 2 magical ᴅᴍɢ, #Room, rolled +Key."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Discipline below."
-        }
-       ]
+       "grp": "Discipline",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Discipline 4 (Tier 3)",
+       "label": "Discipline 4",
        "ctl": "pick",
        "md": "",
        "tip": "A field of psionic power you've unlocked.",
-       "opts": [
-        {
-         "name": "Telepathy",
-         "text": "Read surface thoughts, speak mind to mind, or plant a feeling."
-        },
-        {
-         "name": "Psychokinesis",
-         "text": "Move, hold, crush, or hurl things with your mind."
-        },
-        {
-         "name": "Precognition",
-         "text": "See moments ahead: once per Scene, after the Oracle's Move, say you foresaw it and act first."
-        },
-        {
-         "name": "Pyrokinesis",
-         "text": "Kindle, control, or smother fire. Spells that deal ᴅᴍɢ add [[Suffering]] (burning)."
-        },
-        {
-         "name": "Psychometry",
-         "text": "Read the past of objects and places by touch."
-        },
-        {
-         "name": "Biokinesis",
-         "text": "Mend, harden, or hurt bodies from the inside."
-        },
-        {
-         "name": "Mind Blade",
-         "text": "Your mind becomes a weapon: a Primary weapon, 2 magical ᴅᴍɢ, #Room, rolled +Key."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Discipline below."
-        }
-       ]
+       "grp": "Discipline",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Discipline 5 (Tier 4)",
+       "label": "Discipline 5",
        "ctl": "pick",
        "md": "",
        "tip": "A field of psionic power you've unlocked.",
-       "opts": [
-        {
-         "name": "Telepathy",
-         "text": "Read surface thoughts, speak mind to mind, or plant a feeling."
-        },
-        {
-         "name": "Psychokinesis",
-         "text": "Move, hold, crush, or hurl things with your mind."
-        },
-        {
-         "name": "Precognition",
-         "text": "See moments ahead: once per Scene, after the Oracle's Move, say you foresaw it and act first."
-        },
-        {
-         "name": "Pyrokinesis",
-         "text": "Kindle, control, or smother fire. Spells that deal ᴅᴍɢ add [[Suffering]] (burning)."
-        },
-        {
-         "name": "Psychometry",
-         "text": "Read the past of objects and places by touch."
-        },
-        {
-         "name": "Biokinesis",
-         "text": "Mend, harden, or hurt bodies from the inside."
-        },
-        {
-         "name": "Mind Blade",
-         "text": "Your mind becomes a weapon: a Primary weapon, 2 magical ᴅᴍɢ, #Room, rolled +Key."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Discipline below."
-        }
-       ]
+       "grp": "Discipline",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Discipline 6 (Tier 5)",
+       "label": "Discipline 6",
        "ctl": "pick",
        "md": "",
        "tip": "A field of psionic power you've unlocked.",
-       "opts": [
-        {
-         "name": "Telepathy",
-         "text": "Read surface thoughts, speak mind to mind, or plant a feeling."
-        },
-        {
-         "name": "Psychokinesis",
-         "text": "Move, hold, crush, or hurl things with your mind."
-        },
-        {
-         "name": "Precognition",
-         "text": "See moments ahead: once per Scene, after the Oracle's Move, say you foresaw it and act first."
-        },
-        {
-         "name": "Pyrokinesis",
-         "text": "Kindle, control, or smother fire. Spells that deal ᴅᴍɢ add [[Suffering]] (burning)."
-        },
-        {
-         "name": "Psychometry",
-         "text": "Read the past of objects and places by touch."
-        },
-        {
-         "name": "Biokinesis",
-         "text": "Mend, harden, or hurt bodies from the inside."
-        },
-        {
-         "name": "Mind Blade",
-         "text": "Your mind becomes a weapon: a Primary weapon, 2 magical ᴅᴍɢ, #Room, rolled +Key."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Discipline below."
-        }
-       ]
+       "grp": "Discipline",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Discipline 7 (Tier 6)",
+       "label": "Discipline 7",
        "ctl": "pick",
        "md": "",
        "tip": "A field of psionic power you've unlocked.",
-       "opts": [
-        {
-         "name": "Telepathy",
-         "text": "Read surface thoughts, speak mind to mind, or plant a feeling."
-        },
-        {
-         "name": "Psychokinesis",
-         "text": "Move, hold, crush, or hurl things with your mind."
-        },
-        {
-         "name": "Precognition",
-         "text": "See moments ahead: once per Scene, after the Oracle's Move, say you foresaw it and act first."
-        },
-        {
-         "name": "Pyrokinesis",
-         "text": "Kindle, control, or smother fire. Spells that deal ᴅᴍɢ add [[Suffering]] (burning)."
-        },
-        {
-         "name": "Psychometry",
-         "text": "Read the past of objects and places by touch."
-        },
-        {
-         "name": "Biokinesis",
-         "text": "Mend, harden, or hurt bodies from the inside."
-        },
-        {
-         "name": "Mind Blade",
-         "text": "Your mind becomes a weapon: a Primary weapon, 2 magical ᴅᴍɢ, #Room, rolled +Key."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Discipline below."
-        }
-       ]
+       "grp": "Discipline",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Discipline",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A field of psionic power you've unlocked.",
+       "label": "Discipline 8",
+       "grp": "Discipline",
+       "feat": "Open Mind",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Discipline"
     },
     "extras": [],
     "growth": {
@@ -5088,8 +4618,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#5e8b31",
-    "unfinished": true
+    "color": "#5e8b31"
    },
    {
     "id": "fixer",
@@ -6757,13 +6286,13 @@ window.BH_RULES = {
     "title": "The Mesmer",
     "blurb": "A swinging pendant, a soft voice, a look held too long. Minds open for you like doors.",
     "namesHint": "e.g. Anselm, Calla, Doctor Vey, Ilse, Lucien, Mirabel, Saffi, Zephyr",
-    "hopeFeature": "**Deep Trance:** Once per Scene, spend 2 Advantage: a [[Hypnotized]] #Being stays [[Hypnotized]] until you release it.",
+    "hopeFeature": "**Deep Trance:** at Level 3. Once per Session, a **Hypnotized** #Being stays that way until you release it or it sees you hurt someone it loves.",
     "casting": "",
     "castMode": "key",
     "vig": -1,
     "hpBase": 7,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Mesmer",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Mesmerize",
      "tierMax": 6,
@@ -6771,7 +6300,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You can **Cast a Spell** to bend minds: soothe, confuse, charm, compel, or deceive. To make a #Being **[[Hypnotized]]**, hold its attention for a moment, then *Cast a Spell* (ᴍᴀɢ 1) on it. On a Success it is Hypnotized: its armor can't #Block and you can give it one **Suggestion** you know. It ends when the Scene ends or it takes 3 or more ᴅᴍɢ from one hit. Only #Nonplayers can be Hypnotized. You can have one Hypnotized #Being at a time.\n\nYour unique Success with Threat option:\n✦ ***They notice;*** they'll remember what you did when it ends.\n\nYou know **2 Suggestions**, and learn 1 more each time your Tier rises."
+       "md": "You can *Cast a Spell* to soothe, confuse, charm or deceive, or *Unleash a Spell* on a foe's mind. Your arcane focus is what holds their eyes: a pendant, a coin, a voice. You're a **Fullcaster**.\n\n**Mesmerize.** Hold the attention of a #Nonplayer for a moment and *Cast a Spell* (ᴍᴀɢ 1). On a Success, it's **Hypnotized**: give it 1 **Suggestion** you know. As a **Maneuver**, you can give it another. A #Mythic foe marks 1 Escalation instead.\n\nIt wakes when the Scene ends or when a hit deals it 3 ᴅᴍɢ or more. You can hold 1 #Being at a time.\n\n**Your magic's own cost.** *They notice:* when it ends, they remember what you did.\n\nYou know **2 Suggestions**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -6786,38 +6315,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "What you can make a [[Hypnotized]] #Being do.",
+       "grp": "Suggestion",
+       "lv": 1,
        "opts": [
         {
          "name": "Sleep",
-         "text": "The [[Hypnotized]] #Being falls asleep until shaken awake or hurt."
+         "text": "It falls asleep until someone shakes it awake or hurts it."
         },
         {
          "name": "Forget",
-         "text": "They forget the last few minutes, or one thing you name."
+         "text": "It forgets the last few minutes, or 1 thing you name."
         },
         {
          "name": "Obey",
-         "text": "They follow one simple command that doesn't harm themselves or someone they love."
+         "text": "It follows 1 simple command that doesn't harm it or anyone it loves."
         },
         {
          "name": "Terror",
-         "text": "They're terrified of one thing you name, and mark 1 Escalation when they see it."
+         "text": "It fears 1 thing you name. It marks 1 Escalation when it first sees it, and won't go near it."
         },
         {
          "name": "Trust",
-         "text": "They believe you're a friend until you betray that trust."
+         "text": "It believes you're a friend until you betray that trust."
         },
         {
          "name": "Confess",
-         "text": "They answer three questions truthfully."
+         "text": "It answers 3 questions truthfully."
         },
         {
          "name": "Mass Trance",
-         "text": "You can Hypnotize everyone within #Step at once, with one *Cast a Spell*."
+         "text": "You can Mesmerize every Mob and bystander within #Step at once, with 1 roll. Give them all the same Suggestion."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Suggestion below."
+         "name": "See Things",
+         "text": "It sees, hears and smells 1 thing that isn't there, and acts as if it were."
+        },
+        {
+         "name": "Freeze",
+         "text": "It stands still until something touches it."
+        },
+        {
+         "name": "Later",
+         "text": "Your next Suggestion waits. It wakes now, and does it when it sees or hears a cue you name, within a day."
         }
        ]
       },
@@ -6827,254 +6366,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "What you can make a [[Hypnotized]] #Being do.",
-       "opts": [
-        {
-         "name": "Sleep",
-         "text": "The [[Hypnotized]] #Being falls asleep until shaken awake or hurt."
-        },
-        {
-         "name": "Forget",
-         "text": "They forget the last few minutes, or one thing you name."
-        },
-        {
-         "name": "Obey",
-         "text": "They follow one simple command that doesn't harm themselves or someone they love."
-        },
-        {
-         "name": "Terror",
-         "text": "They're terrified of one thing you name, and mark 1 Escalation when they see it."
-        },
-        {
-         "name": "Trust",
-         "text": "They believe you're a friend until you betray that trust."
-        },
-        {
-         "name": "Confess",
-         "text": "They answer three questions truthfully."
-        },
-        {
-         "name": "Mass Trance",
-         "text": "You can Hypnotize everyone within #Step at once, with one *Cast a Spell*."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Suggestion below."
-        }
-       ]
+       "grp": "Suggestion",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Suggestion 3 (Tier 2)",
+       "label": "Suggestion 3",
        "ctl": "pick",
        "md": "",
        "tip": "What you can make a [[Hypnotized]] #Being do.",
-       "opts": [
-        {
-         "name": "Sleep",
-         "text": "The [[Hypnotized]] #Being falls asleep until shaken awake or hurt."
-        },
-        {
-         "name": "Forget",
-         "text": "They forget the last few minutes, or one thing you name."
-        },
-        {
-         "name": "Obey",
-         "text": "They follow one simple command that doesn't harm themselves or someone they love."
-        },
-        {
-         "name": "Terror",
-         "text": "They're terrified of one thing you name, and mark 1 Escalation when they see it."
-        },
-        {
-         "name": "Trust",
-         "text": "They believe you're a friend until you betray that trust."
-        },
-        {
-         "name": "Confess",
-         "text": "They answer three questions truthfully."
-        },
-        {
-         "name": "Mass Trance",
-         "text": "You can Hypnotize everyone within #Step at once, with one *Cast a Spell*."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Suggestion below."
-        }
-       ]
+       "grp": "Suggestion",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Suggestion 4 (Tier 3)",
+       "label": "Suggestion 4",
        "ctl": "pick",
        "md": "",
        "tip": "What you can make a [[Hypnotized]] #Being do.",
-       "opts": [
-        {
-         "name": "Sleep",
-         "text": "The [[Hypnotized]] #Being falls asleep until shaken awake or hurt."
-        },
-        {
-         "name": "Forget",
-         "text": "They forget the last few minutes, or one thing you name."
-        },
-        {
-         "name": "Obey",
-         "text": "They follow one simple command that doesn't harm themselves or someone they love."
-        },
-        {
-         "name": "Terror",
-         "text": "They're terrified of one thing you name, and mark 1 Escalation when they see it."
-        },
-        {
-         "name": "Trust",
-         "text": "They believe you're a friend until you betray that trust."
-        },
-        {
-         "name": "Confess",
-         "text": "They answer three questions truthfully."
-        },
-        {
-         "name": "Mass Trance",
-         "text": "You can Hypnotize everyone within #Step at once, with one *Cast a Spell*."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Suggestion below."
-        }
-       ]
+       "grp": "Suggestion",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Suggestion 5 (Tier 4)",
+       "label": "Suggestion 5",
        "ctl": "pick",
        "md": "",
        "tip": "What you can make a [[Hypnotized]] #Being do.",
-       "opts": [
-        {
-         "name": "Sleep",
-         "text": "The [[Hypnotized]] #Being falls asleep until shaken awake or hurt."
-        },
-        {
-         "name": "Forget",
-         "text": "They forget the last few minutes, or one thing you name."
-        },
-        {
-         "name": "Obey",
-         "text": "They follow one simple command that doesn't harm themselves or someone they love."
-        },
-        {
-         "name": "Terror",
-         "text": "They're terrified of one thing you name, and mark 1 Escalation when they see it."
-        },
-        {
-         "name": "Trust",
-         "text": "They believe you're a friend until you betray that trust."
-        },
-        {
-         "name": "Confess",
-         "text": "They answer three questions truthfully."
-        },
-        {
-         "name": "Mass Trance",
-         "text": "You can Hypnotize everyone within #Step at once, with one *Cast a Spell*."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Suggestion below."
-        }
-       ]
+       "grp": "Suggestion",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Suggestion 6 (Tier 5)",
+       "label": "Suggestion 6",
        "ctl": "pick",
        "md": "",
        "tip": "What you can make a [[Hypnotized]] #Being do.",
-       "opts": [
-        {
-         "name": "Sleep",
-         "text": "The [[Hypnotized]] #Being falls asleep until shaken awake or hurt."
-        },
-        {
-         "name": "Forget",
-         "text": "They forget the last few minutes, or one thing you name."
-        },
-        {
-         "name": "Obey",
-         "text": "They follow one simple command that doesn't harm themselves or someone they love."
-        },
-        {
-         "name": "Terror",
-         "text": "They're terrified of one thing you name, and mark 1 Escalation when they see it."
-        },
-        {
-         "name": "Trust",
-         "text": "They believe you're a friend until you betray that trust."
-        },
-        {
-         "name": "Confess",
-         "text": "They answer three questions truthfully."
-        },
-        {
-         "name": "Mass Trance",
-         "text": "You can Hypnotize everyone within #Step at once, with one *Cast a Spell*."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Suggestion below."
-        }
-       ]
+       "grp": "Suggestion",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Suggestion 7 (Tier 6)",
+       "label": "Suggestion 7",
        "ctl": "pick",
        "md": "",
        "tip": "What you can make a [[Hypnotized]] #Being do.",
-       "opts": [
-        {
-         "name": "Sleep",
-         "text": "The [[Hypnotized]] #Being falls asleep until shaken awake or hurt."
-        },
-        {
-         "name": "Forget",
-         "text": "They forget the last few minutes, or one thing you name."
-        },
-        {
-         "name": "Obey",
-         "text": "They follow one simple command that doesn't harm themselves or someone they love."
-        },
-        {
-         "name": "Terror",
-         "text": "They're terrified of one thing you name, and mark 1 Escalation when they see it."
-        },
-        {
-         "name": "Trust",
-         "text": "They believe you're a friend until you betray that trust."
-        },
-        {
-         "name": "Confess",
-         "text": "They answer three questions truthfully."
-        },
-        {
-         "name": "Mass Trance",
-         "text": "You can Hypnotize everyone within #Step at once, with one *Cast a Spell*."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Suggestion below."
-        }
-       ]
+       "grp": "Suggestion",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Suggestion",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "What you can make a [[Hypnotized]] #Being do.",
+       "label": "Suggestion 8",
+       "grp": "Suggestion",
+       "feat": "Another Word",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Suggestion"
     },
     "extras": [],
     "growth": {
@@ -7085,8 +6450,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#697434",
-    "unfinished": true
+    "color": "#697434"
    },
    {
     "id": "metamorph",
@@ -7095,7 +6459,7 @@ window.BH_RULES = {
     "title": "The Metamorph",
     "blurb": "Flesh is only a suggestion. Grow claws, wings, and stranger things, or become someone, or something, else entirely.",
     "namesHint": "e.g. Ba'al, Cadeus, Harjaz, Hawk, Ioulos, Lenna, Paride, Niblung, Salah, Tassan, Temujin",
-    "hopeFeature": "**Evolution:** Spend 4 Advantage to hold 2 extra Adaptations above your limit until you next Make Camp.",
+    "hopeFeature": "**Evolution:** at Level 3. Once per Session, gain 2 Adaptations at once with no roll. They don't count toward what you can hold until you *Make Camp*.",
     "casting": "",
     "vig": 1,
     "hpBase": 10,
@@ -7104,87 +6468,91 @@ window.BH_RULES = {
     "move": {
      "name": "Metamorphosis",
      "notes": [
-      "Adaptations\nSet how many times you have each one in its box. Most can be taken more than once (\"per take\"). Together they can't go over 2 + your Tier, plus any extras from a Large Full Form or Evolution. Adaptations you grant to others count too. Hover a name for its full effect.",
-      "Strong & Sturdy (per take)\nYour attacks gain #Deadly (1) for each take (+1 ᴅᴍɢ on a hit), so three takes is #Deadly (3). You're also Resilient against being restrained, knocked down, staggered, or forcibly moved.",
-      "Tough & Armored (per take)\nHide, scales, chitin, bark, or bone plates. Gain #Block (1 Physical) for each take.",
-      "Fast & Agile\nYou add 1 Boost die to Give Chase and Break Away.",
-      "Stealthy & Elusive\nYou add 1 Boost die to Sneak Past and Face the Odds.",
-      "Wild & Roaming (per take)\nFor each take, choose one way to move: fly, swim, burrow, climb sheer surfaces, leap great distances, or something else you and the Oracle agree on. You move that way with ease and ignore ordinary hindrances to it.\n\nWrite your choices in the yellow box.",
-      "Sharp & Keen (per take)\nFor each take, choose one heightened sense: keen scent, darkvision, tremorsense, echolocation, or something else you and the Oracle agree on. When one would help, you add 1 Boost die to Sense Motive, Unearth Secrets, and Recall Lore.\n\nWrite your choices in the yellow box.",
-      "Unnatural Gift (per take)\nFor each take, gain one unusual ability at ᴍᴀɢ 1 (dragon's breath, a spider's web, extra arms or a prehensile tail, regeneration, psionic power, or anything you and the Oracle agree on), or raise one you have by +1 ᴍᴀɢ, up to your Casting Limit. Using one is part of the Cast that grew it; using it again in the same Scene costs 1 Condition.\n\nWrite each ability and its ᴍᴀɢ in the yellow box, like \"Acid spit · ᴍᴀɢ 2\".",
-      "Full Form\nBecome a creature, monster, or person. You need a part of them, and the Oracle always says which:\n✦ Beasts: a wolf's fur, a bear's tooth, a hawk's feather.\n✦ Monsters: an owlbear's feather, a basilisk's shed scale, a wyvern's barb.\n✦ People: a lock of their hair, a drop of their blood, a fingernail.\n\nThe Oracle adds ᴍᴀɢ for a bigger change. For example: +1 for a Large form, +1 for a monster or something magical, +1 to copy a person well enough to fool the people closest to them.\n\nYour Stats stay the same, and you gain everything its body naturally does on top of your Adaptations: a wolf's bite and nose, a bat's hearing, a spider's grip. As a person, you copy only their body: you don't gain their items, memories, or abilities. Your gear melds into the form, and you can still use anything your new body could hold. It lasts until you Make Camp, change back, or drop to 0 HP or Face Death.\n\nSize: Small and Medium have no extra effect. Large grants 1 extra Adaptation above your limit.\n\nKeep the parts and materials you carry in Weapons & Items.",
+      "Adaptations\nSet how many times you have each one in its box. Together they can't go over what you can hold: 3, and 1 more at Levels 3, 5, 7, 9 and 10.",
+      "Strong & Sturdy\nUp to 2 times. Your attacks deal +1 ᴅᴍɢ once per round for each time you take it (2 at most). You can't be grabbed, tripped or shoved.",
+      "Tough & Armored\nUp to 2 times. Once per Scene for each time you take it (2 at most), take 2 less ᴅᴍɢ from a hit. It might be hide, scales, bark or bone.",
+      "Fast & Agile\nOnce. Add 1 {boost} die to *Give Chase* and *Break Away*.",
+      "Stealthy & Elusive\nOnce. Add 1 {boost} die to *Sneak Past* and *Face the Odds*.",
+      "Wild & Roaming\nAny number. Choose 1 way to move each time you take it: fly, swim, burrow, climb sheer walls or leap far.",
+      "Sharp & Keen\nAny number. Choose 1 sense each time you take it: scent, seeing in the dark, feeling tremors, hearing shapes. When it would help, add 1 {boost} die to *Unearth Secrets* and *Recall Lore*.",
+      "Unnatural Gift\nAny number. Gain 1 strange ability each time you take it, like fire breath, a web or extra arms. Agree on it with the Oracle. As a weapon, it deals 2 ᴅᴍɢ and rolls your Key Stat.",
+      "Full Form\nBecome a creature or a person. You need a part of them: a wolf's fur, a wyvern's barb, a lock of someone's hair. The Oracle adds ᴍᴀɢ for a big change, a monster, or a copy good enough to fool a close friend.\n\nYour Stats and HP stay the same, and you gain what its body naturally does: a wolf's bite and nose, a bat's hearing, a spider's grip. As a person you copy the body, not the memories. Your gear melds into you. It lasts until you Make Camp, change back or drop to 0 HP.\n\nA Large form lets you hold 1 more Adaptation.",
       "Full Form · Creature or Person\nWrite who or what you've become, like \"Dire wolf (Large)\" or \"Captain Vell\". Leave it blank while you're in your own body."
      ],
      "tierMax": 6,
      "blocks": [
       {
        "t": "text",
-       "md": "Your body is your arcane focus. **Cast a Spell** to reshape flesh:\n✦ **Adapt:** gain Adaptations equal to the ᴍᴀɢ, and choose which.\n✦ **Mold:** turn part of your body into a weapon or tool, like fingernails into lockpicks. To make it of a real material, like a hand into an iron sword, you need that material.\n✦ **Full Form:** become a creature or person. You need a part of them, like a wolf's fur or a lock of hair, and the Oracle says which.\n✦ **Transform a #Being** you can reach or see: give it Adaptations or a Full Form (the Oracle adds ᴍᴀɢ).\nHold **2 + your Tier** Adaptations until you **Make Camp**. You return to your own body at 0 HP or when you **Face Death**."
+       "md": "Your body is your arcane focus. You're a **Fullcaster**, and you *Cast a Spell* to reshape flesh:\n\n- *Adapt:* gain Adaptations equal to the ᴍᴀɢ\n- *Mold:* turn part of you into a tool or a weapon, like fingernails into lockpicks. To make it iron, you need iron\n- *Full Form:* become a creature or a person. You need a part of them, like fur or a lock of hair\n- *Transform a #Being* you can touch: give it Adaptations or a Full Form. If it isn't willing, *Unleash a Spell*\n\nYou can hold **3** Adaptations, and 1 more at Levels 3, 5, 7, 9 and 10, until you *Make Camp*. Those you give to others count too. You turn back at 0 HP."
       },
       {
        "t": "h",
        "md": "Adaptations",
-       "tip": "Adaptations\nSet how many times you have each one in its box. Most can be taken more than once (\"per take\"). Together they can't go over 2 + your Tier, plus any extras from a Large Full Form or Evolution. Adaptations you grant to others count too. Hover a name for its full effect."
+       "tip": "Adaptations\nSet how many times you have each one in its box. You can hold 3, and 1 more at Levels 3, 5, 7, 9 and 10.",
+       "hold": "L+2",
+       "plus": {
+        "Flexible": 1
+       }
       },
       {
        "t": "row",
        "label": "Strong & Sturdy",
-       "md": "#Deadly (1) per take; Resilient to grabs, trips, and shoves",
+       "md": "Your attacks deal +1 ᴅᴍɢ once per round for each time you take it (2 at most). You can't be grabbed, tripped or shoved.",
        "ctl": "num",
-       "tip": "Strong & Sturdy (per take)\nYour attacks gain #Deadly (1) for each take (+1 ᴅᴍɢ on a hit), so three takes is #Deadly (3). You're also Resilient against being restrained, knocked down, staggered, or forcibly moved."
+       "tip": "Strong & Sturdy\nUp to 2 times. Your attacks deal +1 ᴅᴍɢ once per round for each time you take it (2 at most). You can't be grabbed, tripped or shoved."
       },
       {
        "t": "row",
        "label": "Tough & Armored",
-       "md": "#Block (1 Physical) per take",
+       "md": "Once per Scene for each time you take it (2 at most), take 2 less ᴅᴍɢ from a hit. It might be hide, scales, bark or bone.",
        "ctl": "num",
-       "tip": "Tough & Armored (per take)\nHide, scales, chitin, bark, or bone plates. Gain #Block (1 Physical) for each take."
+       "tip": "Tough & Armored\nUp to 2 times. Once per Scene for each time you take it (2 at most), take 2 less ᴅᴍɢ from a hit. It might be hide, scales, bark or bone."
       },
       {
        "t": "row",
        "label": "Fast & Agile",
-       "md": "1 Boost die to Give Chase and Break Away",
+       "md": "Add 1 {boost} die to *Give Chase* and *Break Away*.",
        "ctl": "num",
-       "tip": "Fast & Agile\nYou add 1 Boost die to Give Chase and Break Away."
+       "tip": "Fast & Agile\nOnce. Add 1 {boost} die to *Give Chase* and *Break Away*."
       },
       {
        "t": "row",
        "label": "Stealthy & Elusive",
-       "md": "1 Boost die to Sneak Past and Face the Odds+AGI/FIN",
+       "md": "Add 1 {boost} die to *Sneak Past* and *Face the Odds*.",
        "ctl": "num",
-       "tip": "Stealthy & Elusive\nYou add 1 Boost die to Sneak Past and Face the Odds."
+       "tip": "Stealthy & Elusive\nOnce. Add 1 {boost} die to *Sneak Past* and *Face the Odds*."
       },
       {
        "t": "row",
        "label": "Wild & Roaming",
-       "md": "",
+       "md": "Choose 1 way to move each time you take it: fly, swim, burrow, climb sheer walls or leap far.",
        "ctl": "num",
-       "tip": "Wild & Roaming (per take)\nFor each take, choose one way to move: fly, swim, burrow, climb sheer surfaces, leap great distances, or something else you and the Oracle agree on. You move that way with ease and ignore ordinary hindrances to it.\n\nWrite your choices in the yellow box."
+       "tip": "Wild & Roaming\nAny number. Choose 1 way to move each time you take it: fly, swim, burrow, climb sheer walls or leap far."
       },
       {
        "t": "row",
        "label": "Sharp & Keen",
-       "md": "",
+       "md": "Choose 1 sense each time you take it: scent, seeing in the dark, feeling tremors, hearing shapes. When it would help, add 1 {boost} die to *Unearth Secrets* and *Recall Lore*.",
        "ctl": "num",
-       "tip": "Sharp & Keen (per take)\nFor each take, choose one heightened sense: keen scent, darkvision, tremorsense, echolocation, or something else you and the Oracle agree on. When one would help, you add 1 Boost die to Sense Motive, Unearth Secrets, and Recall Lore.\n\nWrite your choices in the yellow box."
+       "tip": "Sharp & Keen\nAny number. Choose 1 sense each time you take it: scent, seeing in the dark, feeling tremors, hearing shapes. When it would help, add 1 {boost} die to *Unearth Secrets* and *Recall Lore*."
       },
       {
        "t": "row",
        "label": "Unnatural Gift",
-       "md": "",
+       "md": "Gain 1 strange ability each time you take it, like fire breath, a web or extra arms. Agree on it with the Oracle. As a weapon, it deals 2 ᴅᴍɢ and rolls your Key Stat.",
        "ctl": "num",
-       "tip": "Unnatural Gift (per take)\nFor each take, gain one unusual ability at ᴍᴀɢ 1 (dragon's breath, a spider's web, extra arms or a prehensile tail, regeneration, psionic power, or anything you and the Oracle agree on), or raise one you have by +1 ᴍᴀɢ, up to your Casting Limit. Using one is part of the Cast that grew it; using it again in the same Scene costs 1 Condition.\n\nWrite each ability and its ᴍᴀɢ in the yellow box, like \"Acid spit · ᴍᴀɢ 2\"."
+       "tip": "Unnatural Gift\nAny number. Gain 1 strange ability each time you take it, like fire breath, a web or extra arms. Agree on it with the Oracle. As a weapon, it deals 2 ᴅᴍɢ and rolls your Key Stat."
       },
       {
        "t": "text",
-       "md": "Your unique Success with Threat options for Cast a Spell:\n✦ **Feral**; the Oracle names an Instinct from what you're becoming (a wolf's hunger, a moth's pull to flame), and it compels you until the Scene ends.\n✦ **Used Up**; the part or material you used is consumed, and you'll need another to do it again."
+       "md": "**Your magic's own cost.** Choose 1:\n\n- *Feral:* the Oracle names an instinct from what you're becoming, like a wolf's hunger. It drives you until the Scene ends\n- *Used Up:* the part or material you used is gone, and you need another to do it again"
       },
       {
        "t": "row",
        "label": "Full Form · Size",
-       "md": "Medium",
+       "md": "Small and Medium change nothing. Large lets you hold 1 more Adaptation.",
        "ctl": null,
-       "tip": "Full Form\nBecome a creature, monster, or person. You need a part of them, and the Oracle always says which:\n✦ Beasts: a wolf's fur, a bear's tooth, a hawk's feather.\n✦ Monsters: an owlbear's feather, a basilisk's shed scale, a wyvern's barb.\n✦ People: a lock of their hair, a drop of their blood, a fingernail.\n\nThe Oracle adds ᴍᴀɢ for a bigger change. For example: +1 for a Large form, +1 for a monster or something magical, +1 to copy a person well enough to fool the people closest to them.\n\nYour Stats stay the same, and you gain everything its body naturally does on top of your Adaptations: a wolf's bite and nose, a bat's hearing, a spider's grip. As a person, you copy only their body: you don't gain their items, memories, or abilities. Your gear melds into the form, and you can still use anything your new body could hold. It lasts until you Make Camp, change back, or drop to 0 HP or Face Death.\n\nSize: Small and Medium have no extra effect. Large grants 1 extra Adaptation above your limit.\n\nKeep the parts and materials you carry in Weapons & Items."
+       "tip": "Full Form\nBecome a creature or a person. You need a part of them: a wolf's fur, a wyvern's barb, a lock of someone's hair. The Oracle adds ᴍᴀɢ for a big change, a monster, or a copy good enough to fool a close friend.\n\nYour Stats and HP stay the same, and you gain what its body naturally does: a wolf's bite and nose, a bat's hearing, a spider's grip. As a person you copy the body, not the memories. Your gear melds into you. It lasts until you Make Camp, change back or drop to 0 HP.\n\nA Large form lets you hold 1 more Adaptation."
       },
       {
        "t": "row",
@@ -7193,7 +6561,8 @@ window.BH_RULES = {
        "ctl": "write",
        "tip": "Full Form · Creature or Person\nWrite who or what you've become, like \"Dire wolf (Large)\" or \"Captain Vell\". Leave it blank while you're in your own body."
       }
-     ]
+     ],
+     "noun": "Adaptation"
     },
     "castMode": "key",
     "extras": [],
@@ -7586,13 +6955,13 @@ window.BH_RULES = {
     "title": "The Planewalker",
     "blurb": "The world is one room in a house of many. You know the doors, and you've walked through more than a few.",
     "namesHint": "e.g. Aeon, Calyx, Drift, Ezri, Lumen, Orrin, Sorrel, Vesper",
-    "hopeFeature": "**Open the Way:** Spend 4 Advantage to open a door to any plane you know, big enough for your #Members to step through.",
+    "hopeFeature": "**Open the Way:** at Level 3. Once per Session, open a door to any Plane you know, or to a place you've been, big enough for your whole group. It stays until the Scene ends.",
     "casting": "",
     "castMode": "key",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Planewalker",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Step Between",
      "tierMax": 6,
@@ -7600,7 +6969,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You can **Cast a Spell** (or **Unleash a Spell** on a foe) to bend space: blink across a room, open a small portal, fold distance, or pull something from somewhere else.\n\n**Step Between:** once per Scene, step out of the world and back in anywhere within #Room you can see, no roll.\n\n**Anchors:** you know **Planes** you've walked. Each gives a **Trait** that's always active, and Spells that call on a plane you know add +1. Your unique Success with Threat option:\n✦ ***Something follows you back;*** the Oracle says what.\n\nYou know **1 Plane**, and learn 1 more each time your Tier rises."
+       "md": "You can *Cast a Spell* to bend space, or *Unleash a Spell* on a foe: open a small portal, fold distance, or pull something from somewhere else. You're a **Fullcaster**.\n\n**Step Between.** As a **Maneuver**, once per Scene, step out of the world and back in anywhere within #Room you can see.\n\n**Planes.** You know other worlds you've walked. Each gives you a **Trait** that's always on. Once per Scene, add 1 {boost} die to a Spell that calls on a Plane you know.\n\n**Your magic's own cost.** *Something follows you back:* the Oracle says what.\n\nYou know **2 Planes**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -7608,14 +6977,16 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A plane you've walked, and the Trait it left on you.",
+       "grp": "Plane",
+       "lv": 1,
        "opts": [
         {
          "name": "The Ember Realm",
-         "text": "**Trait:** you're Resilient to fire, and your Spells can call flame (add burning)."
+         "text": "**Trait:** heat and flames never hurt you, and your Spells can call fire."
         },
         {
          "name": "The Drowned Deep",
-         "text": "**Trait:** you breathe water and swim freely; your Spells can call tides."
+         "text": "**Trait:** you breathe water and swim freely, and your Spells can call tides."
         },
         {
          "name": "The Feywild",
@@ -7623,215 +6994,114 @@ window.BH_RULES = {
         },
         {
          "name": "The Shadowfell",
-         "text": "**Trait:** you see in darkness, and can step into a shadow and out another within #Room."
+         "text": "**Trait:** you see in the dark. When you *Reposition*, step into a shadow and out of another within #Room."
         },
         {
          "name": "The Clockwork Plane",
-         "text": "**Trait:** you always know the exact time and direction, and constructs obey simple orders from you."
+         "text": "**Trait:** you always know the time and direction, and #Constructs obey simple orders from you, unless they serve a foe."
         },
         {
          "name": "The Astral Sea",
-         "text": "**Trait:** you can send your mind out of your body to scout within #Field."
+         "text": "**Trait:** send your mind out of your body to scout within #Field. Your body sleeps while you do."
         },
         {
-         "name": "Custom",
-         "text": "Write your own plane and its Trait below."
+         "name": "The Endless Library",
+         "text": "**Trait:** you read every language, and add 1 {boost} die to *Recall Lore*."
+        },
+        {
+         "name": "The Howling Heights",
+         "text": "**Trait:** you fall as softly as a feather, and your Spells can call wind."
+        },
+        {
+         "name": "The Mirror World",
+         "text": "**Trait:** you can look out of any mirror you've seen before, and speak through it."
+        },
+        {
+         "name": "The Quiet Place",
+         "text": "**Trait:** you make no sound unless you want to, and your Spells can take sound away."
         }
        ]
       },
       {
        "t": "row",
-       "label": "Plane 2 (Tier 2)",
+       "label": "Plane 2",
        "ctl": "pick",
        "md": "",
        "tip": "A plane you've walked, and the Trait it left on you.",
-       "opts": [
-        {
-         "name": "The Ember Realm",
-         "text": "**Trait:** you're Resilient to fire, and your Spells can call flame (add burning)."
-        },
-        {
-         "name": "The Drowned Deep",
-         "text": "**Trait:** you breathe water and swim freely; your Spells can call tides."
-        },
-        {
-         "name": "The Feywild",
-         "text": "**Trait:** you see through illusions, and #Fey treat you as a guest."
-        },
-        {
-         "name": "The Shadowfell",
-         "text": "**Trait:** you see in darkness, and can step into a shadow and out another within #Room."
-        },
-        {
-         "name": "The Clockwork Plane",
-         "text": "**Trait:** you always know the exact time and direction, and constructs obey simple orders from you."
-        },
-        {
-         "name": "The Astral Sea",
-         "text": "**Trait:** you can send your mind out of your body to scout within #Field."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own plane and its Trait below."
-        }
-       ]
+       "grp": "Plane",
+       "lv": 1,
+       "from": 1
       },
       {
        "t": "row",
-       "label": "Plane 3 (Tier 3)",
+       "label": "Plane 3",
        "ctl": "pick",
        "md": "",
        "tip": "A plane you've walked, and the Trait it left on you.",
-       "opts": [
-        {
-         "name": "The Ember Realm",
-         "text": "**Trait:** you're Resilient to fire, and your Spells can call flame (add burning)."
-        },
-        {
-         "name": "The Drowned Deep",
-         "text": "**Trait:** you breathe water and swim freely; your Spells can call tides."
-        },
-        {
-         "name": "The Feywild",
-         "text": "**Trait:** you see through illusions, and #Fey treat you as a guest."
-        },
-        {
-         "name": "The Shadowfell",
-         "text": "**Trait:** you see in darkness, and can step into a shadow and out another within #Room."
-        },
-        {
-         "name": "The Clockwork Plane",
-         "text": "**Trait:** you always know the exact time and direction, and constructs obey simple orders from you."
-        },
-        {
-         "name": "The Astral Sea",
-         "text": "**Trait:** you can send your mind out of your body to scout within #Field."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own plane and its Trait below."
-        }
-       ]
+       "grp": "Plane",
+       "lv": 3,
+       "from": 1
       },
       {
        "t": "row",
-       "label": "Plane 4 (Tier 4)",
+       "label": "Plane 4",
        "ctl": "pick",
        "md": "",
        "tip": "A plane you've walked, and the Trait it left on you.",
-       "opts": [
-        {
-         "name": "The Ember Realm",
-         "text": "**Trait:** you're Resilient to fire, and your Spells can call flame (add burning)."
-        },
-        {
-         "name": "The Drowned Deep",
-         "text": "**Trait:** you breathe water and swim freely; your Spells can call tides."
-        },
-        {
-         "name": "The Feywild",
-         "text": "**Trait:** you see through illusions, and #Fey treat you as a guest."
-        },
-        {
-         "name": "The Shadowfell",
-         "text": "**Trait:** you see in darkness, and can step into a shadow and out another within #Room."
-        },
-        {
-         "name": "The Clockwork Plane",
-         "text": "**Trait:** you always know the exact time and direction, and constructs obey simple orders from you."
-        },
-        {
-         "name": "The Astral Sea",
-         "text": "**Trait:** you can send your mind out of your body to scout within #Field."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own plane and its Trait below."
-        }
-       ]
+       "grp": "Plane",
+       "lv": 5,
+       "from": 1
       },
       {
        "t": "row",
-       "label": "Plane 5 (Tier 5)",
+       "label": "Plane 5",
        "ctl": "pick",
        "md": "",
        "tip": "A plane you've walked, and the Trait it left on you.",
-       "opts": [
-        {
-         "name": "The Ember Realm",
-         "text": "**Trait:** you're Resilient to fire, and your Spells can call flame (add burning)."
-        },
-        {
-         "name": "The Drowned Deep",
-         "text": "**Trait:** you breathe water and swim freely; your Spells can call tides."
-        },
-        {
-         "name": "The Feywild",
-         "text": "**Trait:** you see through illusions, and #Fey treat you as a guest."
-        },
-        {
-         "name": "The Shadowfell",
-         "text": "**Trait:** you see in darkness, and can step into a shadow and out another within #Room."
-        },
-        {
-         "name": "The Clockwork Plane",
-         "text": "**Trait:** you always know the exact time and direction, and constructs obey simple orders from you."
-        },
-        {
-         "name": "The Astral Sea",
-         "text": "**Trait:** you can send your mind out of your body to scout within #Field."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own plane and its Trait below."
-        }
-       ]
+       "grp": "Plane",
+       "lv": 7,
+       "from": 1
       },
       {
        "t": "row",
-       "label": "Plane 6 (Tier 6)",
+       "label": "Plane 6",
        "ctl": "pick",
        "md": "",
        "tip": "A plane you've walked, and the Trait it left on you.",
-       "opts": [
-        {
-         "name": "The Ember Realm",
-         "text": "**Trait:** you're Resilient to fire, and your Spells can call flame (add burning)."
-        },
-        {
-         "name": "The Drowned Deep",
-         "text": "**Trait:** you breathe water and swim freely; your Spells can call tides."
-        },
-        {
-         "name": "The Feywild",
-         "text": "**Trait:** you see through illusions, and #Fey treat you as a guest."
-        },
-        {
-         "name": "The Shadowfell",
-         "text": "**Trait:** you see in darkness, and can step into a shadow and out another within #Room."
-        },
-        {
-         "name": "The Clockwork Plane",
-         "text": "**Trait:** you always know the exact time and direction, and constructs obey simple orders from you."
-        },
-        {
-         "name": "The Astral Sea",
-         "text": "**Trait:** you can send your mind out of your body to scout within #Field."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own plane and its Trait below."
-        }
-       ]
+       "grp": "Plane",
+       "lv": 9,
+       "from": 1
       },
       {
        "t": "row",
        "label": "Custom Plane",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it and its Trait here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A plane you've walked, and the Trait it left on you.",
+       "label": "Plane 7",
+       "grp": "Plane",
+       "lv": 10,
+       "from": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A plane you've walked, and the Trait it left on you.",
+       "label": "Plane 8",
+       "grp": "Plane",
+       "feat": "Well Traveled",
+       "from": 1
       }
-     ]
+     ],
+     "noun": "Plane"
     },
     "extras": [],
     "growth": {
@@ -7842,8 +7112,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#23845c",
-    "unfinished": true
+    "color": "#23845c"
    },
    {
     "id": "rider",
@@ -8042,13 +7311,13 @@ window.BH_RULES = {
     "title": "The Runescribe",
     "blurb": "You write magic into the world. A carved line, a burned sigil, a stitched mark, and things change.",
     "namesHint": "e.g. Aske, Bryn, Grima, Hallvard, Ilka, Runa, Sten, Ylva",
-    "hopeFeature": "**Grand Inscription:** Spend 4 Advantage to inscribe a Rune on everything within #Step at once.",
+    "hopeFeature": "**Grand Inscription:** at Level 3. Once per Session, write 1 Rune on up to 6 #Beings or things within #Step at once, with no roll. They count as 1 active Rune.",
     "casting": "",
     "castMode": "key",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Runescribe",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Inscribe",
      "tierMax": 6,
@@ -8056,14 +7325,14 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You can **Cast a Spell** (or **Unleash a Spell** on a foe) by inscribing a **Rune** you know on an #Object, a surface, or a willing #Being (it takes a moment, and needs a tool: chisel, brush, needle, or knife). A Rune lasts until you next **Make Camp**, until it's triggered (if it says so), or until it's scratched out.\n\nYou can keep **Runes active** equal to your **Tier + 1** at a time. Your unique Success with Threat option:\n✦ ***Smudged;*** the Rune works only once, then fades.\n\nYou know **2 Runes**, and learn 1 more each time your Tier rises."
+       "md": "You can *Cast a Spell* to write magic into the world, or *Unleash a Spell* on a foe with a sign cut in the air. You're a **Fullcaster**.\n\n**Inscribe.** With a chisel, a brush or a needle, write a **Rune** you know on an object, a surface or a willing #Being in #Touch, and *Cast a Spell* (ᴍᴀɢ 1). Out of danger, you need no roll.\n\nYou can keep **2** Runes active, and 1 more at Levels 3, 5, 7, 9 and 10. Each lasts until you *Make Camp*, until it's used up, or until someone scratches it out. Each #Being or object can hold 1 of the same kind.\n\n**Your magic's own cost.** *Smudged:* the Rune works only once, then fades.\n\nYou know **2 Runes**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
        "label": "Active Runes",
        "ctl": "write",
        "md": "",
-       "tip": "Where your Runes are right now."
+       "tip": "Write each active Rune and where it is, like \"Seeing, on the cellar door\". You can keep 2 active, and 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -8071,22 +7340,24 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A Rune you know how to write.",
+       "grp": "Rune",
+       "lv": 1,
        "opts": [
         {
          "name": "Rune of Warding",
-         "text": "The marked thing or person has #Block (1 All)."
+         "text": "The first 2 hits on the marked #Being or object deal 1 less ᴅᴍɢ (at least 1). Then it fades."
         },
         {
          "name": "Rune of Fire",
-         "text": "When the mark is touched or struck, it bursts: 2 ᴅᴍɢ and [[Suffering]] (burning) to whoever's within #Touch."
+         "text": "When someone touches or strikes the mark, everyone within #Touch takes 2 Fire ᴅᴍɢ and is Suffering (burning). Then it fades."
         },
         {
          "name": "Rune of Binding",
-         "text": "A #Being who crosses the mark is **[[Restrained]]** until it breaks free."
+         "text": "The first foe to cross the mark is **Restrained** until it breaks free. Then it fades."
         },
         {
          "name": "Rune of Speed",
-         "text": "The marked #Being moves one range farther for free, and adds 1 Boost die to **Break Away**."
+         "text": "The marked #Being adds 1 {boost} die to *Break Away* and *Give Chase*, and can *Reposition* 1 range farther."
         },
         {
          "name": "Rune of Seeing",
@@ -8094,15 +7365,23 @@ window.BH_RULES = {
         },
         {
          "name": "Rune of Mending",
-         "text": "The marked #Being regains 1 HP at the start of each Scene."
+         "text": "When the marked #Being is first hurt in a fight, it regains 2 HP when the round ends. Then it fades."
         },
         {
          "name": "Rune of Sharpness",
-         "text": "A marked weapon adds 1 ᴅᴍɢ and #Piercing."
+         "text": "The marked weapon deals +1 ᴅᴍɢ and has #Piercing for its next 2 hits. Then it fades."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Rune below."
+         "name": "Rune of Silence",
+         "text": "Nothing within #Touch of the mark makes a sound."
+        },
+        {
+         "name": "Rune of Locking",
+         "text": "The marked door, box or book opens only for those you name."
+        },
+        {
+         "name": "Rune of Calling",
+         "text": "The marked object flies to your hand from anywhere within #Field when you call it."
         }
        ]
       },
@@ -8112,254 +7391,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A Rune you know how to write.",
-       "opts": [
-        {
-         "name": "Rune of Warding",
-         "text": "The marked thing or person has #Block (1 All)."
-        },
-        {
-         "name": "Rune of Fire",
-         "text": "When the mark is touched or struck, it bursts: 2 ᴅᴍɢ and [[Suffering]] (burning) to whoever's within #Touch."
-        },
-        {
-         "name": "Rune of Binding",
-         "text": "A #Being who crosses the mark is **[[Restrained]]** until it breaks free."
-        },
-        {
-         "name": "Rune of Speed",
-         "text": "The marked #Being moves one range farther for free, and adds 1 Boost die to **Break Away**."
-        },
-        {
-         "name": "Rune of Seeing",
-         "text": "You see and hear through the mark as if you were there."
-        },
-        {
-         "name": "Rune of Mending",
-         "text": "The marked #Being regains 1 HP at the start of each Scene."
-        },
-        {
-         "name": "Rune of Sharpness",
-         "text": "A marked weapon adds 1 ᴅᴍɢ and #Piercing."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Rune below."
-        }
-       ]
+       "grp": "Rune",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Rune 3 (Tier 2)",
+       "label": "Rune 3",
        "ctl": "pick",
        "md": "",
        "tip": "A Rune you know how to write.",
-       "opts": [
-        {
-         "name": "Rune of Warding",
-         "text": "The marked thing or person has #Block (1 All)."
-        },
-        {
-         "name": "Rune of Fire",
-         "text": "When the mark is touched or struck, it bursts: 2 ᴅᴍɢ and [[Suffering]] (burning) to whoever's within #Touch."
-        },
-        {
-         "name": "Rune of Binding",
-         "text": "A #Being who crosses the mark is **[[Restrained]]** until it breaks free."
-        },
-        {
-         "name": "Rune of Speed",
-         "text": "The marked #Being moves one range farther for free, and adds 1 Boost die to **Break Away**."
-        },
-        {
-         "name": "Rune of Seeing",
-         "text": "You see and hear through the mark as if you were there."
-        },
-        {
-         "name": "Rune of Mending",
-         "text": "The marked #Being regains 1 HP at the start of each Scene."
-        },
-        {
-         "name": "Rune of Sharpness",
-         "text": "A marked weapon adds 1 ᴅᴍɢ and #Piercing."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Rune below."
-        }
-       ]
+       "grp": "Rune",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Rune 4 (Tier 3)",
+       "label": "Rune 4",
        "ctl": "pick",
        "md": "",
        "tip": "A Rune you know how to write.",
-       "opts": [
-        {
-         "name": "Rune of Warding",
-         "text": "The marked thing or person has #Block (1 All)."
-        },
-        {
-         "name": "Rune of Fire",
-         "text": "When the mark is touched or struck, it bursts: 2 ᴅᴍɢ and [[Suffering]] (burning) to whoever's within #Touch."
-        },
-        {
-         "name": "Rune of Binding",
-         "text": "A #Being who crosses the mark is **[[Restrained]]** until it breaks free."
-        },
-        {
-         "name": "Rune of Speed",
-         "text": "The marked #Being moves one range farther for free, and adds 1 Boost die to **Break Away**."
-        },
-        {
-         "name": "Rune of Seeing",
-         "text": "You see and hear through the mark as if you were there."
-        },
-        {
-         "name": "Rune of Mending",
-         "text": "The marked #Being regains 1 HP at the start of each Scene."
-        },
-        {
-         "name": "Rune of Sharpness",
-         "text": "A marked weapon adds 1 ᴅᴍɢ and #Piercing."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Rune below."
-        }
-       ]
+       "grp": "Rune",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Rune 5 (Tier 4)",
+       "label": "Rune 5",
        "ctl": "pick",
        "md": "",
        "tip": "A Rune you know how to write.",
-       "opts": [
-        {
-         "name": "Rune of Warding",
-         "text": "The marked thing or person has #Block (1 All)."
-        },
-        {
-         "name": "Rune of Fire",
-         "text": "When the mark is touched or struck, it bursts: 2 ᴅᴍɢ and [[Suffering]] (burning) to whoever's within #Touch."
-        },
-        {
-         "name": "Rune of Binding",
-         "text": "A #Being who crosses the mark is **[[Restrained]]** until it breaks free."
-        },
-        {
-         "name": "Rune of Speed",
-         "text": "The marked #Being moves one range farther for free, and adds 1 Boost die to **Break Away**."
-        },
-        {
-         "name": "Rune of Seeing",
-         "text": "You see and hear through the mark as if you were there."
-        },
-        {
-         "name": "Rune of Mending",
-         "text": "The marked #Being regains 1 HP at the start of each Scene."
-        },
-        {
-         "name": "Rune of Sharpness",
-         "text": "A marked weapon adds 1 ᴅᴍɢ and #Piercing."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Rune below."
-        }
-       ]
+       "grp": "Rune",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Rune 6 (Tier 5)",
+       "label": "Rune 6",
        "ctl": "pick",
        "md": "",
        "tip": "A Rune you know how to write.",
-       "opts": [
-        {
-         "name": "Rune of Warding",
-         "text": "The marked thing or person has #Block (1 All)."
-        },
-        {
-         "name": "Rune of Fire",
-         "text": "When the mark is touched or struck, it bursts: 2 ᴅᴍɢ and [[Suffering]] (burning) to whoever's within #Touch."
-        },
-        {
-         "name": "Rune of Binding",
-         "text": "A #Being who crosses the mark is **[[Restrained]]** until it breaks free."
-        },
-        {
-         "name": "Rune of Speed",
-         "text": "The marked #Being moves one range farther for free, and adds 1 Boost die to **Break Away**."
-        },
-        {
-         "name": "Rune of Seeing",
-         "text": "You see and hear through the mark as if you were there."
-        },
-        {
-         "name": "Rune of Mending",
-         "text": "The marked #Being regains 1 HP at the start of each Scene."
-        },
-        {
-         "name": "Rune of Sharpness",
-         "text": "A marked weapon adds 1 ᴅᴍɢ and #Piercing."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Rune below."
-        }
-       ]
+       "grp": "Rune",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Rune 7 (Tier 6)",
+       "label": "Rune 7",
        "ctl": "pick",
        "md": "",
        "tip": "A Rune you know how to write.",
-       "opts": [
-        {
-         "name": "Rune of Warding",
-         "text": "The marked thing or person has #Block (1 All)."
-        },
-        {
-         "name": "Rune of Fire",
-         "text": "When the mark is touched or struck, it bursts: 2 ᴅᴍɢ and [[Suffering]] (burning) to whoever's within #Touch."
-        },
-        {
-         "name": "Rune of Binding",
-         "text": "A #Being who crosses the mark is **[[Restrained]]** until it breaks free."
-        },
-        {
-         "name": "Rune of Speed",
-         "text": "The marked #Being moves one range farther for free, and adds 1 Boost die to **Break Away**."
-        },
-        {
-         "name": "Rune of Seeing",
-         "text": "You see and hear through the mark as if you were there."
-        },
-        {
-         "name": "Rune of Mending",
-         "text": "The marked #Being regains 1 HP at the start of each Scene."
-        },
-        {
-         "name": "Rune of Sharpness",
-         "text": "A marked weapon adds 1 ᴅᴍɢ and #Piercing."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Rune below."
-        }
-       ]
+       "grp": "Rune",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Rune",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A Rune you know how to write.",
+       "label": "Rune 8",
+       "grp": "Rune",
+       "feat": "Longer Alphabet",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Rune"
     },
     "extras": [],
     "growth": {
@@ -8370,8 +7475,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#824f3a",
-    "unfinished": true
+    "color": "#824f3a"
    },
    {
     "id": "saboteur",
@@ -8853,13 +7957,13 @@ window.BH_RULES = {
     "title": "The Shaman",
     "blurb": "You speak for the land, and the land speaks through you. The spirits of wind and stone and beast know your name.",
     "namesHint": "e.g. Ayasha, Bryn, Gaho, Kele, Moss, Nuka, Ravenna, Tallis",
-    "hopeFeature": "**Call the Storm:** Spend 4 Advantage to cast a Spell one ᴍᴀɢ above your Casting Limit, with no 1 Setback die, as the land answers.",
+    "hopeFeature": "**Call the Storm:** at Level 3. Once per Session, the land itself answers. Your Casting Limit is 1 higher for 1 Spell, and it can't fail: a Failure counts as a Success with Threat.",
     "casting": "",
     "castMode": "key",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Shaman",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Speak for the Land",
      "tierMax": 6,
@@ -8867,7 +7971,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You can **Cast a Spell** (or **Unleash a Spell** on a foe) by calling on a **spirit** you're bonded with, for anything that fits it. You can also always **commune** with the land: once per Scene, ask the Oracle what this place feels, wants, or fears.\n\n**Offerings:** when you leave an offering (food, song, a promise kept), Spells this Scene add +1. When you let the wild be harmed and do nothing, the spirits go quiet and you can't cast until you make amends.\n\nYour unique Success with Threat option:\n✦ ***The spirit wants something;*** the Oracle names an offering you owe before your next Make Camp.\n\nYou're bonded with **2 spirits**, and bond 1 more each time your Tier rises."
+       "md": "You can *Cast a Spell* by calling on a **Spirit** you're bonded with, for anything that fits it, or *Unleash a Spell* on a foe. You're a **Fullcaster**.\n\n**Commune.** Once per Scene, ask the Oracle what this place feels, wants or fears.\n\n**Offerings.** When you leave the spirits something that matters (food, a song, a promise you keep), your next 3 Spells each add 1 {boost} die. Once per Scene.\n\nIf you let the wild be harmed and do nothing, your Spells add 1 {setback} die until you make amends.\n\n**Your magic's own cost.** *The spirit wants something:* the Oracle names an offering you owe before you next *Make Camp*.\n\nYou're bonded with **2 Spirits**, and bond 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -8882,38 +7986,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A spirit of the land you're bonded with.",
+       "grp": "Spirit",
+       "lv": 1,
        "opts": [
         {
          "name": "Spirit of the Wind",
-         "text": "Your Spells can call gusts, carry voices, and slow falls; when they deal ᴅᴍɢ, the #Foe is knocked back."
+         "text": "Your Spells can call gusts, carry voices and slow falls. When one hits, push the foe to #Step."
         },
         {
          "name": "Spirit of the Earth",
-         "text": "Your Spells can shape stone and soil; you have #Block (1 Physical)."
+         "text": "Your Spells can shape stone and soil. Once per Scene, take 2 less ᴅᴍɢ from a hit while you stand on the ground."
         },
         {
          "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
+         "text": "Your Spells can call rain, mist and healing springs. The first #Being you heal with one each Scene regains 1 more HP."
         },
         {
          "name": "Spirit of Beasts",
-         "text": "Animals understand you, and one can scout for you each Scene."
+         "text": "Animals understand you. Once per Scene, one scouts for you and tells you what it saw."
         },
         {
          "name": "Spirit of Green Things",
-         "text": "Plants grow, grasp, and hide at your word; Spells that hold #Foes make them **[[Restrained]]**."
+         "text": "Plants grow, grasp and hide at your word. Once per Scene, a Spell that hits also leaves the foe **Restrained**."
         },
         {
          "name": "Spirit of Sky-Fire",
-         "text": "Your Spells can call lightning; when they deal ᴅᴍɢ, add [[Suffering]] (shock)."
+         "text": "Your Spells can call lightning. When one hits, the foe is Suffering (shock) until the next round ends."
         },
         {
          "name": "Ancestor Spirits",
-         "text": "Once per Scene, ask the dead of this place one question."
+         "text": "Once per Scene, ask the dead of this place 1 question."
         },
         {
-         "name": "Custom",
-         "text": "Write your own spirit below."
+         "name": "Spirit of Winter",
+         "text": "Your Spells can call frost and snow. Once per Scene, a Spell that hits also leaves the foe **Slowed**. Cold never hurts you."
+        },
+        {
+         "name": "Spirit of the Hearthfire",
+         "text": "Your Spells can call and quiet flames. Your camp's fire never goes out, and hides you from anything that hunts by night."
+        },
+        {
+         "name": "Spirit of the Moon",
+         "text": "Your Spells can call light, dreams and tides. You see in the dark."
         }
        ]
       },
@@ -8923,254 +8037,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A spirit of the land you're bonded with.",
-       "opts": [
-        {
-         "name": "Spirit of the Wind",
-         "text": "Your Spells can call gusts, carry voices, and slow falls; when they deal ᴅᴍɢ, the #Foe is knocked back."
-        },
-        {
-         "name": "Spirit of the Earth",
-         "text": "Your Spells can shape stone and soil; you have #Block (1 Physical)."
-        },
-        {
-         "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
-        },
-        {
-         "name": "Spirit of Beasts",
-         "text": "Animals understand you, and one can scout for you each Scene."
-        },
-        {
-         "name": "Spirit of Green Things",
-         "text": "Plants grow, grasp, and hide at your word; Spells that hold #Foes make them **[[Restrained]]**."
-        },
-        {
-         "name": "Spirit of Sky-Fire",
-         "text": "Your Spells can call lightning; when they deal ᴅᴍɢ, add [[Suffering]] (shock)."
-        },
-        {
-         "name": "Ancestor Spirits",
-         "text": "Once per Scene, ask the dead of this place one question."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own spirit below."
-        }
-       ]
+       "grp": "Spirit",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Spirit 3 (Tier 2)",
+       "label": "Spirit 3",
        "ctl": "pick",
        "md": "",
        "tip": "A spirit of the land you're bonded with.",
-       "opts": [
-        {
-         "name": "Spirit of the Wind",
-         "text": "Your Spells can call gusts, carry voices, and slow falls; when they deal ᴅᴍɢ, the #Foe is knocked back."
-        },
-        {
-         "name": "Spirit of the Earth",
-         "text": "Your Spells can shape stone and soil; you have #Block (1 Physical)."
-        },
-        {
-         "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
-        },
-        {
-         "name": "Spirit of Beasts",
-         "text": "Animals understand you, and one can scout for you each Scene."
-        },
-        {
-         "name": "Spirit of Green Things",
-         "text": "Plants grow, grasp, and hide at your word; Spells that hold #Foes make them **[[Restrained]]**."
-        },
-        {
-         "name": "Spirit of Sky-Fire",
-         "text": "Your Spells can call lightning; when they deal ᴅᴍɢ, add [[Suffering]] (shock)."
-        },
-        {
-         "name": "Ancestor Spirits",
-         "text": "Once per Scene, ask the dead of this place one question."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own spirit below."
-        }
-       ]
+       "grp": "Spirit",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Spirit 4 (Tier 3)",
+       "label": "Spirit 4",
        "ctl": "pick",
        "md": "",
        "tip": "A spirit of the land you're bonded with.",
-       "opts": [
-        {
-         "name": "Spirit of the Wind",
-         "text": "Your Spells can call gusts, carry voices, and slow falls; when they deal ᴅᴍɢ, the #Foe is knocked back."
-        },
-        {
-         "name": "Spirit of the Earth",
-         "text": "Your Spells can shape stone and soil; you have #Block (1 Physical)."
-        },
-        {
-         "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
-        },
-        {
-         "name": "Spirit of Beasts",
-         "text": "Animals understand you, and one can scout for you each Scene."
-        },
-        {
-         "name": "Spirit of Green Things",
-         "text": "Plants grow, grasp, and hide at your word; Spells that hold #Foes make them **[[Restrained]]**."
-        },
-        {
-         "name": "Spirit of Sky-Fire",
-         "text": "Your Spells can call lightning; when they deal ᴅᴍɢ, add [[Suffering]] (shock)."
-        },
-        {
-         "name": "Ancestor Spirits",
-         "text": "Once per Scene, ask the dead of this place one question."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own spirit below."
-        }
-       ]
+       "grp": "Spirit",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Spirit 5 (Tier 4)",
+       "label": "Spirit 5",
        "ctl": "pick",
        "md": "",
        "tip": "A spirit of the land you're bonded with.",
-       "opts": [
-        {
-         "name": "Spirit of the Wind",
-         "text": "Your Spells can call gusts, carry voices, and slow falls; when they deal ᴅᴍɢ, the #Foe is knocked back."
-        },
-        {
-         "name": "Spirit of the Earth",
-         "text": "Your Spells can shape stone and soil; you have #Block (1 Physical)."
-        },
-        {
-         "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
-        },
-        {
-         "name": "Spirit of Beasts",
-         "text": "Animals understand you, and one can scout for you each Scene."
-        },
-        {
-         "name": "Spirit of Green Things",
-         "text": "Plants grow, grasp, and hide at your word; Spells that hold #Foes make them **[[Restrained]]**."
-        },
-        {
-         "name": "Spirit of Sky-Fire",
-         "text": "Your Spells can call lightning; when they deal ᴅᴍɢ, add [[Suffering]] (shock)."
-        },
-        {
-         "name": "Ancestor Spirits",
-         "text": "Once per Scene, ask the dead of this place one question."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own spirit below."
-        }
-       ]
+       "grp": "Spirit",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Spirit 6 (Tier 5)",
+       "label": "Spirit 6",
        "ctl": "pick",
        "md": "",
        "tip": "A spirit of the land you're bonded with.",
-       "opts": [
-        {
-         "name": "Spirit of the Wind",
-         "text": "Your Spells can call gusts, carry voices, and slow falls; when they deal ᴅᴍɢ, the #Foe is knocked back."
-        },
-        {
-         "name": "Spirit of the Earth",
-         "text": "Your Spells can shape stone and soil; you have #Block (1 Physical)."
-        },
-        {
-         "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
-        },
-        {
-         "name": "Spirit of Beasts",
-         "text": "Animals understand you, and one can scout for you each Scene."
-        },
-        {
-         "name": "Spirit of Green Things",
-         "text": "Plants grow, grasp, and hide at your word; Spells that hold #Foes make them **[[Restrained]]**."
-        },
-        {
-         "name": "Spirit of Sky-Fire",
-         "text": "Your Spells can call lightning; when they deal ᴅᴍɢ, add [[Suffering]] (shock)."
-        },
-        {
-         "name": "Ancestor Spirits",
-         "text": "Once per Scene, ask the dead of this place one question."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own spirit below."
-        }
-       ]
+       "grp": "Spirit",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Spirit 7 (Tier 6)",
+       "label": "Spirit 7",
        "ctl": "pick",
        "md": "",
        "tip": "A spirit of the land you're bonded with.",
-       "opts": [
-        {
-         "name": "Spirit of the Wind",
-         "text": "Your Spells can call gusts, carry voices, and slow falls; when they deal ᴅᴍɢ, the #Foe is knocked back."
-        },
-        {
-         "name": "Spirit of the Earth",
-         "text": "Your Spells can shape stone and soil; you have #Block (1 Physical)."
-        },
-        {
-         "name": "Spirit of Water",
-         "text": "Your Spells can call rain, mists, and healing springs; healing Spells restore +1 HP."
-        },
-        {
-         "name": "Spirit of Beasts",
-         "text": "Animals understand you, and one can scout for you each Scene."
-        },
-        {
-         "name": "Spirit of Green Things",
-         "text": "Plants grow, grasp, and hide at your word; Spells that hold #Foes make them **[[Restrained]]**."
-        },
-        {
-         "name": "Spirit of Sky-Fire",
-         "text": "Your Spells can call lightning; when they deal ᴅᴍɢ, add [[Suffering]] (shock)."
-        },
-        {
-         "name": "Ancestor Spirits",
-         "text": "Once per Scene, ask the dead of this place one question."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own spirit below."
-        }
-       ]
+       "grp": "Spirit",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Spirit",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A spirit of the land you're bonded with.",
+       "label": "Spirit 8",
+       "grp": "Spirit",
+       "feat": "New Friend",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Spirit"
     },
     "extras": [],
     "growth": {
@@ -9181,8 +8121,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#847423",
-    "unfinished": true
+    "color": "#847423"
    },
    {
     "id": "showman",
@@ -9798,13 +8737,13 @@ window.BH_RULES = {
     "title": "The Witch",
     "blurb": "You curse, you rot, you burn. Suffering is your craft, and you know exactly how to make them hurt.",
     "namesHint": "e.g. Agnes, Baba Morva, Corwen, Esmerelda, Griselda, Hazel, Old Nan, Vex",
-    "hopeFeature": "**Coven's Curse:** Once per Scene, spend 2 Advantage: every #Foe within #Room takes [[Suffering]] of a kind you choose.",
+    "hopeFeature": "**Coven's Curse:** at Level 3. **Maneuver.** Once per Session, each foe within #Room is Suffering in a way you choose.",
     "casting": "",
     "castMode": "key",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Witch",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Hexcraft",
      "tierMax": 6,
@@ -9812,16 +8751,21 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You can **Unleash a Spell** to curse, wither, sicken or inflame a foe, and **Cast a Spell** for any other witchcraft. When your Spell deals ᴅᴍɢ to a #Foe, it also takes [[Suffering]] of a kind you choose (a curse, burning, poison, withering). A #Foe with Suffering loses 1 HP at the end of each round until the Scene ends or the cause is dealt with.\n\n**Malice:** you have **Malice** equal to your **Tier + 1**, refilling when you Make Camp, which you spend on your **Curses**. You can always see every Suffering on every #Being.\n\nYour unique Success with Threat option:\n✦ ***It splashes back;*** you take the same Suffering until the Scene ends.\n\nYou know **2 Curses**, and learn 1 more each time your Tier rises."
+       "md": "You can *Unleash a Spell* to curse, wither, sicken or burn a foe, and *Cast a Spell* for any other witchcraft. You're a **Fullcaster**.\n\n**Hex.** When your Spell deals ᴅᴍɢ to a foe, it's also Suffering in a way you choose (cursed, burning, poisoned, withering). It loses 1 HP when each round ends, until the Scene ends or someone deals with the cause. You always see who is Suffering, and why.\n\n**Malice.** You have **2**, and 1 more at Levels 3, 5, 7, 9 and 10. Fill it when you *Make Camp*, and regain 1 when you *Take a Breather*. Spend it on your **Curses**, each a **Maneuver**.\n\n**Your magic's own cost.** *It splashes back:* you take the same Suffering until the Scene ends.\n\nYou know **2 Curses**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
        "label": "Malice",
        "ctl": "pips",
        "md": "",
-       "tip": "Fill a box each time you spend 1 Malice. They clear when you Make Camp.",
-       "pips": "R+1",
-       "refill": "camp"
+       "tip": "Fill a box each time you spend 1 Malice. They clear when you Make Camp, and 1 when you Take a Breather.",
+       "pips": "L+1",
+       "refill": "camp",
+       "breather": 1,
+       "plus": {
+        "Grudge": 2,
+        "Green Witch": -1
+       }
       },
       {
        "t": "row",
@@ -9829,38 +8773,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A Curse you know how to work.",
+       "grp": "Curse",
+       "lv": 1,
        "opts": [
         {
          "name": "Fester",
-         "text": "Spend 1 Malice: one Suffering on a #Foe within #Room makes it lose 2 HP instead of 1 each round until the Scene ends."
+         "text": "Spend 1 Malice. Until the Scene ends, Suffering costs a foe within #Room 2 HP each round, not 1."
         },
         {
          "name": "Transfer",
-         "text": "Spend 1 Malice: move one Suffering from you or a #Companion to a #Foe within #Room."
+         "text": "Spend 1 Malice. Move Suffering from you or a #Companion to a foe within #Room."
         },
         {
          "name": "Baleful Gaze",
-         "text": "Spend 1 Malice: a #Foe you can see gains [[Suffering]] (a curse) and marks 1 Escalation."
+         "text": "Spend 1 Malice. A foe you can see marks 1 Escalation and is Suffering (cursed)."
         },
         {
          "name": "Rot",
-         "text": "Spend 1 Malice: a #Foe within #Step takes [[Suffering]] (withering)."
+         "text": "Spend 1 Malice. The armor of a foe within #Step rots. It can't #Block until the Scene ends."
         },
         {
          "name": "Burn Out",
-         "text": "Spend 1 Malice: a #Foe's Suffering goes off right now: it loses 2 HP."
+         "text": "Spend 1 Malice. A foe's Suffering goes off at once. It loses 3 HP, and the Suffering ends."
         },
         {
          "name": "Witch's Bargain",
-         "text": "Spend 1 Malice: a #Being agrees to one deal with you, and if they break it, they gain [[Suffering]] (a curse)."
+         "text": "Spend 1 Malice. A #Being agrees to 1 deal with you. If it breaks the deal, it's Suffering (cursed) until it makes it right."
         },
         {
          "name": "Witch's Familiar",
-         "text": "You have a familiar (a cat, crow, toad...). It can carry your Curses: you can cast from where it is."
+         "text": "You have a familiar, like a cat, a crow or a toad. It scouts for you, and you can cast from where it is. It needs no Malice."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Curse below."
+         "name": "Evil Eye",
+         "text": "Spend 1 Malice. The next roll against a foe within #Room upgrades 1 die."
+        },
+        {
+         "name": "Clumsy Hands",
+         "text": "Spend 1 Malice. A foe within #Room is **Harried**, and drops what it's holding if it isn't its weapon."
+        },
+        {
+         "name": "Toad",
+         "text": "Spend 2 Malice. A Mob or a rude #Nonplayer within #Step is a toad until the Scene ends."
         }
        ]
       },
@@ -9870,254 +8824,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A Curse you know how to work.",
-       "opts": [
-        {
-         "name": "Fester",
-         "text": "Spend 1 Malice: one Suffering on a #Foe within #Room makes it lose 2 HP instead of 1 each round until the Scene ends."
-        },
-        {
-         "name": "Transfer",
-         "text": "Spend 1 Malice: move one Suffering from you or a #Companion to a #Foe within #Room."
-        },
-        {
-         "name": "Baleful Gaze",
-         "text": "Spend 1 Malice: a #Foe you can see gains [[Suffering]] (a curse) and marks 1 Escalation."
-        },
-        {
-         "name": "Rot",
-         "text": "Spend 1 Malice: a #Foe within #Step takes [[Suffering]] (withering)."
-        },
-        {
-         "name": "Burn Out",
-         "text": "Spend 1 Malice: a #Foe's Suffering goes off right now: it loses 2 HP."
-        },
-        {
-         "name": "Witch's Bargain",
-         "text": "Spend 1 Malice: a #Being agrees to one deal with you, and if they break it, they gain [[Suffering]] (a curse)."
-        },
-        {
-         "name": "Witch's Familiar",
-         "text": "You have a familiar (a cat, crow, toad...). It can carry your Curses: you can cast from where it is."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Curse below."
-        }
-       ]
+       "grp": "Curse",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Curse 3 (Tier 2)",
+       "label": "Curse 3",
        "ctl": "pick",
        "md": "",
        "tip": "A Curse you know how to work.",
-       "opts": [
-        {
-         "name": "Fester",
-         "text": "Spend 1 Malice: one Suffering on a #Foe within #Room makes it lose 2 HP instead of 1 each round until the Scene ends."
-        },
-        {
-         "name": "Transfer",
-         "text": "Spend 1 Malice: move one Suffering from you or a #Companion to a #Foe within #Room."
-        },
-        {
-         "name": "Baleful Gaze",
-         "text": "Spend 1 Malice: a #Foe you can see gains [[Suffering]] (a curse) and marks 1 Escalation."
-        },
-        {
-         "name": "Rot",
-         "text": "Spend 1 Malice: a #Foe within #Step takes [[Suffering]] (withering)."
-        },
-        {
-         "name": "Burn Out",
-         "text": "Spend 1 Malice: a #Foe's Suffering goes off right now: it loses 2 HP."
-        },
-        {
-         "name": "Witch's Bargain",
-         "text": "Spend 1 Malice: a #Being agrees to one deal with you, and if they break it, they gain [[Suffering]] (a curse)."
-        },
-        {
-         "name": "Witch's Familiar",
-         "text": "You have a familiar (a cat, crow, toad...). It can carry your Curses: you can cast from where it is."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Curse below."
-        }
-       ]
+       "grp": "Curse",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Curse 4 (Tier 3)",
+       "label": "Curse 4",
        "ctl": "pick",
        "md": "",
        "tip": "A Curse you know how to work.",
-       "opts": [
-        {
-         "name": "Fester",
-         "text": "Spend 1 Malice: one Suffering on a #Foe within #Room makes it lose 2 HP instead of 1 each round until the Scene ends."
-        },
-        {
-         "name": "Transfer",
-         "text": "Spend 1 Malice: move one Suffering from you or a #Companion to a #Foe within #Room."
-        },
-        {
-         "name": "Baleful Gaze",
-         "text": "Spend 1 Malice: a #Foe you can see gains [[Suffering]] (a curse) and marks 1 Escalation."
-        },
-        {
-         "name": "Rot",
-         "text": "Spend 1 Malice: a #Foe within #Step takes [[Suffering]] (withering)."
-        },
-        {
-         "name": "Burn Out",
-         "text": "Spend 1 Malice: a #Foe's Suffering goes off right now: it loses 2 HP."
-        },
-        {
-         "name": "Witch's Bargain",
-         "text": "Spend 1 Malice: a #Being agrees to one deal with you, and if they break it, they gain [[Suffering]] (a curse)."
-        },
-        {
-         "name": "Witch's Familiar",
-         "text": "You have a familiar (a cat, crow, toad...). It can carry your Curses: you can cast from where it is."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Curse below."
-        }
-       ]
+       "grp": "Curse",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Curse 5 (Tier 4)",
+       "label": "Curse 5",
        "ctl": "pick",
        "md": "",
        "tip": "A Curse you know how to work.",
-       "opts": [
-        {
-         "name": "Fester",
-         "text": "Spend 1 Malice: one Suffering on a #Foe within #Room makes it lose 2 HP instead of 1 each round until the Scene ends."
-        },
-        {
-         "name": "Transfer",
-         "text": "Spend 1 Malice: move one Suffering from you or a #Companion to a #Foe within #Room."
-        },
-        {
-         "name": "Baleful Gaze",
-         "text": "Spend 1 Malice: a #Foe you can see gains [[Suffering]] (a curse) and marks 1 Escalation."
-        },
-        {
-         "name": "Rot",
-         "text": "Spend 1 Malice: a #Foe within #Step takes [[Suffering]] (withering)."
-        },
-        {
-         "name": "Burn Out",
-         "text": "Spend 1 Malice: a #Foe's Suffering goes off right now: it loses 2 HP."
-        },
-        {
-         "name": "Witch's Bargain",
-         "text": "Spend 1 Malice: a #Being agrees to one deal with you, and if they break it, they gain [[Suffering]] (a curse)."
-        },
-        {
-         "name": "Witch's Familiar",
-         "text": "You have a familiar (a cat, crow, toad...). It can carry your Curses: you can cast from where it is."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Curse below."
-        }
-       ]
+       "grp": "Curse",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Curse 6 (Tier 5)",
+       "label": "Curse 6",
        "ctl": "pick",
        "md": "",
        "tip": "A Curse you know how to work.",
-       "opts": [
-        {
-         "name": "Fester",
-         "text": "Spend 1 Malice: one Suffering on a #Foe within #Room makes it lose 2 HP instead of 1 each round until the Scene ends."
-        },
-        {
-         "name": "Transfer",
-         "text": "Spend 1 Malice: move one Suffering from you or a #Companion to a #Foe within #Room."
-        },
-        {
-         "name": "Baleful Gaze",
-         "text": "Spend 1 Malice: a #Foe you can see gains [[Suffering]] (a curse) and marks 1 Escalation."
-        },
-        {
-         "name": "Rot",
-         "text": "Spend 1 Malice: a #Foe within #Step takes [[Suffering]] (withering)."
-        },
-        {
-         "name": "Burn Out",
-         "text": "Spend 1 Malice: a #Foe's Suffering goes off right now: it loses 2 HP."
-        },
-        {
-         "name": "Witch's Bargain",
-         "text": "Spend 1 Malice: a #Being agrees to one deal with you, and if they break it, they gain [[Suffering]] (a curse)."
-        },
-        {
-         "name": "Witch's Familiar",
-         "text": "You have a familiar (a cat, crow, toad...). It can carry your Curses: you can cast from where it is."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Curse below."
-        }
-       ]
+       "grp": "Curse",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Curse 7 (Tier 6)",
+       "label": "Curse 7",
        "ctl": "pick",
        "md": "",
        "tip": "A Curse you know how to work.",
-       "opts": [
-        {
-         "name": "Fester",
-         "text": "Spend 1 Malice: one Suffering on a #Foe within #Room makes it lose 2 HP instead of 1 each round until the Scene ends."
-        },
-        {
-         "name": "Transfer",
-         "text": "Spend 1 Malice: move one Suffering from you or a #Companion to a #Foe within #Room."
-        },
-        {
-         "name": "Baleful Gaze",
-         "text": "Spend 1 Malice: a #Foe you can see gains [[Suffering]] (a curse) and marks 1 Escalation."
-        },
-        {
-         "name": "Rot",
-         "text": "Spend 1 Malice: a #Foe within #Step takes [[Suffering]] (withering)."
-        },
-        {
-         "name": "Burn Out",
-         "text": "Spend 1 Malice: a #Foe's Suffering goes off right now: it loses 2 HP."
-        },
-        {
-         "name": "Witch's Bargain",
-         "text": "Spend 1 Malice: a #Being agrees to one deal with you, and if they break it, they gain [[Suffering]] (a curse)."
-        },
-        {
-         "name": "Witch's Familiar",
-         "text": "You have a familiar (a cat, crow, toad...). It can carry your Curses: you can cast from where it is."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Curse below."
-        }
-       ]
+       "grp": "Curse",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Curse",
        "ctl": "write",
        "md": "",
-       "tip": "Write your own Curse below."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A Curse you know how to work.",
+       "label": "Curse 8",
+       "grp": "Curse",
+       "feat": "Another Page",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Curse"
     },
     "extras": [],
     "growth": {
@@ -10128,8 +8908,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#318b47",
-    "unfinished": true
+    "color": "#318b47"
    }
   ],
   "paths": [
@@ -23250,6 +22029,1296 @@ window.BH_RULES = {
       {
        "name": "Shepherd",
        "text": "Your Beast doesn't attack. *Command* it to guard a #Companion: once per round, it takes a hit for them."
+      }
+     ]
+    },
+    "binder": {
+     "key": "Willpower",
+     "suggested": {
+      "Willpower": 3,
+      "Intellect": 2,
+      "Cunning": 2,
+      "Presence": 2,
+      "Brawn": 1,
+      "Agility": 1
+     },
+     "training": [
+      "Channeling",
+      "Rituals",
+      "Arcana",
+      "Persuasion",
+      "Sensing Magic",
+      "Religion",
+      "Lying"
+     ],
+     "levels": [
+      "Bound Spirits (2 Bound Spirits)",
+      "A Feat",
+      "Called Due · 1 more Bound Spirit",
+      "A Feat",
+      "1 more Bound Spirit",
+      "A Feat",
+      "A Class Feature · 1 more Bound Spirit",
+      "A Feat",
+      "1 more Bound Spirit",
+      "1 more Bound Spirit · Lord of the Bargain or All of You at Once"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Room for One More",
+       "text": "Bind 1 more spirit."
+      },
+      {
+       "name": "Read the Fine Print",
+       "text": "When someone offers you a deal, the Oracle tells you what they're leaving out."
+      },
+      {
+       "name": "Spirit Sight",
+       "text": "You see spirits, ghosts and bindings, even hidden or invisible ones."
+      },
+      {
+       "name": "They Look Out for Me",
+       "text": "You can't be surprised. A spirit whispers a warning just before."
+      },
+      {
+       "name": "Good Host",
+       "text": "Once per Session, serve a spirit's Want with a small stand-in: a story, a drawing, a pinch of salt."
+      },
+      {
+       "name": "Ask Around",
+       "text": "When you meet a spirit, it will answer 1 question before anything else."
+      },
+      {
+       "name": "Shared Burden",
+       "text": "Once per Scene, when you'd take a Condition, a spirit takes it. You lose its Gift until the Scene ends."
+      },
+      {
+       "name": "Sworn Word",
+       "text": "When someone swears something to you and breaks it, you know at once, and they take or mark what fits: a Condition, or 1 Escalation."
+      }
+     ],
+     "features": [
+      {
+       "name": "Two Voices",
+       "text": "Once per Scene, mix the powers of 2 spirits in 1 Spell and add 1 {boost} die."
+      },
+      {
+       "name": "Lend a Spirit",
+       "text": "When you *Make Camp*, lend 1 spirit's Gift to a #Companion until you next *Make Camp*. Its Want goes with it."
+      },
+      {
+       "name": "Bind the Fallen",
+       "text": "When something with a spirit dies near you, offer it a deal. If it accepts, swap it for 1 you hold. Agree on its Gift and Want with the Oracle."
+      },
+      {
+       "name": "Old Friends",
+       "text": "Choose 1 spirit. It has forgiven your debts: passing up its Want never costs you anything."
+      },
+      {
+       "name": "Cast Out",
+       "text": "**Maneuver.** Once per Scene, order a spirit or #Fiend out of a person or place. It's **Vulnerable** and marks 1 Escalation."
+      },
+      {
+       "name": "Borrowed Hands",
+       "text": "Your spirits can carry, fetch and open things for you within #Step, unseen."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Lord of the Bargain",
+       "text": "Once per Session, make a deal with something mighty: a god, a storm, a mountain. It does 1 great thing for you now, and you owe it 1 back."
+      },
+      {
+       "name": "All of You at Once",
+       "text": "Once per Session, every spirit you hold steps out until the Scene ends. Together, once per round, they deal 4 ᴅᴍɢ to a foe within #Room."
+      }
+     ],
+     "signature": {
+      "name": "Called Due",
+      "level": 3,
+      "text": "**Maneuver.** Once per Session, a spirit steps out of you and acts on its own until the Scene ends. It has 8 HP. Once per round, it deals 2 ᴅᴍɢ to a foe within #Room or does 1 thing its Gift allows."
+     },
+     "keepStartingMove": true,
+     "page": "*You make deals with spirits and carry them inside you. Their power is yours, as long as you keep your end of the bargain.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Binders pick Willpower.\n- **HP:** 8\n- **Suggested Stats:** Willpower 3, Intellect 2, Cunning 2, Presence 2, Brawn 1, Agility 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Channeling, Rituals, Arcana, Persuasion, Sensing Magic, Religion, Lying\n- **Suggested Traits:** Sly, Proud, Honest, Cautious, Ambitious, Grim\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Bound Spirits\n\nYou carry **Bound Spirits**. Each has a **Gift** it lends you and a **Want** it expects you to serve.\n\n**Their magic.** You can *Cast a Spell* to do anything one of your spirits could, or *Unleash a Spell* on a foe. You're a **Fullcaster**.\n\n**Keep your bargain.** When you serve a spirit's Want, your next 3 Spells with it each add 1 {boost} die. When you pass up a clear chance to serve it, choose: take Ashamed or Exhausted, or lose its Gift until you make it up to the spirit.\n\n**Your magic's own cost.** *The spirit takes its due:* it acts on its Want right now, and the Oracle says how.\n\nYou hold **2 spirits**, and bind 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Bound Spirit | What it does |\n| --- | --- |\n| **Spirit of the Storm** | **Gift:** your Spells can call lightning and wind. When one hits, the foe is Suffering (shock) until the next round ends. **Want:** to be let loose somewhere wild. |\n| **Spirit of the Grave** | **Gift:** you see and speak with the dead. **Want:** a proper burial for someone forgotten. |\n| **Spirit of the Hearth** | **Gift:** when you *Take a Breather*, 1 #Companion clears 1 Condition on top of their choice. **Want:** a share of every feast. |\n| **Spirit of the Hunt** | **Gift:** you always know the way to a foe you've wounded. **Want:** the first kill of every fight. |\n| **Spirit of Secrets** | **Gift:** once per Scene, learn if something you just heard is a lie. **Want:** a secret, freely told to you. |\n| **Spirit of Iron** | **Gift:** your Spells can make metal ring, bend or shatter. Once per Scene, take 2 less ᴅᴍɢ from a hit. **Want:** to be fed old weapons. |\n| **Spirit of the Deep** | **Gift:** you breathe water, and your Spells command currents. **Want:** to see the sea again. |\n| **Spirit of the Road** | **Gift:** you never get lost, and add 1 {boost} die to *Undertake a Perilous Journey*. **Want:** never to sleep twice in the same place. |\n| **Spirit of the Mask** | **Gift:** your Spells can change your face and voice. **Want:** to be applauded. |\n| **Spirit of the Ember** | **Gift:** your Spells can call and quiet fire, and flames never burn you. **Want:** something precious to burn. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Pact-Maker** | You start with 2 spirits. |\n| **Haunted One** | You never chose your spirits. They take you over at times: once per Scene, let one act through you. Add 2 {boost} dice, and the Oracle says what else it does. |\n| **Spirit Friend** | Your spirits are small and kind. Passing up a Want never costs a Condition, but your spirits won't cast a Spell that hurts someone who can't fight back. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Bound Spirits (2 Bound Spirits) |\n| 2 | A Feat |\n| 3 | Called Due · 1 more Bound Spirit |\n| 4 | A Feat |\n| 5 | 1 more Bound Spirit |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Bound Spirit |\n| 8 | A Feat |\n| 9 | 1 more Bound Spirit |\n| 10 | 1 more Bound Spirit · Lord of the Bargain or All of You at Once |\n\n### Level 3: Called Due\n\n**Maneuver.** Once per Session, a spirit steps out of you and acts on its own until the Scene ends. It has 8 HP. Once per round, it deals 2 ᴅᴍɢ to a foe within #Room or does 1 thing its Gift allows.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Room for One More** | Bind 1 more spirit. |\n| **Read the Fine Print** | When someone offers you a deal, the Oracle tells you what they're leaving out. |\n| **Spirit Sight** | You see spirits, ghosts and bindings, even hidden or invisible ones. |\n| **They Look Out for Me** | You can't be surprised. A spirit whispers a warning just before. |\n| **Good Host** | Once per Session, serve a spirit's Want with a small stand-in: a story, a drawing, a pinch of salt. |\n| **Ask Around** | When you meet a spirit, it will answer 1 question before anything else. |\n| **Shared Burden** | Once per Scene, when you'd take a Condition, a spirit takes it. You lose its Gift until the Scene ends. |\n| **Sworn Word** | When someone swears something to you and breaks it, you know at once, and they take or mark what fits: a Condition, or 1 Escalation. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Two Voices** | Once per Scene, mix the powers of 2 spirits in 1 Spell and add 1 {boost} die. |\n| **Lend a Spirit** | When you *Make Camp*, lend 1 spirit's Gift to a #Companion until you next *Make Camp*. Its Want goes with it. |\n| **Bind the Fallen** | When something with a spirit dies near you, offer it a deal. If it accepts, swap it for 1 you hold. Agree on its Gift and Want with the Oracle. |\n| **Old Friends** | Choose 1 spirit. It has forgiven your debts: passing up its Want never costs you anything. |\n| **Cast Out** | **Maneuver.** Once per Scene, order a spirit or #Fiend out of a person or place. It's **Vulnerable** and marks 1 Escalation. |\n| **Borrowed Hands** | Your spirits can carry, fetch and open things for you within #Step, unseen. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Lord of the Bargain** | Once per Session, make a deal with something mighty: a god, a storm, a mountain. It does 1 great thing for you now, and you owe it 1 back. |\n| **All of You at Once** | Once per Session, every spirit you hold steps out until the Scene ends. Together, once per round, they deal 4 ᴅᴍɢ to a foe within #Room. |\n",
+     "versions": [
+      {
+       "name": "Pact-Maker",
+       "text": "You start with 2 spirits."
+      },
+      {
+       "name": "Haunted One",
+       "text": "You never chose your spirits. They take you over at times: once per Scene, let one act through you. Add 2 {boost} dice, and the Oracle says what else it does."
+      },
+      {
+       "name": "Spirit Friend",
+       "text": "Your spirits are small and kind. Passing up a Want never costs a Condition, but your spirits won't cast a Spell that hurts someone who can't fight back."
+      }
+     ]
+    },
+    "disciple": {
+     "key": "Willpower",
+     "suggested": {
+      "Willpower": 3,
+      "Brawn": 2,
+      "Intellect": 2,
+      "Presence": 2,
+      "Agility": 1,
+      "Cunning": 1
+     },
+     "training": [
+      "Religion",
+      "Rituals",
+      "Channeling",
+      "Medicine",
+      "Persuasion",
+      "History",
+      "Intimidation"
+     ],
+     "levels": [
+      "Invoke the Divine (2 Spheres, 1 Divine Aspect)",
+      "A Feat",
+      "Answered Prayer · 1 more Divine Aspect",
+      "A Feat",
+      "1 more Sphere",
+      "A Feat",
+      "A Class Feature · 1 more Divine Aspect",
+      "A Feat",
+      "1 more Sphere",
+      "1 more Divine Aspect · Avatar or Saint"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Answered",
+       "text": "Learn 1 more Divine Aspect."
+      },
+      {
+       "name": "Deep Faith",
+       "text": "You can hold 2 more Depth."
+      },
+      {
+       "name": "Holy Symbol",
+       "text": "Your symbol is an arcane focus that can't be lost or stolen for long. It glows near your deity's enemy."
+      },
+      {
+       "name": "House of the Faithful",
+       "text": "Any temple of your deity, or of a friendly one, feeds you, hides you and tends your wounds."
+      },
+      {
+       "name": "Confession",
+       "text": "When someone tells you what they regret, they clear 1 Condition. Once per Scene."
+      },
+      {
+       "name": "Zeal",
+       "text": "You can't be made Afraid by your deity's enemy or anything that serves it."
+      },
+      {
+       "name": "Omen",
+       "text": "When you *Make Camp*, the Oracle gives you 1 sign about the day ahead."
+      },
+      {
+       "name": "Little Prayer",
+       "text": "Once per Scene, do something tiny your deity could do with no roll: light a candle, bless a meal, calm a dog."
+      }
+     ],
+     "features": [
+      {
+       "name": "Preacher",
+       "text": "Once per Session, speak to a crowd. They do 1 thing your deity would want, or gain you 2 Depth."
+      },
+      {
+       "name": "Smite",
+       "text": "Once per Scene, spend 1 Depth when you hit. Deal +2 ᴅᴍɢ, or +3 to your deity's enemy."
+      },
+      {
+       "name": "Shared Blessing",
+       "text": "When you spend Depth on yourself, a #Companion within #Touch gets the same effect. Once per Scene."
+      },
+      {
+       "name": "Martyr's Reward",
+       "text": "When you take a Wound for your deity or a #Companion, gain 1 Depth."
+      },
+      {
+       "name": "Turn Away",
+       "text": "**Maneuver.** Once per Scene, raise your symbol. #Undead and #Fiends within #Room can't come closer to you until the round after next ends."
+      },
+      {
+       "name": "Relic Bearer",
+       "text": "Your deity trusts you with a relic. Once per Session, use it to work 1 Divine Aspect you don't know, for free."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Avatar",
+       "text": "Once per Session, until the Scene ends, your deity wears your body. Your Divine Aspects cost no Depth, except Miracle."
+      },
+      {
+       "name": "Saint",
+       "text": "When you die, your deity sends you back once, changed. Until then, you can use Miracle once without spending Depth."
+      }
+     ],
+     "signature": {
+      "name": "Answered Prayer",
+      "level": 3,
+      "text": "Once per Session, pray out loud. Fill your Depth, or clear all your Conditions."
+     },
+     "keepStartingMove": true,
+     "page": "*You serve a power far greater than yourself, and it answers your prayers, for as long as you keep faith.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Disciples pick Willpower.\n- **HP:** 8\n- **Suggested Stats:** Willpower 3, Brawn 2, Intellect 2, Presence 2, Agility 1, Cunning 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Religion, Rituals, Channeling, Medicine, Persuasion, History, Intimidation\n- **Suggested Traits:** Devout, Loyal, Gentle, Stern, Brave, Honest\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Invoke the Divine\n\nYou serve a **deity**. Name it, the **worshippers** it favors and the **enemy** it hates.\n\n**Pray.** You can *Cast a Spell* to call on your deity for anything that fits its **Spheres**, or *Unleash a Spell* on a foe. You're a **Fullcaster**.\n\n**Depth.** You have Depth with your deity, up to **3**, and 1 more at Levels 3, 5, 7, 9 and 10. You start with 1. Gain 1 when you act for your deity at a cost, bring it a new worshipper, or pray as you *Make Camp*. Lose 1 when you defy it. Spend it on **Divine Aspects**.\n\n**Your magic's own cost.** *Your deity asks something of you:* the Oracle names a task. Refuse it and lose 1 Depth.\n\nYour deity has **2 Spheres**, and 1 more at Levels 5 and 9. You know **1 Divine Aspect**, and learn 1 more at Levels 3, 7 and 10.\n\n| Sphere | What it does |\n| --- | --- |\n| **Life** | Heal, grow and restore. The first #Being you heal with a Spell each Scene regains 1 more HP. |\n| **Light** | Reveal, purify and burn. Your Spells deal +1 ᴅᴍɢ to #Undead and #Fiends. |\n| **War** | Strength, courage and victory. Your attacks can roll your Key Stat. |\n| **Death** | Endings and the dead. You see spirits and speak with the dead. |\n| **Knowledge** | Secrets and truth. Once per Scene, ask the Oracle 1 question your deity would know. |\n| **Nature** | Beasts, plants and weather. Beasts never attack you first. |\n| **Trickery** | Lies, luck and shadow. Add 1 {boost} die when you lie or *Sneak Past*. |\n| **Storm** | Thunder, sea and wrath. When your Spell hits, the foe is Suffering (shock) until the next round ends. |\n| **Forge** | Fire, metal and craft. Metal and fire obey you, and flames in your hands never burn you. |\n| **Love** | Hearts, beauty and peace. You know who loves whom. Once per Scene, clear 1 Strain from a #Companion you encourage. |\n\n| Divine Aspect | What it does |\n| --- | --- |\n| **Divine Favor** | Spend 1 Depth before you or a #Companion within #Step rolls. Upgrade 1 die. |\n| **Holy Ground** | **Maneuver.** Spend 1 Depth. Until the Scene ends, a foe must mark 1 Escalation before each attack on you. |\n| **Holy Word** | **Maneuver.** Spend 1 Depth. Each foe within #Room that opposes your deity is **Harried**. |\n| **Miracle** | Once per Session, spend 3 Depth. Your deity does 1 impossible thing that fits its Spheres. |\n| **Channel the Divine** | Spend 1 Depth as you cast a Spell. Your Casting Limit is 1 higher for it. |\n| **Laying on Hands** | **Maneuver.** Once per Scene, spend 1 Depth. A #Being in #Touch regains 3 HP. |\n| **Sanctuary** | **Reaction.** Spend 1 Depth when a #Companion within #Step is hit. They take 2 less ᴅᴍɢ. |\n| **Voice from Above** | Spend 1 Depth to ask your deity 1 question. The answer is true, but never simple. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Priest** | You start with 2 Spheres and 1 Divine Aspect. |\n| **Crusader** | You start with 1 Sphere fewer. Once per round, your weapon hit on your deity's enemy deals +1 ᴅᴍɢ. |\n| **Heretic** | Your deity is dead, silent or forbidden. You gain no Depth from prayer at Camp, but 2 when you act for it at a cost. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Invoke the Divine (2 Spheres, 1 Divine Aspect) |\n| 2 | A Feat |\n| 3 | Answered Prayer · 1 more Divine Aspect |\n| 4 | A Feat |\n| 5 | 1 more Sphere |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Divine Aspect |\n| 8 | A Feat |\n| 9 | 1 more Sphere |\n| 10 | 1 more Divine Aspect · Avatar or Saint |\n\n### Level 3: Answered Prayer\n\nOnce per Session, pray out loud. Fill your Depth, or clear all your Conditions.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Answered** | Learn 1 more Divine Aspect. |\n| **Deep Faith** | You can hold 2 more Depth. |\n| **Holy Symbol** | Your symbol is an arcane focus that can't be lost or stolen for long. It glows near your deity's enemy. |\n| **House of the Faithful** | Any temple of your deity, or of a friendly one, feeds you, hides you and tends your wounds. |\n| **Confession** | When someone tells you what they regret, they clear 1 Condition. Once per Scene. |\n| **Zeal** | You can't be made Afraid by your deity's enemy or anything that serves it. |\n| **Omen** | When you *Make Camp*, the Oracle gives you 1 sign about the day ahead. |\n| **Little Prayer** | Once per Scene, do something tiny your deity could do with no roll: light a candle, bless a meal, calm a dog. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Preacher** | Once per Session, speak to a crowd. They do 1 thing your deity would want, or gain you 2 Depth. |\n| **Smite** | Once per Scene, spend 1 Depth when you hit. Deal +2 ᴅᴍɢ, or +3 to your deity's enemy. |\n| **Shared Blessing** | When you spend Depth on yourself, a #Companion within #Touch gets the same effect. Once per Scene. |\n| **Martyr's Reward** | When you take a Wound for your deity or a #Companion, gain 1 Depth. |\n| **Turn Away** | **Maneuver.** Once per Scene, raise your symbol. #Undead and #Fiends within #Room can't come closer to you until the round after next ends. |\n| **Relic Bearer** | Your deity trusts you with a relic. Once per Session, use it to work 1 Divine Aspect you don't know, for free. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Avatar** | Once per Session, until the Scene ends, your deity wears your body. Your Divine Aspects cost no Depth, except Miracle. |\n| **Saint** | When you die, your deity sends you back once, changed. Until then, you can use Miracle once without spending Depth. |\n",
+     "versions": [
+      {
+       "name": "Priest",
+       "text": "You start with 2 Spheres and 1 Divine Aspect."
+      },
+      {
+       "name": "Crusader",
+       "text": "You start with 1 Sphere fewer. Once per round, your weapon hit on your deity's enemy deals +1 ᴅᴍɢ."
+      },
+      {
+       "name": "Heretic",
+       "text": "Your deity is dead, silent or forbidden. You gain no Depth from prayer at Camp, but 2 when you act for it at a cost."
+      }
+     ]
+    },
+    "effigist": {
+     "key": "Willpower",
+     "suggested": {
+      "Willpower": 3,
+      "Agility": 2,
+      "Intellect": 2,
+      "Cunning": 2,
+      "Brawn": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Rituals",
+      "Spellcraft",
+      "Carpentry",
+      "Tailoring",
+      "Religion",
+      "Medicine",
+      "Sensing Magic"
+     ],
+     "levels": [
+      "Bind Effigy (a Sect)",
+      "A Feat",
+      "Cruel Goodbye · 1 more Supernal Favor",
+      "A Feat",
+      "1 more Supernal Favor",
+      "A Feat",
+      "A Class Feature · 1 more Supernal Favor",
+      "A Feat",
+      "1 more Supernal Favor",
+      "1 more Supernal Favor · One Soul, One Doll or Keeper of the Dead"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Early Favor",
+       "text": "Choose 1 more Supernal Favor."
+      },
+      {
+       "name": "Restless Dead",
+       "text": "You have 2 more Spirit Points."
+      },
+      {
+       "name": "Full Shelf",
+       "text": "You can carry 2 more effigies."
+      },
+      {
+       "name": "Likeness",
+       "text": "When you've carved an effigy of someone during a Downtime, binding them costs no Condition."
+      },
+      {
+       "name": "Handmade",
+       "text": "Your dolls can walk, carry small things and spy for you within #Room. They can't talk or fight."
+      },
+      {
+       "name": "Know Their Pulse",
+       "text": "You always know if someone bound to you is alive, where they are, and how they feel."
+      },
+      {
+       "name": "Warding Doll",
+       "text": "When you *Make Camp*, make a doll for a #Companion. It takes the first Condition they'd take before you next *Make Camp*."
+      },
+      {
+       "name": "Spare Parts",
+       "text": "You can always find a hair, a nail or a drop of blood from someone who was here today."
+      }
+     ],
+     "features": [
+      {
+       "name": "Chain of Dolls",
+       "text": "When you spend a Spirit Point on a bound #Being, spend another to do the same to a second one, with the same **Maneuver**."
+      },
+      {
+       "name": "Deep Binding",
+       "text": "Your effigies can't be broken or stolen by anyone but you."
+      },
+      {
+       "name": "Double",
+       "text": "You keep an effigy of yourself. Once per Session, it takes a hit for you, and crumbles."
+      },
+      {
+       "name": "Grief Counselor",
+       "text": "When you *Liberate Spirits* near someone who loved the dead, they clear 1 Condition."
+      },
+      {
+       "name": "Pins and Needles",
+       "text": "A bound foe is **Harried** in each fight's first round."
+      },
+      {
+       "name": "Haunting",
+       "text": "Once per Session, send bad dreams to someone bound. They wake Afraid, or marked with 1 Escalation, and the Oracle tells you what they dreamed."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "One Soul, One Doll",
+       "text": "Once per Session, a #Being you can name is bound at once, wherever it is, with no roll."
+      },
+      {
+       "name": "Keeper of the Dead",
+       "text": "Once per Session, a dead person whose effigy you carry stands beside you until the Scene ends, as they were in life. They remember you."
+      }
+     ],
+     "signature": {
+      "name": "Cruel Goodbye",
+      "level": 3,
+      "text": "**Maneuver.** Once per Scene, break an effigy you carry. The #Being bound to it takes 4 ᴅᴍɢ that armor can't lower, or regains 4 HP."
+     },
+     "keepStartingMove": true,
+     "page": "*You bind souls to dolls, skulls, and carved totems, and whatever you do to the effigy, you can do to the soul inside it.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Effigists pick Willpower.\n- **HP:** 8\n- **Suggested Stats:** Willpower 3, Agility 2, Intellect 2, Cunning 2, Brawn 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Rituals, Spellcraft, Carpentry, Tailoring, Religion, Medicine, Sensing Magic\n- **Suggested Traits:** Patient, Grim, Curious, Calm, Suspicious, Gentle\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Bind Effigy\n\nYour arcane focus is an **effigy**: a doll, a totem, a skull or any likeness of someone. You can *Cast a Spell* through the spirits of the living and the dead, or *Unleash a Spell* on a foe. You're a **Fullcaster**.\n\n**Bind Effigy.** Choose a #Being you can see or name, take Exhausted or Torn, and *Cast a Spell*. On a Success, it's bound to an effigy you carry until the effigy breaks. A piece of it (hair, blood) or one of its secrets adds 1 {boost} die. You can carry **3** effigies.\n\n**Spirit Points.** You have **2**, and 1 more at Levels 3, 5, 7, 9 and 10. Fill them when you *Make Camp*. Spend 1 as a **Maneuver**, and choose a bound #Being within #Room (#Field from Level 5, #Horizon from Level 9):\n\n- *Mend the doll:* it regains 2 HP\n- *Pierce the doll:* it takes 2 ᴅᴍɢ that armor can't lower\n\n**Liberate Spirits.** Once per Scene, touch someone who died in the last few days. See their last moment and regain 1 Spirit Point.\n\n**Your magic's own cost.** *The effigy cracks:* it breaks after this Spell, and the binding ends.\n\nChoose your **Sect** now, and a **Supernal Favor** at Levels 3, 5, 7, 9 and 10.\n\n| Sect | What it does |\n| --- | --- |\n| **Accursed: Right Path** | Rites of light. Once per round, your Spell that hits also leaves the foe Suffering (burning). #Fiends and #Undead bound to your effigies are **Vulnerable**. |\n| **Accursed: Left Path** | Rites of rot. Once per round, your Spell that hits also leaves the foe Suffering (withering). You can't be cursed. |\n| **Necropath** | You see spirits and speak with the dead. *Liberate Spirits* gives you 2 Spirit Points. |\n| **Feral** | Beasts that hear you obey simple orders. You can bind a beast without taking a Condition. |\n| **Seer** | Hold a #Being's effigy for a minute to learn its HP, 1 thing it plans and 1 thing it's weak to. Once per #Being. |\n\n| Supernal Favor | What it does |\n| --- | --- |\n| **Seize Autonomy** | **Maneuver.** Once per Scene, spend 1 Spirit Point. A bound foe drops its warned attack, or makes it against a target you choose. |\n| **Phrenic Interposition** | **Reaction.** Spend 1 Spirit Point when a bound #Companion is hit, at any distance. You take the ᴅᴍɢ instead. |\n| **Ephemeral Guidance** | **Maneuver.** Spend 1 Spirit Point and touch a willing #Being. Until you *Make Camp*, it has 3 Temp HP or a Trait you name. |\n| **Myriad Mind** | **Maneuver.** Once per Scene, enter a trance until the Scene ends. You can keep 2 lasting Spells going at once. It ends if you attack. |\n| **Hallowed Shrine** | Spend a Downtime to build a shrine. Inside it, your Spells add 1 {boost} die, and *Mend the doll* costs nothing out of danger. You can keep 3. |\n| **Effigy Mastery** | **Reaction.** Once per Session, when a bound #Being deals or takes ᴅᴍɢ, break its effigy to raise or lower that ᴅᴍɢ by 3. |\n| **Puppet Strings** | **Maneuver.** Spend 1 Spirit Point. Move the effigy, and a bound #Being is dragged or thrown to #Step. |\n| **Whispering Skull** | Once per Session, ask the effigy of someone dead 3 questions. It answers honestly. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Dollmaker** | You start with a Sect and can carry 3 effigies. |\n| **Taxidermist** | Your effigies are stuffed beasts. Bind only beasts and monsters, but binding one costs no Condition. |\n| **Saint-Carver** | Your effigies are holy statues. *Mend the doll* gives 3 HP, and *Pierce the doll* deals 1 ᴅᴍɢ. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Bind Effigy (a Sect) |\n| 2 | A Feat |\n| 3 | Cruel Goodbye · 1 more Supernal Favor |\n| 4 | A Feat |\n| 5 | 1 more Supernal Favor |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Supernal Favor |\n| 8 | A Feat |\n| 9 | 1 more Supernal Favor |\n| 10 | 1 more Supernal Favor · One Soul, One Doll or Keeper of the Dead |\n\n### Level 3: Cruel Goodbye\n\n**Maneuver.** Once per Scene, break an effigy you carry. The #Being bound to it takes 4 ᴅᴍɢ that armor can't lower, or regains 4 HP.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Early Favor** | Choose 1 more Supernal Favor. |\n| **Restless Dead** | You have 2 more Spirit Points. |\n| **Full Shelf** | You can carry 2 more effigies. |\n| **Likeness** | When you've carved an effigy of someone during a Downtime, binding them costs no Condition. |\n| **Handmade** | Your dolls can walk, carry small things and spy for you within #Room. They can't talk or fight. |\n| **Know Their Pulse** | You always know if someone bound to you is alive, where they are, and how they feel. |\n| **Warding Doll** | When you *Make Camp*, make a doll for a #Companion. It takes the first Condition they'd take before you next *Make Camp*. |\n| **Spare Parts** | You can always find a hair, a nail or a drop of blood from someone who was here today. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Chain of Dolls** | When you spend a Spirit Point on a bound #Being, spend another to do the same to a second one, with the same **Maneuver**. |\n| **Deep Binding** | Your effigies can't be broken or stolen by anyone but you. |\n| **Double** | You keep an effigy of yourself. Once per Session, it takes a hit for you, and crumbles. |\n| **Grief Counselor** | When you *Liberate Spirits* near someone who loved the dead, they clear 1 Condition. |\n| **Pins and Needles** | A bound foe is **Harried** in each fight's first round. |\n| **Haunting** | Once per Session, send bad dreams to someone bound. They wake Afraid, or marked with 1 Escalation, and the Oracle tells you what they dreamed. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **One Soul, One Doll** | Once per Session, a #Being you can name is bound at once, wherever it is, with no roll. |\n| **Keeper of the Dead** | Once per Session, a dead person whose effigy you carry stands beside you until the Scene ends, as they were in life. They remember you. |\n",
+     "versions": [
+      {
+       "name": "Dollmaker",
+       "text": "You start with a Sect and can carry 3 effigies."
+      },
+      {
+       "name": "Taxidermist",
+       "text": "Your effigies are stuffed beasts. Bind only beasts and monsters, but binding one costs no Condition."
+      },
+      {
+       "name": "Saint-Carver",
+       "text": "Your effigies are holy statues. *Mend the doll* gives 3 HP, and *Pierce the doll* deals 1 ᴅᴍɢ."
+      }
+     ]
+    },
+    "esper": {
+     "key": "Willpower",
+     "suggested": {
+      "Willpower": 3,
+      "Agility": 2,
+      "Intellect": 2,
+      "Cunning": 2,
+      "Brawn": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Spellshaping",
+      "Arcana",
+      "Sensing Magic",
+      "Persuasion",
+      "Intimidation",
+      "Medicine",
+      "History"
+     ],
+     "levels": [
+      "Psionics (2 Disciplines)",
+      "A Feat",
+      "Overclock · 1 more Discipline",
+      "A Feat",
+      "1 more Discipline",
+      "A Feat",
+      "A Class Feature · 1 more Discipline",
+      "A Feat",
+      "1 more Discipline",
+      "1 more Discipline · Beyond Flesh or Hive Mind"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Open Mind",
+       "text": "Learn 1 more Discipline."
+      },
+      {
+       "name": "Thick Skull",
+       "text": "You can hold 2 more Overload."
+      },
+      {
+       "name": "Quiet in Here",
+       "text": "When you *Take a Breather*, clear all your Overload."
+      },
+      {
+       "name": "Sixth Sense",
+       "text": "You feel every mind within #Room, even hidden or invisible ones."
+      },
+      {
+       "name": "Poker Face",
+       "text": "You always know when someone lies about what they feel."
+      },
+      {
+       "name": "Mental Note",
+       "text": "You never forget anything you've read, seen or heard. Ask the Oracle about it any time."
+      },
+      {
+       "name": "Nosebleed",
+       "text": "When your Overload is full, you can still cast. Each Spell costs you 1 HP."
+      },
+      {
+       "name": "Dream Visit",
+       "text": "When you *Make Camp*, visit the dream of someone you know, wherever they are, and talk."
+      }
+     ],
+     "features": [
+      {
+       "name": "Split Focus",
+       "text": "Once per Scene, use 2 Disciplines in 1 Spell. Upgrade 1 die."
+      },
+      {
+       "name": "Psychic Scream",
+       "text": "**Action.** Once per Session, mark every Overload you have left. Each foe within #Step takes 1 ᴅᴍɢ for each, 4 at most."
+      },
+      {
+       "name": "Link Minds",
+       "text": "Your #Companions within #Room can speak silently to each other. Once per Scene, one of them can use your training for a roll."
+      },
+      {
+       "name": "Vent",
+       "text": "Once per Scene, when you hit with a Spell, clear 2 Overload."
+      },
+      {
+       "name": "Get Out of My Head",
+       "text": "When something tries to read or control you, it marks 1 Escalation, and you learn 1 thing it wants."
+      },
+      {
+       "name": "Echo",
+       "text": "You can leave a thought in a place or an object. The next person you name to touch it hears you."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Beyond Flesh",
+       "text": "Once per Session, until the Scene ends, leave your body behind. Nothing physical can hurt you, and you can still cast."
+      },
+      {
+       "name": "Hive Mind",
+       "text": "You and your #Companions always hear each other's thoughts, at any distance. Once per Scene, one of them can roll your Key Stat."
+      }
+     ],
+     "signature": {
+      "name": "Overclock",
+      "level": 3,
+      "text": "Once per Session, clear all your Overload. Until the Scene ends, you gain none."
+     },
+     "keepStartingMove": true,
+     "page": "*Your mind reaches beyond your skull. You read, move, and break the world by thinking hard enough.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Espers pick Willpower.\n- **HP:** 6\n- **Suggested Stats:** Willpower 3, Agility 2, Intellect 2, Cunning 2, Brawn 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Spellshaping, Arcana, Sensing Magic, Persuasion, Intimidation, Medicine, History\n- **Suggested Traits:** Calm, Curious, Watchful, Blunt, Cautious, Ambitious\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Psionics\n\nYou can *Cast a Spell* to do anything your **Disciplines** allow, or *Unleash a Spell* on a foe, with no words, gestures or focus. Nobody can tell it was you unless they see the effect. You're a **Fullcaster**.\n\n**Overload.** You can hold up to **4**, and 1 more at Levels 3, 5, 7, 9 and 10. When your Spell fails or shows Threat, mark 1. You can also mark 1 before you roll a Spell, to add 1 {boost} die.\n\nWhen every box is full, your mind shuts: you can't cast until you clear some. Clear 2 when you *Take a Breather*, and all when you *Make Camp*.\n\n**Your magic's own cost.** *Feedback:* mark 2 Overload, not 1.\n\nYou know **2 Disciplines**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Discipline | What it does |\n| --- | --- |\n| **Telepathy** | Read surface thoughts, speak mind to mind or plant a feeling. You can always speak silently to your #Companions within #Room. |\n| **Psychokinesis** | Move, hold, crush or hurl things with your mind. You can move something light within #Room with no roll. |\n| **Precognition** | See moments ahead. Once per Scene, when the Oracle warns of an attack, say you foresaw it. The target takes 2 less ᴅᴍɢ from it. |\n| **Pyrokinesis** | Kindle, control or smother fire. When your Spell hits, the foe is Suffering (burning) until the next round ends. |\n| **Psychometry** | Read the past of objects and places by touch. Once per Scene, learn who last held something, with no roll. |\n| **Biokinesis** | Mend, harden or hurt bodies from the inside. Once per Scene, a #Being in #Touch regains 2 HP. |\n| **Mind Blade** | Your mind becomes a weapon in your hand that can't be taken away. It deals 2 magical ᴅᴍɢ, reaches #Step and rolls your Key Stat. |\n| **Clairvoyance** | See and hear somewhere you've been, or near someone you know, as if you stood there. |\n| **Mind Shield** | Nothing can read your mind or control you. Once per Scene, keep a #Companion within #Room from being charmed or scared. |\n| **Blink** | **Maneuver.** Once per Scene, be somewhere else within #Room that you can see. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Psychic** | You start with 2 Disciplines. |\n| **Wild Talent** | Your power bursts out of you. When your Overload is full, all of it bursts: everyone within #Step takes 2 ᴅᴍɢ, and you clear it all. |\n| **Mentalist** | You work with minds. Your Spells never move or burn anything, but you read surface thoughts within #Step with no roll. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Psionics (2 Disciplines) |\n| 2 | A Feat |\n| 3 | Overclock · 1 more Discipline |\n| 4 | A Feat |\n| 5 | 1 more Discipline |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Discipline |\n| 8 | A Feat |\n| 9 | 1 more Discipline |\n| 10 | 1 more Discipline · Beyond Flesh or Hive Mind |\n\n### Level 3: Overclock\n\nOnce per Session, clear all your Overload. Until the Scene ends, you gain none.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Open Mind** | Learn 1 more Discipline. |\n| **Thick Skull** | You can hold 2 more Overload. |\n| **Quiet in Here** | When you *Take a Breather*, clear all your Overload. |\n| **Sixth Sense** | You feel every mind within #Room, even hidden or invisible ones. |\n| **Poker Face** | You always know when someone lies about what they feel. |\n| **Mental Note** | You never forget anything you've read, seen or heard. Ask the Oracle about it any time. |\n| **Nosebleed** | When your Overload is full, you can still cast. Each Spell costs you 1 HP. |\n| **Dream Visit** | When you *Make Camp*, visit the dream of someone you know, wherever they are, and talk. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Split Focus** | Once per Scene, use 2 Disciplines in 1 Spell. Upgrade 1 die. |\n| **Psychic Scream** | **Action.** Once per Session, mark every Overload you have left. Each foe within #Step takes 1 ᴅᴍɢ for each, 4 at most. |\n| **Link Minds** | Your #Companions within #Room can speak silently to each other. Once per Scene, one of them can use your training for a roll. |\n| **Vent** | Once per Scene, when you hit with a Spell, clear 2 Overload. |\n| **Get Out of My Head** | When something tries to read or control you, it marks 1 Escalation, and you learn 1 thing it wants. |\n| **Echo** | You can leave a thought in a place or an object. The next person you name to touch it hears you. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Beyond Flesh** | Once per Session, until the Scene ends, leave your body behind. Nothing physical can hurt you, and you can still cast. |\n| **Hive Mind** | You and your #Companions always hear each other's thoughts, at any distance. Once per Scene, one of them can roll your Key Stat. |\n",
+     "versions": [
+      {
+       "name": "Psychic",
+       "text": "You start with 2 Disciplines."
+      },
+      {
+       "name": "Wild Talent",
+       "text": "Your power bursts out of you. When your Overload is full, all of it bursts: everyone within #Step takes 2 ᴅᴍɢ, and you clear it all."
+      },
+      {
+       "name": "Mentalist",
+       "text": "You work with minds. Your Spells never move or burn anything, but you read surface thoughts within #Step with no roll."
+      }
+     ]
+    },
+    "mesmer": {
+     "key": "Presence",
+     "suggested": {
+      "Presence": 3,
+      "Agility": 2,
+      "Intellect": 2,
+      "Cunning": 2,
+      "Brawn": 1,
+      "Willpower": 1
+     },
+     "training": [
+      "Spellshaping",
+      "Persuasion",
+      "Lying",
+      "Etiquette",
+      "Performing",
+      "Sensing Magic",
+      "Medicine"
+     ],
+     "levels": [
+      "Mesmerize (2 Suggestions)",
+      "A Feat",
+      "Deep Trance · 1 more Suggestion",
+      "A Feat",
+      "1 more Suggestion",
+      "A Feat",
+      "A Class Feature · 1 more Suggestion",
+      "A Feat",
+      "1 more Suggestion",
+      "1 more Suggestion · Sleeper or The Whole Room"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Another Word",
+       "text": "Learn 1 more Suggestion."
+      },
+      {
+       "name": "Two Pendants",
+       "text": "You can hold 2 **Hypnotized** #Beings at a time."
+      },
+      {
+       "name": "Soft Voice",
+       "text": "Your words are enough. You can Mesmerize someone who only hears you."
+      },
+      {
+       "name": "Look at Me",
+       "text": "**Maneuver.** Once per Scene, a foe that sees you can only attack you until the round ends."
+      },
+      {
+       "name": "Rest Now",
+       "text": "When you *Take a Breather*, talk a #Companion through it. They clear 1 more Condition."
+      },
+      {
+       "name": "I Know That Look",
+       "text": "You know at once when someone is charmed, possessed or controlled, and roughly by what."
+      },
+      {
+       "name": "Hard to Fool",
+       "text": "Illusions and charms never work on you."
+      },
+      {
+       "name": "Old Clients",
+       "text": "Once per Session, someone in town remembers you fondly. You're not sure what you told them to remember."
+      }
+     ],
+     "features": [
+      {
+       "name": "Deeper",
+       "text": "A **Hypnotized** #Being wakes only when a hit deals it 5 ᴅᴍɢ or more."
+      },
+      {
+       "name": "Break the Spell",
+       "text": "**Maneuver.** Once per Scene, free a #Being within #Room from any charm, fear or control."
+      },
+      {
+       "name": "Shared Dream",
+       "text": "Take a sleeping or willing #Being into a dream. Ask what you like there. It can't tell it from life."
+      },
+      {
+       "name": "Snap Your Fingers",
+       "text": "When you wake a **Hypnotized** foe on purpose, it's **Harried** and **Vulnerable** until the round ends."
+      },
+      {
+       "name": "Second Memory",
+       "text": "Once per Session, give a **Hypnotized** #Being a false memory. It lasts until someone proves it wrong."
+      },
+      {
+       "name": "Mirror Trick",
+       "text": "When a foe misses you, or fails to stop you, it was never you standing there. Move to #Step for free, once per round."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Sleeper",
+       "text": "Once per Session, someone you've met before turns out to be under your Suggestion already. They do 1 thing for you now."
+      },
+      {
+       "name": "The Whole Room",
+       "text": "Once per Session, Mesmerize everyone within #Room at once with 1 roll, even Bosses that aren't #Mythic."
+      }
+     ],
+     "signature": {
+      "name": "Deep Trance",
+      "level": 3,
+      "text": "Once per Session, a **Hypnotized** #Being stays that way until you release it or it sees you hurt someone it loves."
+     },
+     "keepStartingMove": true,
+     "page": "*A swinging pendant, a soft voice, a look held too long. Minds open for you like doors.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Mesmers pick Presence.\n- **HP:** 7\n- **Suggested Stats:** Presence 3, Agility 2, Intellect 2, Cunning 2, Brawn 1, Willpower 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Spellshaping, Persuasion, Lying, Etiquette, Performing, Sensing Magic, Medicine\n- **Suggested Traits:** Charming, Calm, Sly, Patient, Gentle, Suspicious\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Mesmerize\n\nYou can *Cast a Spell* to soothe, confuse, charm or deceive, or *Unleash a Spell* on a foe's mind. Your arcane focus is what holds their eyes: a pendant, a coin, a voice. You're a **Fullcaster**.\n\n**Mesmerize.** Hold the attention of a #Nonplayer for a moment and *Cast a Spell* (ᴍᴀɢ 1). On a Success, it's **Hypnotized**: give it 1 **Suggestion** you know. As a **Maneuver**, you can give it another. A #Mythic foe marks 1 Escalation instead.\n\nIt wakes when the Scene ends or when a hit deals it 3 ᴅᴍɢ or more. You can hold 1 #Being at a time.\n\n**Your magic's own cost.** *They notice:* when it ends, they remember what you did.\n\nYou know **2 Suggestions**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Suggestion | What it does |\n| --- | --- |\n| **Sleep** | It falls asleep until someone shakes it awake or hurts it. |\n| **Forget** | It forgets the last few minutes, or 1 thing you name. |\n| **Obey** | It follows 1 simple command that doesn't harm it or anyone it loves. |\n| **Terror** | It fears 1 thing you name. It marks 1 Escalation when it first sees it, and won't go near it. |\n| **Trust** | It believes you're a friend until you betray that trust. |\n| **Confess** | It answers 3 questions truthfully. |\n| **Mass Trance** | You can Mesmerize every Mob and bystander within #Step at once, with 1 roll. Give them all the same Suggestion. |\n| **See Things** | It sees, hears and smells 1 thing that isn't there, and acts as if it were. |\n| **Freeze** | It stands still until something touches it. |\n| **Later** | Your next Suggestion waits. It wakes now, and does it when it sees or hears a cue you name, within a day. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Hypnotist** | You start with 2 Suggestions. |\n| **Siren** | You Mesmerize with a song. Everyone who hears it listens until you stop, but you can't talk or cast anything else while you sing. |\n| **Mind Doctor** | You can Mesmerize a willing #Companion. While they're in your trance out of danger, they clear 1 Condition. Once per Scene. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Mesmerize (2 Suggestions) |\n| 2 | A Feat |\n| 3 | Deep Trance · 1 more Suggestion |\n| 4 | A Feat |\n| 5 | 1 more Suggestion |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Suggestion |\n| 8 | A Feat |\n| 9 | 1 more Suggestion |\n| 10 | 1 more Suggestion · Sleeper or The Whole Room |\n\n### Level 3: Deep Trance\n\nOnce per Session, a **Hypnotized** #Being stays that way until you release it or it sees you hurt someone it loves.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Another Word** | Learn 1 more Suggestion. |\n| **Two Pendants** | You can hold 2 **Hypnotized** #Beings at a time. |\n| **Soft Voice** | Your words are enough. You can Mesmerize someone who only hears you. |\n| **Look at Me** | **Maneuver.** Once per Scene, a foe that sees you can only attack you until the round ends. |\n| **Rest Now** | When you *Take a Breather*, talk a #Companion through it. They clear 1 more Condition. |\n| **I Know That Look** | You know at once when someone is charmed, possessed or controlled, and roughly by what. |\n| **Hard to Fool** | Illusions and charms never work on you. |\n| **Old Clients** | Once per Session, someone in town remembers you fondly. You're not sure what you told them to remember. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Deeper** | A **Hypnotized** #Being wakes only when a hit deals it 5 ᴅᴍɢ or more. |\n| **Break the Spell** | **Maneuver.** Once per Scene, free a #Being within #Room from any charm, fear or control. |\n| **Shared Dream** | Take a sleeping or willing #Being into a dream. Ask what you like there. It can't tell it from life. |\n| **Snap Your Fingers** | When you wake a **Hypnotized** foe on purpose, it's **Harried** and **Vulnerable** until the round ends. |\n| **Second Memory** | Once per Session, give a **Hypnotized** #Being a false memory. It lasts until someone proves it wrong. |\n| **Mirror Trick** | When a foe misses you, or fails to stop you, it was never you standing there. Move to #Step for free, once per round. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Sleeper** | Once per Session, someone you've met before turns out to be under your Suggestion already. They do 1 thing for you now. |\n| **The Whole Room** | Once per Session, Mesmerize everyone within #Room at once with 1 roll, even Bosses that aren't #Mythic. |\n",
+     "versions": [
+      {
+       "name": "Hypnotist",
+       "text": "You start with 2 Suggestions."
+      },
+      {
+       "name": "Siren",
+       "text": "You Mesmerize with a song. Everyone who hears it listens until you stop, but you can't talk or cast anything else while you sing."
+      },
+      {
+       "name": "Mind Doctor",
+       "text": "You can Mesmerize a willing #Companion. While they're in your trance out of danger, they clear 1 Condition. Once per Scene."
+      }
+     ]
+    },
+    "metamorph": {
+     "key": "Willpower",
+     "suggested": {
+      "Willpower": 3,
+      "Brawn": 2,
+      "Agility": 2,
+      "Cunning": 2,
+      "Intellect": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Spellshaping",
+      "Animal Handling",
+      "Disguise",
+      "Climbing",
+      "Swimming",
+      "Hunting",
+      "Brawling"
+     ],
+     "levels": [
+      "Metamorphosis (3 Adaptations)",
+      "A Feat",
+      "Evolution · Hold 1 more Adaptation",
+      "A Feat",
+      "Hold 1 more Adaptation",
+      "A Feat",
+      "A Class Feature · Hold 1 more Adaptation",
+      "A Feat",
+      "Hold 1 more Adaptation",
+      "Hold 1 more Adaptation · Swarm of Me or True Shape"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Flexible",
+       "text": "You can hold 1 more Adaptation."
+      },
+      {
+       "name": "Quick Skin",
+       "text": "**Maneuver.** Once per Scene, swap 1 Adaptation you have for another, with no roll."
+      },
+      {
+       "name": "Collector",
+       "text": "You keep parts of 6 creatures or people. You always have them on you, and *Used Up* never takes them."
+      },
+      {
+       "name": "Second Face",
+       "text": "You have 1 other face, with its own name and voice. Put it on or off with no roll."
+      },
+      {
+       "name": "Beast Tongue",
+       "text": "In a creature's Full Form, you can talk with others of its kind."
+      },
+      {
+       "name": "Shed",
+       "text": "When you turn back or *Make Camp*, clear 1 Condition that belonged to that body. Once per Session."
+      },
+      {
+       "name": "Bigger Bite",
+       "text": "In a Full Form, your bite, claws or fists deal 2 ᴅᴍɢ and roll your Key Stat."
+      },
+      {
+       "name": "Kept the Good Parts",
+       "text": "Choose 1 Adaptation that's always with you, even in your own body. It doesn't count toward what you can hold, and can't be one that adds or lowers ᴅᴍɢ."
+      }
+     ],
+     "features": [
+      {
+       "name": "Monster Within",
+       "text": "Your Full Form can be something out of legend. If it's Large, foes that see you change mark 1 Escalation, once per Scene."
+      },
+      {
+       "name": "Many Hands",
+       "text": "Give the same Adaptation to 2 #Companions with 1 Spell. They count as 1."
+      },
+      {
+       "name": "Slip Away",
+       "text": "**Reaction.** Once per Scene, when you're grabbed, Pinned or bound, turn to liquid, smoke or snakes and get free."
+      },
+      {
+       "name": "Perfect Copy",
+       "text": "When you copy a person you've studied for a minute, even their family can't tell."
+      },
+      {
+       "name": "Regrow",
+       "text": "When you *Take a Breather*, regain 2 HP on top of your choice."
+      },
+      {
+       "name": "In Two Minds",
+       "text": "You can keep your own hands and voice in any Full Form, and cast in it."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Swarm of Me",
+       "text": "Once per Session, until the Scene ends, there are 3 of you. The others can do anything simple, and once per round, they deal 2 ᴅᴍɢ to a foe."
+      },
+      {
+       "name": "True Shape",
+       "text": "Decide what you really are. That Full Form costs no Spell, never ends unless you wish, and holds 2 more Adaptations."
+      }
+     ],
+     "signature": {
+      "name": "Evolution",
+      "level": 3,
+      "text": "Once per Session, gain 2 Adaptations at once with no roll. They don't count toward what you can hold until you *Make Camp*."
+     },
+     "keepStartingMove": true,
+     "page": "*Flesh is only a suggestion. Grow claws, wings, and stranger things, or become someone, or something, else entirely.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Metamorphs pick Willpower.\n- **HP:** 10\n- **Suggested Stats:** Willpower 3, Brawn 2, Agility 2, Cunning 2, Intellect 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Spellshaping, Animal Handling, Disguise, Climbing, Swimming, Hunting, Brawling\n- **Suggested Traits:** Curious, Reckless, Sly, Stubborn, Cheerful, Suspicious\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Metamorphosis\n\nYour body is your arcane focus. You're a **Fullcaster**, and you *Cast a Spell* to reshape flesh:\n\n- *Adapt:* gain Adaptations equal to the ᴍᴀɢ\n- *Mold:* turn part of you into a tool or a weapon, like fingernails into lockpicks. To make it iron, you need iron\n- *Full Form:* become a creature or a person. You need a part of them, like fur or a lock of hair\n- *Transform a #Being* you can touch: give it Adaptations or a Full Form. If it isn't willing, *Unleash a Spell*\n\nYou can hold **3** Adaptations, and 1 more at Levels 3, 5, 7, 9 and 10, until you *Make Camp*. Those you give to others count too. You turn back at 0 HP.\n\n**Your magic's own cost.** Choose 1:\n\n- *Feral:* the Oracle names an instinct from what you're becoming, like a wolf's hunger. It drives you until the Scene ends\n- *Used Up:* the part or material you used is gone, and you need another to do it again\n\n| Adaptation | How often | What it does |\n| --- | --- | --- |\n| **Strong & Sturdy** | Up to 2 times | Your attacks deal +1 ᴅᴍɢ once per round for each time you take it (2 at most). You can't be grabbed, tripped or shoved. |\n| **Tough & Armored** | Up to 2 times | Once per Scene for each time you take it (2 at most), take 2 less ᴅᴍɢ from a hit. It might be hide, scales, bark or bone. |\n| **Fast & Agile** | Once | Add 1 {boost} die to *Give Chase* and *Break Away*. |\n| **Stealthy & Elusive** | Once | Add 1 {boost} die to *Sneak Past* and *Face the Odds*. |\n| **Wild & Roaming** | Any number | Choose 1 way to move each time you take it: fly, swim, burrow, climb sheer walls or leap far. |\n| **Sharp & Keen** | Any number | Choose 1 sense each time you take it: scent, seeing in the dark, feeling tremors, hearing shapes. When it would help, add 1 {boost} die to *Unearth Secrets* and *Recall Lore*. |\n| **Unnatural Gift** | Any number | Gain 1 strange ability each time you take it, like fire breath, a web or extra arms. Agree on it with the Oracle. As a weapon, it deals 2 ᴅᴍɢ and rolls your Key Stat. |\n\n**Full Form.** Become a creature or a person. You need a part of them: a wolf's fur, a wyvern's barb, a lock of someone's hair. The Oracle adds ᴍᴀɢ for a big change, a monster, or a copy good enough to fool a close friend.\n\nYour Stats and HP stay the same, and you gain what its body naturally does: a wolf's bite and nose, a bat's hearing, a spider's grip. As a person you copy the body, not the memories. Your gear melds into you. It lasts until you Make Camp, change back or drop to 0 HP.\n\nA Large form lets you hold 1 more Adaptation.\n\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Shapeshifter** | You can hold 3 Adaptations. |\n| **Werebeast** | You have 1 Full Form, a beast. Take it as a **Maneuver** with no roll or part, but you can take no other. Add 1 {setback} die to talk to people in it. |\n| **Flesh-Sculptor** | You change others better than yourself. Adaptations you give willing #Companions add 1 {boost} die to the Spell, but you hold 1 fewer on your own body. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Metamorphosis (3 Adaptations) |\n| 2 | A Feat |\n| 3 | Evolution · Hold 1 more Adaptation |\n| 4 | A Feat |\n| 5 | Hold 1 more Adaptation |\n| 6 | A Feat |\n| 7 | A Class Feature · Hold 1 more Adaptation |\n| 8 | A Feat |\n| 9 | Hold 1 more Adaptation |\n| 10 | Hold 1 more Adaptation · Swarm of Me or True Shape |\n\n### Level 3: Evolution\n\nOnce per Session, gain 2 Adaptations at once with no roll. They don't count toward what you can hold until you *Make Camp*.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Flexible** | You can hold 1 more Adaptation. |\n| **Quick Skin** | **Maneuver.** Once per Scene, swap 1 Adaptation you have for another, with no roll. |\n| **Collector** | You keep parts of 6 creatures or people. You always have them on you, and *Used Up* never takes them. |\n| **Second Face** | You have 1 other face, with its own name and voice. Put it on or off with no roll. |\n| **Beast Tongue** | In a creature's Full Form, you can talk with others of its kind. |\n| **Shed** | When you turn back or *Make Camp*, clear 1 Condition that belonged to that body. Once per Session. |\n| **Bigger Bite** | In a Full Form, your bite, claws or fists deal 2 ᴅᴍɢ and roll your Key Stat. |\n| **Kept the Good Parts** | Choose 1 Adaptation that's always with you, even in your own body. It doesn't count toward what you can hold, and can't be one that adds or lowers ᴅᴍɢ. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Monster Within** | Your Full Form can be something out of legend. If it's Large, foes that see you change mark 1 Escalation, once per Scene. |\n| **Many Hands** | Give the same Adaptation to 2 #Companions with 1 Spell. They count as 1. |\n| **Slip Away** | **Reaction.** Once per Scene, when you're grabbed, Pinned or bound, turn to liquid, smoke or snakes and get free. |\n| **Perfect Copy** | When you copy a person you've studied for a minute, even their family can't tell. |\n| **Regrow** | When you *Take a Breather*, regain 2 HP on top of your choice. |\n| **In Two Minds** | You can keep your own hands and voice in any Full Form, and cast in it. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Swarm of Me** | Once per Session, until the Scene ends, there are 3 of you. The others can do anything simple, and once per round, they deal 2 ᴅᴍɢ to a foe. |\n| **True Shape** | Decide what you really are. That Full Form costs no Spell, never ends unless you wish, and holds 2 more Adaptations. |\n",
+     "versions": [
+      {
+       "name": "Shapeshifter",
+       "text": "You can hold 3 Adaptations."
+      },
+      {
+       "name": "Werebeast",
+       "text": "You have 1 Full Form, a beast. Take it as a **Maneuver** with no roll or part, but you can take no other. Add 1 {setback} die to talk to people in it."
+      },
+      {
+       "name": "Flesh-Sculptor",
+       "text": "You change others better than yourself. Adaptations you give willing #Companions add 1 {boost} die to the Spell, but you hold 1 fewer on your own body."
+      }
+     ]
+    },
+    "planewalker": {
+     "key": "Intellect",
+     "suggested": {
+      "Intellect": 3,
+      "Agility": 2,
+      "Cunning": 2,
+      "Willpower": 2,
+      "Brawn": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Spellshaping",
+      "Arcana",
+      "Navigation",
+      "Sensing Magic",
+      "Acrobatics",
+      "History",
+      "Rituals"
+     ],
+     "levels": [
+      "Step Between (2 Planes)",
+      "A Feat",
+      "Open the Way · 1 more Plane",
+      "A Feat",
+      "1 more Plane",
+      "A Feat",
+      "A Class Feature · 1 more Plane",
+      "A Feat",
+      "1 more Plane",
+      "1 more Plane · World of My Own or Everywhere at Once"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Well Traveled",
+       "text": "Learn 1 more Plane."
+      },
+      {
+       "name": "Twice Between",
+       "text": "You can *Step Between* 2 times per Scene."
+      },
+      {
+       "name": "Hold My Hand",
+       "text": "When you *Step Between*, bring 1 willing #Being in #Touch."
+      },
+      {
+       "name": "Pocket Dimension",
+       "text": "You have a small space only you can open. It holds 6 slots of gear that you don't carry."
+      },
+      {
+       "name": "Tourist",
+       "text": "You know the customs, food and dangers of any world, city or people for as long as you've had a minute to look around."
+      },
+      {
+       "name": "Thin Spots",
+       "text": "You feel every portal, rift and summoned thing within #Field."
+      },
+      {
+       "name": "Sent Home",
+       "text": "When you beat something from another Plane, you can send it back for good."
+      },
+      {
+       "name": "Souvenirs",
+       "text": "Once per Session, pull 1 strange, ordinary-sized thing from a Plane you know. It's gone at dawn."
+      }
+     ],
+     "features": [
+      {
+       "name": "Not Here",
+       "text": "**Reaction.** Once per Scene, when you're hit, be somewhere else. Take no ᴅᴍɢ and move to #Step."
+      },
+      {
+       "name": "Hand Through the Wall",
+       "text": "Your weapons and touch reach through a small rift. Attack or touch anything within #Room as if it were in #Touch, once per round."
+      },
+      {
+       "name": "Lost and Found",
+       "text": "You can find a way to anyone or anything you've touched before. The Oracle says how long the road is."
+      },
+      {
+       "name": "Banish",
+       "text": "**Action.** Once per Session, send a foe that isn't a Boss somewhere else until the round after next ends."
+      },
+      {
+       "name": "Waypoint",
+       "text": "Mark 1 place. Once per Session, you and your group step back to it from anywhere."
+      },
+      {
+       "name": "Two Worlds",
+       "text": "When a fight starts, let 1 Plane bleed through. Until the Scene ends, its nature fills #Room around you: fire, water, silence."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "World of My Own",
+       "text": "You have your own small Plane. You say what it's like. You and your group can go there to *Make Camp*, and nothing can follow."
+      },
+      {
+       "name": "Everywhere at Once",
+       "text": "You can *Step Between* any number of times, once per round, out to #Field."
+      }
+     ],
+     "signature": {
+      "name": "Open the Way",
+      "level": 3,
+      "text": "Once per Session, open a door to any Plane you know, or to a place you've been, big enough for your whole group. It stays until the Scene ends."
+     },
+     "keepStartingMove": true,
+     "page": "*The world is one room in a house of many. You know the doors, and you've walked through more than a few.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Planewalkers pick Intellect.\n- **HP:** 8\n- **Suggested Stats:** Intellect 3, Agility 2, Cunning 2, Willpower 2, Brawn 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Spellshaping, Arcana, Navigation, Sensing Magic, Acrobatics, History, Rituals\n- **Suggested Traits:** Curious, Reckless, Calm, Cheerful, Cautious, Bold\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Step Between\n\nYou can *Cast a Spell* to bend space, or *Unleash a Spell* on a foe: open a small portal, fold distance, or pull something from somewhere else. You're a **Fullcaster**.\n\n**Step Between.** As a **Maneuver**, once per Scene, step out of the world and back in anywhere within #Room you can see.\n\n**Planes.** You know other worlds you've walked. Each gives you a **Trait** that's always on. Once per Scene, add 1 {boost} die to a Spell that calls on a Plane you know.\n\n**Your magic's own cost.** *Something follows you back:* the Oracle says what.\n\nYou know **2 Planes**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Plane | What it does |\n| --- | --- |\n| **The Ember Realm** | **Trait:** heat and flames never hurt you, and your Spells can call fire. |\n| **The Drowned Deep** | **Trait:** you breathe water and swim freely, and your Spells can call tides. |\n| **The Feywild** | **Trait:** you see through illusions, and #Fey treat you as a guest. |\n| **The Shadowfell** | **Trait:** you see in the dark. When you *Reposition*, step into a shadow and out of another within #Room. |\n| **The Clockwork Plane** | **Trait:** you always know the time and direction, and #Constructs obey simple orders from you, unless they serve a foe. |\n| **The Astral Sea** | **Trait:** send your mind out of your body to scout within #Field. Your body sleeps while you do. |\n| **The Endless Library** | **Trait:** you read every language, and add 1 {boost} die to *Recall Lore*. |\n| **The Howling Heights** | **Trait:** you fall as softly as a feather, and your Spells can call wind. |\n| **The Mirror World** | **Trait:** you can look out of any mirror you've seen before, and speak through it. |\n| **The Quiet Place** | **Trait:** you make no sound unless you want to, and your Spells can take sound away. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Traveler** | You start with 2 Planes. |\n| **Outsider** | You were born on 1 of your Planes. Its Spells add 1 {boost} die every time, not once per Scene, but you're a stranger here and people can tell. |\n| **Doorkeeper** | You use real doors. *Step Between* works through any 2 doors within #Field, even out of sight, but not without one. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Step Between (2 Planes) |\n| 2 | A Feat |\n| 3 | Open the Way · 1 more Plane |\n| 4 | A Feat |\n| 5 | 1 more Plane |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Plane |\n| 8 | A Feat |\n| 9 | 1 more Plane |\n| 10 | 1 more Plane · World of My Own or Everywhere at Once |\n\n### Level 3: Open the Way\n\nOnce per Session, open a door to any Plane you know, or to a place you've been, big enough for your whole group. It stays until the Scene ends.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Well Traveled** | Learn 1 more Plane. |\n| **Twice Between** | You can *Step Between* 2 times per Scene. |\n| **Hold My Hand** | When you *Step Between*, bring 1 willing #Being in #Touch. |\n| **Pocket Dimension** | You have a small space only you can open. It holds 6 slots of gear that you don't carry. |\n| **Tourist** | You know the customs, food and dangers of any world, city or people for as long as you've had a minute to look around. |\n| **Thin Spots** | You feel every portal, rift and summoned thing within #Field. |\n| **Sent Home** | When you beat something from another Plane, you can send it back for good. |\n| **Souvenirs** | Once per Session, pull 1 strange, ordinary-sized thing from a Plane you know. It's gone at dawn. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Not Here** | **Reaction.** Once per Scene, when you're hit, be somewhere else. Take no ᴅᴍɢ and move to #Step. |\n| **Hand Through the Wall** | Your weapons and touch reach through a small rift. Attack or touch anything within #Room as if it were in #Touch, once per round. |\n| **Lost and Found** | You can find a way to anyone or anything you've touched before. The Oracle says how long the road is. |\n| **Banish** | **Action.** Once per Session, send a foe that isn't a Boss somewhere else until the round after next ends. |\n| **Waypoint** | Mark 1 place. Once per Session, you and your group step back to it from anywhere. |\n| **Two Worlds** | When a fight starts, let 1 Plane bleed through. Until the Scene ends, its nature fills #Room around you: fire, water, silence. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **World of My Own** | You have your own small Plane. You say what it's like. You and your group can go there to *Make Camp*, and nothing can follow. |\n| **Everywhere at Once** | You can *Step Between* any number of times, once per round, out to #Field. |\n",
+     "versions": [
+      {
+       "name": "Traveler",
+       "text": "You start with 2 Planes."
+      },
+      {
+       "name": "Outsider",
+       "text": "You were born on 1 of your Planes. Its Spells add 1 {boost} die every time, not once per Scene, but you're a stranger here and people can tell."
+      },
+      {
+       "name": "Doorkeeper",
+       "text": "You use real doors. *Step Between* works through any 2 doors within #Field, even out of sight, but not without one."
+      }
+     ]
+    },
+    "runescribe": {
+     "key": "Intellect",
+     "suggested": {
+      "Intellect": 3,
+      "Brawn": 2,
+      "Agility": 2,
+      "Willpower": 2,
+      "Cunning": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Spellcraft",
+      "Rituals",
+      "Arcana",
+      "Smithing",
+      "History",
+      "Carpentry",
+      "Sensing Magic"
+     ],
+     "levels": [
+      "Inscribe (2 Runes)",
+      "A Feat",
+      "Grand Inscription · 1 more Rune, and 1 more active",
+      "A Feat",
+      "1 more Rune, and 1 more active",
+      "A Feat",
+      "A Class Feature · 1 more Rune, and 1 more active",
+      "A Feat",
+      "1 more Rune, and 1 more active",
+      "1 more Rune, and 1 more active · True Name of Things or Living Page"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Longer Alphabet",
+       "text": "Learn 1 more Rune."
+      },
+      {
+       "name": "Steady Hand",
+       "text": "You can keep 2 more Runes active."
+      },
+      {
+       "name": "Tattooed",
+       "text": "1 Rune on your own skin never fades when you *Make Camp*. If it's used up, it comes back when you do."
+      },
+      {
+       "name": "Read Any Script",
+       "text": "You read any language, code or cipher, even a dead one."
+      },
+      {
+       "name": "Finger Painting",
+       "text": "You need no tools. Dust, blood or a wet finger is enough."
+      },
+      {
+       "name": "Signature Mark",
+       "text": "You feel it when someone touches your Rune, and know who."
+      },
+      {
+       "name": "Scratch It Out",
+       "text": "**Maneuver.** You can ruin any magic writing, ward or circle in #Touch, once per Scene."
+      },
+      {
+       "name": "Send Word",
+       "text": "Anything you write on 1 page appears on its twin, wherever that is."
+      }
+     ],
+     "features": [
+      {
+       "name": "Quick Strokes",
+       "text": "Once per Scene, *Inscribe* as a **Maneuver** with no roll."
+      },
+      {
+       "name": "Thrown Rune",
+       "text": "You can write Runes on stones, arrows and cards, and set them off out to #Room."
+      },
+      {
+       "name": "Combined Runes",
+       "text": "Write 2 Runes as 1 mark. They count as 1 active Rune, and are used up together."
+      },
+      {
+       "name": "Master's Script",
+       "text": "Your Rune of Warding holds 3 hits, and your Rune of Sharpness 3 hits."
+      },
+      {
+       "name": "Trigger Word",
+       "text": "Your Runes can wait for a word, a time or a person you name before they start to work."
+      },
+      {
+       "name": "Lasting Work",
+       "text": "When you *Enjoy Downtime*, carve 1 Rune that stays until it's destroyed. You can have 1 like that."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "True Name of Things",
+       "text": "Once per Session, write the true name of something you can see and change 1 word. The door is a window. The chain is a ribbon."
+      },
+      {
+       "name": "Living Page",
+       "text": "Your Runes don't fade when you *Make Camp*, and each comes back when you do."
+      }
+     ],
+     "signature": {
+      "name": "Grand Inscription",
+      "level": 3,
+      "text": "Once per Session, write 1 Rune on up to 6 #Beings or things within #Step at once, with no roll. They count as 1 active Rune."
+     },
+     "keepStartingMove": true,
+     "page": "*You write magic into the world. A carved line, a burned sigil, a stitched mark, and things change.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Runescribes pick Intellect.\n- **HP:** 8\n- **Suggested Stats:** Intellect 3, Brawn 2, Agility 2, Willpower 2, Cunning 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Spellcraft, Rituals, Arcana, Smithing, History, Carpentry, Sensing Magic\n- **Suggested Traits:** Patient, Curious, Stubborn, Calm, Cautious, Proud\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Inscribe\n\nYou can *Cast a Spell* to write magic into the world, or *Unleash a Spell* on a foe with a sign cut in the air. You're a **Fullcaster**.\n\n**Inscribe.** With a chisel, a brush or a needle, write a **Rune** you know on an object, a surface or a willing #Being in #Touch, and *Cast a Spell* (ᴍᴀɢ 1). Out of danger, you need no roll.\n\nYou can keep **2** Runes active, and 1 more at Levels 3, 5, 7, 9 and 10. Each lasts until you *Make Camp*, until it's used up, or until someone scratches it out. Each #Being or object can hold 1 of the same kind.\n\n**Your magic's own cost.** *Smudged:* the Rune works only once, then fades.\n\nYou know **2 Runes**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Rune | What it does |\n| --- | --- |\n| **Rune of Warding** | The first 2 hits on the marked #Being or object deal 1 less ᴅᴍɢ (at least 1). Then it fades. |\n| **Rune of Fire** | When someone touches or strikes the mark, everyone within #Touch takes 2 Fire ᴅᴍɢ and is Suffering (burning). Then it fades. |\n| **Rune of Binding** | The first foe to cross the mark is **Restrained** until it breaks free. Then it fades. |\n| **Rune of Speed** | The marked #Being adds 1 {boost} die to *Break Away* and *Give Chase*, and can *Reposition* 1 range farther. |\n| **Rune of Seeing** | You see and hear through the mark as if you were there. |\n| **Rune of Mending** | When the marked #Being is first hurt in a fight, it regains 2 HP when the round ends. Then it fades. |\n| **Rune of Sharpness** | The marked weapon deals +1 ᴅᴍɢ and has #Piercing for its next 2 hits. Then it fades. |\n| **Rune of Silence** | Nothing within #Touch of the mark makes a sound. |\n| **Rune of Locking** | The marked door, box or book opens only for those you name. |\n| **Rune of Calling** | The marked object flies to your hand from anywhere within #Field when you call it. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Scribe** | You start with 2 Runes, and can keep 2 active. |\n| **Rune-Smith** | You carve Runes into metal and stone only, never on a #Being. They can't be scratched out, and Sharpness and Warding work 1 more time. |\n| **Tattooist** | You write only on skin. Each Rune you write also clears 1 Strain from whoever wears it, once per Scene each. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Inscribe (2 Runes) |\n| 2 | A Feat |\n| 3 | Grand Inscription · 1 more Rune, and 1 more active |\n| 4 | A Feat |\n| 5 | 1 more Rune, and 1 more active |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Rune, and 1 more active |\n| 8 | A Feat |\n| 9 | 1 more Rune, and 1 more active |\n| 10 | 1 more Rune, and 1 more active · True Name of Things or Living Page |\n\n### Level 3: Grand Inscription\n\nOnce per Session, write 1 Rune on up to 6 #Beings or things within #Step at once, with no roll. They count as 1 active Rune.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Longer Alphabet** | Learn 1 more Rune. |\n| **Steady Hand** | You can keep 2 more Runes active. |\n| **Tattooed** | 1 Rune on your own skin never fades when you *Make Camp*. If it's used up, it comes back when you do. |\n| **Read Any Script** | You read any language, code or cipher, even a dead one. |\n| **Finger Painting** | You need no tools. Dust, blood or a wet finger is enough. |\n| **Signature Mark** | You feel it when someone touches your Rune, and know who. |\n| **Scratch It Out** | **Maneuver.** You can ruin any magic writing, ward or circle in #Touch, once per Scene. |\n| **Send Word** | Anything you write on 1 page appears on its twin, wherever that is. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Quick Strokes** | Once per Scene, *Inscribe* as a **Maneuver** with no roll. |\n| **Thrown Rune** | You can write Runes on stones, arrows and cards, and set them off out to #Room. |\n| **Combined Runes** | Write 2 Runes as 1 mark. They count as 1 active Rune, and are used up together. |\n| **Master's Script** | Your Rune of Warding holds 3 hits, and your Rune of Sharpness 3 hits. |\n| **Trigger Word** | Your Runes can wait for a word, a time or a person you name before they start to work. |\n| **Lasting Work** | When you *Enjoy Downtime*, carve 1 Rune that stays until it's destroyed. You can have 1 like that. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **True Name of Things** | Once per Session, write the true name of something you can see and change 1 word. The door is a window. The chain is a ribbon. |\n| **Living Page** | Your Runes don't fade when you *Make Camp*, and each comes back when you do. |\n",
+     "versions": [
+      {
+       "name": "Scribe",
+       "text": "You start with 2 Runes, and can keep 2 active."
+      },
+      {
+       "name": "Rune-Smith",
+       "text": "You carve Runes into metal and stone only, never on a #Being. They can't be scratched out, and Sharpness and Warding work 1 more time."
+      },
+      {
+       "name": "Tattooist",
+       "text": "You write only on skin. Each Rune you write also clears 1 Strain from whoever wears it, once per Scene each."
+      }
+     ]
+    },
+    "shaman": {
+     "key": "Willpower",
+     "suggested": {
+      "Willpower": 3,
+      "Brawn": 2,
+      "Intellect": 2,
+      "Presence": 2,
+      "Agility": 1,
+      "Cunning": 1
+     },
+     "training": [
+      "Channeling",
+      "Rituals",
+      "Religion",
+      "Foraging",
+      "Animal Handling",
+      "Herbalism",
+      "Local Lore"
+     ],
+     "levels": [
+      "Speak for the Land (2 Spirits)",
+      "A Feat",
+      "Call the Storm · 1 more Spirit",
+      "A Feat",
+      "1 more Spirit",
+      "A Feat",
+      "A Class Feature · 1 more Spirit",
+      "A Feat",
+      "1 more Spirit",
+      "1 more Spirit · Voice of the Mountain or Great Spirit"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "New Friend",
+       "text": "Bond with 1 more Spirit."
+      },
+      {
+       "name": "Weather Eye",
+       "text": "You know the weather for the next 3 days. Once per Session, change it."
+      },
+      {
+       "name": "Safe Passage",
+       "text": "In the wild, your group never gets lost, and the first danger of a journey passes you by."
+      },
+      {
+       "name": "Small Gods",
+       "text": "Every well, bridge and old tree has a spirit. It'll talk with you, and do 1 tiny favor."
+      },
+      {
+       "name": "Spirit Guide",
+       "text": "A small spirit follows you. Only you can see it. It can scout within #Room and warns you once per Scene."
+      },
+      {
+       "name": "Healing Herbs",
+       "text": "Once per Session, find a plant that does the work of any Lesser potion."
+      },
+      {
+       "name": "Drum and Rattle",
+       "text": "When you *Make Camp*, lead a song. Each #Companion who joins in clears 1 more Condition or regains 1 HP."
+      },
+      {
+       "name": "The Land Remembers",
+       "text": "Touch the ground to learn who passed here in the last week."
+      }
+     ],
+     "features": [
+      {
+       "name": "Ridden",
+       "text": "Once per Scene, let a Spirit into your body. Until the Scene ends, your weapon hits deal +1 ᴅᴍɢ of its kind, once per round."
+      },
+      {
+       "name": "Great Offering",
+       "text": "When your group joins your offering, everyone's next Spell or attack adds 1 {boost} die."
+      },
+      {
+       "name": "The Wild Fights Back",
+       "text": "When a fight starts outdoors, choose 1 foe. Roots, wind or beasts leave it **Harried**."
+      },
+      {
+       "name": "Spirit Walk",
+       "text": "Leave your body and walk among spirits. You can go through walls and see what's hidden, but touch nothing."
+      },
+      {
+       "name": "Peacemaker",
+       "text": "Beasts and nature spirits always hear you out before they attack."
+      },
+      {
+       "name": "Sacred Place",
+       "text": "When you *Make Camp* in the wild, bless the place. Nothing hostile can enter until you leave."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Voice of the Mountain",
+       "text": "Once per Session, ask the land for something as big as it is: a river moves, a pass opens, a forest walks. By morning, it's done."
+      },
+      {
+       "name": "Great Spirit",
+       "text": "1 of your Spirits becomes a great one. Its Spells add 1 {boost} die every time, and it can take a body and walk beside you."
+      }
+     ],
+     "signature": {
+      "name": "Call the Storm",
+      "level": 3,
+      "text": "Once per Session, the land itself answers. Your Casting Limit is 1 higher for 1 Spell, and it can't fail: a Failure counts as a Success with Threat."
+     },
+     "keepStartingMove": true,
+     "page": "*You speak for the land, and the land speaks through you. The spirits of wind and stone and beast know your name.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Shamans pick Willpower.\n- **HP:** 8\n- **Suggested Stats:** Willpower 3, Brawn 2, Intellect 2, Presence 2, Agility 1, Cunning 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Channeling, Rituals, Religion, Foraging, Animal Handling, Herbalism, Local Lore\n- **Suggested Traits:** Gentle, Patient, Devout, Watchful, Honest, Stubborn\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Speak for the Land\n\nYou can *Cast a Spell* by calling on a **Spirit** you're bonded with, for anything that fits it, or *Unleash a Spell* on a foe. You're a **Fullcaster**.\n\n**Commune.** Once per Scene, ask the Oracle what this place feels, wants or fears.\n\n**Offerings.** When you leave the spirits something that matters (food, a song, a promise you keep), your next 3 Spells each add 1 {boost} die. Once per Scene.\n\nIf you let the wild be harmed and do nothing, your Spells add 1 {setback} die until you make amends.\n\n**Your magic's own cost.** *The spirit wants something:* the Oracle names an offering you owe before you next *Make Camp*.\n\nYou're bonded with **2 Spirits**, and bond 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Spirit | What it does |\n| --- | --- |\n| **Spirit of the Wind** | Your Spells can call gusts, carry voices and slow falls. When one hits, push the foe to #Step. |\n| **Spirit of the Earth** | Your Spells can shape stone and soil. Once per Scene, take 2 less ᴅᴍɢ from a hit while you stand on the ground. |\n| **Spirit of Water** | Your Spells can call rain, mist and healing springs. The first #Being you heal with one each Scene regains 1 more HP. |\n| **Spirit of Beasts** | Animals understand you. Once per Scene, one scouts for you and tells you what it saw. |\n| **Spirit of Green Things** | Plants grow, grasp and hide at your word. Once per Scene, a Spell that hits also leaves the foe **Restrained**. |\n| **Spirit of Sky-Fire** | Your Spells can call lightning. When one hits, the foe is Suffering (shock) until the next round ends. |\n| **Ancestor Spirits** | Once per Scene, ask the dead of this place 1 question. |\n| **Spirit of Winter** | Your Spells can call frost and snow. Once per Scene, a Spell that hits also leaves the foe **Slowed**. Cold never hurts you. |\n| **Spirit of the Hearthfire** | Your Spells can call and quiet flames. Your camp's fire never goes out, and hides you from anything that hunts by night. |\n| **Spirit of the Moon** | Your Spells can call light, dreams and tides. You see in the dark. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Speaker** | You start with 2 Spirits. |\n| **City Shaman** | Your land is streets, rats, smoke and bells. *The wild* means your city, and its spirits answer you. |\n| **Stormborn** | You have no patience. You can call any of your Spirits without words or a focus, but offerings do nothing for you. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Speak for the Land (2 Spirits) |\n| 2 | A Feat |\n| 3 | Call the Storm · 1 more Spirit |\n| 4 | A Feat |\n| 5 | 1 more Spirit |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Spirit |\n| 8 | A Feat |\n| 9 | 1 more Spirit |\n| 10 | 1 more Spirit · Voice of the Mountain or Great Spirit |\n\n### Level 3: Call the Storm\n\nOnce per Session, the land itself answers. Your Casting Limit is 1 higher for 1 Spell, and it can't fail: a Failure counts as a Success with Threat.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **New Friend** | Bond with 1 more Spirit. |\n| **Weather Eye** | You know the weather for the next 3 days. Once per Session, change it. |\n| **Safe Passage** | In the wild, your group never gets lost, and the first danger of a journey passes you by. |\n| **Small Gods** | Every well, bridge and old tree has a spirit. It'll talk with you, and do 1 tiny favor. |\n| **Spirit Guide** | A small spirit follows you. Only you can see it. It can scout within #Room and warns you once per Scene. |\n| **Healing Herbs** | Once per Session, find a plant that does the work of any Lesser potion. |\n| **Drum and Rattle** | When you *Make Camp*, lead a song. Each #Companion who joins in clears 1 more Condition or regains 1 HP. |\n| **The Land Remembers** | Touch the ground to learn who passed here in the last week. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Ridden** | Once per Scene, let a Spirit into your body. Until the Scene ends, your weapon hits deal +1 ᴅᴍɢ of its kind, once per round. |\n| **Great Offering** | When your group joins your offering, everyone's next Spell or attack adds 1 {boost} die. |\n| **The Wild Fights Back** | When a fight starts outdoors, choose 1 foe. Roots, wind or beasts leave it **Harried**. |\n| **Spirit Walk** | Leave your body and walk among spirits. You can go through walls and see what's hidden, but touch nothing. |\n| **Peacemaker** | Beasts and nature spirits always hear you out before they attack. |\n| **Sacred Place** | When you *Make Camp* in the wild, bless the place. Nothing hostile can enter until you leave. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Voice of the Mountain** | Once per Session, ask the land for something as big as it is: a river moves, a pass opens, a forest walks. By morning, it's done. |\n| **Great Spirit** | 1 of your Spirits becomes a great one. Its Spells add 1 {boost} die every time, and it can take a body and walk beside you. |\n",
+     "versions": [
+      {
+       "name": "Speaker",
+       "text": "You start with 2 Spirits."
+      },
+      {
+       "name": "City Shaman",
+       "text": "Your land is streets, rats, smoke and bells. *The wild* means your city, and its spirits answer you."
+      },
+      {
+       "name": "Stormborn",
+       "text": "You have no patience. You can call any of your Spirits without words or a focus, but offerings do nothing for you."
+      }
+     ]
+    },
+    "witch": {
+     "key": "Cunning",
+     "suggested": {
+      "Cunning": 3,
+      "Agility": 2,
+      "Intellect": 2,
+      "Willpower": 2,
+      "Brawn": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Spellcraft",
+      "Herbalism",
+      "Rituals",
+      "Brewing",
+      "Medicine",
+      "Lying",
+      "Intimidation"
+     ],
+     "levels": [
+      "Hexcraft (2 Curses)",
+      "A Feat",
+      "Coven's Curse · 1 more Malice and Curse",
+      "A Feat",
+      "1 more Malice and Curse",
+      "A Feat",
+      "A Class Feature · 1 more Malice and Curse",
+      "A Feat",
+      "1 more Malice and Curse",
+      "1 more Malice and Curse · Crone's Word or Queen of Hexes"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Another Page",
+       "text": "Learn 1 more Curse."
+      },
+      {
+       "name": "Grudge",
+       "text": "You have 2 more Malice."
+      },
+      {
+       "name": "Bubbling Pot",
+       "text": "When you *Make Camp*, brew 1 Lesser potion you know, or a love, sleep or truth draught that works once."
+      },
+      {
+       "name": "Broom",
+       "text": "You own a broom, a pot or a rug that flies. It carries 1 person, not fast."
+      },
+      {
+       "name": "Taste of My Own",
+       "text": "When a foe leaves you Suffering, it's Suffering the same way."
+      },
+      {
+       "name": "Undo",
+       "text": "When you find who laid a curse, you know how to lift it."
+      },
+      {
+       "name": "Everyone Needs a Witch",
+       "text": "In any village, people come to your door at night. Hear 1 secret, or earn 25 Coin."
+      },
+      {
+       "name": "Bad Omen",
+       "text": "Once per Scene, say something will go wrong for someone. The Oracle picks when, and it does."
+      }
+     ],
+     "features": [
+      {
+       "name": "Spread",
+       "text": "When a Suffering foe drops, another foe within #Step of it is Suffering the same way."
+      },
+      {
+       "name": "Feed on Pain",
+       "text": "Once per Scene, when a foe drops from Suffering, regain 1 Malice and 2 HP."
+      },
+      {
+       "name": "White Magic",
+       "text": "Your Hex can be kind. Once per Scene, a #Being in #Touch regains 1 HP when each round ends, until the Scene ends (3 HP at most)."
+      },
+      {
+       "name": "Long Curse",
+       "text": "Once per Session, lay a curse that lasts until someone meets a condition you set. Agree on what it does with the Oracle."
+      },
+      {
+       "name": "Circle of Three",
+       "text": "When 2 #Companions hold your hands, they add 2 {boost} dice to your Spell. Once per Scene."
+      },
+      {
+       "name": "Crooked House",
+       "text": "Your home follows you. Where you *Make Camp*, there's a door, a fire and a kettle, and strangers walk past."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Crone's Word",
+       "text": "Once per Session, say what will happen to a foe within a year and a day. It comes true."
+      },
+      {
+       "name": "Queen of Hexes",
+       "text": "Your Suffering always costs a foe 2 HP each round, and can't be dealt with until you say."
+      }
+     ],
+     "signature": {
+      "name": "Coven's Curse",
+      "level": 3,
+      "text": "**Maneuver.** Once per Session, each foe within #Room is Suffering in a way you choose."
+     },
+     "keepStartingMove": true,
+     "page": "*You curse, you rot, you burn. Suffering is your craft, and you know exactly how to make them hurt.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Witchs pick Cunning.\n- **HP:** 8\n- **Suggested Stats:** Cunning 3, Agility 2, Intellect 2, Willpower 2, Brawn 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Spellcraft, Herbalism, Rituals, Brewing, Medicine, Lying, Intimidation\n- **Suggested Traits:** Sly, Blunt, Curious, Patient, Suspicious, Gentle\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Hexcraft\n\nYou can *Unleash a Spell* to curse, wither, sicken or burn a foe, and *Cast a Spell* for any other witchcraft. You're a **Fullcaster**.\n\n**Hex.** When your Spell deals ᴅᴍɢ to a foe, it's also Suffering in a way you choose (cursed, burning, poisoned, withering). It loses 1 HP when each round ends, until the Scene ends or someone deals with the cause. You always see who is Suffering, and why.\n\n**Malice.** You have **2**, and 1 more at Levels 3, 5, 7, 9 and 10. Fill it when you *Make Camp*, and regain 1 when you *Take a Breather*. Spend it on your **Curses**, each a **Maneuver**.\n\n**Your magic's own cost.** *It splashes back:* you take the same Suffering until the Scene ends.\n\nYou know **2 Curses**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Curse | What it does |\n| --- | --- |\n| **Fester** | Spend 1 Malice. Until the Scene ends, Suffering costs a foe within #Room 2 HP each round, not 1. |\n| **Transfer** | Spend 1 Malice. Move Suffering from you or a #Companion to a foe within #Room. |\n| **Baleful Gaze** | Spend 1 Malice. A foe you can see marks 1 Escalation and is Suffering (cursed). |\n| **Rot** | Spend 1 Malice. The armor of a foe within #Step rots. It can't #Block until the Scene ends. |\n| **Burn Out** | Spend 1 Malice. A foe's Suffering goes off at once. It loses 3 HP, and the Suffering ends. |\n| **Witch's Bargain** | Spend 1 Malice. A #Being agrees to 1 deal with you. If it breaks the deal, it's Suffering (cursed) until it makes it right. |\n| **Witch's Familiar** | You have a familiar, like a cat, a crow or a toad. It scouts for you, and you can cast from where it is. It needs no Malice. |\n| **Evil Eye** | Spend 1 Malice. The next roll against a foe within #Room upgrades 1 die. |\n| **Clumsy Hands** | Spend 1 Malice. A foe within #Room is **Harried**, and drops what it's holding if it isn't its weapon. |\n| **Toad** | Spend 2 Malice. A Mob or a rude #Nonplayer within #Step is a toad until the Scene ends. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Hex-Witch** | You start with 2 Curses and 2 Malice. |\n| **Green Witch** | You brew as well as curse. When you *Make Camp*, make 2 salves. As a **Maneuver**, each gives 2 HP or ends Suffering. You have 1 less Malice. |\n| **Cursed Witch** | You carry a curse of your own. Name it with the Oracle. When it makes your life worse, regain 1 Malice, once per Scene. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Hexcraft (2 Curses) |\n| 2 | A Feat |\n| 3 | Coven's Curse · 1 more Malice and Curse |\n| 4 | A Feat |\n| 5 | 1 more Malice and Curse |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Malice and Curse |\n| 8 | A Feat |\n| 9 | 1 more Malice and Curse |\n| 10 | 1 more Malice and Curse · Crone's Word or Queen of Hexes |\n\n### Level 3: Coven's Curse\n\n**Maneuver.** Once per Session, each foe within #Room is Suffering in a way you choose.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Another Page** | Learn 1 more Curse. |\n| **Grudge** | You have 2 more Malice. |\n| **Bubbling Pot** | When you *Make Camp*, brew 1 Lesser potion you know, or a love, sleep or truth draught that works once. |\n| **Broom** | You own a broom, a pot or a rug that flies. It carries 1 person, not fast. |\n| **Taste of My Own** | When a foe leaves you Suffering, it's Suffering the same way. |\n| **Undo** | When you find who laid a curse, you know how to lift it. |\n| **Everyone Needs a Witch** | In any village, people come to your door at night. Hear 1 secret, or earn 25 Coin. |\n| **Bad Omen** | Once per Scene, say something will go wrong for someone. The Oracle picks when, and it does. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Spread** | When a Suffering foe drops, another foe within #Step of it is Suffering the same way. |\n| **Feed on Pain** | Once per Scene, when a foe drops from Suffering, regain 1 Malice and 2 HP. |\n| **White Magic** | Your Hex can be kind. Once per Scene, a #Being in #Touch regains 1 HP when each round ends, until the Scene ends (3 HP at most). |\n| **Long Curse** | Once per Session, lay a curse that lasts until someone meets a condition you set. Agree on what it does with the Oracle. |\n| **Circle of Three** | When 2 #Companions hold your hands, they add 2 {boost} dice to your Spell. Once per Scene. |\n| **Crooked House** | Your home follows you. Where you *Make Camp*, there's a door, a fire and a kettle, and strangers walk past. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Crone's Word** | Once per Session, say what will happen to a foe within a year and a day. It comes true. |\n| **Queen of Hexes** | Your Suffering always costs a foe 2 HP each round, and can't be dealt with until you say. |\n",
+     "versions": [
+      {
+       "name": "Hex-Witch",
+       "text": "You start with 2 Curses and 2 Malice."
+      },
+      {
+       "name": "Green Witch",
+       "text": "You brew as well as curse. When you *Make Camp*, make 2 salves. As a **Maneuver**, each gives 2 HP or ends Suffering. You have 1 less Malice."
+      },
+      {
+       "name": "Cursed Witch",
+       "text": "You carry a curse of your own. Name it with the Oracle. When it makes your life worse, regain 1 Malice, once per Scene."
       }
      ]
     }
