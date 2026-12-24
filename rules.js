@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798085787475,
-  "version": "v2.45",
-  "vname": "New Paths"
+  "stamp": 1798086376321,
+  "version": "v2.46",
+  "vname": "Costume Trunk"
  },
  "ref": {
   "notes": {
