@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798096615041,
-  "version": "v2.55",
-  "vname": "Even Marks"
+  "stamp": 1798096928637,
+  "version": "v2.56",
+  "vname": "Curtain Call"
  },
  "ref": {
   "notes": {
