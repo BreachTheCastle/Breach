@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798126809846,
-  "version": "v2.75",
-  "vname": "Hold Steady"
+  "stamp": 1798127302434,
+  "version": "v2.76",
+  "vname": "Made Up Your Mind"
  },
  "ref": {
   "notes": {

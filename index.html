@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798126809846">
+<meta name="bh-build" content="1798127302434">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1770,9 +1770,10 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-was { font-size: 12px; margin-top: 4px; }
 .rules .res, .e2-rules .res { margin: 5px 0; padding: 3px 8px 3px 10px; border-left: 3px solid var(--oc, #888); border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--oc, #888) 8%, transparent); }
 .res.res-success, .res.res-plus, .res.res-triumph { --oc: var(--r-hit); } .res.res-threat, .res.res-advantage { --oc: var(--r-mixed); } .res.res-failure, .res.res-despair { --oc: var(--r-miss); }
-.e2-move .rules ul, .e2-rules ul, .e2-turn ul { list-style: none; padding-left: 1.15em; margin: 4px 0; }
-.e2-move .rules ul > li, .e2-rules ul > li { position: relative; margin: 3px 0; }
-.e2-move .rules ul > li::before, .e2-rules ul > li::before { content: "✦"; position: absolute; left: -1.15em; color: var(--cc, var(--accent)); font-size: .85em; top: .1em; }
+/* One bullet everywhere: the ✦ replaces the browser's own. */
+.rules ul, .e2-adds, .eos-gm, .tip-list, .e2-move .rules ul, .e2-rules ul, .e2-turn ul { list-style: none; padding-left: 1.15em; margin: 4px 0; }
+.rules ul > li, .e2-adds > li, .eos-gm > li, .tip-list > li, .e2-turn ul > li, .e2-move .rules ul > li, .e2-rules ul > li { position: relative; margin: 3px 0; }
+.rules ul > li::before, .e2-adds > li::before, .eos-gm > li::before, .tip-list > li::before, .e2-turn ul > li::before, .e2-move .rules ul > li::before, .e2-rules ul > li::before { content: "✦"; position: absolute; left: -1.15em; color: var(--cc, var(--accent)); font-size: .85em; top: .1em; }
 .e2-move .rules h3, .e2-move .rules h4 { font-size: 15px; margin: 8px 0 2px; color: var(--cc, var(--accent)); }
 .e2-key { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px 6px; font-size: 12.5px; margin-top: 3px; }
 .e2-key-i { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
@@ -1830,9 +1831,8 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .mv .mv-row .res-k { display: flex; margin: 0; }
 .mv-row:not([open]) .res-t { display: block; font-size: .94em; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .82; }
 .mv-row[open] .res-names { display: none; }
-.mv-row > ul { padding: 0 9px 7px 26px; }
+.rules .mv .mv-row > ul { padding: 0 9px 7px 26px; }
 .mv-rest { margin: 5px 0 2px; font-size: .95em; } .mv-rest > summary { cursor: pointer; width: fit-content; min-height: 26px; line-height: 26px; font-weight: 700; } .mv-rest > summary .hint { font-weight: 400; }
-.rules .mv ul { list-style: disc; }
 .e2-which { display: flex; gap: 6px; align-items: center; margin: 4px 0; font-size: 13px; } .e2-which select { flex: 1; min-width: 0; }
 .e2-adds { margin: 4px 0; padding-left: 18px; } .e2-adds li { margin: 2px 0; }
 .way-all { margin-top: 4px; font-size: 14px; } .way-all > summary { cursor: pointer; width: fit-content; } .way-all p { margin: 3px 0; } .way-all .label { display: block; margin: 8px 0 2px; }
@@ -3117,7 +3117,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798126809846"></script>
+<script src="rules.js?v=1798127302434"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4252,7 +4252,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798126809846"></script>
+<script src="cloud.js?v=1798127302434"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6740,10 +6740,13 @@ const rankFromLevel = s => !!(s?.e2 && !E2R().classes?.[s.cls]);
 function syncCoreRank(s) { if (rankFromLevel(s) && s.move) s.move.tier = coreRank(Math.max(1, +s.level || 1)); }
 /** Some classes let you choose which version of their core Move you play. The first one is the usual one. */
 function e2Version() { const v = e2Class()?.versions; return v?.length ? (v.find(x => x.name === sheet().e2.version) || v[0]).name : ""; }
+let verOpenFor = null;   // the character whose version list was opened again with Change
 function e2VersionHtml() {
   const v = e2Class()?.versions; if (!v?.length) return "";
-  const cur = e2Version();
-  return `<div class="e2-ver"><div class="move-heading">${withTip("Your version", "Choose 1 when you make your character. You can change it at Level Up if the Oracle agrees.", "label")}</div><div class="e2-ver-opts">${v.map(x => `<button class="e2-ver-opt${x.name === cur ? " on" : ""}" data-action="e2-version" data-v="${escapeHtml(x.name)}" aria-pressed="${x.name === cur}"><b>${escapeHtml(x.name)}</b><span>${e2fmt(x.text)}</span></button>`).join("")}</div>${onceTick(cur, v.find(x => x.name === cur).text)}</div>`;
+  const cur = e2Version(), picked = v.some(x => x.name === sheet().e2.version), mine = v.find(x => x.name === cur);
+  // Once chosen it is one line: the name (hover it for what it does) and a way back to the list.
+  if (picked && verOpenFor !== currentId) return `<div class="e2-ver row"><span class="label">Your version</span>${withTip(`<b>${escapeHtml(cur)}</b>`, `**${cur}.** ${mine.text}`)}${onceTick(cur, mine.text)}<button class="btn small outline" data-action="e2-version-open">Change</button></div>`;
+  return `<div class="e2-ver"><div class="move-heading">${withTip("Your version", "Choose 1 when you make your character. You can change it at Level Up if the Oracle agrees.", "label")}${picked ? ` <button class="btn small outline" data-action="e2-version-hide">Hide</button>` : ""}</div><div class="e2-ver-opts">${v.map(x => `<button class="e2-ver-opt${x.name === cur ? " on" : ""}" data-action="e2-version" data-v="${escapeHtml(x.name)}" aria-pressed="${x.name === cur}"><b>${escapeHtml(x.name)}</b><span>${e2fmt(x.text)}</span></button>`).join("")}</div>${onceTick(cur, mine.text)}</div>`;
 }
 function drawStartingMoveSection() {
   const s = sheet();
@@ -15058,7 +15061,9 @@ document.addEventListener("click", e => {
     case "cw-pick": cwPick(el.dataset.cls); break;
     case "new-scene": newScene(); break;
     case "gm-grp-prog": { const id = el.dataset.id, sh = grpGet(id) || {}; const next = { ...sh, prog: Math.max(0, Math.min(3, +el.dataset.n || 0)) }; const up = groupLevelUp(next); if (up) setStatus(`Group Level ${up}!`); grpPush(id, next).then(() => { applySharedGroups({ quiet: true }); render(); }); break; }
-    case "e2-version": { e2().version = el.dataset.v; changed(true); break; }
+    case "e2-version": { e2().version = el.dataset.v; verOpenFor = null; changed(true); break; }
+    case "e2-version-open": verOpenFor = currentId; render(); break;
+    case "e2-version-hide": verOpenFor = null; render(); break;
     case "breather": breatherDialog(); break;
     case "breather-apply": applyBreather(); break;
     case "clear-field": { setField(el.dataset.path, ""); changed(true); break; }
