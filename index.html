@@ -2507,8 +2507,8 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 /* Dark mode: divider names, the stat builder's tick line and chips are lifted toward white. */
 :root[data-theme="dark"] :is(.sd-name, .e2-sb-status, .chip:not(.strong):not(.bad)) { color: color-mix(in srgb, var(--ink) 85%, #fff); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.sd-name, .e2-sb-status, .chip:not(.strong):not(.bad)) { color: color-mix(in srgb, var(--ink) 85%, #fff); } }
-:root[data-theme="dark"] :is(.st-BRA, .st-INT, .st-WIL, .st-CUN) { filter: brightness(1.15); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.st-BRA, .st-INT, .st-WIL, .st-CUN) { filter: brightness(1.15); } }
+:root[data-theme="dark"] .st-BRA{color:#ff8a80} :root[data-theme="dark"] .st-INT{color:#7fb2f5} :root[data-theme="dark"] .st-CUN{color:#4fd0dc} :root[data-theme="dark"] .st-WIL{color:#b99cf0}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .st-BRA{color:#ff8a80} :root:not([data-theme="light"]) .st-INT{color:#7fb2f5} :root:not([data-theme="light"]) .st-CUN{color:#4fd0dc} :root:not([data-theme="light"]) .st-WIL{color:#b99cf0} }
 /* Key Stat is a label, not a button. */
 .e2-sb-row.key .chip.strong { cursor: default; pointer-events: none; }
 /* Header counts (Packs, Coin, Attuned): plain capitals. */
@@ -3261,11 +3261,15 @@ const PRED_TIPS = {
   Invisible: "Can't be seen except by magic, and #Foe attacks against it deal 1 less ᴅᴍɢ. Ends when the card says, or when it attacks.",
 };
 const STAT_TIPS = {
-  AGI: "Your whole body, moving fast: running, jumping, dodging, climbing, reacting first. Big, quick moves.",
+  BRA: "Fight up close, lift, break, carry, endure.",
+  AGI: "Shoot, dodge, climb, sneak, ride, steer, or work with your hands.",
+  INT: "Recall lore, work out how something works, tend a wound.",
+  CUN: "Lie, cheat, read people, spot a trap.",
+  WIL: "Bear pain, resist fear, coercion, magic and temptation.",
   FIN: "Your hands and fine control: aiming, sneaking, picking locks, sleight of hand, delicate work. Small, careful moves.",
   INS: "What your senses and gut tell you right now: noticing, tracking, reading people and danger. What's in front of you.",
   KNO: "What you've studied and can work out: reasoning, planning, puzzles, how things work. What's in your head. (Remembering lore is Recall Lore, which doesn't roll KNO.)",
-  PRE: "Charming, performing, deceiving, intimidating, making an impression.",
+  PRE: "Charm, lead, bargain, perform, command a room.",
   STR: "Raw physical power: lifting, overpowering, breaking through.",
   VIG: "Enduring strain, exhaustion, and harm. Sets your HP and Toughness.",
 };
@@ -3970,7 +3974,7 @@ const stripRich = s => String(s ?? "").replace(/\[\/?(?:u|s|c|bg|size)(?:=[^\]]*
 
 const AUTO_BOLD = /(?<![#\w*])((?:\d+\s+)?(?:Hope|Stress|Experience|Fear|Face Death|Make Camp|Take a Breather|Level Up|End the Session|Enjoy Downtime|Protect Another|Face the Odds|Cast a Spell|Unleash a Spell|Steel Yourself|Gird Your Mind|Wild Surge|Treat a Debility|Forge a Bond|Push Yourself|Depth|Grief|Growth|Practice|Condition|Conditions|Debility|Debilities|Afflictions?|Ward|Bloodied|Helpless|Pinned|Restrained|[ᴀ-ᴢ]{3}))(?![\w*])/g;
 const AUTO_BI = /(?<=Gain one )ʟᴇᴠᴇʟ\s+ᴜᴘ|(?<=Achieve a )Breakthrough|(?<=Broaden Your )Training|(?<=Unlock your )Moment of Heroism/gi;
-const AUTO_ITAL = /(?<![\w*])((?:[Oo]nce per (?:session|Scene|day)|[Oo]nce a (?:session|Scene|day)|Examples?:|Note:|e\.g\.))/g;
+const AUTO_ITAL = /(?<![\w*])((?:[Oo]nce (?:per|a) (?:[Ss]cene|[Ss]ession|[Cc]amp|[Rr]ound|[Ff]ight|day)|Examples?:|Note:|e\.g\.))/g;
 const AUTO_BOLD2 = /(?<![#\w*])((?:\d+\s+)?(?:Key Stat|Casting Limit|Tier \d+|Physical Toughness|Magical Toughness|Toughness|Resilient|Vulnerable|Uses?|HP|Domain Cards?|Level|Practice|Path|Bond|Struggle|Talent|Flaws?|Drive|Knacks?|Flux|Metamagic|Fate Die|Spend|Roll\+\w+|[+\-−]\s?(?:AGI|FIN|INS|KNO|PRE|STR|VIG|Key)|(?:AGI|FIN|INS|KNO|PRE|STR|VIG)))(?![\w*])/g;
 const AUTO_QUOTE = /([“"][^“”"\n]{3,120}[”"])/g;
 let moveNameRe = null, moveNameStamp = null;
@@ -4063,7 +4067,9 @@ const autoSymbols = s => String(s).replace(/\b(Boost|Setback|Challenge|Difficult
   .replace(/\b(\d+) (Advantage|Threat|Triumph|Despair)\b/g, (m, n, w) => `${n} {${w.toLowerCase()}}`);
 function formatRules(text, opts = {}) {
   if (typeof text === "string" && opts.symbols !== false) text = autoSymbols(text);
-  const h = formatRulesBase(text, opts);
+  let h = formatRulesBase(text, opts);
+  // A Move named alone in italics shows its text on hover, the same as on the rules pages.
+  if (opts.tips !== false) h = h.replace(/<i>([A-Z][^<>]{2,40})<\/i>/g, (m, t) => { const tip = window.bhMoveTip(t.replace(/&#39;/g, "'")); return tip ? `<i class="tip move-ref" data-tip="${escapeHtml(tip).replace(/\n/g, "&#10;").replace(/#(?=[A-Z])/g, "&#35;")}">${t}</i>` : m; });
   if (!window.BHMD || !/\{(?:die:|sym:)?[a-z]+\}/.test(h)) return h;
   return h.replace(/\{die:([a-z]+)\}/g, (m, k) => BHMD.die(k) || m)
     .replace(/\{sym:([a-z]+)\}/g, (m, k) => BHMD.sym(k) || m)
@@ -4104,7 +4110,7 @@ function formatRulesBase(text, opts = {}) {
          .replace(/(^|[^*\w])\*(?!\s)(.+?)\*(?!\w)/g, "$1<i>$2</i>");
     s = s.replace(/❮([^❯]{1,8})❯/g, (m, r) => `<span class="roll ${rollClass(r)}">❮${r}❯</span>`);
     // Stats and Afflictions always look the same wherever they're named.
-    s = s.replace(/(^|[\s(\/,>+−-])(\+?)(AGI|FIN|INS|KNO|PRE|STR|VIG)\b/g, (m, pre, plus, st) => `${pre}<span class="statw st-${st}${tips ? " tip" : ""}"${tips ? ` data-tip="${escapeHtml(STAT_TIPS[st] || "")}"` : ""}>${plus}${st}</span>`);
+    s = s.replace(/(^|[\s(\/,>+−-])(\+?)(BRA|AGI|INT|CUN|WIL|PRE|FIN|INS|KNO|STR|VIG)\b/g, (m, pre, plus, st) => `${pre}<span class="statw st-${st}${tips ? " tip" : ""}"${tips ? ` data-tip="${escapeHtml(STAT_TIPS[st] || "")}"` : ""}>${plus}${st}</span>`);
     // Game terms are marked explicitly in the rules text as [[Term]]: Afflictions get their colour, Burdens and other terms get a hover tip.
     s = s.replace(/\[\[([^\]\n]{1,40})\]\]/g, (m, w) => {
       if (AFFLICTIONS.includes(w)) return `<span class="affw${tips && R.aff?.[w] ? " tip" : ""}" style="color:${AFFLICTION_COLOUR[w] || "inherit"}"${tips && R.aff?.[w] ? ` data-tip="${escapeHtml(stripMarks(R.aff[w]).replace(/'/g, "’")).replace(/#/g, "&#35;").replace(/\n/g, "&#10;").replace(/&lt;br&gt;/g, "&#10;")}"` : ""}>${w}</span>`;
@@ -8360,13 +8366,14 @@ function e2CondSection() {
     const again = e.conds[c.name] && E2_CLEARABLE.includes(c.name) ? `<button class="btn small outline cond-again" data-action="cond-again" data-c="${escapeHtml(c.name)}" title="A rule gives you ${escapeHtml(c.name)} again">Take again</button>` : "";
     return `<div class="e2-cond${e.conds[c.name] ? " on" : ""}">${tickBox(`e2.conds.${c.name}`, false, c.name)}<div><b>${escapeHtml(c.name)}</b> ${again}<span class="hint keep">${e2fmt(eff)}</span>${ends ? `<div class="e2-ends"><span class="e2-ends-k">Usually ends</span> ${e2fmt(ends)}</div>` : ""}</div></div>`;
   };
-  // The 4th of Angry, Exhausted, Ashamed, Afraid and Torn is Reach Your Limit; one you already have is Face Desolation.
+  // The 4th of Angry, Exhausted, Ashamed, Afraid and Torn is Reach Your Limit (the 5th with the Stamina Talent); one you already have is Face Desolation.
+  const hasTalent = n => (sheet()?.talents || []).includes(n), capFeel = hasTalent("Stamina") ? 5 : 4;
   const nFeel = E2_CLEARABLE.filter(c => e.conds[c]).length;
-  const limit = nFeel >= 4 ? `<div class="callout bad">${nFeel} Conditions marked: <b>Reach Your Limit</b>. Clear them all, then act out an outburst.</div>`
-    : nFeel === 3 ? `<div class="callout">3 of 4 marked: one more is <b>Reach Your Limit</b>.</div>` : "";
+  const limit = nFeel >= capFeel ? `<div class="callout bad">${nFeel} Conditions marked: <b>Reach Your Limit</b>. Clear them all, then act out an outburst.</div>`
+    : nFeel === capFeel - 1 ? `<div class="callout">${nFeel} of ${capFeel} marked: one more is <b>Reach Your Limit</b>.</div>` : "";
   // Hold Your Breath: BRA + 2, +1 more after a deep breath. With none left, each Move costs 1 HP.
-  const bMax = Math.max(1, cardStatValue("Brawn") + 3);
-  const breath = `<details class="e2-breath"${(+e.breath || 0) ? " open" : ""}><summary>Breath <span class="hint keep">when you can't safely breathe</span></summary><div class="row" style="gap:6px">${pips("e2.breath", bMax, "Breath")}<span class="hint keep">Start with BRA + 2 (+1 with a deep breath). Spend 1 per Move without safe air. With none left, each Move costs 1 HP.</span></div></details>`;
+  const deep = hasTalent("Deep Lungs"), bMax = Math.max(1, (cardStatValue("Brawn") + 3 + (deep ? 2 : 0)) * (deep ? 2 : 1));
+  const breath = `<details class="e2-breath"${(+e.breath || 0) ? " open" : ""}><summary>Breath <span class="hint keep">when you can't safely breathe</span></summary><div class="row" style="gap:6px">${pips("e2.breath", bMax, "Breath")}<span class="hint keep">Start with BRA + 2 (+1 with a deep breath${deep ? ", +2 from Deep Lungs, doubled in bad air" : ""}). Spend 1 per Move without safe air. With none left, each Move costs 1 HP.</span></div></details>`;
   return section("conditions", "Conditions", e2StrainHtml() + limit + list.map(row).join("") + breath
     + (isHauling() && !e.conds.Encumbered ? `<div class="hint">You're carrying more than you can: mark Encumbered.</div>` : "")
     + (armorTooHeavy() && !e.conds.Encumbered ? `<div class="hint">Your armor needs more Brawn than you have: you're Encumbered while you wear it.</div>` : ""));
