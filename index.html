@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798123374379">
+<meta name="bh-build" content="1798123521507">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3114,7 +3114,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798123374379"></script>
+<script src="rules.js?v=1798123521507"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4249,7 +4249,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798123374379"></script>
+<script src="cloud.js?v=1798123521507"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -5111,7 +5111,7 @@ const stripRich = s => String(s ?? "").replace(/\[\/?(?:u|s|c|bg|size)(?:=[^\]]*
 
 const AUTO_BOLD = /(?<![#\w*])((?:\d+\s+)?(?:Hope|Stress|Experience|Fear|Face Death|Make Camp|Take a Breather|Level Up|End the Session|Enjoy Downtime|Protect Another|Face the Odds|Cast a Spell|Unleash a Spell|Steel Yourself|Gird Your Mind|Wild Surge|Treat a Debility|Forge a Bond|Push Yourself|Depth|Grief|Growth|Practice|Condition|Conditions|Debility|Debilities|Afflictions?|Ward|Bloodied|Helpless|Pinned|Restrained|[ᴀ-ᴢ]{3}))(?![\w*])/g;
 const AUTO_BI = /(?<=Gain one )ʟᴇᴠᴇʟ\s+ᴜᴘ|(?<=Achieve a )Breakthrough|(?<=Broaden Your )Training|(?<=Unlock your )Moment of Heroism/gi;
-const AUTO_ITAL = /(?<![\w*])((?:[Oo]nce (?:per|a) (?:[Ss]cene|[Ss]ession|[Cc]amp|[Rr]ound|[Ff]ight|day)|Examples?:|Note:|e\.g\.))/g;
+const AUTO_ITAL = /(?<![\w*])((?:[Oo]nce (?:per|a) (?:[Ss]cene|[Ss]ession|[Cc]amp|[Rr]ound|[Ff]ight|day)(?![a-z])|Examples?:|Note:|e\.g\.))/g;
 const AUTO_BOLD2 = /(?<![#\w*])((?:\d+\s+)?(?:Key Stat|Casting Limit|Tier \d+|Physical Toughness|Magical Toughness|Toughness|Resilient|Vulnerable|Uses?|HP|Domain Cards?|Level|Practice|Path|Bond|Struggle|Talent|Flaws?|Drive|Knacks?|Flux|Metamagic|Fate Die|Spend|Roll\+\w+|[+\-−]\s?(?:AGI|FIN|INS|KNO|PRE|STR|VIG|Key)|(?:AGI|FIN|INS|KNO|PRE|STR|VIG)))(?![\w*])/g;
 const AUTO_QUOTE = /([“"][^“”"\n]{3,120}[”"])/g;
 let moveNameRe = null, moveNameStamp = null;
@@ -5264,7 +5264,7 @@ function formatRulesBase(text, opts = {}) {
     const plines = par.split("\n");
     if (/^\|\s*\*\*As written\*\*\s*\|\s*\*\*Cost\*\*/.test(par)) return gearCards(par, opts);
     if (plines.length && plines.every(l => /^\|.*\|\s*$/.test(l.trim()))) {
-      const cell = c => formatRules(c.trim(), opts).replace(/^<p>|<\/p>$/g, "");
+      const cell = c => formatRules(c.trim().replace(/ (?:\/ )?(?=✦ )/g, "\n"), opts).replace(/^<p>|<\/p>$/g, "");   // each ✦ option in a cell gets its own line
       const rows = plines.map(l => l.trim().replace(/^\||\|$/g, "").split("|"));
       return `<div class="doc-table-wrap"><table class="doc-table"><thead><tr>${rows[0].map(c => `<th>${cell(c.replace(/\*\*/g, ""))}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map(c => `<td>${cell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }
@@ -11046,9 +11046,11 @@ const MK_MATS = ["Metal (Iron)", "Metal (Steel)", "Metal (Silver)", "Metal (Bras
 const MK_AMMO = ["Arrows", "Bolts", "Stones", "Darts", "Lead Shot", "Cartridges", "Shells", "Cannonballs", "Mana Shot", "Reagents"];
 const MK_HOLDS = [["", "Anything"], ["weapons", "Weapons"], ["small weapons", "1-slot weapons"], ["ammo", "Ammunition"], ["tools", "Tools and Books"], ["consumables", "Potions, vials and Medicine"], ["small items", "1-slot items, no weapons"]];
 /** What a Book does once you finish it: [choice, rule text]. Text that starts in lower case follows "When the Scene ends,". */
-const BOOK_EFFECTS = [["Clear Angry", "clear Angry."], ["Clear Exhausted", "clear Exhausted."], ["Clear Ashamed", "clear Ashamed."], ["Clear Afraid", "clear Afraid."], ["Clear Torn", "clear Torn."], ["Restore 3 HP", "restore 3 HP."], ["Boost die on your next Move", "add 1 Boost die to your next Move."], ["Can't become Afraid next Scene", "you can't become Afraid until the end of the next Scene."], ["End a poison, sickness or curse", "end one [[Suffering]] caused by venom, sickness or a curse."], ["Something else", ""]];
+const BOOK_EFFECTS = [["Clear Angry", "clear Angry."], ["Clear Exhausted", "clear Exhausted."], ["Clear Ashamed", "clear Ashamed."], ["Clear Afraid", "clear Afraid."], ["Clear Torn", "clear Torn."], ["Restore 3 HP", "restore 3 HP."], ["Clear 2 Strain", "clear 2 Strain."], ["Clear 1 Strain, and the same for listeners", "clear 1 Strain. So does each #Companion who listened."], ["Clear 1 Condition for a listener", "clear 1 Condition for a #Companion you read it to."], ["Clear 1 Suffering", "clear 1 [[Suffering]]."], ["Clear a spell on you", "clear 1 spell that is still affecting you."], ["Restore 1 Use of a Tool", "restore 1 Use of a Tool you carry."], ["Something else", ""]];
+/** Choices the form no longer offers. Books already made with them keep their text. */
+const BOOK_OLD = [["Boost die on your next Move", "add 1 Boost die to your next Move."], ["Can't become Afraid next Scene", "you can't become Afraid until the end of the next Scene."], ["End a poison, sickness or curse", "end one [[Suffering]] caused by venom, sickness or a curse."]];
 const bookRule = c => {
-  const e = BOOK_EFFECTS.find(x => x[0] === c.study) || BOOK_EFFECTS[0];
+  const e = [...BOOK_EFFECTS, ...BOOK_OLD].find(x => x[0] === c.study) || BOOK_EFFECTS[0];
   const own = String(c.studyOwn || "").trim(), t = e[1] || (own && !/[.!?*]$/.test(own) ? own + "." : own);
   return "Spend the Scene to Study a Book." + (!t ? "" : " When the Scene ends, " + (/^[A-Z][a-z' ]/.test(t) && !/^I\b/.test(t) ? t[0].toLowerCase() + t.slice(1) : t));
 };
@@ -11104,7 +11106,7 @@ function mkRead(x) {
   } else if (c.type === "Armor" && (m = MK_RE_ARMOR.exec(d))) {
     Object.assign(c, { tier: m[1] || word || "Common", uses: m[2] || c.uses, brawn: +m[3] || 0, weight: m[4], mat: m[5] || "", details: (m[6] || "").trim() });
   } else if (c.type === "Book" && (m = /^(?:\(Book(?:, (\S+) Cost)?\)\. )?Spend the Scene to Study a Book\.\s*(?:(When the Scene ends, )?([^*\n]+?\.))?(?:\s*(\*[\s\S]*)|\n+([\s\S]*))?$/.exec(d))) {
-    const t = (m[2] ? m[3] : m[3] || "").trim(), e = BOOK_EFFECTS.find(b => b[1] && b[1] === t && m[2]);
+    const t = (m[2] ? m[3] : m[3] || "").trim(), e = [...BOOK_EFFECTS, ...BOOK_OLD].find(b => b[1] && b[1] === t && m[2]);
     Object.assign(c, { cost: m[1] || c.cost, study: e ? e[0] : "Something else", studyOwn: e ? "" : t, details: (m[4] || m[5] || "").trim() });
   } else if (c.type === "Tool" || c.type === "Item") {
     m = /^\((?:Tool(?:, )?)?(?:(\d+) Uses?(?:, )?)?(?:(\d+) Cost)?\)\.\s*([\s\S]*)$/.exec(d);
@@ -11274,7 +11276,7 @@ function mkForm(c, tags, at, extra = "") {
     rows.push(`<div class="row wrap">${pick("weight", "Weight", ["Featherweight", "Medium", "Heavy"], c.weight || "Medium")}${box("uses", "Uses", { num: 1 })}${pick("blockN", "Mark a Use to block", [["0", "Nothing"], ["1", "1 ᴅᴍɢ"], ["2", "2 ᴅᴍɢ"], ["3", "3 ᴅᴍɢ"]], String(+b[1] || 0))}${+b[1] ? pick("blockT", "From", [["All", "Any hit"], "Physical", "Magical", ...Object.keys(T), ...Object.values(T).flat().filter(t => t !== "Force")], b[2]) : ""}</div>
     <div class="row wrap">${pick("brawn", "Brawn needed", [["0", "None"], "1", "2", "3", "4"], String(+c.brawn || 0), "With less Brawn than this, you're Encumbered while you wear it.")}${box("mat", "Made of", { list: "mkMats" })}${list("mkMats", MK_MATS)}</div>`);
   }
-  if (k === "Book") rows.push(`<div class="row wrap">${pick("study", "When you finish it", BOOK_EFFECTS.map(x => x[0]), c.study || BOOK_EFFECTS[0][0])}</div>${(c.study === "Something else") ? box("studyOwn", "When the Scene ends…", { wide: 1, ph: "you know the way into the drowned library." }) : ""}
+  if (k === "Book") rows.push(`<div class="row wrap">${pick("study", "When you finish it", [...BOOK_EFFECTS, ...BOOK_OLD.filter(x => x[0] === c.study)].map(x => x[0]), c.study || BOOK_EFFECTS[0][0])}</div>${(c.study === "Something else") ? box("studyOwn", "When the Scene ends…", { wide: 1, ph: "you know the way into the drowned library." }) : ""}
     <div class="hint keep">To use a Book, spend a Scene reading it with <i>Study a Book</i>. One Book per Scene.</div>`);
   if (k === "Tool" || k === "Item") rows.push(`<div class="row wrap">${box("uses", "Uses", { num: 1, tip: "How many times it can be used before it runs out. Leave empty if it never does." })}</div>`);
   if (k === "Carrier" && !c.noHead) rows.push(`<div class="row wrap">${box("cw", "Slots wide", { num: 1, min: 1, max: 8 })}${box("ch", "Slots tall", { num: 1, min: 1, max: 8 })}${pick("only", "Holds", MK_HOLDS, c.only || "")}</div>`);
@@ -11387,7 +11389,7 @@ function drawItemDetail(p) {
       ${p.area !== "haul" ? `<button class="btn small outline" data-action="item-haul" data-tip="Carry it without a slot. You'll be Encumbered while anything is in Hauling.">Haul it</button>` : `<button class="btn small outline" data-action="item-set-down">Set it down</button>`}
       ${p.custom?.made ? (itemRules(p.name) && !itemRules(p.name).hidden ? `<button class="btn small outline" data-action="item-uncustom" data-tip="Go back to the printed version of this item.">↺ Back to original</button>` : "") : p.custom?.sig || p.custom?.gadget ? `<span class="hint">Change this one in its builder (${p.custom.sig ? "Paths" : "Class Options"}).</span>` : `<button class="btn small outline" data-action="item-customize" data-tip="Change anything about this item: its name, ᴅᴍɢ, range, Stats, tags, words, size and more.">✎ Edit item</button>`}
       <button class="btn small outline" data-action="item-pin" data-uid="${escapeHtml(p.uid)}">${isPinned(p) ? "Unpin from sheet" : ico("pin") + " Pin to sheet"}</button>
-      ${/Study a Book/i.test(info.details || "") ? `<button class="btn small" data-action="item-read" data-tip="Spend the Scene reading it, then take what it gives.">Finish reading</button>` : ""}
+      ${/Study a Book/i.test(info.details || "") ? `<button class="btn small" data-action="item-read" data-tip="Spend the Scene reading it, then clear what it names.">Finish reading</button>` : ""}
       <button class="btn small" data-action="item-remove">Remove</button>
       <button class="btn small outline" data-action="item-close">Close</button>
     </div>
