@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798086705285,
-  "version": "v2.47",
-  "vname": "Every Mix"
+  "stamp": 1798087060806,
+  "version": "v2.48",
+  "vname": "Second Trunk"
  },
  "ref": {
   "notes": {
