@@ -146,6 +146,7 @@ function newPasswordScreen() {
 }
 
 /* ---------- load ---------- */
+const num = x => typeof x === "string" ? (Date.parse(x) || +x || 0) : (+x || 0);
 async function loadAll() {
   const uid = session.user.id;
   const [p, r, c, g, gm, n] = await Promise.all([
@@ -160,7 +161,6 @@ async function loadAll() {
   me = { id: uid, email: session.user.email, name: nameOf(uid), role: (profiles[uid] || {}).role || "player" };
   window.BH_CLOUD = { role: me.role };
   groups = g.data; members = gm.data; notes = n.data;
-  const num = x => typeof x === "string" ? (Date.parse(x) || +x || 0) : (+x || 0);
   const fileStamp = num(api.FILE_RULES && api.FILE_RULES.meta && api.FILE_RULES.meta.stamp);
   if (r.data && r.data.data && r.data.data.ref) {
     rulesVer = r.data.version;
@@ -271,8 +271,11 @@ function subscribe() {
     await pullChar(id); api.fillCharacterList(); if (api.cur === id || !api.chars[api.cur]) api.render();
   });
   on("rules", async () => {
+    if (api.checkUpdate) api.checkUpdate();
     if (isOracle()) return;
     const { data } = await sb.from("rules").select("data,version").eq("id", 1).maybeSingle();
+    // Rules from a newer release wait for the reload that brings the page they were made for.
+    if (data && api.build && num(data.data.meta && data.data.meta.stamp) > api.build) return;
     if (data && data.version > rulesVer) { rulesVer = data.version; api.setRules(data.data); say("Rules were updated"); api.render(); }
   });
   on("announcements", p => {

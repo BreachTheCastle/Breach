@@ -4,6 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
+<meta name="bh-build" content="1798084856687">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1757,7 +1758,7 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .ah-row[open] { background: color-mix(in srgb, var(--cc) 7%, transparent); } .ah-body { display: grid; gap: 6px; justify-items: start; padding: 2px 6px 10px 0; } .ah-body > .rules { width: 100%; min-width: 0; } .ah-chips { gap: 4px; flex-wrap: wrap; }
 .e2-was { font-size: 12px; margin-top: 4px; }
 .rules .res, .e2-rules .res { margin: 5px 0; padding: 3px 8px 3px 10px; border-left: 3px solid var(--oc, #888); border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--oc, #888) 8%, transparent); }
-.res.res-success, .res.res-triumph { --oc: var(--r-hit); } .res.res-threat, .res.res-advantage { --oc: var(--r-mixed); } .res.res-failure, .res.res-despair { --oc: var(--r-miss); }
+.res.res-success, .res.res-plus, .res.res-triumph { --oc: var(--r-hit); } .res.res-threat, .res.res-advantage { --oc: var(--r-mixed); } .res.res-failure, .res.res-despair { --oc: var(--r-miss); }
 .e2-move .rules ul, .e2-rules ul, .e2-turn ul { list-style: none; padding-left: 1.15em; margin: 4px 0; }
 .e2-move .rules ul > li, .e2-rules ul > li { position: relative; margin: 3px 0; }
 .e2-move .rules ul > li::before, .e2-rules ul > li::before { content: "✦"; position: absolute; left: -1.15em; color: var(--cc, var(--accent)); font-size: .85em; top: .1em; }
@@ -1797,6 +1798,25 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-roll { font-size: 13px; margin: 4px 0; }
 .e2-gh { margin: 16px 0 4px; }
 .e2-rules table { border-collapse: collapse; margin: 8px 0; } .e2-rules td, .e2-rules th { border: 1px solid var(--line, #d8c9a8); padding: 3px 6px; }
+/* A Move's results: Success and Failure in full, the rest one line each until pressed. */
+.mv { display: grid; gap: 8px; margin: 8px 0; }
+.mv-side { border: 1px solid color-mix(in srgb, var(--oc) 40%, transparent); border-left: 4px solid var(--oc); border-radius: 0 8px 8px 0; overflow: hidden; }
+.mv-yes { --oc: var(--r-hit); } .mv-no { --oc: var(--r-miss); }
+.rules .mv .res, .e2-rules .mv .res { margin: 0; border: 0; border-radius: 0; padding: 5px 9px; }
+.rules .mv .mv-row, .e2-rules .mv .mv-row { padding: 0; background: none; border-top: 1px solid color-mix(in srgb, var(--oc) 28%, transparent); }
+.mv .mv-main .res-k { display: flex; font-size: 1.06em; margin: 0 0 1px; }
+.mv-list { padding: 3px 9px 7px; } .mv-list ul, .mv-row ul { margin: 0; padding-left: 17px; } .mv-list li, .mv-row li { margin: 3px 0; }
+.mv-from { font-size: .84em; font-weight: 700; opacity: .8; margin: 2px 0; }
+.mv-row > summary { display: block; padding: 4px 26px 5px 9px; cursor: pointer; list-style: none; position: relative; min-height: 28px; box-sizing: border-box; }
+.mv-row > summary::-webkit-details-marker { display: none; }
+.mv-row > summary::after { content: ""; position: absolute; right: 10px; top: 10px; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: .6; }
+.mv-row[open] > summary::after { transform: rotate(-135deg); top: 13px; }
+.mv-row > summary:hover, .mv-row > summary:focus-visible { background: color-mix(in srgb, var(--oc) 10%, transparent); }
+.mv .mv-row .res-k { display: flex; margin: 0; }
+.mv-row:not([open]) .res-t { display: block; font-size: .94em; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .82; }
+.mv-row > ul { padding: 0 9px 7px 26px; }
+.mv .rolled { box-shadow: inset 0 0 0 2px var(--oc); }
+.mv .rolled .res-k::after { content: "You rolled this"; margin-left: 6px; padding: 0 6px; border-radius: 8px; background: var(--oc); color: #fff; font-size: 11px; }
 .res { margin: 4px 0; } .res-k { font-weight: 700; white-space: nowrap; display: inline-flex; gap: 3px; align-items: center; margin-right: 7px; }
 
 /* Drawn dropdown lists (see "Dropdowns" in the script). */
@@ -2217,6 +2237,8 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
 .g-chip.bane { background: var(--c-bane); }
 .g-none { color: var(--muted, #888); font-style: italic; font-size: 12px; }
 [data-section], .banner { scroll-margin-top: calc(var(--tbh, 0px) + 70px); }
+#updBar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 90; display: flex; gap: 10px; align-items: center; padding: 7px 8px 7px 14px; border-radius: 999px; background: #2b1d12; color: #fff; box-shadow: 0 4px 16px #0006; white-space: nowrap; }
+@media print { #updBar { display: none; } }
 @media (max-width: 640px) { .glance { gap: 4px; padding: 4px; } .g-item { padding: 3px 6px; font-size: 12px; } .g-lbl { display: none; } }
 @media print {
   @page { margin: 12mm; }
@@ -2705,7 +2727,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 [data-look="glass"] .name-input { font: 400 clamp(30px, 4.4vw, 52px)/1.15 var(--lk-disp); color: #1d1a26; } [data-look="glass"] .name-input::placeholder, [data-look="glass"] .pronouns-input::placeholder { color: #625c6b; } [data-look="glass"] .pronouns-input { color: var(--ink); border-bottom-color: #16141c; } [data-look="glass"] .class-title { font: 800 23px/1.2 var(--serif); letter-spacing: 0; color: var(--accent); }
 [data-look="glass"] .section { border: 4px solid #16141c; border-radius: 0; } [data-look="glass"] .section-head { min-height: 38px; border-bottom: 4px solid #16141c; box-shadow: none; } [data-look="glass"] .sheet-divider .sd-line { border-bottom: 4px solid #16141c; } [data-look="glass"] .sheet-divider .sd-name { color: #1d1a26 !important; }
 [data-look="glass"] .rcard { border: 3px solid #16141c; border-top: 9px solid var(--cc); border-radius: 0; } [data-look="glass"] .btn, [data-look="glass"] .write, [data-look="glass"] .fchip, [data-look="glass"] .rn-g { border-radius: 0; } [data-look="glass"] .btn:not(.outline):not(.cw-create) { box-shadow: inset 0 0 0 2px #16141c; } [data-look="glass"] .fchip[aria-pressed="true"], [data-look="glass"] .rn-g[aria-pressed="true"] { border-color: #16141c; } [data-look="glass"] .cguide { border: 3px solid #16141c; border-radius: 0; }
-[data-look="glass"] .rules .res, [data-look="glass"] .e2-rules .res { border: 2px solid #16141c; border-radius: 0; background: color-mix(in srgb, var(--oc, #888) 22%, #fff); }
+[data-look="glass"] .rules .res, [data-look="glass"] .e2-rules .res { border: 2px solid #16141c; border-radius: 0; background: color-mix(in srgb, var(--oc, #888) 22%, #fff); } [data-look="glass"] .mv-side { border-color: #16141c; border-width: 2px; border-radius: 0; } [data-look="glass"] .rules .mv .res { border: 0; } [data-look="glass"] .rules .mv .mv-row { border-top: 2px solid #16141c; background: none; }
 [data-look="glass"] .tabs button { font: 700 16px/1.2 var(--serif); letter-spacing: 0; opacity: 1; border-radius: 0; } [data-look="glass"] .tabs button[aria-selected="true"] { background: #f6c945; color: #16141c; box-shadow: none; }
 [data-look="glass"] .e2-hp-track { gap: 4px; padding: 5px; background: #16141c; width: fit-content; } [data-look="glass"] .e2-hp-box { width: 36px; height: 50px; border: 0; border-radius: 18px 18px 0 0; font-size: 15px; font-weight: 800; color: #cfd6e4; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 50'%3E%3Cpath d='M18 0L14 16L24 26L15 38L20 50M14 16L0 22M24 26L36 22' fill='none' stroke='%23858ba0' stroke-width='1.2'/%3E%3C/svg%3E") #35323f; } [data-look="glass"] .e2-hp-box.on { color: #fff; text-shadow: 0 1px 2px #000a; background: linear-gradient(115deg, #fff5 22%, #fff0 23% 40%, #fff2 41% 48%, #fff0 49%), color-mix(in srgb, var(--lk-hi) 90%, #000); } [data-look="glass"] .e2-hp-box.on:nth-child(even) { background: linear-gradient(115deg, #fff5 22%, #fff0 23% 40%, #fff2 41% 48%, #fff0 49%), color-mix(in srgb, var(--lk-s) 80%, #000); } [data-look="glass"] .e2-hp-box i { color: #f6c945; text-shadow: none; bottom: -17px; } [data-look="glass"] .e2-hp-track { row-gap: 20px; padding-bottom: 20px; }
 [data-look="glass"] .lancet { position: relative; display: grid; gap: 3px; width: 56px; height: 104px; padding: 3px; background: #16141c; border-radius: 28px 28px 0 0/40px 40px 0 0; overflow: hidden; box-sizing: border-box; } [data-look="glass"] .lancet i { background: #5c5a68; } [data-look="glass"] .lancet i:first-child { border-radius: 25px 25px 0 0/30px 30px 0 0; } [data-look="glass"] .lancet .lit { background: var(--lk-hi); } [data-look="glass"] .lancet .lit:nth-child(even) { background: var(--lk-s); } [data-look="glass"] .lancet .num { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fffdf6; border: 3px solid #16141c; box-sizing: border-box; font: 400 18px/1 var(--lk-disp); } [data-look="glass"] .lk-stat.key .num { background: #f6c945; }
@@ -2783,7 +2805,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js"></script>
+<script src="rules.js?v=1798084856687"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -2865,6 +2887,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 
   const RES = {
     success: ["success", "Success"],
+    plus: ["advantage", "Success with Advantage"],
     threat: ["threat", "Success with Threat"],
     advantage: ["advantage", "Failure with Advantage"],
     failure: ["failure", "Failure"],
@@ -2874,6 +2897,33 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 
   function slug(s) {
     return String(s).toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  /** A Move's results in two blocks. Success and Failure are always open; the rarer results are one line each until pressed. */
+  const RES_LINE = /^@(success|plus|threat|advantage|failure|triumph|despair)\s+(.*)$/;
+  const RES_SIDES = [["yes", ["success", "plus", "threat", "triumph"]], ["no", ["failure", "advantage", "despair"]]];
+  function results(rows, opts) {
+    const items = (list) => list.length ? `<ul>${list.map((t) => `<li>${inline(esc(t), opts)}</li>`).join("")}</ul>` : "";
+    // A list under a line that doesn't end with ":" belongs to the whole Move. It goes under the first result that chooses from it.
+    let shared = [];
+    for (const r of rows) if (r.list.length && !/:\s*$/.test(r.text)) { shared = shared.concat(r.list); r.list = []; }
+    if (shared.length) {
+      const by = (k) => rows.find((r) => r.key === k);
+      const user = ["success", "threat", "failure"].map(by).find((r) => r && !r.list.length && /\bchoose\b/i.test(r.text)) || by("success") || rows[0];
+      user.shared = shared;
+    }
+    const row = (r) => {
+      const [k, label] = RES[r.key], main = r.key === "success" || r.key === "failure" || rows.length === 1;
+      const head = `<span class="res-k">${sym(k)}${label}</span><span class="res-t">${inline(esc(r.text), opts)}</span>`;
+      const list = items(r.list) + (r.shared ? `<div class="mv-from">Choose from</div>${items(r.shared)}` : "");
+      const cls = `res res-${r.key === "plus" ? "plus" : k}`;
+      return main ? `<div class="${cls} mv-main" data-res="${r.key}">${head}</div>${list ? `<div class="mv-list">${list}</div>` : ""}`
+        : `<details class="${cls} mv-row" data-res="${r.key}"${window.bhMovesFull ? " open" : ""}><summary>${head}</summary>${list}</details>`;
+    };
+    return `<div class="mv">${RES_SIDES.map(([side, keys]) => {
+      const mine = keys.map((k) => rows.find((r) => r.key === k)).filter(Boolean);
+      return mine.length ? `<div class="mv-side mv-${side}">${mine.map(row).join("")}</div>` : "";
+    }).join("")}</div>`;
   }
 
   // Block rendering.
@@ -2894,10 +2944,15 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
         out.push(`<h${lvl} id="${(opts.idPrefix || "") + slug(m[2])}">${text}</h${lvl}>`);
         i++; continue;
       }
-      if ((m = line.match(/^@(success|threat|advantage|failure|triumph|despair)\s+(.*)$/))) {
-        const [k, label] = RES[m[1]];
-        out.push(`<div class="res res-${k}"><span class="res-k">${sym(k)}${label}</span><span class="res-t">${inline(esc(m[2]), opts)}</span></div>`);
-        i++; continue;
+      if (RES_LINE.test(line)) {
+        const rows = [];
+        while (i < lines.length && (!lines[i].trim() || RES_LINE.test(lines[i]) || isList(lines[i]))) {
+          if ((m = lines[i].match(RES_LINE))) rows.push({ key: m[1], text: m[2], list: [] });
+          else if (lines[i].trim()) rows[rows.length - 1].list.push(lines[i].replace(/^\s*(?:[-*✦◆]|\d+\.)\s+/, ""));
+          i++;
+        }
+        out.push(results(rows, opts));
+        continue;
       }
       if ((m = line.match(/^\s*✷\s*(.*)$/))) { // v1.87 result lines
         out.push(`<p class="old-res">${inline(esc(m[1]), opts)}</p>`);
@@ -3205,7 +3260,7 @@ return { LOOKS, use, art, stats, levels, after, rolled, turn, get look() { retur
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js"></script>
+<script src="cloud.js?v=1798084856687"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -3452,6 +3507,7 @@ let editingRules = false;                 // Oracle "Edit Rules" mode toggle
 let customizing = false;                  // Player "Customize" mode: change any text for this character only
 let arranging = false;                    // Shows extra layout presets, Hide & Reset buttons
 let prefs = store.get("bh-ui", { closed: {} });
+window.bhMovesFull = !!prefs.movesFull;
 prefs.closed = prefs.closed || {};
 
 let saveTimer = null;
@@ -4063,7 +4119,7 @@ function termTip(name) {
     termStamp = R; termMap = new Map();
     const base = n => n.replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase();
     (R.moves || []).filter(g => g.id !== "reference").forEach(g => (g.cards || []).forEach(c => { const b = stripMarks(c.body || ""); termMap.set(base(c.name), `**${c.name}** (${g.id === "reference" ? "rule" : g.name + " Move"})\n` + (b.length > 260 ? b.slice(0, 257) + "…" : b)); }));
-    (E2R().moves || []).filter(m => m.group !== "reference").forEach(m => { const b = stripMarks(m.md || "").replace(/\{(?:die:|sym:)?([a-z])([a-z]+)\}/g, (x, a, z) => a.toUpperCase() + z).replace(/\n{2,}/g, "\n").replace(/^@(success|threat|failure|advantage|triumph|despair)\b/gm, (x, w) => ({ success: "Success:", threat: "Success with Threat:", failure: "Failure:", advantage: "Failure with Advantage:", triumph: "Triumph:", despair: "Despair:" })[w] || w + ":"); termMap.set(base(m.name), `**${m.name}** (Move)\n` + (b.length > 260 ? b.slice(0, 257).replace(/\s+\S*$/, "") + "…" : b)); });
+    (E2R().moves || []).filter(m => m.group !== "reference").forEach(m => { const b = stripMarks(m.md || "").replace(/\{(?:die:|sym:)?([a-z])([a-z]+)\}/g, (x, a, z) => a.toUpperCase() + z).replace(/\n{2,}/g, "\n").replace(/^@(success|plus|threat|failure|advantage|triumph|despair)\b/gm, (x, w) => ({ success: "Success:", plus: "Success with Advantage:", threat: "Success with Threat:", failure: "Failure:", advantage: "Failure with Advantage:", triumph: "Triumph:", despair: "Despair:" })[w] || w + ":"); termMap.set(base(m.name), `**${m.name}** (Move)\n` + (b.length > 260 ? b.slice(0, 257).replace(/\s+\S*$/, "") + "…" : b)); });
     const N = R.notes || {};
     for (const [k, label] of [["hope", "Hope"], ["stress", "Stress"], ["toughness", "Toughness"], ["hpLimit", "HP Limit"], ["helpless", "Helpless"], ["movement", "Movement"], ["pushYourself", "Push Yourself"], ["condition", "Condition"], ["depth", "Depth"], ["tier", "Tier"], ["domainLimit", "Domain limit"]]) if (N[k] && !termMap.has(label.toLowerCase())) termMap.set(label.toLowerCase(), `**${label}**\n` + stripMarks(String(N[k])).slice(0, 260));
     for (const a of (typeof AFFLICTIONS !== "undefined" ? AFFLICTIONS : [])) if (R.aff?.[a]) termMap.set(a.toLowerCase(), `**${a}**\n` + stripMarks(String(R.aff[a])).slice(0, 240));
@@ -4524,19 +4580,20 @@ function makeCampDialog() {
     ${conds.length ? `<div class="label" style="margin-top:10px">Condition to clear</div><div class="row wrap" style="gap:10px">${conds.map((c, i) => `<label class="row" style="gap:4px"><input type="radio" name="campCond" value="${escapeHtml(c)}"${i === 0 ? " checked" : ""}> ${escapeHtml(c)}</label>`).join("")}</div>` : ""}
     <div class="toolbar"><button class="btn" data-action="camp-apply">Make Camp</button><button class="btn outline" data-action="dialog-close">Cancel</button></div>`);
 }
-/** Take a Breather: clear all Strain, then one more thing. */
+/** Take a Breather: choose 1 thing, such as clearing 2 Strain. */
 function breatherDialog() {
   const s = sheet(); if (!s) return;
   const e = e2(), conds = E2_CLEARABLE.filter(c => e.conds[c]);
   const worn = (s.inv || []).filter(p => { const info = itemInfo(p), max = p.usesMax ?? info.uses; return info.type === "Armor" && max != null && max !== "" && +p.uses < +max; });
-  const opts = [...conds.map(c => ["c:" + c, `Clear ${c}`]), ...worn.map(p => ["a:" + p.uid, `Restore all Uses of ${p.custom?.name || p.name}`]), ["own", "Something of your own: an option from your class, a Path, a card or an item"]];
-  openDialog("Take a Breather", `<div class="rules"><p>Rest somewhere safe for a few minutes. ${+e.strain ? "All your Strain clears." : "You have no Strain to clear."} You can also Attune to an item. Then choose 1:</p></div>
+  const st = Math.min(2, e2Strain());
+  const opts = [...(st ? [["s", `Clear ${st} Strain`]] : []), ...conds.map(c => ["c:" + c, `Clear ${c}`]), ...worn.map(p => ["a:" + p.uid, `Restore all Uses of ${p.custom?.name || p.name}`]), ["own", "Something of your own: an option from your class, a Path, a card or an item"]];
+  openDialog("Take a Breather", `<div class="rules"><p>Rest somewhere safe for a few minutes. You can Attune to an item. Then choose 1:</p></div>
     <div class="stack" style="gap:6px">${opts.map(([v, n], i) => `<label class="camp-opt"><input type="radio" name="brPick" value="${escapeHtml(v)}"${i === 0 ? " checked" : ""}> ${escapeHtml(n)}</label>`).join("")}</div>
     <div class="toolbar"><button class="btn" data-action="breather-apply">Take a Breather</button><button class="btn outline" data-action="dialog-close">Cancel</button></div>`);
 }
 function applyBreather() {
   const s = sheet(), e = e2(), pick = $("#modal").querySelector('input[name="brPick"]:checked')?.value || "own", done = [];
-  if (+e.strain) { e.strain = 0; done.push("Strain cleared"); }
+  if (pick === "s") { const n = Math.min(2, e2Strain()); e.strain = e2Strain() - n; done.push(`${n} Strain cleared`); }
   if (pick.startsWith("c:")) { e.conds[pick.slice(2)] = 0; done.push(`${pick.slice(2)} cleared`); }
   if (pick.startsWith("a:")) { const p = (s.inv || []).find(x => String(x.uid) === pick.slice(2)); if (p) { p.uses = +(p.usesMax ?? itemInfo(p).uses); done.push(`${p.custom?.name || p.name}: Uses restored`); } }
   closeDialog(); changed(true);
@@ -8257,7 +8314,7 @@ function e2Word(r) {
 function e2Meaning(r) {
   const n = r.net, out = [], picks = Math.floor(Math.max(0, n.adv) / 2);
   if (r.success) out.push(n.adv < 0 ? `You do it, but at a cost: ${-n.adv} Threat is left. Choose 1 cost from the Move's list${n.adv <= -3 ? ", and the Oracle chooses a second" : ""}.`
-    : `You do it.${picks ? ` Take the Move's pick, plus ${picks} more (every 2 spare Advantage buys one).` : " Take the Move's pick if it has one."}`);
+    : `You do it. ${n.adv > 0 ? "Read the Move's Success with Advantage line." : "Take the Move's pick if it has one."}${picks ? " Or spend 2 Advantage to clear 1 Condition or take another Maneuver." : ""}`);
   else out.push((n.adv <= -3 || n.despair ? "You don't do it, and the Oracle makes a hard Move." : "You don't do it, and the Oracle makes a soft Move.")
     + (n.adv > 0 ? " Your spare Advantage helps: read the Move's Failure with Advantage line." : "") + " Mark 1 Experience (Failures give 2 a Session at most).");
   if (n.triumph && !r.success) out.push("Triumph: you fail, but choose 1 option from the Move's Triumph line that still makes sense.");
@@ -8279,9 +8336,29 @@ function e2Breakdown(r) {
     ${c.T || c.D ? `<li><b>Never cancelled:</b> ${c.T ? `${c.T} ${e2Sym("triumph")} Triumph` : ""}${c.T && c.D ? " and " : ""}${c.D ? `${c.D} ${e2Sym("despair")} Despair` : ""}.</li>` : ""}
   </ol>`;
 }
+/** After a roll, every Move on the page opens and marks the result you got, for 3 minutes or until the next roll. */
+let rolledKeys = [], rolledTimer = 0;
+function showRolled() {
+  for (const el of document.querySelectorAll(".mv [data-res]")) {
+    const on = rolledKeys.includes(el.dataset.res);
+    if (on && el.tagName === "DETAILS" && !el.classList.contains("rolled")) el.open = true;
+    if (on !== el.classList.contains("rolled")) el.classList.toggle("rolled", on);
+  }
+}
+function markRolled(r) {
+  const n = r.net;
+  for (const el of document.querySelectorAll(".mv details.rolled")) el.open = !!window.bhMovesFull;
+  rolledKeys = [r.success ? (n.triumph ? "triumph" : n.adv > 0 ? "plus" : n.adv < 0 ? "threat" : "success") : n.adv > 0 ? "advantage" : "failure"];
+  if (n.despair) rolledKeys.push("despair");
+  clearTimeout(rolledTimer);
+  rolledTimer = setTimeout(() => { rolledKeys = []; showRolled(); }, 180000);
+  showRolled();
+}
+
 /** A Move roll in the roller history, kept as dice so you can take some away or add more after rolling. */
 function e2LogEntry(r, label) {
   BHLook.rolled(r, lookState());
+  markRolled(r);
   rollerState.freshAt = Date.now(); BHBook.play("dice");
   return { e2dice: r.dice, e2label: label, total: r.success ? "✔" : "✘", cls: r.success ? "hit" : "miss", text: `${e2Word(r)}${label ? " · " + label : ""}`, e2: "" };
 }
@@ -8519,7 +8596,7 @@ function e2StrainHtml() {
   const n = e2Strain(), max = e2StrainMax();
   return `<div class="e2-strain${n >= max ? " full" : n ? " some" : ""}">${withTip("Strain", E2R().strainTip || "**Strain.** Some rules cost Strain instead of a Condition.", "st-name")}
     <div class="st-boxes" role="group" aria-label="Strain">${e2StrainBoxes().map(i => `<button class="st-box" data-action="pips" data-path="e2.strain" data-n="${i}" aria-pressed="${n >= i}" aria-label="Strain ${i}"></button>`).join("")}</div>
-    <span class="st-say">${n >= max ? "<b>Full.</b> If you're forced to pay, take <b>Exhausted</b>" : `<b>${max - n}</b> left to spend`}</span></div>`;
+    <span class="st-say">${n >= max ? "<b>None left to spend.</b> If you're forced to, lose that much HP" : `<b>${max - n}</b> left to spend`}</span></div>`;
 }
 /** Hold Your Breath: BRA + 2, +1 more after a deep breath. With none left, each Move costs 1 HP. */
 function e2BreathHtml() {
@@ -8631,7 +8708,7 @@ function e2MovesHtml() {
     .filter(([m]) => (!pick || m.group === pick) && (!turnPick || m.turn === turnPick) && (!q || (m.name + " " + m.md + " " + m.roll).toLowerCase().includes(q)))
     .map(([m, gi]) => e2MoveCard(m, Math.max(0, gi), gs[gi])).join("");
   const intro = pick ? gs.find(g => g.id === pick)?.intro : "";
-  return `<div class="row" style="margin-bottom:8px"><input class="write" id="e2MoveSearch" data-e2-search="1" placeholder="Search moves" value="${escapeHtml(listSearch.e2moves || "")}" style="flex:1;max-width:360px"></div><div class="fchips">${chips}</div>${turnChips}${intro ? `<p class="hint">${escapeHtml(intro)}</p>` : ""}<div class="masonry rcards">${cards || '<div class="hint">Nothing matches.</div>'}</div>`;
+  return `<div class="row" style="margin-bottom:8px"><input class="write" id="e2MoveSearch" data-e2-search="1" placeholder="Search moves" value="${escapeHtml(listSearch.e2moves || "")}" style="flex:1;max-width:360px"><button class="fchip" data-action="moves-full" aria-pressed="${!!prefs.movesFull}">Open every result</button></div><div class="fchips">${chips}</div>${turnChips}${intro ? `<p class="hint">${escapeHtml(intro)}</p>` : ""}<div class="masonry rcards">${cards || '<div class="hint">Nothing matches.</div>'}</div>`;
 }
 
 function e2RulesHtml() {
@@ -8941,7 +9018,7 @@ function drawSheet() {
 
   const toolbar = `<div class="row session-bar"><span class="label">Session</span>
     <button class="btn small" data-action="new-scene" data-tip="Clears every once-per-Scene box.">${ico("scene")} New Scene</button>
-    <button class="btn small" data-action="breather" data-tip="Clear all your Strain, then clear 1 Condition, restore 1 armor's Uses, or use an option of your own.">${ico("wind")} Take a Breather…</button>
+    <button class="btn small" data-action="breather" data-tip="Choose 1: clear 2 Strain, clear 1 Condition, restore 1 armor's Uses, or use an option of your own.">${ico("wind")} Take a Breather…</button>
     <button class="btn small" data-action="make-camp" data-tip="Eat, clear 1 Condition, regain HP, and heal Debilities treated with Medicine. Clears once-per-Camp and once-per-Scene boxes too.">${ico("camp")} Make Camp…</button>
     <button class="btn small" data-action="end-session" data-tip="Answer the End the Session questions. Marks Experience, lets you clear 1 Condition or regain 2 HP, then clears every used box.">${ico("moon")} End the Session…</button>
   </div>
@@ -11069,9 +11146,9 @@ function saveCopyOfFile(hideEdit) {
   rules.meta.stamp = Date.now();
   if (hideEdit != null) rules.meta.hideEdit = !!hideEdit;
   html = html.slice(0, start + open.length) + JSON.stringify(rules).replace(/</g, "\\u003c") + html.slice(end);
-  html = html.replace(/<script src="rules\.js"><\/script>\n?/, "");
+  html = html.replace(/<script src="rules\.js[^"]*"><\/script>\n?/, "").replace(/<meta name="bh-build"[^>]*>\n?/, "");
   // A single-file copy works offline: it has no online layer to load.
-  html = html.replace(/<script src="(?:config\.js|vendor\/supabase\.js|cloud\.js)"><\/script>\n?/g, "");
+  html = html.replace(/<script src="(?:config\.js|vendor\/supabase\.js|cloud\.js)[^"]*"><\/script>\n?/g, "");
   html = html.replace(/<main id="main">[\s\S]*?<\/main>/, '<main id="main"><div class="empty">Loading…</div></main>');
   if (HOSTED) {
     html = html
@@ -12193,7 +12270,7 @@ function lookState() {
     stats: E2_STATS.map(n => ({ name: n, v: +e.stats?.[n] || 0, key: e.key === n })) };
 }
 function render({ top = false } = {}) {
-  requestAnimationFrame(() => { BHLook.after(lookState()); e2WoundFlash(); });
+  requestAnimationFrame(() => { BHLook.after(lookState()); e2WoundFlash(); showRolled(); });
   BHBook.before(bookKey(), bookOrder); requestAnimationFrame(() => BHBook.after());
   drawVersion();
   document.body.classList.toggle("hide-adv", !!(typeof sheet === "function" && currentId && sheet()?.hideAdv));
@@ -13110,6 +13187,7 @@ document.addEventListener("click", e => {
     case "history": historyDialog(); break;
     case "hist-now": takeSnapshot(true); historyDialog(); setStatus("Snapshot saved"); break;
     case "hist-restore": restoreSnapshot(+el.dataset.i); break;
+    case "moves-full": { prefs.movesFull = !prefs.movesFull; window.bhMovesFull = prefs.movesFull; store.set("bh-ui", prefs); render(); break; }
     case "table-view": { prefs.tableView = !prefs.tableView; store.set("bh-ui", prefs); render({ top: true }); break; }
     case "play-toggle": { prefs.play = !prefs.play; store.set("bh-ui", prefs); render(); break; }
     case "glance-toggle": { prefs.hideGlance = !prefs.hideGlance; store.set("bh-ui", prefs); render(); break; }
@@ -15101,6 +15179,62 @@ const API = {
   groupsChanged() { applySharedGroups(); },
 };
 
+/* ---------- New versions ----------
+   version.json names the newest build. An open page checks it, saves, and reloads when nobody is in the middle of something;
+   otherwise it shows a small bar with a button. */
+const BHUpdate = (() => {
+  const mine = +document.querySelector('meta[name="bh-build"]')?.content || 0;
+  const works = mine > 0 && /^https?:$/.test(location.protocol);
+  let newer = 0, busy = false, touched = Date.now();
+  for (const t of ["pointerdown", "keydown", "input", "wheel", "touchmove"]) addEventListener(t, () => { touched = Date.now(); }, { capture: true, passive: true });
+  const quiet = () => {
+    if (editingRules || customizing || rollerState.open || $("#modal").innerHTML.trim() && !$("#modal").hidden || document.querySelector(".cl-ov")) return false;
+    if (document.activeElement?.closest?.("input, textarea, select, [contenteditable='true']")) return false;
+    return document.hidden || Date.now() - touched > 45000;
+  };
+  async function go() {
+    if (busy) return; busy = true;
+    try {
+      // Only reload once the new page itself can be fetched, so a slow server never causes a reload loop.
+      const page = await (await fetch(location.pathname, { cache: "reload" })).text();
+      if (!page.includes(`name="bh-build" content="${newer}"`)) return;
+      await API.flush();
+      if (API.isDirty()) return;
+      store.set("bh-updated", newer);
+      location.reload();
+    } catch (e) {} finally { busy = false; }
+  }
+  function bar(ver) {
+    let b = document.getElementById("updBar");
+    if (!b) {
+      b = document.createElement("div"); b.id = "updBar"; b.setAttribute("role", "status");
+      b.innerHTML = `<span></span><button class="btn small">Update now</button>`;
+      b.querySelector("button").onclick = go;
+      document.body.append(b);
+    }
+    b.firstChild.textContent = `Version ${ver} is ready.`;
+  }
+  async function check() {
+    if (!works) return;
+    try {
+      const v = await (await fetch("version.json?t=" + Date.now(), { cache: "no-store" })).json();
+      if (!(+v.build > mine)) return;
+      newer = +v.build; bar(String(v.version || ""));
+      if (quiet()) go();
+    } catch (e) {}
+  }
+  function start() {
+    if (!works) return;
+    if (+store.get("bh-updated", 0) === mine) { store.set("bh-updated", 0); setStatus(`Updated to ${FILE_RULES.meta.version}`); }
+    check();
+    setInterval(() => { if (!document.hidden) check(); }, 120000);
+    setInterval(() => { if (newer && quiet()) go(); }, 15000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden || newer) check(); });
+  }
+  return { start, check, build: mine };
+})();
+API.build = BHUpdate.build; API.checkUpdate = BHUpdate.check;
+
 /** Signing in failed: ask before working offline, so nobody edits an old copy by accident. */
 function reachFailedBox() {
   return new Promise(done => {
@@ -15148,8 +15282,12 @@ async function start() {
   snapshotNow();
   applySharedGroups();
   setStatus(cloud ? "Signed in · saved online" : Object.keys(characters).length ? "Saved in this browser" : "Ready");
+  BHUpdate.start();
 }
 
+// Printing shows every result of every Move.
+addEventListener("beforeprint", () => document.querySelectorAll("details.mv-row:not([open])").forEach(d => { d.dataset.shut = 1; d.open = true; }));
+addEventListener("afterprint", () => document.querySelectorAll("details.mv-row[data-shut]").forEach(d => { delete d.dataset.shut; d.open = false; }));
 document.addEventListener("input", e => { if (e.target.id === "rulesFind") { rulesQuery = e.target.value; applyRulesFilter(); } });
 start();
 
