@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798085004594">
+<meta name="bh-build" content="1798085468155">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2810,7 +2810,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798085004594"></script>
+<script src="rules.js?v=1798085468155"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -3265,7 +3265,7 @@ return { LOOKS, use, art, stats, levels, after, rolled, turn, get look() { retur
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798085004594"></script>
+<script src="cloud.js?v=1798085468155"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -4579,7 +4579,7 @@ function makeCampDialog() {
   const s = sheet(); if (!s) return;
   const e = e2(), conds = E2_CLEARABLE.filter(c => e.conds[c]), med = e2DebOn().filter(d => e.deb[d.name].care === "medicine").map(d => d.name);
   const meals = [["prov", "Provisions", "Clear 1 Condition and regain half your max HP."], ["feast", "Hearty Feast", "Clear 1 Condition and regain all your HP."], ["skip", "I don't need food", "Clear 1 Condition."], ["none", "Nothing", "No Condition cleared and no HP. Take Exhausted, and lose a quarter of your max HP until you eat."]];
-  openDialog("Make Camp", `<div class="rules"><p>Rest a few hours.${med.length ? ` ${escapeHtml(med.join(" and "))} heal${med.length > 1 ? "" : "s"}, thanks to Medicine.` : ""} You can also Attune to an item.</p></div>
+  openDialog("Make Camp", `<div class="rules"><p>Rest a few hours. ${+e.strain ? "All your Strain clears." : ""}${med.length ? ` ${escapeHtml(med.join(" and "))} heal${med.length > 1 ? "" : "s"}, thanks to Medicine.` : ""} You can also Attune to an item.</p></div>
     <div class="label">What do you eat?</div>
     <div class="stack" style="gap:6px">${meals.map(([v, n, d], i) => `<label class="camp-opt"><input type="radio" name="campMeal" value="${v}"${i === 0 ? " checked" : ""}> <b>${n}</b> <span class="hint keep">${d}</span></label>`).join("")}</div>
     ${conds.length ? `<div class="label" style="margin-top:10px">Condition to clear</div><div class="row wrap" style="gap:10px">${conds.map((c, i) => `<label class="row" style="gap:4px"><input type="radio" name="campCond" value="${escapeHtml(c)}"${i === 0 ? " checked" : ""}> ${escapeHtml(c)}</label>`).join("")}</div>` : ""}
@@ -4631,6 +4631,7 @@ function applyCamp() {
   const meal = box.querySelector('input[name="campMeal"]:checked')?.value || "skip";
   const cond = box.querySelector('input[name="campCond"]:checked')?.value;
   const med = e2DebOn().filter(d => e.deb[d.name].care === "medicine"); med.forEach(d => { e.deb[d.name] = { on: 0, care: "" }; }); if (med.length) done.push(med.map(d => d.name).join(", ") + " healed");
+  if (+e.strain) { e.strain = 0; done.push("Strain cleared"); }
   if (meal === "none") {
     e.conds.Exhausted = 1; done.push("nothing to eat: Exhausted");
     const loss = Math.min(Math.floor((e2HpMax() + (+e.hunger || 0)) / 4), e2HpMax() - 1);
@@ -5575,6 +5576,8 @@ function drawStartingMoveSection() {
     const fk = b.k ?? i;
     // A Savant sees only the Skill lines their Level has unlocked (a filled line always shows).
     if (isSavant && !editingRules && skillRows.indexOf(i) >= skillMax && !String(state.fields?.[i] ?? "").trim()) return;
+    // A row that comes from a Feat shows once you have the Feat. What was chosen before stays saved.
+    if (b.feat && !editingRules && !has(b.feat)) return;
     const gmTools = editingRules
       ? `<span class="gm-tools">`
         + `<button class="gm-btn" data-action="block-move" data-i="${i}" data-d="-1">↑</button>`
@@ -5658,7 +5661,7 @@ function drawStartingMoveSection() {
     const f = n => `<textarea rows="1" class="write full grow" data-path="move.src2.${n}" placeholder="${n === "src" ? "Your second Source" : n === "asp" ? "What its Ways look like" : "Its Price"}">${escapeHtml(state.src2?.[n] ?? "")}</textarea>`;
     body += `<div class="move-heading">Second Source</div><div class="move-row has-write no-ctl"><span></span><span class="row-label">Source</span><div class="stack">${f("src")}</div></div>`
       + `<div class="move-row has-write no-ctl"><span></span><span class="row-label">Its Ways</span><div class="stack">${f("asp")}</div></div>`
-      + `<div class="move-row has-write no-ctl"><span></span><span class="row-label">Price</span><div class="stack">${f("price")}</div></div>`;
+      + (state.src2?.price ? `<div class="move-row has-write no-ctl"><span></span><span class="row-label">Your old Price</span><div class="stack">${f("price")}</div></div>` : "");
   }
 
   // Warrior Fighting Styles (ranked cards that scale with Move Tier).
@@ -8642,6 +8645,10 @@ function e2PickNote(x) {
   if (x.name === "Another Way") {
     const f = sheet().move?.fields || {}, way = f.w4p === OWN_PICK ? "My own" : f.w4p, look = String(f.w4 || "").trim();
     return `<div class="row pick-note"><span class="label">Your choice</span>${way || look ? `<b>${escapeHtml(way || "No option yet")}</b>${look ? `<span>${escapeHtml(look)}</span>` : ""}` : `<span>none yet</span>`}<button class="btn small outline" data-action="guide-go" data-t="sheet" data-sec="startingMove">${way || look ? "Change" : "Choose"} it in Living Power</button></div>`;
+  }
+  if (x.name === "Your Price") {
+    const f = sheet().move?.fields || {}, own = String(f[5] || "").trim(), price = f[4] === OWN_PICK || !f[4] ? own : f[4];
+    return `<div class="row pick-note"><span class="label">Your choice</span>${price ? `<b>${escapeHtml(price)}</b>` : `<span>none yet</span>`}<button class="btn small outline" data-action="guide-go" data-t="sheet" data-sec="startingMove">${price ? "Change" : "Choose"} it in Living Power</button></div>`;
   }
   const key = dotless(x.name);
   return `<div class="stack pick-note">${/\bChoose\b/.test(x.text) ? `<label class="row"><span class="label">Your choice</span>${textBox(`e2.picks.${key}`, 'placeholder="What you chose"')}</label>` : ""}<div>${notesBox(`e2.pickNotes.${key}`, "Add notes", { min: 50, placeholder: "Details, uses, how it works for you" })}</div></div>`;
