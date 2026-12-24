@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798121574427">
+<meta name="bh-build" content="1798122437095">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3114,7 +3114,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798121574427"></script>
+<script src="rules.js?v=1798122437095"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4249,7 +4249,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798121574427"></script>
+<script src="cloud.js?v=1798122437095"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6698,7 +6698,7 @@ const rowPlus = b => Object.entries(b.plus || {}).reduce((n, [name, v]) => n + (
 function pipCount(b, s = sheet()) {
   const m = /^(?:([TRL])\+(\d+)|(\d+)\+([TRL]))$/.exec(b.pips || ""), by = m && (m[1] || m[4]);
   const n = m ? +(m[2] || m[3]) + (by === "L" ? coreRank(Math.max(1, +s?.level || 1)) : +s?.move?.tier || 1) : +b.pips || 3;
-  return Math.max(1, Math.min(20, n + (s?.e2 ? rowPlus(b) + (/Always Prepared/.test(b.label || "") && e2Has("Spare Parts") ? 1 : 0) : 0)));
+  return Math.max(1, Math.min(20, n + (b.at || []).filter(L => L <= (+s?.level || 1)).length + (s?.e2 ? rowPlus(b) + (/Always Prepared/.test(b.label || "") && e2Has("Spare Parts") ? 1 : 0) : 0)));
 }
 /** The most a number row can hold, like a Mount's HP: "of": [6, 2] is 6, and 2 more for each Core Move Rank. */
 const rowMax = b => b.of ? b.of[0] + b.of[1] * coreRank(Math.max(1, +sheet()?.level || 1)) + rowPlus(b) : 99;
@@ -6800,7 +6800,9 @@ function drawStartingMoveSection() {
     if (b.ctl === "check") control = lockedSchool(i)
       ? `<button class="tick" aria-pressed="true" disabled aria-label="${escapeHtml(stripMarks(b.label))}, always Prepared"></button>`
       : tickBox(`move.checks.${i}`, schoolRows.includes(i) && !+state.checks?.[i] && prepN >= prepMax, stripMarks(b.label) || "Tick");
-    if (b.ctl === "num")   control = stepper(`move.nums.${i}`, 0, rowMax(b), null, stripMarks(b.label));
+    // A Beast or a Crew starts at full HP, not at 0.
+    if (b.ctl === "num" && b.of && getField(`move.nums.${i}`) == null) setField(`move.nums.${i}`, rowMax(b));
+    if (b.ctl === "num" && !b.of) control = stepper(`move.nums.${i}`, 0, rowMax(b), null, stripMarks(b.label));
     // "pips": a row of boxes whose count follows the Tier, like "T+2".
     const pipN = b.ctl === "pips" ? pipCount(b, s) : 0;
 
@@ -6816,7 +6818,7 @@ function drawStartingMoveSection() {
     if (isWeaver && schoolRows.includes(i) && !lockedSchool(i) && (+state.checks?.[i] || +state.forgot?.[i])) text += `<label class="row hint" style="gap:4px">${tickBox(`move.forgot.${i}`, false, stripMarks(b.label) + " Forgotten")} Forgotten until you Make Camp</label>`;
     if (isSavant && skillRows.indexOf(i) >= skillMax) text += `<div class="hint bad">Your Level hasn't unlocked this line yet.</div>`;
     if (pipN) text = `<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">${pips(`move.pips.${i}`, pipN, stripMarks(b.label) || "Boxes")}<span class="hint">${+getField(`move.pips.${i}`) || 0} / ${pipN}</span><button class="btn small outline" data-action="step" data-path="move.pips.${i}" data-d="-99" data-min="0" data-max="${pipN}">Clear</button></div>` + text;
-    if (b.ctl === "num" && b.of) text += `<div class="row hint"><span>of ${rowMax(b)}</span><button class="btn small outline" data-action="step" data-path="move.nums.${i}" data-d="99" data-min="0" data-max="${rowMax(b)}">Heal in full</button></div>`;
+    if (b.ctl === "num" && b.of) text += `<div class="row hint" style="gap:8px;flex-wrap:wrap;align-items:center">${stepper(`move.nums.${i}`, 0, rowMax(b), null, stripMarks(b.label))}<span>of ${rowMax(b)}</span><button class="btn small outline" data-action="step" data-path="move.nums.${i}" data-d="99" data-min="0" data-max="${rowMax(b)}">Heal in full</button></div>`;
     let pickHtml = "";
     if (b.ctl === "pick") {
       const cur = state.fields[fk] || "", all = moveOpts(move, b);
@@ -6962,7 +6964,7 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
   let tools = "";
   if (ticks.length > 3) {
     const hidden = ticks.length - chosen.length;
-    tools += `<div class="xtools"><button class="btn small outline" data-action="xhide" data-k="${escapeHtml(key)}">${hideOn ? `Show all ${ticks.length}` : `Hide the ${hidden} I didn't choose`}</button><span class="hint">${chosen.length} chosen</span></div>`;
+    tools += `<div class="xtools"><button class="btn small outline" data-action="xhide" data-k="${escapeHtml(key)}">${hideOn ? `Show all ${ticks.length}` : `Hide the ${hidden} I didn't choose`}</button><span class="hint">${sec.know && !foreign ? `<b class="${chosen.length > pipCount({ pips: sec.know, plus: sec.plus }) ? "over" : ""}">${chosen.length} of ${pipCount({ pips: sec.know, plus: sec.plus })}</b> known` : `${chosen.length} chosen`}</span></div>`;
   }
   if (ticks.length) {
     const selKey = sh.xsel?.[key];
@@ -15477,7 +15479,37 @@ const CW_GLYPHS = {
   metamorph: '<path d="M6.5 3.5c2.6 4.6 2.6 11-.8 17"/><path d="M11.8 3.5c2.6 4.6 2.6 11-.8 17"/><path d="M17.1 3.5c2.6 4.6 2.6 11-.8 17"/>',
   savant: '<circle cx="8" cy="8" r="4.3"/><path d="M11.1 11.1 20.5 20.5M16.3 16.3l2.3-2.3M18.6 18.6l2-2"/>',
   warrior: '<path d="M4 3.5l12.2 12.2M20 3.5 7.8 15.7"/><path d="M13.6 18.3l4.6-4.6M5.8 13.7l4.6 4.6M18.7 17.2l2 2M5.3 17.2l-2 2"/>',
-  weaver: '<path d="M12 2.5l2.3 7.2 7.2 2.3-7.2 2.3-2.3 7.2-2.3-7.2L2.5 12l7.2-2.3z"/><circle cx="12" cy="12" r="1.3"/>'
+  weaver: '<path d="M12 2.5l2.3 7.2 7.2 2.3-7.2 2.3-2.3 7.2-2.3-7.2L2.5 12l7.2-2.3z"/><circle cx="12" cy="12" r="1.3"/>',
+  adept: '<path d="M7 12V7.5a1.5 1.5 0 0 1 3 0V6a1.5 1.5 0 0 1 3 0v1a1.5 1.5 0 0 1 3 0v1.5a1.5 1.5 0 0 1 2.5 1V14c0 4-2.5 6.5-6 6.5S7 18 7 14.5"/><path d="M10 7.5V11M13 7v4M16 8.5V11M7 12h5.5a1.8 1.8 0 0 1 0 3.5H11"/>',
+  atavist: '<path d="M12 21v-8M12 13c0-4-5-3-5-7M12 13c0-4 5-3 5-7M12 13V4M12 21c-1.5-2.5-4-3-6-2.5M12 21c1.5-2.5 4-3 6-2.5"/><circle cx="7" cy="4.5" r="1.3"/><circle cx="17" cy="4.5" r="1.3"/>',
+  berserker: '<path d="M12 3v18"/><path d="M12 5c-3-2.5-6-2-7.5 0 1.5 2.5 1.5 5 0 7.5 1.5 2 4.5 2.5 7.5 0zM12 5c3-2.5 6-2 7.5 0-1.5 2.5-1.5 5 0 7.5-1.5 2-4.5 2.5-7.5 0"/>',
+  binder: '<rect x="3" y="8.5" width="10" height="7" rx="3.5"/><rect x="11" y="8.5" width="10" height="7" rx="3.5"/>',
+  champion: '<path d="M7 3.5h10V9a5 5 0 0 1-10 0z"/><path d="M7 5H3.5c0 3.5 1.5 5 4 5.5M17 5h3.5c0 3.5-1.5 5-4 5.5M12 14v4M8 20.5h8M9.5 18h5"/>',
+  chef: '<path d="M7 13.5a4 4 0 1 1 1-7.8 4.5 4.5 0 0 1 8 0 4 4 0 1 1 1 7.8V20H7z"/><path d="M7 17h10"/>',
+  corsair: '<circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 10.5h8M4 13.5c0 4.5 3.5 7.5 8 7.5s8-3 8-7.5M4 13.5l-1.5 2M4 13.5l2.2 1.5M20 13.5l1.5 2M20 13.5l-2.2 1.5"/>',
+  disciple: '<path d="M9.5 21V10.5L12 3l2.5 7.5V21"/><path d="M9.5 13 6 16.5V21M14.5 13l3.5 3.5V21M12 3v18M4.5 7.5 3 6M19.5 7.5 21 6"/>',
+  doctor: '<path d="M9 3.5h6V9h5.5v6H15v5.5H9V15H3.5V9H9z"/>',
+  effigist: '<circle cx="12" cy="6" r="3"/><path d="M12 9v7M5 11.5l7 1.5 7-1.5M12 16l-4 5M12 16l4 5"/><path d="M11 5.5h.01M13 5.5h.01"/>',
+  esper: '<path d="M2.5 12C5 7.5 8.5 5.5 12 5.5s7 2 9.5 6.5c-2.5 4.5-6 6.5-9.5 6.5S5 16.5 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  fixer: '<path d="M2.5 8 7 6.5l5 2 5-2L21.5 8M2.5 15l3 .5 5 4 2 .5 6-5 3-.5"/><path d="M12 8.5 8.5 12c1.5 1.5 3 1 4.5-.5l5.5 4"/>',
+  guardian: '<path d="M12 3l7.5 2.5V11c0 5-3 8.3-7.5 10-4.5-1.7-7.5-5-7.5-10V5.5z"/><path d="M12 7v9.5M8.5 10.5h7"/>',
+  hunter: '<path d="M6 3c9 2 13 6 15 15M6 3 21 18"/><path d="M3 21 15 9M15 9h-4M15 9v4M3 21v-3M3 21h3"/>',
+  keeper: '<path d="M8.5 8h7l1.5 3v8.5H7V11zM10 8V5.5h4V8M5.5 19.5h13M12 5.5V3"/><path d="M12 11.5c1.5 1.5 2 2.5 2 3.5a2 2 0 0 1-4 0c0-1 .5-2 2-3.5z"/>',
+  kingpin: '<path d="M3.5 7.5 7.5 12 12 5l4.5 7 4-4.5L19 18H5z"/><path d="M5 21h14"/>',
+  marksman: '<circle cx="12" cy="12" r="7"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/>',
+  marshal: '<path d="M5.5 21.5V3M5.5 4c5-2 8 2 13.5 0v9.5c-5.5 2-8.5-2-13.5 0"/>',
+  mesmer: '<path d="M12 12a1.5 1.5 0 0 1 3 0 3.5 3.5 0 0 1-7 0 5.5 5.5 0 0 1 11 0 7.5 7.5 0 0 1-15 0A9 9 0 0 1 12 3"/>',
+  monk: '<circle cx="12" cy="5.5" r="2.5"/><path d="M12 8.5c-3 0-4 2.5-4.5 6M12 8.5c3 0 4 2.5 4.5 6M4 18.5c3-3.5 6-4 8-4s5 .5 8 4c-5 2.5-11 2.5-16 0z"/>',
+  outlander: '<path d="M2.5 20 9.5 7l4 7 2.5-4 5.5 10z"/><circle cx="17" cy="5" r="2"/>',
+  planewalker: '<ellipse cx="12" cy="12" rx="5" ry="9"/><path d="M3 9.5c5 4 13 4 18 0M12 8v.01M12 16v.01"/>',
+  rider: '<path d="M7 20.5H4.5V12a7.5 7.5 0 0 1 15 0v8.5H17V12a5 5 0 0 0-10 0z"/><path d="M5.8 16h.01M18.2 16h.01M6.5 8.5h.01M17.5 8.5h.01"/>',
+  runescribe: '<path d="M6 3.5h12l1.5 6L16 20.5H8L4.5 9.5z"/><path d="M10 17V7l4.5 3.5L10 13.5"/>',
+  saboteur: '<circle cx="10.5" cy="14.5" r="6.5"/><path d="m15 9.5 2-2M17 7.5c1-2 2.5-2 3.5-1M20.5 3.5v.01M7.5 13.5a3.5 3.5 0 0 1 2.5-2.5"/>',
+  scientist: '<circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(120 12 12)"/>',
+  shaman: '<path d="M12 21c-5 0-7-3-7-6.5C5 10 9 9 9.5 3c4 2 5 5 4.5 7.5 1-.5 1.5-1.5 1.5-2.5 2.5 2 3.5 4.5 3.5 6.5 0 3.5-2 6.5-7 6.5z"/><path d="M12 21c-2 0-3-1.5-3-3s1.5-2.5 3-4.5c1.5 2 3 3 3 4.5s-1 3-3 3z"/>',
+  showman: '<path d="M7.5 15V4h9v11"/><path d="M7.5 11.5h9"/><ellipse cx="12" cy="16.5" rx="9" ry="3"/>',
+  tamer: '<path d="M12 12c2.5 0 5 3 5 5.5 0 3-2.5 2-5 2s-5 1-5-2C7 15 9.5 12 12 12z"/><ellipse cx="5" cy="11" rx="1.6" ry="2.2"/><ellipse cx="9.2" cy="6.8" rx="1.7" ry="2.5"/><ellipse cx="14.8" cy="6.8" rx="1.7" ry="2.5"/><ellipse cx="19" cy="11" rx="1.6" ry="2.2"/>',
+  witch: '<path d="M2.5 18.5c5 2.5 14 2.5 19 0-2-1.5-3.5-2-5-2.3L13.5 7l2-3.5c-3-.5-5 .5-6 3L7.5 16.2c-1.5.3-3 .8-5 2.3z"/><path d="M8 14c2.5 1 5.5 1 8 0"/>'
 };
 let cwSel = "";
 const CW_EDGE = `<svg class="cw-edge" viewBox="0 0 42 400" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="cwEdgeF" x="-40%" y="-5%" width="180%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05 .018" numOctaves="4" seed="3"/><feDisplacementMap in="SourceGraphic" scale="40" xChannelSelector="R" yChannelSelector="G"/></filter></defs><g fill="currentColor" filter="url(#cwEdgeF)"><rect x="30" y="-20" width="40" height="440"/><circle cx="14" cy="40" r="2.2"/><circle cx="22" cy="95" r="3.5"/><circle cx="8" cy="150" r="1.6"/><circle cx="18" cy="210" r="2.8"/><circle cx="26" cy="260" r="4"/><circle cx="10" cy="318" r="2"/><circle cx="20" cy="370" r="3"/></g></svg>`;
@@ -15534,8 +15566,10 @@ function classWheel() {
   const wip = RULES.meta.hideUnfinished ? [] : R.classes.filter(k => k.done === false);
   const n = ready.length;
   const meds = ready.map((k, i) => {
-    const a = (i / n) * Math.PI * 2 - Math.PI / 2;
-    return cwMed(k, `left:${(50 + Math.cos(a) * 40.5).toFixed(2)}%;top:${(50 + Math.sin(a) * 40.5).toFixed(2)}%`);
+    // Too many for one ring: the rest sit in a second ring inside it, so none covers another.
+    const out = n > 18 ? Math.ceil(n * .6) : n, inner = i >= out;
+    const a = (inner ? (i - out) / (n - out) : i / out) * Math.PI * 2 - Math.PI / 2, r = n <= 18 ? 40.5 : inner ? 30.5 : 43.5;
+    return cwMed(k, `left:${(50 + Math.cos(a) * r).toFixed(2)}%;top:${(50 + Math.sin(a) * r).toFixed(2)}%${n > 18 ? ";width:10.6%" : ""}`);
   }).join("");
   const sel = R.classes.find(x => x.id === cwSel);
   return `<div class="cw">

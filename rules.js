@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798121574427,
-  "version": "v2.69",
-  "vname": "Your Own Way"
+  "stamp": 1798122437095,
+  "version": "v2.70",
+  "vname": "Twelve Experts"
  },
  "ref": {
   "notes": {
@@ -1639,7 +1639,7 @@ window.BH_RULES = {
     "title": "The Alchemist",
     "blurb": "A brewer of volatile wonders who settles most problems with a well-thrown flask.",
     "namesHint": "e.g. Alba, Corvin, Esme, Fennick, Hazel, Isolde, Merrin, Orrin, Quill, Saffron, Tamsin, Wendel",
-    "hopeFeature": "**Bottomless Satchel**: Spend 4 Advantage to restock your Exploding Potions.",
+    "hopeFeature": "**Bottomless Satchel:** at Level 3. Once per Scene, brew all your Exploding Potions again, in moments.",
     "casting": "Cannot Cast",
     "vig": 0,
     "hpBase": 8,
@@ -1652,24 +1652,30 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You start with **Exploding Potions** and Ammunition (Reagents). You brew your own, so yours have **#Stocked ({T+2})** (3 at Tier 1, plus 1 each time your Tier rises). They're **{GRADE}** (Improved at Tier 2, Advanced at Tier 4, Legendary at Tier 6).\n\nWhen you make an attack with any weapon that has \"Potion\" in its name, you can roll **+Key** instead of its Stat."
+       "md": "You brew your own **Exploding Potions**. You carry **3**, and 1 more at Levels 3, 5, 7, 9 and 10. They're Common, Improved from Level 3, Advanced from Level 7 and Legendary at Level 10. When you *Take a Breather* or *Make Camp*, you brew them all again.\n\nAttacks with a weapon that has \"Potion\" in its name can roll your **Key Stat**."
       },
       {
        "t": "text",
-       "md": "Before you throw, you can mix in a **Formula** you know (pick them on the Class Options tab, under **Formulas**). You know **{T+1}** Formulas (2 at Tier 1, plus 1 each time your Tier rises). You can mix in up to 2 more in the same throw by taking **1 Condition** (Exhausted or Torn) for each extra Formula."
+       "md": "**Formulas.** Before you throw, you can mix in 1 Formula you know, for free. To mix in a second, take 1 Condition (Exhausted or Torn). You know **2**, and learn 1 more at Levels 3, 5, 7, 9 and 10. Tick them on Class Options, under **Formulas**. When you *Make Camp*, you can swap 1 for another."
       },
       {
        "t": "row",
-       "label": "Stocked",
-       "md": "Tick a box each time you throw an Exploding Potion. When they're all ticked, mark a Use of Ammunition (Reagents) to restock and clear them, or use Quick Batch.",
+       "label": "Exploding Potions",
+       "md": "Fill a box each time you throw a Potion.",
        "ctl": "pips",
-       "pips": "T+2"
+       "pips": "L+2",
+       "refill": "camp",
+       "breather": 20,
+       "plus": {
+        "Bandolier": 2
+       }
       },
       {
        "t": "text",
-       "md": "✦ **Quick Batch**: when you **Take a Breather**, you can choose this option: restock your Exploding Potions.\n✦ **Rethink a Formula** (1 Downtime): when you **Enjoy Downtime**, swap one Formula you know for another. You can also do this when you **Make Camp**."
+       "md": "**Not only for throwing.** A Potion can break a lock, clear a doorway or light up a cave, if the Formula you mix in fits."
       }
-     ]
+     ],
+     "noun": "Formula"
     },
     "castMode": "none",
     "extras": [
@@ -1678,70 +1684,87 @@ window.BH_RULES = {
       "blocks": [
        {
         "t": "text",
-        "md": "Formulas are what you mix into a Potion before you throw it. You know 2, and learn 1 more at Tiers 3, 5, 7, and 9; tick the ones you know. Mix in 1 for free, and take 1 Condition (Exhausted or Torn) for each extra (up to 2 extra from Tier 6). Swap them with **Rethink a Formula**."
+        "md": "Mix 1 into a Potion before you throw it. Tick the ones you know. You know 2, and learn 1 more at Levels 3, 5, 7, 9 and 10."
        },
        {
         "t": "row",
         "label": "Elemental Charge",
-        "md": "It bursts into acid, fire, frost, or lightning (choose as you throw): it gains #Infused ([[Suffering]] (acid), [[Suffering]] (burning), [[Suffering]] (freezing), or [[Suffering]] (shock); 3).",
+        "md": "It bursts into fire, frost, lightning or acid. Choose as you throw. Its ᴅᴍɢ is that type, and the target is Suffering until the next round ends.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Healing Mist",
-        "md": "Instead of ᴅᴍɢ, a soothing mist rolls out: each #Being you choose in the blast heals HP equal to the ᴅᴍɢ you roll.",
+        "md": "It deals no ᴅᴍɢ. Each #Being you choose in the blast regains 2 HP. Each #Being can benefit once per Scene.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Shrapnel",
-        "md": "It's packed with glass and nails: it gains #Bleeding.",
+        "md": "It's packed with glass and nails. On a hit, deal +1 Piercing ᴅᴍɢ.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Thunderclap",
-        "md": "It goes off with a deafening boom: it gains #Knockback.",
+        "md": "It goes off with a deafening boom. Each foe it hits is pushed to #Step.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Tar Bomb",
-        "md": "It splatters sticky tar: each #Foe hit is [[Restrained]] until it breaks free or the Scene ends, and each #Player hit is Pinned. A #Player can Face the Odds to avoid it.",
+        "md": "It splatters sticky tar. Each foe it hits is **Restrained** until it breaks free or the Scene ends.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Smoke Cloud",
-        "md": "Instead of ᴅᴍɢ, thick smoke fills everything within #Step of the target until the Scene ends or wind clears it. Nothing can see into or out of it.",
+        "md": "It deals no ᴅᴍɢ. Thick smoke fills #Step around the target until the Scene ends or wind clears it. Nothing can see in or out.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Wide Burst",
-        "md": "Its #Blast hits everything within #Step of the target, instead of #Touch.",
+        "md": "It hits everything within #Step of the target, not just #Touch.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Long Fuse",
-        "md": "It goes off later, on a cue you choose as you throw it (in a few moments, when a door opens, on your signal). Make the attack then.",
+        "md": "It goes off later, on a cue you choose as you set it: in a few moments, when a door opens, on your signal. Roll the attack then.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Careful Blast",
-        "md": "It gains #Sweep instead of #Blast, so you choose who it hits.",
+        "md": "You choose who in the blast it hits.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Field Alchemy",
-        "md": "Instead of a weapon, it's something useful: a solvent that eats through a lock, quick-setting glue, a dye, a scent mask, a flare, or similar (the Oracle says if it's possible). You don't have to throw it.",
+        "md": "It isn't a weapon, but something useful: a solvent for a lock, quick glue, a dye, a flare, a scent mask. You don't have to throw it. The Oracle says if it's possible.",
+        "ctl": "check"
+       },
+       {
+        "t": "row",
+        "label": "Flashpowder",
+        "md": "It bursts in blinding light. Each foe it hits is **Harried** and **Vulnerable** until the round ends.",
+        "ctl": "check"
+       },
+       {
+        "t": "row",
+        "label": "Itching Dust",
+        "md": "It deals no ᴅᴍɢ. Each foe in the blast marks 1 Escalation.",
         "ctl": "check"
        }
       ],
-      "alpha": true
+      "alpha": true,
+      "know": "L+1",
+      "plus": {
+       "More Formulas": 2,
+       "Grenadier": -1
+      }
      }
     ],
     "done": true,
@@ -1858,13 +1881,13 @@ window.BH_RULES = {
     "title": "The Atavist",
     "blurb": "The dead of your line still walk with you, and when you call, they answer through your body.",
     "namesHint": "e.g. Ashka, Bram, Iyo, Kestra, Mother Rook, Old Tal, Sefa, Varo",
-    "hopeFeature": "**Ancestral Chorus:** Spend 4 Advantage to call two of your Ancestors at once, with no Condition.",
+    "hopeFeature": "**Ancestral Chorus:** at Level 3. Once per Scene, call 2 Ancestors at once for free. You have both Gifts until the Scene ends.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Atavist",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Echoes of the Past",
      "tierMax": 6,
@@ -1872,7 +1895,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "Your bloodline remembers everything it ever was. You carry **Ancestors**: echoes of people of your line who lived, fought, and died before you.\n\nWhen you **Call an Ancestor**, take **1 Condition** (Ashamed or Torn) and say how they rise in you: a changed voice, old scars on your skin, a stance you never learned. Until the Scene ends you gain their **Gift**, and the Oracle can have them push you toward what *they* would do. Ignoring that push takes **1 Condition** (Exhausted or Afraid).\n\nYou can only hold one Ancestor at a time. You know **2 Ancestors**, and learn 1 more each time your Tier rises."
+       "md": "Your bloodline remembers everyone it ever was. You carry **Ancestors**: people of your line who lived, fought and died before you.\n\n**Call an Ancestor.** As a **Maneuver**, let one rise in you, and say how it shows: a changed voice, old scars, a stance you never learned. You have their **Gift** until the Scene ends or you call another. The first call each Scene is free. After that, each costs 1 Strain.\n\n**Their will.** Once per Scene, the Oracle can say what your Ancestor would do right now. Do it and add 1 {boost} die to the roll, or refuse and take Torn.\n\nYou know **2 Ancestors**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -1887,38 +1910,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "One of the dead of your line who answers your call.",
+       "grp": "Ancestor",
+       "lv": 1,
        "opts": [
         {
          "name": "The Warrior",
-         "text": "Your attacks gain #Deadly (1), and you can't be knocked [[Prone]]."
+         "text": "Once per round, your hit deals +1 ᴅᴍɢ. You can't be knocked Prone."
         },
         {
          "name": "The Sage",
-         "text": "Ask the Oracle one question about anything in front of you; they answer as your ancestor would know it. Your next Recall Lore adds +1."
+         "text": "When they rise, ask the Oracle 1 question about something in front of you. Add 1 {boost} die to *Recall Lore*."
         },
         {
          "name": "The Hunter",
-         "text": "You can't lose a trail, and your first attack against a #Foe you tracked this Scene adds 1 Boost die."
+         "text": "You can't lose a trail. Your first attack on each foe adds 1 {boost} die."
         },
         {
          "name": "The Elder",
-         "text": "You and every #Companion within #Step clear 1 Condition, and you add 1 Boost die to **Steel Yourself**."
+         "text": "The first time they rise each Scene, you and each #Companion within #Step clear 1 Strain. Add 1 {boost} die to *Steel Yourself*."
         },
         {
          "name": "The Trickster",
-         "text": "You add 1 Boost die to **Sneak Past** and to lie, and #Foes can't tell which way you'll move: your next **Break Away** adds +1."
+         "text": "Add 1 {boost} die when you *Sneak Past*, lie or *Break Away*."
         },
         {
          "name": "The Healer",
-         "text": "Touch a #Being: they regain 1 HP, or clear 1 marked Condition."
+         "text": "**Maneuver.** Once per Scene, touch a #Being: it regains 2 HP or clears 1 Condition."
         },
         {
          "name": "The Beast",
-         "text": "Your Unarmed Strikes deal 1 ᴅᴍɢ with #Bleeding, and you can track by scent."
+         "text": "Your Unarmed Strikes deal 2 ᴅᴍɢ and roll your Key Stat. You track by scent and see in the dark."
         },
         {
-         "name": "Custom",
-         "text": "Write your own ancestor below, made with the Oracle to be about as strong as the others."
+         "name": "The Ruler",
+         "text": "Add 1 {boost} die to *Pull Strings*. Once per Scene, everyone who hears you stops to listen for a moment."
+        },
+        {
+         "name": "The Sailor",
+         "text": "Water, wind and rope obey your hands. You swim, climb and steer without a roll unless someone's trying to stop you."
+        },
+        {
+         "name": "The Martyr",
+         "text": "**Reaction.** Once per round, when a #Companion within #Step is hit, take 1 of that ᴅᴍɢ for them."
         }
        ]
       },
@@ -1928,254 +1961,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "One of the dead of your line who answers your call.",
-       "opts": [
-        {
-         "name": "The Warrior",
-         "text": "Your attacks gain #Deadly (1), and you can't be knocked [[Prone]]."
-        },
-        {
-         "name": "The Sage",
-         "text": "Ask the Oracle one question about anything in front of you; they answer as your ancestor would know it. Your next Recall Lore adds +1."
-        },
-        {
-         "name": "The Hunter",
-         "text": "You can't lose a trail, and your first attack against a #Foe you tracked this Scene adds 1 Boost die."
-        },
-        {
-         "name": "The Elder",
-         "text": "You and every #Companion within #Step clear 1 Condition, and you add 1 Boost die to **Steel Yourself**."
-        },
-        {
-         "name": "The Trickster",
-         "text": "You add 1 Boost die to **Sneak Past** and to lie, and #Foes can't tell which way you'll move: your next **Break Away** adds +1."
-        },
-        {
-         "name": "The Healer",
-         "text": "Touch a #Being: they regain 1 HP, or clear 1 marked Condition."
-        },
-        {
-         "name": "The Beast",
-         "text": "Your Unarmed Strikes deal 1 ᴅᴍɢ with #Bleeding, and you can track by scent."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own ancestor below, made with the Oracle to be about as strong as the others."
-        }
-       ]
+       "grp": "Ancestor",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Ancestor 3 (Tier 2)",
+       "label": "Ancestor 3",
        "ctl": "pick",
        "md": "",
        "tip": "One of the dead of your line who answers your call.",
-       "opts": [
-        {
-         "name": "The Warrior",
-         "text": "Your attacks gain #Deadly (1), and you can't be knocked [[Prone]]."
-        },
-        {
-         "name": "The Sage",
-         "text": "Ask the Oracle one question about anything in front of you; they answer as your ancestor would know it. Your next Recall Lore adds +1."
-        },
-        {
-         "name": "The Hunter",
-         "text": "You can't lose a trail, and your first attack against a #Foe you tracked this Scene adds 1 Boost die."
-        },
-        {
-         "name": "The Elder",
-         "text": "You and every #Companion within #Step clear 1 Condition, and you add 1 Boost die to **Steel Yourself**."
-        },
-        {
-         "name": "The Trickster",
-         "text": "You add 1 Boost die to **Sneak Past** and to lie, and #Foes can't tell which way you'll move: your next **Break Away** adds +1."
-        },
-        {
-         "name": "The Healer",
-         "text": "Touch a #Being: they regain 1 HP, or clear 1 marked Condition."
-        },
-        {
-         "name": "The Beast",
-         "text": "Your Unarmed Strikes deal 1 ᴅᴍɢ with #Bleeding, and you can track by scent."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own ancestor below, made with the Oracle to be about as strong as the others."
-        }
-       ]
+       "grp": "Ancestor",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Ancestor 4 (Tier 3)",
+       "label": "Ancestor 4",
        "ctl": "pick",
        "md": "",
        "tip": "One of the dead of your line who answers your call.",
-       "opts": [
-        {
-         "name": "The Warrior",
-         "text": "Your attacks gain #Deadly (1), and you can't be knocked [[Prone]]."
-        },
-        {
-         "name": "The Sage",
-         "text": "Ask the Oracle one question about anything in front of you; they answer as your ancestor would know it. Your next Recall Lore adds +1."
-        },
-        {
-         "name": "The Hunter",
-         "text": "You can't lose a trail, and your first attack against a #Foe you tracked this Scene adds 1 Boost die."
-        },
-        {
-         "name": "The Elder",
-         "text": "You and every #Companion within #Step clear 1 Condition, and you add 1 Boost die to **Steel Yourself**."
-        },
-        {
-         "name": "The Trickster",
-         "text": "You add 1 Boost die to **Sneak Past** and to lie, and #Foes can't tell which way you'll move: your next **Break Away** adds +1."
-        },
-        {
-         "name": "The Healer",
-         "text": "Touch a #Being: they regain 1 HP, or clear 1 marked Condition."
-        },
-        {
-         "name": "The Beast",
-         "text": "Your Unarmed Strikes deal 1 ᴅᴍɢ with #Bleeding, and you can track by scent."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own ancestor below, made with the Oracle to be about as strong as the others."
-        }
-       ]
+       "grp": "Ancestor",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Ancestor 5 (Tier 4)",
+       "label": "Ancestor 5",
        "ctl": "pick",
        "md": "",
        "tip": "One of the dead of your line who answers your call.",
-       "opts": [
-        {
-         "name": "The Warrior",
-         "text": "Your attacks gain #Deadly (1), and you can't be knocked [[Prone]]."
-        },
-        {
-         "name": "The Sage",
-         "text": "Ask the Oracle one question about anything in front of you; they answer as your ancestor would know it. Your next Recall Lore adds +1."
-        },
-        {
-         "name": "The Hunter",
-         "text": "You can't lose a trail, and your first attack against a #Foe you tracked this Scene adds 1 Boost die."
-        },
-        {
-         "name": "The Elder",
-         "text": "You and every #Companion within #Step clear 1 Condition, and you add 1 Boost die to **Steel Yourself**."
-        },
-        {
-         "name": "The Trickster",
-         "text": "You add 1 Boost die to **Sneak Past** and to lie, and #Foes can't tell which way you'll move: your next **Break Away** adds +1."
-        },
-        {
-         "name": "The Healer",
-         "text": "Touch a #Being: they regain 1 HP, or clear 1 marked Condition."
-        },
-        {
-         "name": "The Beast",
-         "text": "Your Unarmed Strikes deal 1 ᴅᴍɢ with #Bleeding, and you can track by scent."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own ancestor below, made with the Oracle to be about as strong as the others."
-        }
-       ]
+       "grp": "Ancestor",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Ancestor 6 (Tier 5)",
+       "label": "Ancestor 6",
        "ctl": "pick",
        "md": "",
        "tip": "One of the dead of your line who answers your call.",
-       "opts": [
-        {
-         "name": "The Warrior",
-         "text": "Your attacks gain #Deadly (1), and you can't be knocked [[Prone]]."
-        },
-        {
-         "name": "The Sage",
-         "text": "Ask the Oracle one question about anything in front of you; they answer as your ancestor would know it. Your next Recall Lore adds +1."
-        },
-        {
-         "name": "The Hunter",
-         "text": "You can't lose a trail, and your first attack against a #Foe you tracked this Scene adds 1 Boost die."
-        },
-        {
-         "name": "The Elder",
-         "text": "You and every #Companion within #Step clear 1 Condition, and you add 1 Boost die to **Steel Yourself**."
-        },
-        {
-         "name": "The Trickster",
-         "text": "You add 1 Boost die to **Sneak Past** and to lie, and #Foes can't tell which way you'll move: your next **Break Away** adds +1."
-        },
-        {
-         "name": "The Healer",
-         "text": "Touch a #Being: they regain 1 HP, or clear 1 marked Condition."
-        },
-        {
-         "name": "The Beast",
-         "text": "Your Unarmed Strikes deal 1 ᴅᴍɢ with #Bleeding, and you can track by scent."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own ancestor below, made with the Oracle to be about as strong as the others."
-        }
-       ]
+       "grp": "Ancestor",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Ancestor 7 (Tier 6)",
+       "label": "Ancestor 7",
        "ctl": "pick",
        "md": "",
        "tip": "One of the dead of your line who answers your call.",
-       "opts": [
-        {
-         "name": "The Warrior",
-         "text": "Your attacks gain #Deadly (1), and you can't be knocked [[Prone]]."
-        },
-        {
-         "name": "The Sage",
-         "text": "Ask the Oracle one question about anything in front of you; they answer as your ancestor would know it. Your next Recall Lore adds +1."
-        },
-        {
-         "name": "The Hunter",
-         "text": "You can't lose a trail, and your first attack against a #Foe you tracked this Scene adds 1 Boost die."
-        },
-        {
-         "name": "The Elder",
-         "text": "You and every #Companion within #Step clear 1 Condition, and you add 1 Boost die to **Steel Yourself**."
-        },
-        {
-         "name": "The Trickster",
-         "text": "You add 1 Boost die to **Sneak Past** and to lie, and #Foes can't tell which way you'll move: your next **Break Away** adds +1."
-        },
-        {
-         "name": "The Healer",
-         "text": "Touch a #Being: they regain 1 HP, or clear 1 marked Condition."
-        },
-        {
-         "name": "The Beast",
-         "text": "Your Unarmed Strikes deal 1 ᴅᴍɢ with #Bleeding, and you can track by scent."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own ancestor below, made with the Oracle to be about as strong as the others."
-        }
-       ]
+       "grp": "Ancestor",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Ancestor",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write who they were and their Gift."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "One of the dead of your line who answers your call.",
+       "label": "Ancestor 8",
+       "grp": "Ancestor",
+       "feat": "Longer Memory",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Ancestor"
     },
     "extras": [],
     "growth": {
@@ -2186,8 +2045,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#362b7c",
-    "unfinished": true
+    "color": "#362b7c"
    },
    {
     "id": "berserker",
@@ -2927,13 +2785,13 @@ window.BH_RULES = {
     "title": "The Chef",
     "blurb": "An army marches on its stomach, and yours marches farther, fights harder, and laughs louder than anyone's.",
     "namesHint": "e.g. Bao, Clementine, Gus, Marguerite, Nonna, Pip, Rosco, Saffron",
-    "hopeFeature": "**Chef's Kiss:** Spend 4 Advantage to serve a second Signature Dish at the same meal.",
+    "hopeFeature": "**Chef's Kiss:** at Level 3. Once per Session, when you cook, serve 2 different Signature Dishes at the same meal.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Chef",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Feed the Party",
      "tierMax": 6,
@@ -2941,16 +2799,19 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "When you **Make Camp** and cook, everyone who eats your meal (instead of plain Provisions) gets the meal's benefit as if they ate a **Hearty Feast**, plus the effect of one **Signature Dish** you choose.\n\n**Quick Bites:** you carry **Snacks** equal to your **Tier + 1**, refilling when you Make Camp. Spend one to hand a #Companion a bite, even mid-fight (no Condition to give it): they clear 1 Condition or regain 1 HP.\n\nYou know **2 Signature Dishes**, and learn 1 more each time your Tier rises. Whatever you cook, say what it is and why it's yours."
+       "md": "An army marches on its stomach, and yours marches farther.\n\n**Feed the Party.** When you *Make Camp* and cook, 1 Use of Provisions feeds everyone. Choose 1 **Signature Dish** you know: everyone who eats it gets its effect. Say what it is and why it's yours.\n\n**Snacks.** You carry **2 Snacks**, and 1 more at Levels 3, 5, 7, 9 and 10. You make them again when you *Make Camp*. As a **Maneuver**, hand one to a #Being in #Touch, who eats it at once and regains 1 HP or clears 1 Strain. Each #Being can have 1 per Scene.\n\nYou know **2 Signature Dishes**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
        "label": "Snacks",
        "ctl": "pips",
        "md": "",
-       "tip": "Fill a box each time you spend 1 Snack. They clear when you Make Camp.",
-       "pips": "R+1",
-       "refill": "camp"
+       "tip": "Fill a box each time you hand out a Snack. They clear when you Make Camp.",
+       "pips": "L+1",
+       "refill": "camp",
+       "plus": {
+        "Deep Pockets": 3
+       }
       },
       {
        "t": "row",
@@ -2958,38 +2819,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A dish you're known for, and what it does for whoever eats it.",
+       "grp": "Signature Dish",
+       "lv": 1,
        "opts": [
         {
          "name": "Hearty Stew",
-         "text": "Everyone who eats it gains 3 Temp HP until you next Make Camp."
+         "text": "Each eater has 2 Temp HP until you next *Make Camp*."
         },
         {
          "name": "Fire Peppers",
-         "text": "Everyone who eats it adds [[Suffering]] (burning) 1 to their attacks until the Scene ends the first time they fight."
+         "text": "In their next fight, each eater's first hit deals +1 Fire ᴅᴍɢ and leaves the foe Suffering."
         },
         {
          "name": "Comfort Food",
-         "text": "Everyone who eats it clears 1 extra Condition, and adds 1 Boost die to their next Move."
+         "text": "Each eater clears 1 more Condition."
         },
         {
          "name": "Traveler's Rations",
-         "text": "Everyone who eats it adds 1 Boost die to their next **Undertake a Perilous Journey** or **Face the Odds** against exhaustion."
+         "text": "Each eater ignores the first Exhausted they'd take."
         },
         {
          "name": "Brain Food",
-         "text": "Everyone who eats it adds 1 Boost die on their next **Recall Lore** or **Unearth Secrets**."
+         "text": "Each eater adds 1 {boost} die to their next *Recall Lore*, *Unearth Secrets* or *Secure an Edge*."
         },
         {
          "name": "Iron Broth",
-         "text": "Everyone who eats it gains #Block (1 Physical) until you next Make Camp."
+         "text": "The first hit on each eater in their next fight deals 1 less ᴅᴍɢ (at least 1)."
         },
         {
          "name": "Sweet Courage",
-         "text": "Everyone who eats it adds 1 Boost die against **[[Afraid]]** and fear until you next Make Camp."
+         "text": "Each eater ignores the first Afraid they'd take."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Signature Dish below."
+         "name": "Secret Spice",
+         "text": "Each eater answers a question from someone at the table honestly. Those 2 mark 1 Depth with each other."
+        },
+        {
+         "name": "Light Supper",
+         "text": "Each eater adds 1 {boost} die to their first *Sneak Past*, *Break Away* or *Give Chase*."
+        },
+        {
+         "name": "Feast for a Stranger",
+         "text": "Invite a #Nonplayer to eat. They like you, and they'll tell you 1 thing they shouldn't."
         }
        ]
       },
@@ -2999,254 +2870,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A dish you're known for, and what it does for whoever eats it.",
-       "opts": [
-        {
-         "name": "Hearty Stew",
-         "text": "Everyone who eats it gains 3 Temp HP until you next Make Camp."
-        },
-        {
-         "name": "Fire Peppers",
-         "text": "Everyone who eats it adds [[Suffering]] (burning) 1 to their attacks until the Scene ends the first time they fight."
-        },
-        {
-         "name": "Comfort Food",
-         "text": "Everyone who eats it clears 1 extra Condition, and adds 1 Boost die to their next Move."
-        },
-        {
-         "name": "Traveler's Rations",
-         "text": "Everyone who eats it adds 1 Boost die to their next **Undertake a Perilous Journey** or **Face the Odds** against exhaustion."
-        },
-        {
-         "name": "Brain Food",
-         "text": "Everyone who eats it adds 1 Boost die on their next **Recall Lore** or **Unearth Secrets**."
-        },
-        {
-         "name": "Iron Broth",
-         "text": "Everyone who eats it gains #Block (1 Physical) until you next Make Camp."
-        },
-        {
-         "name": "Sweet Courage",
-         "text": "Everyone who eats it adds 1 Boost die against **[[Afraid]]** and fear until you next Make Camp."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Signature Dish below."
-        }
-       ]
+       "grp": "Signature Dish",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Signature Dish 3 (Tier 2)",
+       "label": "Signature Dish 3",
        "ctl": "pick",
        "md": "",
        "tip": "A dish you're known for, and what it does for whoever eats it.",
-       "opts": [
-        {
-         "name": "Hearty Stew",
-         "text": "Everyone who eats it gains 3 Temp HP until you next Make Camp."
-        },
-        {
-         "name": "Fire Peppers",
-         "text": "Everyone who eats it adds [[Suffering]] (burning) 1 to their attacks until the Scene ends the first time they fight."
-        },
-        {
-         "name": "Comfort Food",
-         "text": "Everyone who eats it clears 1 extra Condition, and adds 1 Boost die to their next Move."
-        },
-        {
-         "name": "Traveler's Rations",
-         "text": "Everyone who eats it adds 1 Boost die to their next **Undertake a Perilous Journey** or **Face the Odds** against exhaustion."
-        },
-        {
-         "name": "Brain Food",
-         "text": "Everyone who eats it adds 1 Boost die on their next **Recall Lore** or **Unearth Secrets**."
-        },
-        {
-         "name": "Iron Broth",
-         "text": "Everyone who eats it gains #Block (1 Physical) until you next Make Camp."
-        },
-        {
-         "name": "Sweet Courage",
-         "text": "Everyone who eats it adds 1 Boost die against **[[Afraid]]** and fear until you next Make Camp."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Signature Dish below."
-        }
-       ]
+       "grp": "Signature Dish",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Signature Dish 4 (Tier 3)",
+       "label": "Signature Dish 4",
        "ctl": "pick",
        "md": "",
        "tip": "A dish you're known for, and what it does for whoever eats it.",
-       "opts": [
-        {
-         "name": "Hearty Stew",
-         "text": "Everyone who eats it gains 3 Temp HP until you next Make Camp."
-        },
-        {
-         "name": "Fire Peppers",
-         "text": "Everyone who eats it adds [[Suffering]] (burning) 1 to their attacks until the Scene ends the first time they fight."
-        },
-        {
-         "name": "Comfort Food",
-         "text": "Everyone who eats it clears 1 extra Condition, and adds 1 Boost die to their next Move."
-        },
-        {
-         "name": "Traveler's Rations",
-         "text": "Everyone who eats it adds 1 Boost die to their next **Undertake a Perilous Journey** or **Face the Odds** against exhaustion."
-        },
-        {
-         "name": "Brain Food",
-         "text": "Everyone who eats it adds 1 Boost die on their next **Recall Lore** or **Unearth Secrets**."
-        },
-        {
-         "name": "Iron Broth",
-         "text": "Everyone who eats it gains #Block (1 Physical) until you next Make Camp."
-        },
-        {
-         "name": "Sweet Courage",
-         "text": "Everyone who eats it adds 1 Boost die against **[[Afraid]]** and fear until you next Make Camp."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Signature Dish below."
-        }
-       ]
+       "grp": "Signature Dish",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Signature Dish 5 (Tier 4)",
+       "label": "Signature Dish 5",
        "ctl": "pick",
        "md": "",
        "tip": "A dish you're known for, and what it does for whoever eats it.",
-       "opts": [
-        {
-         "name": "Hearty Stew",
-         "text": "Everyone who eats it gains 3 Temp HP until you next Make Camp."
-        },
-        {
-         "name": "Fire Peppers",
-         "text": "Everyone who eats it adds [[Suffering]] (burning) 1 to their attacks until the Scene ends the first time they fight."
-        },
-        {
-         "name": "Comfort Food",
-         "text": "Everyone who eats it clears 1 extra Condition, and adds 1 Boost die to their next Move."
-        },
-        {
-         "name": "Traveler's Rations",
-         "text": "Everyone who eats it adds 1 Boost die to their next **Undertake a Perilous Journey** or **Face the Odds** against exhaustion."
-        },
-        {
-         "name": "Brain Food",
-         "text": "Everyone who eats it adds 1 Boost die on their next **Recall Lore** or **Unearth Secrets**."
-        },
-        {
-         "name": "Iron Broth",
-         "text": "Everyone who eats it gains #Block (1 Physical) until you next Make Camp."
-        },
-        {
-         "name": "Sweet Courage",
-         "text": "Everyone who eats it adds 1 Boost die against **[[Afraid]]** and fear until you next Make Camp."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Signature Dish below."
-        }
-       ]
+       "grp": "Signature Dish",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Signature Dish 6 (Tier 5)",
+       "label": "Signature Dish 6",
        "ctl": "pick",
        "md": "",
        "tip": "A dish you're known for, and what it does for whoever eats it.",
-       "opts": [
-        {
-         "name": "Hearty Stew",
-         "text": "Everyone who eats it gains 3 Temp HP until you next Make Camp."
-        },
-        {
-         "name": "Fire Peppers",
-         "text": "Everyone who eats it adds [[Suffering]] (burning) 1 to their attacks until the Scene ends the first time they fight."
-        },
-        {
-         "name": "Comfort Food",
-         "text": "Everyone who eats it clears 1 extra Condition, and adds 1 Boost die to their next Move."
-        },
-        {
-         "name": "Traveler's Rations",
-         "text": "Everyone who eats it adds 1 Boost die to their next **Undertake a Perilous Journey** or **Face the Odds** against exhaustion."
-        },
-        {
-         "name": "Brain Food",
-         "text": "Everyone who eats it adds 1 Boost die on their next **Recall Lore** or **Unearth Secrets**."
-        },
-        {
-         "name": "Iron Broth",
-         "text": "Everyone who eats it gains #Block (1 Physical) until you next Make Camp."
-        },
-        {
-         "name": "Sweet Courage",
-         "text": "Everyone who eats it adds 1 Boost die against **[[Afraid]]** and fear until you next Make Camp."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Signature Dish below."
-        }
-       ]
+       "grp": "Signature Dish",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Signature Dish 7 (Tier 6)",
+       "label": "Signature Dish 7",
        "ctl": "pick",
        "md": "",
        "tip": "A dish you're known for, and what it does for whoever eats it.",
-       "opts": [
-        {
-         "name": "Hearty Stew",
-         "text": "Everyone who eats it gains 3 Temp HP until you next Make Camp."
-        },
-        {
-         "name": "Fire Peppers",
-         "text": "Everyone who eats it adds [[Suffering]] (burning) 1 to their attacks until the Scene ends the first time they fight."
-        },
-        {
-         "name": "Comfort Food",
-         "text": "Everyone who eats it clears 1 extra Condition, and adds 1 Boost die to their next Move."
-        },
-        {
-         "name": "Traveler's Rations",
-         "text": "Everyone who eats it adds 1 Boost die to their next **Undertake a Perilous Journey** or **Face the Odds** against exhaustion."
-        },
-        {
-         "name": "Brain Food",
-         "text": "Everyone who eats it adds 1 Boost die on their next **Recall Lore** or **Unearth Secrets**."
-        },
-        {
-         "name": "Iron Broth",
-         "text": "Everyone who eats it gains #Block (1 Physical) until you next Make Camp."
-        },
-        {
-         "name": "Sweet Courage",
-         "text": "Everyone who eats it adds 1 Boost die against **[[Afraid]]** and fear until you next Make Camp."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Signature Dish below."
-        }
-       ]
+       "grp": "Signature Dish",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Dish",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A dish you're known for, and what it does for whoever eats it.",
+       "label": "Signature Dish 8",
+       "grp": "Signature Dish",
+       "feat": "New Recipe",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Signature Dish"
     },
     "extras": [],
     "growth": {
@@ -3257,8 +2954,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#2b7c4a",
-    "unfinished": true
+    "color": "#2b7c4a"
    },
    {
     "id": "conduit",
@@ -4090,7 +3786,7 @@ window.BH_RULES = {
     "title": "The Crafter",
     "blurb": "A maker who can build or fix almost anything out of scrap, sweat, and know-how.",
     "namesHint": "e.g. Ansel, Bram, Dagny, Elko, Greta, Hollis, Ingrid, Moss, Petra, Rook, Sable, Tobin",
-    "hopeFeature": "**Rush Job:** Spend 4 Advantage when you Craft & Repair to cross off any one requirement, even time.",
+    "hopeFeature": "**Rush Job:** at Level 3. Once per Session, when you *Craft & Repair*, cross off any 1 requirement, even time.",
     "casting": "Cannot Cast",
     "vig": 1,
     "hpBase": 10,
@@ -4106,7 +3802,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You make and mend things for a living. Write your Crafting Trade below (a blacksmith, carpenter, architect, tailor, jeweler, shipwright...); it counts as a Trait. When you **Craft & Repair**, you gain all of these:\n**Know the Job:** before the Oracle sets the requirements, ask one question about the work. The Oracle gives a generous and honest answer.\n**Supplies:** spend 1 to cross off a requirement that your materials or tools could cover, like a missing part, a special material, or the right tool (the Oracle has the final say). It never crosses off time. Supplies are whatever fits your trade: ore, lumber, cloth, stone, spare parts. You hold up to 3 + your Tier, you start full, and you refill them when you **Make Camp** or **Gather Supplies**."
+       "md": "You make and mend things for a living. Your **Crafting Trade**, like blacksmith, tailor or shipwright, counts as a Trait. When you *Craft & Repair*:\n\n- *Know the Job:* before the Oracle sets the requirements, ask 1 question about the work. The answer is honest and generous\n- *Supplies:* spend 1 to cross off a requirement that materials or tools could cover. It never covers time\n\nYou hold **4 Supplies**, and 1 more at Levels 3, 5, 7, 9 and 10. They're full again when you *Make Camp*.\n\n**Hallmarks.** When you finish an item, you can build in 1 **Hallmark** you know. You know **3**, and learn 1 more at Levels 3, 5, 7, 9 and 10. Tick them on Class Options."
       },
       {
        "t": "row",
@@ -4118,55 +3814,55 @@ window.BH_RULES = {
       {
        "t": "row",
        "label": "✦ Work Fast",
-       "md": "When you **Craft & Repair**, you can shrink the time it takes: months to weeks, weeks to days, or days to hours. In exchange, the Oracle adds one more requirement from the list.",
+       "md": "When you *Craft & Repair*, make it a step faster: months to weeks, weeks to days, days to hours. The Oracle adds 1 more requirement.",
        "ctl": null
       },
       {
        "t": "row",
        "label": "✦ Gather Supplies",
-       "md": "(1 Downtime): when you **Enjoy Downtime**, gather, buy, or salvage what you need, and refill your Supplies to full.",
+       "md": "When you *Enjoy Downtime*, spend 1 Downtime to fill your Supplies. A quick look through any workshop or scrapheap gives you 1, once per Scene.",
        "ctl": null
       },
       {
        "t": "row",
        "label": "✦ Blueprints",
-       "md": "You start with 3 **Blueprints** items of your choice. When you finish crafting something, you can draw up its Blueprints for free. When you **Craft & Repair** from a Blueprint, the Oracle sets 1 fewer requirement (minimum 1).",
+       "md": "You start with 3 **Blueprints** of your choice. When you finish making something, draw up its Blueprints for free. Working from Blueprints, the Oracle sets 1 fewer requirement (at least 1).",
        "ctl": null
       },
       {
        "t": "row",
        "label": "✦ Hallmarks",
-       "md": "When you finish crafting or repairing an item, you can build in a Hallmark you know (listed under **Hallmarks**).",
+       "md": "When you finish an item, build in 1 Hallmark you know. An item holds 1, 2 from Level 5 and 3 from Level 9. They work for whoever owns it.",
        "ctl": null
       },
       {
        "t": "row",
        "label": "Project",
-       "md": "Requirements left Hallmark",
+       "md": "Write the item, the requirements the Oracle gave you that are still left, and the Hallmark you'll build in. Cross each off as you meet it.",
        "ctl": null,
        "tip": "Projects\nWhen you Craft & Repair, write the item here, then the requirements the Oracle gave you that are still left. Cross them off as you meet them or spend Supplies on them. When none are left, it's done."
       },
       {
        "t": "row",
-       "label": "",
+       "label": "Item",
        "md": "",
        "ctl": "write"
       },
       {
        "t": "row",
-       "label": "",
+       "label": "Requirements left",
        "md": "",
        "ctl": "write"
       },
       {
        "t": "row",
-       "label": "",
+       "label": "Hallmark to build in",
        "md": "",
        "ctl": "write"
       },
       {
        "t": "row",
-       "label": "",
+       "label": "Project notes",
        "md": "",
        "ctl": "write"
       },
@@ -4175,11 +3871,15 @@ window.BH_RULES = {
        "label": "Supplies",
        "md": "",
        "ctl": "pips",
-       "pips": "3+R",
+       "pips": "L+3",
+       "tip": "Fill a box each time you spend 1 Supply. They clear when you Make Camp.",
        "refill": "camp",
-       "tip": "Fill a box each time you spend 1 Supply. They clear when you Make Camp."
+       "plus": {
+        "Pack Rat": 2
+       }
       }
-     ]
+     ],
+     "noun": "Hallmark"
     },
     "castMode": "none",
     "extras": [
@@ -4188,42 +3888,42 @@ window.BH_RULES = {
       "blocks": [
        {
         "t": "text",
-        "md": "Hallmarks are upgrades you build into gear when you **Craft & Repair** it. You know 3 at Tier 1 and learn 1 more each time your Tier rises; tick the ones you know. An item holds 1 Hallmark, 2 from Tier 5, and 3 from Tier 9. Adding one to something already finished is its own Craft & Repair. Hallmarks work for whoever owns the item, so you can outfit your #Companions too."
+        "md": "Upgrades you build into gear when you *Craft & Repair* it. Tick the ones you know. You know 3, and learn 1 more at Levels 3, 5, 7, 9 and 10. An item holds 1, 2 from Level 5 and 3 from Level 9. Adding one to a finished item is its own *Craft & Repair*."
        },
        {
         "t": "row",
         "label": "Superior Make",
-        "md": "**Weapon.** It counts as its next version: a plain weapon becomes Improved, Improved becomes Advanced (from Tier 4), and Advanced becomes Legendary (from Tier 7), with that version's ᴅᴍɢ and upgrades.",
+        "md": "**Weapon.** It becomes the next Grade: Improved, Advanced (from Level 7) or Legendary (at Level 10).",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Honed",
-        "md": "**Weapon.** It gains #Refined (1), or 1 Boost die on the Refined it has.",
+        "md": "**Weapon.** Once per Scene, upgrade 1 die on an attack with it.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Balanced",
-        "md": "**Weapon.** It gains #Reliable.",
+        "md": "**Weapon.** Once per Scene, remove 1 {setback} die from an attack with it.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Elemental Edge",
-        "md": "**Weapon.** It gains #Bleeding, #Burning, #Freezing, #Shocking, or #Acidic. Choose when you build it in.",
+        "md": "**Weapon.** Choose Fire, Frost, Shock, Acid or Venom when you build it in. It deals that type when its owner likes.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Plate-Backed",
-        "md": "**Armor or shield.** It gains #Block (1 Physical or +1 Magical).",
+        "md": "**Armor or shield.** It holds 1 more Use.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Warded Lining",
-        "md": "**Armor or clothing. It gains #W**ard (one hazard).",
+        "md": "**Armor or clothing.** It gains #Ward against 1 hazard, like cold or smoke.",
         "ctl": "check"
        },
        {
@@ -4235,54 +3935,64 @@ window.BH_RULES = {
        {
         "t": "row",
         "label": "Tailored",
-        "md": "**Weapon or armor.** Remove one drawback tag from it, like #Clumsy, #Bulky, #Restrictive, or #Cumbersome.",
+        "md": "**Weapon or armor.** Remove 1 drawback tag from it, like #Clumsy, #Bulky, #Restrictive or #Cumbersome.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Extra Capacity",
-        "md": "**A tool or any item with Uses.** It gets 1 more Use.",
+        "md": "**Anything with Uses that isn't armor.** It holds 1 more Use.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Concealed",
-        "md": "**Anything.** It folds, collapses, or passes for something harmless, and gains #Hideable.",
+        "md": "**Anything.** It folds up or passes for something harmless, and gains #Hideable.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Built to Last",
-        "md": "**Anything.** Nothing short of magic or a #Mythic foe can break or destroy it, and #Sunder and #Shield-Breaker don't affect it.",
+        "md": "**Anything.** Only magic or a #Mythic foe can break it, and #Sunder and #Shield-Breaker don't affect it.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Well-Worn",
-        "md": "**Anything.** Its owner can count it as a Trait whenever it's involved (\"my old ___\").",
+        "md": "**Anything.** Its owner can count it as a Trait whenever it's involved.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Secret Mechanism",
-        "md": "**Anything, from Tier 5.** It hides a second purpose (a spring blade, a grapple line, a smoke vent, a hidden compartment...) and does it just as well. The first time each Scene its owner reveals it, they add 1 Boost die to your next Move.",
+        "md": "**Anything, from Level 5.** It hides a second purpose, like a spring blade, a grapple line or a hidden compartment. The first time it's revealed each Scene, its owner adds 1 {boost} die to their roll.",
         "ctl": "check"
        },
        {
         "t": "row",
         "label": "Living Legend",
-        "md": "**Anything, from Tier 9.** Once per Session, its owner can make it do one impossible thing that fits it (a blade cleaves stone, a cloak turns aside dragonfire, a lockpick opens a sealed vault).",
+        "md": "**Anything, from Level 9.** Once per Session, its owner can make it do 1 impossible thing that fits it: a blade cuts stone, a cloak turns aside dragonfire, a pick opens a sealed vault.",
+        "ctl": "check"
+       },
+       {
+        "t": "row",
+        "label": "Signed",
+        "md": "**Anything.** Your mark is on it. Whoever sees it knows it's fine work, and it sells for twice as much.",
         "ctl": "check"
        }
       ],
-      "alpha": true
+      "alpha": true,
+      "know": "L+2",
+      "plus": {
+       "More Hallmarks": 2
+      }
      },
      {
       "title": "Blueprints",
       "blocks": [
        {
         "t": "text",
-        "md": "You start with 3 Blueprints of your choice; each is a **Blueprints** item in your pack. When you finish crafting something new, draw up its Blueprints for free and add it here with any notes (materials, requirements you met, its quirks). When you **Craft & Repair** from a Blueprint, the Oracle sets 1 fewer requirement (minimum 1)."
+        "md": "You start with 3 of your choice. Each is a **Blueprints** item in your pack. When you finish making something new, draw up its Blueprints for free and note here what it took. Working from Blueprints, the Oracle sets 1 fewer requirement (at least 1)."
        }
       ]
      }
@@ -4666,13 +4376,13 @@ window.BH_RULES = {
     "title": "The Doctor",
     "blurb": "You've seen what the inside of a person looks like, and you know how to keep it inside.",
     "namesHint": "e.g. Ada, Dr. Brennick, Eloise, Hamid, Ines, Marsh, Ottoline, Vos",
-    "hopeFeature": "**Miracle Worker:** Spend 4 Advantage to bring back a #Being who died within the last minute, at 1 HP.",
+    "hopeFeature": "**Miracle Worker:** at Level 3. Once per Session, bring back a #Being that died within the last minute. It has 1 HP and is Exhausted.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Doctor",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Medical Training",
      "tierMax": 6,
@@ -4680,7 +4390,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You carry a **Doctor's Bag** with **Supplies** equal to your **Tier + 2**, refilled when you Make Camp or Enjoy Downtime. Your **Tend Wounds** never needs Medicine: spend Supplies instead, and you can do it in the middle of danger by taking 1 Condition (Ashamed or Torn).\n\n**Diagnose:** when you examine a #Being, ask the Oracle 2: what's wrong with them; what will make it worse; how long do they have; what would cure it. On a body, also: how they died.\n\nYou know **2 Treatments**, and learn 1 more each time your Tier rises."
+       "md": "You carry a **Doctor's Bag** with **3 Supplies**, and 1 more at Levels 3, 5, 7, 9 and 10. It's full again when you *Make Camp* or *Enjoy Downtime*. Your Supplies count as Uses of Medicine.\n\n**Steady hands.** You can roll your **Key Stat** for *Tend Wounds* and *Recover*. You can *Tend Wounds* in the middle of danger as your **Action**.\n\n**Diagnose.** As a **Maneuver**, once per #Being each Scene, examine someone in #Touch and ask the Oracle 2:\n\n- What's wrong with them?\n- What would cure it?\n- What will make it worse?\n- How long do they have, or how did they die?\n\nYou know **2 Treatments**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -4688,8 +4398,11 @@ window.BH_RULES = {
        "ctl": "pips",
        "md": "",
        "tip": "Fill a box each time you spend 1 Supply. They clear when you Make Camp.",
-       "pips": "R+2",
-       "refill": "camp"
+       "pips": "L+2",
+       "refill": "camp",
+       "plus": {
+        "Bigger Bag": 2
+       }
       },
       {
        "t": "row",
@@ -4697,38 +4410,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A medical skill you've mastered.",
+       "grp": "Treatment",
+       "lv": 1,
        "opts": [
         {
          "name": "Field Surgery",
-         "text": "When you **Tend Wounds**, also restore 1 HP."
+         "text": "When you *Tend Wounds* and succeed, they regain 1 more HP."
         },
         {
          "name": "Bedside Manner",
-         "text": "When you treat someone, they also clear 1 Condition and tell you one true thing they were hiding."
+         "text": "When you *Tend Wounds*, they also clear 1 Condition, and tell you 1 thing they were hiding."
         },
         {
          "name": "Flush",
-         "text": "Spend 1 Supply: end 1 [[Suffering]] on a #Being you can touch."
+         "text": "**Maneuver.** Spend 1 Supply to end Suffering on a #Being in #Touch."
         },
         {
          "name": "Adrenaline Shot",
-         "text": "Spend 1 Supply: a #Being at 0 HP stands up with HP equal to your Key Stat + 2 (once per Scene each)."
+         "text": "**Maneuver.** Spend 1 Supply on a #Being at 0 HP in #Touch. It stands up with 3 HP. Once per Scene."
         },
         {
          "name": "Anatomy Lesson",
-         "text": "Your attacks against #Beings you've studied this Scene add 1 ᴅᴍɢ and [[Suffering]] (bleeding)."
+         "text": "Once per round, your hit on a #Being you've Diagnosed this Scene deals +1 ᴅᴍɢ."
         },
         {
          "name": "Isolation Ward",
-         "text": "You and anyone you treat can't catch disease, and add 1 Boost die against [[Suffering]] (poison)."
+         "text": "You and anyone you've treated since you last *Made Camp* can't catch a disease or be poisoned."
         },
         {
          "name": "Bone Setter",
-         "text": "Spend 1 Supply: clear 1 Debility box from someone."
+         "text": "When you *Treat a Debility*, its die goes away at once. It still heals when you *Make Camp*."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Treatment below."
+         "name": "Smelling Salts",
+         "text": "**Maneuver.** Spend 1 Supply to wake someone, or to clear Afraid or Exhausted from a #Being in #Touch."
+        },
+        {
+         "name": "Numbing Needle",
+         "text": "When you hit a foe in melee, spend 1 Supply to numb it. It's **Slowed** until the Scene ends."
+        },
+        {
+         "name": "Stitch and Go",
+         "text": "*Patch Up* takes you no Maneuver, once per round."
         }
        ]
       },
@@ -4738,254 +4461,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A medical skill you've mastered.",
-       "opts": [
-        {
-         "name": "Field Surgery",
-         "text": "When you **Tend Wounds**, also restore 1 HP."
-        },
-        {
-         "name": "Bedside Manner",
-         "text": "When you treat someone, they also clear 1 Condition and tell you one true thing they were hiding."
-        },
-        {
-         "name": "Flush",
-         "text": "Spend 1 Supply: end 1 [[Suffering]] on a #Being you can touch."
-        },
-        {
-         "name": "Adrenaline Shot",
-         "text": "Spend 1 Supply: a #Being at 0 HP stands up with HP equal to your Key Stat + 2 (once per Scene each)."
-        },
-        {
-         "name": "Anatomy Lesson",
-         "text": "Your attacks against #Beings you've studied this Scene add 1 ᴅᴍɢ and [[Suffering]] (bleeding)."
-        },
-        {
-         "name": "Isolation Ward",
-         "text": "You and anyone you treat can't catch disease, and add 1 Boost die against [[Suffering]] (poison)."
-        },
-        {
-         "name": "Bone Setter",
-         "text": "Spend 1 Supply: clear 1 Debility box from someone."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Treatment below."
-        }
-       ]
+       "grp": "Treatment",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Treatment 3 (Tier 2)",
+       "label": "Treatment 3",
        "ctl": "pick",
        "md": "",
        "tip": "A medical skill you've mastered.",
-       "opts": [
-        {
-         "name": "Field Surgery",
-         "text": "When you **Tend Wounds**, also restore 1 HP."
-        },
-        {
-         "name": "Bedside Manner",
-         "text": "When you treat someone, they also clear 1 Condition and tell you one true thing they were hiding."
-        },
-        {
-         "name": "Flush",
-         "text": "Spend 1 Supply: end 1 [[Suffering]] on a #Being you can touch."
-        },
-        {
-         "name": "Adrenaline Shot",
-         "text": "Spend 1 Supply: a #Being at 0 HP stands up with HP equal to your Key Stat + 2 (once per Scene each)."
-        },
-        {
-         "name": "Anatomy Lesson",
-         "text": "Your attacks against #Beings you've studied this Scene add 1 ᴅᴍɢ and [[Suffering]] (bleeding)."
-        },
-        {
-         "name": "Isolation Ward",
-         "text": "You and anyone you treat can't catch disease, and add 1 Boost die against [[Suffering]] (poison)."
-        },
-        {
-         "name": "Bone Setter",
-         "text": "Spend 1 Supply: clear 1 Debility box from someone."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Treatment below."
-        }
-       ]
+       "grp": "Treatment",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Treatment 4 (Tier 3)",
+       "label": "Treatment 4",
        "ctl": "pick",
        "md": "",
        "tip": "A medical skill you've mastered.",
-       "opts": [
-        {
-         "name": "Field Surgery",
-         "text": "When you **Tend Wounds**, also restore 1 HP."
-        },
-        {
-         "name": "Bedside Manner",
-         "text": "When you treat someone, they also clear 1 Condition and tell you one true thing they were hiding."
-        },
-        {
-         "name": "Flush",
-         "text": "Spend 1 Supply: end 1 [[Suffering]] on a #Being you can touch."
-        },
-        {
-         "name": "Adrenaline Shot",
-         "text": "Spend 1 Supply: a #Being at 0 HP stands up with HP equal to your Key Stat + 2 (once per Scene each)."
-        },
-        {
-         "name": "Anatomy Lesson",
-         "text": "Your attacks against #Beings you've studied this Scene add 1 ᴅᴍɢ and [[Suffering]] (bleeding)."
-        },
-        {
-         "name": "Isolation Ward",
-         "text": "You and anyone you treat can't catch disease, and add 1 Boost die against [[Suffering]] (poison)."
-        },
-        {
-         "name": "Bone Setter",
-         "text": "Spend 1 Supply: clear 1 Debility box from someone."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Treatment below."
-        }
-       ]
+       "grp": "Treatment",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Treatment 5 (Tier 4)",
+       "label": "Treatment 5",
        "ctl": "pick",
        "md": "",
        "tip": "A medical skill you've mastered.",
-       "opts": [
-        {
-         "name": "Field Surgery",
-         "text": "When you **Tend Wounds**, also restore 1 HP."
-        },
-        {
-         "name": "Bedside Manner",
-         "text": "When you treat someone, they also clear 1 Condition and tell you one true thing they were hiding."
-        },
-        {
-         "name": "Flush",
-         "text": "Spend 1 Supply: end 1 [[Suffering]] on a #Being you can touch."
-        },
-        {
-         "name": "Adrenaline Shot",
-         "text": "Spend 1 Supply: a #Being at 0 HP stands up with HP equal to your Key Stat + 2 (once per Scene each)."
-        },
-        {
-         "name": "Anatomy Lesson",
-         "text": "Your attacks against #Beings you've studied this Scene add 1 ᴅᴍɢ and [[Suffering]] (bleeding)."
-        },
-        {
-         "name": "Isolation Ward",
-         "text": "You and anyone you treat can't catch disease, and add 1 Boost die against [[Suffering]] (poison)."
-        },
-        {
-         "name": "Bone Setter",
-         "text": "Spend 1 Supply: clear 1 Debility box from someone."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Treatment below."
-        }
-       ]
+       "grp": "Treatment",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Treatment 6 (Tier 5)",
+       "label": "Treatment 6",
        "ctl": "pick",
        "md": "",
        "tip": "A medical skill you've mastered.",
-       "opts": [
-        {
-         "name": "Field Surgery",
-         "text": "When you **Tend Wounds**, also restore 1 HP."
-        },
-        {
-         "name": "Bedside Manner",
-         "text": "When you treat someone, they also clear 1 Condition and tell you one true thing they were hiding."
-        },
-        {
-         "name": "Flush",
-         "text": "Spend 1 Supply: end 1 [[Suffering]] on a #Being you can touch."
-        },
-        {
-         "name": "Adrenaline Shot",
-         "text": "Spend 1 Supply: a #Being at 0 HP stands up with HP equal to your Key Stat + 2 (once per Scene each)."
-        },
-        {
-         "name": "Anatomy Lesson",
-         "text": "Your attacks against #Beings you've studied this Scene add 1 ᴅᴍɢ and [[Suffering]] (bleeding)."
-        },
-        {
-         "name": "Isolation Ward",
-         "text": "You and anyone you treat can't catch disease, and add 1 Boost die against [[Suffering]] (poison)."
-        },
-        {
-         "name": "Bone Setter",
-         "text": "Spend 1 Supply: clear 1 Debility box from someone."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Treatment below."
-        }
-       ]
+       "grp": "Treatment",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Treatment 7 (Tier 6)",
+       "label": "Treatment 7",
        "ctl": "pick",
        "md": "",
        "tip": "A medical skill you've mastered.",
-       "opts": [
-        {
-         "name": "Field Surgery",
-         "text": "When you **Tend Wounds**, also restore 1 HP."
-        },
-        {
-         "name": "Bedside Manner",
-         "text": "When you treat someone, they also clear 1 Condition and tell you one true thing they were hiding."
-        },
-        {
-         "name": "Flush",
-         "text": "Spend 1 Supply: end 1 [[Suffering]] on a #Being you can touch."
-        },
-        {
-         "name": "Adrenaline Shot",
-         "text": "Spend 1 Supply: a #Being at 0 HP stands up with HP equal to your Key Stat + 2 (once per Scene each)."
-        },
-        {
-         "name": "Anatomy Lesson",
-         "text": "Your attacks against #Beings you've studied this Scene add 1 ᴅᴍɢ and [[Suffering]] (bleeding)."
-        },
-        {
-         "name": "Isolation Ward",
-         "text": "You and anyone you treat can't catch disease, and add 1 Boost die against [[Suffering]] (poison)."
-        },
-        {
-         "name": "Bone Setter",
-         "text": "Spend 1 Supply: clear 1 Debility box from someone."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Treatment below."
-        }
-       ]
+       "grp": "Treatment",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Treatment",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A medical skill you've mastered.",
+       "label": "Treatment 8",
+       "grp": "Treatment",
+       "feat": "Specialist",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Treatment"
     },
     "extras": [],
     "growth": {
@@ -4996,8 +4545,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#3a4982",
-    "unfinished": true
+    "color": "#3a4982"
    },
    {
     "id": "effigist",
@@ -5550,13 +5098,13 @@ window.BH_RULES = {
     "title": "The Fixer",
     "blurb": "You know a guy. You always know a guy. Whatever the job needs, you can get it, for a price.",
     "namesHint": "e.g. Benny, Cass, Duke, Fennick, Mags, Rourke, Silk, Tibbs",
-    "hopeFeature": "**Called In:** Spend 4 Advantage to have any Contact show up right now, wherever you are, if it's even slightly possible.",
+    "hopeFeature": "**Called In:** at Level 3. Once per Session, a Contact shows up right now, wherever you are, if it's even slightly possible. Say why they were nearby.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Fixer",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Connections",
      "tierMax": 6,
@@ -5564,7 +5112,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You have **Contacts**: people who owe you or like you. When you reach out to one (no roll), they do what they're good at. Each Contact helps once per Session for free; after that, it costs a **Favor**.\n\nYou have **Favors** equal to your **Tier + 1**, refilling at the start of each Session. Spend 1 to have a Contact help again, to get something nobody should be able to get, or to know exactly who to ask.\n\nIn any settlement, you can **Call In a Contact** with 1 Boost die. You have **2 Contacts**, and gain 1 more each time your Tier rises. Name each one."
+       "md": "You know a guy. You always know a guy.\n\n**Contacts** are people who owe you or like you. When you reach out to one, with no roll, they do what they're good at. Each helps **once per Session** for free. After that, it costs 1 **Favor**.\n\n**Favors.** You have **2**, and 1 more at Levels 3, 5, 7, 9 and 10. They come back when a new Session starts. Spend 1 to:\n\n- Have a Contact help again\n- Know exactly who to ask about something\n- Upgrade 1 die when you *Pull Strings* or *Call In a Contact*\n\nYou have **2 Contacts**, and gain 1 more at Levels 3, 5, 7, 9 and 10. Name each one."
       },
       {
        "t": "row",
@@ -5572,8 +5120,11 @@ window.BH_RULES = {
        "ctl": "pips",
        "md": "",
        "tip": "Fill a box each time you spend 1 Favor. They clear when a new Session starts.",
-       "pips": "R+1",
-       "refill": "session"
+       "pips": "L+1",
+       "refill": "session",
+       "plus": {
+        "Everyone Owes Me": 2
+       }
       },
       {
        "t": "row",
@@ -5588,26 +5139,28 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "Someone you can always call on.",
+       "grp": "Contact",
+       "lv": 1,
        "opts": [
         {
          "name": "The Fence",
-         "text": "Buys anything, no questions asked, for half its price. Knows who's selling what."
+         "text": "Buys anything for half its price, no questions asked, and knows who's selling what."
         },
         {
          "name": "The Informant",
-         "text": "Hears every rumor in town. Ask one question; the answer is true but costs a favor."
+         "text": "Hears every rumor in town. Ask 1 question. The answer is true."
         },
         {
          "name": "The Forger",
-         "text": "Papers, seals, signatures, and passes, by tomorrow."
+         "text": "Makes papers, seals, signatures and passes by tomorrow. They fool anyone who isn't an expert."
         },
         {
          "name": "The Muscle",
-         "text": "Shows up with a few friends when things get rough (a group of #Companions for one Scene)."
+         "text": "Shows up with a few friends for 1 Scene. They're a group of Mobs on your side with 4 members, and deal 1 ᴅᴍɢ together each round."
         },
         {
          "name": "The Official",
-         "text": "A clerk, guard captain, or judge who can make a problem disappear, once."
+         "text": "A clerk, a captain or a judge who can make 1 legal problem disappear."
         },
         {
          "name": "The Smuggler",
@@ -5615,11 +5168,19 @@ window.BH_RULES = {
         },
         {
          "name": "The Sawbones",
-         "text": "Patches anyone up quietly; full HP and a cleared Condition, no record."
+         "text": "Patches someone up in secret. They regain half their max HP and clear 1 Condition."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Contact below."
+         "name": "The Driver",
+         "text": "Is waiting outside with a cart, a boat or fast horses, and asks nothing."
+        },
+        {
+         "name": "The Scholar",
+         "text": "Knows one subject better than anyone. Name it. Count as a Success on *Recall Lore* about it."
+        },
+        {
+         "name": "The Quartermaster",
+         "text": "Has it in the back room: any ordinary item, today, at its usual price."
         }
        ]
       },
@@ -5629,254 +5190,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "Someone you can always call on.",
-       "opts": [
-        {
-         "name": "The Fence",
-         "text": "Buys anything, no questions asked, for half its price. Knows who's selling what."
-        },
-        {
-         "name": "The Informant",
-         "text": "Hears every rumor in town. Ask one question; the answer is true but costs a favor."
-        },
-        {
-         "name": "The Forger",
-         "text": "Papers, seals, signatures, and passes, by tomorrow."
-        },
-        {
-         "name": "The Muscle",
-         "text": "Shows up with a few friends when things get rough (a group of #Companions for one Scene)."
-        },
-        {
-         "name": "The Official",
-         "text": "A clerk, guard captain, or judge who can make a problem disappear, once."
-        },
-        {
-         "name": "The Smuggler",
-         "text": "Gets people and goods in or out of anywhere, for a price."
-        },
-        {
-         "name": "The Sawbones",
-         "text": "Patches anyone up quietly; full HP and a cleared Condition, no record."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Contact below."
-        }
-       ]
+       "grp": "Contact",
+       "lv": 1,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Contact 3 (Tier 2)",
+       "label": "Contact 3",
        "ctl": "pick",
        "md": "",
        "tip": "Someone you can always call on.",
-       "opts": [
-        {
-         "name": "The Fence",
-         "text": "Buys anything, no questions asked, for half its price. Knows who's selling what."
-        },
-        {
-         "name": "The Informant",
-         "text": "Hears every rumor in town. Ask one question; the answer is true but costs a favor."
-        },
-        {
-         "name": "The Forger",
-         "text": "Papers, seals, signatures, and passes, by tomorrow."
-        },
-        {
-         "name": "The Muscle",
-         "text": "Shows up with a few friends when things get rough (a group of #Companions for one Scene)."
-        },
-        {
-         "name": "The Official",
-         "text": "A clerk, guard captain, or judge who can make a problem disappear, once."
-        },
-        {
-         "name": "The Smuggler",
-         "text": "Gets people and goods in or out of anywhere, for a price."
-        },
-        {
-         "name": "The Sawbones",
-         "text": "Patches anyone up quietly; full HP and a cleared Condition, no record."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Contact below."
-        }
-       ]
+       "grp": "Contact",
+       "lv": 3,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Contact 4 (Tier 3)",
+       "label": "Contact 4",
        "ctl": "pick",
        "md": "",
        "tip": "Someone you can always call on.",
-       "opts": [
-        {
-         "name": "The Fence",
-         "text": "Buys anything, no questions asked, for half its price. Knows who's selling what."
-        },
-        {
-         "name": "The Informant",
-         "text": "Hears every rumor in town. Ask one question; the answer is true but costs a favor."
-        },
-        {
-         "name": "The Forger",
-         "text": "Papers, seals, signatures, and passes, by tomorrow."
-        },
-        {
-         "name": "The Muscle",
-         "text": "Shows up with a few friends when things get rough (a group of #Companions for one Scene)."
-        },
-        {
-         "name": "The Official",
-         "text": "A clerk, guard captain, or judge who can make a problem disappear, once."
-        },
-        {
-         "name": "The Smuggler",
-         "text": "Gets people and goods in or out of anywhere, for a price."
-        },
-        {
-         "name": "The Sawbones",
-         "text": "Patches anyone up quietly; full HP and a cleared Condition, no record."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Contact below."
-        }
-       ]
+       "grp": "Contact",
+       "lv": 5,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Contact 5 (Tier 4)",
+       "label": "Contact 5",
        "ctl": "pick",
        "md": "",
        "tip": "Someone you can always call on.",
-       "opts": [
-        {
-         "name": "The Fence",
-         "text": "Buys anything, no questions asked, for half its price. Knows who's selling what."
-        },
-        {
-         "name": "The Informant",
-         "text": "Hears every rumor in town. Ask one question; the answer is true but costs a favor."
-        },
-        {
-         "name": "The Forger",
-         "text": "Papers, seals, signatures, and passes, by tomorrow."
-        },
-        {
-         "name": "The Muscle",
-         "text": "Shows up with a few friends when things get rough (a group of #Companions for one Scene)."
-        },
-        {
-         "name": "The Official",
-         "text": "A clerk, guard captain, or judge who can make a problem disappear, once."
-        },
-        {
-         "name": "The Smuggler",
-         "text": "Gets people and goods in or out of anywhere, for a price."
-        },
-        {
-         "name": "The Sawbones",
-         "text": "Patches anyone up quietly; full HP and a cleared Condition, no record."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Contact below."
-        }
-       ]
+       "grp": "Contact",
+       "lv": 7,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Contact 6 (Tier 5)",
+       "label": "Contact 6",
        "ctl": "pick",
        "md": "",
        "tip": "Someone you can always call on.",
-       "opts": [
-        {
-         "name": "The Fence",
-         "text": "Buys anything, no questions asked, for half its price. Knows who's selling what."
-        },
-        {
-         "name": "The Informant",
-         "text": "Hears every rumor in town. Ask one question; the answer is true but costs a favor."
-        },
-        {
-         "name": "The Forger",
-         "text": "Papers, seals, signatures, and passes, by tomorrow."
-        },
-        {
-         "name": "The Muscle",
-         "text": "Shows up with a few friends when things get rough (a group of #Companions for one Scene)."
-        },
-        {
-         "name": "The Official",
-         "text": "A clerk, guard captain, or judge who can make a problem disappear, once."
-        },
-        {
-         "name": "The Smuggler",
-         "text": "Gets people and goods in or out of anywhere, for a price."
-        },
-        {
-         "name": "The Sawbones",
-         "text": "Patches anyone up quietly; full HP and a cleared Condition, no record."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Contact below."
-        }
-       ]
+       "grp": "Contact",
+       "lv": 9,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Contact 7 (Tier 6)",
+       "label": "Contact 7",
        "ctl": "pick",
        "md": "",
        "tip": "Someone you can always call on.",
-       "opts": [
-        {
-         "name": "The Fence",
-         "text": "Buys anything, no questions asked, for half its price. Knows who's selling what."
-        },
-        {
-         "name": "The Informant",
-         "text": "Hears every rumor in town. Ask one question; the answer is true but costs a favor."
-        },
-        {
-         "name": "The Forger",
-         "text": "Papers, seals, signatures, and passes, by tomorrow."
-        },
-        {
-         "name": "The Muscle",
-         "text": "Shows up with a few friends when things get rough (a group of #Companions for one Scene)."
-        },
-        {
-         "name": "The Official",
-         "text": "A clerk, guard captain, or judge who can make a problem disappear, once."
-        },
-        {
-         "name": "The Smuggler",
-         "text": "Gets people and goods in or out of anywhere, for a price."
-        },
-        {
-         "name": "The Sawbones",
-         "text": "Patches anyone up quietly; full HP and a cleared Condition, no record."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Contact below."
-        }
-       ]
+       "grp": "Contact",
+       "lv": 10,
+       "from": 3
       },
       {
        "t": "row",
        "label": "Custom Contact",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write who they are and what they do."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "Someone you can always call on.",
+       "label": "Contact 8",
+       "grp": "Contact",
+       "feat": "Another Friend",
+       "from": 3
       }
-     ]
+     ],
+     "noun": "Contact"
     },
     "extras": [],
     "growth": {
@@ -5887,8 +5274,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#95277e",
-    "unfinished": true
+    "color": "#95277e"
    },
    {
     "id": "gadgeteer",
@@ -6648,13 +6034,13 @@ window.BH_RULES = {
     "title": "The Keeper",
     "blurb": "You keep the old ways: salt on the threshold, iron over the door, and the true names of things that go bump in the night.",
     "namesHint": "e.g. Agathe, Bartholomew, Cobb, Elspeth, Grandfather Fen, Hester, Mabyn, Ruthven",
-    "hopeFeature": "**The Old Ways Work:** Spend 4 Advantage: a monster you can see is **[[Vulnerable]]** to you until the Scene ends.",
+    "hopeFeature": "**The Old Ways Work:** at Level 3. **Maneuver.** Once per Scene, a monster you can see is **Vulnerable** until the Scene ends.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Keeper",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Folk Wisdom",
      "tierMax": 6,
@@ -6662,7 +6048,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You fight monsters with folklore. When you meet something unnatural (#Fey, #Fiend, #Undead, #Aberration, #Outsider), **Recall Lore** about it with 1 Boost die, and also ask: *what is it weak to?* The Oracle answers truthfully.\n\nYou carry **Charms** equal to your **Tier + 1** (salt, iron nails, holy water, bundled herbs), refilling when you Make Camp. Spend 1 to make any weapon count as whatever a monster is weak to for one attack, or to use a **Folk Remedy**.\n\nYou know **2 Folk Remedies**, and learn 1 more each time your Tier rises."
+       "md": "You fight monsters with folklore. **The unnatural** means #Fey, #Fiends, #Undead, #Aberrations, #Outsiders and spirits.\n\n**Old stories.** When you *Recall Lore* about something unnatural, add 1 {boost} die, and on a Success also learn 1 thing it's weak to.\n\n**Charms.** You carry **2 Charms**, like salt, iron nails and bundled herbs, and 1 more at Levels 3, 5, 7, 9 and 10. You make them again when you *Make Camp*, and 1 when you *Take a Breather*. Spend 1 to make a weapon count as something a monster is weak to until the Scene ends, or to use a **Folk Remedy** that says so.\n\nYou know **2 Folk Remedies**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -6670,8 +6056,12 @@ window.BH_RULES = {
        "ctl": "pips",
        "md": "",
        "tip": "Fill a box each time you spend 1 Charm. They clear when you Make Camp.",
-       "pips": "R+1",
-       "refill": "camp"
+       "pips": "L+1",
+       "refill": "camp",
+       "breather": 1,
+       "plus": {
+        "Full Pockets": 2
+       }
       },
       {
        "t": "row",
@@ -6679,38 +6069,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "An old trick against the unnatural.",
+       "grp": "Folk Remedy",
+       "lv": 1,
        "opts": [
         {
          "name": "Salt and Iron",
-         "text": "Your attacks with iron or salt add 1 ᴅᴍɢ against #Fey, #Fiends, and #Spirits, and they can't cross a line of salt you pour."
+         "text": "Once per round, your hit on something unnatural deals +1 ᴅᴍɢ. It can't cross a line of salt you pour."
         },
         {
          "name": "Silver Tongue Rite",
-         "text": "When you speak a monster's true name, it is **[[Harried]]** and marks 1 Escalation."
+         "text": "**Maneuver.** Once per Scene, speak a monster's true name. It's **Harried** and marks 1 Escalation."
         },
         {
          "name": "Mirror Ward",
-         "text": "A mirror you hold shows what's truly there; illusions and disguises fail in it."
+         "text": "A mirror you hold shows what's truly there. Illusions and disguises fail in it."
         },
         {
          "name": "Holy Water",
-         "text": "Spend a Charm to deal 2 ᴅᴍɢ to an #Undead or #Fiend within #Step, plus [[Suffering]] (burning)."
+         "text": "**Maneuver.** Spend 1 Charm to splash an #Undead or #Fiend within #Step. It takes 2 Radiant ᴅᴍɢ."
         },
         {
          "name": "Witch Bottle",
-         "text": "Spend a Charm: one curse, hex, or magical effect on you or a #Companion is trapped in a bottle."
+         "text": "**Maneuver.** Spend 1 Charm to trap 1 curse, hex or spell that's on you or a #Companion in a bottle. Break it to let it out on someone else."
         },
         {
          "name": "Bell, Book, and Candle",
-         "text": "Spend a Charm: an #Outsider within #Room must Break Away from you, or be **[[Restrained]]** until the Scene ends."
+         "text": "**Maneuver.** Spend 1 Charm. Something unnatural within #Step is **Restrained** until it breaks free or the Scene ends."
         },
         {
          "name": "Old Wives' Cure",
-         "text": "Spend a Charm: remove all [[Suffering]] (a curse), **[[Afraid]]**, or [[Suffering]] (withering) from a #Being."
+         "text": "**Maneuver.** Spend 1 Charm and touch a #Being to clear Afraid, or to end Suffering from a curse or poison."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Folk Remedy below."
+         "name": "Threshold",
+         "text": "Spend 1 Charm to bless a doorway or a camp. Nothing unnatural can enter until dawn unless someone invites it."
+        },
+        {
+         "name": "Red Thread",
+         "text": "Spend 1 Charm to tie a thread between 2 people. Until you *Make Camp*, each knows where the other is, and if they're hurt."
+        },
+        {
+         "name": "Knock on Wood",
+         "text": "**Reaction.** Spend 1 Charm to remove 1 {setback} die from a roll you or a #Companion within #Step is about to make."
         }
        ]
       },
@@ -6720,254 +6120,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "An old trick against the unnatural.",
-       "opts": [
-        {
-         "name": "Salt and Iron",
-         "text": "Your attacks with iron or salt add 1 ᴅᴍɢ against #Fey, #Fiends, and #Spirits, and they can't cross a line of salt you pour."
-        },
-        {
-         "name": "Silver Tongue Rite",
-         "text": "When you speak a monster's true name, it is **[[Harried]]** and marks 1 Escalation."
-        },
-        {
-         "name": "Mirror Ward",
-         "text": "A mirror you hold shows what's truly there; illusions and disguises fail in it."
-        },
-        {
-         "name": "Holy Water",
-         "text": "Spend a Charm to deal 2 ᴅᴍɢ to an #Undead or #Fiend within #Step, plus [[Suffering]] (burning)."
-        },
-        {
-         "name": "Witch Bottle",
-         "text": "Spend a Charm: one curse, hex, or magical effect on you or a #Companion is trapped in a bottle."
-        },
-        {
-         "name": "Bell, Book, and Candle",
-         "text": "Spend a Charm: an #Outsider within #Room must Break Away from you, or be **[[Restrained]]** until the Scene ends."
-        },
-        {
-         "name": "Old Wives' Cure",
-         "text": "Spend a Charm: remove all [[Suffering]] (a curse), **[[Afraid]]**, or [[Suffering]] (withering) from a #Being."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Folk Remedy below."
-        }
-       ]
+       "grp": "Folk Remedy",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Folk Remedy 3 (Tier 2)",
+       "label": "Folk Remedy 3",
        "ctl": "pick",
        "md": "",
        "tip": "An old trick against the unnatural.",
-       "opts": [
-        {
-         "name": "Salt and Iron",
-         "text": "Your attacks with iron or salt add 1 ᴅᴍɢ against #Fey, #Fiends, and #Spirits, and they can't cross a line of salt you pour."
-        },
-        {
-         "name": "Silver Tongue Rite",
-         "text": "When you speak a monster's true name, it is **[[Harried]]** and marks 1 Escalation."
-        },
-        {
-         "name": "Mirror Ward",
-         "text": "A mirror you hold shows what's truly there; illusions and disguises fail in it."
-        },
-        {
-         "name": "Holy Water",
-         "text": "Spend a Charm to deal 2 ᴅᴍɢ to an #Undead or #Fiend within #Step, plus [[Suffering]] (burning)."
-        },
-        {
-         "name": "Witch Bottle",
-         "text": "Spend a Charm: one curse, hex, or magical effect on you or a #Companion is trapped in a bottle."
-        },
-        {
-         "name": "Bell, Book, and Candle",
-         "text": "Spend a Charm: an #Outsider within #Room must Break Away from you, or be **[[Restrained]]** until the Scene ends."
-        },
-        {
-         "name": "Old Wives' Cure",
-         "text": "Spend a Charm: remove all [[Suffering]] (a curse), **[[Afraid]]**, or [[Suffering]] (withering) from a #Being."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Folk Remedy below."
-        }
-       ]
+       "grp": "Folk Remedy",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Folk Remedy 4 (Tier 3)",
+       "label": "Folk Remedy 4",
        "ctl": "pick",
        "md": "",
        "tip": "An old trick against the unnatural.",
-       "opts": [
-        {
-         "name": "Salt and Iron",
-         "text": "Your attacks with iron or salt add 1 ᴅᴍɢ against #Fey, #Fiends, and #Spirits, and they can't cross a line of salt you pour."
-        },
-        {
-         "name": "Silver Tongue Rite",
-         "text": "When you speak a monster's true name, it is **[[Harried]]** and marks 1 Escalation."
-        },
-        {
-         "name": "Mirror Ward",
-         "text": "A mirror you hold shows what's truly there; illusions and disguises fail in it."
-        },
-        {
-         "name": "Holy Water",
-         "text": "Spend a Charm to deal 2 ᴅᴍɢ to an #Undead or #Fiend within #Step, plus [[Suffering]] (burning)."
-        },
-        {
-         "name": "Witch Bottle",
-         "text": "Spend a Charm: one curse, hex, or magical effect on you or a #Companion is trapped in a bottle."
-        },
-        {
-         "name": "Bell, Book, and Candle",
-         "text": "Spend a Charm: an #Outsider within #Room must Break Away from you, or be **[[Restrained]]** until the Scene ends."
-        },
-        {
-         "name": "Old Wives' Cure",
-         "text": "Spend a Charm: remove all [[Suffering]] (a curse), **[[Afraid]]**, or [[Suffering]] (withering) from a #Being."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Folk Remedy below."
-        }
-       ]
+       "grp": "Folk Remedy",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Folk Remedy 5 (Tier 4)",
+       "label": "Folk Remedy 5",
        "ctl": "pick",
        "md": "",
        "tip": "An old trick against the unnatural.",
-       "opts": [
-        {
-         "name": "Salt and Iron",
-         "text": "Your attacks with iron or salt add 1 ᴅᴍɢ against #Fey, #Fiends, and #Spirits, and they can't cross a line of salt you pour."
-        },
-        {
-         "name": "Silver Tongue Rite",
-         "text": "When you speak a monster's true name, it is **[[Harried]]** and marks 1 Escalation."
-        },
-        {
-         "name": "Mirror Ward",
-         "text": "A mirror you hold shows what's truly there; illusions and disguises fail in it."
-        },
-        {
-         "name": "Holy Water",
-         "text": "Spend a Charm to deal 2 ᴅᴍɢ to an #Undead or #Fiend within #Step, plus [[Suffering]] (burning)."
-        },
-        {
-         "name": "Witch Bottle",
-         "text": "Spend a Charm: one curse, hex, or magical effect on you or a #Companion is trapped in a bottle."
-        },
-        {
-         "name": "Bell, Book, and Candle",
-         "text": "Spend a Charm: an #Outsider within #Room must Break Away from you, or be **[[Restrained]]** until the Scene ends."
-        },
-        {
-         "name": "Old Wives' Cure",
-         "text": "Spend a Charm: remove all [[Suffering]] (a curse), **[[Afraid]]**, or [[Suffering]] (withering) from a #Being."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Folk Remedy below."
-        }
-       ]
+       "grp": "Folk Remedy",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Folk Remedy 6 (Tier 5)",
+       "label": "Folk Remedy 6",
        "ctl": "pick",
        "md": "",
        "tip": "An old trick against the unnatural.",
-       "opts": [
-        {
-         "name": "Salt and Iron",
-         "text": "Your attacks with iron or salt add 1 ᴅᴍɢ against #Fey, #Fiends, and #Spirits, and they can't cross a line of salt you pour."
-        },
-        {
-         "name": "Silver Tongue Rite",
-         "text": "When you speak a monster's true name, it is **[[Harried]]** and marks 1 Escalation."
-        },
-        {
-         "name": "Mirror Ward",
-         "text": "A mirror you hold shows what's truly there; illusions and disguises fail in it."
-        },
-        {
-         "name": "Holy Water",
-         "text": "Spend a Charm to deal 2 ᴅᴍɢ to an #Undead or #Fiend within #Step, plus [[Suffering]] (burning)."
-        },
-        {
-         "name": "Witch Bottle",
-         "text": "Spend a Charm: one curse, hex, or magical effect on you or a #Companion is trapped in a bottle."
-        },
-        {
-         "name": "Bell, Book, and Candle",
-         "text": "Spend a Charm: an #Outsider within #Room must Break Away from you, or be **[[Restrained]]** until the Scene ends."
-        },
-        {
-         "name": "Old Wives' Cure",
-         "text": "Spend a Charm: remove all [[Suffering]] (a curse), **[[Afraid]]**, or [[Suffering]] (withering) from a #Being."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Folk Remedy below."
-        }
-       ]
+       "grp": "Folk Remedy",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Folk Remedy 7 (Tier 6)",
+       "label": "Folk Remedy 7",
        "ctl": "pick",
        "md": "",
        "tip": "An old trick against the unnatural.",
-       "opts": [
-        {
-         "name": "Salt and Iron",
-         "text": "Your attacks with iron or salt add 1 ᴅᴍɢ against #Fey, #Fiends, and #Spirits, and they can't cross a line of salt you pour."
-        },
-        {
-         "name": "Silver Tongue Rite",
-         "text": "When you speak a monster's true name, it is **[[Harried]]** and marks 1 Escalation."
-        },
-        {
-         "name": "Mirror Ward",
-         "text": "A mirror you hold shows what's truly there; illusions and disguises fail in it."
-        },
-        {
-         "name": "Holy Water",
-         "text": "Spend a Charm to deal 2 ᴅᴍɢ to an #Undead or #Fiend within #Step, plus [[Suffering]] (burning)."
-        },
-        {
-         "name": "Witch Bottle",
-         "text": "Spend a Charm: one curse, hex, or magical effect on you or a #Companion is trapped in a bottle."
-        },
-        {
-         "name": "Bell, Book, and Candle",
-         "text": "Spend a Charm: an #Outsider within #Room must Break Away from you, or be **[[Restrained]]** until the Scene ends."
-        },
-        {
-         "name": "Old Wives' Cure",
-         "text": "Spend a Charm: remove all [[Suffering]] (a curse), **[[Afraid]]**, or [[Suffering]] (withering) from a #Being."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Folk Remedy below."
-        }
-       ]
+       "grp": "Folk Remedy",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Remedy",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "An old trick against the unnatural.",
+       "label": "Folk Remedy 8",
+       "grp": "Folk Remedy",
+       "feat": "Grandmother's Book",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Folk Remedy"
     },
     "extras": [],
     "growth": {
@@ -6978,8 +6204,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#3a823d",
-    "unfinished": true
+    "color": "#3a823d"
    },
    {
     "id": "kingpin",
@@ -6988,13 +6213,13 @@ window.BH_RULES = {
     "title": "The Kingpin",
     "blurb": "You don't get your hands dirty. You have people for that, and people who have people.",
     "namesHint": "e.g. Aurelio, Big Marta, Cordell, Don Esteban, Lady Vane, Mother Grey, Sallow Jim, Viktor",
-    "hopeFeature": "**Make Them an Offer:** Spend 4 Advantage: a #Nonplayer you're talking to will take one deal you offer, if it's anything short of suicide.",
+    "hopeFeature": "**Make Them an Offer:** at Level 3. Once per Session, a #Nonplayer you're talking to takes 1 deal you offer, if it's anything short of suicide.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Kingpin",
-    "done": false,
+    "done": true,
     "move": {
      "name": "The Organization",
      "tierMax": 6,
@@ -7002,7 +6227,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You run an **Organization**. Name it, its colors, and where it rules.\n\nYour **Crew** is a group of loyal lackeys (a single #Companion that's a #Cohort of you). They have HP equal to 4 × your Tier, and do one job at a time: watch, follow, fetch, guard, or fight. Send them on a job and they handle it off-screen; the Oracle tells you how it went.\n\n**Leverage:** when you have something on a #Nonplayer (a secret, a debt, a threat), **Pull Strings** on them with 1 Boost die.\n\nYou run **2 Rackets**, and add 1 more each time your Tier rises."
+       "md": "You run an **Organization**. Name it, its colors and where it rules.\n\n**Your Crew** is a loyal gang, a #Companion and a #Cohort of you. It has **6 HP**, and 2 more at Levels 3, 5, 7, 9 and 10. It never rolls, and it's back at full HP when you *Make Camp*. As a **Maneuver**, give it an order:\n\n- *Get them:* a foe within #Room takes 1 ᴅᴍɢ\n- *Cover me:* it takes the next hit meant for you this round\n- *Do it:* it does something simple, like hold a door or carry someone\n\n**Send them out.** Once per Session, give your Crew a job away from you. Roll *Pull Strings* with your **Key Stat**, as if you talked to whoever they're up against.\n\n**Leverage.** When you have something on a #Nonplayer, like a secret or a debt, add 1 {boost} die to *Pull Strings* with them.\n\nYou run **2 Rackets**, and add 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -7016,7 +6241,15 @@ window.BH_RULES = {
        "label": "Crew HP",
        "ctl": "num",
        "md": "",
-       "tip": "Your Crew's HP (4 × your Rank)."
+       "tip": "Your Crew's HP: 6, and 2 more at Levels 3, 5, 7, 9 and 10.",
+       "of": [
+        4,
+        2
+       ],
+       "refill": "camp",
+       "plus": {
+        "Bigger Crew": 4
+       }
       },
       {
        "t": "row",
@@ -7024,26 +6257,28 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A business your Organization runs.",
+       "grp": "Racket",
+       "lv": 1,
        "opts": [
         {
          "name": "Protection",
-         "text": "Shops pay you to stay safe. Earn 50 Coin each Downtime, and shopkeepers warn you of trouble."
+         "text": "Earn 50 Coin each time you *Enjoy Downtime*. Shopkeepers on your turf warn you of trouble."
         },
         {
          "name": "Smuggling",
-         "text": "Move goods anywhere. Once per Session, get any item that can be bought, at the price, wherever you are."
+         "text": "Once per Session, get any item that can be bought, at its usual price, wherever you are."
         },
         {
          "name": "Gambling Den",
-         "text": "Earn 50 Coin each Downtime, and hear every rich fool's secret."
+         "text": "Earn 50 Coin each time you *Enjoy Downtime*, and hear 1 rich fool's secret."
         },
         {
          "name": "Street Eyes",
-         "text": "Urchins and beggars watch for you. Ask the Oracle where someone was seen, once per Session."
+         "text": "Beggars and children watch for you. Once per Session, ask the Oracle where someone was last seen."
         },
         {
          "name": "Enforcers",
-         "text": "Your crew includes 2 bruisers (Menace 1 #Companions) who fight for you."
+         "text": "Your Crew has 2 bruisers. *Get them* deals 2 ᴅᴍɢ."
         },
         {
          "name": "Bought Law",
@@ -7051,11 +6286,19 @@ window.BH_RULES = {
         },
         {
          "name": "Front Business",
-         "text": "A legitimate business hides your money: you can never be caught with stolen Coin."
+         "text": "An honest shop hides your money. Nobody can prove you did anything, and you always have a reason to be there."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Racket below."
+         "name": "Fight Club",
+         "text": "Your Crew knows how to brawl. When you attack a foe it's fighting, add 1 {boost} die."
+        },
+        {
+         "name": "Loan Office",
+         "text": "Half the town owes you. Once per Session, a #Nonplayer turns out to be in debt to you, and you have Leverage on them."
+        },
+        {
+         "name": "Burglars",
+         "text": "Once per Session, your people steal 1 thing you name from someone within a day's ride. The owner will notice."
         }
        ]
       },
@@ -7065,254 +6308,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A business your Organization runs.",
-       "opts": [
-        {
-         "name": "Protection",
-         "text": "Shops pay you to stay safe. Earn 50 Coin each Downtime, and shopkeepers warn you of trouble."
-        },
-        {
-         "name": "Smuggling",
-         "text": "Move goods anywhere. Once per Session, get any item that can be bought, at the price, wherever you are."
-        },
-        {
-         "name": "Gambling Den",
-         "text": "Earn 50 Coin each Downtime, and hear every rich fool's secret."
-        },
-        {
-         "name": "Street Eyes",
-         "text": "Urchins and beggars watch for you. Ask the Oracle where someone was seen, once per Session."
-        },
-        {
-         "name": "Enforcers",
-         "text": "Your crew includes 2 bruisers (Menace 1 #Companions) who fight for you."
-        },
-        {
-         "name": "Bought Law",
-         "text": "Once per Session, the watch looks the other way."
-        },
-        {
-         "name": "Front Business",
-         "text": "A legitimate business hides your money: you can never be caught with stolen Coin."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Racket below."
-        }
-       ]
+       "grp": "Racket",
+       "lv": 1,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Racket 3 (Tier 2)",
+       "label": "Racket 3",
        "ctl": "pick",
        "md": "",
        "tip": "A business your Organization runs.",
-       "opts": [
-        {
-         "name": "Protection",
-         "text": "Shops pay you to stay safe. Earn 50 Coin each Downtime, and shopkeepers warn you of trouble."
-        },
-        {
-         "name": "Smuggling",
-         "text": "Move goods anywhere. Once per Session, get any item that can be bought, at the price, wherever you are."
-        },
-        {
-         "name": "Gambling Den",
-         "text": "Earn 50 Coin each Downtime, and hear every rich fool's secret."
-        },
-        {
-         "name": "Street Eyes",
-         "text": "Urchins and beggars watch for you. Ask the Oracle where someone was seen, once per Session."
-        },
-        {
-         "name": "Enforcers",
-         "text": "Your crew includes 2 bruisers (Menace 1 #Companions) who fight for you."
-        },
-        {
-         "name": "Bought Law",
-         "text": "Once per Session, the watch looks the other way."
-        },
-        {
-         "name": "Front Business",
-         "text": "A legitimate business hides your money: you can never be caught with stolen Coin."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Racket below."
-        }
-       ]
+       "grp": "Racket",
+       "lv": 3,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Racket 4 (Tier 3)",
+       "label": "Racket 4",
        "ctl": "pick",
        "md": "",
        "tip": "A business your Organization runs.",
-       "opts": [
-        {
-         "name": "Protection",
-         "text": "Shops pay you to stay safe. Earn 50 Coin each Downtime, and shopkeepers warn you of trouble."
-        },
-        {
-         "name": "Smuggling",
-         "text": "Move goods anywhere. Once per Session, get any item that can be bought, at the price, wherever you are."
-        },
-        {
-         "name": "Gambling Den",
-         "text": "Earn 50 Coin each Downtime, and hear every rich fool's secret."
-        },
-        {
-         "name": "Street Eyes",
-         "text": "Urchins and beggars watch for you. Ask the Oracle where someone was seen, once per Session."
-        },
-        {
-         "name": "Enforcers",
-         "text": "Your crew includes 2 bruisers (Menace 1 #Companions) who fight for you."
-        },
-        {
-         "name": "Bought Law",
-         "text": "Once per Session, the watch looks the other way."
-        },
-        {
-         "name": "Front Business",
-         "text": "A legitimate business hides your money: you can never be caught with stolen Coin."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Racket below."
-        }
-       ]
+       "grp": "Racket",
+       "lv": 5,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Racket 5 (Tier 4)",
+       "label": "Racket 5",
        "ctl": "pick",
        "md": "",
        "tip": "A business your Organization runs.",
-       "opts": [
-        {
-         "name": "Protection",
-         "text": "Shops pay you to stay safe. Earn 50 Coin each Downtime, and shopkeepers warn you of trouble."
-        },
-        {
-         "name": "Smuggling",
-         "text": "Move goods anywhere. Once per Session, get any item that can be bought, at the price, wherever you are."
-        },
-        {
-         "name": "Gambling Den",
-         "text": "Earn 50 Coin each Downtime, and hear every rich fool's secret."
-        },
-        {
-         "name": "Street Eyes",
-         "text": "Urchins and beggars watch for you. Ask the Oracle where someone was seen, once per Session."
-        },
-        {
-         "name": "Enforcers",
-         "text": "Your crew includes 2 bruisers (Menace 1 #Companions) who fight for you."
-        },
-        {
-         "name": "Bought Law",
-         "text": "Once per Session, the watch looks the other way."
-        },
-        {
-         "name": "Front Business",
-         "text": "A legitimate business hides your money: you can never be caught with stolen Coin."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Racket below."
-        }
-       ]
+       "grp": "Racket",
+       "lv": 7,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Racket 6 (Tier 5)",
+       "label": "Racket 6",
        "ctl": "pick",
        "md": "",
        "tip": "A business your Organization runs.",
-       "opts": [
-        {
-         "name": "Protection",
-         "text": "Shops pay you to stay safe. Earn 50 Coin each Downtime, and shopkeepers warn you of trouble."
-        },
-        {
-         "name": "Smuggling",
-         "text": "Move goods anywhere. Once per Session, get any item that can be bought, at the price, wherever you are."
-        },
-        {
-         "name": "Gambling Den",
-         "text": "Earn 50 Coin each Downtime, and hear every rich fool's secret."
-        },
-        {
-         "name": "Street Eyes",
-         "text": "Urchins and beggars watch for you. Ask the Oracle where someone was seen, once per Session."
-        },
-        {
-         "name": "Enforcers",
-         "text": "Your crew includes 2 bruisers (Menace 1 #Companions) who fight for you."
-        },
-        {
-         "name": "Bought Law",
-         "text": "Once per Session, the watch looks the other way."
-        },
-        {
-         "name": "Front Business",
-         "text": "A legitimate business hides your money: you can never be caught with stolen Coin."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Racket below."
-        }
-       ]
+       "grp": "Racket",
+       "lv": 9,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Racket 7 (Tier 6)",
+       "label": "Racket 7",
        "ctl": "pick",
        "md": "",
        "tip": "A business your Organization runs.",
-       "opts": [
-        {
-         "name": "Protection",
-         "text": "Shops pay you to stay safe. Earn 50 Coin each Downtime, and shopkeepers warn you of trouble."
-        },
-        {
-         "name": "Smuggling",
-         "text": "Move goods anywhere. Once per Session, get any item that can be bought, at the price, wherever you are."
-        },
-        {
-         "name": "Gambling Den",
-         "text": "Earn 50 Coin each Downtime, and hear every rich fool's secret."
-        },
-        {
-         "name": "Street Eyes",
-         "text": "Urchins and beggars watch for you. Ask the Oracle where someone was seen, once per Session."
-        },
-        {
-         "name": "Enforcers",
-         "text": "Your crew includes 2 bruisers (Menace 1 #Companions) who fight for you."
-        },
-        {
-         "name": "Bought Law",
-         "text": "Once per Session, the watch looks the other way."
-        },
-        {
-         "name": "Front Business",
-         "text": "A legitimate business hides your money: you can never be caught with stolen Coin."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Racket below."
-        }
-       ]
+       "grp": "Racket",
+       "lv": 10,
+       "from": 3
       },
       {
        "t": "row",
        "label": "Custom Racket",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A business your Organization runs.",
+       "label": "Racket 8",
+       "grp": "Racket",
+       "feat": "New Business",
+       "from": 3
       }
-     ]
+     ],
+     "noun": "Racket"
     },
     "extras": [],
     "growth": {
@@ -7323,8 +6392,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#442384",
-    "unfinished": true
+    "color": "#442384"
    },
    {
     "id": "marksman",
@@ -9312,13 +8380,13 @@ window.BH_RULES = {
     "title": "The Saboteur",
     "blurb": "Every wall has a weak point, every plan has a flaw, and every bridge was built to burn.",
     "namesHint": "e.g. Boom, Ciaran, Dagna, Fuse, Jinx, Marek, Sparks, Vesna",
-    "hopeFeature": "**Chain Reaction:** Spend 4 Advantage to set off every Charge you've placed at once, with doubled ᴅᴍɢ.",
+    "hopeFeature": "**Chain Reaction:** at Level 3. Once per Scene, set off every Charge you've placed at once. Each deals +1 ᴅᴍɢ.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Saboteur",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Wreck It All",
      "tierMax": 6,
@@ -9326,7 +8394,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You carry **Charges** equal to your **Tier + 2**: small bombs, caltrops, wires, and tricks. They refill when you Make Camp. Place a Charge (it takes a moment, unseen if you're **[[Hidden]]**), then trigger it later, or use it straight away.\n\n**Sabotage:** when you have a few minutes alone with a machine, structure, wagon, or weapon, it will fail exactly when you choose. No roll, unless someone's watching.\n\nYou know **2 Sabotages**, and learn 1 more each time your Tier rises."
+       "md": "Every wall has a weak point, and every bridge was built to burn.\n\n**Charges.** You carry **3**, and 1 more at Levels 3, 5, 7, 9 and 10: small bombs, wires, caltrops and tricks. You make them again when you *Make Camp*, and 1 when you *Take a Breather*. As a **Maneuver**, set one within #Touch or throw it within #Room. It goes off when you say, or when something you name happens.\n\nA plain Charge deals **1 ᴅᴍɢ** to everyone within #Touch of it, with no roll. **Sabotages** you know make it do something else.\n\n**Rig it.** With a few minutes alone with a machine, a wagon, a weapon or a building, decide exactly when it will fail. You need no roll unless someone's watching.\n\nYou know **2 Sabotages**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -9334,8 +8402,12 @@ window.BH_RULES = {
        "ctl": "pips",
        "md": "",
        "tip": "Fill a box each time you spend 1 Charge. They clear when you Make Camp.",
-       "pips": "R+2",
-       "refill": "camp"
+       "pips": "L+2",
+       "refill": "camp",
+       "breather": 1,
+       "plus": {
+        "Extra Powder": 2
+       }
       },
       {
        "t": "row",
@@ -9343,38 +8415,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A dirty trick you've mastered.",
+       "grp": "Sabotage",
+       "lv": 1,
        "opts": [
         {
          "name": "Smoke Charge",
-         "text": "Spend a Charge: everything within #Step of a point within #Room is **[[Hidden]]** and #Foes in it add 1 Setback die until the smoke clears."
+         "text": "The Charge fills #Step with smoke until the round after next ends. You and your #Companions in it are Hidden."
         },
         {
          "name": "Breaching Charge",
-         "text": "Spend a Charge: blow a hole through any door or wall a person could break with time, silently or loudly (your choice)."
+         "text": "The Charge blows a hole through any door or wall a person could break with time, loudly or in silence. You choose."
         },
         {
          "name": "Fire Charge",
-         "text": "Spend a Charge: 3 ᴅᴍɢ and [[Suffering]] (burning) to everything within #Step of the blast."
+         "text": "The Charge deals 2 Fire ᴅᴍɢ to everyone within #Touch of it, and leaves them Suffering."
         },
         {
          "name": "Tripwire",
-         "text": "Spend a Charge: the first #Foe to cross a line you choose is **[[Prone]]** and takes 2 ᴅᴍɢ."
+         "text": "The first foe to cross a line you choose falls Prone and takes 1 ᴅᴍɢ."
         },
         {
          "name": "Weak Point",
-         "text": "When you study a structure or machine, you always find where one hit will bring it down."
+         "text": "When you study a structure or a machine, you find where 1 hit brings it down."
         },
         {
          "name": "Tinkerer's Touch",
-         "text": "You can disable a lock, trap, or mechanism with a minute and no roll."
+         "text": "With a minute, disable a lock, a trap or a mechanism with no roll."
         },
         {
          "name": "Delayed Fuse",
-         "text": "Your Charges can wait until you choose, up to a Scene later."
+         "text": "Your Charges can wait as long as you like, even days, and you can set them off from #Horizon."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Sabotage below."
+         "name": "Caltrops",
+         "text": "The Charge covers #Step in spikes. Each foe that moves there is **Slowed** until the Scene ends."
+        },
+        {
+         "name": "Flash Charge",
+         "text": "Each foe within #Step of the Charge is **Harried** and **Vulnerable** until the round ends."
+        },
+        {
+         "name": "Net Charge",
+         "text": "The Charge throws a net. A foe within #Touch of it is **Restrained**."
         }
        ]
       },
@@ -9384,254 +8466,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A dirty trick you've mastered.",
-       "opts": [
-        {
-         "name": "Smoke Charge",
-         "text": "Spend a Charge: everything within #Step of a point within #Room is **[[Hidden]]** and #Foes in it add 1 Setback die until the smoke clears."
-        },
-        {
-         "name": "Breaching Charge",
-         "text": "Spend a Charge: blow a hole through any door or wall a person could break with time, silently or loudly (your choice)."
-        },
-        {
-         "name": "Fire Charge",
-         "text": "Spend a Charge: 3 ᴅᴍɢ and [[Suffering]] (burning) to everything within #Step of the blast."
-        },
-        {
-         "name": "Tripwire",
-         "text": "Spend a Charge: the first #Foe to cross a line you choose is **[[Prone]]** and takes 2 ᴅᴍɢ."
-        },
-        {
-         "name": "Weak Point",
-         "text": "When you study a structure or machine, you always find where one hit will bring it down."
-        },
-        {
-         "name": "Tinkerer's Touch",
-         "text": "You can disable a lock, trap, or mechanism with a minute and no roll."
-        },
-        {
-         "name": "Delayed Fuse",
-         "text": "Your Charges can wait until you choose, up to a Scene later."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Sabotage below."
-        }
-       ]
+       "grp": "Sabotage",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Sabotage 3 (Tier 2)",
+       "label": "Sabotage 3",
        "ctl": "pick",
        "md": "",
        "tip": "A dirty trick you've mastered.",
-       "opts": [
-        {
-         "name": "Smoke Charge",
-         "text": "Spend a Charge: everything within #Step of a point within #Room is **[[Hidden]]** and #Foes in it add 1 Setback die until the smoke clears."
-        },
-        {
-         "name": "Breaching Charge",
-         "text": "Spend a Charge: blow a hole through any door or wall a person could break with time, silently or loudly (your choice)."
-        },
-        {
-         "name": "Fire Charge",
-         "text": "Spend a Charge: 3 ᴅᴍɢ and [[Suffering]] (burning) to everything within #Step of the blast."
-        },
-        {
-         "name": "Tripwire",
-         "text": "Spend a Charge: the first #Foe to cross a line you choose is **[[Prone]]** and takes 2 ᴅᴍɢ."
-        },
-        {
-         "name": "Weak Point",
-         "text": "When you study a structure or machine, you always find where one hit will bring it down."
-        },
-        {
-         "name": "Tinkerer's Touch",
-         "text": "You can disable a lock, trap, or mechanism with a minute and no roll."
-        },
-        {
-         "name": "Delayed Fuse",
-         "text": "Your Charges can wait until you choose, up to a Scene later."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Sabotage below."
-        }
-       ]
+       "grp": "Sabotage",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Sabotage 4 (Tier 3)",
+       "label": "Sabotage 4",
        "ctl": "pick",
        "md": "",
        "tip": "A dirty trick you've mastered.",
-       "opts": [
-        {
-         "name": "Smoke Charge",
-         "text": "Spend a Charge: everything within #Step of a point within #Room is **[[Hidden]]** and #Foes in it add 1 Setback die until the smoke clears."
-        },
-        {
-         "name": "Breaching Charge",
-         "text": "Spend a Charge: blow a hole through any door or wall a person could break with time, silently or loudly (your choice)."
-        },
-        {
-         "name": "Fire Charge",
-         "text": "Spend a Charge: 3 ᴅᴍɢ and [[Suffering]] (burning) to everything within #Step of the blast."
-        },
-        {
-         "name": "Tripwire",
-         "text": "Spend a Charge: the first #Foe to cross a line you choose is **[[Prone]]** and takes 2 ᴅᴍɢ."
-        },
-        {
-         "name": "Weak Point",
-         "text": "When you study a structure or machine, you always find where one hit will bring it down."
-        },
-        {
-         "name": "Tinkerer's Touch",
-         "text": "You can disable a lock, trap, or mechanism with a minute and no roll."
-        },
-        {
-         "name": "Delayed Fuse",
-         "text": "Your Charges can wait until you choose, up to a Scene later."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Sabotage below."
-        }
-       ]
+       "grp": "Sabotage",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Sabotage 5 (Tier 4)",
+       "label": "Sabotage 5",
        "ctl": "pick",
        "md": "",
        "tip": "A dirty trick you've mastered.",
-       "opts": [
-        {
-         "name": "Smoke Charge",
-         "text": "Spend a Charge: everything within #Step of a point within #Room is **[[Hidden]]** and #Foes in it add 1 Setback die until the smoke clears."
-        },
-        {
-         "name": "Breaching Charge",
-         "text": "Spend a Charge: blow a hole through any door or wall a person could break with time, silently or loudly (your choice)."
-        },
-        {
-         "name": "Fire Charge",
-         "text": "Spend a Charge: 3 ᴅᴍɢ and [[Suffering]] (burning) to everything within #Step of the blast."
-        },
-        {
-         "name": "Tripwire",
-         "text": "Spend a Charge: the first #Foe to cross a line you choose is **[[Prone]]** and takes 2 ᴅᴍɢ."
-        },
-        {
-         "name": "Weak Point",
-         "text": "When you study a structure or machine, you always find where one hit will bring it down."
-        },
-        {
-         "name": "Tinkerer's Touch",
-         "text": "You can disable a lock, trap, or mechanism with a minute and no roll."
-        },
-        {
-         "name": "Delayed Fuse",
-         "text": "Your Charges can wait until you choose, up to a Scene later."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Sabotage below."
-        }
-       ]
+       "grp": "Sabotage",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Sabotage 6 (Tier 5)",
+       "label": "Sabotage 6",
        "ctl": "pick",
        "md": "",
        "tip": "A dirty trick you've mastered.",
-       "opts": [
-        {
-         "name": "Smoke Charge",
-         "text": "Spend a Charge: everything within #Step of a point within #Room is **[[Hidden]]** and #Foes in it add 1 Setback die until the smoke clears."
-        },
-        {
-         "name": "Breaching Charge",
-         "text": "Spend a Charge: blow a hole through any door or wall a person could break with time, silently or loudly (your choice)."
-        },
-        {
-         "name": "Fire Charge",
-         "text": "Spend a Charge: 3 ᴅᴍɢ and [[Suffering]] (burning) to everything within #Step of the blast."
-        },
-        {
-         "name": "Tripwire",
-         "text": "Spend a Charge: the first #Foe to cross a line you choose is **[[Prone]]** and takes 2 ᴅᴍɢ."
-        },
-        {
-         "name": "Weak Point",
-         "text": "When you study a structure or machine, you always find where one hit will bring it down."
-        },
-        {
-         "name": "Tinkerer's Touch",
-         "text": "You can disable a lock, trap, or mechanism with a minute and no roll."
-        },
-        {
-         "name": "Delayed Fuse",
-         "text": "Your Charges can wait until you choose, up to a Scene later."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Sabotage below."
-        }
-       ]
+       "grp": "Sabotage",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Sabotage 7 (Tier 6)",
+       "label": "Sabotage 7",
        "ctl": "pick",
        "md": "",
        "tip": "A dirty trick you've mastered.",
-       "opts": [
-        {
-         "name": "Smoke Charge",
-         "text": "Spend a Charge: everything within #Step of a point within #Room is **[[Hidden]]** and #Foes in it add 1 Setback die until the smoke clears."
-        },
-        {
-         "name": "Breaching Charge",
-         "text": "Spend a Charge: blow a hole through any door or wall a person could break with time, silently or loudly (your choice)."
-        },
-        {
-         "name": "Fire Charge",
-         "text": "Spend a Charge: 3 ᴅᴍɢ and [[Suffering]] (burning) to everything within #Step of the blast."
-        },
-        {
-         "name": "Tripwire",
-         "text": "Spend a Charge: the first #Foe to cross a line you choose is **[[Prone]]** and takes 2 ᴅᴍɢ."
-        },
-        {
-         "name": "Weak Point",
-         "text": "When you study a structure or machine, you always find where one hit will bring it down."
-        },
-        {
-         "name": "Tinkerer's Touch",
-         "text": "You can disable a lock, trap, or mechanism with a minute and no roll."
-        },
-        {
-         "name": "Delayed Fuse",
-         "text": "Your Charges can wait until you choose, up to a Scene later."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Sabotage below."
-        }
-       ]
+       "grp": "Sabotage",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Sabotage",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A dirty trick you've mastered.",
+       "label": "Sabotage 8",
+       "grp": "Sabotage",
+       "feat": "New Trick",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Sabotage"
     },
     "extras": [],
     "growth": {
@@ -9642,8 +8550,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#743459",
-    "unfinished": true
+    "color": "#743459"
    },
    {
     "id": "savant",
@@ -9773,13 +8680,13 @@ window.BH_RULES = {
     "title": "The Scientist",
     "blurb": "Observe. Hypothesize. Test. Everything in the world has rules, and you're going to find them.",
     "namesHint": "e.g. Dr. Amsel, Bertha, Corwin, Elian, Fizz, Mira, Professor Hale, Tobias",
-    "hopeFeature": "**Eureka!:** Spend 4 Advantage: treat your next roll as a Success, and explain the science behind it.",
+    "hopeFeature": "**Eureka!:** at Level 3. Once per Scene, as you roll, explain the science behind it. Upgrade 2 dice. If it uses something you've proven, also add 1 {boost} die.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Scientist",
-    "done": false,
+    "done": true,
     "move": {
      "name": "The Scientific Method",
      "tierMax": 6,
@@ -9787,7 +8694,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "When you face something you don't understand, form a **Hypothesis**: say what you think is true about it, and write it down. Then **test it**: do something that would prove it.\n\n✦ If the test works (the Oracle confirms), your Hypothesis is **true**: you and your #Companions add 1 Boost die to the next roll that relies on it, and you add 1 Boost die to your next Move.\n✦ If it fails, it's **false**: the Oracle tells you one true thing instead.\n\nYou can hold **Hypotheses** equal to your **Tier + 1** at a time. You've studied **2 Fields**, each with a **Proven** benefit that's always true for you, and study 1 more each time your Tier rises."
+       "md": "Everything in the world has rules, and you're going to find them.\n\n**Form a Hypothesis.** When you meet something you don't understand, say what you think is true about it and write it down: *It hunts by sound. This door opens for blood.* You can hold **2**, and 1 more at Levels 5 and 9.\n\n**Test it.** Do something that would prove it, on its own or as part of another Move. The Oracle tells you honestly if you're right.\n\n- *Right:* it's **proven**. Until the Session ends, you and your #Companions add 1 {boost} die to the first roll each Scene that uses it\n- *Wrong:* cross it out. The Oracle tells you 1 true thing about it instead\n\nYou've studied **2 Fields**, and study 1 more at Levels 3, 5, 7, 9 and 10. What each has proven is always true for you."
       },
       {
        "t": "row",
@@ -9802,38 +8709,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A field you've studied, and what you've proven in it.",
+       "grp": "Field",
+       "lv": 1,
        "opts": [
         {
          "name": "Chemistry",
-         "text": "**Proven:** you can make acids, smoke, glue, and explosives from common supplies, with Supplies instead of a roll."
+         "text": "When you *Take a Breather*, make 1 thing from common supplies: acid, smoke, glue or a small bomb (2 ᴅᴍɢ, #Room). You can carry 2."
         },
         {
          "name": "Biology",
-         "text": "**Proven:** when you study a creature, learn its HP, armor, and one Weak to."
+         "text": "**Maneuver.** Study a creature. The Oracle tells you its HP, its armor and 1 thing it's weak to. Once per creature."
         },
         {
          "name": "Physics",
-         "text": "**Proven:** you know exactly how things will fall, break, or fly; **Face the Odds** against traps, falls, and collapses adds 1 Boost die."
+         "text": "You know how things will fall, break or fly. Add 1 {boost} die to *Face the Odds* against traps, falls and collapses."
         },
         {
          "name": "Astronomy",
-         "text": "**Proven:** you always know where and when you are, and can predict omens, eclipses, and tides."
+         "text": "You always know where you are and what time it is, and can predict omens, eclipses and tides."
         },
         {
          "name": "Pharmacology",
-         "text": "**Proven:** **Tend Wounds** heals 1 more and needs no Medicine."
+         "text": "Roll your Key Stat for *Tend Wounds*. On a Success they regain 1 more HP."
         },
         {
          "name": "Arcane Theory",
-         "text": "**Proven:** you can tell what a spell or magic item does by studying it, and how to break it."
+         "text": "When you study a spell or a magic item, you know what it does and how to break it."
         },
         {
          "name": "Engineering",
-         "text": "**Proven:** **Craft & Repair** needs one fewer requirement (minimum 1)."
+         "text": "When you *Craft & Repair*, the Oracle sets 1 fewer requirement (at least 1)."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Field and what it proves below."
+         "name": "Psychology",
+         "text": "When you watch someone for a minute, ask the Oracle 1: what are they hiding, or what would upset them most?"
+        },
+        {
+         "name": "Archaeology",
+         "text": "When you study a ruin or a relic, you learn who made it, why, and 1 danger it still holds."
+        },
+        {
+         "name": "Meteorology",
+         "text": "You know the weather for the next 3 days. Add 1 {boost} die to *Undertake a Perilous Journey*."
         }
        ]
       },
@@ -9843,254 +8760,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A field you've studied, and what you've proven in it.",
-       "opts": [
-        {
-         "name": "Chemistry",
-         "text": "**Proven:** you can make acids, smoke, glue, and explosives from common supplies, with Supplies instead of a roll."
-        },
-        {
-         "name": "Biology",
-         "text": "**Proven:** when you study a creature, learn its HP, armor, and one Weak to."
-        },
-        {
-         "name": "Physics",
-         "text": "**Proven:** you know exactly how things will fall, break, or fly; **Face the Odds** against traps, falls, and collapses adds 1 Boost die."
-        },
-        {
-         "name": "Astronomy",
-         "text": "**Proven:** you always know where and when you are, and can predict omens, eclipses, and tides."
-        },
-        {
-         "name": "Pharmacology",
-         "text": "**Proven:** **Tend Wounds** heals 1 more and needs no Medicine."
-        },
-        {
-         "name": "Arcane Theory",
-         "text": "**Proven:** you can tell what a spell or magic item does by studying it, and how to break it."
-        },
-        {
-         "name": "Engineering",
-         "text": "**Proven:** **Craft & Repair** needs one fewer requirement (minimum 1)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Field and what it proves below."
-        }
-       ]
+       "grp": "Field",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Field 3 (Tier 2)",
+       "label": "Field 3",
        "ctl": "pick",
        "md": "",
        "tip": "A field you've studied, and what you've proven in it.",
-       "opts": [
-        {
-         "name": "Chemistry",
-         "text": "**Proven:** you can make acids, smoke, glue, and explosives from common supplies, with Supplies instead of a roll."
-        },
-        {
-         "name": "Biology",
-         "text": "**Proven:** when you study a creature, learn its HP, armor, and one Weak to."
-        },
-        {
-         "name": "Physics",
-         "text": "**Proven:** you know exactly how things will fall, break, or fly; **Face the Odds** against traps, falls, and collapses adds 1 Boost die."
-        },
-        {
-         "name": "Astronomy",
-         "text": "**Proven:** you always know where and when you are, and can predict omens, eclipses, and tides."
-        },
-        {
-         "name": "Pharmacology",
-         "text": "**Proven:** **Tend Wounds** heals 1 more and needs no Medicine."
-        },
-        {
-         "name": "Arcane Theory",
-         "text": "**Proven:** you can tell what a spell or magic item does by studying it, and how to break it."
-        },
-        {
-         "name": "Engineering",
-         "text": "**Proven:** **Craft & Repair** needs one fewer requirement (minimum 1)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Field and what it proves below."
-        }
-       ]
+       "grp": "Field",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Field 4 (Tier 3)",
+       "label": "Field 4",
        "ctl": "pick",
        "md": "",
        "tip": "A field you've studied, and what you've proven in it.",
-       "opts": [
-        {
-         "name": "Chemistry",
-         "text": "**Proven:** you can make acids, smoke, glue, and explosives from common supplies, with Supplies instead of a roll."
-        },
-        {
-         "name": "Biology",
-         "text": "**Proven:** when you study a creature, learn its HP, armor, and one Weak to."
-        },
-        {
-         "name": "Physics",
-         "text": "**Proven:** you know exactly how things will fall, break, or fly; **Face the Odds** against traps, falls, and collapses adds 1 Boost die."
-        },
-        {
-         "name": "Astronomy",
-         "text": "**Proven:** you always know where and when you are, and can predict omens, eclipses, and tides."
-        },
-        {
-         "name": "Pharmacology",
-         "text": "**Proven:** **Tend Wounds** heals 1 more and needs no Medicine."
-        },
-        {
-         "name": "Arcane Theory",
-         "text": "**Proven:** you can tell what a spell or magic item does by studying it, and how to break it."
-        },
-        {
-         "name": "Engineering",
-         "text": "**Proven:** **Craft & Repair** needs one fewer requirement (minimum 1)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Field and what it proves below."
-        }
-       ]
+       "grp": "Field",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Field 5 (Tier 4)",
+       "label": "Field 5",
        "ctl": "pick",
        "md": "",
        "tip": "A field you've studied, and what you've proven in it.",
-       "opts": [
-        {
-         "name": "Chemistry",
-         "text": "**Proven:** you can make acids, smoke, glue, and explosives from common supplies, with Supplies instead of a roll."
-        },
-        {
-         "name": "Biology",
-         "text": "**Proven:** when you study a creature, learn its HP, armor, and one Weak to."
-        },
-        {
-         "name": "Physics",
-         "text": "**Proven:** you know exactly how things will fall, break, or fly; **Face the Odds** against traps, falls, and collapses adds 1 Boost die."
-        },
-        {
-         "name": "Astronomy",
-         "text": "**Proven:** you always know where and when you are, and can predict omens, eclipses, and tides."
-        },
-        {
-         "name": "Pharmacology",
-         "text": "**Proven:** **Tend Wounds** heals 1 more and needs no Medicine."
-        },
-        {
-         "name": "Arcane Theory",
-         "text": "**Proven:** you can tell what a spell or magic item does by studying it, and how to break it."
-        },
-        {
-         "name": "Engineering",
-         "text": "**Proven:** **Craft & Repair** needs one fewer requirement (minimum 1)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Field and what it proves below."
-        }
-       ]
+       "grp": "Field",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Field 6 (Tier 5)",
+       "label": "Field 6",
        "ctl": "pick",
        "md": "",
        "tip": "A field you've studied, and what you've proven in it.",
-       "opts": [
-        {
-         "name": "Chemistry",
-         "text": "**Proven:** you can make acids, smoke, glue, and explosives from common supplies, with Supplies instead of a roll."
-        },
-        {
-         "name": "Biology",
-         "text": "**Proven:** when you study a creature, learn its HP, armor, and one Weak to."
-        },
-        {
-         "name": "Physics",
-         "text": "**Proven:** you know exactly how things will fall, break, or fly; **Face the Odds** against traps, falls, and collapses adds 1 Boost die."
-        },
-        {
-         "name": "Astronomy",
-         "text": "**Proven:** you always know where and when you are, and can predict omens, eclipses, and tides."
-        },
-        {
-         "name": "Pharmacology",
-         "text": "**Proven:** **Tend Wounds** heals 1 more and needs no Medicine."
-        },
-        {
-         "name": "Arcane Theory",
-         "text": "**Proven:** you can tell what a spell or magic item does by studying it, and how to break it."
-        },
-        {
-         "name": "Engineering",
-         "text": "**Proven:** **Craft & Repair** needs one fewer requirement (minimum 1)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Field and what it proves below."
-        }
-       ]
+       "grp": "Field",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Field 7 (Tier 6)",
+       "label": "Field 7",
        "ctl": "pick",
        "md": "",
        "tip": "A field you've studied, and what you've proven in it.",
-       "opts": [
-        {
-         "name": "Chemistry",
-         "text": "**Proven:** you can make acids, smoke, glue, and explosives from common supplies, with Supplies instead of a roll."
-        },
-        {
-         "name": "Biology",
-         "text": "**Proven:** when you study a creature, learn its HP, armor, and one Weak to."
-        },
-        {
-         "name": "Physics",
-         "text": "**Proven:** you know exactly how things will fall, break, or fly; **Face the Odds** against traps, falls, and collapses adds 1 Boost die."
-        },
-        {
-         "name": "Astronomy",
-         "text": "**Proven:** you always know where and when you are, and can predict omens, eclipses, and tides."
-        },
-        {
-         "name": "Pharmacology",
-         "text": "**Proven:** **Tend Wounds** heals 1 more and needs no Medicine."
-        },
-        {
-         "name": "Arcane Theory",
-         "text": "**Proven:** you can tell what a spell or magic item does by studying it, and how to break it."
-        },
-        {
-         "name": "Engineering",
-         "text": "**Proven:** **Craft & Repair** needs one fewer requirement (minimum 1)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Field and what it proves below."
-        }
-       ]
+       "grp": "Field",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Field",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A field you've studied, and what you've proven in it.",
+       "label": "Field 8",
+       "grp": "Field",
+       "feat": "Second Degree",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Field"
     },
     "extras": [],
     "growth": {
@@ -10101,8 +8844,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#479527",
-    "unfinished": true
+    "color": "#479527"
    },
    {
     "id": "shaman",
@@ -10449,13 +9191,13 @@ window.BH_RULES = {
     "title": "The Showman",
     "blurb": "Life is a stage and every fight is a show. You hype your friends up until they believe they can't lose.",
     "namesHint": "e.g. Barnaby, Coco, Dazzle, Fitz, Glory, Maximilian, Roxie, Valentino",
-    "hopeFeature": "**For the Crowd:** Once per Scene, spend 2 Advantage: gain 1 Hype.",
+    "hopeFeature": "**For the Crowd:** at Level 3. Once per Scene, fill all your Hype.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Showman",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Hype",
      "tierMax": 6,
@@ -10463,15 +9205,23 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You have **Hype**, up to 3. Gain 1 Hype at the start of each Session, and another when you wow a crowd, roll a Triumph, or someone cheers for you.\n\n**Hype someone up:** spend 1 Hype when a #Companion who can hear you is about to roll: they add 1 {boost} die. You can spend Hype on your own roll the same way.\n\nYou know **2 Acts**, and learn 1 more each time your Tier rises."
+       "md": "Life is a stage, and every fight is a show. You have **Hype**, up to **3** (4 from Level 5, 5 from Level 9). Gain 1:\n\n- When each Scene with an audience starts. Your #Companions and your foes count\n- When you or a #Companion you can see rolls a Triumph\n- When you wow a crowd, or someone cheers for you. Once per Scene\n\n**Hype someone up.** Spend 1 Hype when you or a #Companion who can hear you is about to roll. Say what you shout, and add 1 {boost} die. You can spend 1 on each roll.\n\nYou lose your Hype when you *Make Camp*. The show starts over.\n\nYou know **2 Acts**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
        "label": "Hype",
        "ctl": "pips",
        "md": "",
-       "tip": "Fill a box for each Hype you have.",
-       "pips": "3"
+       "tip": "Fill a box for each Hype you have. They clear when you Make Camp.",
+       "pips": "3",
+       "at": [
+        5,
+        9
+       ],
+       "refill": "camp",
+       "plus": {
+        "Bigger Stage": 2
+       }
       },
       {
        "t": "row",
@@ -10479,38 +9229,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A crowd-pleasing trick.",
+       "grp": "Act",
+       "lv": 1,
        "opts": [
         {
          "name": "Showstopper",
-         "text": "When the {boost} die you gave helps a Triumph, you get the Hype back."
+         "text": "When a roll you Hyped shows a Triumph, gain 2 Hype for it, not 1."
         },
         {
          "name": "Crowd Pleaser",
-         "text": "Gain 1 Hype each time a #Companion rolls a Triumph where you can see it."
+         "text": "When a #Companion drops a foe with style, gain 1 Hype. Once per round."
         },
         {
          "name": "Heckle",
-         "text": "Spend 1 Hype: a #Foe that can hear you is **[[Harried]]**."
+         "text": "**Maneuver.** Spend 1 Hype. A foe that can hear you is **Harried** and marks 1 Escalation."
         },
         {
          "name": "Spotlight",
-         "text": "Spend 1 Hype: every #Foe's attention is on you until your next Move; #Companions add 1 Boost die to **Sneak Past**."
+         "text": "**Maneuver.** Spend 1 Hype. All eyes are on you until the round ends: each #Companion adds 1 {boost} die to *Sneak Past* and to attacks from behind."
         },
         {
          "name": "Big Finish",
-         "text": "Spend all your Hype: +1 ᴅᴍɢ per Hype spent on one hit."
+         "text": "When you or a #Companion hits, spend any amount of Hype to deal +1 ᴅᴍɢ for each (3 at most)."
         },
         {
          "name": "Stage Presence",
-         "text": "You always have 1 Hype at the start of a fight."
+         "text": "You start each fight with 1 more Hype."
         },
         {
          "name": "Pyrotechnics",
-         "text": "Spend 1 Hype: a flash, bang, and smoke; every #Foe within #Step gains [[Suffering]] (burning) or marks 1 Escalation (your choice)."
+         "text": "**Maneuver.** Spend 1 Hype. A flash and a bang: each foe within #Step marks 1 Escalation or is Suffering (burning) until the round ends. You choose."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Act below."
+         "name": "Catchphrase",
+         "text": "Write one. The first time you use it each Scene, a #Companion who hears it clears 1 Strain."
+        },
+        {
+         "name": "Quick Change",
+         "text": "In a moment behind a curtain, a cart or a crowd, look like someone else. It holds until someone talks to you for long."
+        },
+        {
+         "name": "Encore",
+         "text": "Spend 2 Hype when a #Companion fails a roll. Ignore any Threat on it, and their next roll this Scene adds 1 {boost} die."
         }
        ]
       },
@@ -10520,254 +9280,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A crowd-pleasing trick.",
-       "opts": [
-        {
-         "name": "Showstopper",
-         "text": "When the {boost} die you gave helps a Triumph, you get the Hype back."
-        },
-        {
-         "name": "Crowd Pleaser",
-         "text": "Gain 1 Hype each time a #Companion rolls a Triumph where you can see it."
-        },
-        {
-         "name": "Heckle",
-         "text": "Spend 1 Hype: a #Foe that can hear you is **[[Harried]]**."
-        },
-        {
-         "name": "Spotlight",
-         "text": "Spend 1 Hype: every #Foe's attention is on you until your next Move; #Companions add 1 Boost die to **Sneak Past**."
-        },
-        {
-         "name": "Big Finish",
-         "text": "Spend all your Hype: +1 ᴅᴍɢ per Hype spent on one hit."
-        },
-        {
-         "name": "Stage Presence",
-         "text": "You always have 1 Hype at the start of a fight."
-        },
-        {
-         "name": "Pyrotechnics",
-         "text": "Spend 1 Hype: a flash, bang, and smoke; every #Foe within #Step gains [[Suffering]] (burning) or marks 1 Escalation (your choice)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Act below."
-        }
-       ]
+       "grp": "Act",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Act 3 (Tier 2)",
+       "label": "Act 3",
        "ctl": "pick",
        "md": "",
        "tip": "A crowd-pleasing trick.",
-       "opts": [
-        {
-         "name": "Showstopper",
-         "text": "When the {boost} die you gave helps a Triumph, you get the Hype back."
-        },
-        {
-         "name": "Crowd Pleaser",
-         "text": "Gain 1 Hype each time a #Companion rolls a Triumph where you can see it."
-        },
-        {
-         "name": "Heckle",
-         "text": "Spend 1 Hype: a #Foe that can hear you is **[[Harried]]**."
-        },
-        {
-         "name": "Spotlight",
-         "text": "Spend 1 Hype: every #Foe's attention is on you until your next Move; #Companions add 1 Boost die to **Sneak Past**."
-        },
-        {
-         "name": "Big Finish",
-         "text": "Spend all your Hype: +1 ᴅᴍɢ per Hype spent on one hit."
-        },
-        {
-         "name": "Stage Presence",
-         "text": "You always have 1 Hype at the start of a fight."
-        },
-        {
-         "name": "Pyrotechnics",
-         "text": "Spend 1 Hype: a flash, bang, and smoke; every #Foe within #Step gains [[Suffering]] (burning) or marks 1 Escalation (your choice)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Act below."
-        }
-       ]
+       "grp": "Act",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Act 4 (Tier 3)",
+       "label": "Act 4",
        "ctl": "pick",
        "md": "",
        "tip": "A crowd-pleasing trick.",
-       "opts": [
-        {
-         "name": "Showstopper",
-         "text": "When the {boost} die you gave helps a Triumph, you get the Hype back."
-        },
-        {
-         "name": "Crowd Pleaser",
-         "text": "Gain 1 Hype each time a #Companion rolls a Triumph where you can see it."
-        },
-        {
-         "name": "Heckle",
-         "text": "Spend 1 Hype: a #Foe that can hear you is **[[Harried]]**."
-        },
-        {
-         "name": "Spotlight",
-         "text": "Spend 1 Hype: every #Foe's attention is on you until your next Move; #Companions add 1 Boost die to **Sneak Past**."
-        },
-        {
-         "name": "Big Finish",
-         "text": "Spend all your Hype: +1 ᴅᴍɢ per Hype spent on one hit."
-        },
-        {
-         "name": "Stage Presence",
-         "text": "You always have 1 Hype at the start of a fight."
-        },
-        {
-         "name": "Pyrotechnics",
-         "text": "Spend 1 Hype: a flash, bang, and smoke; every #Foe within #Step gains [[Suffering]] (burning) or marks 1 Escalation (your choice)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Act below."
-        }
-       ]
+       "grp": "Act",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Act 5 (Tier 4)",
+       "label": "Act 5",
        "ctl": "pick",
        "md": "",
        "tip": "A crowd-pleasing trick.",
-       "opts": [
-        {
-         "name": "Showstopper",
-         "text": "When the {boost} die you gave helps a Triumph, you get the Hype back."
-        },
-        {
-         "name": "Crowd Pleaser",
-         "text": "Gain 1 Hype each time a #Companion rolls a Triumph where you can see it."
-        },
-        {
-         "name": "Heckle",
-         "text": "Spend 1 Hype: a #Foe that can hear you is **[[Harried]]**."
-        },
-        {
-         "name": "Spotlight",
-         "text": "Spend 1 Hype: every #Foe's attention is on you until your next Move; #Companions add 1 Boost die to **Sneak Past**."
-        },
-        {
-         "name": "Big Finish",
-         "text": "Spend all your Hype: +1 ᴅᴍɢ per Hype spent on one hit."
-        },
-        {
-         "name": "Stage Presence",
-         "text": "You always have 1 Hype at the start of a fight."
-        },
-        {
-         "name": "Pyrotechnics",
-         "text": "Spend 1 Hype: a flash, bang, and smoke; every #Foe within #Step gains [[Suffering]] (burning) or marks 1 Escalation (your choice)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Act below."
-        }
-       ]
+       "grp": "Act",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Act 6 (Tier 5)",
+       "label": "Act 6",
        "ctl": "pick",
        "md": "",
        "tip": "A crowd-pleasing trick.",
-       "opts": [
-        {
-         "name": "Showstopper",
-         "text": "When the {boost} die you gave helps a Triumph, you get the Hype back."
-        },
-        {
-         "name": "Crowd Pleaser",
-         "text": "Gain 1 Hype each time a #Companion rolls a Triumph where you can see it."
-        },
-        {
-         "name": "Heckle",
-         "text": "Spend 1 Hype: a #Foe that can hear you is **[[Harried]]**."
-        },
-        {
-         "name": "Spotlight",
-         "text": "Spend 1 Hype: every #Foe's attention is on you until your next Move; #Companions add 1 Boost die to **Sneak Past**."
-        },
-        {
-         "name": "Big Finish",
-         "text": "Spend all your Hype: +1 ᴅᴍɢ per Hype spent on one hit."
-        },
-        {
-         "name": "Stage Presence",
-         "text": "You always have 1 Hype at the start of a fight."
-        },
-        {
-         "name": "Pyrotechnics",
-         "text": "Spend 1 Hype: a flash, bang, and smoke; every #Foe within #Step gains [[Suffering]] (burning) or marks 1 Escalation (your choice)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Act below."
-        }
-       ]
+       "grp": "Act",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Act 7 (Tier 6)",
+       "label": "Act 7",
        "ctl": "pick",
        "md": "",
        "tip": "A crowd-pleasing trick.",
-       "opts": [
-        {
-         "name": "Showstopper",
-         "text": "When the {boost} die you gave helps a Triumph, you get the Hype back."
-        },
-        {
-         "name": "Crowd Pleaser",
-         "text": "Gain 1 Hype each time a #Companion rolls a Triumph where you can see it."
-        },
-        {
-         "name": "Heckle",
-         "text": "Spend 1 Hype: a #Foe that can hear you is **[[Harried]]**."
-        },
-        {
-         "name": "Spotlight",
-         "text": "Spend 1 Hype: every #Foe's attention is on you until your next Move; #Companions add 1 Boost die to **Sneak Past**."
-        },
-        {
-         "name": "Big Finish",
-         "text": "Spend all your Hype: +1 ᴅᴍɢ per Hype spent on one hit."
-        },
-        {
-         "name": "Stage Presence",
-         "text": "You always have 1 Hype at the start of a fight."
-        },
-        {
-         "name": "Pyrotechnics",
-         "text": "Spend 1 Hype: a flash, bang, and smoke; every #Foe within #Step gains [[Suffering]] (burning) or marks 1 Escalation (your choice)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Act below."
-        }
-       ]
+       "grp": "Act",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Act",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A crowd-pleasing trick.",
+       "label": "Act 8",
+       "grp": "Act",
+       "feat": "New Material",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Act"
     },
     "extras": [],
     "growth": {
@@ -10778,8 +9364,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#2b727c",
-    "unfinished": true
+    "color": "#2b727c"
    },
    {
     "id": "tamer",
@@ -10788,13 +9373,13 @@ window.BH_RULES = {
     "title": "The Tamer",
     "blurb": "Where others see a monster, you see a friend who hasn't met you yet.",
     "namesHint": "e.g. Aldo, Briar, Cinder, Dusk, Fang, Juniper, Sorrel, Tarka",
-    "hopeFeature": "**Wild Call:** Spend 4 Advantage to call every wild beast within #Field to help you for one Scene.",
+    "hopeFeature": "**Wild Call:** at Level 3. Once per Session, call every wild beast within #Horizon. Until the Scene ends they're on your side: once per round, they deal 2 ᴅᴍɢ to a foe or stop 1 warned attack.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Tamer",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Beast Bond",
      "tierMax": 6,
@@ -10802,7 +9387,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You have a **Beast**: a #Companion and #Beast. Name it and say what it is. Its HP is 6 + 2 × your Tier, it attacks for **1 ᴅᴍɢ** using your **Key Stat**, and it heals when you do.\n\n**Command:** when you tell your Beast to do something, it does, no roll, as long as it can. When it attacks, you roll the attack for it. Once per Scene, you and your Beast can both act on the same Move.\n\n**Tame:** when you spend time with a wild beast and offer it what it needs, **Pull Strings**+Key on it. On a Success, it follows you until you part ways. You can have one tamed beast besides your Beast per Tier.\n\nYour Beast has **2 Traits**, and gains 1 more each time your Tier rises."
+       "md": "You have a **Beast**: a #Companion and #Beast. Name it and say what it is. It has **8 HP**, and 2 more at Levels 3, 5, 7, 9 and 10. It never rolls, foes can warn attacks on it, and it's back at full HP when you *Make Camp*. At 0 HP it's out until then.\n\n**Command.** As a **Maneuver**, tell your Beast to do 1 thing it can do, with no roll: fetch, guard, carry, scare someone off, move up to #Field.\n\n**Attack together.** When you tell it to attack, use your **Action** and roll *Trade Blows* with your **Key Stat**. Its bite deals **2 ᴅᴍɢ**. If it's next to a foe you attack yourself, add 1 {boost} die.\n\n**Tame.** When you spend time with a wild beast and give it what it needs, roll *Pull Strings* with your **Key Stat**. On a Success it follows you until you part ways. You can have 1 besides your Beast. It helps, but doesn't fight.\n\nYour Beast has **2 Traits**, and gains 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -10816,7 +9401,16 @@ window.BH_RULES = {
        "label": "Beast HP",
        "ctl": "num",
        "md": "",
-       "tip": "Your Beast's HP (6 + 2 × your Rank)."
+       "tip": "Your Beast's HP: 8, and 2 more at Levels 3, 5, 7, 9 and 10.",
+       "of": [
+        6,
+        2
+       ],
+       "refill": "camp",
+       "plus": {
+        "Tough Hide": 4,
+        "Legend of the Wild": 6
+       }
       },
       {
        "t": "row",
@@ -10824,38 +9418,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Beast special.",
+       "grp": "Beast Trait",
+       "lv": 1,
        "opts": [
         {
          "name": "Pack",
-         "text": "Your Beast is many: a pack or swarm. It counts as a #Swarm, and can be in two places within #Room at once."
+         "text": "Your Beast is many. It can be in 2 places within #Room at once, and a foe engaged with it can't leave without being bitten for 1 ᴅᴍɢ."
         },
         {
          "name": "Ferocious",
-         "text": "Your Beast's attacks deal 2 ᴅᴍɢ with #Bleeding."
+         "text": "Your Beast's bite deals 3 ᴅᴍɢ."
         },
         {
          "name": "Venom-Bred",
-         "text": "Your Beast's attacks add [[Suffering]] (poison)."
+         "text": "When your Beast hits, spend 1 Advantage to leave the foe Suffering (poisoned)."
         },
         {
          "name": "Huge",
-         "text": "Your Beast is big: +6 HP, and it can carry you and a #Companion."
+         "text": "Your Beast can carry you and a #Companion, and shove, lift or break things no person could."
         },
         {
          "name": "Cunning",
-         "text": "Your Beast understands complex commands and can open doors, fetch items, and spot traps."
+         "text": "Your Beast understands plans. It opens doors, spots traps and does up to 3 steps you've told it."
         },
         {
          "name": "Hide Like Stone",
-         "text": "Your Beast has #Block (1 Physical)."
+         "text": "The first hit on your Beast each fight deals it no ᴅᴍɢ."
         },
         {
          "name": "Flying or Swimming",
-         "text": "Your Beast can fly, or swim like a fish (choose one)."
+         "text": "Your Beast can fly, or swim like a fish. Choose 1."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Beast trait below."
+         "name": "Tracker's Nose",
+         "text": "Your Beast can follow any scent it has smelled once, even days old."
+        },
+        {
+         "name": "Silent Paws",
+         "text": "Your Beast is Hidden whenever it stays still, and its first bite from hiding deals +1 ᴅᴍɢ."
+        },
+        {
+         "name": "Good Boy",
+         "text": "When your Beast is petted during *Take a Breather*, whoever does it clears 1 Condition."
         }
        ]
       },
@@ -10865,254 +9469,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Beast special.",
-       "opts": [
-        {
-         "name": "Pack",
-         "text": "Your Beast is many: a pack or swarm. It counts as a #Swarm, and can be in two places within #Room at once."
-        },
-        {
-         "name": "Ferocious",
-         "text": "Your Beast's attacks deal 2 ᴅᴍɢ with #Bleeding."
-        },
-        {
-         "name": "Venom-Bred",
-         "text": "Your Beast's attacks add [[Suffering]] (poison)."
-        },
-        {
-         "name": "Huge",
-         "text": "Your Beast is big: +6 HP, and it can carry you and a #Companion."
-        },
-        {
-         "name": "Cunning",
-         "text": "Your Beast understands complex commands and can open doors, fetch items, and spot traps."
-        },
-        {
-         "name": "Hide Like Stone",
-         "text": "Your Beast has #Block (1 Physical)."
-        },
-        {
-         "name": "Flying or Swimming",
-         "text": "Your Beast can fly, or swim like a fish (choose one)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Beast trait below."
-        }
-       ]
+       "grp": "Beast Trait",
+       "lv": 1,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Beast Trait 3 (Tier 2)",
+       "label": "Beast Trait 3",
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Beast special.",
-       "opts": [
-        {
-         "name": "Pack",
-         "text": "Your Beast is many: a pack or swarm. It counts as a #Swarm, and can be in two places within #Room at once."
-        },
-        {
-         "name": "Ferocious",
-         "text": "Your Beast's attacks deal 2 ᴅᴍɢ with #Bleeding."
-        },
-        {
-         "name": "Venom-Bred",
-         "text": "Your Beast's attacks add [[Suffering]] (poison)."
-        },
-        {
-         "name": "Huge",
-         "text": "Your Beast is big: +6 HP, and it can carry you and a #Companion."
-        },
-        {
-         "name": "Cunning",
-         "text": "Your Beast understands complex commands and can open doors, fetch items, and spot traps."
-        },
-        {
-         "name": "Hide Like Stone",
-         "text": "Your Beast has #Block (1 Physical)."
-        },
-        {
-         "name": "Flying or Swimming",
-         "text": "Your Beast can fly, or swim like a fish (choose one)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Beast trait below."
-        }
-       ]
+       "grp": "Beast Trait",
+       "lv": 3,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Beast Trait 4 (Tier 3)",
+       "label": "Beast Trait 4",
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Beast special.",
-       "opts": [
-        {
-         "name": "Pack",
-         "text": "Your Beast is many: a pack or swarm. It counts as a #Swarm, and can be in two places within #Room at once."
-        },
-        {
-         "name": "Ferocious",
-         "text": "Your Beast's attacks deal 2 ᴅᴍɢ with #Bleeding."
-        },
-        {
-         "name": "Venom-Bred",
-         "text": "Your Beast's attacks add [[Suffering]] (poison)."
-        },
-        {
-         "name": "Huge",
-         "text": "Your Beast is big: +6 HP, and it can carry you and a #Companion."
-        },
-        {
-         "name": "Cunning",
-         "text": "Your Beast understands complex commands and can open doors, fetch items, and spot traps."
-        },
-        {
-         "name": "Hide Like Stone",
-         "text": "Your Beast has #Block (1 Physical)."
-        },
-        {
-         "name": "Flying or Swimming",
-         "text": "Your Beast can fly, or swim like a fish (choose one)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Beast trait below."
-        }
-       ]
+       "grp": "Beast Trait",
+       "lv": 5,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Beast Trait 5 (Tier 4)",
+       "label": "Beast Trait 5",
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Beast special.",
-       "opts": [
-        {
-         "name": "Pack",
-         "text": "Your Beast is many: a pack or swarm. It counts as a #Swarm, and can be in two places within #Room at once."
-        },
-        {
-         "name": "Ferocious",
-         "text": "Your Beast's attacks deal 2 ᴅᴍɢ with #Bleeding."
-        },
-        {
-         "name": "Venom-Bred",
-         "text": "Your Beast's attacks add [[Suffering]] (poison)."
-        },
-        {
-         "name": "Huge",
-         "text": "Your Beast is big: +6 HP, and it can carry you and a #Companion."
-        },
-        {
-         "name": "Cunning",
-         "text": "Your Beast understands complex commands and can open doors, fetch items, and spot traps."
-        },
-        {
-         "name": "Hide Like Stone",
-         "text": "Your Beast has #Block (1 Physical)."
-        },
-        {
-         "name": "Flying or Swimming",
-         "text": "Your Beast can fly, or swim like a fish (choose one)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Beast trait below."
-        }
-       ]
+       "grp": "Beast Trait",
+       "lv": 7,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Beast Trait 6 (Tier 5)",
+       "label": "Beast Trait 6",
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Beast special.",
-       "opts": [
-        {
-         "name": "Pack",
-         "text": "Your Beast is many: a pack or swarm. It counts as a #Swarm, and can be in two places within #Room at once."
-        },
-        {
-         "name": "Ferocious",
-         "text": "Your Beast's attacks deal 2 ᴅᴍɢ with #Bleeding."
-        },
-        {
-         "name": "Venom-Bred",
-         "text": "Your Beast's attacks add [[Suffering]] (poison)."
-        },
-        {
-         "name": "Huge",
-         "text": "Your Beast is big: +6 HP, and it can carry you and a #Companion."
-        },
-        {
-         "name": "Cunning",
-         "text": "Your Beast understands complex commands and can open doors, fetch items, and spot traps."
-        },
-        {
-         "name": "Hide Like Stone",
-         "text": "Your Beast has #Block (1 Physical)."
-        },
-        {
-         "name": "Flying or Swimming",
-         "text": "Your Beast can fly, or swim like a fish (choose one)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Beast trait below."
-        }
-       ]
+       "grp": "Beast Trait",
+       "lv": 9,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Beast Trait 7 (Tier 6)",
+       "label": "Beast Trait 7",
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Beast special.",
-       "opts": [
-        {
-         "name": "Pack",
-         "text": "Your Beast is many: a pack or swarm. It counts as a #Swarm, and can be in two places within #Room at once."
-        },
-        {
-         "name": "Ferocious",
-         "text": "Your Beast's attacks deal 2 ᴅᴍɢ with #Bleeding."
-        },
-        {
-         "name": "Venom-Bred",
-         "text": "Your Beast's attacks add [[Suffering]] (poison)."
-        },
-        {
-         "name": "Huge",
-         "text": "Your Beast is big: +6 HP, and it can carry you and a #Companion."
-        },
-        {
-         "name": "Cunning",
-         "text": "Your Beast understands complex commands and can open doors, fetch items, and spot traps."
-        },
-        {
-         "name": "Hide Like Stone",
-         "text": "Your Beast has #Block (1 Physical)."
-        },
-        {
-         "name": "Flying or Swimming",
-         "text": "Your Beast can fly, or swim like a fish (choose one)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Beast trait below."
-        }
-       ]
+       "grp": "Beast Trait",
+       "lv": 10,
+       "from": 3
       },
       {
        "t": "row",
        "label": "Custom Trait",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "What makes your Beast special.",
+       "label": "Beast Trait 8",
+       "grp": "Beast Trait",
+       "feat": "Old Dog, New Tricks",
+       "from": 3
       }
-     ]
+     ],
+     "noun": "Beast Trait"
     },
     "extras": [],
     "growth": {
@@ -11123,8 +9553,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#613a82",
-    "unfinished": true
+    "color": "#613a82"
    },
    {
     "id": "warrior",
@@ -23273,6 +21702,1554 @@ window.BH_RULES = {
       {
        "name": "Courier",
        "text": "You can't Charge. While you ride, you can *Reposition* once per round for free, and can carry 1 #Companion who acts from the saddle as usual."
+      }
+     ]
+    },
+    "alchemist": {
+     "key": "Intellect",
+     "suggested": {
+      "Intellect": 3,
+      "Agility": 2,
+      "Cunning": 2,
+      "Willpower": 2,
+      "Brawn": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Brewing",
+      "Herbalism",
+      "Medicine",
+      "Arcana",
+      "Knife-fighting",
+      "Haggling",
+      "Lockpicking"
+     ],
+     "levels": [
+      "Alchemical Arsenal (3 Potions, 2 Formulas)",
+      "A Feat",
+      "Bottomless Satchel · 1 more Potion and Formula",
+      "A Feat",
+      "1 more Potion and Formula",
+      "A Feat",
+      "A Class Feature · 1 more Potion and Formula",
+      "A Feat",
+      "1 more Potion and Formula",
+      "1 more Potion and Formula · Grand Elixir or Master of Volatiles"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "More Formulas",
+       "text": "Learn 2 more Formulas."
+      },
+      {
+       "name": "Bandolier",
+       "text": "You carry 2 more Potions."
+      },
+      {
+       "name": "Drink This",
+       "text": "**Maneuver.** Once per Scene, hand a #Companion within #Touch something you brewed. They clear 1 Condition, and it tastes awful."
+      },
+      {
+       "name": "Second Skin",
+       "text": "Acid, poison, smoke and fumes never give you Suffering or a Condition."
+      },
+      {
+       "name": "What's in This?",
+       "text": "With a sniff and a taste, you know what any potion, poison or brew does. It can't hurt you."
+      },
+      {
+       "name": "Quick Wrist",
+       "text": "Throw a Potion at a foe in your own hex and you're never caught in the blast."
+      },
+      {
+       "name": "Kitchen Chemistry",
+       "text": "When you *Make Camp*, brew 1 Lesser potion you've seen before. It spoils when you next *Make Camp*."
+      },
+      {
+       "name": "Potion Seller",
+       "text": "When you *Enjoy Downtime* in a town, sell your brews for 50 Coin, and hear 1 rumor from a customer."
+      }
+     ],
+     "features": [
+      {
+       "name": "Double Batch",
+       "text": "You can mix in 2 Formulas for free, and take the Condition for a third."
+      },
+      {
+       "name": "Aim for the Cluster",
+       "text": "Once per Scene, upgrade 1 die on an attack with a Potion that hits 2 or more foes."
+      },
+      {
+       "name": "Unstable Brew",
+       "text": "Once per Scene, a Potion deals +2 ᴅᴍɢ, but you're caught in the blast for 1 ᴅᴍɢ."
+      },
+      {
+       "name": "Healer's Hand",
+       "text": "Healing Mist also ends Suffering on each #Being it heals. You always know Healing Mist."
+      },
+      {
+       "name": "Philosopher's Touch",
+       "text": "Once per Session, turn something small into another ordinary thing of the same size, like lead into silver. The Oracle says how long it lasts."
+      },
+      {
+       "name": "Chain Mix",
+       "text": "When a Potion drops a foe, throw another right away for free, once per round."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Grand Elixir",
+       "text": "Once per Session, brew a potion that does 1 wonder you name with the Oracle, like flight, youth or true sight. Whoever drinks it has it until the Scene ends."
+      },
+      {
+       "name": "Master of Volatiles",
+       "text": "Every Potion you throw can hold every Formula you know."
+      }
+     ],
+     "signature": {
+      "name": "Bottomless Satchel",
+      "level": 3,
+      "text": "Once per Scene, brew all your Exploding Potions again, in moments."
+     },
+     "keepStartingMove": true,
+     "page": "*A brewer of volatile wonders who settles most problems with a well-thrown flask.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Alchemists pick Intellect.\n- **HP:** 8\n- **Suggested Stats:** Intellect 3, Agility 2, Cunning 2, Willpower 2, Brawn 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Brewing, Herbalism, Medicine, Arcana, Knife-fighting, Haggling, Lockpicking\n- **Suggested Traits:** Curious, Reckless, Cheerful, Cautious, Ambitious, Patient\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Alchemical Arsenal\n\nYou brew your own **Exploding Potions**. You carry **3**, and 1 more at Levels 3, 5, 7, 9 and 10. They're Common, Improved from Level 3, Advanced from Level 7 and Legendary at Level 10. When you *Take a Breather* or *Make Camp*, you brew them all again.\n\nAttacks with a weapon that has \"Potion\" in its name can roll your **Key Stat**.\n\n**Formulas.** Before you throw, you can mix in 1 Formula you know, for free. To mix in a second, take 1 Condition (Exhausted or Torn). You know **2**, and learn 1 more at Levels 3, 5, 7, 9 and 10. When you *Make Camp*, you can swap 1 for another.\n\n| Formula | What it does |\n| --- | --- |\n| **Elemental Charge** | It bursts into fire, frost, lightning or acid. Choose as you throw. Its ᴅᴍɢ is that type, and the target is Suffering until the next round ends. |\n| **Healing Mist** | It deals no ᴅᴍɢ. Each #Being you choose in the blast regains 2 HP. Each #Being can benefit once per Scene. |\n| **Shrapnel** | It's packed with glass and nails. On a hit, deal +1 Piercing ᴅᴍɢ. |\n| **Thunderclap** | It goes off with a deafening boom. Each foe it hits is pushed to #Step. |\n| **Tar Bomb** | It splatters sticky tar. Each foe it hits is **Restrained** until it breaks free or the Scene ends. |\n| **Smoke Cloud** | It deals no ᴅᴍɢ. Thick smoke fills #Step around the target until the Scene ends or wind clears it. Nothing can see in or out. |\n| **Wide Burst** | It hits everything within #Step of the target, not just #Touch. |\n| **Long Fuse** | It goes off later, on a cue you choose as you set it: in a few moments, when a door opens, on your signal. Roll the attack then. |\n| **Careful Blast** | You choose who in the blast it hits. |\n| **Field Alchemy** | It isn't a weapon, but something useful: a solvent for a lock, quick glue, a dye, a flare, a scent mask. You don't have to throw it. The Oracle says if it's possible. |\n| **Flashpowder** | It bursts in blinding light. Each foe it hits is **Harried** and **Vulnerable** until the round ends. |\n| **Itching Dust** | It deals no ᴅᴍɢ. Each foe in the blast marks 1 Escalation. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Bomb-Thrower** | You start with 3 Potions and 2 Formulas. |\n| **Apothecary** | Your Potions deal 1 less ᴅᴍɢ (at least 1). You always know Healing Mist, and it heals 1 more HP. |\n| **Grenadier** | You know 1 less Formula. Once per Scene, throw 2 Potions with 1 **Action**. Roll once. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Alchemical Arsenal (3 Potions, 2 Formulas) |\n| 2 | A Feat |\n| 3 | Bottomless Satchel · 1 more Potion and Formula |\n| 4 | A Feat |\n| 5 | 1 more Potion and Formula |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Potion and Formula |\n| 8 | A Feat |\n| 9 | 1 more Potion and Formula |\n| 10 | 1 more Potion and Formula · Grand Elixir or Master of Volatiles |\n\n### Level 3: Bottomless Satchel\n\nOnce per Scene, brew all your Exploding Potions again, in moments.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **More Formulas** | Learn 2 more Formulas. |\n| **Bandolier** | You carry 2 more Potions. |\n| **Drink This** | **Maneuver.** Once per Scene, hand a #Companion within #Touch something you brewed. They clear 1 Condition, and it tastes awful. |\n| **Second Skin** | Acid, poison, smoke and fumes never give you Suffering or a Condition. |\n| **What's in This?** | With a sniff and a taste, you know what any potion, poison or brew does. It can't hurt you. |\n| **Quick Wrist** | Throw a Potion at a foe in your own hex and you're never caught in the blast. |\n| **Kitchen Chemistry** | When you *Make Camp*, brew 1 Lesser potion you've seen before. It spoils when you next *Make Camp*. |\n| **Potion Seller** | When you *Enjoy Downtime* in a town, sell your brews for 50 Coin, and hear 1 rumor from a customer. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Double Batch** | You can mix in 2 Formulas for free, and take the Condition for a third. |\n| **Aim for the Cluster** | Once per Scene, upgrade 1 die on an attack with a Potion that hits 2 or more foes. |\n| **Unstable Brew** | Once per Scene, a Potion deals +2 ᴅᴍɢ, but you're caught in the blast for 1 ᴅᴍɢ. |\n| **Healer's Hand** | Healing Mist also ends Suffering on each #Being it heals. You always know Healing Mist. |\n| **Philosopher's Touch** | Once per Session, turn something small into another ordinary thing of the same size, like lead into silver. The Oracle says how long it lasts. |\n| **Chain Mix** | When a Potion drops a foe, throw another right away for free, once per round. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Grand Elixir** | Once per Session, brew a potion that does 1 wonder you name with the Oracle, like flight, youth or true sight. Whoever drinks it has it until the Scene ends. |\n| **Master of Volatiles** | Every Potion you throw can hold every Formula you know. |\n",
+     "versions": [
+      {
+       "name": "Bomb-Thrower",
+       "text": "You start with 3 Potions and 2 Formulas."
+      },
+      {
+       "name": "Apothecary",
+       "text": "Your Potions deal 1 less ᴅᴍɢ (at least 1). You always know Healing Mist, and it heals 1 more HP."
+      },
+      {
+       "name": "Grenadier",
+       "text": "You know 1 less Formula. Once per Scene, throw 2 Potions with 1 **Action**. Roll once."
+      }
+     ]
+    },
+    "atavist": {
+     "key": "Willpower",
+     "suggested": {
+      "Willpower": 3,
+      "Brawn": 2,
+      "Agility": 2,
+      "Intellect": 2,
+      "Cunning": 1,
+      "Presence": 1
+     },
+     "training": [
+      "History",
+      "Religion",
+      "Brawling",
+      "Hunting",
+      "Medicine",
+      "Local Lore",
+      "Tracking"
+     ],
+     "levels": [
+      "Echoes of the Past (2 Ancestors)",
+      "A Feat",
+      "Ancestral Chorus · 1 more Ancestor",
+      "A Feat",
+      "1 more Ancestor",
+      "A Feat",
+      "A Class Feature · 1 more Ancestor",
+      "A Feat",
+      "1 more Ancestor",
+      "1 more Ancestor · The Whole Line or Founder"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Longer Memory",
+       "text": "Learn 1 more Ancestor."
+      },
+      {
+       "name": "Heirloom",
+       "text": "You own something that belonged to one of them. It can't be lost for good, and holding it adds 1 {boost} die when you refuse their will."
+      },
+      {
+       "name": "Old Tongue",
+       "text": "You read and speak any dead language your line once knew. Name 1 now, and 1 more each time you learn an Ancestor."
+      },
+      {
+       "name": "Family Resemblance",
+       "text": "Spirits, ghosts and very old things recognize your face. They talk before they attack."
+      },
+      {
+       "name": "I've Been Here",
+       "text": "Once per Session, one of your line knew this place. Ask the Oracle what has changed since."
+      },
+      {
+       "name": "Peace with the Dead",
+       "text": "When you *Make Camp*, talk to an Ancestor. Clear Torn on top of anything else."
+      },
+      {
+       "name": "Grave Goods",
+       "text": "The dead of your line leave you gifts. Once per Session, find 1 ordinary item you need in an old place."
+      },
+      {
+       "name": "Quick to Rise",
+       "text": "When danger breaks out, call 1 Ancestor for free, before anything else happens."
+      }
+     ],
+     "features": [
+      {
+       "name": "Deep Roots",
+       "text": "The first Ancestor each Scene stays with you even when you call a second."
+      },
+      {
+       "name": "Speak Through Me",
+       "text": "An Ancestor can talk to others with your mouth. They answer honestly about anything they saw in life."
+      },
+      {
+       "name": "Their Strength",
+       "text": "While an Ancestor is in you, use 3 in place of 1 Stat they were known for. Choose when they rise."
+      },
+      {
+       "name": "Shared Blood",
+       "text": "Once per Scene, lend your Ancestor's Gift to a #Companion you touch. You lose it until the Scene ends."
+      },
+      {
+       "name": "Proud of You",
+       "text": "When you do what your Ancestor would and succeed, clear 1 Condition. Once per Scene."
+      },
+      {
+       "name": "Not Today, Child",
+       "text": "Once per Session, when you'd take a Wound, an Ancestor takes it. You can't call them until you *Make Camp*."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "The Whole Line",
+       "text": "Once per Session, until the Scene ends, you have every Gift you know at once."
+      },
+      {
+       "name": "Founder",
+       "text": "One day they'll call on you. Once per Session, a memory of your own future rises and tells you what you'd regret: the Oracle warns you of the worst outcome of a choice before you make it."
+      }
+     ],
+     "signature": {
+      "name": "Ancestral Chorus",
+      "level": 3,
+      "text": "Once per Scene, call 2 Ancestors at once for free. You have both Gifts until the Scene ends."
+     },
+     "keepStartingMove": true,
+     "page": "*The dead of your line still walk with you, and when you call, they answer through your body.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Atavists pick Willpower.\n- **HP:** 8\n- **Suggested Stats:** Willpower 3, Brawn 2, Agility 2, Intellect 2, Cunning 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): History, Religion, Brawling, Hunting, Medicine, Local Lore, Tracking\n- **Suggested Traits:** Devout, Proud, Grim, Curious, Stubborn, Loyal\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Echoes of the Past\n\nYour bloodline remembers everyone it ever was. You carry **Ancestors**: people of your line who lived, fought and died before you.\n\n**Call an Ancestor.** As a **Maneuver**, let one rise in you, and say how it shows: a changed voice, old scars, a stance you never learned. You have their **Gift** until the Scene ends or you call another. The first call each Scene is free. After that, each costs 1 Strain.\n\n**Their will.** Once per Scene, the Oracle can say what your Ancestor would do right now. Do it and add 1 {boost} die to the roll, or refuse and take Torn.\n\nYou know **2 Ancestors**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Ancestor | What it does |\n| --- | --- |\n| **The Warrior** | Once per round, your hit deals +1 ᴅᴍɢ. You can't be knocked Prone. |\n| **The Sage** | When they rise, ask the Oracle 1 question about something in front of you. Add 1 {boost} die to *Recall Lore*. |\n| **The Hunter** | You can't lose a trail. Your first attack on each foe adds 1 {boost} die. |\n| **The Elder** | The first time they rise each Scene, you and each #Companion within #Step clear 1 Strain. Add 1 {boost} die to *Steel Yourself*. |\n| **The Trickster** | Add 1 {boost} die when you *Sneak Past*, lie or *Break Away*. |\n| **The Healer** | **Maneuver.** Once per Scene, touch a #Being: it regains 2 HP or clears 1 Condition. |\n| **The Beast** | Your Unarmed Strikes deal 2 ᴅᴍɢ and roll your Key Stat. You track by scent and see in the dark. |\n| **The Ruler** | Add 1 {boost} die to *Pull Strings*. Once per Scene, everyone who hears you stops to listen for a moment. |\n| **The Sailor** | Water, wind and rope obey your hands. You swim, climb and steer without a roll unless someone's trying to stop you. |\n| **The Martyr** | **Reaction.** Once per round, when a #Companion within #Step is hit, take 1 of that ᴅᴍɢ for them. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Heir** | You start with 2 Ancestors. |\n| **Haunted** | They come unasked. The Oracle chooses who rises when a fight starts, for free, and you have a {boost} die on your first roll with their Gift. |\n| **Reborn** | You're one Ancestor come back. Their Gift is always on, and counts as 1 of your 2. The others cost 1 Strain every time. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Echoes of the Past (2 Ancestors) |\n| 2 | A Feat |\n| 3 | Ancestral Chorus · 1 more Ancestor |\n| 4 | A Feat |\n| 5 | 1 more Ancestor |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Ancestor |\n| 8 | A Feat |\n| 9 | 1 more Ancestor |\n| 10 | 1 more Ancestor · The Whole Line or Founder |\n\n### Level 3: Ancestral Chorus\n\nOnce per Scene, call 2 Ancestors at once for free. You have both Gifts until the Scene ends.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Longer Memory** | Learn 1 more Ancestor. |\n| **Heirloom** | You own something that belonged to one of them. It can't be lost for good, and holding it adds 1 {boost} die when you refuse their will. |\n| **Old Tongue** | You read and speak any dead language your line once knew. Name 1 now, and 1 more each time you learn an Ancestor. |\n| **Family Resemblance** | Spirits, ghosts and very old things recognize your face. They talk before they attack. |\n| **I've Been Here** | Once per Session, one of your line knew this place. Ask the Oracle what has changed since. |\n| **Peace with the Dead** | When you *Make Camp*, talk to an Ancestor. Clear Torn on top of anything else. |\n| **Grave Goods** | The dead of your line leave you gifts. Once per Session, find 1 ordinary item you need in an old place. |\n| **Quick to Rise** | When danger breaks out, call 1 Ancestor for free, before anything else happens. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Deep Roots** | The first Ancestor each Scene stays with you even when you call a second. |\n| **Speak Through Me** | An Ancestor can talk to others with your mouth. They answer honestly about anything they saw in life. |\n| **Their Strength** | While an Ancestor is in you, use 3 in place of 1 Stat they were known for. Choose when they rise. |\n| **Shared Blood** | Once per Scene, lend your Ancestor's Gift to a #Companion you touch. You lose it until the Scene ends. |\n| **Proud of You** | When you do what your Ancestor would and succeed, clear 1 Condition. Once per Scene. |\n| **Not Today, Child** | Once per Session, when you'd take a Wound, an Ancestor takes it. You can't call them until you *Make Camp*. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **The Whole Line** | Once per Session, until the Scene ends, you have every Gift you know at once. |\n| **Founder** | One day they'll call on you. Once per Session, a memory of your own future rises and tells you what you'd regret: the Oracle warns you of the worst outcome of a choice before you make it. |\n",
+     "versions": [
+      {
+       "name": "Heir",
+       "text": "You start with 2 Ancestors."
+      },
+      {
+       "name": "Haunted",
+       "text": "They come unasked. The Oracle chooses who rises when a fight starts, for free, and you have a {boost} die on your first roll with their Gift."
+      },
+      {
+       "name": "Reborn",
+       "text": "You're one Ancestor come back. Their Gift is always on, and counts as 1 of your 2. The others cost 1 Strain every time."
+      }
+     ]
+    },
+    "chef": {
+     "key": "Presence",
+     "suggested": {
+      "Presence": 3,
+      "Brawn": 2,
+      "Agility": 2,
+      "Intellect": 2,
+      "Cunning": 1,
+      "Willpower": 1
+     },
+     "training": [
+      "Cooking",
+      "Foraging",
+      "Herbalism",
+      "Haggling",
+      "Knife-fighting",
+      "Brewing",
+      "Performing"
+     ],
+     "levels": [
+      "Feed the Party (2 Signature Dishs)",
+      "A Feat",
+      "Chef's Kiss · 1 more Snack and Signature Dish",
+      "A Feat",
+      "1 more Snack and Signature Dish",
+      "A Feat",
+      "A Class Feature · 1 more Snack and Signature Dish",
+      "A Feat",
+      "1 more Snack and Signature Dish",
+      "1 more Snack and Signature Dish · The Meal of a Lifetime or Head Chef"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "New Recipe",
+       "text": "Learn 1 more Signature Dish."
+      },
+      {
+       "name": "Deep Pockets",
+       "text": "You carry 3 more Snacks."
+      },
+      {
+       "name": "Hot Pan",
+       "text": "Your pans and kitchen knives are weapons that deal 2 ᴅᴍɢ and roll your Key Stat."
+      },
+      {
+       "name": "Waste Nothing",
+       "text": "You can cook anything that was once alive. Once per Session, a beast you felled counts as 2 Uses of Provisions."
+      },
+      {
+       "name": "Taste for Trouble",
+       "text": "You taste poison, drugs and magic in food at once, and it never hurts you."
+      },
+      {
+       "name": "Way to the Heart",
+       "text": "Add 1 {boost} die to *Pull Strings* with anyone who has eaten your food."
+      },
+      {
+       "name": "Full Belly, Good Sleep",
+       "text": "When you cook at Camp, everyone who eats has good dreams, and nothing can haunt or curse their sleep."
+      },
+      {
+       "name": "Kitchen Friends",
+       "text": "Every inn, castle and ship has a cook who'll help you. They know what the masters say at dinner."
+      }
+     ],
+     "features": [
+      {
+       "name": "Hearty Portions",
+       "text": "When you cook at Camp, everyone regains all their HP, as with a Hearty Feast."
+      },
+      {
+       "name": "Food Fight",
+       "text": "**Maneuver.** Once per Scene, throw something hot, greasy or stinking. Each foe within #Step of it is **Harried**."
+      },
+      {
+       "name": "Leftovers",
+       "text": "Your Signature Dish keeps. Once before you next *Make Camp*, 1 #Companion can eat it again."
+      },
+      {
+       "name": "Better Snacks",
+       "text": "Your Snacks do both: 1 HP and 1 Strain."
+      },
+      {
+       "name": "Banquet",
+       "text": "When you *Enjoy Downtime*, cook for up to 50 people. Until you leave town, everyone there is glad to see you."
+      },
+      {
+       "name": "Family Table",
+       "text": "Once per Session, when everyone eats together, the 2 of you who argued last each clear 2 Conditions."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "The Meal of a Lifetime",
+       "text": "Once per Session, serve a dish that heals 1 thing no medicine can: a broken heart, a lost memory, an old curse. The Oracle says what rare thing you need for it."
+      },
+      {
+       "name": "Head Chef",
+       "text": "Every meal you cook has 2 Signature Dishes."
+      }
+     ],
+     "signature": {
+      "name": "Chef's Kiss",
+      "level": 3,
+      "text": "Once per Session, when you cook, serve 2 different Signature Dishes at the same meal."
+     },
+     "keepStartingMove": true,
+     "page": "*An army marches on its stomach, and yours marches farther, fights harder, and laughs louder than anyone's.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Chefs pick Presence.\n- **HP:** 8\n- **Suggested Stats:** Presence 3, Brawn 2, Agility 2, Intellect 2, Cunning 1, Willpower 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Cooking, Foraging, Herbalism, Haggling, Knife-fighting, Brewing, Performing\n- **Suggested Traits:** Cheerful, Gentle, Proud, Curious, Stubborn, Charming\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Feed the Party\n\nAn army marches on its stomach, and yours marches farther.\n\n**Feed the Party.** When you *Make Camp* and cook, 1 Use of Provisions feeds everyone. Choose 1 **Signature Dish** you know: everyone who eats it gets its effect. Say what it is and why it's yours.\n\n**Snacks.** You carry **2 Snacks**, and 1 more at Levels 3, 5, 7, 9 and 10. You make them again when you *Make Camp*. As a **Maneuver**, hand one to a #Being in #Touch, who eats it at once and regains 1 HP or clears 1 Strain. Each #Being can have 1 per Scene.\n\nYou know **2 Signature Dishes**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Signature Dish | What it does |\n| --- | --- |\n| **Hearty Stew** | Each eater has 2 Temp HP until you next *Make Camp*. |\n| **Fire Peppers** | In their next fight, each eater's first hit deals +1 Fire ᴅᴍɢ and leaves the foe Suffering. |\n| **Comfort Food** | Each eater clears 1 more Condition. |\n| **Traveler's Rations** | Each eater ignores the first Exhausted they'd take. |\n| **Brain Food** | Each eater adds 1 {boost} die to their next *Recall Lore*, *Unearth Secrets* or *Secure an Edge*. |\n| **Iron Broth** | The first hit on each eater in their next fight deals 1 less ᴅᴍɢ (at least 1). |\n| **Sweet Courage** | Each eater ignores the first Afraid they'd take. |\n| **Secret Spice** | Each eater answers a question from someone at the table honestly. Those 2 mark 1 Depth with each other. |\n| **Light Supper** | Each eater adds 1 {boost} die to their first *Sneak Past*, *Break Away* or *Give Chase*. |\n| **Feast for a Stranger** | Invite a #Nonplayer to eat. They like you, and they'll tell you 1 thing they shouldn't. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Camp Cook** | You start with 2 Signature Dishes and 2 Snacks. |\n| **Street Cook** | You can cook a Signature Dish when you *Take a Breather*, not when you *Make Camp*. Once per Session. |\n| **Baker** | Your Signature Dish comes as something to carry. Each eater chooses when to eat it, before you next *Make Camp*. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Feed the Party (2 Signature Dishs) |\n| 2 | A Feat |\n| 3 | Chef's Kiss · 1 more Snack and Signature Dish |\n| 4 | A Feat |\n| 5 | 1 more Snack and Signature Dish |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Snack and Signature Dish |\n| 8 | A Feat |\n| 9 | 1 more Snack and Signature Dish |\n| 10 | 1 more Snack and Signature Dish · The Meal of a Lifetime or Head Chef |\n\n### Level 3: Chef's Kiss\n\nOnce per Session, when you cook, serve 2 different Signature Dishes at the same meal.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **New Recipe** | Learn 1 more Signature Dish. |\n| **Deep Pockets** | You carry 3 more Snacks. |\n| **Hot Pan** | Your pans and kitchen knives are weapons that deal 2 ᴅᴍɢ and roll your Key Stat. |\n| **Waste Nothing** | You can cook anything that was once alive. Once per Session, a beast you felled counts as 2 Uses of Provisions. |\n| **Taste for Trouble** | You taste poison, drugs and magic in food at once, and it never hurts you. |\n| **Way to the Heart** | Add 1 {boost} die to *Pull Strings* with anyone who has eaten your food. |\n| **Full Belly, Good Sleep** | When you cook at Camp, everyone who eats has good dreams, and nothing can haunt or curse their sleep. |\n| **Kitchen Friends** | Every inn, castle and ship has a cook who'll help you. They know what the masters say at dinner. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Hearty Portions** | When you cook at Camp, everyone regains all their HP, as with a Hearty Feast. |\n| **Food Fight** | **Maneuver.** Once per Scene, throw something hot, greasy or stinking. Each foe within #Step of it is **Harried**. |\n| **Leftovers** | Your Signature Dish keeps. Once before you next *Make Camp*, 1 #Companion can eat it again. |\n| **Better Snacks** | Your Snacks do both: 1 HP and 1 Strain. |\n| **Banquet** | When you *Enjoy Downtime*, cook for up to 50 people. Until you leave town, everyone there is glad to see you. |\n| **Family Table** | Once per Session, when everyone eats together, the 2 of you who argued last each clear 2 Conditions. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **The Meal of a Lifetime** | Once per Session, serve a dish that heals 1 thing no medicine can: a broken heart, a lost memory, an old curse. The Oracle says what rare thing you need for it. |\n| **Head Chef** | Every meal you cook has 2 Signature Dishes. |\n",
+     "versions": [
+      {
+       "name": "Camp Cook",
+       "text": "You start with 2 Signature Dishes and 2 Snacks."
+      },
+      {
+       "name": "Street Cook",
+       "text": "You can cook a Signature Dish when you *Take a Breather*, not when you *Make Camp*. Once per Session."
+      },
+      {
+       "name": "Baker",
+       "text": "Your Signature Dish comes as something to carry. Each eater chooses when to eat it, before you next *Make Camp*."
+      }
+     ]
+    },
+    "crafter": {
+     "key": "Intellect",
+     "suggested": {
+      "Intellect": 3,
+      "Brawn": 2,
+      "Agility": 2,
+      "Willpower": 2,
+      "Cunning": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Smithing",
+      "Carpentry",
+      "Tailoring",
+      "Lifting",
+      "Haggling",
+      "Axes",
+      "Brewing"
+     ],
+     "levels": [
+      "Handiwork (4 Supplies, 3 Hallmarks)",
+      "A Feat",
+      "Rush Job · 1 more Supply and Hallmark",
+      "A Feat",
+      "1 more Supply and Hallmark",
+      "A Feat",
+      "A Class Feature · 1 more Supply and Hallmark",
+      "A Feat",
+      "1 more Supply and Hallmark",
+      "1 more Supply and Hallmark · Wonder of the Age or Tireless Maker"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "More Hallmarks",
+       "text": "Learn 2 more Hallmarks."
+      },
+      {
+       "name": "Pack Rat",
+       "text": "You hold 2 more Supplies."
+      },
+      {
+       "name": "Field Repairs",
+       "text": "**Maneuver.** Spend 1 Supply to restore 1 Use to an armor, shield or tool in #Touch."
+      },
+      {
+       "name": "Hammer Hands",
+       "text": "Your tools are weapons that deal 2 ᴅᴍɢ and roll your Key Stat."
+      },
+      {
+       "name": "Second Trade",
+       "text": "Name a second Crafting Trade. It counts as a Trait too."
+      },
+      {
+       "name": "Appraise",
+       "text": "When you handle an object, ask the Oracle 1: who made it, what is it worth, or what's wrong with it?"
+      },
+      {
+       "name": "Fair Price",
+       "text": "Smiths, tailors and builders sell to you for half price."
+      },
+      {
+       "name": "Break It Down",
+       "text": "When you take an item apart, gain 1 Supply, and 1 Hallmark or useful part it had. Build it into your next work."
+      }
+     ],
+     "features": [
+      {
+       "name": "Masterpiece",
+       "text": "1 item you own holds 1 more Hallmark than usual. It's the one you'll be remembered for."
+      },
+      {
+       "name": "Stand Back",
+       "text": "Once per Scene, spend 2 Supplies to build something rough in moments: a barricade, a bridge, a ladder, a cage. It lasts until the Scene ends."
+      },
+      {
+       "name": "Know Its Weakness",
+       "text": "When you study armor, a wall or a machine, attacks to break it deal double ᴅᴍɢ. Tell your #Companions, and theirs do too."
+      },
+      {
+       "name": "Helping Hands",
+       "text": "A #Companion can work with you. Each one who does crosses off 1 requirement, once per project."
+      },
+      {
+       "name": "Fitted to You",
+       "text": "When you *Make Camp*, fit 1 armor or weapon to its owner. Once before the next Camp, they add 1 {boost} die to a roll with it."
+      },
+      {
+       "name": "Magic Smith",
+       "text": "You can take a magic item's power out and build it into another item of the same kind. The first one becomes ordinary."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Wonder of the Age",
+       "text": "Once in your life, make something no one ever has: a flying ship, a walking tower, a sword that ends a war. Agree with the Oracle what it takes."
+      },
+      {
+       "name": "Tireless Maker",
+       "text": "Each time you *Make Camp*, finish 1 project that would take days."
+      }
+     ],
+     "signature": {
+      "name": "Rush Job",
+      "level": 3,
+      "text": "Once per Session, when you *Craft & Repair*, cross off any 1 requirement, even time."
+     },
+     "keepStartingMove": true,
+     "page": "*A maker who can build or fix almost anything out of scrap, sweat, and know-how.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Crafters pick Intellect.\n- **HP:** 10\n- **Suggested Stats:** Intellect 3, Brawn 2, Agility 2, Willpower 2, Cunning 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Smithing, Carpentry, Tailoring, Lifting, Haggling, Axes, Brewing\n- **Suggested Traits:** Patient, Stubborn, Honest, Proud, Curious, Blunt\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Handiwork\n\nYou make and mend things for a living. Your **Crafting Trade**, like blacksmith, tailor or shipwright, counts as a Trait. When you *Craft & Repair*:\n\n- *Know the Job:* before the Oracle sets the requirements, ask 1 question about the work. The answer is honest and generous\n- *Supplies:* spend 1 to cross off a requirement that materials or tools could cover. It never covers time\n\nYou hold **4 Supplies**, and 1 more at Levels 3, 5, 7, 9 and 10. They're full again when you *Make Camp*.\n\n**Hallmarks.** When you finish an item, you can build in 1 **Hallmark** you know. You know **3**, and learn 1 more at Levels 3, 5, 7, 9 and 10. Tick them on Class Options.\n\nYour trade gives you more:\n\n- *Work Fast:* make the work a step faster, like weeks to days, and the Oracle adds 1 more requirement\n- *Gather Supplies:* spend 1 Downtime to fill your Supplies. A workshop or scrapheap gives you 1, once per Scene\n- *Blueprints:* start with 3, and draw up 1 for free for anything you make. Working from Blueprints, the Oracle sets 1 fewer requirement (at least 1)\n\nAn item holds 1 Hallmark, 2 from Level 5 and 3 from Level 9.\n\n| Hallmark | What it does |\n| --- | --- |\n| **Superior Make** | **Weapon.** It becomes the next Grade: Improved, Advanced (from Level 7) or Legendary (at Level 10). |\n| **Honed** | **Weapon.** Once per Scene, upgrade 1 die on an attack with it. |\n| **Balanced** | **Weapon.** Once per Scene, remove 1 {setback} die from an attack with it. |\n| **Elemental Edge** | **Weapon.** Choose Fire, Frost, Shock, Acid or Venom when you build it in. It deals that type when its owner likes. |\n| **Plate-Backed** | **Armor or shield.** It holds 1 more Use. |\n| **Warded Lining** | **Armor or clothing.** It gains #Ward against 1 hazard, like cold or smoke. |\n| **Lightweight** | **Armor or any heavy item.** It gains #Lighter (1). |\n| **Tailored** | **Weapon or armor.** Remove 1 drawback tag from it, like #Clumsy, #Bulky, #Restrictive or #Cumbersome. |\n| **Extra Capacity** | **Anything with Uses that isn't armor.** It holds 1 more Use. |\n| **Concealed** | **Anything.** It folds up or passes for something harmless, and gains #Hideable. |\n| **Built to Last** | **Anything.** Only magic or a #Mythic foe can break it, and #Sunder and #Shield-Breaker don't affect it. |\n| **Well-Worn** | **Anything.** Its owner can count it as a Trait whenever it's involved. |\n| **Secret Mechanism** | **Anything, from Level 5.** It hides a second purpose, like a spring blade, a grapple line or a hidden compartment. The first time it's revealed each Scene, its owner adds 1 {boost} die to their roll. |\n| **Living Legend** | **Anything, from Level 9.** Once per Session, its owner can make it do 1 impossible thing that fits it: a blade cuts stone, a cloak turns aside dragonfire, a pick opens a sealed vault. |\n| **Signed** | **Anything.** Your mark is on it. Whoever sees it knows it's fine work, and it sells for twice as much. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Smith** | You start with 4 Supplies and 3 Hallmarks. |\n| **Tinkerer** | Hallmarks you build in when you *Make Camp* need no requirements, but fall off when you next *Make Camp*. You can have 1 like that at a time. |\n| **Outfitter** | Before each adventure, give each #Companion 1 ordinary tool or piece of gear you made for them. They can say later what it was. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Handiwork (4 Supplies, 3 Hallmarks) |\n| 2 | A Feat |\n| 3 | Rush Job · 1 more Supply and Hallmark |\n| 4 | A Feat |\n| 5 | 1 more Supply and Hallmark |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Supply and Hallmark |\n| 8 | A Feat |\n| 9 | 1 more Supply and Hallmark |\n| 10 | 1 more Supply and Hallmark · Wonder of the Age or Tireless Maker |\n\n### Level 3: Rush Job\n\nOnce per Session, when you *Craft & Repair*, cross off any 1 requirement, even time.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **More Hallmarks** | Learn 2 more Hallmarks. |\n| **Pack Rat** | You hold 2 more Supplies. |\n| **Field Repairs** | **Maneuver.** Spend 1 Supply to restore 1 Use to an armor, shield or tool in #Touch. |\n| **Hammer Hands** | Your tools are weapons that deal 2 ᴅᴍɢ and roll your Key Stat. |\n| **Second Trade** | Name a second Crafting Trade. It counts as a Trait too. |\n| **Appraise** | When you handle an object, ask the Oracle 1: who made it, what is it worth, or what's wrong with it? |\n| **Fair Price** | Smiths, tailors and builders sell to you for half price. |\n| **Break It Down** | When you take an item apart, gain 1 Supply, and 1 Hallmark or useful part it had. Build it into your next work. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Masterpiece** | 1 item you own holds 1 more Hallmark than usual. It's the one you'll be remembered for. |\n| **Stand Back** | Once per Scene, spend 2 Supplies to build something rough in moments: a barricade, a bridge, a ladder, a cage. It lasts until the Scene ends. |\n| **Know Its Weakness** | When you study armor, a wall or a machine, attacks to break it deal double ᴅᴍɢ. Tell your #Companions, and theirs do too. |\n| **Helping Hands** | A #Companion can work with you. Each one who does crosses off 1 requirement, once per project. |\n| **Fitted to You** | When you *Make Camp*, fit 1 armor or weapon to its owner. Once before the next Camp, they add 1 {boost} die to a roll with it. |\n| **Magic Smith** | You can take a magic item's power out and build it into another item of the same kind. The first one becomes ordinary. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Wonder of the Age** | Once in your life, make something no one ever has: a flying ship, a walking tower, a sword that ends a war. Agree with the Oracle what it takes. |\n| **Tireless Maker** | Each time you *Make Camp*, finish 1 project that would take days. |\n",
+     "versions": [
+      {
+       "name": "Smith",
+       "text": "You start with 4 Supplies and 3 Hallmarks."
+      },
+      {
+       "name": "Tinkerer",
+       "text": "Hallmarks you build in when you *Make Camp* need no requirements, but fall off when you next *Make Camp*. You can have 1 like that at a time."
+      },
+      {
+       "name": "Outfitter",
+       "text": "Before each adventure, give each #Companion 1 ordinary tool or piece of gear you made for them. They can say later what it was."
+      }
+     ]
+    },
+    "doctor": {
+     "key": "Intellect",
+     "suggested": {
+      "Intellect": 3,
+      "Agility": 2,
+      "Willpower": 2,
+      "Presence": 2,
+      "Brawn": 1,
+      "Cunning": 1
+     },
+     "training": [
+      "Medicine",
+      "Herbalism",
+      "Knife-fighting",
+      "Brewing",
+      "Persuasion",
+      "Etiquette",
+      "History"
+     ],
+     "levels": [
+      "Medical Training (2 Treatments)",
+      "A Feat",
+      "Miracle Worker · 1 more Supply and Treatment",
+      "A Feat",
+      "1 more Supply and Treatment",
+      "A Feat",
+      "A Class Feature · 1 more Supply and Treatment",
+      "A Feat",
+      "1 more Supply and Treatment",
+      "1 more Supply and Treatment · Cheat Death or The Cure"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Specialist",
+       "text": "Learn 1 more Treatment."
+      },
+      {
+       "name": "Bigger Bag",
+       "text": "You carry 2 more Supplies."
+      },
+      {
+       "name": "Do No Harm",
+       "text": "When you're unarmed and treating someone, most foes won't attack you unless you've attacked them."
+      },
+      {
+       "name": "Autopsy",
+       "text": "When you study a body, ask the Oracle 3 questions about its last day."
+      },
+      {
+       "name": "House Call",
+       "text": "In any town, you can earn 50 Coin and hear 1 secret by treating the sick for a day."
+      },
+      {
+       "name": "Hard to Shock",
+       "text": "Blood, corpses and horrors never make you Afraid."
+      },
+      {
+       "name": "Doctor's Orders",
+       "text": "When you *Make Camp*, name 1 #Companion to rest properly. They regain 2 more HP, or clear 1 more Condition."
+      },
+      {
+       "name": "Herbal Stock",
+       "text": "When you *Scavenge for Resources* and succeed, also fill 2 Supplies."
+      }
+     ],
+     "features": [
+      {
+       "name": "Triage",
+       "text": "When you *Tend Wounds* and succeed, a second #Being within #Step regains 1 HP too."
+      },
+      {
+       "name": "Clean Cut",
+       "text": "You ignore #Block on a foe you've Diagnosed this Scene."
+      },
+      {
+       "name": "Keep Breathing",
+       "text": "While you're within #Step, a #Companion at 0 HP can't die unless they choose to."
+      },
+      {
+       "name": "Prescription",
+       "text": "When you *Make Camp*, give out up to 2 doses. As a **Maneuver**, each cures 1 Condition or Suffering before you next *Make Camp*."
+      },
+      {
+       "name": "Second Opinion",
+       "text": "Diagnose has no limit, works out to #Room, and you ask 3 questions."
+      },
+      {
+       "name": "Body Snatcher",
+       "text": "Once per Session, keep a dying #Being alive long enough to answer 3 questions truthfully."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Cheat Death",
+       "text": "Nobody you've treated since you last *Made Camp* can die while you're within #Room. They stay at 0 HP, Helpless, until you get to them."
+      },
+      {
+       "name": "The Cure",
+       "text": "Once per Session, end 1 disease, poison, curse or old wound that everyone says has no cure."
+      }
+     ],
+     "signature": {
+      "name": "Miracle Worker",
+      "level": 3,
+      "text": "Once per Session, bring back a #Being that died within the last minute. It has 1 HP and is Exhausted."
+     },
+     "keepStartingMove": true,
+     "page": "*You've seen what the inside of a person looks like, and you know how to keep it inside.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Doctors pick Intellect.\n- **HP:** 8\n- **Suggested Stats:** Intellect 3, Agility 2, Willpower 2, Presence 2, Brawn 1, Cunning 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Medicine, Herbalism, Knife-fighting, Brewing, Persuasion, Etiquette, History\n- **Suggested Traits:** Calm, Gentle, Blunt, Patient, Curious, Stern\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Medical Training\n\nYou carry a **Doctor's Bag** with **3 Supplies**, and 1 more at Levels 3, 5, 7, 9 and 10. It's full again when you *Make Camp* or *Enjoy Downtime*. Your Supplies count as Uses of Medicine.\n\n**Steady hands.** You can roll your **Key Stat** for *Tend Wounds* and *Recover*. You can *Tend Wounds* in the middle of danger as your **Action**.\n\n**Diagnose.** As a **Maneuver**, once per #Being each Scene, examine someone in #Touch and ask the Oracle 2:\n\n- What's wrong with them?\n- What would cure it?\n- What will make it worse?\n- How long do they have, or how did they die?\n\nYou know **2 Treatments**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Treatment | What it does |\n| --- | --- |\n| **Field Surgery** | When you *Tend Wounds* and succeed, they regain 1 more HP. |\n| **Bedside Manner** | When you *Tend Wounds*, they also clear 1 Condition, and tell you 1 thing they were hiding. |\n| **Flush** | **Maneuver.** Spend 1 Supply to end Suffering on a #Being in #Touch. |\n| **Adrenaline Shot** | **Maneuver.** Spend 1 Supply on a #Being at 0 HP in #Touch. It stands up with 3 HP. Once per Scene. |\n| **Anatomy Lesson** | Once per round, your hit on a #Being you've Diagnosed this Scene deals +1 ᴅᴍɢ. |\n| **Isolation Ward** | You and anyone you've treated since you last *Made Camp* can't catch a disease or be poisoned. |\n| **Bone Setter** | When you *Treat a Debility*, its die goes away at once. It still heals when you *Make Camp*. |\n| **Smelling Salts** | **Maneuver.** Spend 1 Supply to wake someone, or to clear Afraid or Exhausted from a #Being in #Touch. |\n| **Numbing Needle** | When you hit a foe in melee, spend 1 Supply to numb it. It's **Slowed** until the Scene ends. |\n| **Stitch and Go** | *Patch Up* takes you no Maneuver, once per round. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Surgeon** | You start with 2 Treatments and 3 Supplies. |\n| **Plague Doctor** | Your mask keeps out every disease and gas. Once per Scene, open a vial: a foe within #Step is Suffering until the Scene ends. |\n| **Mind Healer** | You treat the mind. When you *Tend Wounds* and succeed, they can clear 2 Conditions instead of regaining HP. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Medical Training (2 Treatments) |\n| 2 | A Feat |\n| 3 | Miracle Worker · 1 more Supply and Treatment |\n| 4 | A Feat |\n| 5 | 1 more Supply and Treatment |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Supply and Treatment |\n| 8 | A Feat |\n| 9 | 1 more Supply and Treatment |\n| 10 | 1 more Supply and Treatment · Cheat Death or The Cure |\n\n### Level 3: Miracle Worker\n\nOnce per Session, bring back a #Being that died within the last minute. It has 1 HP and is Exhausted.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Specialist** | Learn 1 more Treatment. |\n| **Bigger Bag** | You carry 2 more Supplies. |\n| **Do No Harm** | When you're unarmed and treating someone, most foes won't attack you unless you've attacked them. |\n| **Autopsy** | When you study a body, ask the Oracle 3 questions about its last day. |\n| **House Call** | In any town, you can earn 50 Coin and hear 1 secret by treating the sick for a day. |\n| **Hard to Shock** | Blood, corpses and horrors never make you Afraid. |\n| **Doctor's Orders** | When you *Make Camp*, name 1 #Companion to rest properly. They regain 2 more HP, or clear 1 more Condition. |\n| **Herbal Stock** | When you *Scavenge for Resources* and succeed, also fill 2 Supplies. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Triage** | When you *Tend Wounds* and succeed, a second #Being within #Step regains 1 HP too. |\n| **Clean Cut** | You ignore #Block on a foe you've Diagnosed this Scene. |\n| **Keep Breathing** | While you're within #Step, a #Companion at 0 HP can't die unless they choose to. |\n| **Prescription** | When you *Make Camp*, give out up to 2 doses. As a **Maneuver**, each cures 1 Condition or Suffering before you next *Make Camp*. |\n| **Second Opinion** | Diagnose has no limit, works out to #Room, and you ask 3 questions. |\n| **Body Snatcher** | Once per Session, keep a dying #Being alive long enough to answer 3 questions truthfully. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Cheat Death** | Nobody you've treated since you last *Made Camp* can die while you're within #Room. They stay at 0 HP, Helpless, until you get to them. |\n| **The Cure** | Once per Session, end 1 disease, poison, curse or old wound that everyone says has no cure. |\n",
+     "versions": [
+      {
+       "name": "Surgeon",
+       "text": "You start with 2 Treatments and 3 Supplies."
+      },
+      {
+       "name": "Plague Doctor",
+       "text": "Your mask keeps out every disease and gas. Once per Scene, open a vial: a foe within #Step is Suffering until the Scene ends."
+      },
+      {
+       "name": "Mind Healer",
+       "text": "You treat the mind. When you *Tend Wounds* and succeed, they can clear 2 Conditions instead of regaining HP."
+      }
+     ]
+    },
+    "fixer": {
+     "key": "Presence",
+     "suggested": {
+      "Presence": 3,
+      "Agility": 2,
+      "Intellect": 2,
+      "Cunning": 2,
+      "Brawn": 1,
+      "Willpower": 1
+     },
+     "training": [
+      "Haggling",
+      "Persuasion",
+      "Lying",
+      "Local Lore",
+      "Etiquette",
+      "Gambling",
+      "Intimidation"
+     ],
+     "levels": [
+      "Connections (2 Contacts)",
+      "A Feat",
+      "Called In · 1 more Favor and Contact",
+      "A Feat",
+      "1 more Favor and Contact",
+      "A Feat",
+      "A Class Feature · 1 more Favor and Contact",
+      "A Feat",
+      "1 more Favor and Contact",
+      "1 more Favor and Contact · The Web or The Big Favor"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Another Friend",
+       "text": "Gain 1 more Contact."
+      },
+      {
+       "name": "Everyone Owes Me",
+       "text": "You have 2 more Favors."
+      },
+      {
+       "name": "Small World",
+       "text": "When you reach a new town, 1 of your Contacts has a cousin there who does the same job."
+      },
+      {
+       "name": "Name Your Price",
+       "text": "When you talk with someone, ask the Oracle what they'd do almost anything for."
+      },
+      {
+       "name": "Middle Man",
+       "text": "Once per Session, set up a deal between 2 others. You get 50 Coin, or a favor from one of them."
+      },
+      {
+       "name": "Safe House",
+       "text": "In any town, you have a room nobody knows about. It has a second way out."
+      },
+      {
+       "name": "Don't Shoot",
+       "text": "**Maneuver.** Once per Scene, name someone the foe wouldn't want to upset. It turns its warned attack onto someone else, or drops it."
+      },
+      {
+       "name": "Paper Trail",
+       "text": "After an hour with letters, ledgers or gossip, you know who paid for something."
+      }
+     ],
+     "features": [
+      {
+       "name": "Favor for a Favor",
+       "text": "When you do something for a stranger, gain 1 Favor, even above your limit. Once per Session."
+      },
+      {
+       "name": "Inside Man",
+       "text": "Once per Session, one of the enemy's people works for you. Say who, and what they want for it."
+      },
+      {
+       "name": "Two for One",
+       "text": "When you call on a Contact, they bring a second one, who also helps."
+      },
+      {
+       "name": "Everyone Has a Boss",
+       "text": "When someone refuses you, you can find out who they answer to, and get a meeting."
+      },
+      {
+       "name": "Quick Swap",
+       "text": "When you *Enjoy Downtime*, swap 1 Contact for another."
+      },
+      {
+       "name": "Share the Network",
+       "text": "Your #Companions can reach your Contacts, and spend your Favors."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "The Web",
+       "text": "You have every Contact on the list, in every city."
+      },
+      {
+       "name": "The Big Favor",
+       "text": "Once per Session, someone truly powerful owes you: a king, a dragon, a crime lord. They do 1 thing for you. The Oracle says what it costs you later."
+      }
+     ],
+     "signature": {
+      "name": "Called In",
+      "level": 3,
+      "text": "Once per Session, a Contact shows up right now, wherever you are, if it's even slightly possible. Say why they were nearby."
+     },
+     "keepStartingMove": true,
+     "page": "*You know a guy. You always know a guy. Whatever the job needs, you can get it, for a price.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Fixers pick Presence.\n- **HP:** 8\n- **Suggested Stats:** Presence 3, Agility 2, Intellect 2, Cunning 2, Brawn 1, Willpower 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Haggling, Persuasion, Lying, Local Lore, Etiquette, Gambling, Intimidation\n- **Suggested Traits:** Charming, Sly, Calm, Cautious, Loyal, Greedy\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Connections\n\nYou know a guy. You always know a guy.\n\n**Contacts** are people who owe you or like you. When you reach out to one, with no roll, they do what they're good at. Each helps **once per Session** for free. After that, it costs 1 **Favor**.\n\n**Favors.** You have **2**, and 1 more at Levels 3, 5, 7, 9 and 10. They come back when a new Session starts. Spend 1 to:\n\n- Have a Contact help again\n- Know exactly who to ask about something\n- Upgrade 1 die when you *Pull Strings* or *Call In a Contact*\n\nYou have **2 Contacts**, and gain 1 more at Levels 3, 5, 7, 9 and 10. Name each one.\n\n| Contact | What it does |\n| --- | --- |\n| **The Fence** | Buys anything for half its price, no questions asked, and knows who's selling what. |\n| **The Informant** | Hears every rumor in town. Ask 1 question. The answer is true. |\n| **The Forger** | Makes papers, seals, signatures and passes by tomorrow. They fool anyone who isn't an expert. |\n| **The Muscle** | Shows up with a few friends for 1 Scene. They're a group of Mobs on your side with 4 members, and deal 1 ᴅᴍɢ together each round. |\n| **The Official** | A clerk, a captain or a judge who can make 1 legal problem disappear. |\n| **The Smuggler** | Gets people and goods in or out of anywhere, for a price. |\n| **The Sawbones** | Patches someone up in secret. They regain half their max HP and clear 1 Condition. |\n| **The Driver** | Is waiting outside with a cart, a boat or fast horses, and asks nothing. |\n| **The Scholar** | Knows one subject better than anyone. Name it. Count as a Success on *Recall Lore* about it. |\n| **The Quartermaster** | Has it in the back room: any ordinary item, today, at its usual price. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Networker** | You start with 2 Contacts and 2 Favors. |\n| **Old Partner** | One of your Contacts travels with you, as a #Companion with 6 HP who doesn't fight. They help once per Scene, not once per Session. |\n| **Go-Between** | Your Contacts are among spirits, monsters or thieves, not townsfolk. They do the same jobs, in stranger ways and for stranger prices. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Connections (2 Contacts) |\n| 2 | A Feat |\n| 3 | Called In · 1 more Favor and Contact |\n| 4 | A Feat |\n| 5 | 1 more Favor and Contact |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Favor and Contact |\n| 8 | A Feat |\n| 9 | 1 more Favor and Contact |\n| 10 | 1 more Favor and Contact · The Web or The Big Favor |\n\n### Level 3: Called In\n\nOnce per Session, a Contact shows up right now, wherever you are, if it's even slightly possible. Say why they were nearby.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Another Friend** | Gain 1 more Contact. |\n| **Everyone Owes Me** | You have 2 more Favors. |\n| **Small World** | When you reach a new town, 1 of your Contacts has a cousin there who does the same job. |\n| **Name Your Price** | When you talk with someone, ask the Oracle what they'd do almost anything for. |\n| **Middle Man** | Once per Session, set up a deal between 2 others. You get 50 Coin, or a favor from one of them. |\n| **Safe House** | In any town, you have a room nobody knows about. It has a second way out. |\n| **Don't Shoot** | **Maneuver.** Once per Scene, name someone the foe wouldn't want to upset. It turns its warned attack onto someone else, or drops it. |\n| **Paper Trail** | After an hour with letters, ledgers or gossip, you know who paid for something. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Favor for a Favor** | When you do something for a stranger, gain 1 Favor, even above your limit. Once per Session. |\n| **Inside Man** | Once per Session, one of the enemy's people works for you. Say who, and what they want for it. |\n| **Two for One** | When you call on a Contact, they bring a second one, who also helps. |\n| **Everyone Has a Boss** | When someone refuses you, you can find out who they answer to, and get a meeting. |\n| **Quick Swap** | When you *Enjoy Downtime*, swap 1 Contact for another. |\n| **Share the Network** | Your #Companions can reach your Contacts, and spend your Favors. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **The Web** | You have every Contact on the list, in every city. |\n| **The Big Favor** | Once per Session, someone truly powerful owes you: a king, a dragon, a crime lord. They do 1 thing for you. The Oracle says what it costs you later. |\n",
+     "versions": [
+      {
+       "name": "Networker",
+       "text": "You start with 2 Contacts and 2 Favors."
+      },
+      {
+       "name": "Old Partner",
+       "text": "One of your Contacts travels with you, as a #Companion with 6 HP who doesn't fight. They help once per Scene, not once per Session."
+      },
+      {
+       "name": "Go-Between",
+       "text": "Your Contacts are among spirits, monsters or thieves, not townsfolk. They do the same jobs, in stranger ways and for stranger prices."
+      }
+     ]
+    },
+    "keeper": {
+     "key": "Intellect",
+     "suggested": {
+      "Intellect": 3,
+      "Brawn": 2,
+      "Agility": 2,
+      "Willpower": 2,
+      "Cunning": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Local Lore",
+      "Religion",
+      "Herbalism",
+      "History",
+      "Tracking",
+      "Arcana",
+      "Spears"
+     ],
+     "levels": [
+      "Folk Wisdom (2 Folk Remedies)",
+      "A Feat",
+      "The Old Ways Work · 1 more Charm and Folk Remedy",
+      "A Feat",
+      "1 more Charm and Folk Remedy",
+      "A Feat",
+      "A Class Feature · 1 more Charm and Folk Remedy",
+      "A Feat",
+      "1 more Charm and Folk Remedy",
+      "1 more Charm and Folk Remedy · Bane of Monsters or The Oldest Rule"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Grandmother's Book",
+       "text": "Learn 1 more Folk Remedy."
+      },
+      {
+       "name": "Full Pockets",
+       "text": "You carry 2 more Charms."
+      },
+      {
+       "name": "Hair Stands Up",
+       "text": "You feel it when something unnatural is within #Horizon, and roughly what kind."
+      },
+      {
+       "name": "Everyone Has a Story",
+       "text": "In any village, someone will tell you the local legend. It's true in some part, and the Oracle says which."
+      },
+      {
+       "name": "Polite Guest",
+       "text": "You know the manners of spirits and #Fey. They won't harm you first unless you're rude."
+      },
+      {
+       "name": "Hand It Out",
+       "text": "You can spend a Charm on a #Companion's weapon, and give them your Charms to use."
+      },
+      {
+       "name": "Cold Iron Nerves",
+       "text": "Nothing unnatural can make you Afraid or charm you."
+      },
+      {
+       "name": "Read the Signs",
+       "text": "Once per Session, read tea leaves, bones or birds. The Oracle gives you 1 true warning about tomorrow."
+      }
+     ],
+     "features": [
+      {
+       "name": "Known Weakness",
+       "text": "When a #Companion hits a monster with what it's weak to, it takes 1 more ᴅᴍɢ."
+      },
+      {
+       "name": "True Names",
+       "text": "Once per Session, you can learn a monster's true name from its tracks, its lair or its victims."
+      },
+      {
+       "name": "Double Knot",
+       "text": "When you use a Folk Remedy that costs a Charm, it reaches a second target of the same kind."
+      },
+      {
+       "name": "Laid to Rest",
+       "text": "What you kill or banish never comes back."
+      },
+      {
+       "name": "Bargain at the Crossroads",
+       "text": "Once per Session, call something unnatural to talk. It comes, and can't attack while the candle burns."
+      },
+      {
+       "name": "Every House a Fort",
+       "text": "With an hour, ward a building. #Companions inside add 1 {boost} die to resist anything unnatural."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Bane of Monsters",
+       "text": "Your hits on the unnatural ignore #Block, and it can never heal what you've dealt it."
+      },
+      {
+       "name": "The Oldest Rule",
+       "text": "Once per Session, name a rule that a monster must obey, like *it can't lie* or *it can't cross running water*. If it fits the stories, it's true."
+      }
+     ],
+     "signature": {
+      "name": "The Old Ways Work",
+      "level": 3,
+      "text": "**Maneuver.** Once per Scene, a monster you can see is **Vulnerable** until the Scene ends."
+     },
+     "keepStartingMove": true,
+     "page": "*You keep the old ways: salt on the threshold, iron over the door, and the true names of things that go bump in the night.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Keepers pick Intellect.\n- **HP:** 8\n- **Suggested Stats:** Intellect 3, Brawn 2, Agility 2, Willpower 2, Cunning 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Local Lore, Religion, Herbalism, History, Tracking, Arcana, Spears\n- **Suggested Traits:** Cautious, Watchful, Stubborn, Devout, Grim, Patient\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Folk Wisdom\n\nYou fight monsters with folklore. **The unnatural** means #Fey, #Fiends, #Undead, #Aberrations, #Outsiders and spirits.\n\n**Old stories.** When you *Recall Lore* about something unnatural, add 1 {boost} die, and on a Success also learn 1 thing it's weak to.\n\n**Charms.** You carry **2 Charms**, like salt, iron nails and bundled herbs, and 1 more at Levels 3, 5, 7, 9 and 10. You make them again when you *Make Camp*, and 1 when you *Take a Breather*. Spend 1 to make a weapon count as something a monster is weak to until the Scene ends, or to use a **Folk Remedy** that says so.\n\nYou know **2 Folk Remedies**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Folk Remedy | What it does |\n| --- | --- |\n| **Salt and Iron** | Once per round, your hit on something unnatural deals +1 ᴅᴍɢ. It can't cross a line of salt you pour. |\n| **Silver Tongue Rite** | **Maneuver.** Once per Scene, speak a monster's true name. It's **Harried** and marks 1 Escalation. |\n| **Mirror Ward** | A mirror you hold shows what's truly there. Illusions and disguises fail in it. |\n| **Holy Water** | **Maneuver.** Spend 1 Charm to splash an #Undead or #Fiend within #Step. It takes 2 Radiant ᴅᴍɢ. |\n| **Witch Bottle** | **Maneuver.** Spend 1 Charm to trap 1 curse, hex or spell that's on you or a #Companion in a bottle. Break it to let it out on someone else. |\n| **Bell, Book, and Candle** | **Maneuver.** Spend 1 Charm. Something unnatural within #Step is **Restrained** until it breaks free or the Scene ends. |\n| **Old Wives' Cure** | **Maneuver.** Spend 1 Charm and touch a #Being to clear Afraid, or to end Suffering from a curse or poison. |\n| **Threshold** | Spend 1 Charm to bless a doorway or a camp. Nothing unnatural can enter until dawn unless someone invites it. |\n| **Red Thread** | Spend 1 Charm to tie a thread between 2 people. Until you *Make Camp*, each knows where the other is, and if they're hurt. |\n| **Knock on Wood** | **Reaction.** Spend 1 Charm to remove 1 {setback} die from a roll you or a #Companion within #Step is about to make. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Hedge Keeper** | You start with 2 Folk Remedies and 2 Charms. |\n| **Monster Hunter** | Your battle Moves against the unnatural can roll your Key Stat. You don't learn weaknesses from *Recall Lore* until you've hit it once. |\n| **Hearthkeeper** | Your Charms work through a home. When you *Make Camp*, give each #Companion 1 Charm of their own to spend, but you carry only 1 yourself. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Folk Wisdom (2 Folk Remedies) |\n| 2 | A Feat |\n| 3 | The Old Ways Work · 1 more Charm and Folk Remedy |\n| 4 | A Feat |\n| 5 | 1 more Charm and Folk Remedy |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Charm and Folk Remedy |\n| 8 | A Feat |\n| 9 | 1 more Charm and Folk Remedy |\n| 10 | 1 more Charm and Folk Remedy · Bane of Monsters or The Oldest Rule |\n\n### Level 3: The Old Ways Work\n\n**Maneuver.** Once per Scene, a monster you can see is **Vulnerable** until the Scene ends.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Grandmother's Book** | Learn 1 more Folk Remedy. |\n| **Full Pockets** | You carry 2 more Charms. |\n| **Hair Stands Up** | You feel it when something unnatural is within #Horizon, and roughly what kind. |\n| **Everyone Has a Story** | In any village, someone will tell you the local legend. It's true in some part, and the Oracle says which. |\n| **Polite Guest** | You know the manners of spirits and #Fey. They won't harm you first unless you're rude. |\n| **Hand It Out** | You can spend a Charm on a #Companion's weapon, and give them your Charms to use. |\n| **Cold Iron Nerves** | Nothing unnatural can make you Afraid or charm you. |\n| **Read the Signs** | Once per Session, read tea leaves, bones or birds. The Oracle gives you 1 true warning about tomorrow. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Known Weakness** | When a #Companion hits a monster with what it's weak to, it takes 1 more ᴅᴍɢ. |\n| **True Names** | Once per Session, you can learn a monster's true name from its tracks, its lair or its victims. |\n| **Double Knot** | When you use a Folk Remedy that costs a Charm, it reaches a second target of the same kind. |\n| **Laid to Rest** | What you kill or banish never comes back. |\n| **Bargain at the Crossroads** | Once per Session, call something unnatural to talk. It comes, and can't attack while the candle burns. |\n| **Every House a Fort** | With an hour, ward a building. #Companions inside add 1 {boost} die to resist anything unnatural. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Bane of Monsters** | Your hits on the unnatural ignore #Block, and it can never heal what you've dealt it. |\n| **The Oldest Rule** | Once per Session, name a rule that a monster must obey, like *it can't lie* or *it can't cross running water*. If it fits the stories, it's true. |\n",
+     "versions": [
+      {
+       "name": "Hedge Keeper",
+       "text": "You start with 2 Folk Remedies and 2 Charms."
+      },
+      {
+       "name": "Monster Hunter",
+       "text": "Your battle Moves against the unnatural can roll your Key Stat. You don't learn weaknesses from *Recall Lore* until you've hit it once."
+      },
+      {
+       "name": "Hearthkeeper",
+       "text": "Your Charms work through a home. When you *Make Camp*, give each #Companion 1 Charm of their own to spend, but you carry only 1 yourself."
+      }
+     ]
+    },
+    "kingpin": {
+     "key": "Presence",
+     "suggested": {
+      "Presence": 3,
+      "Intellect": 2,
+      "Cunning": 2,
+      "Willpower": 2,
+      "Brawn": 1,
+      "Agility": 1
+     },
+     "training": [
+      "Intimidation",
+      "Persuasion",
+      "Haggling",
+      "Gambling",
+      "Lying",
+      "Etiquette",
+      "Local Lore"
+     ],
+     "levels": [
+      "The Organization (2 Rackets)",
+      "A Feat",
+      "Make Them an Offer · A stronger Crew and 1 more Racket",
+      "A Feat",
+      "A stronger Crew and 1 more Racket",
+      "A Feat",
+      "A Class Feature · A stronger Crew and 1 more Racket",
+      "A Feat",
+      "A stronger Crew and 1 more Racket",
+      "A stronger Crew and 1 more Racket · King of the City or Family"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "New Business",
+       "text": "Add 1 more Racket."
+      },
+      {
+       "name": "Bigger Crew",
+       "text": "Your Crew has 4 more HP."
+      },
+      {
+       "name": "Lieutenant",
+       "text": "Name 1 member of your Crew. They can speak for you, plan and lead when you're away."
+      },
+      {
+       "name": "Never My Hands",
+       "text": "Nothing your Crew does can be traced to you unless one of them talks, and they won't."
+      },
+      {
+       "name": "Tailored Suit",
+       "text": "When you walk in like you own the place, nobody stops you until you do something wrong."
+      },
+      {
+       "name": "Shakedown",
+       "text": "Once per Scene, threaten someone weaker than you. They hand over what they carry, or tell you 1 thing."
+      },
+      {
+       "name": "Old Rivals",
+       "text": "In every city, another boss knows you. They won't help for free, but they'll talk."
+      },
+      {
+       "name": "Rainy Day",
+       "text": "You have 200 Coin hidden somewhere safe. It fills up again when you *Enjoy Downtime*."
+      }
+     ],
+     "features": [
+      {
+       "name": "Two Orders",
+       "text": "Once per Scene, give your Crew 2 orders with 1 **Maneuver**."
+      },
+      {
+       "name": "Loyal to Death",
+       "text": "The first time each fight your Crew would drop to 0 HP, it has 1 HP instead."
+      },
+      {
+       "name": "Everyone Has a Price",
+       "text": "When you study a #Nonplayer, the Oracle tells you what it would cost to buy them."
+      },
+      {
+       "name": "Reputation",
+       "text": "The first time each fight a foe hears your name, it marks 1 Escalation."
+      },
+      {
+       "name": "Hostile Takeover",
+       "text": "When you break a gang, a guild or a crew, its people work for you. Add 1 more Racket."
+      },
+      {
+       "name": "Quiet Word",
+       "text": "Once per Session, have your people talk to someone overnight. Tomorrow, they've changed their mind about 1 thing."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "King of the City",
+       "text": "Name a city. It's yours. Nothing happens there without your say, and once per Session you can close a gate, start a riot or stop one."
+      },
+      {
+       "name": "Family",
+       "text": "Once per Session, when you'd *Face Death*, your Crew get you out. You wake up safe with 3 HP."
+      }
+     ],
+     "signature": {
+      "name": "Make Them an Offer",
+      "level": 3,
+      "text": "Once per Session, a #Nonplayer you're talking to takes 1 deal you offer, if it's anything short of suicide."
+     },
+     "keepStartingMove": true,
+     "page": "*You don't get your hands dirty. You have people for that, and people who have people.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Kingpins pick Presence.\n- **HP:** 8\n- **Suggested Stats:** Presence 3, Intellect 2, Cunning 2, Willpower 2, Brawn 1, Agility 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Intimidation, Persuasion, Haggling, Gambling, Lying, Etiquette, Local Lore\n- **Suggested Traits:** Ambitious, Proud, Calm, Charming, Suspicious, Greedy\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: The Organization\n\nYou run an **Organization**. Name it, its colors and where it rules.\n\n**Your Crew** is a loyal gang, a #Companion and a #Cohort of you. It has **6 HP**, and 2 more at Levels 3, 5, 7, 9 and 10. It never rolls, and it's back at full HP when you *Make Camp*. As a **Maneuver**, give it an order:\n\n- *Get them:* a foe within #Room takes 1 ᴅᴍɢ\n- *Cover me:* it takes the next hit meant for you this round\n- *Do it:* it does something simple, like hold a door or carry someone\n\n**Send them out.** Once per Session, give your Crew a job away from you. Roll *Pull Strings* with your **Key Stat**, as if you talked to whoever they're up against.\n\n**Leverage.** When you have something on a #Nonplayer, like a secret or a debt, add 1 {boost} die to *Pull Strings* with them.\n\nYou run **2 Rackets**, and add 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Racket | What it does |\n| --- | --- |\n| **Protection** | Earn 50 Coin each time you *Enjoy Downtime*. Shopkeepers on your turf warn you of trouble. |\n| **Smuggling** | Once per Session, get any item that can be bought, at its usual price, wherever you are. |\n| **Gambling Den** | Earn 50 Coin each time you *Enjoy Downtime*, and hear 1 rich fool's secret. |\n| **Street Eyes** | Beggars and children watch for you. Once per Session, ask the Oracle where someone was last seen. |\n| **Enforcers** | Your Crew has 2 bruisers. *Get them* deals 2 ᴅᴍɢ. |\n| **Bought Law** | Once per Session, the watch looks the other way. |\n| **Front Business** | An honest shop hides your money. Nobody can prove you did anything, and you always have a reason to be there. |\n| **Fight Club** | Your Crew knows how to brawl. When you attack a foe it's fighting, add 1 {boost} die. |\n| **Loan Office** | Half the town owes you. Once per Session, a #Nonplayer turns out to be in debt to you, and you have Leverage on them. |\n| **Burglars** | Once per Session, your people steal 1 thing you name from someone within a day's ride. The owner will notice. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Boss** | You start with 2 Rackets. |\n| **Captain** | Your Organization is a ship and its hands. Your turf is wherever you're anchored. |\n| **People's Champion** | You run a union, a rebellion or a temple kitchen. Your Rackets never earn Coin, but ordinary people hide you and never give you up. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | The Organization (2 Rackets) |\n| 2 | A Feat |\n| 3 | Make Them an Offer · A stronger Crew and 1 more Racket |\n| 4 | A Feat |\n| 5 | A stronger Crew and 1 more Racket |\n| 6 | A Feat |\n| 7 | A Class Feature · A stronger Crew and 1 more Racket |\n| 8 | A Feat |\n| 9 | A stronger Crew and 1 more Racket |\n| 10 | A stronger Crew and 1 more Racket · King of the City or Family |\n\n### Level 3: Make Them an Offer\n\nOnce per Session, a #Nonplayer you're talking to takes 1 deal you offer, if it's anything short of suicide.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **New Business** | Add 1 more Racket. |\n| **Bigger Crew** | Your Crew has 4 more HP. |\n| **Lieutenant** | Name 1 member of your Crew. They can speak for you, plan and lead when you're away. |\n| **Never My Hands** | Nothing your Crew does can be traced to you unless one of them talks, and they won't. |\n| **Tailored Suit** | When you walk in like you own the place, nobody stops you until you do something wrong. |\n| **Shakedown** | Once per Scene, threaten someone weaker than you. They hand over what they carry, or tell you 1 thing. |\n| **Old Rivals** | In every city, another boss knows you. They won't help for free, but they'll talk. |\n| **Rainy Day** | You have 200 Coin hidden somewhere safe. It fills up again when you *Enjoy Downtime*. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Two Orders** | Once per Scene, give your Crew 2 orders with 1 **Maneuver**. |\n| **Loyal to Death** | The first time each fight your Crew would drop to 0 HP, it has 1 HP instead. |\n| **Everyone Has a Price** | When you study a #Nonplayer, the Oracle tells you what it would cost to buy them. |\n| **Reputation** | The first time each fight a foe hears your name, it marks 1 Escalation. |\n| **Hostile Takeover** | When you break a gang, a guild or a crew, its people work for you. Add 1 more Racket. |\n| **Quiet Word** | Once per Session, have your people talk to someone overnight. Tomorrow, they've changed their mind about 1 thing. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **King of the City** | Name a city. It's yours. Nothing happens there without your say, and once per Session you can close a gate, start a riot or stop one. |\n| **Family** | Once per Session, when you'd *Face Death*, your Crew get you out. You wake up safe with 3 HP. |\n",
+     "versions": [
+      {
+       "name": "Boss",
+       "text": "You start with 2 Rackets."
+      },
+      {
+       "name": "Captain",
+       "text": "Your Organization is a ship and its hands. Your turf is wherever you're anchored."
+      },
+      {
+       "name": "People's Champion",
+       "text": "You run a union, a rebellion or a temple kitchen. Your Rackets never earn Coin, but ordinary people hide you and never give you up."
+      }
+     ]
+    },
+    "saboteur": {
+     "key": "Cunning",
+     "suggested": {
+      "Cunning": 3,
+      "Agility": 2,
+      "Intellect": 2,
+      "Willpower": 2,
+      "Brawn": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Sneaking",
+      "Lockpicking",
+      "Spotting Traps",
+      "Carpentry",
+      "Climbing",
+      "Disguise",
+      "Knife-fighting"
+     ],
+     "levels": [
+      "Wreck It All (2 Sabotages)",
+      "A Feat",
+      "Chain Reaction · 1 more Charge and Sabotage",
+      "A Feat",
+      "1 more Charge and Sabotage",
+      "A Feat",
+      "A Class Feature · 1 more Charge and Sabotage",
+      "A Feat",
+      "1 more Charge and Sabotage",
+      "1 more Charge and Sabotage · The Whole Place Is Rigged or Perfect Crime"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "New Trick",
+       "text": "Learn 1 more Sabotage."
+      },
+      {
+       "name": "Extra Powder",
+       "text": "You carry 2 more Charges."
+      },
+      {
+       "name": "Mind the Blast",
+       "text": "Your Charges never hurt your #Companions."
+      },
+      {
+       "name": "Inside Job",
+       "text": "Once per Session, you already rigged 1 thing here earlier. Say what and when. The Oracle agrees you could have."
+      },
+      {
+       "name": "Look Like You Belong",
+       "text": "With a uniform, a ladder or a bucket, nobody asks why you're there."
+      },
+      {
+       "name": "Loose Screw",
+       "text": "**Maneuver.** Once per Scene, a foe's weapon or armor in #Touch comes apart. It deals 1 less ᴅᴍɢ until the Scene ends."
+      },
+      {
+       "name": "Read the Blueprint",
+       "text": "When you see a building from outside, you know its layout, and where its guards would stand."
+      },
+      {
+       "name": "Second Exit",
+       "text": "When you *Break Away* through a place you've rigged, add 2 {boost} dice."
+      }
+     ],
+     "features": [
+      {
+       "name": "Shaped Charge",
+       "text": "Once per round, your Charge deals all its ᴅᴍɢ to 1 foe and nobody else, and deals +1."
+      },
+      {
+       "name": "Quick Hands",
+       "text": "Set a Charge for free when you *Reposition*, once per round."
+      },
+      {
+       "name": "Domino Effect",
+       "text": "When a Charge drops a foe, get that Charge back."
+      },
+      {
+       "name": "Remote Hand",
+       "text": "Once per Scene, set a Charge up to #Field away with no one seeing how it got there."
+      },
+      {
+       "name": "Everything's a Bomb",
+       "text": "You can make 1 Charge from kitchen supplies, junk or a lamp whenever you *Take a Breather*, on top of the usual."
+      },
+      {
+       "name": "Collapse",
+       "text": "Once per Session, bring down a bridge, a ceiling or a wall you've studied. Everyone under it takes 4 ᴅᴍɢ, or gets out of the way if you warned them."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "The Whole Place Is Rigged",
+       "text": "Once per Session, declare that you rigged this place from top to bottom. Until the Scene ends, set off a Charge each round without spending any."
+      },
+      {
+       "name": "Perfect Crime",
+       "text": "Nothing you rig can ever be traced to you, found or disarmed by anyone but you."
+      }
+     ],
+     "signature": {
+      "name": "Chain Reaction",
+      "level": 3,
+      "text": "Once per Scene, set off every Charge you've placed at once. Each deals +1 ᴅᴍɢ."
+     },
+     "keepStartingMove": true,
+     "page": "*Every wall has a weak point, every plan has a flaw, and every bridge was built to burn.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Saboteurs pick Cunning.\n- **HP:** 8\n- **Suggested Stats:** Cunning 3, Agility 2, Intellect 2, Willpower 2, Brawn 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Sneaking, Lockpicking, Spotting Traps, Carpentry, Climbing, Disguise, Knife-fighting\n- **Suggested Traits:** Cautious, Sly, Reckless, Patient, Cheerful, Suspicious\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Wreck It All\n\nEvery wall has a weak point, and every bridge was built to burn.\n\n**Charges.** You carry **3**, and 1 more at Levels 3, 5, 7, 9 and 10: small bombs, wires, caltrops and tricks. You make them again when you *Make Camp*, and 1 when you *Take a Breather*. As a **Maneuver**, set one within #Touch or throw it within #Room. It goes off when you say, or when something you name happens.\n\nA plain Charge deals **1 ᴅᴍɢ** to everyone within #Touch of it, with no roll. **Sabotages** you know make it do something else.\n\n**Rig it.** With a few minutes alone with a machine, a wagon, a weapon or a building, decide exactly when it will fail. You need no roll unless someone's watching.\n\nYou know **2 Sabotages**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Sabotage | What it does |\n| --- | --- |\n| **Smoke Charge** | The Charge fills #Step with smoke until the round after next ends. You and your #Companions in it are Hidden. |\n| **Breaching Charge** | The Charge blows a hole through any door or wall a person could break with time, loudly or in silence. You choose. |\n| **Fire Charge** | The Charge deals 2 Fire ᴅᴍɢ to everyone within #Touch of it, and leaves them Suffering. |\n| **Tripwire** | The first foe to cross a line you choose falls Prone and takes 1 ᴅᴍɢ. |\n| **Weak Point** | When you study a structure or a machine, you find where 1 hit brings it down. |\n| **Tinkerer's Touch** | With a minute, disable a lock, a trap or a mechanism with no roll. |\n| **Delayed Fuse** | Your Charges can wait as long as you like, even days, and you can set them off from #Horizon. |\n| **Caltrops** | The Charge covers #Step in spikes. Each foe that moves there is **Slowed** until the Scene ends. |\n| **Flash Charge** | Each foe within #Step of the Charge is **Harried** and **Vulnerable** until the round ends. |\n| **Net Charge** | The Charge throws a net. A foe within #Touch of it is **Restrained**. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Bomber** | You start with 2 Sabotages and 3 Charges. |\n| **Ghost** | Your Charges make no sound or light, and setting one never ends Hidden. A plain Charge deals no ᴅᴍɢ, but knocks 1 foe Prone. |\n| **Trapper** | Your Charges are snares and pits. You can't throw them, but a foe that sets one off is **Restrained** too. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Wreck It All (2 Sabotages) |\n| 2 | A Feat |\n| 3 | Chain Reaction · 1 more Charge and Sabotage |\n| 4 | A Feat |\n| 5 | 1 more Charge and Sabotage |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Charge and Sabotage |\n| 8 | A Feat |\n| 9 | 1 more Charge and Sabotage |\n| 10 | 1 more Charge and Sabotage · The Whole Place Is Rigged or Perfect Crime |\n\n### Level 3: Chain Reaction\n\nOnce per Scene, set off every Charge you've placed at once. Each deals +1 ᴅᴍɢ.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **New Trick** | Learn 1 more Sabotage. |\n| **Extra Powder** | You carry 2 more Charges. |\n| **Mind the Blast** | Your Charges never hurt your #Companions. |\n| **Inside Job** | Once per Session, you already rigged 1 thing here earlier. Say what and when. The Oracle agrees you could have. |\n| **Look Like You Belong** | With a uniform, a ladder or a bucket, nobody asks why you're there. |\n| **Loose Screw** | **Maneuver.** Once per Scene, a foe's weapon or armor in #Touch comes apart. It deals 1 less ᴅᴍɢ until the Scene ends. |\n| **Read the Blueprint** | When you see a building from outside, you know its layout, and where its guards would stand. |\n| **Second Exit** | When you *Break Away* through a place you've rigged, add 2 {boost} dice. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Shaped Charge** | Once per round, your Charge deals all its ᴅᴍɢ to 1 foe and nobody else, and deals +1. |\n| **Quick Hands** | Set a Charge for free when you *Reposition*, once per round. |\n| **Domino Effect** | When a Charge drops a foe, get that Charge back. |\n| **Remote Hand** | Once per Scene, set a Charge up to #Field away with no one seeing how it got there. |\n| **Everything's a Bomb** | You can make 1 Charge from kitchen supplies, junk or a lamp whenever you *Take a Breather*, on top of the usual. |\n| **Collapse** | Once per Session, bring down a bridge, a ceiling or a wall you've studied. Everyone under it takes 4 ᴅᴍɢ, or gets out of the way if you warned them. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **The Whole Place Is Rigged** | Once per Session, declare that you rigged this place from top to bottom. Until the Scene ends, set off a Charge each round without spending any. |\n| **Perfect Crime** | Nothing you rig can ever be traced to you, found or disarmed by anyone but you. |\n",
+     "versions": [
+      {
+       "name": "Bomber",
+       "text": "You start with 2 Sabotages and 3 Charges."
+      },
+      {
+       "name": "Ghost",
+       "text": "Your Charges make no sound or light, and setting one never ends Hidden. A plain Charge deals no ᴅᴍɢ, but knocks 1 foe Prone."
+      },
+      {
+       "name": "Trapper",
+       "text": "Your Charges are snares and pits. You can't throw them, but a foe that sets one off is **Restrained** too."
+      }
+     ]
+    },
+    "scientist": {
+     "key": "Intellect",
+     "suggested": {
+      "Intellect": 3,
+      "Agility": 2,
+      "Cunning": 2,
+      "Willpower": 2,
+      "Brawn": 1,
+      "Presence": 1
+     },
+     "training": [
+      "History",
+      "Arcana",
+      "Medicine",
+      "Navigation",
+      "Brewing",
+      "Herbalism",
+      "Local Lore"
+     ],
+     "levels": [
+      "The Scientific Method (2 Fields)",
+      "A Feat",
+      "Eureka! · 1 more Field",
+      "A Feat",
+      "1 more Field",
+      "A Feat",
+      "A Class Feature · 1 more Field",
+      "A Feat",
+      "1 more Field",
+      "1 more Field · Law of Nature or Polymath"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Second Degree",
+       "text": "Study 1 more Field."
+      },
+      {
+       "name": "Field Notes",
+       "text": "What you've proven stays proven until you *Enjoy Downtime*, not until the Session ends."
+      },
+      {
+       "name": "Peer Review",
+       "text": "When a #Companion helps you test a Hypothesis, you each clear 1 Strain if it's right."
+      },
+      {
+       "name": "For Science",
+       "text": "When a Hypothesis of yours is wrong in a way that hurts you, clear 1 Condition."
+      },
+      {
+       "name": "Lab in a Bag",
+       "text": "You carry lenses, vials, scales and tongs. They take no slots, and you always have the right one."
+      },
+      {
+       "name": "Published",
+       "text": "Scholars know your name. Any library or university lets you in, and answers 1 question."
+      },
+      {
+       "name": "Controlled Conditions",
+       "text": "Once per Scene, test something from up to #Field away, so whatever happens doesn't happen to you."
+      },
+      {
+       "name": "Specimen",
+       "text": "When you keep a piece of something you've studied, you can test Hypotheses on it anywhere."
+      }
+     ],
+     "features": [
+      {
+       "name": "Applied Science",
+       "text": "Once per round, hits by you and your #Companions that use something proven about a foe deal +1 ᴅᴍɢ."
+      },
+      {
+       "name": "Working Theory",
+       "text": "Once per Scene, treat a Hypothesis as proven before you test it. If you never test it this Scene, take Ashamed."
+      },
+      {
+       "name": "Double Blind",
+       "text": "When you test a Hypothesis, you can test 2 at once."
+      },
+      {
+       "name": "Second Law",
+       "text": "You know 1 more way anything can go wrong. When a #Companion is about to roll, turn 1 {challenge} die into a {difficulty} die, once per Scene."
+      },
+      {
+       "name": "Correspondence",
+       "text": "Write to a colleague. By tomorrow they tell you 1 thing about any subject, and it's right."
+      },
+      {
+       "name": "Rational Mind",
+       "text": "Once per Scene, when you'd take Afraid or Torn, explain why it isn't so. You don't take it."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Law of Nature",
+       "text": "Once per Session, a proven Hypothesis becomes a law. It can't be broken until the Scene ends, not even by magic."
+      },
+      {
+       "name": "Polymath",
+       "text": "You've studied every Field on the list."
+      }
+     ],
+     "signature": {
+      "name": "Eureka!",
+      "level": 3,
+      "text": "Once per Scene, as you roll, explain the science behind it. Upgrade 2 dice. If it uses something you've proven, also add 1 {boost} die."
+     },
+     "keepStartingMove": true,
+     "page": "*Observe. Hypothesize. Test. Everything in the world has rules, and you're going to find them.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Scientists pick Intellect.\n- **HP:** 8\n- **Suggested Stats:** Intellect 3, Agility 2, Cunning 2, Willpower 2, Brawn 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): History, Arcana, Medicine, Navigation, Brewing, Herbalism, Local Lore\n- **Suggested Traits:** Curious, Patient, Blunt, Cautious, Ambitious, Honest\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: The Scientific Method\n\nEverything in the world has rules, and you're going to find them.\n\n**Form a Hypothesis.** When you meet something you don't understand, say what you think is true about it and write it down: *It hunts by sound. This door opens for blood.* You can hold **2**, and 1 more at Levels 5 and 9.\n\n**Test it.** Do something that would prove it, on its own or as part of another Move. The Oracle tells you honestly if you're right.\n\n- *Right:* it's **proven**. Until the Session ends, you and your #Companions add 1 {boost} die to the first roll each Scene that uses it\n- *Wrong:* cross it out. The Oracle tells you 1 true thing about it instead\n\nYou've studied **2 Fields**, and study 1 more at Levels 3, 5, 7, 9 and 10. What each has proven is always true for you.\n\n| Field | What it does |\n| --- | --- |\n| **Chemistry** | When you *Take a Breather*, make 1 thing from common supplies: acid, smoke, glue or a small bomb (2 ᴅᴍɢ, #Room). You can carry 2. |\n| **Biology** | **Maneuver.** Study a creature. The Oracle tells you its HP, its armor and 1 thing it's weak to. Once per creature. |\n| **Physics** | You know how things will fall, break or fly. Add 1 {boost} die to *Face the Odds* against traps, falls and collapses. |\n| **Astronomy** | You always know where you are and what time it is, and can predict omens, eclipses and tides. |\n| **Pharmacology** | Roll your Key Stat for *Tend Wounds*. On a Success they regain 1 more HP. |\n| **Arcane Theory** | When you study a spell or a magic item, you know what it does and how to break it. |\n| **Engineering** | When you *Craft & Repair*, the Oracle sets 1 fewer requirement (at least 1). |\n| **Psychology** | When you watch someone for a minute, ask the Oracle 1: what are they hiding, or what would upset them most? |\n| **Archaeology** | When you study a ruin or a relic, you learn who made it, why, and 1 danger it still holds. |\n| **Meteorology** | You know the weather for the next 3 days. Add 1 {boost} die to *Undertake a Perilous Journey*. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Researcher** | You start with 2 Fields and can hold 2 Hypotheses. |\n| **Mad Scientist** | When you test a Hypothesis in a reckless way, a right answer adds 2 {boost} dice, not 1. A wrong one costs you 1 HP. |\n| **Detective** | Your Hypotheses are about people and crimes. When one is right, the guilty person makes a mistake, and the Oracle says what. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | The Scientific Method (2 Fields) |\n| 2 | A Feat |\n| 3 | Eureka! · 1 more Field |\n| 4 | A Feat |\n| 5 | 1 more Field |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Field |\n| 8 | A Feat |\n| 9 | 1 more Field |\n| 10 | 1 more Field · Law of Nature or Polymath |\n\n### Level 3: Eureka!\n\nOnce per Scene, as you roll, explain the science behind it. Upgrade 2 dice. If it uses something you've proven, also add 1 {boost} die.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Second Degree** | Study 1 more Field. |\n| **Field Notes** | What you've proven stays proven until you *Enjoy Downtime*, not until the Session ends. |\n| **Peer Review** | When a #Companion helps you test a Hypothesis, you each clear 1 Strain if it's right. |\n| **For Science** | When a Hypothesis of yours is wrong in a way that hurts you, clear 1 Condition. |\n| **Lab in a Bag** | You carry lenses, vials, scales and tongs. They take no slots, and you always have the right one. |\n| **Published** | Scholars know your name. Any library or university lets you in, and answers 1 question. |\n| **Controlled Conditions** | Once per Scene, test something from up to #Field away, so whatever happens doesn't happen to you. |\n| **Specimen** | When you keep a piece of something you've studied, you can test Hypotheses on it anywhere. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Applied Science** | Once per round, hits by you and your #Companions that use something proven about a foe deal +1 ᴅᴍɢ. |\n| **Working Theory** | Once per Scene, treat a Hypothesis as proven before you test it. If you never test it this Scene, take Ashamed. |\n| **Double Blind** | When you test a Hypothesis, you can test 2 at once. |\n| **Second Law** | You know 1 more way anything can go wrong. When a #Companion is about to roll, turn 1 {challenge} die into a {difficulty} die, once per Scene. |\n| **Correspondence** | Write to a colleague. By tomorrow they tell you 1 thing about any subject, and it's right. |\n| **Rational Mind** | Once per Scene, when you'd take Afraid or Torn, explain why it isn't so. You don't take it. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Law of Nature** | Once per Session, a proven Hypothesis becomes a law. It can't be broken until the Scene ends, not even by magic. |\n| **Polymath** | You've studied every Field on the list. |\n",
+     "versions": [
+      {
+       "name": "Researcher",
+       "text": "You start with 2 Fields and can hold 2 Hypotheses."
+      },
+      {
+       "name": "Mad Scientist",
+       "text": "When you test a Hypothesis in a reckless way, a right answer adds 2 {boost} dice, not 1. A wrong one costs you 1 HP."
+      },
+      {
+       "name": "Detective",
+       "text": "Your Hypotheses are about people and crimes. When one is right, the guilty person makes a mistake, and the Oracle says what."
+      }
+     ]
+    },
+    "showman": {
+     "key": "Presence",
+     "suggested": {
+      "Presence": 3,
+      "Agility": 2,
+      "Cunning": 2,
+      "Willpower": 2,
+      "Brawn": 1,
+      "Intellect": 1
+     },
+     "training": [
+      "Performing",
+      "Persuasion",
+      "Acrobatics",
+      "Lying",
+      "Gambling",
+      "Knife-fighting",
+      "Disguise"
+     ],
+     "levels": [
+      "Hype (2 Acts)",
+      "A Feat",
+      "For the Crowd · 1 more Act",
+      "A Feat",
+      "1 more Act",
+      "A Feat",
+      "A Class Feature · 1 more Act",
+      "A Feat",
+      "1 more Act",
+      "1 more Act · Greatest Show on Earth or Star Maker"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "New Material",
+       "text": "Learn 1 more Act."
+      },
+      {
+       "name": "Bigger Stage",
+       "text": "You can hold 2 more Hype."
+      },
+      {
+       "name": "Prop Master",
+       "text": "You always have a hoop, a cane, 3 balls and some smoke powder. Your cane deals 1 ᴅᴍɢ and rolls your Key Stat."
+      },
+      {
+       "name": "Autograph",
+       "text": "Someone in every town has seen your show. They get you in, or get you out."
+      },
+      {
+       "name": "Work the Room",
+       "text": "Before a talk or a deal, spend 1 Hype to learn who in the room matters most."
+      },
+      {
+       "name": "Pass the Hat",
+       "text": "When you perform in a town, earn 25 Coin and hear what people are talking about."
+      },
+      {
+       "name": "The Show Must Go On",
+       "text": "When you take a Wound, gain 1 Hype."
+      },
+      {
+       "name": "Sleight of Hand",
+       "text": "While you talk, you can take, hide or swap something small, and nobody sees it."
+      }
+     ],
+     "features": [
+      {
+       "name": "Warm-Up Act",
+       "text": "Each #Companion you Hype up clears 1 Strain too, once per Scene each."
+      },
+      {
+       "name": "Double Act",
+       "text": "Once per Scene, Hype 2 #Companions for 1 Hype when they work together."
+      },
+      {
+       "name": "Boo Them",
+       "text": "When a foe fails to stop you or misses, the crowd laughs. It marks 1 Escalation, once per round."
+      },
+      {
+       "name": "Save It for the Finale",
+       "text": "You keep up to 2 Hype when you *Make Camp*."
+      },
+      {
+       "name": "Center Stage",
+       "text": "When you're the only one engaged with a foe, spending Hype on your own attack upgrades 1 die instead."
+      },
+      {
+       "name": "They Love Me",
+       "text": "Crowds take your side. Nobody can arrest, attack or throw you out in front of one."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Greatest Show on Earth",
+       "text": "Once per Session, until the Scene ends, Hype costs you nothing."
+      },
+      {
+       "name": "Star Maker",
+       "text": "When you Hype up a #Companion, upgrade 1 of their dice too."
+      }
+     ],
+     "signature": {
+      "name": "For the Crowd",
+      "level": 3,
+      "text": "Once per Scene, fill all your Hype."
+     },
+     "keepStartingMove": true,
+     "page": "*Life is a stage and every fight is a show. You hype your friends up until they believe they can't lose.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Showmans pick Presence.\n- **HP:** 8\n- **Suggested Stats:** Presence 3, Agility 2, Cunning 2, Willpower 2, Brawn 1, Intellect 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Performing, Persuasion, Acrobatics, Lying, Gambling, Knife-fighting, Disguise\n- **Suggested Traits:** Bold, Charming, Cheerful, Proud, Ambitious, Reckless\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Hype\n\nLife is a stage, and every fight is a show. You have **Hype**, up to **3** (4 from Level 5, 5 from Level 9). Gain 1:\n\n- When each Scene with an audience starts. Your #Companions and your foes count\n- When you or a #Companion you can see rolls a Triumph\n- When you wow a crowd, or someone cheers for you. Once per Scene\n\n**Hype someone up.** Spend 1 Hype when you or a #Companion who can hear you is about to roll. Say what you shout, and add 1 {boost} die. You can spend 1 on each roll.\n\nYou lose your Hype when you *Make Camp*. The show starts over.\n\nYou know **2 Acts**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Act | What it does |\n| --- | --- |\n| **Showstopper** | When a roll you Hyped shows a Triumph, gain 2 Hype for it, not 1. |\n| **Crowd Pleaser** | When a #Companion drops a foe with style, gain 1 Hype. Once per round. |\n| **Heckle** | **Maneuver.** Spend 1 Hype. A foe that can hear you is **Harried** and marks 1 Escalation. |\n| **Spotlight** | **Maneuver.** Spend 1 Hype. All eyes are on you until the round ends: each #Companion adds 1 {boost} die to *Sneak Past* and to attacks from behind. |\n| **Big Finish** | When you or a #Companion hits, spend any amount of Hype to deal +1 ᴅᴍɢ for each (3 at most). |\n| **Stage Presence** | You start each fight with 1 more Hype. |\n| **Pyrotechnics** | **Maneuver.** Spend 1 Hype. A flash and a bang: each foe within #Step marks 1 Escalation or is Suffering (burning) until the round ends. You choose. |\n| **Catchphrase** | Write one. The first time you use it each Scene, a #Companion who hears it clears 1 Strain. |\n| **Quick Change** | In a moment behind a curtain, a cart or a crowd, look like someone else. It holds until someone talks to you for long. |\n| **Encore** | Spend 2 Hype when a #Companion fails a roll. Ignore any Threat on it, and their next roll this Scene adds 1 {boost} die. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Ringmaster** | You start with 2 Acts. |\n| **Daredevil** | You only Hype yourself, and spend up to 2 on a roll. When you survive something you shouldn't have, gain 1 Hype. |\n| **Rival Act** | Name a foe your rival when a fight starts. When you upset, trick or hit it, gain 1 Hype, once per round. You gain none from cheers. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Hype (2 Acts) |\n| 2 | A Feat |\n| 3 | For the Crowd · 1 more Act |\n| 4 | A Feat |\n| 5 | 1 more Act |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Act |\n| 8 | A Feat |\n| 9 | 1 more Act |\n| 10 | 1 more Act · Greatest Show on Earth or Star Maker |\n\n### Level 3: For the Crowd\n\nOnce per Scene, fill all your Hype.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **New Material** | Learn 1 more Act. |\n| **Bigger Stage** | You can hold 2 more Hype. |\n| **Prop Master** | You always have a hoop, a cane, 3 balls and some smoke powder. Your cane deals 1 ᴅᴍɢ and rolls your Key Stat. |\n| **Autograph** | Someone in every town has seen your show. They get you in, or get you out. |\n| **Work the Room** | Before a talk or a deal, spend 1 Hype to learn who in the room matters most. |\n| **Pass the Hat** | When you perform in a town, earn 25 Coin and hear what people are talking about. |\n| **The Show Must Go On** | When you take a Wound, gain 1 Hype. |\n| **Sleight of Hand** | While you talk, you can take, hide or swap something small, and nobody sees it. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Warm-Up Act** | Each #Companion you Hype up clears 1 Strain too, once per Scene each. |\n| **Double Act** | Once per Scene, Hype 2 #Companions for 1 Hype when they work together. |\n| **Boo Them** | When a foe fails to stop you or misses, the crowd laughs. It marks 1 Escalation, once per round. |\n| **Save It for the Finale** | You keep up to 2 Hype when you *Make Camp*. |\n| **Center Stage** | When you're the only one engaged with a foe, spending Hype on your own attack upgrades 1 die instead. |\n| **They Love Me** | Crowds take your side. Nobody can arrest, attack or throw you out in front of one. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Greatest Show on Earth** | Once per Session, until the Scene ends, Hype costs you nothing. |\n| **Star Maker** | When you Hype up a #Companion, upgrade 1 of their dice too. |\n",
+     "versions": [
+      {
+       "name": "Ringmaster",
+       "text": "You start with 2 Acts."
+      },
+      {
+       "name": "Daredevil",
+       "text": "You only Hype yourself, and spend up to 2 on a roll. When you survive something you shouldn't have, gain 1 Hype."
+      },
+      {
+       "name": "Rival Act",
+       "text": "Name a foe your rival when a fight starts. When you upset, trick or hit it, gain 1 Hype, once per round. You gain none from cheers."
+      }
+     ]
+    },
+    "tamer": {
+     "key": "Willpower",
+     "suggested": {
+      "Willpower": 3,
+      "Brawn": 2,
+      "Agility": 2,
+      "Presence": 2,
+      "Intellect": 1,
+      "Cunning": 1
+     },
+     "training": [
+      "Animal Handling",
+      "Tracking",
+      "Foraging",
+      "Hunting",
+      "Riding",
+      "Medicine",
+      "Climbing"
+     ],
+     "levels": [
+      "Beast Bond (2 Beast Traits)",
+      "A Feat",
+      "Wild Call · 1 more Beast Trait",
+      "A Feat",
+      "1 more Beast Trait",
+      "A Feat",
+      "A Class Feature · 1 more Beast Trait",
+      "A Feat",
+      "1 more Beast Trait",
+      "1 more Beast Trait · Legend of the Wild or Two Hearts"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Old Dog, New Tricks",
+       "text": "Your Beast gains 1 more Trait."
+      },
+      {
+       "name": "Tough Hide",
+       "text": "Your Beast has 4 more HP."
+      },
+      {
+       "name": "Lick Your Wounds",
+       "text": "When you *Take a Breather*, you or your Beast regains 2 HP."
+      },
+      {
+       "name": "Speak Beast",
+       "text": "You and animals understand each other. Most are simple, and some are very rude."
+      },
+      {
+       "name": "One More Friend",
+       "text": "You can have 3 tamed beasts besides your Beast."
+      },
+      {
+       "name": "Shared Senses",
+       "text": "**Maneuver.** See and hear through your Beast until the round ends, at any distance."
+      },
+      {
+       "name": "Down, Boy",
+       "text": "**Maneuver.** Once per Scene, calm or scare off any beast that isn't under a spell."
+      },
+      {
+       "name": "Hand-Raised",
+       "text": "With an egg or a cub, you can raise a second Beast. Swap which one is with you when you *Make Camp*."
+      }
+     ],
+     "features": [
+      {
+       "name": "Protective",
+       "text": "**Reaction.** Once per Scene, when you're hit, your Beast takes the hit instead."
+      },
+      {
+       "name": "Go for the Throat",
+       "text": "Once per Scene, upgrade 2 dice when your Beast attacks."
+      },
+      {
+       "name": "Sic 'Em",
+       "text": "Once per round, when you hit a foe, your Beast bites it too for 1 ᴅᴍɢ."
+      },
+      {
+       "name": "Unbreakable Bond",
+       "text": "Your Beast can't be charmed, scared or turned against you, and you always know where it is."
+      },
+      {
+       "name": "Monster Tamer",
+       "text": "You can Tame things that aren't quite beasts: an owlbear, a drake, something with too many eyes."
+      },
+      {
+       "name": "Hold Them There",
+       "text": "When your Beast hits, spend 2 Advantage to Pin the foe under it."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Legend of the Wild",
+       "text": "Your Beast becomes a great beast of legend. It has 6 more HP and its bite deals 1 more ᴅᴍɢ."
+      },
+      {
+       "name": "Two Hearts",
+       "text": "Once per Session, when you or your Beast would drop to 0 HP, the other one's HP pays for it."
+      }
+     ],
+     "signature": {
+      "name": "Wild Call",
+      "level": 3,
+      "text": "Once per Session, call every wild beast within #Horizon. Until the Scene ends they're on your side: once per round, they deal 2 ᴅᴍɢ to a foe or stop 1 warned attack."
+     },
+     "keepStartingMove": true,
+     "page": "*Where others see a monster, you see a friend who hasn't met you yet.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Tamers pick Willpower.\n- **HP:** 8\n- **Suggested Stats:** Willpower 3, Brawn 2, Agility 2, Presence 2, Intellect 1, Cunning 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Animal Handling, Tracking, Foraging, Hunting, Riding, Medicine, Climbing\n- **Suggested Traits:** Gentle, Patient, Loyal, Brave, Cheerful, Stubborn\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Beast Bond\n\nYou have a **Beast**: a #Companion and #Beast. Name it and say what it is. It has **8 HP**, and 2 more at Levels 3, 5, 7, 9 and 10. It never rolls, foes can warn attacks on it, and it's back at full HP when you *Make Camp*. At 0 HP it's out until then.\n\n**Command.** As a **Maneuver**, tell your Beast to do 1 thing it can do, with no roll: fetch, guard, carry, scare someone off, move up to #Field.\n\n**Attack together.** When you tell it to attack, use your **Action** and roll *Trade Blows* with your **Key Stat**. Its bite deals **2 ᴅᴍɢ**. If it's next to a foe you attack yourself, add 1 {boost} die.\n\n**Tame.** When you spend time with a wild beast and give it what it needs, roll *Pull Strings* with your **Key Stat**. On a Success it follows you until you part ways. You can have 1 besides your Beast. It helps, but doesn't fight.\n\nYour Beast has **2 Traits**, and gains 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Beast Trait | What it does |\n| --- | --- |\n| **Pack** | Your Beast is many. It can be in 2 places within #Room at once, and a foe engaged with it can't leave without being bitten for 1 ᴅᴍɢ. |\n| **Ferocious** | Your Beast's bite deals 3 ᴅᴍɢ. |\n| **Venom-Bred** | When your Beast hits, spend 1 Advantage to leave the foe Suffering (poisoned). |\n| **Huge** | Your Beast can carry you and a #Companion, and shove, lift or break things no person could. |\n| **Cunning** | Your Beast understands plans. It opens doors, spots traps and does up to 3 steps you've told it. |\n| **Hide Like Stone** | The first hit on your Beast each fight deals it no ᴅᴍɢ. |\n| **Flying or Swimming** | Your Beast can fly, or swim like a fish. Choose 1. |\n| **Tracker's Nose** | Your Beast can follow any scent it has smelled once, even days old. |\n| **Silent Paws** | Your Beast is Hidden whenever it stays still, and its first bite from hiding deals +1 ᴅᴍɢ. |\n| **Good Boy** | When your Beast is petted during *Take a Breather*, whoever does it clears 1 Condition. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Beastmaster** | Your Beast starts with 2 Traits. |\n| **Swarm Keeper** | Your Beast is a swarm: rats, bees or crows. It can go through any crack and can't be grabbed or Pinned, and its bite deals 1 ᴅᴍɢ to each of 2 foes within #Touch of each other. |\n| **Shepherd** | Your Beast doesn't attack. *Command* it to guard a #Companion: once per round, it takes a hit for them. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Beast Bond (2 Beast Traits) |\n| 2 | A Feat |\n| 3 | Wild Call · 1 more Beast Trait |\n| 4 | A Feat |\n| 5 | 1 more Beast Trait |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Beast Trait |\n| 8 | A Feat |\n| 9 | 1 more Beast Trait |\n| 10 | 1 more Beast Trait · Legend of the Wild or Two Hearts |\n\n### Level 3: Wild Call\n\nOnce per Session, call every wild beast within #Horizon. Until the Scene ends they're on your side: once per round, they deal 2 ᴅᴍɢ to a foe or stop 1 warned attack.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Old Dog, New Tricks** | Your Beast gains 1 more Trait. |\n| **Tough Hide** | Your Beast has 4 more HP. |\n| **Lick Your Wounds** | When you *Take a Breather*, you or your Beast regains 2 HP. |\n| **Speak Beast** | You and animals understand each other. Most are simple, and some are very rude. |\n| **One More Friend** | You can have 3 tamed beasts besides your Beast. |\n| **Shared Senses** | **Maneuver.** See and hear through your Beast until the round ends, at any distance. |\n| **Down, Boy** | **Maneuver.** Once per Scene, calm or scare off any beast that isn't under a spell. |\n| **Hand-Raised** | With an egg or a cub, you can raise a second Beast. Swap which one is with you when you *Make Camp*. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Protective** | **Reaction.** Once per Scene, when you're hit, your Beast takes the hit instead. |\n| **Go for the Throat** | Once per Scene, upgrade 2 dice when your Beast attacks. |\n| **Sic 'Em** | Once per round, when you hit a foe, your Beast bites it too for 1 ᴅᴍɢ. |\n| **Unbreakable Bond** | Your Beast can't be charmed, scared or turned against you, and you always know where it is. |\n| **Monster Tamer** | You can Tame things that aren't quite beasts: an owlbear, a drake, something with too many eyes. |\n| **Hold Them There** | When your Beast hits, spend 2 Advantage to Pin the foe under it. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Legend of the Wild** | Your Beast becomes a great beast of legend. It has 6 more HP and its bite deals 1 more ᴅᴍɢ. |\n| **Two Hearts** | Once per Session, when you or your Beast would drop to 0 HP, the other one's HP pays for it. |\n",
+     "versions": [
+      {
+       "name": "Beastmaster",
+       "text": "Your Beast starts with 2 Traits."
+      },
+      {
+       "name": "Swarm Keeper",
+       "text": "Your Beast is a swarm: rats, bees or crows. It can go through any crack and can't be grabbed or Pinned, and its bite deals 1 ᴅᴍɢ to each of 2 foes within #Touch of each other."
+      },
+      {
+       "name": "Shepherd",
+       "text": "Your Beast doesn't attack. *Command* it to guard a #Companion: once per round, it takes a hit for them."
       }
      ]
     }
