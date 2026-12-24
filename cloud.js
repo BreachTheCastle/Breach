@@ -37,15 +37,17 @@ st.textContent = `
 .cl-msg{border-left:4px solid #999;padding:4px 9px;background:rgba(0,0,0,.04);border-radius:0 8px 8px 0;word-break:break-word}
 .cl-msg.mine{background:rgba(120,60,0,.09)}.cl-msg small{opacity:.7}.cl-msg img{max-width:min(320px,100%);border-radius:8px;display:block;margin-top:4px}
 .cl-name{font-weight:800}.cl-name.dk{background:#333;border-radius:4px;padding:0 4px}
-.cl-oscreen .cl-tbl{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.cl-tbl th,.cl-tbl td{border:1px solid rgba(0,0,0,.15);padding:4px 6px;text-align:left;vertical-align:top}.cl-tbl th{background:rgba(0,0,0,.06)}.cl-oscreen .cl-bar{display:block;margin-top:3px}
-.cl-chk{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:#2a1d1a}
-.cl-chk.vis{color:#fff}
+.cl-party{container-type:inline-size}.cl-tbl{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.cl-tbl th,.cl-tbl td{border:1px solid rgba(128,128,128,.35);padding:4px 6px;text-align:left;vertical-align:top}.cl-tbl th{background:rgba(128,128,128,.14)}.cl-tbl small{font-size:12px}.cl-tbl .cl-bar{display:block;margin-top:3px}
+@container (max-width:520px){.cl-tbl thead{display:none}.cl-tbl,.cl-tbl tbody,.cl-tbl tr,.cl-tbl td{display:block}.cl-tbl tr{border:1px solid rgba(128,128,128,.35);border-radius:8px;margin-bottom:8px;padding:4px 8px}.cl-tbl td{border:0;padding:2px 0}.cl-tbl td[data-h]::before{content:attr(data-h) ": ";font-weight:700;font-size:12px}}
+.cl-vital+.cl-vital{border-top:1px solid rgba(128,128,128,.3);padding-top:6px;margin-top:6px}@media(max-width:520px){.cl-vital>.grow{flex-basis:100%}}
+.cl-chk{display:inline-flex;gap:4px;align-items:center;font-size:12px;color:inherit}
 .cl-chip{font:inherit;cursor:pointer;border:1px solid #7a1f1a;border-radius:99px;padding:2px 9px;background:transparent;color:inherit}.cl-chip.on{background:#7a1f1a;color:#fff}
 .cl-wp{font:inherit;cursor:pointer;border:1px dashed #1a5fa0;color:#1a5fa0;background:#e8f1fb;border-radius:6px;padding:1px 7px}
 .cl-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#aaa;margin-right:5px}.cl-dot.on{background:#2eb04a}
 .cl-banner{background:#fff1b8;border:2px solid #c99700;border-radius:9px;padding:7px 11px;margin-bottom:8px;display:block}
 body.ro #main input,body.ro #main textarea,body.ro #main select{opacity:.85}
-.cl-acct{font-size:13px;opacity:.95;align-self:center;white-space:nowrap}
+.cl-acct{font-size:13px;color:var(--ink,#222);font-weight:700;padding:0 6px;overflow-wrap:anywhere;max-width:220px}
+.cl-pill{position:fixed;left:12px;bottom:78px;z-index:900;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 `;
 document.head.appendChild(st);
 
@@ -78,7 +80,7 @@ function overlay(html) {
   const o = document.createElement("div"); o.className = "cl-ov"; o.innerHTML = `<div class="cl-box">${html}</div>`;
   document.body.appendChild(o); return o;
 }
-const PASS_WARN = `<div class="cl-warn"><b>⚠ Do NOT use a real password.</b> Make one up that you use nowhere else (not your email, school, bank or game accounts).
+const PASS_WARN = `<div class="cl-warn"><b>Do NOT use a real password.</b> Make one up that you use nowhere else (not your email, school, bank or game accounts).
  Your password is scrambled by the login service, so the Oracle cannot read it. But the Oracle <i>can</i> reset it, and the person running the site has deeper access than that, so don't take chances.
  <b>The Oracle can also read your characters.</b></div>`;
 const WRITE_TIP = `<div class="cl-tip"><b>Write it down!</b> Put your email and your made-up password on paper or in a notes app. If you forget it, press <b>Forgot password</b> and a reset link is emailed to you (check spam). Use a different, throwaway password per site.</div>`;
@@ -280,7 +282,7 @@ function subscribe() {
   });
   on("announcements", p => {
     const a = p.new; if (Date.now() - Date.parse(a.created_at) > 120000) return;
-    if (a.kind === "save-now") { api.flush().catch(() => {}); popup("⚠ Save now", `<p>${esc(nameOf(oracleIds()[0]) || "The Oracle")} is about to go offline. Your sheet is being saved right now. Wait for the status to say <b>Saved</b>, then you can close the page.</p>${a.body ? `<p>${esc(a.body)}</p>` : ""}`); }
+    if (a.kind === "save-now") { api.flush().catch(() => {}); popup("Save now", `<p>${esc(nameOf(oracleIds()[0]) || "The Oracle")} is about to go offline. Your sheet is being saved right now. Wait for the status to say <b>Saved</b>, then you can close the page.</p>${a.body ? `<p>${esc(a.body)}</p>` : ""}`); }
     else popup("Message from the Oracle", `<p>${esc(a.body)}</p>`);
   }, "INSERT");
   on("oracle_notes", async () => { const { data } = await sb.from("oracle_notes").select("*").order("created_at", { ascending: false }).limit(100); if (data) { notes = data; if (api.tab === "table") redraw(); badge(); } });
@@ -299,11 +301,21 @@ function popup(title, html) {
 
 /* ---------- top bar ---------- */
 function mountTop() {
-  const bar = $(".top-controls"); if (!bar) return;
-  const d = document.createElement("span");
-  d.innerHTML = `<span class="cl-acct" id="clAcct"></span> ${me.role === "oracle" ? `<button class="top-btn" data-cl="viewas" id="clViewAs" title="See the sheet exactly as a player sees it. Press again to come back.">👁 View as player</button> ` : ""}<button class="top-btn" data-cl="help">❓ Help</button> <button class="top-btn" data-cl="out" style="background:#fff;color:#7a1f1a;font-weight:800">⎋ Sign out</button>`;
-  bar.prepend(d);
+  const menu = $(".top-menu"); if (!menu) return;
+  const d = document.createElement("div");
+  d.style.display = "contents";
+  d.innerHTML = `<div class="top-menu-h">Signed in</div><span class="cl-acct" id="clAcct"></span>${me.role === "oracle" ? `<button class="top-btn" data-cl="viewas" id="clViewAs" title="See the sheet exactly as a player sees it. Press again to come back.">View as player</button>` : ""}<button class="top-btn" data-cl="help">Help &amp; tips</button><button class="top-btn" data-cl="out">Sign out</button>`;
+  menu.prepend(d);
   $("#clAcct").textContent = me.name + (isOracle() ? " (Oracle)" : "");
+}
+/** While the Oracle looks through a player's eyes, a button that stays on screen brings them back. */
+function backPill() {
+  let pill = $("#clBackPill");
+  if (!viewPlayer) { if (pill) pill.remove(); return; }
+  if (pill) return;
+  pill = document.createElement("button");
+  pill.id = "clBackPill"; pill.className = "cl-btn cl-pill"; pill.dataset.cl = "viewas"; pill.textContent = "Back to Oracle";
+  document.body.appendChild(pill);
 }
 /* ---------- shared Group sheets (one per Table group, any linked character reads and writes it) ---------- */
 MOD.groupList = () => myGroups().map(g => ({ id: g.id, name: g.name }));
@@ -316,49 +328,53 @@ MOD.saveGroupSheet = async (id, sheet) => {
   if (error) throw error;
   const g = groups.find(x => x.id === id); if (g) { g.sheet = sheet; g.sheet_version = data; }
 };
+MOD.isMine = ch => !!me && ch?.owner === me.id;
+MOD.hiddenNow = ch => !!(viewPlayer && me && !(ch.owner === me.id || (ch.vis === "readable" && !ch.disabled)));
 MOD.playerName = () => me && me.name;
 MOD.tableGroup = () => { const g = myGroups().find(x => members.some(m => m.group_id === x.id && m.user_id === me.id)) || myGroups()[0]; if (!g) return null; const ids = members.filter(m => m.group_id === g.id).map(m => m.user_id); return { name: g.name, members: ids.map(nameOf) }; };
-MOD.tabLabel = () => "💬 Table" + (unreadNotes() ? ` (${unreadNotes()})` : "");
+MOD.tabLabel = () => "Table" + (unreadNotes() ? ` (${unreadNotes()})` : "");
 const unreadNotes = () => notes.filter(n => n.to_user === (me && me.id) && !n.read_at).length;
 function badge() { const b = $('#tabs [data-tab="table"]'); if (b) b.textContent = MOD.tabLabel(); }
 MOD.banner = () => {
-  const w = api.chars[api.cur]; if (!w) return "";
-  if (w.disabled && !isOracle()) return `<div class="cl-banner">⏸ The Oracle paused this sheet, so it can't be changed right now.</div>`;
-  if (w.ro) return `<div class="cl-banner">👁 Viewing <b>${esc(w.ownerName)}</b>'s sheet. It's read-only. <button class="cl-btn sm o" data-cl="back">Back to my sheet</button></div>`;
-  if (isOracle() && w.owner !== me.id) return `<div class="cl-banner">🔮 You're editing <b>${esc(w.ownerName)}</b>'s sheet as Oracle.</div>`;
+  const w = api.chars[api.cur]; if (!w || ["table", "oracle", "rules", "moves", "library", "editor"].includes(api.tab)) return "";
+  if (w.disabled && !isOracle()) return `<div class="cl-banner">The Oracle paused this sheet, so it can't be changed right now.</div>`;
+  if (w.ro) return `<div class="cl-banner">Viewing <b>${esc(w.ownerName)}</b>'s sheet. It's read-only. <button class="cl-btn sm o" data-cl="back">Back to my sheet</button></div>`;
+  if (isOracle() && w.owner !== me.id) return `<div class="cl-banner">You're editing <b>${esc(w.ownerName)}</b>'s sheet as Oracle.</div>`;
   return "";
 };
 
 /* ---------- Table tab ---------- */
 const readable = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c || ""); if (!m) return { c: "#333", dk: false }; const n = parseInt(m[1], 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; return { c: "#" + m[1], dk: l > 0.6 }; };
-const wpBtn = w => (w && TABS_OK.includes(w.tab) && /^[\w:.-]{0,80}$/.test(w.id || "")) ? `<button class="cl-wp" data-cl="jump" data-w="${esc(JSON.stringify({ tab: w.tab, id: w.id || "", y: +w.y || 0, char: /^[\w-]{0,40}$/.test(w.char || "") ? w.char : "" }))}">📍 ${esc(String(w.label || "Waypoint").slice(0, 60))}</button>` : "";
+const wpBtn = w => (w && TABS_OK.includes(w.tab) && /^[\w:.-]{0,80}$/.test(w.id || "")) ? `<button class="cl-wp" data-cl="jump" data-w="${esc(JSON.stringify({ tab: w.tab, id: w.id || "", y: +w.y || 0, char: /^[\w-]{0,40}$/.test(w.char || "") ? w.char : "" }))}">Waypoint: ${esc(String(w.label || "Waypoint").slice(0, 60))}</button>` : "";
 const myGroups = () => groups.filter(g => isOracle() || members.some(m => m.group_id === g.id && m.user_id === me.id));
 const mineChars = () => Object.values(api.chars).filter(c => c.owner === me.id);
+/** Sheets this view may list. "View as player" hides what a player couldn't open, though the Oracle has them all loaded. */
+const seenChars = () => Object.values(api.chars).filter(c => !viewPlayer || c.owner === me.id || (c.vis === "readable" && !c.disabled));
 
 /** A sheet's marked Conditions and Debilities, as words. */
 const condList = s => Object.entries(s.e2?.conds || {}).filter(([, v]) => +v > 0).map(([k]) => k).join(", ");
 const debList = s => Object.entries(s.e2?.deb || {}).filter(([, v]) => v?.on).map(([k]) => k).join(", ");
 const vitalsTable = chars => { const row = c => { const s = c.sheet, hp = s.hp || {}, mx = Math.max(1, +hp.max || 0), cur = +hp.cur || 0;
     return `<tr><td><b>${esc(s.name || "Unnamed")}</b><br><small>${esc(api.className(s))} · ${esc(c.ownerName || "")}</small></td>
-      <td>❤ ${cur}/${+hp.max || 0}<span class="cl-bar"><i style="width:${Math.max(0, Math.min(100, cur / mx * 100))}%;background:${cur <= mx / 2 ? "#b3261e" : "#1d6f42"}"></i></span></td>
-      <td>${+s.e2?.strain || 0}</td><td><small>${esc(condList(s)) || "—"}</small></td><td><small>${esc(debList(s)) || "—"}</small></td></tr>`; };
-  return `<table class="cl-tbl"><thead><tr><th>#Player</th><th>HP</th><th>Strain</th><th>Conditions</th><th>Debilities</th></tr></thead><tbody>${chars.map(row).join("") || '<tr><td colspan="5"><i>No sheets yet.</i></td></tr>'}</tbody></table>`; };
+      <td data-h="HP">${cur}/${+hp.max || 0}<span class="cl-bar"><i style="width:${Math.max(0, Math.min(100, cur / mx * 100))}%;background:${cur <= mx / 2 ? "#b3261e" : "#1d6f42"}"></i></span></td>
+      <td data-h="Strain">${+s.e2?.strain || 0}</td><td data-h="Conditions"><small>${esc(condList(s)) || "—"}</small></td><td data-h="Debilities"><small>${esc(debList(s)) || "—"}</small></td></tr>`; };
+  return `<div class="cl-party"><table class="cl-tbl"><thead><tr><th>Player</th><th>HP</th><th>Strain</th><th>Conditions</th><th>Debilities</th></tr></thead><tbody>${chars.map(row).join("") || '<tr><td colspan="5"><i>No sheets yet.</i></td></tr>'}</tbody></table></div>`; };
 function partyPane() {
   const meta = (api.getRules() || {}).meta || {};
   const shown = meta.partyVitals !== false;
   if (!shown && !isOracle()) return "";
-  const chars = Object.values(api.chars).filter(c => !c.disabled);
+  const chars = seenChars().filter(c => !c.disabled);
   const row = c => { const s = c.sheet, hp = s.hp || {}, mx = Math.max(1, +hp.max || 0), cur = +hp.cur || 0;
     return `<div class="cl-row cl-vital"><b class="grow">${esc(s.name || "Unnamed")} <small>${esc(api.className(s))} · Level ${esc(s.level || 0)} · ${esc(c.ownerName)}</small></b>
-     <span title="HP">❤ ${cur} / ${+hp.max || 0}</span><span class="cl-bar"><i style="width:${Math.max(0, Math.min(100, cur / mx * 100))}%;background:${cur <= mx / 2 ? "#b3261e" : "#1d6f42"}"></i></span>
+     <span title="HP">HP ${cur} / ${+hp.max || 0}</span><span class="cl-bar"><i style="width:${Math.max(0, Math.min(100, cur / mx * 100))}%;background:${cur <= mx / 2 ? "#b3261e" : "#1d6f42"}"></i></span>
      <span>Strain ${+s.e2?.strain || 0}</span>${condList(s) ? `<span>${esc(condList(s))}</span>` : ""}${debList(s) ? `<span>${esc(debList(s))}</span>` : ""}
      <button class="cl-btn sm o" data-cl="open" data-id="${esc(c.id)}">Open</button></div>`; };
   return `<div class="cl-card"><h3>Party at a glance</h3>
-   ${isOracle() ? `<label class="cl-chk vis"><input type="checkbox" data-cl="vitals"${shown ? " checked" : ""}> Players can see this too</label>` : ""}
+   ${isOracle() ? `<label class="cl-chk"><input type="checkbox" data-cl="vitals"${shown ? " checked" : ""}> Players can see this too</label>` : ""}
    ${chars.map(row).join("") || "<i>No sheets you can see yet. Players can tick “Readable by other players” on their sheets.</i>"}</div>`;
 }
 function sheetsPane() {
-  const mine = mineChars(), others = Object.values(api.chars).filter(c => c.owner !== me.id);
+  const mine = mineChars(), others = seenChars().filter(c => c.owner !== me.id);
   return partyPane() + `<div class="cl-card"><h3>My sheets</h3><div class="cl-tip">Private = only you and the Oracle can see it. Readable = other players can open it (they can't change it).</div>
   ${mine.map(c => `<div class="cl-row"><b class="grow">${esc(c.sheet.name || "Unnamed")} <small>${esc(api.className(c.sheet))}${c.disabled ? " · paused by Oracle" : ""}</small></b>
    <label><input type="checkbox" data-cl="vis" data-id="${esc(c.id)}" ${c.vis === "readable" ? "checked" : ""} style="width:auto"> Readable by other players</label>
@@ -406,13 +422,13 @@ function sessionWrapAll() {
     + `<div class="cl-card"><h3>Your notes for this session</h3><small>Only you see these. They stay in this browser.</small><textarea data-cl="sessnote" rows="5" style="width:100%;box-sizing:border-box;margin-top:6px" placeholder="What happened, what to bring back next time, who owes whom…">${esc(localStorage.getItem("bh-oracle-sessnote") || "")}</textarea></div>`
     + `</div>`;
 }
-/** The Oracle's private notebook and Fear, kept in their own row that only they can read. */
+/** The Oracle's private notebook and trackers, kept in their own row that only they can read. */
 MOD.gmLoad = async () => { if (!me) throw new Error("not signed in"); const { data, error } = await sb.from("gm_private").select("body").eq("owner", me.id).maybeSingle(); if (error) throw error; return data?.body || null; };
 MOD.gmSave = async body => { if (!me) return; const { error } = await sb.from("gm_private").upsert({ owner: me.id, body, updated_at: new Date().toISOString() }); if (error) throw error; };
-/** Every #Player's vitals, for the Oracle tab. */
+/** Every player's vitals, for the Oracle tab. */
 MOD.partyTable = () => isOracle() ? vitalsTable(Object.values(api.chars).filter(c => !c.disabled)) : "";
 
-/** Table > Oracle tools: every #Player at a glance; the fight, Clocks and notes live on the Oracle tab. */
+/** Table > Oracle tools: every player at a glance; the fight, Clocks and notes live on the Oracle tab. */
 function oracleScreen() {
   return `<div class="cl-card cl-oscreen"><h3>The party</h3>${MOD.partyTable()}<div class="cl-tip">Rounds, Clocks, fights and your private notes are on the Oracle tab.</div></div>`;
 }
@@ -424,7 +440,7 @@ function oraclePane() {
    
    <div class="cl-row"><button class="cl-btn" data-cl="nsend">Send note</button><button class="cl-btn o" data-cl="ncancel">Cancel</button></div></div>` : "";
   return `${oracleScreen()}${noteBox}${sessionWrapAll()}
-  <div class="cl-card"><h3>Players <small>(● = online in the last 2 minutes)</small></h3>
+  <div class="cl-card"><h3>Players <small>(a green dot means online in the last 2 minutes)</small></h3>
   ${players.map(p => `<div class="cl-row"><span class="grow"><span class="cl-dot ${on(p.id) ? "on" : ""}"></span><b>${esc(p.display_name)}</b> <small>${allChars.filter(c => c.owner === p.id).map(c => esc(c.sheet.name || "Unnamed")).join(", ")}</small></span>
    <button class="cl-btn sm o" data-cl="note" data-id="${esc(p.id)}">Write note</button></div>`).join("") || "<i>No players yet.</i>"}</div>
   <div class="cl-card"><h3>Sheets</h3>${allChars.map(c => `<div class="cl-row"><span class="grow"><b>${esc(c.sheet.name || "Unnamed")}</b> <small>${esc(api.className(c.sheet))} · ${esc(c.ownerName)}${c.disabled ? " · paused" : ""}</small></span>
@@ -434,10 +450,10 @@ function oraclePane() {
   <div class="cl-card"><h3>Groups</h3>${groups.map(g => `<div class="cl-card"><div class="cl-row"><input data-cl="grn" data-id="${esc(g.id)}" value="${esc(g.name)}" maxlength="60" class="grow" aria-label="Group name"><button class="cl-btn sm" data-cl="grsave" data-id="${esc(g.id)}">Rename</button><button class="cl-btn sm o" data-cl="gall" data-id="${esc(g.id)}" title="Put every player in this group">Add all players</button><label class="cl-chk" title="New players join this group automatically"><input type="checkbox" data-cl="gauto" data-id="${esc(g.id)}"${g.auto_join ? " checked" : ""}> auto-add new players</label><button class="cl-btn sm o" data-cl="gdel" data-id="${esc(g.id)}">Delete group</button></div>
    <div class="cl-row">${players.map(p => `<button class="cl-chip${members.some(m => m.group_id === g.id && m.user_id === p.id) ? " on" : ""}" data-cl="gm" data-g="${esc(g.id)}" data-id="${esc(p.id)}">${esc(p.display_name)}</button>`).join("")}</div></div>`).join("")}
    <div class="cl-row"><input data-cl="gname" placeholder="New group name" maxlength="60" class="grow"><button class="cl-btn sm" data-cl="gnew">Create group</button></div></div>
-  <div class="cl-card"><h3>Announce</h3><button class="cl-btn" data-cl="savenow">⚠ Warn everyone: I'm going offline, save now</button>
+  <div class="cl-card"><h3>Announce</h3><button class="cl-btn" data-cl="savenow">Warn everyone: I'm going offline, save now</button>
    <div class="cl-row"><input data-cl="ann" maxlength="500" placeholder="Short message to everyone online" class="grow"><button class="cl-btn sm" data-cl="annsend">Send</button></div>
    <small>Your data lives online, so nothing stops when you go offline. This button just makes everyone save and shows them a notice.</small></div>
-  <div class="cl-card"><h3>Rules &amp; backups</h3>${(() => { const on = (api.getRules() || {}).meta || {}, file = (api.FILE_RULES || {}).meta || {}; const same = (on.version || "") === (file.version || "") && (on.stamp || 0) >= (file.stamp || 0); return `<div class="cl-row"><b>Online rules:</b> ${esc(on.version || "?")} · <b>This page:</b> ${esc(file.version || "?")} ${same ? '<span style="color:#2a7a3a">✓ up to date</span>' : '<span style="color:#b3261e">online is behind</span>'}</div>`; })()}<div class="cl-row"><button class="cl-btn sm" data-cl="pushrules">📣 Publish this page's rules to everyone</button><button class="cl-btn sm o" data-cl="exportall">Download everything (backup file)</button></div>
+  <div class="cl-card"><h3>Rules &amp; backups</h3>${(() => { const on = (api.getRules() || {}).meta || {}, file = (api.FILE_RULES || {}).meta || {}; const same = (on.version || "") === (file.version || "") && (on.stamp || 0) >= (file.stamp || 0); return `<div class="cl-row"><b>Online rules:</b> ${esc(on.version || "?")} · <b>This page:</b> ${esc(file.version || "?")} ${same ? '<span style="color:#2a7a3a">Up to date</span>' : '<span style="color:#b3261e">online is behind</span>'}</div>`; })()}<div class="cl-row"><button class="cl-btn sm" data-cl="pushrules">Publish this page's rules to everyone</button><button class="cl-btn sm o" data-cl="exportall">Download everything (backup file)</button></div>
   <small>Sheets are backed up automatically (every ≥10 minutes while changing, last 80 kept, plus a copy when deleted). Rules keep their last 60 versions.</small></div>`;
 }
 MOD.drawTable = function () {
@@ -446,9 +462,34 @@ MOD.drawTable = function () {
   if (!tabs.some(t => t[0] === sub)) sub = "sheets";
   const body = sub === "sheets" ? sheetsPane() : sub === "notes" ? notesPane() : sub === "account" ? accountPane() : oraclePane();
   return `<section class="section"><div class="section-head"><h2 style="padding-left:6px">Table</h2></div><div class="section-body cl-wrap">
-   <div class="cl-sub">${tabs.map(([k, n]) => `<button data-cl="sub" data-k="${k}" class="${k === sub ? "on" : ""}">${esc(n)}</button>`).join("")}<button data-cl="help">❓ Help &amp; tips</button></div>${flash ? `<div class="cl-tip">${esc(flash)}</div>` : ""}${body}</div></section>`;
+   <div class="cl-sub">${tabs.map(([k, n]) => `<button data-cl="sub" data-k="${k}" class="${k === sub ? "on" : ""}">${esc(n)}</button>`).join("")}<button data-cl="help">Help &amp; tips</button></div>${flash ? `<div class="cl-tip">${esc(flash)}</div>` : ""}${body}</div></section>`;
 };
-function redraw() { if (api.tab === "table") { const m = $("#main"); m.innerHTML = MOD.drawTable(); } }
+/* A redraw (a message timing out, someone else's change arriving) must not wipe what is half typed or ticked. */
+const fieldKey = x => [x.dataset.cl || "", x.dataset.id || "", x.dataset.eosq || ""].join("|");
+const TYPED = 'textarea[data-cl], input[data-cl]:not([type="checkbox"]), input[data-eosq]';
+function redraw() {
+  if (api.tab !== "table") return;
+  const m = $("#main"), at = document.activeElement;
+  const open = [...m.querySelectorAll("details[open] > summary")].map(x => x.textContent);
+  const kept = new Map(), ticks = {};
+  for (const x of m.querySelectorAll(TYPED)) {
+    if (x.dataset.eosq) { const n = ticks[x.dataset.eosq] = (ticks[x.dataset.eosq] || 0) + 1; if (x.checked) kept.set(fieldKey(x) + n, true); }
+    else if (x.value !== x.defaultValue) kept.set(fieldKey(x), x.value);
+  }
+  const focus = at && m.contains(at) && at.matches(TYPED) && !at.dataset.eosq ? { key: fieldKey(at), a: at.selectionStart, b: at.selectionEnd } : null;
+  const bk = m.querySelector("#clBk")?.innerHTML;
+  m.innerHTML = MOD.drawTable();
+  if (bk && m.querySelector("#clBk")) m.querySelector("#clBk").innerHTML = bk;
+  for (const d of m.querySelectorAll("details > summary")) if (open.includes(d.textContent)) d.parentElement.open = true;
+  const count = {};
+  for (const x of m.querySelectorAll(TYPED)) {
+    if (x.dataset.eosq) { const n = count[x.dataset.eosq] = (count[x.dataset.eosq] || 0) + 1; x.checked = kept.has(fieldKey(x) + n); }
+    else if (kept.has(fieldKey(x))) x.value = kept.get(fieldKey(x));
+    if (focus && fieldKey(x) === focus.key) { x.focus(); try { x.setSelectionRange(focus.a, focus.b); } catch (e) {} }
+  }
+}
+/** Empties a box once what was in it has been used. */
+const clearBox = k => { const x = $(`#main [data-cl="${k}"]`); if (x) x.value = x.defaultValue; };
 function toast(t) { flash = t; redraw(); setTimeout(() => { if (flash === t) { flash = ""; redraw(); } }, 4000); }
 
 /* ---------- actions ---------- */
@@ -487,7 +528,7 @@ document.addEventListener("click", async e => {
       case "vis": { const v = b.checked ? "readable" : "private"; const { error } = await sb.from("characters").update({ visibility: v }).eq("id", id); if (error) { b.checked = !b.checked; throw error; } api.chars[id].vis = v; break; }
       case "noteread": await sb.rpc("mark_note_read", { p_id: id }); notes.forEach(n => { if (n.id === id) n.read_at = new Date().toISOString(); }); badge(); redraw(); break;
       case "rename": { const v = $('[data-cl="newname"]').value.trim(); const { error } = await sb.from("profiles").update({ display_name: v }).eq("id", me.id); if (error) throw new Error(/duplicate|unique|reserved/i.test(error.message) ? "That name is taken or reserved." : error.message); me.name = v; profiles[me.id].display_name = v; $("#clAcct").textContent = v + (isOracle() ? " (Oracle)" : ""); toast("Name changed."); break; }
-      case "setpw": { const v = $('[data-cl="newpw"]').value; if (v.length < 10) throw new Error("10+ characters please."); const { error } = await sb.auth.updateUser({ password: v }); if (error) throw error; toast("Password changed. Write it down!"); break; }
+      case "setpw": { const v = $('[data-cl="newpw"]').value; if (v.length < 10) throw new Error("10+ characters please."); const { error } = await sb.auth.updateUser({ password: v }); if (error) throw error; clearBox("newpw"); toast("Password changed. Write it down!"); break; }
       /* ----- Oracle ----- */
       case "note": noteDraft.to = id; noteDraft.text = ""; noteDraft.wps = []; redraw(); break;
       case "ncancel": noteDraft.to = ""; redraw(); break;
@@ -522,19 +563,20 @@ document.addEventListener("click", async e => {
       case "viewas": {
         viewPlayer = !viewPlayer; window.BH_CLOUD.role = viewPlayer ? "player" : "oracle";
         Object.values(api.chars).forEach(w => { if (w.owner !== undefined) w.ro = !isOracle() && (w.owner !== me.id || w.disabled); });
-        const vb = $("#clViewAs"); if (vb) vb.textContent = viewPlayer ? "👁 Back to Oracle" : "👁 View as player";
+        const vb = $("#clViewAs"); if (vb) vb.textContent = viewPlayer ? "Back to Oracle" : "View as player";
+        backPill();
         $("#clAcct").textContent = me.name + (isOracle() ? " (Oracle)" : viewPlayer ? " (viewing as player)" : "");
         if (viewPlayer && sub === "oracle") sub = "sheets";
         api.render(); redraw(); break;
       }
-      case "gnew": { const v = $('[data-cl="gname"]').value.trim(); if (!v) break; const { data, error } = await sb.from("groups").insert({ name: v, created_by: me.id }).select().single(); if (error) throw error; groups.push(data); redraw(); break; }
+      case "gnew": { const v = $('[data-cl="gname"]').value.trim(); if (!v) break; const { data, error } = await sb.from("groups").insert({ name: v, created_by: me.id }).select().single(); if (error) throw error; groups.push(data); clearBox("gname"); redraw(); break; }
       case "grsave": { const v = ($(`[data-cl="grn"][data-id="${id}"]`) || {}).value; if (!v || !v.trim()) break; const { error } = await sb.from("groups").update({ name: v.trim() }).eq("id", id); if (error) throw error; const g = groups.find(x => x.id === id); if (g) g.name = v.trim(); toast("Renamed."); break; }
-      case "gall": { const rows = players.filter(p => !members.some(m => m.group_id === id && m.user_id === p.id)).map(p => ({ group_id: id, user_id: p.id })); if (rows.length) { const { error } = await sb.from("group_members").insert(rows); if (error) throw error; rows.forEach(r => members.push(r)); } redraw(); break; }
+      case "gall": { const rows = Object.values(profiles).filter(p => p.role !== "oracle").filter(p => !members.some(m => m.group_id === id && m.user_id === p.id)).map(p => ({ group_id: id, user_id: p.id })); if (rows.length) { const { error } = await sb.from("group_members").insert(rows); if (error) throw error; rows.forEach(r => members.push(r)); } redraw(); break; }
       case "gdel": if (confirm("Delete this group?")) { const { error } = await sb.from("groups").delete().eq("id", id); if (error) throw error; groups = groups.filter(g => g.id !== id); members = members.filter(m => m.group_id !== id); redraw(); } break;
       case "gm": { const g = b.dataset.g, has = members.some(m => m.group_id === g && m.user_id === id); if (has) { const { error } = await sb.from("group_members").delete().eq("group_id", g).eq("user_id", id); if (error) throw error; members = members.filter(m => !(m.group_id === g && m.user_id === id)); } else { const { error } = await sb.from("group_members").insert({ group_id: g, user_id: id }); if (error) throw error; members.push({ group_id: g, user_id: id }); } redraw(); break; }
       case "vitals": { const r = api.getRules(); r.meta = r.meta || {}; r.meta.partyVitals = !!b.checked; await pushRules(); redraw(); break; }
       case "savenow": if (confirm("Tell everyone online to save now?")) { const { error } = await sb.from("announcements").insert({ kind: "save-now", body: "" }); if (error) throw error; toast("Warning sent."); } break;
-      case "annsend": { const v = $('[data-cl="ann"]').value.trim(); if (!v) break; const { error } = await sb.from("announcements").insert({ kind: "info", body: v }); if (error) throw error; toast("Sent."); break; }
+      case "annsend": { const v = $('[data-cl="ann"]').value.trim(); if (!v) break; const { error } = await sb.from("announcements").insert({ kind: "info", body: v }); if (error) throw error; clearBox("ann"); toast("Sent."); break; }
       case "pushrules": if (confirm("Publish this page's rules to everyone? Players get them the next time their page loads. The old online rules are kept as a backup.")) { api.setRules(api.copy(api.FILE_RULES)); await pushRules(); api.render(); toast("Online rules replaced."); } break;
       case "exportall": {
         const { data } = await sb.from("characters").select("*");

@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798123521507">
+<meta name="bh-build" content="1798124365979">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1881,6 +1881,9 @@ select.dd-open { outline: 2px solid var(--gold); outline-offset: 1px; }
 .top-btn, .top-select, .top-more > summary { white-space: nowrap; }
 @media (max-width: 700px) { .ver-tag { display: none; } } @media (max-width: 1320px) { .save-status { max-width: 150px; } }
 .save-status { margin-left: auto; text-align: right; min-width: 0; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+.save-status { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.2; }
+body.ro-sheet .creation-guide, body.ro-sheet [data-action="arrange"], body.ro-sheet [data-kind="section"], body.ro-sheet .sd-move, body.ro-sheet .resize-grip, body.ro-sheet .resize-edge-r, body.ro-sheet .resize-edge-b, body.ro-sheet .drag-handle { display: none !important; }
+.grp-lv { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
 .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; margin-top: 6px; }
 .tabs::-webkit-scrollbar { height: 4px; }
 .tabs button { flex: none; padding: 5px 10px; font-size: 13.5px; white-space: nowrap; }
@@ -2005,7 +2008,7 @@ select.dd-open { outline: 2px solid var(--gold); outline-offset: 1px; }
 </style>
 <style>.gift-card{margin:4px 0 8px;padding:8px 10px;border-radius:8px;background:#fff8e6;color:#2a1a40;border-left:4px solid #8a4fb8}.gift-name{font-weight:800}.gift-up{margin-top:4px;opacity:.65}.gift-up.on{opacity:1;font-weight:600}</style>
 <style>.suit{background:#fffdf6!important;border:1.5px solid currentColor;filter:none!important;font-weight:800}.suits-label{font-weight:700}</style>
-<style>.strug-row{gap:6px!important}.strug-row>*{margin:0}.strug-row .rules,.strug-row p{margin:0}.strug-row>span{flex:1}</style>
+<style>.art-rule{display:block;margin-top:4px}.art-tick{gap:4px;margin:8px 0 -4px}.strug-row{gap:6px!important}.strug-row>*{margin:0}.strug-row .rules,.strug-row p{margin:0}.strug-row>span{flex:1}</style>
 <style>.doc-table td:first-child,.doc-table th:first-child{min-width:6em}.doc-table{table-layout:auto}</style>
 <style>.cond-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:8px}.cond-card{break-inside:avoid}.cond-card .rc-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}</style>
 <style>.domain-card{border-left:5px solid var(--dc,#888)}.domain-card .card-name{color:var(--dc,inherit)}.dom-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}.card-extras{gap:6px;margin:4px 0}</style>
@@ -3114,7 +3117,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798123521507"></script>
+<script src="rules.js?v=1798124365979"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -3277,7 +3280,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
         out.push(results(rows, opts));
         continue;
       }
-      if ((m = line.match(/^\s*✷\s*(.*)$/))) { // v1.87 result lines
+      if ((m = line.match(/^\s*✷\s*(.*)$/))) { // result lines
         out.push(`<p class="old-res">${inline(esc(m[1]), opts)}</p>`);
         i++; continue;
       }
@@ -4249,7 +4252,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798123521507"></script>
+<script src="cloud.js?v=1798124365979"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -4593,8 +4596,8 @@ function blankCharacter(classId) {
  */
 function upgradeCharacter(s) {
   if (!classById[s.cls]) s.cls = R.classes[0]?.id;
-  // Characters now start at Level 0: older saves started at Level 1, so they move down one.
-  // Renamed Paths and options: carry old saves across.
+  // Sheets saved with a lowest Level of 1: move them down one, so the lowest is 0.
+  // Saved picks of Paths and options are looked up by their current names.
   {
     const PATH_REN = { "Ancestral Echo": "Descendant", "Ki Initiate": "Initiate", "Camp Cook": "Cook", "Field Medic": "Medic", "Hedge Lorist": "Folklorist", "Novice of the Code": "Ascetic", "Natural Philosopher": "Experimenter", "Hedge Witch": "Hexer", "Rune-Carver": "Runecarver", "Spirit-Speaker": "Animist", "Doll-Maker": "Dollmaker", "Bloodborn": "Scion" };
     const OPT_REN = { "Bank Shot": "Carom Shot", "Curtain Call": "Showstopper", "Evil Eye": "Baleful Gaze", "Medicine": "Pharmacology", "Poisonous": "Venom-Bred", "Purge": "Flush", "Quarantine": "Isolation Ward", "Sanctuary": "Holy Ground", "Driven": "Unyielding" };
@@ -4605,7 +4608,7 @@ function upgradeCharacter(s) {
     const fix = o => { if (!o || typeof o !== "object") return; for (const k in o) { const v = o[k]; if (typeof v === "string" && OPT_REN[v]) o[k] = OPT_REN[v]; else if (v && typeof v === "object") fix(v); } };
     fix(s.move); (s.paths || []).forEach(fix);
   }
-  // Repair: a Level 0 sheet below its class's Starting HP (caused by the old Level-down bug).
+  // Repair: a Level 0 sheet below its class's Starting HP.
   if ((+s.level || 0) === 0 && s.hp && !(s.burden && s.burden.Scarred)) {
     const base = +(((RULES && RULES.ref && RULES.ref.classes) || []).find(c => c.id === s.cls)?.hpBase) || 0;
     if (base && +s.hp.max < base) { const d = base - (+s.hp.max || 0); s.hp.max = base; s.hp.cur = Math.min(base, (+s.hp.cur || 0) + d); }
@@ -4654,7 +4657,7 @@ function upgradeCharacter(s) {
     if (p.area === "gloves") p.area = hasTag(itemInfo(p), "Worn") ? "worn" : "ground";
   }
   for (const p of s.paths) if (!p.moves) p.moves = {};
-  // v1.79: the Gadgeteer's old "Gadget Names" box (block 14) moves into the new Gadget builder.
+  // Gadget names saved in the class box (block 14) go into the Gadget builder.
   if (s.cls === "gadgeteer" && s.move && !s.move.gad && !s.move.gadMig) {
     const old = String(s.move.fields?.[14] || "").trim();
     if (old) s.move.gad = { 0: { notes: old } };
@@ -4663,18 +4666,18 @@ function upgradeCharacter(s) {
   // A rebuilt class has one "My own" option: a saved "Custom" pick becomes it, with the text from its Custom box.
   { const bl = classById[s.cls]?.move?.blocks || [], F = s.move?.fields, at = bl.findIndex(b => b.old);
     if (F) bl.forEach((b, i) => { if (b.grp && F[i] === "Custom") { F[i] = OWN_PICK; (s.move.ownpick = s.move.ownpick || {})[i] = s.move.ownpick[i] || String(at >= 0 && F[at] || ""); } }); }
-  // v1.78: the Stolen Spell boxes from Sticky Fingers' Advance moved onto Arcane Larceny (which now has all six).
+  // Stolen Spell boxes saved under Sticky Fingers' Advance belong to Arcane Larceny (which has all six).
   for (const p of s.paths) if (p.name === "Spellthief") {
     const A = p.moves["Arcane Larceny"] = p.moves["Arcane Larceny"] || {}, B = p.moves["Sticky Fingers"] || {};
     A.fld = A.fld || {};
     [["advTxt0_0", "Stolen 3"], ["advTxt0_1", "Stolen 4"]].forEach(([o, n]) => { if (B[o] && !A.fld[n]) { A.fld[n] = B[o]; delete B[o]; } });
   }
-  // v1.78: the Groundwork counter moved from Plans Within Plans to Ready for Anything.
+  // The Groundwork counter belongs to Ready for Anything.
   for (const p of s.paths) if (p.name === "Mastermind") {
     const A = p.moves["Plans Within Plans"]?.trk, B = p.moves["Ready for Anything"] = p.moves["Ready for Anything"] || {};
     if (A?.groundwork != null && B.trk?.groundwork == null) { B.trk = B.trk || {}; B.trk.groundwork = A.groundwork; delete A.groundwork; }
   }
-  // v1.78: Grace Domain cards that were reworked under new names keep their place in your loadout or vault.
+  // Saved Grace Domain cards keep their place in your loadout or vault under their current names.
   const GRACE_RENAMED = { "Deft Deceiver": "Silver Tongue", "Inspirational Words": "Heartsong", "Tell No Lies": "Heart's Question", "Troublemaker": "Beguiling Presence", "Soothing Speech": "Calm Emotions", "Words of Discord": "Turn Hearts", "Endless Charisma": "Unforgettable", "Encore": "Heartbreak", "Notorious": "Beloved" };
   if (s.cards) for (const [o, n] of Object.entries(GRACE_RENAMED)) if (s.cards["Grace|" + o] != null && s.cards["Grace|" + n] == null) { s.cards["Grace|" + n] = s.cards["Grace|" + o]; delete s.cards["Grace|" + o]; }
   // Renamed Feats, Features, Path Moves, cards, items and tags: a saved pick follows its new name.
@@ -4708,7 +4711,7 @@ function upgradeCharacter(s) {
     if (s.cards) for (const [o, n] of Object.entries(RENAMED.cards)) if (s.cards[o] != null && s.cards[n] == null) { s.cards[n] = s.cards[o]; delete s.cards[o]; }
     for (const p of s.inv || []) {
       if (RENAMED.items[p.name]) p.name = RENAMED.items[p.name];
-      // Saved tags keep their "#"; the Exosuit's armor tag was called Bonded for a while, which is also a weapon tag.
+      // Saved tags keep their "#"; an Exosuit armor tag saved as Bonded (also a weapon tag) is converted.
       const rt = t => { const h = String(t).startsWith("#"), b = h ? String(t).slice(1) : String(t), n = RENAMED.tags[b] || (p.name === "Rune-Forged Exosuit" && b === "Bonded" ? "Soulbound" : null); return n ? (h ? "#" : "") + n : t; };
       if (Array.isArray(p.tags)) p.tags = p.tags.map(rt).map(plainTag);
       if (Array.isArray(p.custom?.tags)) p.custom.tags = p.custom.tags.map(rt).map(plainTag);
@@ -4757,7 +4760,7 @@ function upgradeCharacter(s) {
     delete s.custom.layout.height.drive;
     delete s.custom.layout.height.ancestry;
   }
-  // One-time reset of the Afflictions box (it used to be a fixed height or width, which left gaps and an inner scrollbar).
+  // One-time reset of the Afflictions box size, so it has no gaps or inner scrollbar.
   if (!s.custom.layout.v2) {
     s.custom.layout.v2 = true;
     if (s.custom.layout.width) delete s.custom.layout.width.afflictions;
@@ -4784,6 +4787,7 @@ let toastTimer = 0;
 function setStatus(text) {
   const el = $("#status");
   el.textContent = text;
+  el.title = text;
   // Narrow screens hide the status line: show messages (not the routine saving ones) as a short toast.
   if (/^(Saving|Saved$|Saved in this browser$|Loading)/.test(text)) return;
   el.classList.add("toast");
@@ -5057,11 +5061,11 @@ addEventListener("online", () => { if (dirtyIds.size) saveCharacter(); });
 
 function fillCharacterList() {
   const select = $("#charSel");
-  const ids = Object.keys(characters).sort((a, b) => (characters[b].updated || 0) - (characters[a].updated || 0));
+  const ids = Object.keys(characters).filter(id => id === currentId || !window.BH_CLOUD_MOD?.hiddenNow?.(characters[id])).sort((a, b) => (characters[b].updated || 0) - (characters[a].updated || 0));
   select.innerHTML = ids.length
     ? ids.map(id => {
         const s = characters[id].sheet;
-        const labelText = (s.name || "Unnamed") + " · " + (classById[s.cls]?.name || "") + (characters[id].ownerName && characters[id].ro ? " · by " + characters[id].ownerName : "") + (characters[id].disabled ? " · paused" : "");
+        const labelText = (s.name || "Unnamed") + " · " + (classById[s.cls]?.name || "") + (characters[id].ownerName && characters[id].ro && !window.BH_CLOUD_MOD?.isMine?.(characters[id]) ? " · by " + characters[id].ownerName : "") + (characters[id].disabled ? " · paused" : "");
         return `<option value="${escapeHtml(id)}"${id === currentId ? " selected" : ""}>${escapeHtml(labelText)}</option>`;
       }).join("")
     : `<option value="">No characters yet</option>`;
@@ -5415,12 +5419,28 @@ const ownList = k => sheet()?.e2?.own?.[k] || [];
 function ownRows(kind, one, { add = `＋ My own ${one}`, ticks = [], ph = "What it does", text = true } = {}) {
   if (!extrasOn() && !ownList(kind).length) return "";
   return `<div class="own-list">${ownList(kind).map((x, i) => `<div class="own-row${ticks.length && x[ticks[0][0]] ? " on" : ""}"><div class="stack">${textBox(`e2.own.${kind}.${i}.n`, `placeholder="${escapeHtml(one[0].toUpperCase() + one.slice(1))}" aria-label="${escapeHtml(one)}"`)}${text ? textBox(`e2.own.${kind}.${i}.t`, `placeholder="${escapeHtml(ph)}" aria-label="What this ${escapeHtml(one)} does"`) : ""}
+    ${staysOn(x.t) ? activeTick(`e2.own.${kind}.${i}.active`, x.n || one) : ""}
     ${ticks.length ? `<div class="row">${ticks.map(([k, name]) => `<label class="row hint">${tickBox(`e2.own.${kind}.${i}.${k}`, false, `${x.n || one} ${name}`)} ${name}</label>`).join("")}</div>` : ""}</div><button class="remove" data-action="own-del" data-k="${kind}" data-i="${i}" aria-label="Remove ${escapeHtml(x.n || one)}">×</button></div>`).join("")}
     ${extrasOn() ? `<button class="btn small outline" data-action="own-add" data-k="${kind}">${add}</button>` : ""}</div>`;
 }
 const OWN_PICK = "✎ My own";
 const ownOpt = cur => `<option${cur === OWN_PICK ? " selected" : ""}>${OWN_PICK}</option>`;
 const ownBox = (cur, path, ph) => cur === OWN_PICK ? `<div class="pick-text">${richBox(path, { min: 40, placeholder: ph || "Write your own option and what it does" })}</div>` : "";
+/** Talents that name a fixed list to choose 1 from. */
+const TAL_PICKS = {
+  "Elemental Kin": ["Damage type", ["Fire", "Frost", "Shock", "Acid", "Venom", "Wither", "Force"]],
+  "Minor Magic": ["School", ["Evocation", "Illusion", "Necromancy"]],
+  "Fixed Adaptation": ["Adaptation", ["Strong & Sturdy", "Tough & Armored", "Fast & Agile", "Stealthy & Elusive", "Wild & Roaming", "Sharp & Keen", "Unnatural Gift"]],
+};
+/** Something switched on with Strain that lasts a while: it gets an Active box. */
+const staysOn = text => { const t = stripMarks(text || ""); return /\bmark \d+ Strain\b/i.test(t) && /\buntil (the (current )?Scene ends|you)\b/i.test(t); };
+const activeTick = (path, name) => `<label class="row used-row" style="gap:4px">${tickBox(path, 0, name + " active")}${withTip("<b>Active</b>", "Tick it while this is in effect. New Scene, Make Camp and End the Session clear it.")}</label>`;
+/** The choice and the Active box under the Talent in slot i. */
+function talExtras(i, t) {
+  const pick = TAL_PICKS[t.name];
+  return (pick ? `<label class="row"><span class="label">${pick[0]}</span>${dropdown(`talentPick.${i}`, pick[1], "Choose 1", `data-redraw="1" aria-label="${pick[0]}"`)}</label>` : "")
+    + (staysOn(t.rules) ? activeTick(`talentActive.${i}`, t.name) : "");
+}
 /** A picker with its entries under their category headings (Talents, Drives). */
 function groupedDropdown(path, list, catKey, empty, extra = "", noteOf = null) {
   const current = String(getField(path) ?? "");
@@ -5615,6 +5635,8 @@ function resetUsed(level) {
     if (s.talentUsed[i] && usedScope(t?.rules) <= level) { delete s.talentUsed[i]; n++; }
   }
   if (level >= 1 && s.talentMarks && Object.keys(s.talentMarks).length) { s.talentMarks = {}; n++; }
+  for (const i of Object.keys(s.talentActive || {})) if (s.talentActive[i]) { delete s.talentActive[i]; n++; }
+  for (const x of s.e2 ? [...ownList("talents"), ...ownList("feats")] : []) if (+x.active) { x.active = 0; n++; }
   // Feats and Talents the player added
   for (const x of s.e2 ? [...ownList("talents"), ...ownList("feats")] : []) if (+x.used && usedScope(x.c ? featsOf(x.c).find(f => f.name === x.n)?.text : x.t) <= level) { x.used = 0; n++; }
   // Paths
@@ -6110,7 +6132,7 @@ function findMove(key) {
   }
   if (k.startsWith("tal:")) {
     const ti = R.talents.findIndex(x => x.name === k.slice(4)); if (ti < 0) return null;
-    return { key: k, name: R.talents[ti].name, cat: `Talent${R.talents[ti].cat ? " · " + R.talents[ti].cat : ""}`, hue: "#2e7d6b", body: R.talents[ti].rules || "", html: ruleText(`ref.talents.${ti}.rules`) };
+    return { key: k, name: R.talents[ti].name, cat: `Talent${R.talents[ti].cat ? " · " + R.talents[ti].cat : ""}`, hue: "#2e7d6b", body: R.talents[ti].rules || "", html: ruleText(`ref.talents.${ti}.rules`) + ((sheet().talents || []).includes(k.slice(4)) ? talExtras(sheet().talents.indexOf(k.slice(4)), R.talents[ti]) : "") };
   }
   if (k.startsWith("flaw:")) {
     const q = R.quirks.find(x => x.name === k.slice(5)); if (!q) return null;
@@ -6124,6 +6146,15 @@ function findMove(key) {
   return null;
 }
 const pinBtn = (key, label) => sheet() ? `<button class="pin-btn" data-action="move-pin" data-n="${escapeHtml(key)}" aria-pressed="${(sheet().pinMoves || []).includes(key)}" title="${(sheet().pinMoves || []).includes(key) ? "Unpin from your Sheet" : "Pin to your Sheet"}" aria-label="Pin ${escapeHtml(label)}">${ico("pin")}</button>` : "";
+
+/** Opens the roller with a rolled Move already picked. */
+const rollMoveBtn = m => sheet()?.e2 && /^@success /m.test(m.text || "") ? `<button class="btn small outline" data-action="roll-move" data-n="${escapeHtml(m.name)}" aria-label="Roll ${escapeHtml(m.name)}">${ico("die")} Roll</button>` : "";
+/** The Stat a Move's text says to roll, if it names one. */
+function moveStat(md) {
+  const m = /\broll (?:your )?(?:\*\*)?\+?(Key Stat|Brawn|Agility|Intellect|Cunning|Willpower|Presence|BRA|AGI|INT|CUN|WIL|PRE)\b/i.exec(md || "");
+  if (!m) return "";
+  return /key/i.test(m[1]) ? e2().key || "" : E2_FROM_SHORT[m[1].toUpperCase()] || m[1][0].toUpperCase() + m[1].slice(1).toLowerCase();
+}
 
 /* ---------- Roll straight from the sheet ---------- */
 /** Rolls a Stat's pool against Average from a click on a Stat name or a Move. */
@@ -6813,7 +6844,7 @@ function drawStartingMoveSection() {
     const field = ph => `<textarea rows="1" class="write full grow" data-path="move.fields.${fk}" id="f-movefield-${fk}" placeholder="${escapeHtml(ph)}">${escapeHtml(state.fields[fk] ?? "")}</textarea>`;
     const write = b.ctl === "write" ? field(stripMarks(b.label) || "Write here") : "";
     let text = (b.md || editingRules) ? tierText(ruleText(`${base}.blocks.${i}.md`), +sheet()?.move?.tier || 1) : "";
-    // A row that used to be a write-in box keeps what was written there.
+    // Text saved for a row as a write-in box is kept.
     const oldNote = (b.ctl === "pips" || b.ctl === "num") && String(state.fields?.[i] ?? "").trim() ? `<div class="hint">Your note: ${escapeHtml(String(state.fields[i]).trim())} <button class="btn small outline" data-action="clear-field" data-path="move.fields.${i}">Clear</button></div>` : "";
     if (oldNote) text += oldNote;
     if (isWeaver && schoolRows.includes(i) && !lockedSchool(i) && (+state.checks?.[i] || +state.forgot?.[i])) text += `<label class="row hint" style="gap:4px">${tickBox(`move.forgot.${i}`, false, stripMarks(b.label) + " Forgotten")} Forgotten until you Make Camp</label>`;
@@ -6849,7 +6880,7 @@ function drawStartingMoveSection() {
       pickHtml = field(b.ph || "What it looks like") + way(`move.fields.${fk}p`, (b.opts || []).filter(o => !noClassArts() || o.name !== state.fields?.[fk + "q"]), stripMarks(b.label))
         // An Untaught Conduit has a second option on each Way.
         + (noClassArts() ? `<div class="label">Second option</div>` + way(`move.fields.${fk}q`, (b.opts || []).filter(o => o.name !== state.fields?.[fk + "p"]), stripMarks(b.label) + ", second option", false) : "")
-        // What was written in the old Aspects box shows once, on the first Way, until it's cleared.
+        // Text saved for an Aspects box shows once, on the first Way, until it's cleared.
         + (fk === "w1" && String(state.fields?.[2] ?? "").trim() ? `<div class="hint keep">Your note: ${escapeHtml(String(state.fields[2]).trim())} <button class="btn small outline" data-action="clear-field" data-path="move.fields.2">Clear</button></div>` : "")
         + (editingRules ? `<details class="gm-bar" style="display:block"><summary>Edit the options</summary>${(b.opts || []).map((x, j) => `<div><b>${escapeHtml(x.name)}</b>${ruleText(`${base}.blocks.${i}.opts.${j}.text`)}</div>`).join("")}</details>` : "");
     }
@@ -6929,7 +6960,7 @@ function drawStartingMoveSection() {
 /**
  * Renders one independent board section per class extra (e.g., Conduit's
  * Minor Arts and Major Arts each get their own movable, resizable card).
- * Tick-box paths (`extra.${si}.${bi}`) remain identical to earlier versions.
+ * Tick-box paths are `extra.${si}.${bi}`: saved sheets depend on them.
  */
 function drawExtraSection(si, k = charClass(), foreign = false) {
   const ki = R.classes.indexOf(k);
@@ -7437,12 +7468,12 @@ function n2From1(o) {
 
 /* ---------- Examples ---------- */
 const N2_EXAMPLES = [
-  { name: "Bandit Captain", pronouns: "he/him", desc: "A scarred veteran who keeps his gang in line with a loud voice and a heavy axe.", tags: "#Nonplayer #Foe #Humanoid #Intelligent", want: "Keep the gang paid and feared", rank: "elite", hp: 20, blockType: "Cutting",
+  { name: "Bandit Captain", pronouns: "he/him", desc: "A scarred veteran who keeps his gang in line with a loud voice and a heavy axe.", tags: "#Nonplayer #Foe #Humanoid #Intelligent", want: "Keep the gang paid and feared", rank: "elite", blockType: "Cutting",
     attacks: [{ name: "Greataxe", dmg: 2, reach: "#Touch", type: "Cutting", extra: "" }],
     esc: [{ at: 2, name: "Insulted", text: "He forgets his plan and calls out whoever hurt his pride. He goes after no one else." }, { at: 4, name: "Cornered", text: "He grabs a hostage, or anything that burns." }],
     tricks: [{ name: "Rally the Gang", kind: "threat", cost: 2, text: "Every fallen Mob member near him gets back up." }, { name: "Dirty Fighter", kind: "once", text: "He throws sand: a #Player within #Touch takes Angry." }],
     weak: "fire (the barrels of oil behind him)", morale: "surrenders when his gang is gone, and offers a cut of the loot" },
-  { name: "Bandit Lookout", pronouns: "she/her", desc: "Bored, underpaid, and very good with a whistle.", tags: "#Nonplayer #Foe #Humanoid", want: "Get paid and get out alive", rank: "foe", hp: 6,
+  { name: "Bandit Lookout", pronouns: "she/her", desc: "Bored, underpaid, and very good with a whistle.", tags: "#Nonplayer #Foe #Humanoid", want: "Get paid and get out alive", rank: "foe",
     attacks: [{ name: "Crossbow", dmg: 2, reach: "#Field", type: "Piercing", extra: "" }],
     esc: [{ at: 2, name: "Rattled", text: "She drops the crossbow and runs for the horn at the gate." }],
     tricks: [{ name: "Whistle", kind: "warn", text: "Unless someone stops her, the rest of the gang comes running at the end of the round." }], weak: "a bribe", morale: "bolts for the camp, screaming a warning" },
@@ -7454,30 +7485,30 @@ const N2_EXAMPLES = [
     attacks: [{ name: "Grasping Hands", dmg: 1, reach: "#Touch", type: "Crushing", extra: "Three or more on one #Player: they take Pinned." }],
     esc: [{ at: 1, name: "Remembering", text: "One of them says a name, and turns toward a #Player as if it knew them." }],
     tricks: [{ name: "Endless", kind: "threat", cost: 2, text: "2 more claw out of the ground." }], weak: "Radiant and Fire", resists: "Venom, Bleed and Dread", morale: "never breaks; when whatever raised them falls, they fall too" },
-  { name: "Clockwork Sentinel", desc: "A brass guardian with a lantern for a face, still obeying orders from a master long dead.", tags: "#Nonplayer #Foe #Construct", want: "Let no one pass without the old password", rank: "foe", hp: 10, block: 1, blockType: "All",
+  { name: "Clockwork Sentinel", desc: "A brass guardian with a lantern for a face, still obeying orders from a master long dead.", tags: "#Nonplayer #Foe #Construct", want: "Let no one pass without the old password", rank: "foe", block: 1, blockType: "All",
     attacks: [{ name: "Halberd Arm", dmg: 2, reach: "#Step", type: "Cutting", extra: "#Sweep" }],
     esc: [{ at: 2, name: "Confused orders", text: "It asks for the password in an old tongue, and stops attacking whoever tries to answer." }],
     tricks: [{ name: "Searchlight", kind: "always", text: "Nothing within #Room can take Hidden from it while its eye is lit." }], weak: "Shock, and water in its gears", resists: "Venom, Bleed and Dread", morale: "never flees; halts and asks for the password again when badly hurt" },
-  { name: "Cult Fanatic", pronouns: "they/them", desc: "A true believer in a stained robe, sure that their god is watching.", tags: "#Nonplayer #Foe #Humanoid #Intelligent", want: "Prove their devotion, even if it kills them", rank: "foe", hp: 6,
+  { name: "Cult Fanatic", pronouns: "they/them", desc: "A true believer in a stained robe, sure that their god is watching.", tags: "#Nonplayer #Foe #Humanoid #Intelligent", want: "Prove their devotion, even if it kills them", rank: "foe",
     attacks: [{ name: "Ritual Knife", dmg: 2, reach: "#Touch", type: "Bleed", extra: "" }, { name: "Dark Prayer", dmg: 1, reach: "#Room", type: "Wither", extra: "Direct: armor can't Block it." }],
     esc: [{ at: 2, name: "Ecstatic", text: "They call on their god out loud, and everyone nearby hears where the fight is." }],
     tricks: [{ name: "Martyr", kind: "always", text: "When they drop, every other fanatic within #Room deals +1 ᴅᴍɢ until the Scene ends." }], resists: "Dread", weak: "proof that their god has abandoned them", morale: "never flees while their leader stands" },
-  { name: "Web-Weaver Spider", desc: "A spider the size of a cart, patient as a stone and quick as a dropped knife.", tags: "#Nonplayer #Foe #Beast", want: "Wrap up something warm and save it for later", rank: "elite", hp: 16, blockType: "Cutting",
+  { name: "Web-Weaver Spider", desc: "A spider the size of a cart, patient as a stone and quick as a dropped knife.", tags: "#Nonplayer #Foe #Beast", want: "Wrap up something warm and save it for later", rank: "elite", blockType: "Cutting",
     attacks: [{ name: "Venomous Bite", dmg: 2, reach: "#Touch", type: "Venom", extra: "The target takes Suffering (Venom)." }, { name: "Web Shot", dmg: 1, reach: "#Room", type: "Crushing", extra: "The target takes Pinned." }],
     esc: [{ at: 2, name: "Hungry", text: "It drops its target and drags off whoever is easiest to carry." }, { at: 4, name: "Cornered", text: "It cuts its own web: everything hanging in it comes down." }],
     tricks: [{ name: "Drop from Above", kind: "threat", cost: 2, text: "It vanishes into the dark and lands beside any #Player within #Room." }, { name: "Cocoon", kind: "warn", text: "A Pinned #Player is being wrapped up; unless someone frees them, they're hauled into the ceiling at the end of the round." }],
     weak: "Fire", resists: "Venom", morale: "retreats into its web when badly hurt" },
-  { name: "Bog Troll", desc: "A moss-covered giant that sleeps under the causeway and wakes up hungry.", tags: "#Nonplayer #Foe #Giant", want: "Eat well and be left alone", rank: "elite", hp: 24, blockType: "Crushing",
+  { name: "Bog Troll", desc: "A moss-covered giant that sleeps under the causeway and wakes up hungry.", tags: "#Nonplayer #Foe #Giant", want: "Eat well and be left alone", rank: "elite", blockType: "Crushing",
     attacks: [{ name: "Bog-Oak Club", dmg: 3, reach: "#Step", type: "Crushing", extra: "#Knockback" }],
     esc: [{ at: 2, name: "Hangry", text: "It stops to eat something, or someone's pack." }, { at: 4, name: "Homesick", text: "It tears up the causeway to get back under it. The hex becomes rough ground." }],
     tricks: [{ name: "Regrowth", kind: "always", text: "At the end of each round it regains 2 HP, unless it took Fire or Acid ᴅᴍɢ that round." }, { name: "Swallow Whole", kind: "warn", text: "It grabs a #Player within #Step: unless they break free, they take Pinned and 2 ᴅᴍɢ at the end of each round." }],
     weak: "Fire and Acid", resists: "Bleed and Venom", morale: "drags itself back under the causeway at a quarter HP; it bargains for a good meal before that" },
-  { name: "Mother Brine", pronouns: "she/her", desc: "A swamp hag who trades in names, years, and drowned things.", tags: "#Nonplayer #Fey #Intelligent", want: "Collect a debt from everyone who crosses her water", rank: "elite", hp: 18, uses: 2, block: 1, blockType: "All",
+  { name: "Mother Brine", pronouns: "she/her", desc: "A swamp hag who trades in names, years, and drowned things.", tags: "#Nonplayer #Fey #Intelligent", want: "Collect a debt from everyone who crosses her water", rank: "elite", uses: 2, block: 1, blockType: "All",
     attacks: [{ name: "Curse", dmg: 2, reach: "#Room", type: "Wither", extra: "The target takes Torn." }],
     esc: [{ at: 2, name: "Amused", text: "She offers 1 #Player a bargain, right now, in front of everyone." }, { at: 4, name: "Offended", text: "She calls in an old debt: something drowned climbs out to help her." }],
     tricks: [{ name: "The Mud Grabs", kind: "threat", cost: 2, text: "One #Player takes Pinned." }, { name: "Not Here, Dearie", kind: "once", text: "She steps into the water and out of another pool within #Horizon." }],
     weak: "iron, and her true name", resists: "Frost and Psychic", morale: "offers a bargain to stop the fight: something precious for her life" },
-  { name: "Grave Knight", pronouns: "he/him", desc: "A dead champion in rusted plate, still fighting the last battle he lost.", tags: "#Nonplayer #Foe #Undead #Intelligent", want: "Win the battle that killed him, at any cost", rank: "elite", hp: 22, block: 2, blockType: "Cutting",
+  { name: "Grave Knight", pronouns: "he/him", desc: "A dead champion in rusted plate, still fighting the last battle he lost.", tags: "#Nonplayer #Foe #Undead #Intelligent", want: "Win the battle that killed him, at any cost", rank: "elite", block: 2, blockType: "Cutting",
     attacks: [{ name: "Cursed Greatsword", dmg: 3, reach: "#Step", type: "Wither", extra: "" }],
     esc: [{ at: 2, name: "Respectful", text: "He salutes a #Player and lets them pick up a dropped weapon before he goes on." }, { at: 4, name: "Haunted", text: "He sees his old war around him, and takes a #Player for a friend who died there." }],
     tricks: [{ name: "Challenge", kind: "once", text: "He names one #Player. Until one of them falls he attacks no one else, and their Moves against anyone else add 1 {setback} die." }, { name: "Unyielding", kind: "once", text: "The first time he would drop to 0 HP, he stays at 1 HP instead." }],
@@ -7486,12 +7517,12 @@ const N2_EXAMPLES = [
     attacks: [{ name: "Scorching Touch", dmg: 1, reach: "#Touch", type: "Fire", extra: "The target takes Suffering (Fire)." }],
     esc: [{ at: 1, name: "Giggling", text: "They scatter and set 1 new thing in the hex alight." }],
     tricks: [{ name: "Flare Up", kind: "once", text: "Every wisp bursts at once: every #Player within #Step of one takes 1 Fire ᴅᴍɢ and Suffering (Fire)." }], weak: "Frost, and water", resists: "Fire", morale: "drift off to burn something else when half are out" },
-  { name: "Arcane Keeper", pronouns: "he/him", desc: "A patient, bookish wizard who has read everything twice and remembers it all.", tags: "#Nonplayer #Humanoid #Intelligent", want: "Understand how every kind of magic works, and pass that on", rank: "elite", hp: 16, uses: 2, block: 2, blockType: "Force",
+  { name: "Arcane Keeper", pronouns: "he/him", desc: "A patient, bookish wizard who has read everything twice and remembers it all.", tags: "#Nonplayer #Humanoid #Intelligent", want: "Understand how every kind of magic works, and pass that on", rank: "elite", uses: 2, block: 2, blockType: "Force",
     attacks: [{ name: "Keeper's Staff", dmg: 2, reach: "#Field", type: "Force", extra: "#Reliable" }],
     esc: [{ at: 2, name: "Amused", text: "He copies the last Spell used on him and shows how he'd have done it." }, { at: 4, name: "Embarrassed", text: "He drops the lesson and seals the room, so nobody else sees him lose." }],
     tricks: [{ name: "Counterspell", kind: "threat", cost: 2, text: "Cancel a Spell as it's cast. The caster still pays its cost." }, { name: "Blink", kind: "once", text: "He teleports anywhere within #Room before an attack lands. It misses." }],
     weak: "being goaded through his pride", resists: "Psychic", morale: "opens a portal and bows out, taking one thing with him" },
-  { name: "Adult Red Dragon", desc: "A flying, titanic lizard who breathes fire and seems impervious to everything.", tags: "#Nonplayer #Foe #Dragon #Boss", want: "Destroy all who threaten its lair", rank: "boss", hp: 32, block: 2, blockType: "All",
+  { name: "Adult Red Dragon", desc: "A flying, titanic lizard who breathes fire and seems impervious to everything.", tags: "#Nonplayer #Foe #Dragon #Boss", want: "Destroy all who threaten its lair", rank: "boss", block: 2, blockType: "All",
     attacks: [{ name: "Bite and Claws", dmg: 3, reach: "#Step", type: "Cutting", extra: "" }, { name: "Fire Breath", dmg: 3, reach: "#Field", type: "Fire", extra: "Hits everyone in a line or cone, and they take Suffering (Fire)." }],
     esc: [{ at: 2, name: "Proud", text: "It lands to gloat, within #Step of whoever hurt it." }, { at: 4, name: "Enraged", text: "It brings part of the roof down between the #Players." }, { at: 5, name: "Protective", text: "It turns from the fight to guard its hoard, or its eggs." }],
     tricks: [{ name: "Tail Sweep", kind: "threat", cost: 2, text: "Everyone within #Step takes Prone." }, { name: "Take to the Air", kind: "warn", text: "It rises out of reach; at the end of the round it breathes fire from above unless someone grounds it." }, { name: "Terrifying Roar", kind: "once", text: "Every #Player who hears it takes Afraid." }],
@@ -7684,13 +7715,23 @@ function sf(base, key, text, { area = false, ph = "", type = "text", list = fals
   return `<label class="row"><span class="label">${text}</span><input class="write" type="${type}" style="flex:1;min-width:120px" ${attrs} value="${escapeHtml(v)}" placeholder="${escapeHtml(ph)}"></label>`;
 }
 
+/** The 8 result lines a new rolled Move starts with, to be written over. */
+const RESULT_ROWS = `@success You get what you're after.
+@plus And a little more comes with it.
+@threat But it costs you something.
+@failure The Oracle makes a soft Move. Mark 1 Experience.
+@advantage But something small goes your way.
+@worse And things get harder from here.
+@triumph Something great happens too.
+@despair Something bad happens too.`;
+
 /** Controls shown above one Move while its Path or Bond is being edited: name, advances, reorder, delete. */
 function moveControls(base, mi, count, { adv = false } = {}) {
   const m = getRule(`${base}.moves.${mi}`) || {};
   return `<div class="move-ctl">
     <input class="write" data-struct="${escapeHtml(base)}.moves.${mi}|name" value="${escapeHtml(m.name ?? "")}" placeholder="Move name" aria-label="Move name" style="flex:1;min-width:130px">
     ${adv ? `<label class="row" style="gap:3px"><span class="hint">advances</span><select class="write" data-struct="${escapeHtml(base)}.moves.${mi}|adv" data-num="1" aria-label="Advances">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option${(m.adv || 0) === n ? " selected" : ""}>${n}</option>`).join("")}</select></label>
-      ${isOwn(base) ? `<label class="stack" style="flex-basis:100%"><span class="label">What the Move does</span><textarea class="write grow" rows="3" data-struct="${escapeHtml(base)}.moves.${mi}|text" placeholder="When you…">${escapeHtml(m.text ?? "")}</textarea></label>` : ""}
+      ${isOwn(base) ? `<label class="stack" style="flex-basis:100%"><span class="label">What the Move does</span><textarea class="write grow" rows="3" data-struct="${escapeHtml(base)}.moves.${mi}|text" placeholder="When you…">${escapeHtml(m.text ?? "")}</textarea></label>${/^@success /m.test(m.text || "") ? "" : `<button class="btn small outline" data-action="move-results" data-base="${escapeHtml(base)}" data-i="${mi}">＋ Add result lines</button>`}` : ""}
       ${parseAdvances(m).entries.length >= 2 ? "" : `<label class="stack" style="flex-basis:100%"><span class="label">Advance text <span class="hint">(one line per bullet; start a line with ✦ for a bullet)</span></span><textarea class="write grow" rows="${Math.min(10, 2 + String(m.advText || "").split("\n").length)}" data-struct="${escapeHtml(base)}.moves.${mi}|advText" placeholder="Advance this Move:&#10;**Name.** What it does." aria-label="Advance text">${escapeHtml(m.advText ?? "")}</textarea></label>`}
       <input class="write" data-struct="${escapeHtml(base)}.moves.${mi}|flavor" value="${escapeHtml(m.flavor ?? "")}" placeholder="hover text (optional)" aria-label="Hover text" style="flex:1;min-width:130px">` : ""}
     ${adv && parseAdvances(m).entries.length >= 2 ? advEditor(base, mi, m) : ""}
@@ -8487,11 +8528,14 @@ function pathSpendHtml(s) {
     if (ms?.have && k !== first) nMoves++;
     nMoves += Object.keys(ms || {}).filter(x => /^adv\d$/.test(x) && ms[x]).length;
   }));
-  const aP = advTicked("path"), aM = advTicked("pathmove");
+  // Paths also come from the Struggle reward Broaden Your Training, or from the Oracle.
+  const reward = +s.strug?.s1 ? 1 : 0, given = +s.pathExtra || 0;
+  const aP = advTicked("path") + reward + given, aM = advTicked("pathmove");
   const cnt = (n, a) => `<b class="${n > a ? "bad" : ""}">${n}</b> of ${a}`;
   return `<b>Take a Path with the Advancement 'Gain a Path'. Take its other Moves, or advance a Move you have, with 'Gain or advance a Path Move'.</b> Tick what you own.<br>`
-    + `Every Path Move that rolls follows the Move rules: on a Failure the Oracle makes a Move and you mark 1 Experience (2 a Session at most). Success with Threat lets you choose 1 cost.<br>`
-    + `<span class="path-spend">Path Advancements spent: Paths ${cnt(nPaths, aP)}, Moves and Advances ${cnt(nMoves, aM)}</span>`;
+    + `Every Path Move that rolls follows the Move rules: on a Failure the Oracle makes a soft Move and you mark 1 Experience (2 a Session at most). Read the Move's own lines.<br>`
+    + `<span class="path-spend">Path Advancements spent: Paths ${cnt(nPaths, aP)}, Moves and Advances ${cnt(nMoves, aM)}</span>`
+    + `<span class="row" style="gap:4px"><span class="label">${withTip("Extra Paths", "A Path the Oracle gave you, or one from anywhere else. Broaden Your Training is already counted when you tick it in Struggle Resolutions.")}</span>${stepper("pathExtra", 0, 9, null, "Extra Paths")}</span>`;
 }
 function drawPaths() {
   const s = sheet();
@@ -8616,7 +8660,7 @@ function drawBondCard(b, bi) {
     const moves = bond.moves.map((m, mi) => {
       const key = bondMoveKey(ref, m, mi);
       const have = !!b.moves[key];
-      const headRow = `<span class="sub-name">${escapeHtml(m.name)}</span>${have ? pinBtn(`bond:${ref}|${m.name}`, m.name) : ""}${mi === 0 ? '<span class="chip">Core Move</span>' : ""}`;
+      const headRow = `<span class="sub-name">${escapeHtml(m.name)}</span>${have ? pinBtn(`bond:${ref}|${m.name}`, m.name) + rollMoveBtn(m) : ""}${mi === 0 ? '<span class="chip">Core Move</span>' : ""}`;
       return `<div class="sub-move ${have ? "on" : "off"}">${tickBox(`bonds.${bi}.moves.${key}`, !have && count >= bondLimit(b), mi === 0 ? "Have this Core Move" : "Have this Move")}`
         + `<div class="stack">`
         + (editing ? moveControls(base, mi, bond.moves.length) : "")
@@ -8771,7 +8815,7 @@ function drawStruggleCard(pfx = "sc", extraIdx = null) {
       : "";
     const moves = st.moves.map((m, mi) =>
       `<div class="sub-move"><span></span><div class="stack">`
-      + `<div class="row"><span class="sub-name">${escapeHtml(m.name)}</span>${pinBtn(`strug:${st.name}|${m.name}`, m.name)}${kindChip(m.kind)}</div>`
+      + `<div class="row"><span class="sub-name">${escapeHtml(m.name)}</span>${pinBtn(`strug:${st.name}|${m.name}`, m.name)}${kindChip(m.kind)}${extraIdx == null ? rollMoveBtn(m) : ""}</div>`
       + ruleText(`${base}.moves.${mi}.text`)
       + (st.track?.boxes && new RegExp("\\bmark(s)? (a|an|1|one|\\d+) " + singularLabel(st.track.label).replace(/^(an?|1) /, "").slice(0, 5), "i").test(m.text)
           ? `<div class="row"><button class="btn small" data-action="step" data-path="${pfx}.track" data-d="1" data-min="0" data-max="${st.track.boxes}">Mark ${escapeHtml(singularLabel(st.track.label))}</button><span class="hint">${escapeHtml(st.track.label)}: ${+getField(pfx + ".track") || 0} / ${st.track.boxes}</span></div>` : "")
@@ -9082,7 +9126,7 @@ const SHEET_SECTIONS = {
   },
 
   startingMove: drawStartingMoveSection,
-  gadgets() { return ""; },   // Gadgets are built on the Class Options tab now (merged with Gadget Features).
+  gadgets() { return ""; },   // Gadgets are built on the Class Options tab.
 
   relationships() {
     const s = sheet();
@@ -9208,6 +9252,7 @@ const SHEET_SECTIONS = {
         + (t ? `<div class="tal-text">${ruleText(`ref.talents.${ti}.rules`)}`
           + (() => { const om = /once (?:per|a|between) (session|scene|fight|camp|day|settlement|enjoy downtime)/i.exec(t.rules || ""); return om ? `<label class="row used-row" style="gap:4px">${tickBox(`talentUsed.${i}`, 0, "Used")}${withTip("<b>Used this " + om[1].toLowerCase() + "</b>", "Once per " + om[1].toLowerCase() + ". Tick it when used. " + ["New Scene, Make Camp and End the Session clear it.", "Make Camp and End the Session clear it.", "End the Session clears it."][usedScope(t.rules)])}</label>` : ""; })()
           + (() => { const mm = /You have (\d+) ([A-Z]\w+)\.[^]*?come back when you \*?Make Camp/.exec(t.rules || ""); return mm ? `<div class="row used-row" style="gap:4px">${Array.from({ length: Math.min(+mm[1], 9) }, (_, k) => tickBox(`talentMarks.${i}.${k}`, 0, mm[2] + " " + (k + 1))).join("")}${withTip("<b>" + escapeHtml(mm[2]) + "</b>", "Tick one each time you use one. Make Camp clears them.")}</div>` : ""; })()
+          + talExtras(i, t)
           + notesBox(`talentNotes.${i}`, "Add notes", { min: 50, placeholder: "What you chose, details, how you use it" }) + `</div>` : "")
         + (i > 1 ? `<button class="remove" data-action="tal-del" data-i="${i}" aria-label="Remove this Talent" title="Remove this Talent">×</button>` : "") + `</div>`;
     };
@@ -9445,7 +9490,7 @@ function ownFeatsHtml() {
   if (!extrasOn() && !ownList("feats").length) return "";
   const cls = Object.keys(E2R().classes || {}).sort((a, b) => (b === sheet().cls) - (a === sheet().cls));
   const used = f => oncePer(f.text) ? `<label class="row hint">${tickBox(`e2.own.feats.${f.i}.used`, false, `${f.name || "Feat"} used`)} used this ${SCOPE_WORD[usedScope(f.text)]}</label>` : "";
-  const rows = ownFeats().map(f => `<div class="own-row on"><div class="stack">${f.c ? `<b>${escapeHtml(f.name)} <span class="hint">${escapeHtml(classById[f.c]?.name || "")} ${f.kind}</span></b><div class="hint keep">${e2fmt(f.text)}</div>${e2PickNote(f)}` : textBox(`e2.own.feats.${f.i}.n`, 'placeholder="Feat" aria-label="Your own Feat"') + textBox(`e2.own.feats.${f.i}.t`, 'placeholder="What it does" aria-label="What this Feat does"')}${used(f)}${f.c ? `<div>${notesBox(`e2.own.feats.${f.i}.note`, "Add notes", { min: 50, placeholder: "Details, uses, how it works for you" })}</div>` : ""}</div><button class="remove" data-action="own-del" data-k="feats" data-i="${f.i}" aria-label="Remove ${escapeHtml(f.name || "Feat")}">×</button></div>`).join("");
+  const rows = ownFeats().map(f => `<div class="own-row on"><div class="stack">${f.c ? `<b>${escapeHtml(f.name)} <span class="hint">${escapeHtml(classById[f.c]?.name || "")} ${f.kind}</span></b><div class="hint keep">${e2fmt(f.text)}</div>${e2PickNote(f)}` : textBox(`e2.own.feats.${f.i}.n`, 'placeholder="Feat" aria-label="Your own Feat"') + textBox(`e2.own.feats.${f.i}.t`, 'placeholder="What it does" aria-label="What this Feat does"')}${used(f)}${staysOn(f.text) ? activeTick(`e2.own.feats.${f.i}.active`, f.name || "Feat") : ""}${f.c ? `<div>${notesBox(`e2.own.feats.${f.i}.note`, "Add notes", { min: 50, placeholder: "Details, uses, how it works for you" })}</div>` : ""}</div><button class="remove" data-action="own-del" data-k="feats" data-i="${f.i}" aria-label="Remove ${escapeHtml(f.name || "Feat")}">×</button></div>`).join("");
   return `<div class="move-heading">${withTip("Extra Feats", "For anything that gives you a Feat, Class Feature or capstone beyond your Levels. Take one from any class, or write your own.", "label")}</div><div class="own-list">${rows}
     ${extrasOn() ? `<select class="write" data-own-feat aria-label="Add a Feat"><option value="">＋ Add a Feat…</option>${cls.map(c => `<optgroup label="${escapeHtml(classById[c]?.name || c)}">${featsOf(c).filter(f => !(c === sheet().cls && e2Has(f.name)) && !ownList("feats").some(x => x.c === c && x.n === f.name)).map(f => `<option value="${escapeHtml(c + "|" + f.name)}">${escapeHtml(f.name)}</option>`).join("")}</optgroup>`).join("")}<option value="own">${OWN_PICK}</option></select>` : ""}</div>`;
 }
@@ -9607,6 +9652,19 @@ function rolledMoves() {
   }
   return [...own, ...(E2R().moves || []).filter(m => /^@success/m.test(m.md))];
 }
+/** The costs this character's own magic offers on a Success with Threat. */
+function spellCosts() {
+  const s = sheet(), out = []; if (!s?.e2) return out;
+  if (s.cls === "weaver") out.push("<b>Your magic's own cost, <i>Forgotten</i>:</b> lose 1 Prepared School until you next <i>Make Camp</i>.");
+  (s.talents || []).forEach((n, i) => { const pick = n === "Minor Magic" && s.talentPick?.[i]; if (n === "Minor Magic") out.push(`<b>Minor Magic, <i>Forgotten</i>:</b> lose ${pick ? escapeHtml(pick) : "that School"} until you next <i>Make Camp</i>.`); });
+  if (s.cls === "conduit") {
+    const f = s.move?.fields || {}, own = String(f[5] || "").trim();
+    const opts = (charClass().move?.blocks || []).find(b => b.k === 4)?.opts || [];
+    const o = opts.find(x => x.name === f[4]), text = o ? o.text : own;
+    if (text) out.push(`<b>Your Price${o ? `, <i>${escapeHtml(o.name)}</i>` : ""}:</b> ${e2inline(text)} Take it instead of any other cost, and your next Spell adds 1 ${e2Die("boost")} die.`);
+  }
+  return out;
+}
 /** What the roll means, one line for each thing that applies. With a Move chosen, the Move's own lines say it. */
 function e2MeaningHtml(r, move) {
   const n = r.net, adv = Math.max(0, n.adv), thr = Math.max(0, -n.adv), out = [];
@@ -9619,6 +9677,7 @@ function e2MeaningHtml(r, move) {
     if (n.despair) out.push(`<b>Despair:</b> the Move's Despair line happens too${r.success ? ". You still succeed" : ""}.`);
   } else if (n.triumph && !r.success && /^@triumph [^\n]*:\s*$/m.test(m.md)) out.push("You still fail, so choose something from the Triumph list that makes sense.");
   if (r.success && adv >= 2) out.push("<b>2 or more Advantage:</b> instead of the extra, you can clear 1 Condition or take another Maneuver.");
+  if (r.success && thr && m && /^(Cast|Unleash) a Spell$/.test(m.name)) out.push(...spellCosts());
   if (r.success && thr >= 3) out.push("<b>3 or more Threat:</b> the Oracle chooses a second cost.");
   if (!r.success && thr >= 3) out.push("<b>3 or more Threat:</b> the Oracle's Move is a hard one.");
   return (m ? `<div class="rules e2-got">${e2md(m.md, e2ResultKeys(r))}</div>` : "") + (out.length ? `<ul class="e2-adds">${out.map(x => `<li>${x}</li>`).join("")}</ul>` : "");
@@ -9801,8 +9860,12 @@ function armorBrawn(info) {
 function armorTooHeavy() {
   const s = sheet(); if (!s?.e2) return false;
   const a = equippedArmor(); if (!a) return false;
-  return (+e2().stats?.Brawn || 0) < armorBrawn(itemInfo(a));
+  return (+e2().stats?.Brawn || 0) < armorNeed(a);
 }
+/** True when a second armor is worn with this one as a layer. */
+const isLayered = a => bodyArmors().some(x => x.uid !== a.uid && [a, x].some(q => hasTag(itemInfo(q), "Underlayer") || hasTag(itemInfo(q), "Overlayer")));
+/** The Brawn the armor you wear asks for: 1 more while layered. */
+const armorNeed = a => armorBrawn(itemInfo(a)) + (isLayered(a) ? 1 : 0);
 function e2ArmorHtml() {
   const list = bodyArmors(), a = equippedArmor();
   if (!list.length) return `<div class="hint keep">You aren't wearing armor. Add some on the Inventory tab.</div>`;
@@ -9812,7 +9875,7 @@ function e2ArmorHtml() {
   const i = sheet().inv.indexOf(a), tags = (info.tags || []).join(" ");
   return `<div class="row armor-pick">${sel}<span class="row" style="gap:4px"><span class="label">Uses</span>${stepper(`inv.${i}.uses`, 0, max != null ? +max : 99, null, "Armor Uses")}${max != null ? `<span class="hint">of ${escapeHtml(max)}</span>` : ""}</span></div>
     ${tags ? `<div class="rules e2-armor-tags">${formatRules(tags)}</div>` : `<div class="hint keep">This armor has no tags: it doesn't stop ᴅᴍɢ.</div>`}
-    ${(() => { const need = armorBrawn(info), have = +e2().stats?.Brawn || 0; return need ? (have < need ? `<div class="callout bad">Needs Brawn ${need}; yours is ${have}. You're <b>Encumbered</b> while you wear it.</div>` : `<div class="hint keep">Needs Brawn ${need}; yours is ${have}.</div>`) : `<div class="hint keep">Needs no Brawn.</div>`; })()}`;
+    ${(() => { const need = armorNeed(a), have = +e2().stats?.Brawn || 0, lay = isLayered(a) ? " (1 more for the layer)" : ""; return need ? (have < need ? `<div class="callout bad">Needs Brawn ${need}${lay}; yours is ${have}. You're <b>Encumbered</b> while you wear it.</div>` : `<div class="hint keep">Needs Brawn ${need}${lay}; yours is ${have}.</div>`) : `<div class="hint keep">Needs no Brawn.</div>`; })()}`;
 }
 
 function e2WoundsSection() {
@@ -10060,7 +10123,7 @@ const e2TalentsHtml = () => `<div class="move-heading">${withTip("Talents", "Two
 ["vigor", "debilities", "burdens", "quests", "growth", "afflictions", "talents"].forEach(k => { delete SHEET_SECTIONS[k]; });
 {
   const startingMove = SHEET_SECTIONS.startingMove;
-  // A rebuilt class's old Starting Move (the Warrior's 7-rank Fighting Styles) is replaced by its Levels box.
+  // A saved class Starting Move that has a Levels box is replaced by that box.
   SHEET_SECTIONS.startingMove = () => e2Class() && !e2Class().keepStartingMove ? "" : startingMove();
 }
 Object.assign(SECTION_NAMES, { stats: "Stats", turn: "Your turn", training: "Ancestry, Traits & Training", wounds: "HP, Strain & Debilities", atHand: "At Hand", conditions: "Conditions", levels: "Levels & Class Features" });
@@ -10177,7 +10240,7 @@ function sheetOrder() {
   const ownIds = s.custom.sections.map((_, i) => "own" + i);
 
   // Class-specific extras (Minor/Major Arts, Gadget Features, Formulas, Hallmarks & Blueprints)
-  // now live in the dedicated "Class Options" tab.
+  // live in the dedicated "Class Options" tab.
   const all = [
     ...Object.keys(SHEET_SECTIONS),
     ...ownIds,
@@ -10500,7 +10563,16 @@ document.addEventListener("pointerup", e => {
 function itemBoxes(html, p) {
   const i = (sheet()?.inv || []).indexOf(p); if (i < 0) return html;
   let k = 0;
-  return html.replace(/☐(?:\s*☐)*/g, run => pips(`inv.${i}.boxes.${k++}`, (run.match(/☐/g) || []).length, "Boxes").replace(/^<div /, '<span ').replace(/<\/div>$/, "</span>"));
+  return artifactMoves(html.replace(/☐(?:\s*☐)*/g, run => pips(`inv.${i}.boxes.${k++}`, (run.match(/☐/g) || []).length, "Boxes").replace(/^<div /, '<span ').replace(/<\/div>$/, "</span>")), p, i);
+}
+/** Paragraphs on an Artifact that are rules about its track, not Moves you unlock. */
+const ART_NOT_MOVES = /^(Starting Move|The Cycle|Dragon at Last|Your Ruin|Transcendence)$/;
+/** Under an Artifact's track, how Moves open; above each Advanced Move, a tick for having it. */
+function artifactMoves(html, p, i) {
+  if (itemInfo(p).type !== "Artifact" || !/Starting Move:/.test(html)) return html;
+  return html.replace(/<span class="pips"[\s\S]*?<\/button><\/span>/, m => /The Cycle:/.test(itemInfo(p).details || "") ? m : m + `<span class="hint keep art-rule">Mark the fifth box: clear the track and unlock 1 Move below.</span>`)
+    .replace(/<p>(?:<(?:b|strong)>([A-Z][A-Za-z'’ -]{2,40})[.:]|([A-Z][A-Za-z'’ -]{2,40}):)/g, (m, b, c) => { const name = b || c; return ART_NOT_MOVES.test(name) ? m
+      : `<label class="row art-tick">${tickBox(`inv.${i}.unlocked.${dotless(name)}`, 0, name + " unlocked")}<span class="hint">Unlocked</span></label>` + m; });
 }
 function itemDetailHtml(d) {
   const nl = String(d || "").indexOf("\n");
@@ -10681,6 +10753,11 @@ function whyNotFit(group, p, x, y, turned) {
     const o = sheet().inv.filter(q => q !== p && q.area === "body").find(q => { const i = itemInfo(q); return i.type === "Armor" && !hasTag(i, "Underlayer") && !hasTag(i, "Overlayer"); });
     if (o) return `You already wear ${o.custom?.name || o.name}. Only an #Underlayer or #Overlayer armor goes with it.`;
   }
+  if (group.id === "body" && info.type === "Armor") {
+    // One Primary and one Secondary: never a third.
+    const worn = sheet().inv.filter(q => q !== p && q.area === "body" && itemInfo(q).type === "Armor");
+    if (worn.length >= 2) return `You already wear two armors (${worn.map(q => q.custom?.name || q.name).join(" and ")}). Take one off first.`;
+  }
   if (group.carrier && group.name === "Belt Pouch" && size > 1) return `Belt Pouch holds 1-slot items only.`;
   // 1b. What you can wear together: one pack on your back, one Weapon Harness over it,
   //     up to two different side carriers, and a Hidden Pocket. Never two of the same carrier.
@@ -10790,7 +10867,7 @@ function packItem(p, prefer = homeFor(p)) {
   return false;
 }
 
-/** Some items grew in v1.82 (Heavy armor, Backpacks, big kits). Re-pack anything that no longer fits where it was. */
+/** Re-packs anything that no longer fits where it was (some items take more slots than a saved layout gave them). */
 function sizeMigrate() {
   const s = sheet(); if (!s?.inv) return;
   const body = s.inv.filter(p => p.area === "body");
@@ -10855,6 +10932,37 @@ function alreadyCarried(name) {
     && r.type !== "Trinket"
     && name !== "Loose Coin" && name !== "Coin Purse"
     && !/^Ammunition/.test(name);
+}
+
+/** Asks the price (half the listed cost to start), then trades the item for Coin. */
+function sellDialog(uid) {
+  const p = sheet().inv.find(x => x.uid === uid); if (!p) return;
+  const info = itemInfo(p), name = p.custom?.name || info.name;
+  const cost = +(/\d[\d,]*/.exec(String(info.cost || "")) || ["0"])[0].replace(/,/g, "");
+  openDialog(`Sell ${name}`,
+    `<label class="row"><span class="label">Coin you get</span><input class="write num" type="number" min="0" inputmode="numeric" id="sellCoin" value="${Math.floor(cost / 2)}"></label>`
+    + `<div class="hint keep">${cost ? `Listed cost: ${cost} Coin.` : "It has no listed cost."} Change the number to the price you agreed on.</div>`
+    + `<div class="toolbar"><button class="btn" data-action="dialog-save">Sell</button><button class="btn outline" data-action="dialog-close">Cancel</button></div>`,
+    () => sellItem(uid, Math.max(0, Math.min(100000, Math.floor(+$("#sellCoin").value || 0)))));
+}
+/** Coin fills the purses you carry, then new ones. What has no free slot is Set down. */
+function sellItem(uid, coin) {
+  const s = sheet(), p = s.inv.find(x => x.uid === uid); if (!p) return;
+  const name = p.custom?.name || itemInfo(p).name;
+  s.inv = s.inv.filter(x => x !== p);
+  if (selectedItem === uid) selectedItem = null;
+  dropOrphans();
+  let left = coin, down = 0;
+  const cap = q => q.name === "Coin Purse" ? 250 : 25;
+  for (const q of s.inv) if (left && q.coin != null && q.area !== "ground") { const n = Math.max(0, Math.min(left, cap(q) - (+q.coin || 0))); q.coin = (+q.coin || 0) + n; left -= n; }
+  while (left > 0) {
+    const q = addItem(left > 25 ? "Coin Purse" : "Loose Coin"); if (!q) break;
+    q.coin = Math.min(left, cap(q)); left -= q.coin;
+    if (q.area === "ground") down += q.coin;
+  }
+  lastSnapAt = 0;   // selling is its own Undo step
+  changed(true);
+  setStatus(`Sold ${name} for ${coin} Coin.` + (down ? ` No free slot for ${down} Coin: it's in Set down.` : ""));
 }
 
 const coinTotal = () =>
@@ -11390,6 +11498,7 @@ function drawItemDetail(p) {
       ${p.custom?.made ? (itemRules(p.name) && !itemRules(p.name).hidden ? `<button class="btn small outline" data-action="item-uncustom" data-tip="Go back to the printed version of this item.">↺ Back to original</button>` : "") : p.custom?.sig || p.custom?.gadget ? `<span class="hint">Change this one in its builder (${p.custom.sig ? "Paths" : "Class Options"}).</span>` : `<button class="btn small outline" data-action="item-customize" data-tip="Change anything about this item: its name, ᴅᴍɢ, range, Stats, tags, words, size and more.">✎ Edit item</button>`}
       <button class="btn small outline" data-action="item-pin" data-uid="${escapeHtml(p.uid)}">${isPinned(p) ? "Unpin from sheet" : ico("pin") + " Pin to sheet"}</button>
       ${/Study a Book/i.test(info.details || "") ? `<button class="btn small" data-action="item-read" data-tip="Spend the Scene reading it, then clear what it names.">Finish reading</button>` : ""}
+      ${p.coin == null ? `<button class="btn small outline" data-action="item-sell" data-tip="Trade it for Coin. You say the price.">Sell</button>` : ""}
       <button class="btn small" data-action="item-remove">Remove</button>
       <button class="btn small outline" data-action="item-close">Close</button>
     </div>
@@ -11880,11 +11989,11 @@ function drawGroupTab() {
     return `<div class="path-slot" data-spec-slot="${si}" style="${sp.wide ? "grid-column:1/-1;" : sp.col ? `grid-column:${Math.min(sp.col, pathCols())};` : ""}">` + section("spec-" + si, escapeHtml(cat.name), body, { extra: tools, notes: false, onBoard: false, cls: "tinted" + (sp.en ? "" : " spec-off"), style: `--class:${color};--accent:${color};--hue:${color};` }) + `</div>`;
   }).join("");
   const opts = G.groups.map((gr, gi) => `<optgroup label="${escapeHtml(gr.name)}">${gr.cats.map((c, ci) => g.specs.some(x => x.g === gr.name && x.c === c.name) ? "" : `<option value="${gi}|${ci}">${escapeHtml(c.name)}</option>`).join("")}</optgroup>`).join("");
-  const progress = `<div class="row"><span class="label">${withTip("Progress", G.steps[0]?.body || "")}</span>${window.BH_CLOUD && !canOracle() ? `<span class="chip" data-tip="The Oracle marks Group Progress for the whole table when you End the Session.">${+s.grp?.prog || 0} / 3 · marked by the Oracle</span>` : pips("grp.prog", 3, "Group Progress")}<span class="label" style="margin-left:14px">${withTip("Level", G.steps[1]?.body || "")}</span>${stepper("grp.level", 1, 99, null, "Group Level")}</div>`;
+  const progress = `<div class="row"><span class="label">${withTip("Progress", G.steps[0]?.body || "")}</span>${window.BH_CLOUD && !canOracle() ? `<span class="chip" data-tip="The Oracle marks Group Progress for the whole table when you End the Session.">${+s.grp?.prog || 0} / 3 · marked by the Oracle</span>` : pips("grp.prog", 3, "Group Progress")}<span class="grp-lv" style="margin-left:14px"><span class="label">${withTip("Level", G.steps[1]?.body || "")}</span>${stepper("grp.level", 1, 99, null, "Group Level")}</span></div>`;
   return section("groupHeader", "Your Group",
       `<div class="hint">One sheet for the whole group's progress. Link it to a shared Group so everyone's sheet stays the same.</div>` + grpLinkHtml()
       + `<div class="grp-top">${tg && !isRO() && !g.link ? `<button class="btn small outline" data-action="grp-sync" title="Copy the name and members of your Table group onto this sheet">↻ Use Table group “${escapeHtml(tg.name)}”</button>` : ""}<label class="stack"><span class="label">Group name</span>${textBox("grp.name", 'placeholder="What is your group called?"')}</label>`
-      + `<label class="stack"><span class="label">${g.link ? "Others in it" : "Members"}</span>${textBox("grp.members", g.link ? 'placeholder="Hirelings, allies, a pet… (linked characters fill in above)"' : 'placeholder="Who is in it?"')}</label></div>`
+      + `<label class="stack"><span class="label">${g.link ? "Who's in it" : "Members"}</span>${textBox("grp.members", g.link ? 'placeholder="Hirelings, allies, a pet… (linked characters fill in above)"' : 'placeholder="Who is in it?"')}</label></div>`
       + progress
       + `<details class="grp-rules"><summary><b>How group progress works</b></summary>${G.steps.map((x, i) => `<div class="rcard" style="--cc:${CAT_HUES[i]}"><div class="rc-head"><b class="rc-name">${escapeHtml(x.name)}</b></div>${formatRules(x.body)}</div>`).join("")}</details>`,
       { notes: false, onBoard: false })
@@ -14020,6 +14129,7 @@ function lookState() {
     stats: E2_STATS.map(n => ({ name: n, v: +e.stats?.[n] || 0, key: e.key === n })) };
 }
 function render({ top = false } = {}) {
+  document.body.classList.toggle("ro-sheet", isRO());   // someone else's sheet: no guide or layout tools
   requestAnimationFrame(() => { BHLook.after(lookState()); e2WoundFlash(); showRolled(); });
   BHBook.before(bookKey(), bookOrder); requestAnimationFrame(() => BHBook.after());
   drawVersion();
@@ -14607,7 +14717,7 @@ document.addEventListener("click", e => {
     case "e2-pers-add": e2().pers.push(""); changed(true); break;
     case "tal-add": { const s = sheet(); s.talents = s.talents || ["", ""]; while (s.talents.length < 2) s.talents.push(""); s.talents.push(""); changed(true); break; }
     case "tal-del": { const s = sheet(), d = +el.dataset.i; s.talents.splice(d, 1);
-      for (const k of ["talentUsed", "talentNotes", "talentMarks"]) { const o = s[k] || {}, nw = {}; for (const [i, v] of Object.entries(o)) { if (+i < d) nw[i] = v; else if (+i > d) nw[+i - 1] = v; } s[k] = nw; }
+      for (const k of ["talentUsed", "talentNotes", "talentMarks", "talentPick", "talentActive"]) { const o = s[k] || {}, nw = {}; for (const [i, v] of Object.entries(o)) { if (+i < d) nw[i] = v; else if (+i > d) nw[+i - 1] = v; } s[k] = nw; }
       changed(true); break; }
     case "e2-pers-del": e2().pers.splice(+el.dataset.i, 1); changed(true); break;
     case "e2-train-add": e2().train.push({ w: "", r: 1 }); changed(true); break;
@@ -14711,6 +14821,12 @@ document.addEventListener("click", e => {
       changed(true);
       break;
     }
+    case "roll-move": {
+      const m = rolledMoves().find(x => x.name === el.dataset.n); if (!m) break;
+      Object.assign(rollerState, { open: true, e2move: m.name, e2stat: moveStat(m.md) || rollerState.e2stat });
+      drawRoller();
+      break;
+    }
     case "add-row":
       getField(el.dataset.list).push(copy(NEW_ROWS[el.dataset.kind]));
       changed(true);
@@ -14764,6 +14880,13 @@ document.addEventListener("click", e => {
       arr.push(el.dataset.kind === "path"
         ? { id: newId(), name: "New Move", flavor: "", text: "", adv: 0, advText: "" }
         : { id: newId(), name: "New Move", text: "" });
+      afterStruct(el.dataset.base);
+      break;
+    }
+    case "move-results": {
+      const m = getRule(`${el.dataset.base}.moves.${el.dataset.i}`); if (!m || /^@success /m.test(m.text || "")) break;
+      const start = String(m.text || "").trim() || "When you **do something risky**, roll +AGI.";
+      setRule(`${el.dataset.base}.moves.${el.dataset.i}.text`, start + "\n\n" + RESULT_ROWS);
       afterStruct(el.dataset.base);
       break;
     }
@@ -15076,6 +15199,7 @@ document.addEventListener("click", e => {
       if (/When the Scene ends,[^.]*clear (all )?(your )?Strain/i.test(t)) { e.strain = 0; done.push("Strain cleared"); }
       changed(true); setStatus(`${p.custom?.name || p.name} read: ${done.join(", ") || "do what the Book says when the Scene ends"}.`); break;
     }
+    case "item-sell": sellDialog(selectedItem); break;
     case "item-remove":
       s.inv = s.inv.filter(p => p.uid !== selectedItem);
       selectedItem = null;
@@ -15258,7 +15382,7 @@ document.addEventListener("click", e => {
     case "new-session": {
       s.paths.forEach(p => Object.values(p.moves || {}).forEach(ms => { delete ms.used; delete ms.advUsed0; }));
       (s.grp?.specs || []).forEach(sp => Object.values(sp.moves || {}).forEach(ms => { delete ms.used; }));
-      s.talentUsed = {}; s.cardUsed = {};
+      s.talentUsed = {}; s.talentActive = {}; s.cardUsed = {};
       setStatus("Cleared every used-this-session box");
       changed(true); break;
     }
@@ -16762,6 +16886,7 @@ function drawRoller() {
      const dieBtn = k => `<span class="rl-die">${e2Die(k)}<button class="btn small outline" data-rl="e2adj" data-k="${k}" data-d="-1" aria-label="One less ${k} die">−</button><b>${P.pool[k] || 0}</b><button class="btn small outline" data-rl="e2adj" data-k="${k}" data-d="1" aria-label="One more ${k} die">+</button></span>`;
      const diffs = E2R().difficulties || [];
      return `<div class="rl-sec"><div class="rl-t">Move roll</div>
+    ${R_.e2move ? `<div class="hint keep rl-move">Move: <b>${escapeHtml(R_.e2move)}</b> <button class="btn small outline" data-rl="e2nomove">Any Move</button></div>` : ""}
     <div class="rl-line"><label>Stat <select class="write" data-rl="e2stat">${E2_STATS.map(x => `<option value="${x}" ${st === x ? "selected" : ""}>${E2_SHORT[x]} ${x} ${+e.stats[x] || 0}</option>`).join("")}</select></label>
      <label>Training <select class="write" data-rl="e2train"><option value="">none</option>${e.train.map((t, i) => t.w ? `<option value="${i}" ${String(tr) === String(i) ? "selected" : ""}>${escapeHtml(t.w)} ${+t.r || 0}</option>` : "").join("")}</select></label></div>
     <div class="rl-line"><label>Difficulty <select class="write" data-rl="e2diff">${diffs.map((d, i) => `<option value="${i}" ${+(R_.e2diff ?? 2) === i ? "selected" : ""}>${d} (${i})</option>`).join("")}</select></label>
@@ -16815,6 +16940,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest?.("[data-rl]"); if (!b || b.tagName === "SELECT" || b.tagName === "INPUT") return;
   const k = b.dataset.rl;
   if (k === "close") { rollerState.open = false; drawRoller(); }
+  else if (k === "e2nomove") { rollerState.e2move = ""; drawRoller(); }
   else if (k === "mode") { rollerState.mode = b.dataset.v; drawRoller(); }
   else if (k === "dmgMode") { rollerState.dmgMode = b.dataset.v; drawRoller(); }
   else if (k === "roll" || k === "dmg") doRoll(k);
