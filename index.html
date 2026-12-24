@@ -1403,8 +1403,6 @@ textarea.grow { resize: none; overflow: hidden; min-height: 34px; display: block
 
 .camp-skill { display: flex; gap: 8px; align-items: flex-start; padding: 5px 8px; border: 1px solid var(--rule); border-radius: 8px; margin: 4px 0; }
 .camp-skill.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--paper)); }
-.pin-card { border: 1.5px solid var(--rule); border-radius: 8px; padding: 6px 8px; margin: 5px 0; display: grid; gap: 4px; background: var(--paper); }
-.pin-name { font-size: 16px; flex: 1; }
 .pin-tags { display: flex; flex-wrap: wrap; gap: 4px; }
 
 .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; align-items: start; margin-top: 8px; }
@@ -1427,8 +1425,7 @@ textarea.grow { resize: none; overflow: hidden; min-height: 34px; display: block
 .stat-picks { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
 .qd-def { display: block !important; margin: 6px 0; padding: 4px 8px; border-left: 3px solid var(--accent); }
 .qd-k { display: block; font: 800 12.5px var(--caps); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-.talent-card { margin-top: 6px; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 8px; background: var(--tint); }
-.talent-name { font-size: 17px; }
+
 .quirk-desc { margin: 4px 0; font-size: 14.5px; }
 
 .bondmate { border: 2px solid var(--bc); border-left-width: 8px; border-radius: 10px; margin: 14px 0 !important; padding: 0 0 8px !important; background: var(--paper); }
@@ -1696,8 +1693,12 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-sb-row .hint { font-size: 11.5px; }
 .e2-sb-status { font-weight: 700; margin: 6px 0; color: #8a1c1c; } .e2-sb-status.ok { color: #2d6b2d; }
 .e2-sb-closed { margin-bottom: 6px; }
-.e2-tal-x { display: flex; gap: 4px; align-items: flex-start; } .e2-tal-x > .stack { flex: 1; min-width: 0; }
-.e2-talents { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 16px; }
+.e2-talents { display: grid; }
+.tal-row { position: relative; display: grid; grid-template-columns: minmax(150px, 190px) minmax(0, 1fr); gap: 4px 14px; padding: 8px 18px 8px 0; border-bottom: 1px dotted var(--line, #d8c9a8); align-items: start; }
+.tal-side { display: grid; gap: 3px; } .tal-side select, .tal-side .bh-dd { width: 100%; font-weight: 700; }
+.tal-meta { display: flex; align-items: center; min-height: 18px; } .tal-cat { font: 700 10.5px var(--caps); letter-spacing: .04em; color: var(--muted, #7a6a55); }
+.tal-text > .rules > p:first-child { margin-top: 2px; } .tal-row > .remove { position: absolute; right: -4px; top: 6px; }
+@media (max-width: 640px) { .tal-row { grid-template-columns: minmax(0, 1fr); } }
 .e2-hp-cols .e2-debs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .e2-armor-tags { font-size: 14px; margin-top: 4px; }
 .e2-cond { align-items: flex-start; }
@@ -1712,7 +1713,48 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-move .e2-also { margin-top: 6px; padding-top: 5px; border-top: 1px dashed var(--rule); font-size: 12.5px; }
 .e2-turn-chips { margin-top: -4px; } .e2-turn-chips .label { align-self: center; margin-right: 2px; }
 .e2-thp { gap: 6px; margin: 4px 0 2px; align-items: center; }
-.e2-strain { gap: 6px; margin: 0 0 6px; align-items: center; }
+.e2-strain { --st: #b35c12; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 6px 0; padding: 8px 12px; border: 2px solid var(--st); border-radius: 8px; background: color-mix(in srgb, var(--st) 9%, transparent); }
+.st-name { font: 700 17px var(--caps); letter-spacing: .04em; color: var(--st); }
+.st-boxes { display: flex; gap: 6px; }
+.st-box { width: 46px; height: 28px; padding: 0; border: 2px solid var(--st); border-radius: 5px; background: var(--paper); cursor: pointer; }
+.st-box:hover { background: color-mix(in srgb, var(--st) 30%, var(--paper)); }
+.st-box[aria-pressed="true"] { background: repeating-linear-gradient(115deg, var(--st) 0 7px, color-mix(in srgb, var(--st) 78%, #000) 7px 10px); }
+.st-say { font-size: 14.5px; } .st-say b { color: var(--st); }
+.e2-strain.full { background: color-mix(in srgb, var(--st) 24%, transparent); }
+.e2-extra { gap: 4px 22px; flex-wrap: wrap; } .e2-breath { gap: 8px; } .e2-breath.out .br-say { color: #a8322a; }
+/* A Wound: the box turns red and says which rolls it hurts. */
+.e2-wounded { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 7px 12px; border-radius: 7px; background: #9c231c; color: #fff; font-size: 15px; }
+.e2-wounded b { font: 700 17px var(--caps); letter-spacing: .04em; } .wd-care { margin-left: auto; font: 700 11px var(--caps); letter-spacing: .05em; border: 1px solid #ffffff99; border-radius: 10px; padding: 1px 8px; }
+.e2-wounded.patched { background: #7d4a35; } .e2-wounded.medicine { background: #5d5a4b; }
+.wd-ico { width: 24px; height: 24px; flex: none; --wd-crack: #9c231c; }
+.section.wounded { border-color: #9c231c !important; box-shadow: 0 0 0 2px #9c231c, var(--shadow, 0 1px 3px #0003); } .section.wounded > .section-head { background: #9c231c; color: #fff; }
+.wd-n { font: 700 13px var(--caps); letter-spacing: .04em; }
+.dialog:has(.e2-deb-pick) .dialog-head { background: #9c231c; color: #fff; } .dialog:has(.e2-deb-pick) { box-shadow: 0 0 0 3px #9c231c, 0 12px 50px #0008; }
+#wd-flash { position: fixed; inset: 0; z-index: 9645; pointer-events: none; display: grid; place-items: center; background: radial-gradient(transparent 38%, #9c231ce6); }
+#wd-flash > div { display: grid; justify-items: center; gap: 4px; padding: 18px 44px; border-radius: 10px; background: #9c231c; color: #fff; box-shadow: 0 10px 50px #0009; font-size: 18px; } #wd-flash .wd-ico { width: 52px; height: 52px; } #wd-flash strong { font: 700 40px/1.1 var(--caps); }
+.g-item.g-hp.wounded { border-color: #9c231c; box-shadow: inset 0 0 0 1px #9c231c; } .g-hp.wounded .g-chip { background: #9c231c; color: #fff; border-color: #9c231c; }
+.g-st { display: inline-flex; gap: 3px; } .g-st i { width: 14px; height: 11px; border: 1.75px solid #b35c12; border-radius: 3px; } .g-st i.on { background: #b35c12; } .g-item.g-strain { border-color: #b35c1288; } .g-item.g-strain.full { border-color: #b35c12; box-shadow: inset 0 0 0 1px #b35c12; }
+/* Conditions: the five feelings in full; the rest are names until marked, or until there's room for them. */
+.cond-again { margin-left: auto; white-space: nowrap; }
+.e2-others { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 2px; } .e2-others .e2-cond { border-bottom: 0; } .e2-others .cond-t { display: none; } .e2-cond .e2-ends { display: block; }
+.e2-others .e2-cond.on, .roomy .e2-others .e2-cond { flex: 1 1 100%; } .e2-others .e2-cond.on .cond-t, .roomy .e2-others .cond-t { display: inline; }
+.roomy.brief .e2-others .e2-cond:not(.on) .e2-ends { display: none; } .roomy.two .e2-others { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+.section.stretched:is([data-section="conditions"], [data-section="training"]):not(.closed) { display: flex; flex-direction: column; } .section.stretched:is([data-section="conditions"], [data-section="training"]) > .section-body { flex: 1; align-content: space-between; }
+.e2-cond.on b, .e2-deb.on b { color: color-mix(in srgb, #b8322a 66%, var(--ink)); } .e2-deb.on { border-width: 2.5px; background: color-mix(in srgb, #b8322a 14%, transparent); }
+.st-name, .st-say b, .g-strain b { color: color-mix(in srgb, #c4660f 72%, var(--ink)) !important; }
+.tv-card .e2-wounded { margin-bottom: 6px; }
+.e2-cond.on { background: color-mix(in srgb, #a8322a 9%, transparent); border-radius: 6px; margin: 0 -6px; padding-left: 6px; padding-right: 6px; }
+/* Your turn runs across the sheet in columns. */
+[data-section="turn"] .e2-rules { columns: 3 270px; column-gap: 28px; } [data-section="turn"] .e2-rules > p:first-child { margin-top: 0; } [data-section="turn"] .e2-rules li { break-inside: avoid; } [data-section="turn"] .e2-rules p:has(+ ul) { break-after: avoid; }
+/* At Hand: Moves, cards and items, a line each. */
+.ah-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px 24px; align-items: start; }
+.ah-head { display: flex; align-items: center; gap: 8px; min-height: 32px; border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+.ah-head .label { font-size: 15px; } .ah-count { color: var(--muted, #7a6a55); font-size: 13px; } .ah-head .ah-add, .ah-head .bh-dd { margin-left: auto; flex: 0 0 auto; width: 92px; } .ah-head button.ah-add { width: auto; }
+.ah-row { border-bottom: 1px dotted var(--line, #d8c9a8); border-left: 4px solid var(--cc); padding-left: 8px; margin-top: 3px; }
+.ah-row > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; padding: 5px 2px; cursor: pointer; list-style: none; } .ah-row > summary::-webkit-details-marker { display: none; } .ah-row > summary::before { content: "▸"; color: var(--cc); font-size: 13px; } .ah-row[open] > summary::before { content: "▾"; } .ah-row > summary:hover { background: var(--tint); }
+.ah-row .rc-name { font-size: 15.5px; min-width: 0; } .ah-side { margin-left: auto; font-size: 12.5px; color: var(--muted, #7a6a55); }
+.ah-meters { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 4px 14px; } .ah-meter { display: inline-flex; align-items: center; gap: 6px; }
+.ah-row[open] { background: color-mix(in srgb, var(--cc) 7%, transparent); } .ah-body { display: grid; gap: 6px; justify-items: start; padding: 2px 6px 10px 0; } .ah-body > .rules { width: 100%; min-width: 0; } .ah-chips { gap: 4px; flex-wrap: wrap; }
 .e2-was { font-size: 12px; margin-top: 4px; }
 .rules .res, .e2-rules .res { margin: 5px 0; padding: 3px 8px 3px 10px; border-left: 3px solid var(--oc, #888); border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--oc, #888) 8%, transparent); }
 .res.res-success, .res.res-triumph { --oc: var(--r-hit); } .res.res-threat, .res.res-advantage { --oc: var(--r-mixed); } .res.res-failure, .res.res-despair { --oc: var(--r-miss); }
@@ -1740,8 +1782,8 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-hp-tools { gap: 6px; flex-wrap: wrap; margin: 6px 0; }
 .e2-debs { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin: 4px 0 8px; }
 .e2-deb { border: 1.5px solid var(--line, #d8c9a8); border-radius: 6px; padding: 6px 8px; }
-.e2-deb.on { border-color: #a8322a; background: rgba(168, 50, 42, .06); }
-.e2-deb.on b { color: #a8322a; }
+.e2-deb.on { border-color: #a8322a; }
+@media (max-width: 640px) { .e2-hp-cols .e2-debs { grid-template-columns: 1fr; } }
 .e2-deb .row { gap: 6px; align-items: center; }
 .e2-deb-die { margin-left: auto; opacity: .35; } .e2-deb.on .e2-deb-die { opacity: 1; }
 .e2-deb-stats { font: 700 11px var(--caps); letter-spacing: .05em; color: var(--muted, #7a6a55); margin: 2px 0 4px; }
@@ -1749,7 +1791,6 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-deb-opt { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 2px; width: 100%; }
 .e2-armor-tags { flex-wrap: wrap; gap: 4px 10px; }
 .e2-cond { display: flex; gap: 6px; align-items: baseline; padding: 3px 0; border-bottom: 1px dotted var(--line, #d8c9a8); }
-.e2-cond.on b { color: #a8322a; }
 .e2-lv { padding: 2px 0; } .e2-lv b { display: inline-block; width: 22px; } .e2-lv.got { font-weight: 700; }
 .e2-feat { margin: 8px 0; }
 .e2-clock { gap: 6px; margin: 4px 0; } .e2-steps { margin: 4px 0 8px 18px; padding: 0; }
@@ -1832,7 +1873,7 @@ select.dd-open { outline: 2px solid var(--gold); outline-offset: 1px; }
 /* Table view */
 .tv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 4px 0 10px; }
 .tv-name b { font: 700 22px Cinzel, var(--caps); color: var(--accent); }
-.tv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.tv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 10px; margin-bottom: 12px; }
 .tv-card { background: var(--paper); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 10px; padding: 8px 10px; box-shadow: var(--shadow); }
 .tv-card.tv-wide { grid-column: 1 / -1; }
 .tv-h { font: 700 13px var(--caps); letter-spacing: .06em; color: var(--accent); margin-bottom: 6px; }
@@ -1917,7 +1958,7 @@ select.dd-open { outline: 2px solid var(--gold); outline-offset: 1px; }
 <style>.doc-table td:first-child,.doc-table th:first-child{min-width:6em}.doc-table{table-layout:auto}</style>
 <style>.cond-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:8px}.cond-card{break-inside:avoid}.cond-card .rc-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap}</style>
 <style>.domain-card{border-left:5px solid var(--dc,#888)}.domain-card .card-name{color:var(--dc,inherit)}.dom-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}.card-extras{gap:6px;margin:4px 0}</style>
-<style>.load-card{border-left:5px solid var(--dc);padding:4px 8px;margin:4px 0;background:rgba(0,0,0,.03);border-radius:6px}.load-card summary{cursor:pointer}</style>
+<style></style>
 <style>.hide-adv .adv-panel,.hide-adv .spec-adv{display:none!important}</style>
 <style>.ver-tag{font-size:13px;opacity:.9;margin-left:10px;align-self:center;white-space:nowrap}.ver-in{font:inherit;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:4px;padding:1px 5px}</style>
 <style>.jump-bar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;position:sticky;top:96px;z-index:5;background:var(--paper,#fff);padding:6px 0;border-bottom:1px solid var(--rule)}.doc-h{scroll-margin-top:150px}.doc-h.flash{background:rgba(255,220,0,.4)}</style>
@@ -1934,7 +1975,7 @@ select{background-color:#fff;color:#222}
 .domain-card{background:color-mix(in srgb,var(--dc,#888) 16%,var(--paper));border-left:5px solid var(--dc,#888)}
 .domain-card .card-name{color:var(--ink)!important;font-size:19px}
 .domain-card.in-loadout{background:color-mix(in srgb,var(--dc,#888) 30%,var(--paper))}
-.load-card{background:color-mix(in srgb,var(--dc,#888) 16%,var(--paper))}
+
 </style>
 <style>
 .move-tier{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800}
@@ -1942,7 +1983,7 @@ select{background-color:#fff;color:#222}
 .tier-sel{font-size:34px!important;font-weight:900!important;padding:6px 26px 6px 16px!important;min-width:110px;border-radius:10px!important;cursor:pointer}
 .tier-sel option{font-size:22px}
 </style>
-<style>.domain-card,.load-card{color:var(--ink)}</style>
+<style>.domain-card{color:var(--ink)}</style>
 <style>
 .rules-nav{padding:6px 0 8px;margin-bottom:8px;border-bottom:1px solid var(--rule)}
 .rn-groups{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
@@ -2186,7 +2227,7 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
   .board > [data-section], .banner { break-inside: avoid; box-shadow: none !important; }
   .section, .banner { border: 1px solid #999 !important; }
   input.write, select.write, textarea.write { border: 0 !important; background: none !important; }
-  .pm-card { break-inside: avoid; }
+  .ah-row { break-inside: avoid; }
 }
 
 
@@ -2250,20 +2291,10 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
 .pin-btn { margin-left: auto; border: 0; background: none; cursor: pointer; font-size: 15px; opacity: .35; filter: grayscale(1); padding: 0 4px; }
 .pin-btn[aria-pressed="true"] { opacity: 1; filter: none; color: var(--gold); }
 .pin-btn:hover { opacity: .8; }
-.pm-grid { columns: 3 300px; column-gap: 12px; }
-.pm-card { margin: 0 0 12px; display: block; break-inside: avoid; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-.pm-card > summary { padding: 2px 0; }
-.pm-card .rc-name { font-size: 17px; }
-.pm-card[open] > summary { border-bottom: 1px solid color-mix(in srgb, var(--cc) 35%, transparent); padding-bottom: 6px; margin-bottom: 6px; }
 .pm-body { font-size: 14.5px; }
 .pm-body .res { display: block; }
 .pm-body .res-k { display: inline-flex; margin-right: 6px; }
 .pm-body ul { padding-left: 18px; margin: 4px 0; }
-.pm-card > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px; }
-.pm-card > summary::-webkit-details-marker { display: none; }
-.pm-card > summary::before { content: "▸"; color: var(--cc); }
-.pm-card[open] > summary::before { content: "▾"; }
-.pm-card .remove { margin-left: auto; }
 /* Phones: tooltips become a sheet along the bottom of the screen */
 @media (max-width: 640px) {
   .popover.rules { position: fixed !important; left: 8px !important; right: 8px !important; top: auto !important; bottom: 70px !important; width: auto !important; max-width: none !important; max-height: 55vh; overflow: auto; }
@@ -4816,7 +4847,7 @@ function markStress(n = 1) {
 
 /* ---------- Pinned Moves: any Move, kept on the Sheet ---------- */
 const pinMoveOpen = {};
-document.addEventListener("toggle", e => { const d = e.target; if (d.classList?.contains("pm-card")) pinMoveOpen[d.dataset.move] = d.open; }, true);
+document.addEventListener("toggle", e => { const d = e.target; if (d.classList?.contains("ah-row")) pinMoveOpen[d.dataset.move] = d.open; }, true);
 // A pinned entry is a core Move name, "path:Path|Move", or "cls:classId|section|block".
 function findMove(key) {
   const k = String(key);
@@ -4994,9 +5025,6 @@ function refreshNumbers() {
 //   6. Notes                                                    (full)
 const SECTION_DEFAULTS = {
   camping: "S",
-  pinned: "S",
-  pinnedMoves: "F",
-  loadout: "F",
   stats: "S",
   startingMove: "S",
   gadgets: "L",
@@ -5019,7 +5047,7 @@ const SECTION_DEFAULTS = {
 const DEFAULT_SHEET_ORDER = [
   "stats", "startingMove", "advancements",
   "vigor", "debilities", "burdens", "quests", "growth", "talents",
-  "afflictions", "trackers", "pinned", "pinnedMoves", "loadout", "camping",
+  "afflictions", "trackers", "camping",
   "quirksDrive", "appearance", "relationships", "notes",
 ];
 
@@ -5043,9 +5071,6 @@ const SECTION_NAMES = {
   quests: "Quests",
   notes: "Notes",
   camping: "Camping Skills",
-  pinned: "Pinned Items",
-  pinnedMoves: "Pinned Moves",
-  loadout: "Loadout Cards",
 };
 
 /** Returns a human-readable display name for any section ID (built-in, class extra, or custom). */
@@ -5178,12 +5203,25 @@ function packBoard() {
       el.style.gridRowEnd = "";
       el.style.gridRowEnd = "span " + Math.ceil((el.getBoundingClientRect().height + 16) / BOARD_ROW_PX);
     }
+    fillConditions(board);
     stretchColumns(board, kids);
   }
 }
 
+/** When the column beside Conditions is longer, the other Conditions show their text instead of leaving a gap. */
+function fillConditions(board) {
+  const el = board.querySelector(':scope > [data-section="conditions"]'); if (!el) return;
+  const set = mode => { el.classList.toggle("roomy", !!mode); el.classList.toggle("two", mode > 1); el.classList.toggle("brief", mode === 3); el.style.gridRowEnd = ""; el.style.gridRowEnd = "span " + Math.ceil((el.getBoundingClientRect().height + 16) / BOARD_ROW_PX); };
+  set(0);
+  const r = el.getBoundingClientRect(), after = [...board.children].map(x => x.getBoundingClientRect()).filter(x => x.height && x.top >= r.bottom - 2 && x.left < r.right - 2 && x.right > r.left + 2);
+  const room = (after.length ? Math.min(...after.map(x => x.top)) : r.bottom) - r.bottom - 16;
+  if (room < 60) return;
+  // In full in one column if it fits, then two, then without how each ends, else just the names.
+  for (const mode of [1, 2, 3, 0]) { set(mode); if (el.getBoundingClientRect().height - r.height <= room + (mode > 1 ? 60 : 0)) break; }
+}
+
 /**
- * Default second-edition layout: Pinned items and Trackers are small, so each goes to whichever
+ * Default second-edition layout: Trackers is small, so it goes to whichever
  * column is shorter. That keeps both columns ending level, whatever the class shows.
  */
 function balanceE2Sides(board) {
@@ -5202,7 +5240,7 @@ function balanceE2Sides(board) {
     d.open = true; fill();
     if (Math.abs(bottom("R") - bottom("L")) >= before) { d.open = false; fill(); } else moved = true;
   }
-  for (const id of ["trackers", "pinned"]) {
+  for (const id of ["trackers"]) {
     const el = board.querySelector(`:scope > [data-section="${id}"]`);
     if (!el || typeof s.custom.layout.width?.[id] === "number" || !band.includes(el)) continue;
     const h = el.getBoundingClientRect().height + 16, sd = side(el);
@@ -6323,7 +6361,7 @@ const trkAdv = (t, st, path) => { const mv = path.moves.find(m => (m.trackers ||
 /** Path trackers refilled or emptied at a New Scene, Make Camp or a new Session. */
 function trackersReset(when) {
   const s = sheet(); let n = 0;
-  if (when === "scene" && s.e2 && +s.e2.breath) { s.e2.breath = 0; n++; }
+  if (when === "scene" && s.e2 && (+s.e2.breath || s.e2.holding)) { s.e2.breath = 0; s.e2.holding = 0; n++; }
   (s.paths || []).forEach(p => {
     const path = p.pid ? (s.custom.paths || []).find(x => x.id === p.pid) : R.paths.find(x => x.name === p.name); if (!path) return;
     for (const m of path.moves || []) for (const t of m.trackers || []) {
@@ -7743,17 +7781,17 @@ const SHEET_SECTIONS = {
     const slot = i => {
       const t = R.talents.find(x => x.name === s.talents[i]);
       const ti = R.talents.indexOf(t);
-      return `<div class="stack">`
-        + groupedDropdown(`talents.${i}`, R.talents, "cat", "Pick a Talent")
-        + (t ? `<div class="talent-card"><div class="row"><b class="talent-name">${escapeHtml(t.name)}</b>${pinBtn(`tal:${t.name}`, t.name)}${t.cat ? `<span class="chip">${escapeHtml(t.cat)}</span>` : ""}</div>${ruleText(`ref.talents.${ti}.rules`)}`
+      return `<div class="tal-row${t ? "" : " empty"}"><div class="tal-side">${groupedDropdown(`talents.${i}`, R.talents, "cat", "Pick a Talent")}`
+        + (t ? `<div class="tal-meta">${t.cat ? `<span class="tal-cat">${escapeHtml(t.cat)}</span>` : ""}${pinBtn(`tal:${t.name}`, t.name)}</div>` : "") + `</div>`
+        + (t ? `<div class="tal-text">${ruleText(`ref.talents.${ti}.rules`)}`
           + (() => { const om = /once (?:per|a|between) (session|scene|fight|camp|day|settlement|enjoy downtime)/i.exec(t.rules || ""); return om ? `<label class="row used-row" style="gap:4px">${tickBox(`talentUsed.${i}`, 0, "Used")}${withTip("<b>Used this " + om[1].toLowerCase() + "</b>", "Once per " + om[1].toLowerCase() + ". Tick it when used. " + ["New Scene, Make Camp and End the Session clear it.", "Make Camp and End the Session clear it.", "End the Session clears it."][usedScope(t.rules)])}</label>` : ""; })()
           + notesBox(`talentNotes.${i}`, "Add notes", { min: 50, placeholder: "What you chose, details, how you use it" }) + `</div>` : "")
-        + `</div>`;
+        + (i > 1 ? `<button class="remove" data-action="tal-del" data-i="${i}" aria-label="Remove this Talent" title="Remove this Talent">×</button>` : "") + `</div>`;
     };
     const n = Math.max(2, (s.talents || []).length);
     const idx = [...Array(n).keys()];
-    if (bodyOnly) return `<div class="e2-talents">${idx.map(i => i > 1 ? `<div class="e2-tal-x">${slot(i)}<button class="remove" data-action="tal-del" data-i="${i}" aria-label="Remove this Talent" title="Remove this Talent">×</button></div>` : slot(i)).join("")}</div><button class="btn small outline" data-action="tal-add" title="The Gain a Talent Advancement, or anything else that gives you a Talent">＋ Talent</button>`;
-    return section("talents", label("secTalents", "Talents"), slot(0) + '<hr class="divider">' + slot(1));
+    if (bodyOnly) return `<div class="e2-talents">${idx.map(slot).join("")}</div><button class="btn small outline" data-action="tal-add" title="The Gain a Talent Advancement, or anything else that gives you a Talent">＋ Talent</button>`;
+    return section("talents", label("secTalents", "Talents"), slot(0) + slot(1));
   },
 
 
@@ -7813,51 +7851,48 @@ const SHEET_SECTIONS = {
       + [["", "Your own Camping Skill"], ["2", "Another Camping Skill of your own"]].map(([n, lab]) => `<div class="camp-own stack"><span class="label">${lab} <small class="hint">(written with the Oracle)</small></span>${textBox(`camp.ownName${n}`, 'placeholder="Name"')}${textBox(`camp.own${n}`, 'placeholder="What it does when you Make Camp"')}</div>`).join(""));
   },
 
-  loadout() {
+  /** Pinned Moves, loadout cards and pinned items: one line each, and a click opens the full text. */
+  atHand() {
     const s = sheet();
-    const rows = [];
-    for (const n of s.domains.filter(Boolean)) {
-      const d = domainByName[n]; if (!d) continue;
-      d.cards.forEach((c, ci) => { if (s.cards[n + "|" + c.name] === "L") rows.push({ n, d, c, ci }); });
-    }
-    const body = rows.map(({ n, d, c }) => `<details class="load-card" style="--dc:${d.color || "#666"}"><summary><b>${escapeHtml(c.name)}</b> <span class="chip">${escapeHtml(n)}</span> <span class="chip">Lv ${escapeHtml(c.lv)}</span> <span class="chip">${escapeHtml(c.type)}</span> <span class="chip">Recall ${escapeHtml(c.recall)}</span> ${costChips(c.text)}</summary><div class="rules">${formatRules(c.text)}</div>${cardTracker(c, n + "|" + c.name)}</details>`).join("");
-    return section("loadout", label("secLoadout", "Loadout Cards"), (body || `<div class="hint">No cards in your loadout. Add cards to it on the Domain Cards tab.</div>`) + `<div class="hint">${rows.filter(r => !freeCard(r.c)).length} of ${domainSlots()} slots used.</div>`, { notes: false });
-  },
+    const row = (key, color, name, side, body, { cls = "", under = "" } = {}) => `<details class="ah-row ${cls}" style="--cc:${escapeHtml(color)};--dc:${escapeHtml(color)}"${pinMoveOpen[key] ? " open" : ""} data-move="${escapeHtml(key)}"><summary><b class="rc-name">${name}</b><span class="ah-side">${side}</span>${under}</summary><div class="ah-body">${body}</div></details>`;
+    const col = (title, count, add, rows, empty) => `<div class="ah-col"><div class="ah-head"><span class="label">${title}</span><span class="ah-count">${count}</span>${add}</div>${rows || `<div class="hint">${empty}</div>`}</div>`;
 
-  pinnedMoves() {
-    const s = sheet();
-    const list = (s.pinMoves || []).map(findMove).filter(Boolean);
-    const cards = list.map(m => `<details class="rcard pm-card" style="--cc:${m.hue}"${pinMoveOpen[m.key] ? " open" : ""} data-move="${escapeHtml(m.key)}"><summary class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(m.cat)}${/^(path|cls|strug|bond|tal|flaw):/.test(m.key) ? ` · <i>${escapeHtml(s.name || "this character")}'s</i>` : ""}</span><button class="remove" data-action="move-pin" data-n="${escapeHtml(m.key)}" aria-label="Unpin ${escapeHtml(m.name)}" title="Unpin">×</button></summary><div class="rules e2-rules pm-body">${m.html || formatRules(m.body)}</div></details>`).join("");
-    return section("pinnedMoves", label("secPinnedMoves", "Pinned Moves"),
-      (cards ? `<div class="pm-grid">${cards}</div>` : `<div class="hint">Pin the Moves you use most with ${ico("pin")} on the Moves tab, the Paths tab, the Class Options tab, or beside your Struggle, Bond, Talent and Flaw Moves, and they show up here with where they come from and what they do. Click a Stat inside one to roll it.</div>`)
-      + `<div class="row" style="margin-top:6px"><select class="write" id="pinMoveSel" aria-label="Pin a Move" style="flex:1;min-width:0"><option value="">＋ Pin a Move…</option>${s.e2 && E2R().moves ? (E2R().groups || []).map(g => `<optgroup label="${escapeHtml(g.name)}">${E2R().moves.filter(m => m.group === g.id && !(s.pinMoves || []).includes(m.name)).map(m => `<option>${escapeHtml(m.name)}</option>`).join("")}</optgroup>`).join("") : (R.moves || []).map(g => `<optgroup label="${escapeHtml(g.name)}">${g.cards.filter(c => !(s.pinMoves || []).includes(c.name)).map(c => `<option>${escapeHtml(c.name)}</option>`).join("")}</optgroup>`).join("")}</select></div>`,
-      { extra: list.length ? `<b>${list.length}</b>` : "", notes: false });
-  },
+    const moves = (s.pinMoves || []).map(findMove).filter(Boolean);
+    const moveRows = moves.map(m => row(m.key, m.hue, escapeHtml(m.name), escapeHtml(m.cat.split(" · ")[0]),
+      `<div class="rules e2-rules">${m.html || formatRules(m.body)}</div><button class="btn small outline" data-action="move-pin" data-n="${escapeHtml(m.key)}" aria-label="Unpin ${escapeHtml(m.name)}">Unpin</button>`, { cls: "pm-card" })).join("");
+    const free = m => !(s.pinMoves || []).includes(m.name), opts = list => list.filter(free).map(m => `<option>${escapeHtml(m.name)}</option>`).join("");
+    const moveAdd = `<select class="write ah-add" id="pinMoveSel" aria-label="Pin a Move"><option value="">＋ Pin</option>${s.e2 && E2R().moves
+      ? (E2R().groups || []).map(g => `<optgroup label="${escapeHtml(g.name)}">${opts(E2R().moves.filter(m => m.group === g.id))}</optgroup>`).join("")
+      : (R.moves || []).map(g => `<optgroup label="${escapeHtml(g.name)}">${opts(g.cards)}</optgroup>`).join("")}</select>`;
 
-  pinned() {
-    const s = sheet();
-    const list = s.inv.map((p, idx) => ({ p, idx })).filter(({ p }) => isPinned(p));
-    const cards = list.map(({ p, idx }) => {
-      const info = itemInfo(p);
-      const name = escapeHtml(p.custom?.name || info.name) + (p.cname ? ` <span class="hint">(${escapeHtml(p.cname)})</span>` : "");
-      const max = p.usesMax ?? info.uses;
+    const cards = [];
+    for (const n of s.domains.filter(Boolean)) domainByName[n]?.cards.forEach(c => { if (s.cards[n + "|" + c.name] === "L") cards.push({ n, d: domainByName[n], c }); });
+    const cardRows = cards.map(({ n, d, c }) => row(`card:${n}|${c.name}`, d.color || "#666", escapeHtml(c.name), `${escapeHtml(n)} ${escapeHtml(c.lv)}`,
+      `<div class="row ah-chips"><span class="chip">${escapeHtml(c.type)}</span><span class="chip">Recall ${escapeHtml(c.recall)}</span>${costChips(c.text)}</div><div class="rules">${formatRules(c.text)}</div>${cardTracker(c, n + "|" + c.name)}`)).join("");
+
+    const items = s.inv.map((p, idx) => ({ p, idx })).filter(({ p }) => isPinned(p));
+    const itemRows = items.map(({ p, idx }) => {
+      const info = itemInfo(p), name = p.custom?.name || info.name, max = p.usesMax ?? info.uses, capped = max != null && max !== "";
+      const meter = (lab, ctl) => `<span class="ah-meter"><span class="label">${escapeHtml(lab)}</span>${ctl}</span>`;
+      const meters = [
+        p.coin != null ? meter("Coin", stepper(`inv.${idx}.coin`, 0, info.name === "Coin Purse" ? 250 : 25, v => v + "¢", "Coin")) : "",
+        p.uses != null ? meter(p.usesName || "Uses", stepper(`inv.${idx}.uses`, 0, 99, v => v + (capped ? " / " + max : ""), "Uses")) : "",
+        ...(p.counters || []).map((c, j) => meter(c.label || "Uses", stepper(`inv.${idx}.counters.${j}.n`, 0, +c.max > 0 ? +c.max : 99, v => v + (+c.max > 0 ? " / " + c.max : ""), c.label || "Uses"))),
+      ].join("");
       const tags = (info.tags || []).map(tagChip).join(" ");
-      const open = pinOpen.has(p.uid);
-      return `<div class="pin-card">
-        <div class="row"><b class="pin-name">${name}</b>${equippedArmor()?.uid === p.uid ? '<span class="chip strong">Worn</span>' : ""}<button class="remove" data-action="item-pin" data-uid="${escapeHtml(p.uid)}" title="Unpin" aria-label="Unpin ${name}">×</button></div>
-        ${p.coin != null ? `<div class="row"><span class="label">Coin</span>${stepper(`inv.${idx}.coin`, 0, info.name === "Coin Purse" ? 250 : 25, v => v + "¢", "Coin")}</div>` : ""}
-        ${p.uses != null ? `<div class="row"><span class="label">${escapeHtml(p.usesName || "Uses")}</span>${stepper(`inv.${idx}.uses`, 0, 99, v => v + (max != null && max !== "" ? " / " + max : ""), "Uses")}${max != null && max !== "" ? `<button class="btn small outline" data-action="pin-refill" data-uid="${escapeHtml(p.uid)}">Refill</button>` : ""}</div>` : ""}
-        ${(p.counters || []).map((c, j) => `<div class="row"><span class="label">${escapeHtml(c.label || "Uses")}</span>${stepper(`inv.${idx}.counters.${j}.n`, 0, +c.max > 0 ? +c.max : 99, v => v + (+c.max > 0 ? " / " + c.max : ""), c.label || "Uses")}</div>`).join("")}
-        ${tags ? `<div class="pin-tags">${tags}</div>` : ""}
-        ${info.brief ? `<div class="hint">${escapeHtml(stripMarks(info.brief))}</div>` : ""}
-        <button class="btn small outline" data-action="pin-open" data-uid="${escapeHtml(p.uid)}">${open ? "Hide full text" : "Read all"}</button>
-        ${open ? `<div class="rules pin-full">${p.custom?.details != null && info.blankinfo ? formatRules(p.custom.details) : itemBoxes(itemDetailHtml(detailsWithoutTags(p)), p)}</div>` : ""}
-      </div>`;
+      return row("item:" + p.uid, "var(--accent)", escapeHtml(name) + (p.cname ? ` <span class="hint">(${escapeHtml(p.cname)})</span>` : ""), equippedArmor()?.uid === p.uid ? "Worn" : p.area === "hands" ? "In hand" : "",
+        `${tags ? `<div class="pin-tags">${tags}</div>` : ""}<div class="rules">${p.custom?.details != null && info.blankinfo ? formatRules(p.custom.details) : itemBoxes(itemDetailHtml(detailsWithoutTags(p)), p)}</div>
+        <div class="row">${p.uses != null && capped ? `<button class="btn small outline" data-action="pin-refill" data-uid="${escapeHtml(p.uid)}">Refill</button>` : ""}<button class="btn small outline" data-action="item-pin" data-uid="${escapeHtml(p.uid)}" aria-label="Unpin ${escapeHtml(name)}">Unpin</button></div>`,
+        { under: meters ? `<span class="ah-meters">${meters}</span>` : "" });
     }).join("");
-    const unpinned = s.inv.filter(p => !isPinned(p)).map(p => `<option value="${escapeHtml(p.uid)}">${escapeHtml(p.custom?.name || itemInfo(p).name)}</option>`).join("");
-    return section("pinned", label("secPinned", "Pinned Items"),
-      (cards || `<div class="hint">Nothing pinned. Pin the items you reach for most.</div>`)
-      + (unpinned ? `<select class="write" data-pin-add aria-label="Pin an item"><option value="">＋ Pin an item…</option>${unpinned}</select>` : ""));
+    const loose = s.inv.filter(p => !isPinned(p));
+    const itemAdd = loose.length ? `<select class="write ah-add" data-pin-add aria-label="Pin an item"><option value="">＋ Pin</option>${loose.map(p => `<option value="${escapeHtml(p.uid)}">${escapeHtml(p.custom?.name || itemInfo(p).name)}</option>`).join("")}</select>` : "";
+
+    return section("atHand", label("secAtHand", "At Hand"), `<div class="ah-grid">`
+      + col("Moves", moves.length || "", moveAdd, moveRows, `Pin the Moves you use most here, or press ${ico("pin")} beside any Move, Talent, Path Move, Bond or Struggle.`)
+      + col("Loadout cards", `${cards.filter(r => !freeCard(r.c)).length} of ${domainSlots()}`, `<button class="btn small outline ah-add" data-action="guide-go" data-t="domains" data-sec="">Change</button>`, cardRows, "No cards in your loadout yet.")
+      + col("Items", items.length || "", itemAdd, itemRows, "Items in your hands, armor you wear and anything with Uses show up here.")
+      + `</div>`, { notes: false });
   },
 
   appearance() {
@@ -8337,10 +8372,11 @@ function e2WoundsSection() {
       <div class="e2-deb-stats">${d.stats.map(x => `<span class="st-${E2_SHORT[x]}">${E2_SHORT[x]}</span>`).join(" · ")}</div>
       ${on ? dropdown(`e2.deb.${d.name}.care`, [["patched", "Patched Up"], ["medicine", "Medicine"]], "Untreated", 'data-redraw="1"') : ""}</div>`;
   }).join("");
-  return section("wounds", label("secHp", "HP & Debilities"),
-    `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wound thresholds:** at ${thr.map(x => `${x.name} (${x.n})`).join(", ")} you take a Wound. You take it again each time you drop past one after healing above it. At 0 HP, *Face Death*.`)}<span class="e2-hp-adj">${withTip('<span class="label">Max HP change</span>', `**Max HP change.** Your class's Starting HP is ${+k?.hpBase || 8}. If something raises or lowers your max HP (a curse, a blessing, an old wound), change it here. Leveling up never does.`)} ${stepper("e2.hpAdj", -30, 30, v => (v > 0 ? "+" : "") + v, "Change max HP")}</span></div>
+  return section("wounds", label("secHp", "HP, Strain & Debilities"),
+    e2WoundedHtml() + `<div class="e2-hp-head"><span class="e2-hp-num"><b>${cur}</b> / ${m}</span>${withTip('<span class="label">HP</span>', `**HP.** Your class's Starting HP (${+k?.hpBase || 8}). Leveling up doesn't raise it. **Wound thresholds:** at ${thr.map(x => `${x.name} (${x.n})`).join(", ")} you take a Wound. You take it again each time you drop past one after healing above it. At 0 HP, *Face Death*.`)}<span class="e2-hp-adj">${withTip('<span class="label">Max HP change</span>', `**Max HP change.** Your class's Starting HP is ${+k?.hpBase || 8}. If something raises or lowers your max HP (a curse, a blessing, an old wound), change it here. Leveling up never does.`)} ${stepper("e2.hpAdj", -30, 30, v => (v > 0 ? "+" : "") + v, "Change max HP")}</span></div>
     <div class="e2-hp-track" role="group" aria-label="HP track">${track}</div>
-    <div class="row e2-thp">${withTip('<span class="label">Temp HP</span>', "**Temp HP.** Extra HP that some rules give you. Hits take it first, and losing it never counts toward a Wound, so it never makes you mark a Debility. It doesn't stack: keep the higher. It's gone when you *Make Camp* unless the rule says otherwise.")}${stepper("e2.thp", 0, 99, null, "Temp HP")}</div>
+    ${e2StrainHtml()}
+    <div class="row e2-extra"><div class="row e2-thp">${withTip('<span class="label">Temp HP</span>', "**Temp HP.** Extra HP that some rules give you. Hits take it first, and losing it never counts toward a Wound, so it never makes you mark a Debility. It doesn't stack: keep the higher. It's gone when you *Make Camp* unless the rule says otherwise.")}${stepper("e2.thp", 0, 99, null, "Temp HP")}</div>${e2BreathHtml()}</div>
     <div class="e2-hp-key hint keep">${thr.map(x => `<span class="thr-key">${x.mark}</span> Wound at ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
     <div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
       <input class="write" id="e2HealAmt" type="number" min="0" inputmode="numeric" placeholder="HP" aria-label="HP regained" style="width:56px"><button class="btn small outline" data-action="e2-heal">Heal</button>
@@ -8351,30 +8387,59 @@ function e2WoundsSection() {
     <div class="move-heading">${withTip("Debilities", "A **Wound** is a Debility: mark 1 of the 3. Each adds 1 {challenge} die to rolls with its two Stats. A Wound with nothing left to mark adds no Debility; only 0 HP makes you *Face Death*. They clear with *Treat a Debility*, *Seek Treatment* or anything that says so, never by resting alone.", "label")}</div>
     <div class="e2-debs">${debs}</div></div>
     <div><div class="move-heading">${withTip("Armor", "**Armor does what its tags say.** Most armor has **#Block (X Type)**: mark a Use to take X less ᴅᴍɢ from one hit of that type. One Block per hit, and a hit always deals at least 1. Type the ᴅᴍɢ, press Block, then Take hit. Other tags add {boost} dice, guard against hazards, or do something of their own. Hover a tag to read it.", "label")}</div>
-    ${e2ArmorHtml()}</div></div>`);
+    ${e2ArmorHtml()}</div></div>`, { cls: e2DebOn().length ? "wounded" : "", extra: e2DebOn().length ? `<b class="wd-n">${e2DebOn().length} Wound${e2DebOn().length > 1 ? "s" : ""}</b>` : "" });
+}
+/** Every Wound you carry, said out loud at the top of the box: what it is and which rolls it hurts. */
+function e2WoundedHtml() {
+  const e = e2();
+  return e2DebOn().map(d => {
+    const care = e.deb[d.name].care, die = care === "medicine" ? "setback" : care === "patched" ? "difficulty" : "challenge";
+    return `<div class="e2-wounded ${care || "raw"}">${WOUND_ICO}<b>${escapeHtml(d.name)}</b><span>+1 ${e2Die(die)} to ${d.stats.join(" and ")} rolls</span><span class="wd-care">${care === "medicine" ? "Medicine" : care === "patched" ? "Patched Up" : "Untreated"}</span></div>`;
+  }).join("");
+}
+const WOUND_ICO = `<svg class="wd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 5.8-8 11-8 11z" fill="currentColor"/><path d="M12.5 6.5L9.8 11l3.6 2-2.2 5" fill="none" stroke="var(--wd-crack, #fff)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+/** The moment a Debility is marked, whichever button did it, the screen says so. Compares each drawing with the last. */
+let woundSeen = null;
+function e2WoundFlash() {
+  const s = sheet(), now = s?.e2?.deb ? e2DebOn().map(d => d.name) : [], was = woundSeen;
+  woundSeen = { id: currentId, now };
+  if (!was || was.id !== currentId || (tab !== "sheet" && tab !== "table")) return;
+  const d = e2DebOn().find(x => !was.now.includes(x.name)); if (!d) return;
+  document.getElementById("wd-flash")?.remove();
+  const f = document.createElement("div"); f.id = "wd-flash"; f.setAttribute("aria-hidden", "true");
+  // With another Wound still to pick, only the edges go red: the choice stays readable.
+  f.innerHTML = $("#modal")?.hidden === false ? "" : `<div>${WOUND_ICO}<strong>${escapeHtml(d.name)}</strong><span>+1 ${e2Die("challenge")} to ${d.stats.join(" and ")} rolls</span></div>`;
+  document.body.appendChild(f);
+  f.animate([{ opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1, offset: .72 }, { opacity: 0 }], { duration: 2000, fill: "forwards" }).onfinish = () => f.remove();
+  f.firstElementChild?.animate([{ transform: "scale(1.5)" }, { transform: "scale(1)" }], { duration: 260, easing: "cubic-bezier(.2,.9,.3,1.2)" });
+  setTimeout(() => f.remove(), 2400);
 }
 
 /** Strain: 3 boxes that some rules spend instead of a Condition. */
+const e2Strain = () => Math.max(0, Math.min(3, +e2().strain || 0));
 function e2StrainHtml() {
-  const n = Math.max(0, Math.min(3, +e2().strain || 0));
-  return `<div class="row e2-strain">${withTip('<span class="label">Strain</span>', E2R().strainTip || "**Strain.** Some rules cost Strain instead of a Condition.")}${pips("e2.strain", 3, "Strain")}<span class="hint keep">${n} / 3${n >= 3 ? ": full, you can't pay a Strain cost" : ""}</span></div>`;
+  const n = e2Strain();
+  return `<div class="e2-strain${n >= 3 ? " full" : n ? " some" : ""}">${withTip("Strain", E2R().strainTip || "**Strain.** Some rules cost Strain instead of a Condition.", "st-name")}
+    <div class="st-boxes" role="group" aria-label="Strain">${[1, 2, 3].map(i => `<button class="st-box" data-action="pips" data-path="e2.strain" data-n="${i}" aria-pressed="${n >= i}" aria-label="Strain ${i}"></button>`).join("")}</div>
+    <span class="st-say">${n >= 3 ? "<b>Full.</b> If you're forced to pay, take <b>Exhausted</b>" : `<b>${3 - n}</b> left to spend`}</span></div>`;
+}
+/** Hold Your Breath: BRA + 2, +1 more after a deep breath. With none left, each Move costs 1 HP. */
+function e2BreathHtml() {
+  const e = e2(), deep = (sheet()?.talents || []).includes("Deep Lungs"), n = +e.breath || 0, start = Math.max(1, cardStatValue("Brawn") + 2 + (deep ? 2 : 0));
+  const max = Math.max(n, (start + 1) * (deep ? 2 : 1)), held = n > 0 || !!e.holding;
+  const name = withTip('<span class="label">Breath</span>', `**Breath.** For when you can't safely breathe. Start with BRA + 2, or + 3 if you took a deep breath first${deep ? " (+2 from Deep Lungs, doubled in bad air)" : ""}. Each Move you make spends 1, except Maneuvers and Reactions. With none left, each Move costs 1 HP instead.`);
+  return `<div class="row e2-breath${held && !n ? " out" : ""}">${name}${held ? `${pips("e2.breath", max, "Breath")}<b class="br-say">${n ? n + " left" : "None left: 1 HP a Move"}</b><button class="btn small outline" data-action="breath-end">Breathe</button>` : `<button class="btn small outline" data-action="breath-start" data-n="${start}">Hold your breath</button>`}</div>`;
 }
 function e2CondSection() {
   const e = e2(), list = E2R().conditions || [];
-  const row = c => {
+  const row = (c, other) => {
     const [eff, ends] = String(c.text).split(/\.?\s*Ends:\s*/);
-    const again = e.conds[c.name] && E2_CLEARABLE.includes(c.name) ? `<button class="btn small outline cond-again" data-action="cond-again" data-c="${escapeHtml(c.name)}" title="A rule gives you ${escapeHtml(c.name)} again">Take again</button>` : "";
-    return `<div class="e2-cond${e.conds[c.name] ? " on" : ""}">${tickBox(`e2.conds.${c.name}`, false, c.name)}<div><b>${escapeHtml(c.name)}</b> ${again}<span class="hint keep">${e2fmt(eff)}</span>${ends ? `<div class="e2-ends"><span class="e2-ends-k">Usually ends</span> ${e2fmt(ends)}</div>` : ""}</div></div>`;
+    const again = e.conds[c.name] && !other ? `<button class="btn small outline cond-again" data-action="cond-again" data-c="${escapeHtml(c.name)}" title="A rule gives you ${escapeHtml(c.name)} again">Take again</button>` : "";
+    return `<div class="e2-cond${e.conds[c.name] ? " on" : ""}">${tickBox(`e2.conds.${c.name}`, false, c.name)}<div>${other ? withTip(`<b>${escapeHtml(c.name)}</b>`, `**${c.name}.** ${c.text}`) : `<b>${escapeHtml(c.name)}</b>`} <span class="cond-t"><span class="hint keep">${e2fmt(eff)}</span>${ends ? `<span class="e2-ends"><span class="e2-ends-k">Usually ends</span> ${e2fmt(ends)}</span>` : ""}</span></div>${again}</div>`;
   };
-  // The 4th of Angry, Exhausted, Ashamed, Afraid and Torn is Reach Your Limit (the 5th with the Stamina Talent); one you already have is Face Desolation.
-  const hasTalent = n => (sheet()?.talents || []).includes(n), capFeel = hasTalent("Stamina") ? 5 : 4;
-  const nFeel = E2_CLEARABLE.filter(c => e.conds[c]).length;
-  const limit = nFeel >= capFeel ? `<div class="callout bad">${nFeel} Conditions marked: <b>Reach Your Limit</b>. Clear them all, then act out an outburst.</div>`
-    : nFeel === capFeel - 1 ? `<div class="callout">${nFeel} of ${capFeel} marked: one more is <b>Reach Your Limit</b>.</div>` : "";
-  // Hold Your Breath: BRA + 2, +1 more after a deep breath. With none left, each Move costs 1 HP.
-  const deep = hasTalent("Deep Lungs"), bMax = Math.max(1, (cardStatValue("Brawn") + 3 + (deep ? 2 : 0)) * (deep ? 2 : 1));
-  const breath = `<details class="e2-breath"${(+e.breath || 0) ? " open" : ""}><summary>Breath <span class="hint keep">when you can't safely breathe</span></summary><div class="row" style="gap:6px">${pips("e2.breath", bMax, "Breath")}<span class="hint keep">Start with BRA + 2 (+1 with a deep breath${deep ? ", +2 from Deep Lungs, doubled in bad air" : ""}). Spend 1 per Move without safe air. With none left, each Move costs 1 HP.</span></div></details>`;
-  return section("conditions", "Conditions", e2StrainHtml() + limit + list.map(row).join("") + breath
+  // The five feelings always say what they do. The rest are a line of names that open up when marked, or when the box has room.
+  return section("conditions", "Conditions", list.filter(c => E2_CLEARABLE.includes(c.name)).map(c => row(c)).join("")
+    + `<div class="e2-others">${list.filter(c => !E2_CLEARABLE.includes(c.name)).map(c => row(c, true)).join("")}</div>`
     + (isHauling() && !e.conds.Encumbered ? `<div class="hint">You're carrying more than you can: mark Encumbered.</div>` : "")
     + (armorTooHeavy() && !e.conds.Encumbered ? `<div class="hint">Your armor needs more Brawn than you have: you're Encumbered while you wear it.</div>` : ""));
 }
@@ -8444,7 +8509,8 @@ function e2GlanceHtml() {
   const go = sec => `data-action="guide-go" data-t="sheet" data-sec="${sec}"`;
   const hp = +s.hp.cur || 0, m = e2HpMax(), deb = e2DebOn(), conds = Object.keys(e.conds).filter(c => e.conds[c]);
   const none = `<span class="g-none">none</span>`;
-  return `<button class="g-item g-hp" ${go("wounds")} aria-label="Hit Points"><span class="g-ico">♥</span><b>${hp}/${m}</b><span class="g-bar"><i style="width:${Math.max(0, Math.min(100, hp / m * 100))}%"></i></span>${deb.map(d => `<span class="g-chip">${escapeHtml(d.name)}</span>`).join("")}</button>`
+  return `<button class="g-item g-hp${deb.length ? " wounded" : ""}" ${go("wounds")} aria-label="Hit Points"><span class="g-ico">♥</span><b>${hp}/${m}</b><span class="g-bar"><i style="width:${Math.max(0, Math.min(100, hp / m * 100))}%"></i></span>${deb.map(d => `<span class="g-chip">${escapeHtml(d.name)}</span>`).join("")}</button>`
+    + `<button class="g-item g-strain${e2Strain() >= 3 ? " full" : ""}" ${go("wounds")} aria-label="Strain ${e2Strain()} of 3"><b>Strain</b><span class="g-st">${[1, 2, 3].map(i => `<i class="${e2Strain() >= i ? "on" : ""}"></i>`).join("")}</span></button>`
     + `<button class="g-item g-cond" ${go("conditions")}><span class="g-ico">●</span><span class="g-lbl">Conditions</span>${conds.length ? conds.map(c => `<span class="g-chip">${escapeHtml(c)}</span>`).join("") : none}</button>`
     + `<button class="g-item g-hope" ${go("levels")}><span class="g-ico">◆</span><b>Level ${e2Lv()}</b><span class="g-lbl">${+e.xp || 0}/5 Experience</span></button>`;
 }
@@ -8491,24 +8557,23 @@ const e2TalentsHtml = () => `<div class="move-heading">${withTip("Talents", "Two
   // A rebuilt class's old Starting Move (the Warrior's 7-rank Fighting Styles) is replaced by its Levels box.
   SHEET_SECTIONS.startingMove = () => e2Class() && !e2Class().keepStartingMove ? "" : startingMove();
 }
-Object.assign(SECTION_NAMES, { stats: "Stats", turn: "Your turn", training: "Ancestry, Traits & Training", wounds: "HP & Debilities", conditions: "Conditions", levels: "Levels & Class Features" });
-// Layout on 12 columns: Stats (5) beside HP (7); Ancestry, Traits & Training (6) with Your turn under it, beside Conditions (6);
-// Levels (7) with Talents and Pinned items under it, beside Advancements (5); then full-width boxes.
+Object.assign(SECTION_NAMES, { stats: "Stats", turn: "Your turn", training: "Ancestry, Traits & Training", wounds: "HP, Strain & Debilities", atHand: "At Hand", conditions: "Conditions", levels: "Levels & Class Features" });
+// Layout on 12 columns: Stats (5) beside HP (7); Ancestry, Traits & Training (5) beside Conditions (7); Your turn across;
+// Advancements (5) beside Levels (7); then full-width boxes.
 DEFAULT_SHEET_ORDER.splice(0, DEFAULT_SHEET_ORDER.length,
   "div:core", "stats", "wounds", "training", "conditions", "turn",
-  "div:growth", "levels", "advancements", "startingMove",
-  "div:play", "pinnedMoves", "pathMoves", "storyMoves", "loadout", "pinned", "trackers", "camping",
+  "div:growth", "advancements", "levels", "startingMove",
+  "div:play", "atHand", "trackers", "camping",
   "div:story", "quirksDrive", "appearance", "relationships", "notes");
-var E2_RIGHT = new Set(["wounds", "conditions", "levels", "startingMove"]);
-var E2_LEFT = new Set(["stats", "training", "turn", "advancements"]);
-Object.assign(SECTION_DEFAULTS, { trackers: 6, stats: 5, wounds: 7, training: 5, conditions: 7, turn: 5, levels: 7, advancements: 5, pinned: 6, camping: 6, startingMove: 7, storyMoves: "F" });
-SECTION_NAMES.storyMoves = "Struggle & Bond Moves";
+var E2_RIGHT = new Set(["wounds", "conditions", "levels"]);
+var E2_LEFT = new Set(["stats", "training", "advancements"]);
+Object.assign(SECTION_DEFAULTS, { trackers: "F", stats: 5, wounds: 7, training: 5, conditions: 7, turn: "F", levels: 7, advancements: 5, atHand: "F", camping: 6, startingMove: "F" });
 
 /* ---------- Dividers: named parts of the sheet you can jump to ---------- */
 const DIV_DEFAULTS = [
   { id: "core", name: "Your character", desc: "Stats, HP, training and Conditions: what you check on every roll." },
   { id: "growth", name: "Growing", desc: "Levels, Advancements and Talents." },
-  { id: "play", name: "In play", desc: "Your pinned Moves, Path Moves, Struggle and Bond Moves, loadout cards, items and trackers." },
+  { id: "play", name: "In play", desc: "The Moves, cards and items you reach for most, and your trackers." },
   { id: "story", name: "Your story", desc: "Flaws, Drive, appearance, relationships and notes." },
 ];
 // Each part has a symbol and a colour, shown on the divider and in the "Jump to" row. Players can change both.
@@ -8560,6 +8625,8 @@ function sheetDividers() {
   if (!s.e2) e2();
   if (s.e2 && !s.custom.divSeeded) { if (!Array.isArray(s.custom.dividers) || !s.custom.dividers.length) s.custom.dividers = DIV_DEFAULTS.map(d => ({ ...d })); s.custom.divSeeded = 1; }
   if (!Array.isArray(s.custom.dividers)) return [];
+  const play = s.custom.dividers.find(d => d.id === "play");
+  if (play && /^Your pinned Moves, Path Moves, Struggle and Bond Moves/.test(play.desc || "")) play.desc = DIV_DEFAULTS.find(d => d.id === "play").desc;
   return s.custom.dividers;
 }
 function drawDivider(id) {
@@ -8598,48 +8665,6 @@ function drawJumpRow() {
 function jrPlace() { const row = $("#jumpRow"), h = $(".topbar"); if (row && h) row.style.top = Math.round(h.getBoundingClientRect().bottom + 10) + "px"; }
 addEventListener("resize", () => jrPlace());
 function dividerJumpBar() { return ""; }
-
-/** Your Path Moves on the sheet: which you have, and which Advances you've ticked. */
-SHEET_SECTIONS.pathMoves = () => {
-  const s = sheet();
-  if (!s.e2) return "";
-  let count = 0;
-  const groups = (s.paths || []).map((p, pi) => {
-    const r = resolvePath(p); if (!r) return "";
-    const { path, base } = r, color = path.color || "#5b3a8c";
-    const cards = path.moves.map(m => {
-      const key = dotless(moveKey(m)), ms = p.moves?.[key] || {};
-      if (!ms.have) return "";
-      count++;
-      const n = +m.adv || 0, done = Array.from({ length: n }, (_, a) => ms["adv" + a]).filter(Boolean).length;
-      const okey = `pathmove:${pi}|${key}`;
-      return `<details class="rcard pm-card" style="--cc:${escapeHtml(color)}"${pinMoveOpen[okey] ? " open" : ""} data-move="${escapeHtml(okey)}"><summary class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(path.name)}${n ? ` · Advanced ${done}/${n}` : ""}</span></summary><div class="pm-body">${pathMovesHtml(base, path, { stateKey: true, pi, only: m.name })}</div></details>`;
-    }).join("");
-    return cards;
-  }).join("");
-  return section("pathMoves", label("secPathMoves", "Path Moves"),
-    groups ? `<div class="pm-grid">${groups}</div>` : `<div class="hint">No Path Moves yet. Gain a Path and tick the Moves you have on the Paths tab, and they show up here with their Advances.</div>`,
-    { extra: count ? `<b>${count}</b>` : "", notes: false });
-};
-SECTION_NAMES.pathMoves = "Path Moves";
-SECTION_DEFAULTS.pathMoves = "F";
-
-/** A Struggle's Moves and the Bond Moves you've taken, right on the sheet, so they aren't forgotten. */
-SHEET_SECTIONS.storyMoves = () => {
-  const s = sheet(), keys = [];
-  for (const sc of [s.sc, ...(s.moreSc || [])]) { const st = sc?.type && R.struggles.find(x => x.name === sc.type); if (st) st.moves.forEach(m => keys.push(`strug:${st.name}|${m.name}`)); }
-  (s.bonds || []).forEach(b => (b.types || []).forEach(ref => { const r = resolveBond(ref); if (r) r.bond.moves.forEach((m, mi) => { if (b.moves?.[bondMoveKey(ref, m, mi)]) keys.push(`bond:${ref}|${m.name}`); }); }));
-  const list = keys.map(findMove).filter(Boolean);
-  const cards = list.map(m => `<details class="rcard pm-card" style="--cc:${m.hue}"${pinMoveOpen[m.key] ? " open" : ""} data-move="${escapeHtml(m.key)}"><summary class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(m.cat)}</span></summary><div class="rules e2-rules pm-body">${m.html || formatRules(m.body)}</div></details>`).join("");
-  // The full Struggle and Bonds boxes (pickers, checkboxes, trackers) live inside this box too.
-  sectionsOffBoard = true;
-  let full = "";
-  try { full = drawBondsStruggles(); } finally { sectionsOffBoard = false; }
-  return section("storyMoves", label("secStoryMoves", "Struggle & Bond Moves"),
-    (cards ? `<div class="pm-grid">${cards}</div>` : `<div class="hint">No Struggle or Bond Moves yet. Pick your Struggle and build your Bonds below, and their Moves show up here.</div>`)
-    + `<div class="story-full" style="margin-top:10px">${full}</div>`,
-    { extra: list.length ? `<b>${list.length}</b>` : "", notes: false });
-};
 
 function sheetOrder() {
   const s = sheet();
@@ -8782,13 +8807,13 @@ function drawTableView() {
   (s.talents || []).filter(Boolean).forEach(n => { const tl = (R.talents || []).find(x => x.name === n); feats.push([n, tl ? (tl.rules || tl.text || "") : "", "Talent"]); });
   const featHtml = feats.length ? feats.map(([n, x, kind]) => `<div class="tv-feat"><b>${escapeHtml(n)}</b> <span class="tv-kind">${kind}</span><div class="hint keep">${e2fmt(String(x || ""))}</div></div>`).join("") : `<span class="hint">No Feats or features yet.</span>`;
   const card = (title, body, cls = "") => `<div class="tv-card ${cls}"><div class="tv-h">${title}</div>${body}</div>`;
-  const moves = ["startingMove", "pinnedMoves", "pathMoves", "storyMoves"].map(id => SHEET_SECTIONS[id]?.() || "").join("");
+  const moves = ["startingMove", "atHand"].map(id => SHEET_SECTIONS[id]?.() || "").join("");
   return `<div class="tv-top"><div class="tv-name"><b>${escapeHtml(s.name || "Unnamed")}</b> <span class="hint">${escapeHtml(charClass()?.name || "")} · Level ${lv}</span></div>
       <div class="row"><button class="btn small" data-action="new-scene">${ico("scene")} New Scene</button><button class="btn small" data-action="make-camp">${ico("camp")} Make Camp…</button><button class="btn small" data-action="end-session">${ico("moon")} End the Session…</button>
       <button class="btn small" data-action="table-view" aria-pressed="true">✕ Full sheet</button></div></div>
     <div class="tv-grid">
-      ${card("HP & Debilities", hp + thp + tools + `<div class="tv-chips">${debs}</div>` + armor, "tv-hpc")}
-      ${card("Conditions", e2StrainHtml() + `<div class="tv-chips">${conds}</div>`)}
+      ${card("HP, Strain & Debilities", e2WoundedHtml() + hp + e2StrainHtml() + thp + e2BreathHtml() + tools + `<div class="tv-chips">${debs}</div>` + armor, "tv-hpc")}
+      ${card("Conditions", `<div class="tv-chips">${conds}</div>`)}
       ${card("Stats <span class=\"hint\">tap to roll</span>", `<div class="tv-stats">${stats}</div>`, "tv-wide")}
       ${card("Ancestry, Traits & training", `<div class="tv-words">${words}</div>`)}
       ${card("Feats & features", `<div class="tv-feats">${featHtml}</div>`)}
@@ -8800,7 +8825,7 @@ function drawSheet() {
   const s = sheet();
   if (prefs.tableView && s.e2) return drawTableView();
   const hidden = s.custom.layout.hidden || {};
-  const PLAY = ["stats", "wounds", "training", "conditions", "turn", "levels", "loadout", "pinned", "pinnedMoves", "pathMoves", "storyMoves", "startingMove", "trackers"];
+  const PLAY = ["stats", "wounds", "training", "conditions", "turn", "levels", "atHand", "startingMove", "trackers"];
   const visibleIds = sheetOrder().filter(id => !hidden[id] && (!prefs.play || PLAY.includes(id)));
 
   const sectionsHtml = visibleIds.map(id => {
@@ -9373,7 +9398,6 @@ function drawSlotGroup(g) {
     + `</div>`;
 }
 
-const pinOpen = new Set();
 
 /** A tag with a hover definition. Players' own tags count too. */
 function tagChip(t) {
@@ -12070,7 +12094,7 @@ function lookState() {
     stats: E2_STATS.map(n => ({ name: n, v: +e.stats?.[n] || 0, key: e.key === n })) };
 }
 function render({ top = false } = {}) {
-  requestAnimationFrame(() => BHLook.after(lookState()));
+  requestAnimationFrame(() => { BHLook.after(lookState()); e2WoundFlash(); });
   BHBook.before(bookKey(), bookOrder); requestAnimationFrame(() => BHBook.after());
   drawVersion();
   document.body.classList.toggle("hide-adv", !!(typeof sheet === "function" && currentId && sheet()?.hideAdv));
@@ -12603,6 +12627,8 @@ document.addEventListener("click", e => {
       break;
     }
     case "div-icon": setField(`custom.dividers.${el.dataset.i}.icon`, el.dataset.c); changed(true); break;
+    case "breath-start": e2().breath = +el.dataset.n; e2().holding = 1; changed(true); break;
+    case "breath-end": e2().breath = 0; e2().holding = 0; changed(true); break;
     case "cond-again": {
       const mv = (E2R().moves || []).find(m => m.name === "Face Desolation");
       openDialog("Face Desolation", `<div class="rules e2-rules"><p>You already have <b>${escapeHtml(el.dataset.c)}</b>.</p>${mv ? e2md(mv.md) : ""}</div><div class="toolbar"><button class="btn" data-action="cond-desolate">Lose 1 HP and roll</button><button class="btn outline" data-action="dialog-close">Cancel</button></div>`);
@@ -13240,9 +13266,6 @@ document.addEventListener("click", e => {
     case "sharp-spend": { s.sharp = Math.max(0, (+s.sharp || 0) - 1); changed(true); break; }
     case "jump": { HOLD.moved = true; const t = document.getElementById(el.dataset.id); if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); t.classList.add("flash"); setTimeout(() => t.classList.remove("flash"), 1200); } break; }
     case "toggle-adv": { s.hideAdv = !s.hideAdv; changed(true); break; }
-    case "pin-open": {
-      const u = el.dataset.uid; pinOpen.has(u) ? pinOpen.delete(u) : pinOpen.add(u); render(); break;
-    }
     case "item-create": {
       const kind = MK_NEW[el.dataset.kind] ? el.dataset.kind : "Item", c = { name: "New " + kind, details: "", made: true, mk: 2, type: kind, slots: 1, fw: 1, fh: 1, ...copy(MK_NEW[kind]) };
       const p = addItem("Custom Item", { custom: c, tags: kind === "Armor" ? ["#Block (1 All)"] : [], ...(c.uses ? { uses: c.uses, usesMax: c.uses } : {}) });

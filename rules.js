@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798071202297,
-  "version": "v2.38",
-  "vname": "Fewer Words"
+  "stamp": 1798074127418,
+  "version": "v2.39",
+  "vname": "Clear Sheet"
  },
  "ref": {
   "notes": {
@@ -23769,7 +23769,7 @@ window.BH_RULES = {
      ]
     }
    },
-   "strainTip": "**Strain.** Effort a short rest fixes. You have **3 Strain** boxes. Some rules cost **Strain** instead of a Condition: mark that many. With all 3 marked, you can't pay a Strain cost. Strain does nothing else. *Take a Breather* clears 1; *Make Camp* clears all."
+   "strainTip": "**Strain** is how hard you've pushed yourself. Some powers cost it: mark that many boxes. With too few boxes left, you can't choose to pay. If a rule forces you to, take **Exhausted** instead. Strain never changes your rolls.\n\n*Take a Breather* clears 1. *Make Camp* clears all 3."
   }
  },
  "items": [
