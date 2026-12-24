@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798085468155,
-  "version": "v2.44",
-  "vname": "Many Ways"
+  "stamp": 1798085787475,
+  "version": "v2.45",
+  "vname": "New Paths"
  },
  "ref": {
   "notes": {
@@ -13027,7 +13027,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Abjuration Magic",
-      "text": "If you **are a #Weaver** (or already have **Schools of Magic** from another Path), add the verbs ward and unravel to Abjuration, and you can always Prepare Abjuration on top of your normal limit.\n\nIf you don't, gain **Schools of Magic** with only Abjuration (magic itself ▸ temporarily disable, protect from). It works like the Weaver's: you still roll **Cast a Spell** and pick its Success with Threat options as normal. The limits: you don't gain a Focus Benefit, you Prepare no more Schools as you level, and if this Move first grants you the ability to **Cast a Spell**, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).\n\n**Arcane Ward**: when you **Make Camp**, your Arcane Ward fills to ***2 × your Key Stat*** (min 2; track it in the box on this row). It takes ᴅᴍɢ (Physical or Magical) before you do. *Once per Scene*, you may take 1 Condition (Exhausted or Torn) to restore Arcane Ward equal to your Key Stat, up to that max.",
+      "text": "**Already have Schools of Magic** (as a #Weaver or from another Path): you always have Abjuration Prepared, on top of your usual number, and it gains the verbs *ward* and *unravel*.\n\n**If not:** gain the Weaver's Starting Move, **Schools of Magic**, with only Abjuration. Its substance is *magic itself*, and its verbs are *temporarily disable* and *protect from*. You have no Focus Benefit, and you Prepare no more Schools as you level.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Arcane Ward:** your ward has HP equal to twice your Key Stat (min 2), full again whenever you *Make Camp*. It loses HP before you do. Once per Scene, take **1 Condition** (Exhausted or Torn) to give it back HP equal to your Key Stat.",
       "adv": 0,
       "advText": "",
       "used": false,
@@ -13037,27 +13037,27 @@ window.BH_RULES = {
         "name": "Arcane Ward",
         "kind": "count",
         "max": null,
-        "hint": "Fills to 2 × your Key Stat when you Make Camp. It takes DMG before you do."
+        "hint": "Full when you Make Camp: twice your Key Stat. It loses HP before you do."
        }
       ]
      },
      {
       "name": "Protective Circle",
-      "text": "When you spend a few minutes drawing a circle (big enough for your group), name a kind of creature or magic: #Fiends, #Undead, fire, scrying.\n\nUntil the circle is broken or you **Make Camp**, what you named ***can't cross it***, and can't reach in to harm anyone inside.",
+      "text": "With a few quiet minutes, draw a circle big enough for your group and name 1 kind of creature or magic, like #Fiends, #Undead, fire or scrying.\n\nWhat you named can't cross the circle or harm anyone inside it. The circle lasts until it's broken or you *Make Camp*.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Greater Circle.** Your circle can name two things, and anyone inside adds 1 Boost die to **Face the Odds** against what you named.",
+      "advText": "Advance this Move:\n**Greater Circle.** Name 2 things, and anyone inside adds 1 Boost die to *Face the Odds* against them.",
       "used": false
      },
      {
       "name": "Warding Bond",
-      "text": "When you touch a willing #Companion, take 1 Condition (Exhausted or Torn) to bind your Arcane Ward to them until you Make Camp or you dismiss it.\n\nWhenever they take ᴅᴍɢ, your ***Arcane Ward*** (or you) may take it instead.",
+      "text": "Touch a willing #Companion and take **1 Condition** (Exhausted or Torn) to bind your *Arcane Ward* to them until you *Make Camp* or end it. When they would take ᴅᴍɢ, your ward or you can take it instead.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Shared Burden.** Binding your Arcane Ward is free, and it can cover 2 #Companions at once.",
+      "advText": "Advance this Move:\n**Shared Burden.** Binding your ward costs nothing, and it can cover 2 #Companions at once.",
       "used": false
      },
      {
       "name": "Unweave",
-      "text": "Abjuration is the art of undoing magic as much as stopping it. When you touch an ongoing magical effect (a curse, a ward, an enchantment, a summoning), ***roll your Key Stat***.\n\n**✷On a Success**, you pull its threads apart and it ends.\n**✷On a Success with Threat**, it ends, but you take 1 Condition (Afraid or Torn), or it's only suppressed until the Scene ends; your choice.\n**✷On a Failure**, it lashes back at you; the Oracle makes a soft Move.",
+      "text": "**Action.** Touch a lasting magical effect, like a curse, a ward, an enchantment or a summoning, and roll your Key Stat.\n✷ **Success:** it ends.\n✷ **Success with Threat:** choose 1. It ends and you take **1 Condition** (Afraid or Torn), or it only stops until the Scene ends.\n✷ **Failure:** it lashes back at you. The Oracle makes a soft Move.",
       "adv": 1,
       "advText": "Advance this Move:\n**Turn It Back.** On a Success, you can turn the effect on whoever made it instead of ending it.",
       "used": false
@@ -13066,8 +13066,8 @@ window.BH_RULES = {
       "name": "Warded Studies",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Aegis** Domain card you meet the Level for, even if Aegis isn't one of your Domains. It can go in your loadout like any of your cards. If Aegis is already one of your Domains, choose 2 instead, and every Aegis card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Aegis card you chose for another Aegis card you meet the Level for.",
+      "text": "Learn 1 **Aegis** Domain card you meet the Level for, even if Aegis isn't one of your Domains. If it is, learn 2, and swapping in Aegis cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Aegis card you chose for another you meet the Level for.",
       "fields": [
        "Aegis card||The Aegis card (or cards) this Move gives you."
       ]
@@ -13084,7 +13084,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Speak for the Land",
-      "text": "If you **are not a #Shaman**, you gain the Shaman's Starting Move, **Speak for the Land**, with these changes:\n✦ You start with only 1 Spirit, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n✦ If this Move first lets you **Cast a Spell**, you're a **Pathcaster**: your Casting Limit is 1 (plus any bonus you earn in play).\n\nIf you **are a #Shaman**, learn 1 more Spirit instead.",
+      "text": "**Not a #Shaman:** gain the Shaman's Starting Move, **Speak for the Land**, with 1 Spirit instead of 2. It never grows past Level 1.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Already a #Shaman:** learn 1 more Spirit.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Spirit.",
       "used": false,
@@ -13094,9 +13094,9 @@ window.BH_RULES = {
      },
      {
       "name": "Animist's Domain",
-      "text": "Choose one **Sage** Domain card you meet the Level for, even if Sage isn't one of your Domains. It can go in your loadout like any of your cards. If Sage is already one of your Domains, choose 2 instead, and every Sage card costs you no Strain to swap in.",
+      "text": "Learn 1 **Sage** Domain card you meet the Level for, even if Sage isn't one of your Domains. If it is, learn 2, and swapping in Sage cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Sage card you chose for another Sage card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Sage card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Sage card||The Sage card (or cards) this Move gives you."
@@ -13117,8 +13117,8 @@ window.BH_RULES = {
       "name": "Borrowed Handiwork",
       "used": false,
       "adv": 1,
-      "text": "If you **are not a #Crafter**, you gain the Crafter's Starting Move, **Handiwork**, with these changes:\n✦ Write a **Crafting Trade**; it counts as a Trait.\n✦ When you **Craft & Repair**, you get **Know the Job** and **Supplies**, but not Work Fast, Blueprints, or Hallmarks.\n✦ You hold up to 2 Supplies, refilled when you **Make Camp**.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Crafter**, you hold 2 more Supplies and learn 1 Hallmark instead.",
-      "advText": "Advance this Move:\n**Quick Hands.** You also get **Work Fast**, and you hold 1 more Supply.",
+      "text": "**Not a #Crafter:** gain the Crafter's Starting Move, **Handiwork**, with these changes:\n✦ You only get *Know the Job* and *Supplies*, not *Work Fast*, *Blueprints* or *Hallmarks*\n✦ You hold 2 Supplies, full again whenever you *Make Camp*\n\n**Already a #Crafter:** you hold 2 more Supplies, and learn 1 Hallmark.",
+      "advText": "Advance this Move:\n**Quick Hands.** You also get *Work Fast*, and hold 1 more Supply.",
       "fields": [
        "Crafting Trade||Your trade, like blacksmith or tailor. It counts as a Trait.",
        "Supplies||How many you hold right now."
@@ -13128,8 +13128,8 @@ window.BH_RULES = {
       "name": "Artisan's Domain",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Forge** Domain card you meet the Level for, even if Forge isn't one of your Domains. It can go in your loadout like any of your cards. If Forge is already one of your Domains, choose 2 instead, and every Forge card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Forge card you chose for another Forge card you meet the Level for.",
+      "text": "Learn 1 **Forge** Domain card you meet the Level for, even if Forge isn't one of your Domains. If it is, learn 2, and swapping in Forge cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Forge card you chose for another you meet the Level for.",
       "fields": [
        "Forge card||The Forge card (or cards) this Move gives you."
       ]
@@ -13145,7 +13145,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Code",
-      "text": "If you **are not a #Monk**, you gain the Monk's Starting Move, **The Code**, with these changes:\n✦ You start with only 1 Vow, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Monk**, learn 1 more Vow instead.",
+      "text": "**Not a #Monk:** gain the Monk's Starting Move, **The Code**, with 1 Vow instead of 2. It never grows past Level 1.\n\n**Already a #Monk:** learn 1 more Vow.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Vow.",
       "used": false,
@@ -13155,9 +13155,9 @@ window.BH_RULES = {
      },
      {
       "name": "Ascetic's Domain",
-      "text": "Choose one **Breath** Domain card you meet the Level for, even if Breath isn't one of your Domains. It can go in your loadout like any of your cards. If Breath is already one of your Domains, choose 2 instead, and every Breath card costs you no Strain to swap in.",
+      "text": "Learn 1 **Breath** Domain card you meet the Level for, even if Breath isn't one of your Domains. If it is, learn 2, and swapping in Breath cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Breath card you chose for another Breath card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Breath card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Breath card||The Breath card (or cards) this Move gives you."
@@ -13174,45 +13174,45 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Visions From Above",
-      "text": "If you **are not a #Disciple**, gain the Disciple's Starting Move, **Invoke the Divine**, except:\n✦ Your deity's Domain must be Knowledge.\n✦ You don't gain Divine Aspects.\n✦ If this Move first grants you the ability to **Cast a Spell**, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).\n\nIf you **are a #Disciple**, add Knowledge (or another Domain your deity could hold) to your deity's Domains. *Is this a new aspect of your deity, your own bond with them, or something else?*\n\n**Divine Warning**: *once per Session*, when danger is about to catch you or your group unaware, your deity warns you first. No one in your group is surprised, and you know where the threat comes from.",
+      "text": "**Not a #Disciple:** gain the Disciple's Starting Move, **Invoke the Divine**. One of your deity's Spheres must be Knowledge, and you know no Divine Aspects. The Move never grows past Level 1.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Already a #Disciple:** your deity gains 1 more Sphere: Knowledge, or another that suits it.\n\n**Divine Warning:** once per Session, when danger is about to catch your group unaware, your deity warns you first. Nobody is surprised, and you know where the threat comes from.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Haruspication",
-      "text": "When you sacrifice an enemy of your deity (or mark **1 Depth** with your deity to offer a creature already dead, as long as it isn't another follower, unless they were disgraced), ask your deity anything about now or the future, ***roll your Key Stat***.\n\n**✷On a Success**, they show you a vivid vision that answers it fully.\n**✷On a Success with Threat**, the vision is cryptic and needs deciphering.\n**✷On a Failure**, it carries an omen of doom; the Oracle makes a soft Move.",
+      "text": "Sacrifice an enemy of your deity, or lose **1 Depth** with your deity to offer a creature that's already dead (never one of its followers, unless they were disgraced). Ask your deity anything about now or the future, and roll your Key Stat.\n✷ **Success:** a vivid vision answers you in full.\n✷ **Success with Threat:** the vision is true, but you have to work out what it means.\n✷ **Failure:** you see an omen of doom. The Oracle makes a soft Move.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Weigh the Soul",
-      "text": "When you study a #Being you can see and call on your deity, mark **1 Depth** with your deity to ask the Oracle one of these. The Oracle answers truthfully, as your deity sees it:\n\n✦ What oath, debt, or bond holds them?\n✦ What wrong weighs heaviest on them?\n✦ Do they serve a power, and which one?",
+      "text": "Study a #Being you can see and lose **1 Depth** with your deity to ask 1. The Oracle answers truthfully, as your deity sees it:\n✦ What oath, debt or bond holds them?\n✦ What wrong weighs heaviest on them?\n✦ Do they serve a power, and which one?",
       "adv": 1,
-      "advText": "Advance this Move:\n**Deep Weighing.** Ask two questions for the same Depth.",
+      "advText": "Advance this Move:\n**Deep Weighing.** Ask 2 for the same Depth.",
       "used": false
      },
      {
       "name": "Sacred Truth",
-      "text": "*Once per Session*, when you publicly reveal the truth about a secret or mystery, gain ***1 Depth*** with your deity. If someone present didn't want it known, you have ***1 Boost die*** on your next rolled Move against them.",
+      "text": "Once per Session, when you publicly reveal the truth about a secret or mystery, gain **1 Depth** with your deity. If someone there didn't want it known, add 1 Boost die to your next Move against them.",
       "adv": 1,
       "advText": "Advance this Move:\n**Unveiling.** You can do this twice per Session.",
       "used": false
      },
      {
       "name": "Ask the Silence",
-      "text": "When you face a decision between two clear options, ask your deity which is better and ***roll +CUN***.\n\n**✷On a Success**, they answer in specific words.\n**✷On a Success with Threat**, they give an impression: good, bad, or neither.\n**✷On a Failure**, they tell you to figure it out; the Oracle may make a Move, and you can't use this again until next Session.\n\nSpend **1 Depth** with your deity to use this again, or to raise the result one step.",
+      "text": "When you have to choose between 2 clear options, ask your deity which is better and roll your Key Stat.\n✷ **Success:** it answers in plain words.\n✷ **Success with Threat:** you only feel an answer: the first, the second or neither.\n✷ **Failure:** it tells you to work it out yourself. The Oracle makes a soft Move, and you can't ask again this Session unless you lose **1 Depth** with your deity.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Clear Voice.** On a Success with Threat, they answer in specific words too, but as a riddle the Oracle chooses.",
+      "advText": "Advance this Move:\n**Clear Voice.** On a Success with Threat, it answers in plain words too, but as a riddle.",
       "used": false
      },
      {
       "name": "Read the Signs",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Fate** Domain card you meet the Level for, even if Fate isn't one of your Domains. It can go in your loadout like any of your cards. If Fate is already one of your Domains, choose 2 instead, and every Fate card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Fate card you chose for another Fate card you meet the Level for.",
+      "text": "Learn 1 **Fate** Domain card you meet the Level for, even if Fate isn't one of your Domains. If it is, learn 2, and swapping in Fate cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Fate card you chose for another you meet the Level for.",
       "fields": [
        "Fate card||The Fate card (or cards) this Move gives you."
       ]
@@ -13228,9 +13228,9 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Mixed Reagents",
-      "text": "Your Gadgets may be potions, oils, bombs, medicines, poisons, foods, fumes, acids, powders, or strange mixtures. When a Gadget has **Flasks** as its Form, decide how it is used: drunk, thrown, injected, poured, cooked, inhaled, applied, or something else the Oracle allows.\n\nWhen you make a Flask Gadget, give it **one minor alchemical property** for free (examples: sticky, smoky, acidic, numbing, slippery, luminous, magnetic, bitter, sweet, silent, foul, fragrant, colorful, unstable).\n\nIf you **are not a #Gadgeteer**, gain the Gadgeteer's Starting Move, **Gadgets**, with these changes:\n✦ Every Gadget must have Flasks as its Form, unless another Path gives you other Forms.\n✦ You carry 2 Gadgets with 2 Features each, and gain no more as you level.",
+      "text": "Your Gadgets can be potions, oils, bombs, medicines, poisons, foods or powders. When a Gadget's Form is **Flasks**, say how you use it: drink it, throw it, inject it, pour it or breathe it in. It also gets 1 small property for free, like sticky, smoky, numbing, slippery, glowing, sweet or silent.\n\n**Not a #Gadgeteer:** gain the Gadgeteer's Starting Move, **Gadgets**, with 2 Gadgets instead of 3 and 1 **Always Prepared** box. The Form of each must be Flasks. The Move never grows past Level 1.",
       "adv": 1,
-      "advText": "Advance this Move:\nTwice the Properties. Your Flask Gadgets gain 2 minor alchemical properties instead of 1. You also gain a Take a Breather option:\n✦ Retune Flask; swap the properties on one of your Flasks for others.",
+      "advText": "Advance this Move:\n**Twice the Properties.** Your Flasks get 2 small properties, and you can choose this when you *Take a Breather*:\n✦ *Retune:* swap the properties of 1 Flask for others",
       "used": false,
       "trackers": [
        {
@@ -13243,16 +13243,16 @@ window.BH_RULES = {
      },
      {
       "name": "Concentrated Formula",
-      "text": "**Free.** When one of your Flask Gadgets **heals, deals ᴅᴍɢ, protects, or produces another effect**, you may take 1 Condition (Exhausted or Angry) to concentrate it. Choose 1:\n✦ **Potent;** it deals or heals 1 more, and anything it inflicts with #Infused can't be shrugged off by *Weather It*.\n✦ **Sprawling;** it also reaches #Foes within #Step of the target.\n✦ **Lingering;** its effect lasts until the Scene ends (or until you Make Camp, if it's harmless).\nDescribe how the mixture becomes stronger, broader, or longer-lasting.",
+      "text": "**Free.** When you use a Flask, you can take **1 Condition** (Exhausted or Angry) to make it stronger. Choose 1:\n✦ *Potent:* it deals or heals 1 more, and *Weather It* can't shrug off any Suffering it causes\n✦ *Sprawling:* it also reaches #Foes within #Step of the target\n✦ *Lingering:* its effect lasts until the Scene ends, or until you *Make Camp* if it's harmless",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nOverdose. Choose 2 options instead of 1 when you concentrate. If you do, the Flask is Broken afterward.\n\n(B) Advance\nSteady Hand. Once per Scene, concentrate a Flask without taking a Condition.",
+      "advText": "Advance this Move:\n\n(A) Advance\nOverdose. You can choose 2 instead of 1. If you do, the Flask Breaks afterwards.\n\n(B) Advance\nSteady Hand. Once per Scene, concentrate a Flask without taking a Condition.",
       "used": false
      },
      {
       "name": "Field Apothecary",
-      "text": "When you gain this Move, brew **3 Preparations**. You can hold up to 3 and may freely give them to others. Refill all of them whenever you Make Camp. Anyone carrying a Preparation may spend it to drink it, or to give it to someone within #Touch, granting one of these benefits:\n✦ **Fortify;** you can't take Suffering from one hazard of your choice until the Scene ends.\n✦ **Recover;** heal 1 HP and clear 1 marked Condition.\n✦ **Stimulate;** choose a Stat. Until the Scene ends, add 1 Boost die to one roll using it.\n\nYou also gain a new **Take a Breather** option:\n✦ **Brew Remedies;** restore 1 Preparation, up to your maximum.",
+      "text": "You carry **3 Preparations**, full again whenever you *Make Camp*. You can hand them out freely. Anyone holding one can use it on themself or on someone within #Touch. Choose 1:\n✦ *Fortify:* name a hazard. They can't be Suffering from it until the Scene ends\n✦ *Recover:* regain 1 HP and clear 1 Condition\n✦ *Stimulate:* add 1 Boost die to their next Move\n\nYou can also choose this when you *Take a Breather*:\n✦ *Brew Remedies:* regain 1 Preparation",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nWider Shelf. Hold up to 4 Preparations, and add this benefit:\n✦ Purge; end 1 [[Suffering]], or cure a mundane poison or disease.\n\n(B) Advance\nQuick Batch. When you choose Brew Remedies, restore 2 Preparations instead of 1. Also add this benefit:\n✦ Steady; clear 1 Condition.",
+      "advText": "Advance this Move:\n\n(A) Advance\nWider Shelf. Carry 4 Preparations, and add this choice:\n✦ *Purge:* end 1 [[Suffering]], or cure an ordinary poison or disease\n\n(B) Advance\nQuick Batch. *Brew Remedies* gives back 2 Preparations, not 1. Add this choice:\n✦ *Steady:* clear 2 Strain",
       "used": false,
       "fields": [
        "PREPARATIONS"
@@ -13260,31 +13260,31 @@ window.BH_RULES = {
      },
      {
       "name": "Volatile Pairing",
-      "text": "When you **use two of your Flask Gadgets on the same target or place in one Scene**, you may take 1 Condition (Exhausted or Torn) to make them react. Choose 1:\n✦ **Eruption;** #Foes within #Step of it take 1 ᴅᴍɢ with #Piercing.\n✦ **Billow;** a dense cloud fills everything within #Step of it. Nothing can see into or out of it until the Scene ends or wind clears it.\n✦ **Sludge;** gummy residue Restrains the target until it breaks free or the Scene ends. A #Player can Face the Odds to avoid it.\n✦ **Corrode;** eat through a lock, bar, chain, or similar barrier, or strip away a #Foe's armor for the Scene.\n✦ **Flare;** a blinding flash and bang. #Foes within #Step add 1 Setback die to their next roll.\n✦ **Neutralize;** end one ongoing alchemical or environmental effect there: a gas, an acid, a fire, a poison.\n✦ **Something Else;** describe the reaction you need. The Oracle tells you what it costs, or what could go wrong.",
+      "text": "When you use 2 of your Flasks on the same target or place in one Scene, you can take **1 Condition** (Exhausted or Torn) to make them react. Choose 1:\n✦ *Eruption:* #Foes within #Step of it take 1 ᴅᴍɢ with #Piercing\n✦ *Billow:* nobody can see into or out of the cloud within #Step of it until the Scene ends or wind clears it\n✦ *Sludge:* the target is [[Restrained]] until it breaks free. A #Player can *Face the Odds* to avoid it\n✦ *Corrode:* it eats through a lock, bar or chain, or destroys a #Foe's armor until the Scene ends\n✦ *Flare:* #Foes within #Step deal 1 less ᴅᴍɢ with their next hit (at least 1)\n✦ *Neutralize:* end a gas, acid, fire or poison there\n✦ *Something else:* say what you need. The Oracle says what it costs or what could go wrong",
       "adv": 1,
-      "advText": "Advance this Move:\nChain Reaction. Once per Scene, trigger a reaction without taking a Condition. If it involves three or more Flasks, choose 2 options instead of 1.",
+      "advText": "Advance this Move:\n**Chain Reaction.** Once per Scene, make Flasks react without taking a Condition. With 3 or more Flasks, choose 2.",
       "used": false
      },
      {
       "name": "Last Drop",
-      "text": "**Reaction.** When the Oracle would **Break one of your Flask Gadgets**, you may use it one last time, right now, even if it's out of reach or the Move that would Break it failed. Say how it goes off. It resolves as if you had used it normally, then it is Broken as usual.",
+      "text": "**Reaction.** When one of your Flasks would Break, use it one last time first, even if it's out of reach or the roll that Broke it failed.",
       "adv": 1,
-      "advText": "Advance this Move:\nSpare Glass. You may take 1 Condition (Exhausted or Angry) to keep the Flask from being Broken after you use Last Drop.",
+      "advText": "Advance this Move:\n**Spare Glass.** Take **1 Condition** (Exhausted or Angry) and the Flask doesn't Break after its *Last Drop*.",
       "used": false
      },
      {
       "name": "Packed for Trouble",
-      "text": "If you have **Alchemical Vials**, you may load your Flask Gadgets into them. Each loaded Flask replaces one of the Vials' normal options: [[Suffering]] (acid), Fiery, Freezing, Voltaic, or Flashy. You may load one Flask for each option replaced.\n\nIf you have no Alchemical Vials, gain a set now. Loaded Flasks don't count against your Gadget limit and otherwise work as normal. Whenever you use one, mark 1 Use of the Alchemical Vials. When you gain this Move, you may immediately load your Vials.\n\nYou also gain an **Enjoy Downtime** option:\n✦ **Pack Vials (1 Downtime);** load, remove, or replace any number of Flask Gadgets in your Alchemical Vials. You may also do this whenever you Make Camp.",
+      "text": "Gain a set of **Alchemical Vials** if you don't have one. You can load your Flasks into them when you *Make Camp*. Each Flask takes the place of 1 of the Vials' options, and using it marks 1 Use of the Vials. Loaded Flasks don't count toward how many Gadgets you carry.",
       "adv": 1,
-      "advText": "Advance this Move:\nOverstocked. Your Alchemical Vials have 2 extra Uses. When you roll a Success with a loaded Flask, using it doesn't cost a Use.",
+      "advText": "Advance this Move:\n**Overstocked.** Your Alchemical Vials have 2 more Uses, and a loaded Flask marks no Use when you roll a Success with it.",
       "used": false
      },
      {
       "name": "Stocked Bandolier",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Vial** Domain card you meet the Level for, even if Vial isn't one of your Domains. It can go in your loadout like any of your cards. If Vial is already one of your Domains, choose 2 instead, and every Vial card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Vial card you chose for another Vial card you meet the Level for.",
+      "text": "Learn 1 **Vial** Domain card you meet the Level for, even if Vial isn't one of your Domains. If it is, learn 2, and swapping in Vial cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Vial card you chose for another you meet the Level for.",
       "fields": [
        "Vial card||The Vial card (or cards) this Move gives you."
       ]
@@ -13301,7 +13301,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Beast Bond",
-      "text": "If you **are not a #Tamer**, you gain the Tamer's Starting Move, **Beast Bond**, with these changes:\n✦ You start with only 1 Beast Trait, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Tamer**, learn 1 more Beast Trait instead.",
+      "text": "**Not a #Tamer:** gain the Tamer's Starting Move, **Beast Bond**, with 1 Beast Trait instead of 2. It never grows past Level 1.\n\n**Already a #Tamer:** learn 1 more Beast Trait.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Beast Trait.",
       "used": false,
@@ -13311,9 +13311,9 @@ window.BH_RULES = {
      },
      {
       "name": "Beastfriend's Domain",
-      "text": "Choose one **Wilds** Domain card you meet the Level for, even if Wilds isn't one of your Domains. It can go in your loadout like any of your cards. If Wilds is already one of your Domains, choose 2 instead, and every Wilds card costs you no Strain to swap in.",
+      "text": "Learn 1 **Wilds** Domain card you meet the Level for, even if Wilds isn't one of your Domains. If it is, learn 2, and swapping in Wilds cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Wilds card you chose for another Wilds card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Wilds card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Wilds card||The Wilds card (or cards) this Move gives you."
@@ -13330,30 +13330,30 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Dirty Fighting",
-      "text": "**Free.** When you **All Out Attack**, you can also choose from these options, as if they were on the normal list:\n✦ **Elbows and knees;** their armor can't #Block this hit.\n✦ **Head-butt;** the next #Companion to attack them adds 1 {boost} die and knocks them off footing.\n✦ **Dirty trick;** the foe marks 1 Escalation.",
+      "text": "When you hit with *All Out Attack*, you can also choose from these:\n✦ *Elbows and knees:* its armor can't #Block this hit\n✦ *Head-butt:* it's knocked [[Prone]]\n✦ *Dirty trick:* it marks 1 Escalation",
       "adv": 1,
-      "advText": "Advance this Move:\n**Dirtier Tricks.** Add these to your All Out Attack options too:\n✦ ***Tackle & Pin;*** pin a foe your size to the ground. While you hold them, they can't move away, and they take 1 Physical ᴅᴍɢ whenever they act.\n✦ ***Haymaker;*** a blow that rattles them to the core. They mark 1 Escalation.\n✦ ***Knockout;*** a Foe at half its HP or lower falls unconscious until the Scene ends. Not a #Boss.",
+      "advText": "Advance this Move:\n**Dirtier Tricks.** You can also choose:\n✦ *Tackle and pin:* a foe your size is [[Pinned]] while you hold it, and takes 1 physical ᴅᴍɢ whenever it acts\n✦ *Haymaker:* it loses its next warned attack\n✦ *Knockout:* a Foe at half its HP or less is out cold until the Scene ends. Never a #Boss",
       "used": false
      },
      {
       "name": "No Rules",
-      "text": "Add these options to your fight Moves:\n✦ ***All Out Attack,* Below the Belt;** the foe takes Suffering (bleeding), or marks 1 Escalation.\n✦ ***Trade Blows,* Fight dirty;** an attack the foe has can't be used until it spends an Action to recover.",
+      "text": "Add these to the choices of your battle Moves:\n✦ *All Out Attack, Below the belt:* it's [[Suffering]] (bleeding)\n✦ *Trade Blows, Fight dirty:* turn off 1 of its attacks until it spends an Action to recover",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\n✦ *Keep Them Busy,* Cheap shot; deal your weapon's ᴅᴍɢ to them.\n✦ Secure an Edge, Stack the Deck; When you choose Find a Flaw, the advantage can be used twice before it's lost.\n✦ Wrest Control, Grapple Them; Hold them in place. The next Move made against them adds 1 Boost die.\n\n(B) Advance\n✦ Gloss Over a Fight, Rigged Fight; On a Success, you can choose this instead of the normal options. You emerge unscathed, and the Oracle describes how your underhanded tactics leave your foes worse off.\n✦ When you Keep Them Busy without Aid, roll with 1 Boost die, and on a Triumph you make an extra choice and avoid their retaliation.",
+      "advText": "Advance this Move:\n\n(A) Advance\nCheap Shots. Add these too:\n✦ *Keep Them Busy, Cheap shot:* deal your weapon's ᴅᴍɢ to it\n✦ *Secure an Edge, Stack the deck:* when you *Find a flaw*, the weak point stays open for 2 attacks\n✦ *Wrest Control, Grapple:* the next Move against them adds 1 Boost die\n\n(B) Advance\nRigged Fight. When you roll a Success on *Gloss Over a Fight*, you also find something worth keeping. When you *Keep Them Busy* with nobody helping you, add 1 Boost die.",
       "used": false
      },
      {
       "name": "Menace",
-      "text": "**Free.** When you **All Out Attack**, you can also choose this option:\n✦ **Menace Them;** Deal no ᴅᴍɢ. Instead, they become your Menaced target until the Scene ends. You can have only one Menaced target at a time.\n\nWhen you All Out Attack your Menaced target, you can also choose:\n✦ **Brutalize Them;** Your attack gains #Deadly (2).",
+      "text": "When you hit with *All Out Attack*, you can deal no ᴅᴍɢ and **Menace** the #Foe until the Scene ends. You can Menace 1 #Foe at a time. When you hit it with *All Out Attack*, choose 1 more.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time):\n\n1st Advance: Make Them Beg\nWhen you All Out Attack your Menaced target, after exchanging ᴅᴍɢ, they must retreat or surrender. If they refuse, they take 2 extra ᴅᴍɢ and can't willingly approach you for the rest of the Scene.\n\n2nd Advance\nCornered Prey. Your Menaced target also adds 1 Setback die to ᴅᴍɢ against you.",
+      "advText": "Advance this Move:\n\n1st Advance\nMake Them Beg. When you hit your Menaced #Foe with *All Out Attack*, it must retreat or surrender. If it refuses, it takes 2 more ᴅᴍɢ and won't come near you by choice this Scene.\n\n2nd Advance\nCornered Prey. Your Menaced #Foe deals 1 less ᴅᴍɢ to you (at least 1).",
       "used": false
      },
      {
       "name": "Shake Them Down",
-      "text": "**Free.** When you **Pull Strings** by threatening their safety or interests, you can roll +BRA instead of +PRE. ✷On a Success, they are visibly shaken. In addition to the normal result, choose 1:\n✦ **Intimidated;** While facing you, they can't hide their fear or act like your threat means nothing.\n✦ **Loose Lips;** Ask the Oracle what they fear most if they refuse you. They answer truthfully.",
+      "text": "When you *Pull Strings* by threatening someone, roll your Key Stat instead of Brawn. On a Success, also choose 1:\n✦ *Intimidated:* while they face you, they can't hide their fear\n✦ *Loose lips:* the Oracle tells you what they fear most if they refuse you",
       "adv": 1,
-      "advText": "Advance this Move:\nHeavy Hand. Add these to the options:\n✦ Back Down; If they intend to resist, retaliate, or interfere, the Oracle tells you before they do.\n✦ Remember the Threat; If they later betray or defy you after agreeing, add 1 Boost die to your next roll against them.",
+      "advText": "Advance this Move:\n**Heavy Hand.** You can also choose:\n✦ *Back Down:* if they mean to resist or get even, the Oracle tells you before they do\n✦ *Remember the Threat:* if they agree and later betray you, add 1 Boost die to your next Move against them",
       "used": false,
       "advX": [
        {
@@ -13366,9 +13366,9 @@ window.BH_RULES = {
      },
      {
       "name": "Improvised Style",
-      "text": "Any sturdy object you can lift can be an ***improvised weapon***. The Oracle sets its ᴅᴍɢ (1 to 3), Ranges, and Grip from what it is. When you first wield it, you may also give it ***1 strong tag*** it doesn't already have: #Deadly (1), #Refined (1), #Piercing, #Brutal, #Knockback, #Sunder (2), or #Shield-Breaker. You also have ***1 Boost die to Face the Odds*** when you use your surroundings in an unorthodox way.",
+      "text": "Anything sturdy you can lift is a weapon to you. The Oracle sets its ᴅᴍɢ (1 to 3), range and grip. When you pick it up, give it 1 tag: #Deadly (1), #Refined (1), #Piercing, #Brutal, #Knockback, #Sunder (2) or #Shield-Breaker.\n\nYou also add 1 Boost die to *Face the Odds* when you use what's around you in an odd way.",
       "adv": 1,
-      "advText": "Advance this Move:\nTwo Tags. Choose 2 tags instead of 1. When you roll a Success on an attack with it, you can break or ruin it to make one additional choice from that Move.",
+      "advText": "Advance this Move:\n**Two Tags.** Give it 2 tags, not 1. When you hit with it, you can wreck it to choose 1 more from that Move.",
       "used": false,
       "advX": [
        {
@@ -13381,7 +13381,7 @@ window.BH_RULES = {
      },
      {
       "name": "Second Wind",
-      "text": "**Free.** Once per session, when you **Face Death**, you may also choose the option below. \n\n✦ **Not as Bad as It Looks.** Recover 1 HP and you don’t become [[Helpless]]. You can also end any [[Suffering]] on you.",
+      "text": "Once per Session, when you *Face Death*, you can also choose this:\n✦ *Not as bad as it looks:* regain 1 HP, keep acting, and end any [[Suffering]] on you",
       "adv": 0,
       "advText": "",
       "used": false
@@ -13390,29 +13390,29 @@ window.BH_RULES = {
       "name": "Unbowed",
       "text": "In a fight, Conditions and Debilities add no dice to rolls with your Key Stat.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time, up to 2):\nAnother Stat. Choose another Stat: in a fight, Conditions and Debilities add no dice to rolls with it either. Pick it in the boxes below.",
+      "advText": "Advance this Move:\n**Another Stat.** Choose another Stat: in a fight, they add no dice to rolls with it either.",
       "used": false
      },
      {
       "name": "Eye for Destruction",
-      "text": "When you **set your mind to destroying something**, such as a building, an obstacle, or a magical artifact, tell the Oracle your intentions. It's always possible, but the Oracle gives you 1 to 4 requirements, joined by \"and\" or \"or\", from this list:\n✦ It will take hours, days, or weeks\n✦ It will be easy, difficult, or impossible to repair\n✦ First you must do something else\n✦ Someone will avenge it\n✦ Someone or something will try to protect or claim it\n✦ There will be unavoidable collateral ᴅᴍɢ\n✦ You will need help from someone\n✦ It will use up or wear out something of yours",
+      "text": "When you set out to destroy something, like a building or a magical artifact, tell the Oracle how. It's always possible, but the Oracle sets 1 to 4 requirements, joined by \"and\" or \"or\":\n✦ It takes hours, days or weeks\n✦ First you must ___\n✦ You need help from ___\n✦ ___ will try to protect it, claim it or avenge it\n✦ Other things will be wrecked too\n✦ It uses up or wears out something of yours",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Not to Be Trifled With",
-      "text": "When you **stop holding back**, you can mark any number of Conditions. For each one, choose 1 benefit below. Until the Scene ends, your attacks gain all chosen benefits. Each benefit is what finally set you off:\n✦ **Annihilating;** An enemy that needs to be put down. Gain #Deadly (3).\n✦ **Unstoppable;** Someone who keeps shoving back. Gain #Refined (1) and #Knockback.\n✦ **Sundering;** Strong defenses in your way. Gain #Sunder (2), #Piercing, and #Shield-Breaker.",
+      "text": "**Maneuver.** Stop holding back: take **1 to 3 Conditions** (Angry, Exhausted or Ashamed), and choose 1 for each. Your attacks gain it until the Scene ends:\n✦ *Annihilating:* #Deadly (2)\n✦ *Unstoppable:* #Refined (1) and #Knockback\n✦ *Sundering:* #Sunder (2), #Piercing and #Shield-Breaker",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nAdded Benefit: Rampaging. Add these to the benefits:\n✦ Rampaging; A crowd closing in. Gain #Sweep.\n✦ Savage; A foe that won't stay down. Gain #Brutal.\n\n(B) Advance\nAdded Benefit: Relentless. Add these to the benefits:\n✦ Relentless; A foe that keeps slipping away. Gain #Quick. Each time you choose it again, you can use #Quick 1 more time per exchange.\n✦ Ruinous; Walls, doors, and wreckage in your way. Your attacks deal double ᴅᴍɢ to objects, structures, cover, and other inanimate obstacles. Each time you choose it again, add 1 to the multiplier.",
+      "advText": "Advance this Move:\n\n(A) Advance\nRampaging. You can also choose:\n✦ *Rampaging:* #Sweep\n✦ *Savage:* #Brutal\n\n(B) Advance\nRelentless. You can also choose:\n✦ *Relentless:* #Quick\n✦ *Ruinous:* double ᴅᴍɢ to doors, walls, cover and other objects",
       "used": false
      },
      {
       "name": "Stubborn Frame",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Bulwark** Domain card you meet the Level for, even if Bulwark isn't one of your Domains. It can go in your loadout like any of your cards. If Bulwark is already one of your Domains, choose 2 instead, and every Bulwark card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Bulwark card you chose for another Bulwark card you meet the Level for.",
+      "text": "Learn 1 **Bulwark** Domain card you meet the Level for, even if Bulwark isn't one of your Domains. If it is, learn 2, and swapping in Bulwark cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Bulwark card you chose for another you meet the Level for.",
       "fields": [
        "Bulwark card||The Bulwark card (or cards) this Move gives you."
       ]
@@ -13432,8 +13432,8 @@ window.BH_RULES = {
       "name": "Borrowed Perform Your Art",
       "used": false,
       "adv": 1,
-      "text": "If you **are not an #Artist**, you gain the Artist's Starting Move, **Perform Your Art**, with these changes:\n✦ Pick 2 of its options (Affect, Connect, Craft, Soothe, Uplift, Enthrall, Crescendo). Those are the only ones you can choose.\n✦ On a Success choose 1, and on a Success with Threat choose 1 and take **1 Condition** (Ashamed or Exhausted). You can't **Enhance** an option.\n✦ You gain no more options as you level.\n✦ Your **Artistic Skill** still counts as a Trait.\n\nIf you **are an #Artist**, you can choose 1 more option on every Success instead.",
-      "advText": "Advance this Move:\n**Wider Repertoire.** Pick 2 more options you can choose, and you no longer take 1 Condition (Exhausted or Angry) on a Success with Threat.",
+      "text": "**Not an #Artist:** gain the Artist's Starting Move, **Perform Your Art**, with these changes:\n✦ Pick 2 of its options. Those are the only ones you can choose\n✦ On a Success, choose 1. On a Success with Threat, choose 1 and take **1 Condition** (Ashamed or Exhausted)\n✦ You can't *Enhance* an option, and you get no more options as you level\n\n**Already an #Artist:** choose 1 more option whenever you roll a Success.",
+      "advText": "Advance this Move:\n**Wider Repertoire.** Pick 2 more options you can choose, and you no longer take a Condition on a Success with Threat.",
       "fields": [
        "Artistic Skill||The art you perform. It counts as a Trait.",
        "Options||The 2 (or more) Perform Your Art options you can choose."
@@ -13443,8 +13443,8 @@ window.BH_RULES = {
       "name": "Busker's Domain",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Flair** Domain card you meet the Level for, even if Flair isn't one of your Domains. It can go in your loadout like any of your cards. If Flair is already one of your Domains, choose 2 instead, and every Flair card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Flair card you chose for another Flair card you meet the Level for.",
+      "text": "Learn 1 **Flair** Domain card you meet the Level for, even if Flair isn't one of your Domains. If it is, learn 2, and swapping in Flair cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Flair card you chose for another you meet the Level for.",
       "fields": [
        "Flair card||The Flair card (or cards) this Move gives you."
       ]
@@ -13460,7 +13460,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Bonded Mount",
-      "text": "If you **are not a #Rider**, you gain the Rider's Starting Move, **Bonded Mount**, with these changes:\n✦ You start with only 1 Mount Trait, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Rider**, learn 1 more Mount Trait instead.",
+      "text": "**Not a #Rider:** gain the Rider's Starting Move, **Bonded Mount**, with 1 Mount Trait instead of 2. It never grows past Level 1.\n\n**Already a #Rider:** learn 1 more Mount Trait.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Mount Trait.",
       "used": false,
@@ -13470,9 +13470,9 @@ window.BH_RULES = {
      },
      {
       "name": "Cavalier's Domain",
-      "text": "Choose one **Maneuver** Domain card you meet the Level for, even if Maneuver isn't one of your Domains. It can go in your loadout like any of your cards. If Maneuver is already one of your Domains, choose 2 instead, and every Maneuver card costs you no Strain to swap in.",
+      "text": "Learn 1 **Maneuver** Domain card you meet the Level for, even if Maneuver isn't one of your Domains. If it is, learn 2, and swapping in Maneuver cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Maneuver card you chose for another Maneuver card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Maneuver card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Maneuver card||The Maneuver card (or cards) this Move gives you."
@@ -13489,81 +13489,81 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Conjuration Magic",
-      "text": "If you **are a #Weaver** (or already have **Schools of Magic** from another Path), add the verbs bind and sustain to Conjuration, and you can always Prepare Conjuration on top of your normal limit.\n\nIf you don't, gain **Schools of Magic** with only Conjuration (objects or outsiders ▸ briefly create, momentarily summon). It works like the Weaver's: you still roll **Cast a Spell** and pick its Success with Threat options as normal. The limits: you don't gain a Focus Benefit, you Prepare no more Schools as you level, and if this Move first grants you the ability to **Cast a Spell**, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).\n\n**Call Forth**: when you **Cast a Spell** to summon a creature, you can ***Call Forth*** one of your own instead. It must fit your ***Calling*** (tick 1 below; you can change it when you **Make Camp**). A creature that mixes two of your Callings gets +1 ᴍᴀɢ, up to ᴍᴀɢ 5, still within your Casting Limit. On a Success on that roll, also:\n**✷On a Success**, choose 2. **✷On a Success with Threat**, choose 1.\n✦ **True Command**; it follows what you mean, not just what you say.\n✦ **Closed Circle**; nothing unwanted comes through with it.\n✦ **Long Service**; it stays even after you **Make Camp**.\n✦ **Swift Arrival**; it appears anywhere nearby and acts right away.\n\n**Your Called Creature** is a #Summoned #Companion that stays until you **Make Camp**. It never rolls: it does what you command, and the Oracle says how well. Its tags come from its Calling and Traits. It isn't #Intelligent unless its Calling or the Sapient Trait makes it so. Its ᴍᴀɢ sets everything: **HP** 3 × ᴍᴀɢ, an attack of 1 + ᴍᴀɢ ᴅᴍɢ (max 4) at #Touch, and one ***Trait*** per ᴍᴀɢ. It is Resilient to 2 hazards that fit it, like fire or poison. Build it in the box below.\n\n**Its Escalations:** it marks 1 Escalation when it suffers a real setback (Oracle's call), and you can mark 1 on it to **push it**: it acts right away, or does something beyond what it would normally manage. When it has marked 2, it Breaks: it vanishes back to where it came from.",
+      "text": "**Already have Schools of Magic** (as a #Weaver or from another Path): you always have Conjuration Prepared, on top of your usual number, and it gains the verbs *bind* and *sustain*.\n\n**If not:** gain the Weaver's Starting Move, **Schools of Magic**, with only Conjuration. Its substance is *objects or outsiders*, and its verbs are *briefly create* and *momentarily summon*. You have no Focus Benefit, and you Prepare no more Schools as you level.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Call Forth:** when you *Cast a Spell* to summon a creature, you can call one of your own. It must fit your **Calling** (tick 1 below, and change it when you *Make Camp*). With 2 Callings ticked, a creature that mixes both gets +1 ᴍᴀɢ, up to your Casting Limit. Choose 2 on a Success, or 1 on a Success with Threat:\n✦ *True Command:* it follows what you mean, not just what you say\n✦ *Closed Circle:* nothing unwanted comes through with it\n✦ *Long Service:* it stays after you *Make Camp*\n✦ *Swift Arrival:* it appears anywhere within #Room and acts right away\n\n**Your Called Creature** is a #Summoned #Companion that stays until you *Make Camp*. It does what you command without rolling, and the Oracle says how well. Its ᴍᴀɢ sets the rest:\n✦ **HP:** 3 × ᴍᴀɢ\n✦ **Attack:** 1 + ᴍᴀɢ ᴅᴍɢ (max 4) at #Touch\n✦ **Traits:** 1 for each ᴍᴀɢ\n✦ **Resilient** to 2 hazards that fit it, like fire or poison\n\n**Escalations:** it marks 1 when something goes badly wrong for it. You can also mark 1 to **push it**: it acts right away, or does more than it normally could. At 2, it vanishes.",
       "options": [
        {
-        "name": "**Gravebinder**; it's #Undead. The first time it reaches 0 HP, it stays at 1 HP instead.",
+        "name": "**Gravebinder**; it's #Undead. The first time it would reach 0 HP, it stays at 1 HP.",
         "text": "",
         "group": "Calling"
        },
        {
-        "name": "**Demonologist**; it's a #Fiend (a #Devil or #Demon) bound by terms you set (write them in its box). Fiends always bargain, so it's #Intelligent. While the terms are honored, it has True Command.",
+        "name": "**Demonologist**; it's a #Fiend bound by terms you set (write them in its box). It's #Intelligent, always bargains, and has *True Command* while the terms are kept.",
         "text": "",
         "group": "Calling"
        },
        {
-        "name": "**Primalist**; it's an #Elemental made of an element you choose (write it in its box): it's Resilient to that element, and moves through it freely.",
+        "name": "**Primalist**; it's an #Elemental of an element you choose (write it in its box). It's Resilient to that element and moves through it freely.",
         "text": "",
         "group": "Calling"
        },
        {
-        "name": "**Beastcaller**; it's a #Beast. The first #Member to make a Battle Move against a creature it attacked rolls with 1 Boost die.",
+        "name": "**Beastcaller**; it's a #Beast. The first #Member to attack something it attacked adds 1 Boost die.",
         "text": "",
         "group": "Calling"
        },
        {
-        "name": "**Planar Binder**; it's an #Outsider from another plane (#Celestial, #Fey, #Etheric, #Shadow…). It gains the Strange Gift Trait for free, and that gift starts at ᴍᴀɢ 2.",
+        "name": "**Planar Binder**; it's an #Outsider from another plane. It gets the *Strange Gift* Trait for free, at ᴍᴀɢ 2.",
         "text": "",
         "group": "Calling"
        },
        {
-        "name": "**Mighty**; its attack gains #Deadly (2), and it can perform feats of exceptional strength.",
+        "name": "**Mighty**; its attack gains #Deadly (1), and it can lift, break and carry what no person could.",
         "text": "",
         "group": "Traits"
        },
        {
-        "name": "**Armored**; it has 2 Armor Uses. Spend 1 to halve the ᴅᴍɢ from one hit it takes. They return when you Call it Forth again.",
+        "name": "**Armored**; it has #Block (1 All) and 2 armor Uses. They come back when you *Call it Forth* again.",
         "text": "",
         "group": "Traits"
        },
        {
-        "name": "**Mobile**; choose how it moves exceptionally (fly, swim, burrow, climb, or pass freely through a fitting place, like fire or deep water). It moves that way as naturally as walking.",
+        "name": "**Mobile**; it can fly, swim, burrow, climb or pass through a fitting place, like fire. Choose 1.",
         "text": "",
         "group": "Traits"
        },
        {
-        "name": "**Skilled**; choose a trade or craft (smith, guide, scholar, cook...). It does it competently, and a #Player it meaningfully helps with it rolls with 1 Boost die. You can take this Trait more than once, for a new trade each time.",
+        "name": "**Skilled**; it knows a trade, like smith, guide or cook. A #Player it helps with it adds 1 Boost die. You can take this again for another trade.",
         "text": "",
         "group": "Traits"
        },
        {
-        "name": "**Guardian**; when a #Member it could reasonably reach would take ᴅᴍɢ, it can take the hit instead, even from beyond #Touch.",
+        "name": "**Guardian**; when a #Member it can reach would take ᴅᴍɢ, it can take the hit instead.",
         "text": "",
         "group": "Traits"
        },
        {
-        "name": "**Massive**; it's exceptionally large and gains #Mount. It can carry several #Beings, block passages, and reach otherwise out-of-reach places, and a #Player whose Move its size meaningfully helps rolls with 1 Boost die.",
+        "name": "**Massive**; it's huge and gains #Mount. A #Player whose Move its size helps adds 1 Boost die.",
         "text": "",
         "group": "Traits"
        },
        {
-        "name": "**Elusive**; it's hard to pin down. When something would spot, catch, or hold it, you can give it 1 Condition: it slips free or stays hidden instead.",
+        "name": "**Elusive**; when something would spot, catch or hold it, it can mark 1 Escalation to slip free or stay hidden.",
         "text": "",
         "group": "Traits"
        },
        {
-        "name": "**Sapient**; it's #Intelligent: it speaks a language you share, reasons, plans, and can carry out complex orders on its own. Without this Trait (or a Calling that grants it), a Called Creature isn't #Intelligent.",
+        "name": "**Sapient**; it's #Intelligent: it speaks a language you share, and carries out complex orders on its own.",
         "text": "",
         "group": "Traits"
        },
        {
-        "name": "**Strange Gift**; give it one fitting magical, biological, or supernatural ability at ᴍᴀɢ 1 (write it in its box). It uses it when you command, with no roll, and each use gives it 1 Condition. Take this Trait again for another ability, or to raise one ability's ᴍᴀɢ by 1 (up to the creature's ᴍᴀɢ).",
+        "name": "**Strange Gift**; it has 1 magical ability at ᴍᴀɢ 1 (write it in its box). It uses it when you command, with no roll, and marks 1 Escalation each time. Take this again for another ability, or to raise its ᴍᴀɢ by 1.",
         "text": "",
         "group": "Traits"
        }
       ],
       "adv": 6,
-      "advText": "Advance this Move (tick a box each time). Take them in any order.\n\n(A) Advance\nOpen the Floodgates. You can keep up to 3 Called Creatures. Only one is at full strength; the others are Lesser: 2 × ᴍᴀɢ HP and one fewer Trait (minimum 0).\n\n(B) Advance\nMaster of the Circle. When you Call Forth, ✷ on a Success choose 3, and ✷ on a Triumph choose all 4.\n\n(C) Advance\nAnother Calling. Tick 1 more Calling.\n\n(D) Advance\nAnother Calling. Tick 1 more Calling.\n\n(E) Advance\nAnother Calling. Tick 1 more Calling.\n\n(F) Advance\nAnother Calling. Tick 1 more Calling.",
+      "advText": "Advance this Move:\n\n(A) Advance\nOpen the Floodgates. Keep up to 3 Called Creatures. All but one are Lesser: 2 × ᴍᴀɢ HP and 1 Trait fewer.\n\n(B) Advance\nMaster of the Circle. When you *Call Forth*, choose 3 on a Success, or all 4 on a Triumph.\n\n(C) Advance\nAnother Calling. Tick 1 more Calling.\n\n(D) Advance\nAnother Calling. Tick 1 more Calling.\n\n(E) Advance\nAnother Calling. Tick 1 more Calling.\n\n(F) Advance\nAnother Calling. Tick 1 more Calling.",
       "used": false,
       "advX": [
        {},
@@ -13578,9 +13578,9 @@ window.BH_RULES = {
      },
      {
       "name": "Pocket Dimension",
-      "text": "You keep a small pocket of space folded between the planes, about the size of a chest.\n\nWhen you have a hand free, you can conjure anything stored there straight into it, or send away something you're holding. It holds up to ***10 items***, none bigger than the space itself.\n\nIf you die, everything inside spills out where you fall.\n\nIf you try to store something in a rush, while someone's trying to take it from you, or when you've barely got a hand on it, you may need to ***Face the Odds*** first.",
+      "text": "You have a pocket of space about the size of a chest. With a free hand, you can pull out anything stored there, or send away something you hold. It holds up to **10 items** that fit inside.\n\nIn a rush, or when someone's fighting you for the item, *Face the Odds* first. If you die, everything spills out.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Deeper Pocket.** It holds up to 20 items, and nothing stored there can be found by magic.",
+      "advText": "Advance this Move:\n**Deeper Pocket.** It holds up to 20 items, and magic can't find what's inside.",
       "used": false,
       "fields": [
        "STORED ITEMS (up to 10)"
@@ -13596,14 +13596,14 @@ window.BH_RULES = {
      },
      {
       "name": "Conjure Tools",
-      "text": "When you need a nonmagical object you can picture clearly (a rope, a ladder, a crowbar, a cart, a sword, a cage), you may conjure it instead of Casting a Spell. Take 1 Condition (Ashamed or Exhausted): it appears in your hand or nearby, exactly as you pictured it. No roll needed.\n\nIt's real until the Scene ends or you dismiss it, then it fades away.",
+      "text": "**Action.** Take **1 Condition** (Ashamed or Exhausted) to conjure a nonmagical object you can picture clearly, like a rope, a ladder, a cart, a sword or a cage. It appears in your hand or within #Step, with no roll, and lasts until the Scene ends or you dismiss it.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Final Command",
-      "text": "**Free.** When one of your Called Creatures reaches 0 HP or you dismiss it, it may carry out ***one Final Command*** (***2*** if its ᴍᴀɢ is 3 or more):\n✦ **Last Strike**; it attacks a creature it can reach.\n✦ **Protect Them**; it takes a hit meant for someone nearby.\n✦ **Carry Us Through**; it moves you and willing #Members somewhere it could reach.\n✦ **Leave Something Behind**; a useful body, object, clue, or brief magical effect.",
+      "text": "**Free.** When one of your Called Creatures reaches 0 HP or you dismiss it, it does 1 last thing, or 2 if its ᴍᴀɢ is 3 or more:\n✦ *Last strike:* it attacks a creature it can reach\n✦ *Protect them:* it takes a hit meant for someone within #Step of it\n✦ *Carry us through:* it moves you and willing #Members somewhere it could reach\n✦ *Leave something behind:* a body, an object, a clue or a brief magical effect",
       "adv": 0,
       "advText": "",
       "used": false
@@ -13612,8 +13612,8 @@ window.BH_RULES = {
       "name": "Called Forth",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Weave** Domain card you meet the Level for, even if Weave isn't one of your Domains. It can go in your loadout like any of your cards. If Weave is already one of your Domains, choose 2 instead, and every Weave card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Weave card you chose for another Weave card you meet the Level for.",
+      "text": "Learn 1 **Weave** Domain card you meet the Level for, even if Weave isn't one of your Domains. If it is, learn 2, and swapping in Weave cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Weave card you chose for another you meet the Level for.",
       "fields": [
        "Weave card||The Weave card (or cards) this Move gives you."
       ]
@@ -13630,7 +13630,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Feed the Party",
-      "text": "If you **are not a #Chef**, you gain the Chef's Starting Move, **Feed the Party**, with these changes:\n✦ You start with only 1 Signature Dish, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Chef**, learn 1 more Signature Dish instead.",
+      "text": "**Not a #Chef:** gain the Chef's Starting Move, **Feed the Party**, with 1 Signature Dish instead of 2. It never grows past Level 1.\n\n**Already a #Chef:** learn 1 more Signature Dish.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Signature Dish.",
       "used": false,
@@ -13640,9 +13640,9 @@ window.BH_RULES = {
      },
      {
       "name": "Cook's Domain",
-      "text": "Choose one **Sweat** Domain card you meet the Level for, even if Sweat isn't one of your Domains. It can go in your loadout like any of your cards. If Sweat is already one of your Domains, choose 2 instead, and every Sweat card costs you no Strain to swap in.",
+      "text": "Learn 1 **Sweat** Domain card you meet the Level for, even if Sweat isn't one of your Domains. If it is, learn 2, and swapping in Sweat cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Sweat card you chose for another Sweat card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Sweat card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Sweat card||The Sweat card (or cards) this Move gives you."
@@ -13660,7 +13660,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Wreck It All",
-      "text": "If you **are not a #Saboteur**, you gain the Saboteur's Starting Move, **Wreck It All**, with these changes:\n✦ You start with only 1 Sabotage, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Saboteur**, learn 1 more Sabotage instead.",
+      "text": "**Not a #Saboteur:** gain the Saboteur's Starting Move, **Wreck It All**, with 1 Sabotage instead of 2. It never grows past Level 1.\n\n**Already a #Saboteur:** learn 1 more Sabotage.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Sabotage.",
       "used": false,
@@ -13670,9 +13670,9 @@ window.BH_RULES = {
      },
      {
       "name": "Demolisher's Domain",
-      "text": "Choose one **Artillery** Domain card you meet the Level for, even if Artillery isn't one of your Domains. It can go in your loadout like any of your cards. If Artillery is already one of your Domains, choose 2 instead, and every Artillery card costs you no Strain to swap in.",
+      "text": "Learn 1 **Artillery** Domain card you meet the Level for, even if Artillery isn't one of your Domains. If it is, learn 2, and swapping in Artillery cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Artillery card you chose for another Artillery card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Artillery card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Artillery card||The Artillery card (or cards) this Move gives you."
@@ -13690,7 +13690,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Echoes of the Past",
-      "text": "If you **are not an #Atavist**, you gain the Atavist's Starting Move, **Echoes of the Past**, with these changes:\n✦ You start with only 1 Ancestor, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are an #Atavist**, learn 1 more Ancestor instead.",
+      "text": "**Not an #Atavist:** gain the Atavist's Starting Move, **Echoes of the Past**, with 1 Ancestor instead of 2. It never grows past Level 1.\n\n**Already an #Atavist:** learn 1 more Ancestor.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Ancestor.",
       "used": false,
@@ -13700,9 +13700,9 @@ window.BH_RULES = {
      },
      {
       "name": "Descendant's Domain",
-      "text": "Choose one **Spirit** Domain card you meet the Level for, even if Spirit isn't one of your Domains. It can go in your loadout like any of your cards. If Spirit is already one of your Domains, choose 2 instead, and every Spirit card costs you no Strain to swap in.",
+      "text": "Learn 1 **Spirit** Domain card you meet the Level for, even if Spirit isn't one of your Domains. If it is, learn 2, and swapping in Spirit cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Spirit card you chose for another Spirit card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Spirit card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Spirit card||The Spirit card (or cards) this Move gives you."
@@ -13719,23 +13719,23 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Old Recipes",
-      "text": "You brew your own potions, and you know the old recipes by heart.\n\nIf you have **Alchemical Arsenal**, your Exploding Potions gain Stocked (3) if they don't have it, and you learn 2 more Formulas now. When you Rethink a Formula, you may swap up to 2 instead of 1.\n\nIf you don't, gain Alchemical Arsenal with these changes:\n✦ If you're missing Exploding Potions or Ammunition (Reagents), gain whichever you lack. Your Exploding Potions are Stocked (3).\n✦ You know 3 Formulas (see the Alchemist's Formulas, in Class Options).\n✦ You can mix 1 Formula per throw, with no extras.\n✦ You can't raise its Tier, so your Potions never improve past Common.",
+      "text": "**Not an #Alchemist:** gain the Alchemist's Starting Move, **Alchemical Arsenal**. You know 2 Formulas and can mix only 1 into each throw. The Move never grows past Level 1.\n\n**Already an #Alchemist:** learn 2 more Formulas, and when you *Rethink a Formula*, swap up to 2.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nPracticed Mixer. Once per Scene, mix 1 extra Formula into a throw without taking 1 Condition.\n\n(B) Advance\nDeep Recipe Book. Learn 2 more Formulas, and you can mix 1 more extra Formula per throw (taking a Condition as normal).",
+      "advText": "Advance this Move:\n\n(A) Advance\nPracticed Mixer. Once per Scene, mix 1 extra Formula into a throw without taking a Condition.\n\n(B) Advance\nDeep Recipe Book. Learn 2 more Formulas, and you can mix 1 more into each throw by taking **1 Condition** (Exhausted or Torn).",
       "used": false
      },
      {
       "name": "Applied Alchemy",
-      "text": "Gain 1 Boost die when **identifying, harvesting, preparing, or understanding** alchemical substances and useful reagents (examples: potions, poisons, medicines, plants, monster parts, bodily fluids, magical residue, powders, unknown liquids, or chemical reactions).\n\nWhen you successfully examine one, you may also ask the Oracle 1:\n✦ What useful property does this have?\n✦ What would neutralize or counteract it?\n✦ What could I combine it with to produce something useful?\n✦ How could I safely harvest, preserve, or apply it?\n\nThe Oracle answers honestly. When you act directly on the answer, add 1 Boost die on the relevant roll.",
+      "text": "Add 1 Boost die when you identify, harvest or prepare potions, poisons, medicines, plants, monster parts or strange liquids. When you succeed, also ask 1:\n✦ What is it useful for?\n✦ What would neutralize it?\n✦ What could I combine it with?\n✦ How do I harvest it, keep it or use it safely?\n\nAdd 1 Boost die to the first Move you make that acts on the answer.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nThorough Study. Ask 2 questions instead of 1.\n\n(B) Advance\nShare the Findings. When you tell a #Companion what you learned, their next roll that acts directly on it also adds 1 Boost die.",
+      "advText": "Advance this Move:\n\n(A) Advance\nThorough Study. Ask 2, not 1.\n\n(B) Advance\nShare the Findings. When you tell a #Companion what you learned, they add 1 Boost die to the first Move they make that acts on it.",
       "used": false
      },
      {
       "name": "Essence Extraction",
-      "text": "When you **harvest or distill something worth the effort** (a creature's venom, a rare plant, magical residue, a strange liquid), mark 1 Use of an Alchemist's Kit (gain one now if you have none) to bottle its **Essence**. Name it and write the one property it lends (the Oracle approves it: wyvern venom, moonpetal, ghost residue). You can hold up to 3 Essences.\n\nWhen you mix a Formula, you may add an Essence to it: the potion gains that property, and the Essence is used up.",
+      "text": "When you harvest something worth the effort, like venom, a rare plant or magical residue, mark 1 Use of an Alchemist's Kit to bottle its **Essence**. Write its name and the 1 property it lends, agreed with the Oracle. You can hold 3. If you have no Alchemist's Kit, gain one now.\n\nWhen you mix a Formula, use up an Essence to give the potion its property.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nCellar. Hold up to 5 Essences.\n\n(B) Advance\nDouble Dose. When you mix a Formula, you may add 2 Essences to it. Both properties apply.",
+      "advText": "Advance this Move:\n\n(A) Advance\nCellar. Hold up to 5 Essences.\n\n(B) Advance\nDouble Dose. Add 2 Essences to the same potion, and both properties apply.",
       "used": false,
       "fields": [
        "ESSENCES HELD"
@@ -13755,31 +13755,31 @@ window.BH_RULES = {
      },
      {
       "name": "Elixirs",
-      "text": "When you have a few quiet minutes and an Essence, you may **brew it into an Elixir**: a drinkable potion that carries the Essence's property to someone else. You can hold 2 Elixirs at a time, and they last until you Make Camp.\n\nWhoever drinks an Elixir gains its property until the Scene ends, as the Oracle rules (venom: their blows gain #Poisonous; moonpetal: they see in total darkness; ghost residue: they can slip through one wall). If an Essence is dangerous or untested, the Oracle may add a side effect.",
+      "text": "With a few quiet minutes, use up an Essence to brew an **Elixir**. You can hold 2, and they last until you *Make Camp*.\n\nWhoever drinks it has the Essence's property until the Scene ends. Venom makes their hits #Poisonous, moonpetal lets them see in the dark, and ghost residue lets them walk through 1 wall. A dangerous or untested Essence can have a side effect the Oracle picks.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nReady Stock. Hold up to 3 Elixirs. You also gain a Take a Breather option:\n✦ Brew Elixir; brew 1 Elixir from an Essence.\n\n(B) Advance\nLong Lasting. An Elixir's effect lasts until you Make Camp instead of until the Scene ends.",
+      "advText": "Advance this Move:\n\n(A) Advance\nReady Stock. Hold up to 3 Elixirs, and you can choose this when you *Take a Breather*:\n✦ *Brew Elixir:* brew 1 Elixir from an Essence\n\n(B) Advance\nLong Lasting. An Elixir lasts until you *Make Camp*.",
       "used": false
      },
      {
       "name": "Solve et Coagula",
-      "text": "**Action.** When you **pour a reagent on something**, mark 1 Use of an Alchemist's Kit (gain one now if you have none) to do 1:\n✦ **Solve;** dissolve a nonmagical object up to the size of a door (or a patch of wall or floor the same size) into harmless sludge that runs away.\n✦ **Coagula;** harden a liquid, mud, sand, or loose material of the same size into solid, stonelike matter until the Scene ends.\nIt can't affect living creatures or magical objects.",
+      "text": "**Action.** Pour a reagent on something within #Touch, up to the size of a door, and mark 1 Use of an Alchemist's Kit (gain one now if you have none). It can't affect living creatures or magical objects. Choose 1:\n✦ *Solve:* a nonmagical object, or a patch of wall or floor, turns to harmless sludge. This doesn't work on metal or stone\n✦ *Coagula:* a liquid, mud or sand turns as hard as stone until the Scene ends",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nLarger Batch. The area becomes a room's worth, and Solve works on metal and stone.\n\n(B) Advance\nBind the Living. Coagula can encase a #Being, Restraining it until it breaks free. A #Player can Face the Odds to avoid it.",
+      "advText": "Advance this Move:\n\n(A) Advance\nLarger Batch. It covers a whole room, and *Solve* also works on metal and stone.\n\n(B) Advance\nBind the Living. *Coagula* can encase a #Being, who is [[Restrained]] until they break free. A #Player can *Face the Odds* to avoid it.",
       "used": false
      },
      {
       "name": "Catalyst",
-      "text": "**Free.** When you roll a Success on an attack with an **Exploding Potion**, you may choose 1 extra effect:\n✦ **Chain;** its Formula also affects one other #Foe within #Step of the target.\n✦ **Residue;** a lingering patch is left behind. Until the Scene ends, anyone who enters it suffers the Formula's effect (the Oracle says how).",
+      "text": "**Free.** When you roll a Success on an attack with an Exploding Potion, choose 1:\n✦ *Chain:* its Formula also affects another #Foe within #Step of the target\n✦ *Residue:* until the Scene ends, anyone who enters that spot suffers the Formula's effect",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time):\n\n1st Advance\nExtra Effect. You may also choose 1 extra effect on a Success with Threat.\n\n2nd Advance\nGreater Catalyst. On a Triumph, choose 2 extra effects instead of 1.",
+      "advText": "Advance this Move:\n\n1st Advance\nExtra Effect. Choose 1 on a Success with Threat too.\n\n2nd Advance\nGreater Catalyst. On a Triumph, choose both.",
       "used": false
      },
      {
       "name": "Distilled Essence",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Elixir** Domain card you meet the Level for, even if Elixir isn't one of your Domains. It can go in your loadout like any of your cards. If Elixir is already one of your Domains, choose 2 instead, and every Elixir card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Elixir card you chose for another Elixir card you meet the Level for.",
+      "text": "Learn 1 **Elixir** Domain card you meet the Level for, even if Elixir isn't one of your Domains. If it is, learn 2, and swapping in Elixir cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Elixir card you chose for another you meet the Level for.",
       "fields": [
        "Elixir card||The Elixir card (or cards) this Move gives you."
       ]
@@ -13795,44 +13795,45 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Divination Magic",
-      "text": "If you **are a #Weaver** (or already have **Schools of Magic** from another Path), add the verbs foresee and scry to Divination, and you can always Prepare Divination on top of your normal limit.\n\nIf you don't, gain **Schools of Magic** with only Divination (past, present & future visions ▸ convey, discern). It works like the Weaver's: you still roll **Cast a Spell** and pick its Success with Threat options as normal. The limits: you don't gain a Focus Benefit, you Prepare no more Schools as you level, and if this Move first grants you the ability to **Cast a Spell**, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).\n\n**Fate Die**: now and at the start of each Session, roll 1d6 as your Fate Die and keep its result (track it in the box on this row). After any #Player (you included) rolls for a Move (not for ᴅᴍɢ), you may swap one of their dice with your Fate Die; the die you swapped out becomes your new Fate Die. Use it to help or to hinder.",
+      "text": "**Already have Schools of Magic** (as a #Weaver or from another Path): you always have Divination Prepared, on top of your usual number, and it gains the verbs *foresee* and *scry*.\n\n**If not:** gain the Weaver's Starting Move, **Schools of Magic**, with only Divination. Its substance is *past, present and future visions*, and its verbs are *convey* and *discern*. You have no Focus Benefit, and you Prepare no more Schools as you level.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Fate Dice:** you have 2, back whenever you *Make Camp*. After a #Player within #Field rolls, you can spend 1 to reroll any 1 of their dice. Keep whichever result you like.",
       "adv": 0,
       "advText": "",
       "used": false,
       "trackers": [
        {
         "id": "fate",
-        "name": "Fate Die",
+        "name": "Fate Dice",
         "kind": "count",
-        "max": 6,
-        "hint": "Roll 1d6 at the start of each Session and keep it here."
+        "max": 2,
+        "hint": "Spend 1 after a roll to reroll any 1 die.",
+        "fill": "camp"
        }
       ]
      },
      {
       "name": "Scrying Eye",
-      "text": "When you focus on a person or place you know (or hold something tied to them), take 1 Condition (Exhausted or Afraid) and ***roll your Key Stat***.\n\n**✷On a Success**, you see and hear what's happening there for a few minutes.\n**✷On a Success with Threat**, you get only a brief, silent glimpse, or they sense you watching; the Oracle chooses.\n**✷On a Failure**, something on the other side looks back; the Oracle makes a soft Move.",
+      "text": "Focus on a person or place you know, or hold something tied to them. Take **1 Condition** (Exhausted or Afraid) and roll your Key Stat.\n✷ **Success:** you see and hear what's happening there for a few minutes.\n✷ **Success with Threat:** the Oracle chooses 1. You only get a brief, silent glimpse, or they feel you watching.\n✷ **Failure:** something there looks back at you. The Oracle makes a soft Move.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Two-Way Mirror.** On a Success, you can also speak a few words through the scrying.",
+      "advText": "Advance this Move:\n**Two-Way Mirror.** On a Success, you can also say a few words to them.",
       "used": false
      },
      {
       "name": "Seen It Coming",
-      "text": "*Once per Scene*, when the Oracle makes a soft Move against you or a #Member within #Room, say how you foresaw it and take 1 Condition (Exhausted or Angry). Choose 1:\n\n✦ You act first, before it lands.\n✦ If they roll to avoid it, they have ***1 Boost die***.\n✦ The Oracle also tells you what will happen right after it.",
+      "text": "**Reaction.** Once per Scene, when the Oracle makes a soft Move against you or a #Member within #Room, take **1 Condition** (Exhausted or Angry), say how you foresaw it, and choose 1:\n✦ You act before it lands\n✦ Whoever rolls to avoid it adds 1 Boost die\n✦ The Oracle tells you what happens right after it",
       "adv": 1,
       "advText": "Advance this Move:\n**Always Watching.** You can do this twice per Scene.",
       "used": false
      },
      {
       "name": "Sending",
-      "text": "When you send a message to someone far away, you may do this instead of Casting a Spell. ***Roll +Key***.\n\n**✷On a Success**, choose 3.\n**✷On a Success with Threat**, choose 2.\n**✷On a Failure**, it's twisted, intercepted, or lost; the Oracle makes a soft Move.\n\n✦ **Swift**; it arrives instantly.\n✦ **Private**; no one else hears it.\n✦ **Unbound**; it gets past one barrier, like language, sleep, or even death.\n✦ **Two-Way**; they can reply the same way, right away.",
+      "text": "Send a message to someone far away and roll your Key Stat.\n✷ **Success:** choose 3.\n✷ **Success with Threat:** choose 2.\n✷ **Failure:** it's twisted, intercepted or lost. The Oracle makes a soft Move.\n✦ *Swift:* it arrives instantly\n✦ *Private:* nobody else hears it\n✦ *Unbound:* it gets past 1 barrier, like language, sleep or even death\n✦ *Two-way:* they can answer once, right away",
       "adv": 1,
-      "advText": "Advance this Move:\n**Answered.** The one you reach can send one reply back the same way.",
+      "advText": "Advance this Move:\n**Answered.** *Two-way* is always on, even if you don't choose it.",
       "used": false
      },
      {
       "name": "Read the Soul",
-      "text": "**Free.** When you **Sense Motive**, you can also ask one of these, even on a Failure:\n\n✦ What are your true feelings about me?\n✦ What don't you want to admit, to me, to someone else, or to yourself?\n✦ Who or what do you care about most of all?",
+      "text": "When you *Sense Motive*, you can also ask 1 of these, even on a Failure:\n✦ What do you really feel about me?\n✦ What don't you want to admit?\n✦ Who or what do you care about most?",
       "adv": 0,
       "advText": "",
       "used": false
@@ -13841,8 +13842,8 @@ window.BH_RULES = {
       "name": "Golden Thread",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Journey** Domain card you meet the Level for, even if Journey isn't one of your Domains. It can go in your loadout like any of your cards. If Journey is already one of your Domains, choose 2 instead, and every Journey card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Journey card you chose for another Journey card you meet the Level for.",
+      "text": "Learn 1 **Journey** Domain card you meet the Level for, even if Journey isn't one of your Domains. If it is, learn 2, and swapping in Journey cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Journey card you chose for another you meet the Level for.",
       "fields": [
        "Journey card||The Journey card (or cards) this Move gives you."
       ]
@@ -13861,8 +13862,8 @@ window.BH_RULES = {
       "name": "Borrowed Bind Effigy",
       "used": false,
       "adv": 1,
-      "text": "If you **are not an #Effigist**, you gain the Effigist's Starting Move, **Bind Effigy**, with these changes:\n✦ You carry only 1 effigy, and have 2 Spirit Points.\n✦ You choose a Sect, but no Supernal Favors.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n✦ If this Move first lets you **Cast a Spell**, you're a **Pathcaster**: your Casting Limit is 1 (plus any bonus you earn in play).\n\nIf you **are an #Effigist**, gain 1 Supernal Favor now instead.",
-      "advText": "Advance this Move:\n**Second Likeness.** Carry 1 more effigy, and gain 1 more Spirit Point.",
+      "text": "**Not an #Effigist:** gain the Effigist's Starting Move, **Bind Effigy**, with 1 effigy, 2 Spirit Points and a Sect. You have no Supernal Favors, and it never grows past Level 1.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Already an #Effigist:** gain 1 Supernal Favor now.",
+      "advText": "Advance this Move:\n**Second Likeness.** Carry 1 more effigy, and have 1 more Spirit Point.",
       "fields": [
        "Sect||The Sect you chose, and what it does.",
        "Bound effigies||Who is bound to your effigies."
@@ -13872,8 +13873,8 @@ window.BH_RULES = {
       "name": "Dollmaker's Domain",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Remains** Domain card you meet the Level for, even if Remains isn't one of your Domains. It can go in your loadout like any of your cards. If Remains is already one of your Domains, choose 2 instead, and every Remains card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Remains card you chose for another Remains card you meet the Level for.",
+      "text": "Learn 1 **Remains** Domain card you meet the Level for, even if Remains isn't one of your Domains. If it is, learn 2, and swapping in Remains cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Remains card you chose for another you meet the Level for.",
       "fields": [
        "Remains card||The Remains card (or cards) this Move gives you."
       ]
@@ -13889,37 +13890,37 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Enchantment Magic",
-      "text": "If you **are a #Weaver** (or already have **Schools of Magic** from another Path), add the verbs implant and compel to Enchantment, and you can always Prepare Enchantment on top of your normal limit.\n\nIf you don't, gain **Schools of Magic** with only Enchantment (sapient beings ▸ modify emotions, temporarily charm). It works like the Weaver's: you still roll **Cast a Spell** and pick its Success with Threat options as normal. The limits: you don't gain a Focus Benefit, you Prepare no more Schools as you level, and if this Move first grants you the ability to **Cast a Spell**, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).\n\n**Beguile**: after you roll to **Pull Strings**, you may take 1 Condition (Ashamed or Exhausted) to ***raise the result one step***.",
+      "text": "**Already have Schools of Magic** (as a #Weaver or from another Path): you always have Enchantment Prepared, on top of your usual number, and it gains the verbs *implant* and *compel*.\n\n**If not:** gain the Weaver's Starting Move, **Schools of Magic**, with only Enchantment. Its substance is *sapient beings*, and its verbs are *modify emotions* and *temporarily charm*. You have no Focus Benefit, and you Prepare no more Schools as you level.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Beguile:** once per Scene, after you *Pull Strings*, take **1 Condition** (Ashamed or Exhausted) to turn a Failure into a Success with Threat, or a Success with Threat into a Success.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Honeyed Words",
-      "text": "When you set out to convince, deceive, bargain with, or intimidate someone, tell the Oracle exactly what you want them to believe, do, give, allow, or reveal. It's ***always possible***, but the Oracle gives you 1 to 4 requirements, joined with “and” or “or”:\n\n✦ It's going to take hours, days, or weeks.\n✦ First you must ___.\n✦ You'll need help from ___.\n✦ Someone will try to stop you, protect them, or claim it first.\n✦ It will cost ___.\n✦ There will be consequences for ___.",
+      "text": "When you set out to change someone's mind over time, tell the Oracle exactly what you want them to believe, do, give or reveal. It's always possible, but the Oracle sets 1 to 4 requirements, joined by \"and\" or \"or\":\n✦ It takes hours, days or weeks\n✦ First you must ___\n✦ You need help from ___\n✦ ___ will try to stop you\n✦ It costs you ___\n✦ ___ will suffer for it",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Emotional Contagion",
-      "text": "**Free.** When you **Cast a Spell** to alter someone's emotions, you may take 1 Condition (Exhausted or Torn) to ***spread the effect*** to any creatures within #Room who can perceive them.",
+      "text": "**Free.** When you *Cast a Spell* to change someone's emotions, take **1 Condition** (Exhausted or Torn) to spread it to every creature you choose within #Room that can see or hear them.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Heart on the Sleeve",
-      "text": "**Free.** When you **Sense Motive** on someone, even on a Failure, you may also ask: ***“What do you need from me right now?”*** **Once per Session per #Nonplayer**, if you truly give it, you each gain ***1 Depth*** with the other.",
+      "text": "When you *Sense Motive*, you can also ask, even on a Failure: \"What do you need from me right now?\" Once per Session, if you truly give it to them, you each gain **1 Depth** with the other.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Heartstrings",
-      "text": "You have ***3 Sway***, which refresh at the start of each Session. When you can perceive someone, spend 1 Sway to choose 1:\n\n✦ **Pull**; intensify, suppress, or redirect an emotion they feel until the Scene ends.\n✦ **Compel**; give them a simple, immediate impulse they can resist if it goes against who they are.",
+      "text": "You have **3 Sway**, back when a Session starts. Spend 1 on someone you can see or hear and choose 1:\n✦ *Pull:* strengthen, calm or redirect an emotion they feel until the Scene ends\n✦ *Compel:* give them a simple, sudden impulse. They can resist it if it goes against who they are",
       "adv": 1,
-      "advText": "Advance this Move:\nDeeper Strings. You can also choose:\n✦ Rewrite; alter their memory of something that just happened, if it's believable to them.",
+      "advText": "Advance this Move:\n**Deeper Strings.** You can also choose:\n✦ *Rewrite:* change their memory of something that just happened, if they could believe it",
       "used": false,
       "advX": [
        {
@@ -13931,17 +13932,17 @@ window.BH_RULES = {
      },
      {
       "name": "Countercharm",
-      "text": "When you try to stop a mind-affecting effect, ***roll your Key Stat***.\n\n**✷On a Success**, it fails against you and your #Members.\n**✷On a Success with Threat**, choose yourself or your #Members.\n**✷On a Failure**, the Oracle makes a soft Move.",
+      "text": "**Reaction.** When magic or a voice would sway someone's mind, roll your Key Stat to stop it.\n✷ **Success:** it fails against you and every #Member within #Room.\n✷ **Success with Threat:** it fails against you, or against 1 #Member within #Room. You choose.\n✷ **Failure:** it works. The Oracle makes a soft Move.",
       "adv": 1,
-      "advText": "Advance this Move:\nShared Ward. If the effect would make you Gird Your Mind, use Countercharm first. Once per Scene, when you or a #Member would have to Gird Your Mind, steady their mind: they resist that compulsion entirely.",
+      "advText": "Advance this Move:\n**Shared Ward.** Once per Scene, when you or a #Member within #Room would *Gird Your Mind*, you break the hold without a roll.",
       "used": false
      },
      {
       "name": "Enchanting Word",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Grace** Domain card you meet the Level for, even if Grace isn't one of your Domains. It can go in your loadout like any of your cards. If Grace is already one of your Domains, choose 2 instead, and every Grace card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Grace card you chose for another Grace card you meet the Level for.",
+      "text": "Learn 1 **Grace** Domain card you meet the Level for, even if Grace isn't one of your Domains. If it is, learn 2, and swapping in Grace cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Grace card you chose for another you meet the Level for.",
       "fields": [
        "Grace card||The Grace card (or cards) this Move gives you."
       ]
@@ -13958,7 +13959,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Hype",
-      "text": "If you **are not a #Showman**, you gain the Showman's Starting Move, **Hype**, with these changes:\n✦ You start with only 1 Act, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Showman**, learn 1 more Act instead.",
+      "text": "**Not a #Showman:** gain the Showman's Starting Move, **Hype**, with 1 Act instead of 2. It never grows past Level 1.\n\n**Already a #Showman:** learn 1 more Act.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Act.",
       "used": false,
@@ -13968,9 +13969,9 @@ window.BH_RULES = {
      },
      {
       "name": "Entertainer's Domain",
-      "text": "Choose one **Flair** Domain card you meet the Level for, even if Flair isn't one of your Domains. It can go in your loadout like any of your cards. If Flair is already one of your Domains, choose 2 instead, and every Flair card costs you no Strain to swap in.",
+      "text": "Learn 1 **Flair** Domain card you meet the Level for, even if Flair isn't one of your Domains. If it is, learn 2, and swapping in Flair cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Flair card you chose for another Flair card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Flair card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Flair card||The Flair card (or cards) this Move gives you."
@@ -13987,37 +13988,37 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Evocation Magic",
-      "text": "If you **are a #Weaver** (or already have **Schools of Magic** from another Path), add the verbs detonate and magnify to Evocation, and you can always Prepare Evocation on top of your normal limit.\n\nIf you don't, gain **Schools of Magic** with only Evocation (elemental energies ▸ lesser sculpt, minor channel). It works like the Weaver's: you still roll **Cast a Spell** and pick its Success with Threat options as normal. The limits: you don't gain a Focus Benefit, you Prepare no more Schools as you level, and if this Move first grants you the ability to **Cast a Spell**, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).\n\n**Elemental Surge**: *once per Scene*, when a Spell you cast deals Fire, Frost, Shock or Acid ᴅᴍɢ, the target also takes [[Suffering]] (burning, freezing, shock or acid).",
+      "text": "**Already have Schools of Magic** (as a #Weaver or from another Path): you always have Evocation Prepared, on top of your usual number, and it gains the verbs *detonate* and *magnify*.\n\n**If not:** gain the Weaver's Starting Move, **Schools of Magic**, with only Evocation. Its substance is *elemental energies*, and its verbs are *lesser sculpt* and *minor channel*. You have no Focus Benefit, and you Prepare no more Schools as you level.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Elemental Surge:** once per Scene, when you hit with *Unleash a Spell* and deal Fire, Frost, Shock or Acid ᴅᴍɢ, the target is also [[Suffering]] from it.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Hair Trigger",
-      "text": "Take 1 to **3 Conditions** (from Exhausted, Torn or Afraid), then name a Spell (its ᴍᴀɢ can't be above your Casting Limit) or a Move you have that you could reasonably prepare in advance, and define a specific circumstance.\n\nWhen it happens, the Spell or Move takes effect. If it calls for a roll, ***roll +Conditions marked*** instead.",
+      "text": "With a few quiet minutes, take **1 Condition** (Exhausted, Torn or Afraid). Name a Spell below your Casting Limit or a Move you have, and what will set it off. When that happens, it goes off by itself. If it needs a roll, add 1 Boost die. You can have 1 waiting at a time.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Elemental Cloak",
-      "text": "Take 1 to **3 Conditions** (from Exhausted, Torn or Afraid) to wrap yourself in an element until the Scene ends. X is the Conditions marked:\n\n✦ **Cascading Flames**; up to X #Foes that deal you ᴅᴍɢ take ***X ᴅᴍɢ***.\n✦ **Icy Garments**; up to X #Foes that deal you ᴅᴍɢ add ***1 Setback die*** to their next roll.\n✦ **Rock Protrusions**; ***#Block (1 Physical)*** with no Use needed, for the next X attacks against you.\n✦ **Wild Gale**; X times, move anywhere within #Room, ***unimpeded***.",
+      "text": "**Maneuver.** Mark **1 to 3 Strain** to wrap yourself in an element until the Scene ends. X is the Strain you marked. Choose 1:\n✦ *Cascading Flames:* the next X #Foes that hit you in melee each take 2 fire ᴅᴍɢ\n✦ *Icy Garments:* the next X hits on you deal 1 less ᴅᴍɢ (at least 1), and slow the #Foe: it can't leave your hex this round\n✦ *Rock Protrusions:* the next X hits on you deal 2 less physical ᴅᴍɢ (at least 1)\n✦ *Wild Gale:* X times, move anywhere within #Room for free, over anything in the way",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Instant Detonation",
-      "text": "**Action.** Take 1 to **3 Conditions** (from Exhausted, Torn or Afraid) and choose a kind of Suffering: [[Suffering]] (acid), [[Suffering]] (bleeding), [[Suffering]] (burning), [[Suffering]] (freezing), [[Suffering]] (a curse), **[[Afraid]]**, [[Suffering]] (shock), [[Suffering]] (poison), or [[Suffering]] (withering). A target within #Room and everyone within #Step of it take ***X ᴅᴍɢ*** with ***#Piercing***, and the [[Suffering]] you chose, where X is the Conditions taken.",
+      "text": "**Action.** Once per Scene, mark **1 to 3 Strain** and choose fire, frost, shock or acid. A target within #Room and everyone within #Step of it take ᴅᴍɢ of that type equal to the Strain you marked, with #Piercing, and are [[Suffering]] from it. No roll. A #Player can *Face the Odds* to avoid it.",
       "adv": 1,
-      "advText": "Advance this Move:\nSafe Blast. Choose any creatures in the blast; they take nothing.",
+      "advText": "Advance this Move:\n**Safe Blast.** Choose any creatures in the blast. It doesn't touch them.",
       "used": false
      },
      {
       "name": "Power Weapon",
-      "text": "When you forge a weapon of pure elemental energy in your empty hand, mark 1-**3 Conditions** and ***roll +Conditions marked***. **✷On a Success**, choose a Form and 2 Edges. **✷On a Success with Threat**, a Form and 1 Edge. **✷On a Failure**, a Form, but the element breaks free; the Oracle makes a soft Move.\n\nIt's a Primary, One-Handed **#Focus** weapon that deals ***Magical ᴅᴍɢ***; attack with it using ***+Key***. It lasts until you dismiss it or **Make Camp**.\n\n**Form**\n✦ **Lash**; ***2 ᴅᴍɢ***, Melee (Touch, Step), **#Sweep**. Lashes like a whip or spear; hits a crowd.\n✦ **Javelin**; ***1 ᴅᴍɢ***, Hybrid (Touch, Room), **#Returning**. Hurl it; it reforms in your hand.\n\n**Edges**: **#Deadly (1)** · **#Piercing** · **#Knockback** · **#Refined (1)** · **#Infused** (acid, burning, freezing or shock)",
+      "text": "**Maneuver.** Mark **1 to 3 Strain** to forge a weapon of pure energy in your empty hand. Choose fire, frost, shock or acid, a **Form**, and 1 **Edge** for each Strain you marked. It's a One-Handed #Focus weapon that attacks with your Key Stat, and it lasts until you dismiss it or *Make Camp*.\n\n**Form**\n✦ *Lash:* 2 ᴅᴍɢ, #Touch or #Step, #Sweep\n✦ *Javelin:* 1 ᴅᴍɢ, #Touch to #Room, #Returning\n\n**Edges:** #Deadly (1), #Piercing, #Knockback, #Refined (1) or #Infused (its own element; 1)",
       "adv": 3,
-      "advText": "Advance this Move (tick a box each time). Take them in order: (A), then (B), then (C).\n\nThese follow the Weapon Grades in the Rules: Improved, then Advanced, then Legendary. Each keeps the earlier upgrades.\n\n(A) Advance\nImproved Weapon. Your Power Weapon becomes Improved: +3 ᴅᴍɢ.\n\n(B) Advance\nAdvanced Weapon. Needs (A). It becomes Advanced: +6 ᴅᴍɢ instead, and you choose 1 more Edge.\n\n(C) Advance\nLegendary Weapon. Needs (B). It becomes Legendary: +9 ᴅᴍɢ instead, and gains #Reliable.",
+      "advText": "Advance this Move:\n\n1st Advance\nImproved Weapon. It deals +1 ᴅᴍɢ.\n\n2nd Advance\nAdvanced Weapon. It deals +2 ᴅᴍɢ instead, and always has 1 more Edge.\n\n3rd Advance\nLegendary Weapon. It deals +3 ᴅᴍɢ instead, and gains #Reliable.",
       "used": false,
       "fields": [
        "YOUR FORM & EDGES"
@@ -14027,8 +14028,8 @@ window.BH_RULES = {
       "name": "Elemental Study",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Elements** Domain card you meet the Level for, even if Elements isn't one of your Domains. It can go in your loadout like any of your cards. If Elements is already one of your Domains, choose 2 instead, and every Elements card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Elements card you chose for another Elements card you meet the Level for.",
+      "text": "Learn 1 **Elements** Domain card you meet the Level for, even if Elements isn't one of your Domains. If it is, learn 2, and swapping in Elements cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Elements card you chose for another you meet the Level for.",
       "fields": [
        "Elements card||The Elements card (or cards) this Move gives you."
       ]
@@ -14045,7 +14046,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed The Scientific Method",
-      "text": "If you **are not a #Scientist**, you gain the Scientist's Starting Move, **The Scientific Method**, with these changes:\n✦ You start with only 1 Field, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Scientist**, learn 1 more Field instead.",
+      "text": "**Not a #Scientist:** gain the Scientist's Starting Move, **The Scientific Method**, with 1 Field instead of 2. It never grows past Level 1.\n\n**Already a #Scientist:** learn 1 more Field.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Field.",
       "used": false,
@@ -14055,9 +14056,9 @@ window.BH_RULES = {
      },
      {
       "name": "Experimenter's Domain",
-      "text": "Choose one **Pulse** Domain card you meet the Level for, even if Pulse isn't one of your Domains. It can go in your loadout like any of your cards. If Pulse is already one of your Domains, choose 2 instead, and every Pulse card costs you no Strain to swap in.",
+      "text": "Learn 1 **Pulse** Domain card you meet the Level for, even if Pulse isn't one of your Domains. If it is, learn 2, and swapping in Pulse cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Pulse card you chose for another Pulse card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Pulse card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Pulse card||The Pulse card (or cards) this Move gives you."
@@ -14075,7 +14076,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Folk Wisdom",
-      "text": "If you **are not a #Keeper**, you gain the Keeper's Starting Move, **Folk Wisdom**, with these changes:\n✦ You start with only 1 Folk Remedy, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Keeper**, learn 1 more Folk Remedy instead.",
+      "text": "**Not a #Keeper:** gain the Keeper's Starting Move, **Folk Wisdom**, with 1 Folk Remedy instead of 2. It never grows past Level 1.\n\n**Already a #Keeper:** learn 1 more Folk Remedy.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Folk Remedy.",
       "used": false,
@@ -14085,9 +14086,9 @@ window.BH_RULES = {
      },
      {
       "name": "Folklorist's Domain",
-      "text": "Choose one **Daylight** Domain card you meet the Level for, even if Daylight isn't one of your Domains. It can go in your loadout like any of your cards. If Daylight is already one of your Domains, choose 2 instead, and every Daylight card costs you no Strain to swap in.",
+      "text": "Learn 1 **Daylight** Domain card you meet the Level for, even if Daylight isn't one of your Domains. If it is, learn 2, and swapping in Daylight cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Daylight card you chose for another Daylight card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Daylight card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Daylight card||The Daylight card (or cards) this Move gives you."
@@ -14105,7 +14106,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Hexcraft",
-      "text": "If you **are not a #Witch**, you gain the Witch's Starting Move, **Hexcraft**, with these changes:\n✦ You start with only 1 Curse, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n✦ If this Move first lets you **Cast a Spell**, you're a **Pathcaster**: your Casting Limit is 1 (plus any bonus you earn in play).\n\nIf you **are a #Witch**, learn 1 more Curse instead.",
+      "text": "**Not a #Witch:** gain the Witch's Starting Move, **Hexcraft**, with 1 Curse instead of 2. It never grows past Level 1.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Already a #Witch:** learn 1 more Curse.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Curse.",
       "used": false,
@@ -14115,9 +14116,9 @@ window.BH_RULES = {
      },
      {
       "name": "Hexer's Domain",
-      "text": "Choose one **Scourge** Domain card you meet the Level for, even if Scourge isn't one of your Domains. It can go in your loadout like any of your cards. If Scourge is already one of your Domains, choose 2 instead, and every Scourge card costs you no Strain to swap in.",
+      "text": "Learn 1 **Scourge** Domain card you meet the Level for, even if Scourge isn't one of your Domains. If it is, learn 2, and swapping in Scourge cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Scourge card you chose for another Scourge card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Scourge card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Scourge card||The Scourge card (or cards) this Move gives you."
@@ -14135,7 +14136,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Mesmerize",
-      "text": "If you **are not a #Mesmer**, you gain the Mesmer's Starting Move, **Mesmerize**, with these changes:\n✦ You start with only 1 Suggestion, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n✦ If this Move first lets you **Cast a Spell**, you're a **Pathcaster**: your Casting Limit is 1 (plus any bonus you earn in play).\n\nIf you **are a #Mesmer**, learn 1 more Suggestion instead.",
+      "text": "**Not a #Mesmer:** gain the Mesmer's Starting Move, **Mesmerize**, with 1 Suggestion instead of 2. It never grows past Level 1.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Already a #Mesmer:** learn 1 more Suggestion.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Suggestion.",
       "used": false,
@@ -14145,9 +14146,9 @@ window.BH_RULES = {
      },
      {
       "name": "Hypnotist's Domain",
-      "text": "Choose one **Will** Domain card you meet the Level for, even if Will isn't one of your Domains. It can go in your loadout like any of your cards. If Will is already one of your Domains, choose 2 instead, and every Will card costs you no Strain to swap in.",
+      "text": "Learn 1 **Will** Domain card you meet the Level for, even if Will isn't one of your Domains. If it is, learn 2, and swapping in Will cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Will card you chose for another Will card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Will card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Will card||The Will card (or cards) this Move gives you."
@@ -14164,49 +14165,49 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Illusion Magic",
-      "text": "If you **are a #Weaver** (or already have **Schools of Magic** from another Path), add the verbs make permanent and substantiate to Illusion, and you can always Prepare Illusion on top of your normal limit.\n\nIf you don't, gain **Schools of Magic** with only Illusion (sights and/or sounds ▸ cloak, disguise). It works like the Weaver's: you still roll **Cast a Spell** and pick its Success with Threat options as normal. The limits: you don't gain a Focus Benefit, you Prepare no more Schools as you level, and if this Move first grants you the ability to **Cast a Spell**, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).",
+      "text": "**Already have Schools of Magic** (as a #Weaver or from another Path): you always have Illusion Prepared, on top of your usual number, and it gains the verbs *make permanent* and *substantiate*.\n\n**If not:** gain the Weaver's Starting Move, **Schools of Magic**, with only Illusion. Its substance is *sights and sounds*, and its verbs are *cloak* and *disguise*. You have no Focus Benefit, and you Prepare no more Schools as you level.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Alter Perception",
-      "text": "**Action.** When you touch someone or something, alter one of their perceptible aspects (looks, voice, outfit, material) ***without Casting a Spell***; take 1 Condition (Exhausted or Torn) if they're unwilling. It lasts until you dismiss it or the Scene ends.",
+      "text": "**Action.** Touch someone or something to change 1 thing about how they seem, like their looks, voice, clothes or material. It needs no roll, but if they're unwilling, take **1 Condition** (Exhausted or Torn). It lasts until the Scene ends or you dismiss it.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Fool Me Once...",
-      "text": "When you trick someone with an illusion, you have ***1 Boost die*** the next time you **Pull Strings** on them, even if they learn it was an illusion.",
+      "text": "After you trick someone with an illusion, add 1 Boost die the next time you *Pull Strings* on them, even if they've worked it out.",
       "adv": 1,
-      "advText": "Advance this Move:\nShared Illusion. Roll +Key for it, and #Members who were part of the illusion share the 1 Boost die.",
+      "advText": "Advance this Move:\n**Shared Illusion.** #Members who were part of the illusion add it too, once each.",
       "used": false
      },
      {
       "name": "Mirror Image",
-      "text": "**Reaction.** When you would take ᴅᴍɢ, you may take 1 Condition (Ashamed or Torn) to reveal that you were an illusion: ***prevent all the ᴅᴍɢ***, and say where within #Room you actually are.",
+      "text": "**Reaction.** Once per Scene, when you would take ᴅᴍɢ, take **1 Condition** (Ashamed or Torn): what they hit was an illusion. Take no ᴅᴍɢ, and say where within #Room you really are.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Color Spray",
-      "text": "When you spray flashing, colored light from your hands, take 1 Condition (Exhausted or Torn) and ***roll your Key Stat***.\n\n**✷On a Success**, a group of #Nonplayers within #Step are dazed until the Scene ends or the Oracle spends a Move to end it, and you and your #Members have ***1 Boost die*** on your next roll against them.\n**✷On a Success with Threat**, they're dazed only for a moment.\n**✷On a Failure**, it backfires; the Oracle makes a soft Move.",
+      "text": "**Action.** Take **1 Condition** (Exhausted or Torn) and roll your Key Stat against every #Foe within #Step in front of you.\n✷ **Success:** they're dazed until the end of the next round. They lose their next warned attack, and the first attack on each adds 1 Boost die.\n✷ **Success with Threat:** they're dazed only for a moment. The first attack on each adds 1 Boost die.\n✷ **Failure:** it backfires. The Oracle makes a soft Move.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "The Mirror Stares Back",
-      "text": "The first time each #Nonplayer falls for one of your illusions, you may ask them one question as if you ***Sensed Motive***.",
+      "text": "The first time each #Nonplayer falls for one of your illusions, ask them 1 question, as if you'd rolled a Success on *Sense Motive*.",
       "adv": 1,
-      "advText": "Advance this Move:\nOvercharged Double. When you Cast a Spell to make an illusory copy of a person, you may take 1 Condition (Exhausted or Torn) to overcharge it: it perfectly imitates the original, lasts indefinitely, and starts loyal but slowly gains a will of its own. You can't dismiss an overcharged copy.",
+      "advText": "Advance this Move:\n**Overcharged Double.** When you *Cast a Spell* to copy a person, take **1 Condition** (Exhausted or Torn) to make the copy perfect and lasting. It starts loyal, but slowly grows a will of its own, and you can't dismiss it.",
       "used": false
      },
      {
       "name": "Near-Death Experience",
-      "text": "**Reaction.** When you or a #Member would defeat a #Nonplayer, take 1 Condition (Exhausted or Torn) to make the final blow an illusion. They feel every part of it, but ***they live***, shaken to the core, and everyone else present believes them dead until shown otherwise.\n\nThey also give you 2 of these:\n✦ One true answer, right now.\n✦ The would-be killer adds 1 Boost die to **Pull Strings** on them, permanently.\n✦ They won't raise a hand against you or yours again.\n✦ The name of who they really work for.",
+      "text": "**Reaction.** When you or a #Member would defeat a #Nonplayer, take **1 Condition** (Exhausted or Torn) to make the final blow an illusion. They live, shaken, and everyone else there believes they're dead until shown otherwise. Choose 2:\n✦ *The truth:* they answer 1 question truthfully, right now\n✦ *Afraid of you:* whoever would have killed them always adds 1 Boost die to *Pull Strings* on them\n✦ *Never again:* they won't raise a hand against your group\n✦ *A name:* they tell you who they really work for",
       "adv": 0,
       "advText": "",
       "used": false
@@ -14215,8 +14216,8 @@ window.BH_RULES = {
       "name": "Smoke and Mirrors",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Hazard** Domain card you meet the Level for, even if Hazard isn't one of your Domains. It can go in your loadout like any of your cards. If Hazard is already one of your Domains, choose 2 instead, and every Hazard card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Hazard card you chose for another Hazard card you meet the Level for.",
+      "text": "Learn 1 **Hazard** Domain card you meet the Level for, even if Hazard isn't one of your Domains. If it is, learn 2, and swapping in Hazard cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Hazard card you chose for another you meet the Level for.",
       "fields": [
        "Hazard card||The Hazard card (or cards) this Move gives you."
       ]
@@ -14233,7 +14234,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Inner Power",
-      "text": "If you **are not an #Adept**, you gain the Adept's Starting Move, **Inner Power**, with these changes:\n✦ You start with only 1 Technique, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are an #Adept**, learn 1 more Technique instead.",
+      "text": "**Not an #Adept:** gain the Adept's Starting Move, **Inner Power**, with 1 Technique instead of 2. It never grows past Level 1.\n\n**Already an #Adept:** learn 1 more Technique.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Technique.",
       "used": false,
@@ -14243,9 +14244,9 @@ window.BH_RULES = {
      },
      {
       "name": "Initiate's Domain",
-      "text": "Choose one **Velocity** Domain card you meet the Level for, even if Velocity isn't one of your Domains. It can go in your loadout like any of your cards. If Velocity is already one of your Domains, choose 2 instead, and every Velocity card costs you no Strain to swap in.",
+      "text": "Learn 1 **Velocity** Domain card you meet the Level for, even if Velocity isn't one of your Domains. If it is, learn 2, and swapping in Velocity cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Velocity card you chose for another Velocity card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Velocity card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Velocity card||The Velocity card (or cards) this Move gives you."
@@ -14262,7 +14263,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "I’m Here On Behalf Of...",
-      "text": "You adventure on behalf of a mysterious benefactor. The Oracle writes down your **Employer** and your **Secret Objectives**: the things they hired you to investigate.\n\nWhen you **End the Session**, for each Secret Objective you resolved, **gain 1 Payment** (and **mark 1 Experience** for the first one each Session), and the Oracle writes a new Secret Objective to replace it. If you would gain **Payment** at your max, **you gain nothing instead**.\n\nWhen you **Enjoy Downtime**, you may also do the following:\n✦ **Submit Findings (1 Downtime);** send a letter to your **Employer**. Lose all your **Payment** and gain 10 Coin for each **Payment** lost\n\n**You start with 1 Secret Objective and a Payment max of 2**.",
+      "text": "Someone hired you to look into things. The Oracle writes down your **Employer** and 1 **Secret Objective**.\n\nWhen you *End the Session*, gain 1 **Payment** for each Secret Objective you resolved, and mark 1 Experience if you resolved any. The Oracle then writes you a new one. You can hold 2 Payment.\n\nYou can also choose this when you *Enjoy Downtime*:\n✦ *Submit Findings* (1 Downtime): trade all your Payment for 10 Coin each",
       "options": [
        {
         "name": "Objective 1:",
@@ -14281,7 +14282,7 @@ window.BH_RULES = {
        }
       ],
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time):\n\n1st Advance\nGrowing Case. You have 2 Secret Objectives, your Payment max is 3, and you gain 15 Coin per Payment lost when you Submit Findings.\n\n2nd Advance\nFull Docket. You have 3 Secret Objectives, your Payment max is 4, and you gain 25 Coin per Payment lost when you Submit Findings.",
+      "advText": "Advance this Move:\n\n1st Advance\nGrowing Case. You have 2 Secret Objectives, can hold 3 Payment, and get 15 Coin for each.\n\n2nd Advance\nFull Docket. You have 3 Secret Objectives, can hold 4 Payment, and get 25 Coin for each.",
       "used": false,
       "fields": [
        "Employer",
@@ -14290,35 +14291,35 @@ window.BH_RULES = {
      },
      {
       "name": "Presumed Innocent",
-      "text": "When you **publicly proclaim that a #Companion is innocent**, despite accusations or evidence, *roll +PRE*:\n✷On a Success, your words carry such conviction that your #Companion is **considered innocent until given reason to believe otherwise**. Those present accept your defense, and the burden of proof falls on their accusers.\n✷On a Success with Threat, as above, but if your #Companion is later found guilty of wrongdoing, you **share the blame equally**.\n✷On a Failure, your defense backfires. **You are blamed as much as your #Companion**, as if you knowingly sheltered a wrongdoer; the Oracle makes a soft Move.",
+      "text": "Declare in public that a #Companion is innocent, whatever the evidence says, and roll your Key Stat.\n✷ **Success:** people treat them as innocent until someone gives a new reason not to.\n✷ **Success with Threat:** the same, but if they're found guilty later, you share the blame.\n✷ **Failure:** you're blamed as much as they are. The Oracle makes a soft Move.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Objection!",
-      "text": "**Once per scene**, when someone states a fact, you can **interrupt with a resounding objection** and explain why it is invalid, misleading, or inadmissible. **Take 1 Condition** (Exhausted or Torn) and they are **fooled into questioning their own statement**, but not for long. The Oracle decides when they realize your objection holds no water.",
+      "text": "**Reaction.** Once per Scene, when someone states a fact, interrupt and say why it's wrong or can't be used. Take **1 Condition** (Ashamed or Torn), and they doubt their own words until they've had time to think.",
       "adv": 1,
-      "advText": "Advance this Move:\nAgain and Again. You can do this as often as you like.",
+      "advText": "Advance this Move:\n**Again and Again.** You can do this as often as you like.",
       "used": false
      },
      {
       "name": "Technically Legal",
-      "text": "When you **cite an obscure law that legally justifies an action**, explain how the law works and which clause lets you proceed, then *roll +INT*:\n✷On a Success, those trying to stop you are disgusted by your maneuvering but accept your interpretation and **let you proceed**.\n✷On a Success with Threat, they acknowledge your cleverness but **obstruct you through any other legal means**.\n✷On a Failure, they reject your interpretation or find something that makes it irrelevant; the Oracle makes a soft Move.",
+      "text": "Quote an obscure law that allows what you're about to do, say which clause, and roll your Key Stat.\n✷ **Success:** those in your way hate it, but let you go ahead.\n✷ **Success with Threat:** they let you go ahead, but use every other legal means to slow you down.\n✷ **Failure:** they find the hole in your reading. The Oracle makes a soft Move.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Cross-Examine",
-      "text": "When you **dance about while openly mocking a #Foe**, *roll +AGI*:\n✷On a Success, your ridiculous antics draw their attention. Choose 2.\n✷On a Success with Threat, choose 1.\n✦ They focus their efforts on you\n✦ 1 Boost die on your next *Face the Odds* roll against them\n✦ 1 Boost die on your next *Keep Them Busy* roll against them\n✷On a Failure, your antics accomplish nothing useful and they respond accordingly; the Oracle makes a soft Move.",
+      "text": "**Action.** Mock a #Foe openly and roll your Key Stat.\n✷ **Success:** choose 2.\n✷ **Success with Threat:** choose 1.\n✷ **Failure:** it isn't amused. The Oracle makes a soft Move.\n✦ *Look at me:* until the end of next round, its warned attack turns onto you\n✦ *Ready for it:* add 1 Boost die to your next *Face the Odds* against it\n✦ *Tie it in knots:* add 1 Boost die to your next *Keep Them Busy* against it",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Devil In The Details",
-      "text": "When you **draft a legal document, contract, or agreement**, you can **hide a clause** that those signing would never knowingly agree to. Name the item, obligation, or condition you concealed, then *roll +INT*:\n✷On a Success, everyone signs without noticing. The clause is **legally binding and stays hidden until it becomes relevant**.\n✷On a Success with Threat, everyone signs, but someone notices shortly afterward or the wording leaves room for an unfavorable reading. The Oracle chooses one.\n✷On a Failure, someone catches the clause before signing, discovers it afterward, or finds a legal reason to invalidate the agreement; the Oracle makes a soft Move.",
+      "text": "When you write a contract, hide a clause in it that nobody would agree to. Say what it does, and roll your Key Stat.\n✷ **Success:** everyone signs. The clause is binding, and stays hidden until it matters.\n✷ **Success with Threat:** everyone signs, but the Oracle chooses 1. Someone notices soon after, or the wording can be turned against you.\n✷ **Failure:** someone catches it, or finds a way to void the contract. The Oracle makes a soft Move.",
       "adv": 0,
       "advText": "",
       "used": false
@@ -14327,8 +14328,8 @@ window.BH_RULES = {
       "name": "Point of Order",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Tact** Domain card you meet the Level for, even if Tact isn't one of your Domains. It can go in your loadout like any of your cards. If Tact is already one of your Domains, choose 2 instead, and every Tact card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Tact card you chose for another Tact card you meet the Level for.",
+      "text": "Learn 1 **Tact** Domain card you meet the Level for, even if Tact isn't one of your Domains. If it is, learn 2, and swapping in Tact cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Tact card you chose for another you meet the Level for.",
       "fields": [
        "Tact card||The Tact card (or cards) this Move gives you."
       ]
@@ -14344,9 +14345,9 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Arcane Artistry",
-      "text": "Learn 2 **Minor Arts** (Arcane Arts, in the Conduit's Class Options). If you already learn Arts from Living Power, learn 1 **Major Art** instead. When you **Cast a Spell**, you gain this unique Success with Threat option:\n✦ **Seen Through**; someone sees how the trick was done.\nIf this Move is what first grants you the ability to **Cast a Spell**, you can **Cast a Spell**+Key for stage magic (illusions, flourishes, small conjured objects), and your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).",
+      "text": "Learn 2 **Minor Arts** (see the Conduit's Class Options). If you already learn Arts from **Living Power**, learn 1 **Major Art** instead.\n\nIf you couldn't *Cast a Spell* before, you can now cast stage magic with your Key Stat: illusions, flourishes and small conjured objects. You're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\nYou can also choose this cost on a Success with Threat:\n✦ *Seen Through:* someone sees how the trick was done",
       "adv": 1,
-      "advText": "Advance this Move:\nMore Minor Arts. Learn 1 more Minor Art.",
+      "advText": "Advance this Move:\n**More Minor Arts.** Learn 1 more Minor Art.",
       "used": false,
       "advX": [
        {
@@ -14358,9 +14359,9 @@ window.BH_RULES = {
      },
      {
       "name": "Trade Secrets",
-      "text": "Learn 2 **Minor Arts**. Either or both may be an Art of your own design; the Oracle has the final say on how strong each one is.",
+      "text": "Learn 2 **Minor Arts**. You can make up either or both, and the Oracle says how strong they can be.",
       "adv": 1,
-      "advText": "Advance this Move:\nMajor Art. Learn 1 Major Art.",
+      "advText": "Advance this Move:\n**Major Art.** Learn 1 Major Art.",
       "used": false,
       "fields": [
        "Own Art 1 (write it here)",
@@ -14378,14 +14379,14 @@ window.BH_RULES = {
       "name": "Grand Flourish",
       "text": "Each of your Spells has room for ***1 more Minor Art***, even beside a Major Art. This adds to *Deep Well*. Once per Scene, when you fill a Spell with every Art it has room for, add 1 {boost} die to it.",
       "adv": 1,
-      "advText": "Advance this Move:\nFour Arts. Raise it to 4.",
+      "advText": "Advance this Move:\n**Four Arts.** Room for 2 more Minor Arts, not 1.",
       "used": false
      },
      {
       "name": "Signature Trick",
-      "text": "Choose 1 Art you know and change it a little: a different trigger, a wider reach, or a small boost. It must stay recognizably the same Art, and the Oracle has the final say. You also gain this **Enjoy Downtime** option:\n✦ **Rehearse** (1 Downtime); change your Signature Trick.",
+      "text": "Choose 1 Art you know and change it a little: a new trigger, a wider reach or a small boost. It must still be the same Art, and the Oracle has the last word. You can also choose this when you *Enjoy Downtime*:\n✦ *Rehearse* (1 Downtime): change your Signature Trick",
       "adv": 1,
-      "advText": "Advance this Move:\nSecond Signature. Choose a second Art to change.",
+      "advText": "Advance this Move:\n**Second Signature.** Choose a second Art to change.",
       "used": false,
       "fields": [
        "Signature Art",
@@ -14394,14 +14395,14 @@ window.BH_RULES = {
      },
      {
       "name": "Prestidigitation",
-      "text": "**Free.** When you **Cast a Spell** of ᴍᴀɢ 0, roll with 1 Boost die. If it is harmless and trivial, like lights, sounds, cleaning, or moving small objects, ***a Failure becomes a Success with Threat and a Success with Threat becomes a Success***.",
+      "text": "When you *Cast a Spell* of ᴍᴀɢ 0, add 1 Boost die. If it's harmless, like lights, sounds, cleaning or moving small things, it always works, with no roll.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Sleight of Spell",
-      "text": "When someone sees you **Cast a Spell**, you may **take 1 Condition** (Exhausted or Torn) to fake them out. They mistake ***what it does, or who it is aimed at***, until it happens. The first Move made to exploit their mistake adds 1 Boost die.",
+      "text": "**Free.** When someone sees you cast, take **1 Condition** (Exhausted or Torn) to mislead them. Until it happens, they're wrong about what the Spell does or who it's aimed at. The first Move that uses their mistake adds 1 Boost die.",
       "adv": 0,
       "advText": "",
       "used": false
@@ -14410,8 +14411,8 @@ window.BH_RULES = {
       "name": "Showstopper Secret",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Marvel** Domain card you meet the Level for, even if Marvel isn't one of your Domains. It can go in your loadout like any of your cards. If Marvel is already one of your Domains, choose 2 instead, and every Marvel card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Marvel card you chose for another Marvel card you meet the Level for.",
+      "text": "Learn 1 **Marvel** Domain card you meet the Level for, even if Marvel isn't one of your Domains. If it is, learn 2, and swapping in Marvel cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Marvel card you chose for another you meet the Level for.",
       "fields": [
        "Marvel card||The Marvel card (or cards) this Move gives you."
       ]
@@ -14427,38 +14428,38 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Flashback",
-      "text": "When you **retroactively declare how you prepared for something in advance**, mark Conditions as the Oracle decides, using the guidelines below:\n✦ **1 Condition;** a simple preparation, a common opportunity, or something arranged recently.\n✦ **2 Conditions;** a complicated preparation, an unlikely opportunity, or something arranged some time ago.\n✦ **3 Conditions;** an elaborate preparation, a rare opportunity, or something arranged long ago.\n\nThe more unlikely, convenient, or far-reaching the preparation, the more Conditions it should cost. The Oracle may impose additional Conditions if the flashback introduces complications, risks, sacrifices, or unforeseen consequences.",
+      "text": "Say how you prepared for this in advance. It's true, and you mark Strain. The Oracle can add 1 more if it brings new trouble:\n✦ **1 Strain:** a simple preparation, or a recent one\n✦ **2 Strain:** a complicated or unlikely one\n✦ **3 Strain:** an elaborate one, a rare chance, or something from long ago",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nUtility Belt. When you Flashback to produce a concealable weapon or a mundane item, reduce the cost by 1 (to a minimum of 0). Once per Scene, you may do so without marking any Conditions.\n\n(B) Advance\nHand Trick. When you leave a room or other location, you may name something small you saw that no one was using, wasn't being watched closely, and wouldn't be obvious to take. You took it with you. A handful of items is fine; anything conspicuous, bulky, or clearly missed is not.\nDo this instead of a Flashback.",
+      "advText": "Advance this Move:\n\n(A) Advance\nUtility Belt. When you *Flashback* to produce an ordinary item or a small weapon, mark 1 less Strain.\n\n(B) Advance\nHand Trick. When you leave a place, name something small you saw there that nobody was using or watching. You took it with you, for no Strain. It can't be bulky or something they'd miss.",
       "used": false
      },
      {
       "name": "Silken Schemes",
-      "text": "When you **disguise yourself as someone specific** that you've at least briefly seen, the Oracle rolls +PRE for you in secret and doesn't tell you the result. If you know their full alias, credentials or papers where it matters, or their general personality and appearance, you may *roll +PRE* yourself, seeing the result, with 1 Boost die, and ignoring any 1 Setback die caused by being Ashamed.\n✷On a Success, **only their most intimate associates can tell the difference**.\n✷On a Success with Threat, **only those who do not know them are fooled**.\n✷On a Failure, an unfortunate encounter occurs, or the disguise falls apart; the Oracle makes a soft Move.\n\nWhatever result you get stays locked in even if you try the disguise again, until you next Make Camp and have time to get what you need to make it proper. Then you may roll again instead of keeping the same result, without marking Experience a second time.",
+      "text": "When you disguise yourself as someone you've seen, roll your Key Stat. Add 1 Boost die if you have their papers or know how they act.\n✷ **Success:** only their closest friends can tell the difference.\n✷ **Success with Threat:** it only fools people who don't know them.\n✷ **Failure:** it falls apart, or you meet the wrong person. The Oracle makes a soft Move.\n\nThe result stays the same for that disguise until you *Make Camp* and roll again.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time):\n\n1st Advance\nQuick Change. You can re-roll a locked disguise whenever you spend a Scene preparing it and have what you need, not only when you Make Camp.\n\n2nd Advance\nNever Break Character. When you roll a Failure, you may take 1 Condition (Exhausted or Torn) to treat it as a Success with Threat instead.",
+      "advText": "Advance this Move:\n\n1st Advance\nQuick Change. You can also roll again after you spend a Scene working on the disguise.\n\n2nd Advance\nNever Break Character. When you roll a Failure, take **1 Condition** (Exhausted or Torn) to make it a Success with Threat.",
       "used": false,
       "disguise": true
      },
      {
       "name": "You Know My Name",
-      "text": "When you **first meet someone who's heard of you**, *roll +PRE*.\n✷On a Success, tell the Oracle two things they've heard about you, and how you can use that to your advantage.\n✷On a Success with Threat, tell the Oracle one thing, and the Oracle tells you the other; you learn how to use both.\n✷On a Failure, you won't like what they've heard; the Oracle makes a soft Move.",
+      "text": "When you first meet someone who could have heard of you, roll your Key Stat.\n✷ **Success:** say 2 things they've heard about you. Add 1 Boost die to your first Move that uses one.\n✷ **Success with Threat:** you say 1 thing, and the Oracle says another.\n✷ **Failure:** you won't like what they've heard. The Oracle makes a soft Move.",
       "adv": 1,
-      "advText": "Advance this Move:\nSeeded Rumor. Once per Scene, you may take 1 Condition (Exhausted or Angry) to raise this Move's result by one step. Say what rumor you quietly seeded about yourself beforehand.",
+      "advText": "Advance this Move:\n**Seeded Rumor.** Once per Scene, take **1 Condition** (Exhausted or Ashamed) and say what rumor you spread beforehand. A Failure becomes a Success with Threat, and a Success with Threat becomes a Success.",
       "used": false
      },
      {
       "name": "Plans Within Plans",
-      "text": "When you say a terrible situation is still somehow going **“according to plan”**, create a significant positive twist (an enemy on your side, hidden reinforcements, smuggled equipment, a trap, etc.). You're still in some trouble, but not nearly as much as it seemed.\n\nThen you can't use this Move again until you Level Up.",
+      "text": "When you say a terrible situation is going \"according to plan\", make up a big twist in your favor, like an enemy on your side, hidden reinforcements or a trap. You're still in some trouble. You can't use this again until you Level Up.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time):\n\n1st Advance\nSilver Lining. When you use it, also add 1 Boost die to your next Move and clear 1 marked Condition.\n\n2nd Advance\nContingency of Contingencies. Even if it hasn't refreshed, you may use it once per Session by locking 2 Conditions first.",
+      "advText": "Advance this Move:\n\n1st Advance\nSilver Lining. When you use it, also clear 1 Condition and add 1 Boost die to your next Move.\n\n2nd Advance\nContingency of Contingencies. Once per Session, take **2 Conditions** (Exhausted and Torn) to use it again before you Level Up.",
       "used": false
      },
      {
       "name": "Ready for Anything",
-      "text": "When you start the Session, reset **Groundwork** to equal your highest Stat. When you Flashback, you may spend 1 Groundwork instead of taking a Condition (Exhausted or Torn).",
+      "text": "When a Session starts, set your **Groundwork** to your highest Stat. When you *Flashback*, you can spend Groundwork in place of Strain, 1 for 1.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Always a Step Ahead.** Reset Groundwork to your highest Stat +1 each Session. You also gain a Take a Breather option:\n✦ Review the Plan; regain 1 Groundwork.",
+      "advText": "Advance this Move:\n**Always a Step Ahead.** Your Groundwork starts 1 higher, and you can choose this when you *Take a Breather*:\n✦ *Review the Plan:* regain 1 Groundwork",
       "used": false,
       "trackers": [
        {
@@ -14472,17 +14473,17 @@ window.BH_RULES = {
      },
      {
       "name": "Maven Saboteur",
-      "text": "When you **reveal that you previously sabotaged a mechanism, building, or vehicle**, right as it becomes relevant in the fiction, you may do this instead of a Flashback: *roll your Key Stat*.\n✷On a Success, **it goes off with a bang**, creating the perfect opportunity.\n✷On a Success with Threat, **the opportunity is fleeting**; act right now or it'll be gone before you know it.\n✷On a Failure, a tiny overlooked detail becomes a huge problem; the Oracle makes a soft Move.",
+      "text": "Right as a machine, building or vehicle starts to matter, say you sabotaged it earlier and roll your Key Stat. This isn't a *Flashback*, so it costs no Strain.\n✷ **Success:** it breaks at the perfect moment. The first Move that uses it adds 1 Boost die.\n✷ **Success with Threat:** it breaks, but you have to act on it right now or lose the chance.\n✷ **Failure:** you missed one small detail, and it becomes a huge problem. The Oracle makes a soft Move.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nSabotage Everything. It also works on a contract, a ritual circle, a ceremony, or a rival's plan.",
+      "advText": "Advance this Move:\n\n(A) Advance\nSabotage Everything. It also works on a contract, a ritual circle, a ceremony or a rival's plan.\n\n(B) Advance\nClean Hands. Nobody can trace the sabotage back to you.",
       "used": false
      },
      {
       "name": "Contingency Plan",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Strategy** Domain card you meet the Level for, even if Strategy isn't one of your Domains. It can go in your loadout like any of your cards. If Strategy is already one of your Domains, choose 2 instead, and every Strategy card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Strategy card you chose for another Strategy card you meet the Level for.",
+      "text": "Learn 1 **Strategy** Domain card you meet the Level for, even if Strategy isn't one of your Domains. If it is, learn 2, and swapping in Strategy cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Strategy card you chose for another you meet the Level for.",
       "fields": [
        "Strategy card||The Strategy card (or cards) this Move gives you."
       ]
@@ -14499,7 +14500,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Medical Training",
-      "text": "If you **are not a #Doctor**, you gain the Doctor's Starting Move, **Medical Training**, with these changes:\n✦ You start with only 1 Treatment, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Doctor**, learn 1 more Treatment instead.",
+      "text": "**Not a #Doctor:** gain the Doctor's Starting Move, **Medical Training**, with 1 Treatment instead of 2. It never grows past Level 1.\n\n**Already a #Doctor:** learn 1 more Treatment.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Treatment.",
       "used": false,
@@ -14509,9 +14510,9 @@ window.BH_RULES = {
      },
      {
       "name": "Medic's Domain",
-      "text": "Choose one **Remains** Domain card you meet the Level for, even if Remains isn't one of your Domains. It can go in your loadout like any of your cards. If Remains is already one of your Domains, choose 2 instead, and every Remains card costs you no Strain to swap in.",
+      "text": "Learn 1 **Remains** Domain card you meet the Level for, even if Remains isn't one of your Domains. If it is, learn 2, and swapping in Remains cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Remains card you chose for another Remains card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Remains card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Remains card||The Remains card (or cards) this Move gives you."
@@ -14529,7 +14530,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Connections",
-      "text": "If you **are not a #Fixer**, you gain the Fixer's Starting Move, **Connections**, with these changes:\n✦ You start with only 1 Contact, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Fixer**, learn 1 more Contact instead.",
+      "text": "**Not a #Fixer:** gain the Fixer's Starting Move, **Connections**, with 1 Contact instead of 2. It never grows past Level 1.\n\n**Already a #Fixer:** learn 1 more Contact.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Contact.",
       "used": false,
@@ -14539,9 +14540,9 @@ window.BH_RULES = {
      },
      {
       "name": "Middleman's Domain",
-      "text": "Choose one **Wealth** Domain card you meet the Level for, even if Wealth isn't one of your Domains. It can go in your loadout like any of your cards. If Wealth is already one of your Domains, choose 2 instead, and every Wealth card costs you no Strain to swap in.",
+      "text": "Learn 1 **Wealth** Domain card you meet the Level for, even if Wealth isn't one of your Domains. If it is, learn 2, and swapping in Wealth cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Wealth card you chose for another Wealth card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Wealth card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Wealth card||The Wealth card (or cards) this Move gives you."
@@ -14559,7 +14560,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Psionics",
-      "text": "If you **are not an #Esper**, you gain the Esper's Starting Move, **Psionics**, with these changes:\n✦ You start with only 1 Discipline, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n✦ If this Move first lets you **Cast a Spell**, you're a **Pathcaster**: your Casting Limit is 1 (plus any bonus you earn in play).\n\nIf you **are an #Esper**, learn 1 more Discipline instead.",
+      "text": "**Not an #Esper:** gain the Esper's Starting Move, **Psionics**, with 1 Discipline instead of 2. It never grows past Level 1.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Already an #Esper:** learn 1 more Discipline.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Discipline.",
       "used": false,
@@ -14569,9 +14570,9 @@ window.BH_RULES = {
      },
      {
       "name": "Mindtouched's Domain",
-      "text": "Choose one **Nexus** Domain card you meet the Level for, even if Nexus isn't one of your Domains. It can go in your loadout like any of your cards. If Nexus is already one of your Domains, choose 2 instead, and every Nexus card costs you no Strain to swap in.",
+      "text": "Learn 1 **Nexus** Domain card you meet the Level for, even if Nexus isn't one of your Domains. If it is, learn 2, and swapping in Nexus cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Nexus card you chose for another Nexus card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Nexus card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Nexus card||The Nexus card (or cards) this Move gives you."
@@ -14588,21 +14589,21 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Necromantic Magic",
-      "text": "If you **are a #Weaver** (or already have **Schools of Magic** from another Path), add the verbs corrupt and drain to Necromancy, and you can always Prepare Necromancy on top of your normal limit.\n\nIf you don't, gain **Schools of Magic** with only Necromancy (unlife ▸ briefly bestow, radiate). It works like the Weaver's: you still roll **Cast a Spell** and pick its Success with Threat options as normal. The limits: you don't gain a Focus Benefit, you Prepare no more Schools as you level, and if this Move first grants you the ability to **Cast a Spell**, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).\n\n**Rise and Serve**: when you kill a living creature with a Spell, raise a ghoul, skeleton, or zombie from its body. It's a loyal #Summoned #Nonplayer:\n\n**Mob** · Armor 0 Uses · **HP** 4 · **ᴅᴍɢ** 1 #Touch · **Tricks:** mindless · **Resilient** to Wither, Frost, Bleed\n\nIt deals its ᴅᴍɢ when you make an **attack** through it.",
+      "text": "**Already have Schools of Magic** (as a #Weaver or from another Path): you always have Necromancy Prepared, on top of your usual number, and it gains the verbs *corrupt* and *drain*.\n\n**If not:** gain the Weaver's Starting Move, **Schools of Magic**, with only Necromancy. Its substance is *unlife*, and its verbs are *briefly bestow* and *radiate*. You have no Focus Benefit, and you Prepare no more Schools as you level.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Rise and Serve:** when you kill a living creature with a Spell, you can raise its body as a ghoul, skeleton or zombie. It's a loyal #Summoned #Nonplayer, and it hits when you make an attack through it:\n\n**Mob** · **HP** 4 · **ᴅᴍɢ** 1 #Touch · **Tricks:** mindless · **Resilient** to Wither, Frost, Bleed",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "A Ghost at the Feast",
-      "text": "**Free.** When you kill a living creature with a Spell, you can raise a ghost, shade, or shadow from its soul. It's a loyal #Summoned #Nonplayer:\n\n**Mob** · Armor 0 Uses · **HP** 1 · **ᴅᴍɢ** 1 #Touch #Piercing · **Tricks:** #Invisible #Immaterial · **Resilient** to Bleed, Acid, Wither, Frost, Fire, Shock\n\nIt deals its ᴅᴍɢ when you make an **attack** through it.",
+      "text": "When you kill a living creature with a Spell, you can raise its soul instead, as a ghost, shade or shadow. It's a loyal #Summoned #Nonplayer, and it hits when you make an attack through it:\n\n**Mob** · **HP** 1 · **ᴅᴍɢ** 1 #Touch #Piercing · **Tricks:** #Invisible #Immaterial · **Resilient** to Bleed, Acid, Wither, Frost, Fire, Shock",
       "adv": 1,
-      "advText": "Advance this Move:\nBody and Soul. Take 1 Condition (Afraid or Torn) to raise both: one from the body and one from the soul.",
+      "advText": "Advance this Move:\n**Body and Soul.** Take **1 Condition** (Afraid or Torn) to raise both, the body and the soul.",
       "used": false
      },
      {
       "name": "Undead Horde",
-      "text": "You can combine up to ***10 undead*** you've created into a ***Horde***. When you gain this Move, raise 5 undead of any kinds you can create and add them to it.\nWhile combined, they act as one #Summoned #Nonplayer. Its ***Size*** is the number of undead in it. The Horde is slow:\n\n**HP** 2 per Size\n**Want** obey your commands\n**Attack** 1 ᴅᴍɢ, +1 for every 3 Size  #Touch\n**Resilient** to withering and freezing · **Resilient** to Bleed\n✦ Every 2 HP it loses destroys one undead in it (Size −1); leftover ᴅᴍɢ carries over. At 0 HP, all are destroyed.\n\n✦ When you have time to reorganize, undead may join or leave. That never heals: a joining undead adds its current HP (max 2), and leaving undead split the Horde's HP with those staying, up to each one's max.\n\nWhen you command your Horde to do something significant (hold a door against a mob, carry off the wounded, tear down a wall, search a whole building), take 1 Condition (Exhausted or Angry) and ***roll your Key Stat***.\n\n**✷On a Success**, they carry it out as best they can.\n**✷On a Success with Threat**, they get into trouble, or their Size drops by 1; your choice.\n**✷On a Failure**, the Horde draws dangerous attention; the Oracle makes a soft Move.",
+      "text": "Join up to **10 undead** you made into a **Horde**. When you gain this Move, raise 5 of any kind you can make to start it. The Horde is slow, and acts as one #Summoned #Nonplayer. Its **Size** is how many undead are in it:\n\n**HP** 2 per Size · **ᴅᴍɢ** 1, +1 for every 3 Size, #Touch · **Resilient** to Wither, Frost, Bleed\n\nEvery 2 HP it loses destroys 1 undead (Size −1). With a few quiet minutes, undead can join or leave.\n\n**Action.** To make the Horde do something big, like hold a door against a mob or tear down a wall, take **1 Condition** (Exhausted or Torn) and roll your Key Stat.\n✷ **Success:** they do it as well as they can.\n✷ **Success with Threat:** they do it, but choose 1. They get into trouble, or the Horde loses 1 Size.\n✷ **Failure:** they draw dangerous attention. The Oracle makes a soft Move.",
       "adv": 0,
       "advText": "",
       "used": false,
@@ -14613,14 +14614,14 @@ window.BH_RULES = {
      },
      {
       "name": "Lifeforce Is a Resource",
-      "text": "**Free.** When you **Cast a Spell**, you gain this unique Success with Threat option:\n✦ **Lifeforce Spent**; it drains your lifeforce. Take ***2 True ᴅᴍɢ***.",
+      "text": "You can choose this cost when you *Cast a Spell* and roll a Success with Threat:\n✦ *Lifeforce Spent:* lose 2 HP",
       "adv": 1,
-      "advText": "Advance this Move:\nShared Vitality. Take 1 Condition (Afraid or Torn) to redistribute HP between yourself and any of your undead within #Room. No one goes above their max HP this way.",
+      "advText": "Advance this Move:\n**Shared Vitality.** **Maneuver.** Take **1 Condition** (Afraid or Torn) to move HP between yourself and your undead within #Room. Nobody can go above their max.",
       "used": false
      },
      {
       "name": "The Creature",
-      "text": "When you stitch a creature together from several corpses and make it live, treat it as ***Perform a Ritual***. When it rises, choose 2:\n\n✦ **Loyal**; it doesn't resent you.  ✦ **Gentle**; it's capable of kindness.\n✦ **Awakened**; it's #Intelligent.  ✦ **Powerful**; double its HP, +1 ᴅᴍɢ.\n\nIt's a #Summoned #Nonplayer:\n\n**Elite** · Armor 0 Uses · **HP** 6 · **ᴅᴍɢ** 1 #Touch · **Resilient** to Wither, Bleed, Acid, Frost, Shock\n\nIt deals its ᴅᴍɢ when you make an **attack** through it.",
+      "text": "Stitch a creature together from several corpses and *Perform a Ritual* to wake it. It's a #Summoned #Nonplayer, and it hits when you make an attack through it:\n\n**Elite** · **HP** 6 · **ᴅᴍɢ** 1 #Touch · **Resilient** to Wither, Bleed, Acid, Frost, Shock\n\nWhen it rises, choose 2:\n✦ *Loyal:* it doesn't resent you\n✦ *Gentle:* it can be kind\n✦ *Awakened:* it's #Intelligent\n✦ *Powerful:* it has 12 HP and deals 2 ᴅᴍɢ",
       "adv": 0,
       "advText": "",
       "used": false,
@@ -14630,7 +14631,7 @@ window.BH_RULES = {
      },
      {
       "name": "Sanctum to Unlife",
-      "text": "When you set out to imbue a place with unholy power, treat it as ***Perform a Ritual***, but you can use your own undead, one for one, to remove each requirement except the last. Once you succeed, for each requirement the Oracle first gave you, tick one benefit below.",
+      "text": "*Perform a Ritual* to fill a place with unholy power. You can destroy 1 of your undead to remove a requirement, but never the last one. When it works, tick 1 below for each requirement the Oracle first set.",
       "options": [
        {
         "name": "Creatures that die here rise as undead loyal to you.",
@@ -14638,22 +14639,22 @@ window.BH_RULES = {
         "group": ""
        },
        {
-        "name": "Holy power is weak here: it deals half ᴅᴍɢ (round down) and its other effects lessen.",
+        "name": "Holy power is weak here: it deals half ᴅᴍɢ, rounded down.",
         "text": "",
         "group": ""
        },
        {
-        "name": "It's a source of power for even darker Rituals.",
+        "name": "Rituals of death and unlife have 1 requirement fewer here (at least 1).",
         "text": "",
         "group": ""
        },
        {
-        "name": "It draws willing devotees and followers.",
+        "name": "It draws willing followers.",
         "text": "",
         "group": ""
        },
        {
-        "name": "It lasts indefinitely, unless its heart is cleansed or destroyed.",
+        "name": "It lasts until its heart is cleansed or destroyed.",
         "text": "",
         "group": ""
        }
@@ -14664,7 +14665,7 @@ window.BH_RULES = {
      },
      {
       "name": "Shed This Mortal Coil",
-      "text": "You've learned the secrets of lichdom. Gain a ***Phylactery*** (see Magic Items & Artifacts).",
+      "text": "You've learned the secrets of lichdom. Gain a **Phylactery** (see Magic Items & Artifacts).",
       "adv": 0,
       "advText": "",
       "used": false
@@ -14673,8 +14674,8 @@ window.BH_RULES = {
       "name": "Grave Study",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Anima** Domain card you meet the Level for, even if Anima isn't one of your Domains. It can go in your loadout like any of your cards. If Anima is already one of your Domains, choose 2 instead, and every Anima card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Anima card you chose for another Anima card you meet the Level for.",
+      "text": "Learn 1 **Anima** Domain card you meet the Level for, even if Anima isn't one of your Domains. If it is, learn 2, and swapping in Anima cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Anima card you chose for another you meet the Level for.",
       "fields": [
        "Anima card||The Anima card (or cards) this Move gives you."
       ]
@@ -14691,7 +14692,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Sworn Oath",
-      "text": "If you **are not a #Champion**, you gain the Champion's Starting Move, **Sworn Oath**, with these changes:\n✦ You start with only 1 Grace, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Champion**, learn 1 more Grace instead.",
+      "text": "**Not a #Champion:** gain the Champion's Starting Move, **Sworn Oath**, with 1 Grace instead of 2. It never grows past Level 1.\n\n**Already a #Champion:** learn 1 more Grace.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Grace.",
       "used": false,
@@ -14701,9 +14702,9 @@ window.BH_RULES = {
      },
      {
       "name": "Oathsworn's Domain",
-      "text": "Choose one **Oath** Domain card you meet the Level for, even if Oath isn't one of your Domains. It can go in your loadout like any of your cards. If Oath is already one of your Domains, choose 2 instead, and every Oath card costs you no Strain to swap in.",
+      "text": "Learn 1 **Oath** Domain card you meet the Level for, even if Oath isn't one of your Domains. If it is, learn 2, and swapping in Oath cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Oath card you chose for another Oath card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Oath card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Oath card||The Oath card (or cards) this Move gives you."
@@ -14721,7 +14722,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Command",
-      "text": "If you **are not a #Marshal**, you gain the Marshal's Starting Move, **Command**, with these changes:\n✦ You start with only 1 Order, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Marshal**, learn 1 more Order instead.",
+      "text": "**Not a #Marshal:** gain the Marshal's Starting Move, **Command**, with 1 Order instead of 2. It never grows past Level 1.\n\n**Already a #Marshal:** learn 1 more Order.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Order.",
       "used": false,
@@ -14731,9 +14732,9 @@ window.BH_RULES = {
      },
      {
       "name": "Officer's Domain",
-      "text": "Choose one **Strategy** Domain card you meet the Level for, even if Strategy isn't one of your Domains. It can go in your loadout like any of your cards. If Strategy is already one of your Domains, choose 2 instead, and every Strategy card costs you no Strain to swap in.",
+      "text": "Learn 1 **Strategy** Domain card you meet the Level for, even if Strategy isn't one of your Domains. If it is, learn 2, and swapping in Strategy cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Strategy card you chose for another Strategy card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Strategy card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Strategy card||The Strategy card (or cards) this Move gives you."
@@ -14751,7 +14752,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Bound Spirits",
-      "text": "If you **are not a #Binder**, you gain the Binder's Starting Move, **Bound Spirits**, with these changes:\n✦ You start with only 1 Bound Spirit, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n✦ If this Move first lets you **Cast a Spell**, you're a **Pathcaster**: your Casting Limit is 1 (plus any bonus you earn in play).\n\nIf you **are a #Binder**, learn 1 more Bound Spirit instead.",
+      "text": "**Not a #Binder:** gain the Binder's Starting Move, **Bound Spirits**, with 1 Bound Spirit instead of 2. It never grows past Level 1.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Already a #Binder:** learn 1 more Bound Spirit.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Bound Spirit.",
       "used": false,
@@ -14761,9 +14762,9 @@ window.BH_RULES = {
      },
      {
       "name": "Pactkeeper's Domain",
-      "text": "Choose one **Anima** Domain card you meet the Level for, even if Anima isn't one of your Domains. It can go in your loadout like any of your cards. If Anima is already one of your Domains, choose 2 instead, and every Anima card costs you no Strain to swap in.",
+      "text": "Learn 1 **Anima** Domain card you meet the Level for, even if Anima isn't one of your Domains. If it is, learn 2, and swapping in Anima cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Anima card you chose for another Anima card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Anima card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Anima card||The Anima card (or cards) this Move gives you."
@@ -14781,9 +14782,9 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Survivor's Focus",
-      "text": "If you **are not an #Outlander**, you gain the Outlander's Starting Move, **Survivor's Focus**, with these changes:\n✦ You have 2 Focus, and it never grows with Tier.\n✦ You choose 1 Gimmick or 1 Teaching, not both.\n\nIf you **are an #Outlander**, gain 1 extra Focus die and 1 extra Teaching instead.",
+      "text": "**Not an #Outlander:** gain the Outlander's Starting Move, **Survivor's Focus**, with 1 Gimmick or 1 Teaching, not both. You have 2 Focus, and the Move never grows past Level 1.\n\n**Already an #Outlander:** gain 1 more Focus and 1 more Teaching.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Hard Road.** You have 3 Focus.",
+      "advText": "Advance this Move:\n**Hard Road.** You have 1 more Focus.",
       "used": false,
       "fields": [
        "Gimmick or Teaching||The one you chose, and what it does."
@@ -14791,14 +14792,14 @@ window.BH_RULES = {
      },
      {
       "name": "Off the Map",
-      "text": "**Free.** When you **Undertake a Perilous Journey** through wild land, you can lead it with 1 Boost die, and on a Success with Threat you choose 1 fewer option (minimum 1).",
+      "text": "When you lead the group and *Undertake a Perilous Journey* through wild land, add 1 Boost die. On a Success with Threat, the Oracle chooses 1, not 2.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Live Off the Land",
-      "text": "When you **Make Camp** in the wild, you can forage instead of eating Provisions. Roll +CUN. ✷ On a Success, you feed everyone. ✷ On a Success with Threat, you feed yourself and one other. ✷ On a Failure, nobody eats from what you found.",
+      "text": "When you *Make Camp* in the wild, roll your Key Stat to find food. It counts as Provisions.\n✷ **Success:** you feed everyone.\n✷ **Success with Threat:** you feed yourself and 1 other.\n✷ **Failure:** you find nothing safe to eat. The Oracle makes a soft Move.",
       "adv": 0,
       "advText": "",
       "used": false
@@ -14807,8 +14808,8 @@ window.BH_RULES = {
       "name": "Trail Wisdom",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Survival** Domain card you meet the Level for, even if Survival isn't one of your Domains. It can go in your loadout like any of your cards. If Survival is already one of your Domains, choose 2 instead, and every Survival card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Survival card you chose for another Survival card you meet the Level for.",
+      "text": "Learn 1 **Survival** Domain card you meet the Level for, even if Survival isn't one of your Domains. If it is, learn 2, and swapping in Survival cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Survival card you chose for another you meet the Level for.",
       "fields": [
        "Survival card||The Survival card (or cards) this Move gives you."
       ]
@@ -14825,7 +14826,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed The Organization",
-      "text": "If you **are not a #Kingpin**, you gain the Kingpin's Starting Move, **The Organization**, with these changes:\n✦ You start with only 1 Racket, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Kingpin**, learn 1 more Racket instead.",
+      "text": "**Not a #Kingpin:** gain the Kingpin's Starting Move, **The Organization**, with 1 Racket instead of 2. It never grows past Level 1.\n\n**Already a #Kingpin:** learn 1 more Racket.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Racket.",
       "used": false,
@@ -14835,9 +14836,9 @@ window.BH_RULES = {
      },
      {
       "name": "Racketeer's Domain",
-      "text": "Choose one **Crown** Domain card you meet the Level for, even if Crown isn't one of your Domains. It can go in your loadout like any of your cards. If Crown is already one of your Domains, choose 2 instead, and every Crown card costs you no Strain to swap in.",
+      "text": "Learn 1 **Crown** Domain card you meet the Level for, even if Crown isn't one of your Domains. If it is, learn 2, and swapping in Crown cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Crown card you chose for another Crown card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Crown card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Crown card||The Crown card (or cards) this Move gives you."
@@ -14855,7 +14856,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Step Between",
-      "text": "If you **are not a #Planewalker**, you gain the Planewalker's Starting Move, **Step Between**, with these changes:\n✦ You start with only 1 Plane, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n✦ If this Move first lets you **Cast a Spell**, you're a **Pathcaster**: your Casting Limit is 1 (plus any bonus you earn in play).\n\nIf you **are a #Planewalker**, learn 1 more Plane instead.",
+      "text": "**Not a #Planewalker:** gain the Planewalker's Starting Move, **Step Between**, with 1 Plane instead of 2. It never grows past Level 1.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Already a #Planewalker:** learn 1 more Plane.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Plane.",
       "used": false,
@@ -14865,9 +14866,9 @@ window.BH_RULES = {
      },
      {
       "name": "Riftwalker's Domain",
-      "text": "Choose one **Warp** Domain card you meet the Level for, even if Warp isn't one of your Domains. It can go in your loadout like any of your cards. If Warp is already one of your Domains, choose 2 instead, and every Warp card costs you no Strain to swap in.",
+      "text": "Learn 1 **Warp** Domain card you meet the Level for, even if Warp isn't one of your Domains. If it is, learn 2, and swapping in Warp cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Warp card you chose for another Warp card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Warp card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Warp card||The Warp card (or cards) this Move gives you."
@@ -14885,7 +14886,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Inscribe",
-      "text": "If you **are not a #Runescribe**, you gain the Runescribe's Starting Move, **Inscribe**, with these changes:\n✦ You start with only 1 Rune, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n✦ If this Move first lets you **Cast a Spell**, you're a **Pathcaster**: your Casting Limit is 1 (plus any bonus you earn in play).\n\nIf you **are a #Runescribe**, learn 1 more Rune instead.",
+      "text": "**Not a #Runescribe:** gain the Runescribe's Starting Move, **Inscribe**, with 1 Rune instead of 2. It never grows past Level 1.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Already a #Runescribe:** learn 1 more Rune.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Rune.",
       "used": false,
@@ -14895,9 +14896,9 @@ window.BH_RULES = {
      },
      {
       "name": "Runecarver's Domain",
-      "text": "Choose one **Codex** Domain card you meet the Level for, even if Codex isn't one of your Domains. It can go in your loadout like any of your cards. If Codex is already one of your Domains, choose 2 instead, and every Codex card costs you no Strain to swap in.",
+      "text": "Learn 1 **Codex** Domain card you meet the Level for, even if Codex isn't one of your Domains. If it is, learn 2, and swapping in Codex cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Codex card you chose for another Codex card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Codex card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Codex card||The Codex card (or cards) this Move gives you."
@@ -14914,7 +14915,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Loremaster",
-      "text": "You're an expert in a few topics; tick 2 below. When you ***Recall Lore*** about one, you may roll ***your Key Stat*** and ignore the penalty from being Torn.",
+      "text": "Tick 2 topics below. When you *Recall Lore* about one, roll your Key Stat, and Torn adds no dice.",
       "options": [
        {
         "name": "Arcana & Magic",
@@ -14978,7 +14979,7 @@ window.BH_RULES = {
        }
       ],
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take any Advance first, and the others later if you want them.\n\n(A) Advance\nMore Topics. Tick 2 more topics.\n\n(B) Advance\nMaster of Lore. On those Recall Lore rolls, treat a Success with Threat as a Success, and when you share what you learn in detail with a #Member, you both add 1 Boost die to you first act on it.",
+      "advText": "Advance this Move:\n\n(A) Advance\nMore Topics. Tick 2 more topics.\n\n(B) Advance\nMaster of Lore. On those rolls, treat a Success with Threat as a Success. If you share what you learn with a #Member, you both add 1 Boost die the first time you act on it.",
       "used": false,
       "advX": [
        {
@@ -14991,38 +14992,38 @@ window.BH_RULES = {
      },
      {
       "name": "Sage Advice",
-      "text": "When you tell someone what they should do and they take your advice, they have ***1 Boost die*** on their first roll to follow it.",
+      "text": "When you tell someone what to do and they listen, they add 1 Boost die to their first Move that follows your advice.",
       "adv": 1,
-      "advText": "Advance this Move:\nSound Counsel. If they succeed, you clear 1 marked Condition.",
+      "advText": "Advance this Move:\n**Sound Counsel.** If that Move is a Success, you clear 1 Condition.",
       "used": false
      },
      {
       "name": "Academic Minor",
-      "text": "**Free.** When something falls outside your topics, you may take 1 Condition (Exhausted or Torn) to say you've studied something closely related. For this ***Recall Lore***, treat it as one of your topics.",
+      "text": "**Free.** Take **1 Condition** (Exhausted or Torn) to say you once studied something close to this. For this *Recall Lore*, it counts as one of your topics.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Extrasensory Perception",
-      "text": "When you first connect with an important object, ***Recall Lore*** about it, even if you couldn't normally know anything about it. Then ask the Oracle one; they answer with a vision, sensation, or memory:\n\n✦ Who last held this?  ✦ What was it made for?\n✦ What important event was it part of?\n✦ Where has it been?  ✦ What secret does it hold?",
+      "text": "When you first touch an important object, *Recall Lore* about it, even if you couldn't know anything about it. Then ask 1. The Oracle answers with a vision, a feeling or a memory:\n✦ Who last held this?\n✦ What was it made for?\n✦ What important event was it part of?\n✦ Where has it been?\n✦ What secret does it hold?",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Argument From Authority",
-      "text": "**Free.** When you make a Battle Move against someone who values knowledge or history, you may roll ***+INT*** instead of the usual Stat.",
+      "text": "When you make a battle Move against someone who values knowledge or history, roll your Key Stat instead of the Stat it names, and add 1 Boost die.",
       "adv": 1,
-      "advText": "Advance this Move:\nAny Audience. You can roll +INT against anyone tied to one of your topics, whether they value learning or not.",
+      "advText": "Advance this Move:\n**Any Audience.** It also works on anyone tied to one of your topics, whether they value learning or not.",
       "used": false
      },
      {
       "name": "Well-Read",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Codex** Domain card you meet the Level for, even if Codex isn't one of your Domains. It can go in your loadout like any of your cards. If Codex is already one of your Domains, choose 2 instead, and every Codex card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Codex card you chose for another Codex card you meet the Level for.",
+      "text": "Learn 1 **Codex** Domain card you meet the Level for, even if Codex isn't one of your Domains. If it is, learn 2, and swapping in Codex cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Codex card you chose for another you meet the Level for.",
       "fields": [
        "Codex card||The Codex card (or cards) this Move gives you."
       ]
@@ -15038,13 +15039,13 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Innate Power",
-      "text": "Your magic is ***in your blood***: your Source is your **bloodline**, the power of your ancestors. Gain the **Gift** that fits it below. If you **are not a #Conduit**, gain the Conduit's Starting Move, **Living Power**, with your bloodline as your Source, but learn no Minor Arts from it. If this Move is what first grants you the ability to **Cast a Spell**, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).",
+      "text": "Your magic is in your blood. Write your **bloodline** below, and choose the **Gift** that fits it.\n\n**Not a #Conduit:** gain the Conduit's Starting Move, **Living Power**, with your bloodline as your Source. Choose its 3 Ways as a Conduit does, but you learn no Minor Arts.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Already a #Conduit:** your Source is your bloodline, or you gain it as a second Source with its own look for each of your Ways.",
       "adv": 0,
       "advText": "",
       "used": false,
       "fields": [
        "Bloodline||Where your magic came from: the bloodline, ancestor, or old power in you. Examples: dragon, fey, fiend, celestial, giant.",
-       "What It Does||Your bloodline's 3 Ways: how it fights, how it protects, and what it does every day. Examples: dragon blood: I breathe fire; scales turn blades; my hands are always warm.",
+       "What It Does||Your bloodline's 3 Ways, each in a few words: how you fight, how you shield yourself and others, and what you do every day. Example for dragon blood: with fire; my scales; warm hands and small flames.",
        "How It Shows||How others can tell your bloodline is at work. Examples: your eyes glow, scales rise on your arms, the air smells of brimstone.",
        "Unyielding Stat||Only if your Gift is Unyielding: the Stat your bloodline shaped.",
        "Gift Details||Only if your Gift is Your Gift: write it here."
@@ -15055,48 +15056,48 @@ window.BH_RULES = {
         "opts": [
          {
           "name": "Elemental Hide",
-          "text": "Choose one hazard that fits your bloodline (fire, frost, poison...). Ordinary exposure to it can’t harm you, and you add 1 Boost die to *Weather It* against it.",
-          "up": "You add 2 Boost dice instead, and even strong exposure to it can’t harm you."
+          "text": "Choose a hazard that fits your bloodline, like fire, frost or poison. Ordinary contact with it can't harm you, and you add 1 Boost die to *Weather It* against it.",
+          "up": "You add 2 Boost dice instead, and even strong contact with it can't harm you."
          },
          {
           "name": "Spellsense",
-          "text": "You sense active magic within #Step, though not what it does.",
-          "up": "You sense it within #Field, and you also learn its general nature: arcane, divine, cursed, illusory, and so on."
+          "text": "You feel active magic within #Step, but not what it does.",
+          "up": "You feel it within #Field, and know its kind, like arcane, divine, cursed or illusory."
          },
          {
           "name": "Hallowed",
-          "text": "Name one thing your bloodline holds sacred and one it holds profane (the Oracle approves both). You know either on sight, and add 1 Boost die to Face the Odds against magic from the profane.",
-          "up": "Your 1 Boost die also applies to Battle Moves against the profane."
+          "text": "Name 1 thing your bloodline holds sacred and 1 it holds profane, agreed with the Oracle. You know either on sight. Add 1 Boost die to *Face the Odds* against magic from the profane.",
+          "up": "The Boost die also applies to your battle Moves against the profane."
          },
          {
           "name": "Glamour",
-          "text": "Choose an otherworldly feature you can show or hide at will. While it shows, you add 1 Boost die to Pull Strings to charm or beguile.",
-          "up": "While it shows, you can Pull Strings even when it normally couldn’t work, if the #Nonplayer could do what you ask. First, the Oracle names a cost in Conditions that you can pay."
+          "text": "Choose an otherworldly feature you can show or hide at will. While it shows, add 1 Boost die to *Pull Strings* to charm someone.",
+          "up": "While it shows, you can *Pull Strings* even when it couldn't normally work, if they could do what you ask. The Oracle first names 1 or 2 Conditions you must take (Ashamed, Exhausted or Torn)."
          },
          {
           "name": "Rooted",
-          "text": "Choose a kind of terrain that fits your bloodline. There, natural ground never slows you, you can’t get lost by mundane means, and its ordinary weather never makes you Face the Odds.",
-          "up": "There, you also add 1 Boost die to Face the Odds against its natural hazards."
+          "text": "Choose a kind of land that fits your bloodline. There, natural ground never slows you, you never get lost, and ordinary weather can't harm you.",
+          "up": "There, you also add 1 Boost die to *Face the Odds* against its natural dangers."
          },
          {
           "name": "Nightborn",
-          "text": "You see normally in mundane darkness. While you are in darkness, you add 1 Boost die to Sneak Past.",
+          "text": "You see normally in ordinary darkness. While you're in the dark, add 1 Boost die to *Sneak Past*.",
           "up": "It works in magical darkness too."
          },
          {
           "name": "Warped",
-          "text": "Choose an unnatural body feature, like extra eyes, tentacles, or a stretching maw. With the Oracle, decide what it lets you do that your body normally couldn’t. It can’t Cast a Spell.",
-          "up": "Gain another feature, or evolve the one you have so it does much more. Work it out with the Oracle."
+          "text": "Choose an unnatural feature, like extra eyes, tentacles or a stretching maw. Work out with the Oracle what it lets you do that your body couldn't. It can't *Cast a Spell*.",
+          "up": "Gain another feature, or make the one you have do much more. Work it out with the Oracle."
          },
          {
           "name": "Unyielding",
-          "text": "Choose a Stat your bloodline shaped. Once per Scene, add 1 Boost die on a roll with it.",
+          "text": "Choose a Stat your bloodline shaped. Once per Scene, add 1 Boost die to a roll with it.",
           "up": "You can use it twice per Scene, but only once on the same roll."
          },
          {
           "name": "Your Gift",
-          "text": "Write your own Gift in the Details box, worked out with the Oracle to be as strong as the others.",
-          "up": "Write your Gift’s upgrade in the Details box, worked out with the Oracle."
+          "text": "Write your own Gift below, as strong as the others. The Oracle has the last word.",
+          "up": "Write your Gift's upgrade below, worked out with the Oracle."
          }
         ]
        }
@@ -15104,30 +15105,30 @@ window.BH_RULES = {
      },
      {
       "name": "Birthright",
-      "text": "**Free.** When you **Cast a Spell** through your bloodline and roll a Failure, you may treat it as a Success with Threat. If you do, you must choose your unique Success with Threat option, the Oracle makes it worse, and you ***take 1 Condition** (Ashamed or Torn).",
+      "text": "**Free.** When you *Cast a Spell* through your bloodline and roll a Failure, take **1 Condition** (Ashamed or Torn) to make it a Success with Threat. The Oracle chooses the cost.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "In the Blood",
-      "text": "**Free.** When you **Cast a Spell** that strongly shows your bloodline, you may **take 1 Condition** (Ashamed or Torn) to roll with 1 Boost die.",
+      "text": "**Free.** When you *Cast a Spell* that clearly shows your bloodline, take **1 Condition** (Ashamed or Torn) to add 1 Boost die.",
       "adv": 1,
-      "advText": "Advance this Move:\nFree Blood. Once per Scene, you can do this without taking 1 Condition.",
+      "advText": "Advance this Move:\n**Free Blood.** Once per Scene, you can do this without taking a Condition.",
       "used": false
      },
      {
       "name": "Mixed Blood",
-      "text": "Gain a **second bloodline** and its **Gift**. You can **Cast a Spell** through either bloodline.",
+      "text": "Gain a **second bloodline** and its **Gift**. You can cast through either one. Each has its own look for your 3 Ways, but uses the same options.",
       "adv": 1,
-      "advText": "Advance this Move:\nThird Bloodline. Gain a third bloodline and its Gift.",
+      "advText": "Advance this Move:\n**Third Bloodline.** Gain a third bloodline and its Gift.",
       "used": false,
       "fields": [
        "2nd Bloodline||Your second bloodline: where its magic came from.",
-       "2nd: What It Does||Your second bloodline's 3 Ways: how it fights, how it protects, and what it does every day.",
+       "2nd: What It Does||Your second bloodline's 3 Ways, each in a few words: how you fight, how you shield yourself and others, and what you do every day.",
        "2nd: How It Shows||How others can tell your second bloodline is at work.",
        "3rd Bloodline||Only with the Third Bloodline Advance: where its magic came from.",
-       "3rd: What It Does||Your third bloodline's 3 Ways: how it fights, how it protects, and what it does every day.",
+       "3rd: What It Does||Your third bloodline's 3 Ways, each in a few words: how you fight, how you shield yourself and others, and what you do every day.",
        "3rd: How It Shows||How others can tell your third bloodline is at work."
       ],
       "picks": [
@@ -15136,48 +15137,48 @@ window.BH_RULES = {
         "opts": [
          {
           "name": "Elemental Hide",
-          "text": "Choose one hazard that fits your bloodline (fire, frost, poison...). Ordinary exposure to it can’t harm you, and you add 1 Boost die to *Weather It* against it.",
-          "up": "You add 2 Boost dice instead, and even strong exposure to it can’t harm you."
+          "text": "Choose a hazard that fits your bloodline, like fire, frost or poison. Ordinary contact with it can't harm you, and you add 1 Boost die to *Weather It* against it.",
+          "up": "You add 2 Boost dice instead, and even strong contact with it can't harm you."
          },
          {
           "name": "Spellsense",
-          "text": "You sense active magic within #Step, though not what it does.",
-          "up": "You sense it within #Field, and you also learn its general nature: arcane, divine, cursed, illusory, and so on."
+          "text": "You feel active magic within #Step, but not what it does.",
+          "up": "You feel it within #Field, and know its kind, like arcane, divine, cursed or illusory."
          },
          {
           "name": "Hallowed",
-          "text": "Name one thing your bloodline holds sacred and one it holds profane (the Oracle approves both). You know either on sight, and add 1 Boost die to Face the Odds against magic from the profane.",
-          "up": "Your 1 Boost die also applies to Battle Moves against the profane."
+          "text": "Name 1 thing your bloodline holds sacred and 1 it holds profane, agreed with the Oracle. You know either on sight. Add 1 Boost die to *Face the Odds* against magic from the profane.",
+          "up": "The Boost die also applies to your battle Moves against the profane."
          },
          {
           "name": "Glamour",
-          "text": "Choose an otherworldly feature you can show or hide at will. While it shows, you add 1 Boost die to Pull Strings to charm or beguile.",
-          "up": "While it shows, you can Pull Strings even when it normally couldn’t work, if the #Nonplayer could do what you ask. First, the Oracle names a cost in Conditions that you can pay."
+          "text": "Choose an otherworldly feature you can show or hide at will. While it shows, add 1 Boost die to *Pull Strings* to charm someone.",
+          "up": "While it shows, you can *Pull Strings* even when it couldn't normally work, if they could do what you ask. The Oracle first names 1 or 2 Conditions you must take (Ashamed, Exhausted or Torn)."
          },
          {
           "name": "Rooted",
-          "text": "Choose a kind of terrain that fits your bloodline. There, natural ground never slows you, you can’t get lost by mundane means, and its ordinary weather never makes you Face the Odds.",
-          "up": "There, you also add 1 Boost die to Face the Odds against its natural hazards."
+          "text": "Choose a kind of land that fits your bloodline. There, natural ground never slows you, you never get lost, and ordinary weather can't harm you.",
+          "up": "There, you also add 1 Boost die to *Face the Odds* against its natural dangers."
          },
          {
           "name": "Nightborn",
-          "text": "You see normally in mundane darkness. While you are in darkness, you add 1 Boost die to Sneak Past.",
+          "text": "You see normally in ordinary darkness. While you're in the dark, add 1 Boost die to *Sneak Past*.",
           "up": "It works in magical darkness too."
          },
          {
           "name": "Warped",
-          "text": "Choose an unnatural body feature, like extra eyes, tentacles, or a stretching maw. With the Oracle, decide what it lets you do that your body normally couldn’t. It can’t Cast a Spell.",
-          "up": "Gain another feature, or evolve the one you have so it does much more. Work it out with the Oracle."
+          "text": "Choose an unnatural feature, like extra eyes, tentacles or a stretching maw. Work out with the Oracle what it lets you do that your body couldn't. It can't *Cast a Spell*.",
+          "up": "Gain another feature, or make the one you have do much more. Work it out with the Oracle."
          },
          {
           "name": "Unyielding",
-          "text": "Choose a Stat your bloodline shaped. Once per Scene, add 1 Boost die on a roll with it.",
+          "text": "Choose a Stat your bloodline shaped. Once per Scene, add 1 Boost die to a roll with it.",
           "up": "You can use it twice per Scene, but only once on the same roll."
          },
          {
           "name": "Your Gift",
-          "text": "Write your own Gift in the Details box, worked out with the Oracle to be as strong as the others.",
-          "up": "Write your Gift’s upgrade in the Details box, worked out with the Oracle."
+          "text": "Write your own Gift below, as strong as the others. The Oracle has the last word.",
+          "up": "Write your Gift's upgrade below, worked out with the Oracle."
          }
         ]
        },
@@ -15186,48 +15187,48 @@ window.BH_RULES = {
         "opts": [
          {
           "name": "Elemental Hide",
-          "text": "Choose one hazard that fits your bloodline (fire, frost, poison...). Ordinary exposure to it can’t harm you, and you add 1 Boost die to *Weather It* against it.",
-          "up": "You add 2 Boost dice instead, and even strong exposure to it can’t harm you."
+          "text": "Choose a hazard that fits your bloodline, like fire, frost or poison. Ordinary contact with it can't harm you, and you add 1 Boost die to *Weather It* against it.",
+          "up": "You add 2 Boost dice instead, and even strong contact with it can't harm you."
          },
          {
           "name": "Spellsense",
-          "text": "You sense active magic within #Step, though not what it does.",
-          "up": "You sense it within #Field, and you also learn its general nature: arcane, divine, cursed, illusory, and so on."
+          "text": "You feel active magic within #Step, but not what it does.",
+          "up": "You feel it within #Field, and know its kind, like arcane, divine, cursed or illusory."
          },
          {
           "name": "Hallowed",
-          "text": "Name one thing your bloodline holds sacred and one it holds profane (the Oracle approves both). You know either on sight, and add 1 Boost die to Face the Odds against magic from the profane.",
-          "up": "Your 1 Boost die also applies to Battle Moves against the profane."
+          "text": "Name 1 thing your bloodline holds sacred and 1 it holds profane, agreed with the Oracle. You know either on sight. Add 1 Boost die to *Face the Odds* against magic from the profane.",
+          "up": "The Boost die also applies to your battle Moves against the profane."
          },
          {
           "name": "Glamour",
-          "text": "Choose an otherworldly feature you can show or hide at will. While it shows, you add 1 Boost die to Pull Strings to charm or beguile.",
-          "up": "While it shows, you can Pull Strings even when it normally couldn’t work, if the #Nonplayer could do what you ask. First, the Oracle names a cost in Conditions that you can pay."
+          "text": "Choose an otherworldly feature you can show or hide at will. While it shows, add 1 Boost die to *Pull Strings* to charm someone.",
+          "up": "While it shows, you can *Pull Strings* even when it couldn't normally work, if they could do what you ask. The Oracle first names 1 or 2 Conditions you must take (Ashamed, Exhausted or Torn)."
          },
          {
           "name": "Rooted",
-          "text": "Choose a kind of terrain that fits your bloodline. There, natural ground never slows you, you can’t get lost by mundane means, and its ordinary weather never makes you Face the Odds.",
-          "up": "There, you also add 1 Boost die to Face the Odds against its natural hazards."
+          "text": "Choose a kind of land that fits your bloodline. There, natural ground never slows you, you never get lost, and ordinary weather can't harm you.",
+          "up": "There, you also add 1 Boost die to *Face the Odds* against its natural dangers."
          },
          {
           "name": "Nightborn",
-          "text": "You see normally in mundane darkness. While you are in darkness, you add 1 Boost die to Sneak Past.",
+          "text": "You see normally in ordinary darkness. While you're in the dark, add 1 Boost die to *Sneak Past*.",
           "up": "It works in magical darkness too."
          },
          {
           "name": "Warped",
-          "text": "Choose an unnatural body feature, like extra eyes, tentacles, or a stretching maw. With the Oracle, decide what it lets you do that your body normally couldn’t. It can’t Cast a Spell.",
-          "up": "Gain another feature, or evolve the one you have so it does much more. Work it out with the Oracle."
+          "text": "Choose an unnatural feature, like extra eyes, tentacles or a stretching maw. Work out with the Oracle what it lets you do that your body couldn't. It can't *Cast a Spell*.",
+          "up": "Gain another feature, or make the one you have do much more. Work it out with the Oracle."
          },
          {
           "name": "Unyielding",
-          "text": "Choose a Stat your bloodline shaped. Once per Scene, add 1 Boost die on a roll with it.",
+          "text": "Choose a Stat your bloodline shaped. Once per Scene, add 1 Boost die to a roll with it.",
           "up": "You can use it twice per Scene, but only once on the same roll."
          },
          {
           "name": "Your Gift",
-          "text": "Write your own Gift in the Details box, worked out with the Oracle to be as strong as the others.",
-          "up": "Write your Gift’s upgrade in the Details box, worked out with the Oracle."
+          "text": "Write your own Gift below, as strong as the others. The Oracle has the last word.",
+          "up": "Write your Gift's upgrade below, worked out with the Oracle."
          }
         ]
        }
@@ -15235,7 +15236,7 @@ window.BH_RULES = {
      },
      {
       "name": "Bloodline Ascendant",
-      "text": "***Every Gift you have grows stronger***, including those from Mixed Blood. Any Gift you gain later grows too:\n\n✦ **Elemental Hide:** You add 2 Boost dice instead, and even strong exposure to it can’t harm you.\n✦ **Spellsense:** You sense it within #Field, and you also learn its general nature: arcane, divine, cursed, illusory, and so on.\n✦ **Hallowed:** Your 1 Boost die also applies to Battle Moves against the profane.\n✦ **Glamour:** While it shows, you can Pull Strings even when it normally couldn’t work, if the #Nonplayer could do what you ask. First, the Oracle names a cost in Conditions that you can pay.\n✦ **Rooted:** There, you also add 1 Boost die to Face the Odds against its natural hazards.\n✦ **Nightborn:** It works in magical darkness too.\n✦ **Warped:** Gain another feature, or evolve the one you have so it does much more. Work it out with the Oracle.\n✦ **Unyielding:** You can use it twice per Scene, but only once on the same roll.\n✦ **Your Gift:** Write your Gift’s upgrade in the Details box, worked out with the Oracle.",
+      "text": "Every **Gift** you have grows stronger, now and in the future:\n✦ **Elemental Hide:** You add 2 Boost dice instead, and even strong contact with it can't harm you.\n✦ **Spellsense:** You feel it within #Field, and know its kind, like arcane, divine, cursed or illusory.\n✦ **Hallowed:** The Boost die also applies to your battle Moves against the profane.\n✦ **Glamour:** While it shows, you can *Pull Strings* even when it couldn't normally work, if they could do what you ask. The Oracle first names 1 or 2 Conditions you must take (Ashamed, Exhausted or Torn).\n✦ **Rooted:** There, you also add 1 Boost die to *Face the Odds* against its natural dangers.\n✦ **Nightborn:** It works in magical darkness too.\n✦ **Warped:** Gain another feature, or make the one you have do much more. Work it out with the Oracle.\n✦ **Unyielding:** You can use it twice per Scene, but only once on the same roll.\n✦ **Your Gift:** Write your Gift's upgrade below, worked out with the Oracle.",
       "adv": 0,
       "advText": "",
       "used": false,
@@ -15247,8 +15248,8 @@ window.BH_RULES = {
       "name": "Blood Remembers",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Blood** Domain card you meet the Level for, even if Blood isn't one of your Domains. It can go in your loadout like any of your cards. If Blood is already one of your Domains, choose 2 instead, and every Blood card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**New Blood.** When you Level Up, you can swap the Blood card you chose for another Blood card you meet the Level for.",
+      "text": "Learn 1 **Blood** Domain card you meet the Level for, even if Blood isn't one of your Domains. If it is, learn 2, and swapping in Blood cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Blood card you chose for another you meet the Level for.",
       "fields": [
        "Blood card||The Blood card (or cards) this Move gives you."
       ]
@@ -15265,7 +15266,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Take Aim",
-      "text": "If you **are not a #Marksman**, you gain the Marksman's Starting Move, **Take Aim**, with these changes:\n✦ You start with only 1 Shot, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Marksman**, learn 1 more Shot instead.",
+      "text": "**Not a #Marksman:** gain the Marksman's Starting Move, **Take Aim**, with 1 Shot instead of 2. It never grows past Level 1.\n\n**Already a #Marksman:** learn 1 more Shot.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Shot.",
       "used": false,
@@ -15275,9 +15276,9 @@ window.BH_RULES = {
      },
      {
       "name": "Sharpeye's Domain",
-      "text": "Choose one **Sharpshooter** Domain card you meet the Level for, even if Sharpshooter isn't one of your Domains. It can go in your loadout like any of your cards. If Sharpshooter is already one of your Domains, choose 2 instead, and every Sharpshooter card costs you no Strain to swap in.",
+      "text": "Learn 1 **Sharpshooter** Domain card you meet the Level for, even if Sharpshooter isn't one of your Domains. If it is, learn 2, and swapping in Sharpshooter cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Sharpshooter card you chose for another Sharpshooter card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Sharpshooter card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Sharpshooter card||The Sharpshooter card (or cards) this Move gives you."
@@ -15295,7 +15296,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Sworn Protector",
-      "text": "If you **are not a #Guardian**, you gain the Guardian's Starting Move, **Sworn Protector**, with these changes:\n✦ You start with only 1 Guardian Technique, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Guardian**, learn 1 more Guardian Technique instead.",
+      "text": "**Not a #Guardian:** gain the Guardian's Starting Move, **Sworn Protector**, with 1 Guardian Technique instead of 2. It never grows past Level 1.\n\n**Already a #Guardian:** learn 1 more Guardian Technique.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Guardian Technique.",
       "used": false,
@@ -15305,9 +15306,9 @@ window.BH_RULES = {
      },
      {
       "name": "Shieldbearer's Domain",
-      "text": "Choose one **Crest** Domain card you meet the Level for, even if Crest isn't one of your Domains. It can go in your loadout like any of your cards. If Crest is already one of your Domains, choose 2 instead, and every Crest card costs you no Strain to swap in.",
+      "text": "Learn 1 **Crest** Domain card you meet the Level for, even if Crest isn't one of your Domains. If it is, learn 2, and swapping in Crest cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Crest card you chose for another Crest card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Crest card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Crest card||The Crest card (or cards) this Move gives you."
@@ -15328,8 +15329,8 @@ window.BH_RULES = {
       "name": "Borrowed Tricks of the Trade",
       "used": false,
       "adv": 1,
-      "text": "If you **are not a #Savant**, you gain the Savant's Starting Move, **Tricks of the Trade**, with these changes:\n✦ You have only 1 **Cunning Skill**, and you learn no more as you level.\n✦ When it applies, add 1 Boost die. You never upgrade a die from this Move.\n✦ Your Cunning Skill still counts as a Trait.\n\nIf you **are a #Savant**, gain 2 more Cunning Skills instead.",
-      "advText": "Advance this Move:\n**Second Speciality.** Gain 1 more Cunning Skill. When both apply, you still upgrade only 2 dice.",
+      "text": "**Not a #Savant:** gain the Savant's Starting Move, **Tricks of the Trade**, with 1 **Cunning Skill**. When it applies, add 1 Boost die instead of upgrading a die. You learn no more as you level.\n\n**Already a #Savant:** learn 2 more Cunning Skills.",
+      "advText": "Advance this Move:\n**Second Speciality.** Learn 1 more Cunning Skill. If both apply, add 2 Boost dice.\nAlready a #Savant: learn 1 more Cunning Skill.",
       "fields": [
        "Cunning Skill||A short phrase for what you're especially good at, like \"find or disable traps\"."
       ]
@@ -15338,8 +15339,8 @@ window.BH_RULES = {
       "name": "Specialist's Domain",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Shadow** Domain card you meet the Level for, even if Shadow isn't one of your Domains. It can go in your loadout like any of your cards. If Shadow is already one of your Domains, choose 2 instead, and every Shadow card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Shadow card you chose for another Shadow card you meet the Level for.",
+      "text": "Learn 1 **Shadow** Domain card you meet the Level for, even if Shadow isn't one of your Domains. If it is, learn 2, and swapping in Shadow cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Shadow card you chose for another you meet the Level for.",
       "fields": [
        "Shadow card||The Shadow card (or cards) this Move gives you."
       ]
@@ -15354,9 +15355,9 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Arcane Larceny",
-      "text": "When a #Being Casts a Spell or uses magic where you can see it, you may ***steal an imprint of it*** after it resolves. Write it below as a **Stolen Spell** and set its ᴍᴀɢ (the ᴍᴀɢ it was cast at, or the Oracle's call); you can hold **2**. You ***can't steal your own Spells***. You can Cast a Stolen Spell+Key even if it isn't your kind of magic, and it still follows your Casting Limit. ***Once cast, it's gone.*** If this Move is what first grants you the ability to **Cast a Spell**, you can only cast Stolen Spells, and your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).\n\nWhenever you Cast a Stolen Spell, you can also choose this Success with Threat option:\n✦ **Slipped Grip**; the Spell twists into something you didn't intend.",
+      "text": "When a #Being uses magic where you can see it, you can steal an imprint of it once it's over. Write it below with its ᴍᴀɢ, as the Oracle sets it. You can hold **2 Stolen Spells**, and you can't steal your own.\n\nCast a Stolen Spell with your Key Stat, even if it isn't your kind of magic. It still follows your Casting Limit, and once cast, it's gone. You can also choose this cost on a Success with Threat:\n✦ *Slipped Grip:* the Spell twists into something you didn't intend\n\nIf you couldn't *Cast a Spell* before, you can only cast Stolen Spells. You're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.",
       "adv": 1,
-      "advText": "Advance this Move:\nGrand Theft Magic: when you touch a creature, object, or place under an ongoing Spell, you may take 1 Condition (Exhausted or Torn) to take the effect from it and give it to yourself or someone within #Touch. It keeps its remaining duration. If something protects the effect, you must get past that first.",
+      "advText": "Advance this Move:\n**Grand Theft Magic.** Touch something under a lasting Spell and take **1 Condition** (Exhausted or Torn) to take the effect from it, and give it to yourself or someone within #Touch. It lasts as long as it would have.",
       "used": false,
       "fields": [
        "Stolen 1||A spell you stole. Set its ᴍᴀɢ beside it.||mag",
@@ -15369,9 +15370,9 @@ window.BH_RULES = {
      },
      {
       "name": "Sticky Fingers",
-      "text": "Hold **2 more** Stolen Spells. When you steal a Spell, you also steal ***anything extra that shaped it***: Arts, Gifts, Moves, upgrades, magic items, or any other boost that didn’t come from the Spell itself. They come with it when you cast it.",
+      "text": "Hold **2 more** Stolen Spells. When you steal a Spell, you also steal anything that changed it, like Arts, Gifts or a magic item's boost. You get it when you cast it.",
       "adv": 1,
-      "advText": "Advance this Move:\nDeep Pockets. Hold 2 more Stolen Spells.",
+      "advText": "Advance this Move:\n**Deep Pockets.** Hold 2 more Stolen Spells.",
       "used": false,
       "advX": [
        {}
@@ -15379,14 +15380,14 @@ window.BH_RULES = {
      },
      {
       "name": "Personal Touch",
-      "text": "**Free.** When you Cast a Stolen Spell, you may ***change one thing about it***: its element or kind of Suffering, the kind of target it affects, a property flipped (push to pull, light to dark), or how its magic looks. **Take 1 Condition** (Afraid or Torn) for each extra change.",
+      "text": "**Free.** When you cast a Stolen Spell, change 1 thing about it: its element, the kind of target it affects, how it looks, or what it does flipped around (push to pull, light to dark). Take **1 Condition** (Afraid or Torn) for each extra change.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Snatch",
-      "text": "**Reaction.** When a #Being within #Step is about to **Cast a Spell** or work magic, you may ***take 1 Condition** (Exhausted or Torn) to snatch it out of the air; **Face the Odds**+AGI.\n**✷On a Success**, it fizzles and you **steal it**.\n**✷On a Success with Threat**, you steal it, but a weaker version still goes off; the Oracle says how.\n**✷On a Failure**, it goes off as intended; the Oracle makes a soft Move.",
+      "text": "**Reaction.** When a #Being within #Step starts to cast, take **1 Condition** (Exhausted or Torn) and *Face the Odds* with your Key Stat to grab the Spell out of the air.\n✷ **Success:** nothing happens, and you steal it.\n✷ **Success with Threat:** you steal it, but a weaker version still goes off.\n✷ **Failure:** it goes off as they meant it to. The Oracle makes a soft Move.",
       "adv": 0,
       "advText": "",
       "used": false
@@ -15395,8 +15396,8 @@ window.BH_RULES = {
       "name": "Pilfered Theory",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Arcana** Domain card you meet the Level for, even if Arcana isn't one of your Domains. It can go in your loadout like any of your cards. If Arcana is already one of your Domains, choose 2 instead, and every Arcana card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Arcana card you chose for another Arcana card you meet the Level for.",
+      "text": "Learn 1 **Arcana** Domain card you meet the Level for, even if Arcana isn't one of your Domains. If it is, learn 2, and swapping in Arcana cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Arcana card you chose for another you meet the Level for.",
       "fields": [
        "Arcana card||The Arcana card (or cards) this Move gives you."
       ]
@@ -15413,7 +15414,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Fortune Favors the Bold",
-      "text": "If you **are not a #Corsair**, you gain the Corsair's Starting Move, **Fortune Favors the Bold**, with these changes:\n✦ You start with only 1 Trick, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Corsair**, learn 1 more Trick instead.",
+      "text": "**Not a #Corsair:** gain the Corsair's Starting Move, **Fortune Favors the Bold**, with 1 Trick instead of 2. It never grows past Level 1.\n\n**Already a #Corsair:** learn 1 more Trick.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Trick.",
       "used": false,
@@ -15423,9 +15424,9 @@ window.BH_RULES = {
      },
      {
       "name": "Swashbuckler's Domain",
-      "text": "Choose one **Dare** Domain card you meet the Level for, even if Dare isn't one of your Domains. It can go in your loadout like any of your cards. If Dare is already one of your Domains, choose 2 instead, and every Dare card costs you no Strain to swap in.",
+      "text": "Learn 1 **Dare** Domain card you meet the Level for, even if Dare isn't one of your Domains. If it is, learn 2, and swapping in Dare cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Dare card you chose for another Dare card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Dare card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Dare card||The Dare card (or cards) this Move gives you."
@@ -15443,7 +15444,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Mark Your Quarry",
-      "text": "If you **are not a #Hunter**, you gain the Hunter's Starting Move, **Mark Your Quarry**, with these changes:\n✦ You start with only 1 Hunter's Edge, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Hunter**, learn 1 more Hunter's Edge instead.",
+      "text": "**Not a #Hunter:** gain the Hunter's Starting Move, **Mark Your Quarry**, with 1 Hunter's Edge instead of 2. It never grows past Level 1.\n\n**Already a #Hunter:** learn 1 more Hunter's Edge.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Hunter's Edge.",
       "used": false,
@@ -15453,9 +15454,9 @@ window.BH_RULES = {
      },
      {
       "name": "Tracker's Domain",
-      "text": "Choose one **Survival** Domain card you meet the Level for, even if Survival isn't one of your Domains. It can go in your loadout like any of your cards. If Survival is already one of your Domains, choose 2 instead, and every Survival card costs you no Strain to swap in.",
+      "text": "Learn 1 **Survival** Domain card you meet the Level for, even if Survival isn't one of your Domains. If it is, learn 2, and swapping in Survival cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Survival card you chose for another Survival card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Survival card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Survival card||The Survival card (or cards) this Move gives you."
@@ -15472,38 +15473,38 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Transmutation Magic",
-      "text": "If you **are a #Weaver** (or already have **Schools of Magic** from another Path), add the verbs reshape and transmute to Transmutation, and you can always Prepare Transmutation on top of your normal limit.\n\nIf you don't, gain **Schools of Magic** with only Transmutation (matter ▸ momentarily alter, repair). It works like the Weaver's: you still roll **Cast a Spell** and pick its Success with Threat options as normal. The limits: you don't gain a Focus Benefit, you Prepare no more Schools as you level, and if this Move first grants you the ability to **Cast a Spell**, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).\n\n**Philosopher's Touch**: take 1 Condition (Exhausted or Torn) and touch a nonmagical object no bigger than a door to change what it's made of into a material of ***equal or lesser value*** (oak to granite, iron to bronze, glass to stone). It just happens, and it stays that way.",
+      "text": "**Already have Schools of Magic** (as a #Weaver or from another Path): you always have Transmutation Prepared, on top of your usual number, and it gains the verbs *reshape* and *transmute*.\n\n**If not:** gain the Weaver's Starting Move, **Schools of Magic**, with only Transmutation. Its substance is *matter*, and its verbs are *momentarily alter* and *repair*. You have no Focus Benefit, and you Prepare no more Schools as you level.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Philosopher's Touch:** take **1 Condition** (Exhausted or Torn) and touch a nonmagical object no bigger than a door. It's now made of another material worth the same or less, like oak to granite or iron to bronze. It needs no roll, and it stays that way.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Fleshcraft",
-      "text": "Take 1 Condition (Ashamed or Torn) and touch yourself or a #Being to reshape their flesh until the Scene ends. Choose 1:\n\n✦ **Gills**; they breathe water and swim freely.\n✦ **Claws**; their Unarmed Strikes deal ***1 Physical ᴅᴍɢ*** with #Bleeding.\n✦ **Grip**; they climb any surface like a spider.\n✦ **Mask**; they take on another face and voice.\n✦ **Eyes**; they see clearly in total darkness.\n✦ **Sealed**; their mouth or eyes seal shut. They can't speak, or can't see.\n✦ **Withered**; one limb goes limp and useless.\n✦ **Bloated**; they swell up, too heavy and slow to run, climb, or dodge.\n\nIf they're unwilling, ***roll your Key Stat***.\n**✷On a Success**, it takes hold.\n**✷On a Success with Threat**, it takes hold, but take another Condition (Ashamed or Torn) or it lasts only moments; your choice.\n**✷On a Failure**, the change rebounds onto you; the Oracle makes a soft Move.",
+      "text": "**Action.** Take **1 Condition** (Ashamed or Torn) and touch yourself or a #Being to reshape their body until the Scene ends. Choose 1:\n✦ *Gills:* they breathe water and swim freely\n✦ *Claws:* their Unarmed Strikes deal +1 ᴅᴍɢ and have #Bleeding\n✦ *Grip:* they climb anything like a spider\n✦ *Mask:* they have another face and voice\n✦ *Eyes:* they see in total darkness\n✦ *Sealed:* they can't speak, or can't see\n✦ *Withered:* one limb hangs useless\n✦ *Bloated:* they're too heavy to run, climb or dodge\n\nIf they're unwilling, roll your Key Stat.\n✷ **Success:** it takes hold.\n✷ **Success with Threat:** it takes hold, but choose 1. Take another Condition (Ashamed or Torn), or it only lasts until the end of the next round.\n✷ **Failure:** the change hits you instead. The Oracle makes a soft Move.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Masterwork Flesh.** Choose 2 options for the same Condition.",
+      "advText": "Advance this Move:\n**Masterwork Flesh.** Choose 2 for the same Condition.",
       "used": false
      },
      {
       "name": "Stone to Mud",
-      "text": "**Action.** Take 1 to **3 Conditions** (from Exhausted, Torn or Afraid) and point at the ground or a wall within #Room. With 1, you change a patch about the size of a door; with 2, a room; with 3, everything within #Step of that spot. Choose 1:\n\n✦ **Mud**; earth or stone turns to deep mud. Creatures in it sink to their knees and can't move freely: a #Player must **Face the Odds** to get out.\n✦ **Stone**; earth, mud, or sand hardens into stone. Seal a door, raise a wall up to twice your height, or lock someone's feet in place.\n✦ **Sand**; stone or earth crumbles to sand. Walls collapse, floors give way into pits, and anyone climbing it falls.\n\nIt stays that way until something changes it back.",
+      "text": "**Action.** Mark **1 to 3 Strain** and point at ground or a wall within #Room. With 1, you change a patch the size of a door. With 2, a room. With 3, everything within #Step. It stays that way. Choose 1:\n✦ *Mud:* earth or stone turns to deep mud. Anyone in it is [[Restrained]] until they get out, and a #Player can *Face the Odds* to do it\n✦ *Stone:* earth, mud or sand turns to stone. Seal a door, raise a wall, or lock someone's feet in place\n✦ *Sand:* stone or earth crumbles. Walls fall, floors open into pits, and climbers drop",
       "adv": 1,
-      "advText": "Advance this Move:\n**Earthshaper.** Add this option: ✦ **Pit**; the ground opens into a pit as deep as a person is tall.",
+      "advText": "Advance this Move:\n**Earthshaper.** You can also choose:\n✦ *Pit:* the ground opens as deep as a person is tall",
       "used": false
      },
      {
       "name": "Living Material",
-      "text": "Take 1 Condition (Exhausted or Torn) and touch yourself or a #Being to turn their skin and body into a material until the Scene ends (see Materials in the Rules). Choose 1:\n\n✦ **Wood (Oak)**; **#Block (1 Physical)**, and they float.\n✦ **Stone (Granite)**; **#Block (1 Physical)**, but they can't run, jump, or swim.\n✦ **Stone (Crystal)**; **#Block (1 Magical)**, but they glitter and chime with every move (**#Distinctive**), so they add 1 Setback die to Sneak Past.\n✦ **Stone (Glass)**; they're brittle: they take ***+2 ᴅᴍɢ*** from every hit.\n✦ **Metal (Iron)**; **#Block (1 All)**, but they sink, and they lose any Ward against Shocked.\n✦ **Metal (Silver)** or **Metal (Cold Iron)**; their Unarmed Strikes gain **#Bane** (silver-weak creatures) or **#Bane** (#Fey).\n✦ **Metal (Gold)**; soft and heavy. They can barely move, and they take ***+1 ᴅᴍɢ*** from every hit.\n\nIf they're unwilling, ***roll your Key Stat***.\n**✷On a Success**, it takes hold.\n**✷On a Success with Threat**, it takes hold, but take another Condition (Exhausted or Torn) or it lasts only moments; your choice.\n**✷On a Failure**, the change rebounds onto you; the Oracle makes a soft Move.",
+      "text": "**Action.** Take **1 Condition** (Exhausted or Torn) and touch yourself or a #Being to turn their body into a material until the Scene ends. Choose 1:\n✦ *Oak:* each hit deals 1 less physical ᴅᴍɢ to them (at least 1), and they float\n✦ *Granite:* each hit deals 2 less physical ᴅᴍɢ to them (at least 1), but they can't run, jump or swim\n✦ *Crystal:* each hit deals 1 less magical ᴅᴍɢ to them (at least 1), but they chime when they move: they add 1 Setback die to *Sneak Past*\n✦ *Iron:* each hit deals 1 less ᴅᴍɢ to them (at least 1), but they sink, and shock deals 1 more ᴅᴍɢ to them\n✦ *Silver or cold iron:* their Unarmed Strikes gain #Bane against creatures weak to it\n✦ *Glass:* every hit deals 2 more ᴅᴍɢ to them\n✦ *Gold:* they can barely move, and every hit deals 1 more ᴅᴍɢ to them\n\nIf they're unwilling, roll your Key Stat.\n✷ **Success:** it takes hold.\n✷ **Success with Threat:** it takes hold, but choose 1. Take another Condition (Exhausted or Torn), or it only lasts until the end of the next round.\n✷ **Failure:** the change hits you instead. The Oracle makes a soft Move.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Lasting Change.** It lasts until you next **Make Camp**.",
+      "advText": "Advance this Move:\n**Lasting Change.** It lasts until you *Make Camp*.",
       "used": false
      },
      {
       "name": "Matter Shaper",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Forge** Domain card you meet the Level for, even if Forge isn't one of your Domains. It can go in your loadout like any of your cards. If Forge is already one of your Domains, choose 2 instead, and every Forge card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Forge card you chose for another Forge card you meet the Level for.",
+      "text": "Learn 1 **Forge** Domain card you meet the Level for, even if Forge isn't one of your Domains. If it is, learn 2, and swapping in Forge cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Forge card you chose for another you meet the Level for.",
       "fields": [
        "Forge card||The Forge card (or cards) this Move gives you."
       ]
@@ -15519,9 +15520,9 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Echoes",
-      "text": "Creatures you have met leave an **Echo** in you: a faint spirit of how they move, sense, and hunt. You hold 2 Echoes. When you gain this Move, write down one creature for each, each one you have personally encountered.\n\nWhen you **Cast a Spell to take the Full Form** of a creature you hold an unspent Echo of, spend that Echo: you don't need a part of the creature, and you may take 1 Adaptation above your limit until the Scene ends.\n\nWhen you Make Camp, restore all spent Echoes, and you may replace either Echo with a creature you've personally encountered since.\n\nIf you **are not a #Metamorph**, gain the Metamorph's Starting Move, **Metamorphosis**, with these changes:\n✦ You can only Adapt and take Full Forms. You can't Mold or Transform others.\n✦ You can't raise its Tier. You hold 3 Adaptations at a time.\n✦ A Full Form needs the usual part, unless you spend an Echo.\n✦ If this Move first grants you the ability to Cast a Spell, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).",
+      "text": "Creatures you've met leave an **Echo** in you, a faint spirit of how they move and hunt. You hold 2. Write a creature you've met for each.\n\nWhen you *Cast a Spell* to take the Full Form of one, spend its Echo. You need no part of the creature, and you can take 1 Adaptation above your limit until the Scene ends. When you *Make Camp*, your Echoes come back, and you can swap either for another creature you've met.\n\n**Not a #Metamorph:** gain the Metamorph's Starting Move, **Metamorphosis**. You can only Adapt and take Full Forms, not Mold or Transform others. The Move never grows past Level 1.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time):\n\n1st Advance\nCrowded Mind. Hold 3 Echoes.\n\n2nd Advance\nChorus. Hold 4 Echoes. You may also spend an Echo when you Transform a #Being into its creature.",
+      "advText": "Advance this Move:\n\n1st Advance\nCrowded Mind. Hold 3 Echoes.\n\n2nd Advance\nChorus. Hold 4 Echoes. You can also spend one when you Transform a #Being into its creature.",
       "used": false,
       "fields": [
        "Echo 1",
@@ -15542,33 +15543,33 @@ window.BH_RULES = {
      },
      {
       "name": "Instinct Counsel",
-      "text": "When you **ask an Echo how its creature would read your surroundings**, say what you seek and *roll +CUN*.\n✷On a Success, choose 1. The Echo guides you straight to it.\n✷On a Success with Threat, choose 1, but the creature's nature bleeds through: the Oracle names an Instinct that compels you until the Scene ends, as with Feral.\n✷On a Failure, the Echo still guides you, but it follows its own hunger or fear; the Oracle makes a soft Move.\n✦ A safe place to Make Camp.\n✦ A hidden path or shortcut.\n✦ What is hunting or hiding nearby.\n✦ A source of food, water, or useful materials.\n✦ Something unnatural or wrong.",
+      "text": "Ask an Echo how its creature would read this place, and roll your Key Stat.\n✷ **Success:** choose 1, and the Echo leads you straight to it.\n✷ **Success with Threat:** choose 1, but the creature's nature bleeds through. The Oracle names an instinct you have to follow until the Scene ends.\n✷ **Failure:** it leads you after its own hunger or fear. The Oracle makes a soft Move.\n✦ A safe place to *Make Camp*\n✦ A hidden path or shortcut\n✦ What's hunting or hiding nearby\n✦ Food, water or useful materials\n✦ Something unnatural or wrong",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nDeep Listening. On a Success, choose 2.\n\n(B) Advance\nShared Instinct. On a Success with Threat, you choose the Instinct instead of the Oracle.",
+      "advText": "Advance this Move:\n\n(A) Advance\nDeep Listening. On a Success, choose 2.\n\n(B) Advance\nShared Nature. On a Success with Threat, you choose the instinct, not the Oracle.",
       "used": false
      },
      {
       "name": "Attendant Echo",
-      "text": "One of your Echoes gathers at your side, unseen by most and loyal for reasons of its own. It's incorporeal, can speak with you, and acts as a spirit or ghost would. If it suffers ᴅᴍɢ, it vanishes until the next Scene as it reforms. Choose which Echo follows you, and one kind of presence it is. You can change either when you Make Camp:",
+      "text": "One of your Echoes stays at your side. Most people can't see it, but you can talk to it. If it takes ᴅᴍɢ, it vanishes until the next Scene. Tick 1 kind of presence below. You can change it when you *Make Camp*.",
       "options": [
        {
-        "name": "**Elder Echo:** It carries the memory of its whole kind and offers wisdom from beyond. While it is present, add 1 Boost die to Recall Lore or Unearth Secrets.",
+        "name": "**Elder Echo**; it remembers what its whole kind knows. Add 1 Boost die to *Recall Lore* and *Unearth Secrets* while it's here.",
         "text": "",
         "group": ""
        },
        {
-        "name": "**Myriad Echoes:** Countless small echoes of beasts and birds linger in every den, nest, burrow, and trail. When you ask the surrounding world for minor aid, it helps as generously as it reasonably can, though the Oracle may name a delay, favor, strange interpretation, or unexpected consequence.",
+        "name": "**Myriad Echoes**; small echoes linger in every nest, burrow and trail. Once per Scene, ask them for a small favor. They do it as well as they can, but the Oracle can add a delay or a favor in return.",
         "text": "",
         "group": ""
        },
        {
-        "name": "**Guardian Echo:** The echo of a fiercely protective creature has chosen you as its charge. When it would suffer ᴅᴍɢ, you may take 1 Condition (Exhausted or Angry) to let it ignore the effect. When a creature would ᴅᴍɢ you or you'd suffer a physical consequence, you may ask it to defend you; Face the Odds with 1 Boost die. ✷On a Failure, the Echo suffers the ᴅᴍɢ instead.",
+        "name": "**Guardian Echo**; when a hit would deal ᴅᴍɢ to you, take 1 Condition (Exhausted or Angry) and the Echo takes the hit instead, then vanishes until the next Scene.",
         "text": "",
         "group": ""
        }
       ],
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time):\n\n1st Advance\nTwo Presences. Choose 2 kinds of presence for your Attendant Echo instead of 1.\n\n2nd Advance\nWandering Echo. You may send it up to #Field to scout. You see and hear through it until you call it back.",
+      "advText": "Advance this Move:\n\n1st Advance\nTwo Presences. Choose 2 kinds of presence, not 1.\n\n2nd Advance\nWandering Echo. Send it up to #Field away to scout. You see and hear through it until you call it back.",
       "used": false,
       "advX": [
        {
@@ -15582,9 +15583,9 @@ window.BH_RULES = {
      },
      {
       "name": "Deep Imitation",
-      "text": "When you spend significant time **closely studying a willing, restrained, or otherwise compliant creature or person**, you may record it as Studied. You can't Study yourself or a form you've taken.\n\nWhen you Cast a Spell to take the Full Form of a **Studied** creature, you may take 1 Adaptation above your limit until the Scene ends. If it's a person, you copy their voice, posture, and habits well enough to fool even those closest to them, without the extra ᴍᴀɢ the Oracle would normally add. (You still don't gain their memories or abilities.)\n\nIn addition, when you take the Full Form of a creature that **isn't** Studied, you may Cast with 1 Setback die to take 1 Adaptation above your limit.",
+      "text": "Spend a Scene studying a willing or captive creature or person to mark them **Studied**. You can't Study yourself or a form you've taken.\n\nWhen you take the Full Form of a Studied creature, take 1 Adaptation above your limit until the Scene ends. As a Studied person, you copy their voice and habits well enough to fool those closest to them, for no extra ᴍᴀɢ.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nField Study. You can Study a creature that isn't willing by watching it for a full Scene (even from a distance, or in a fight). Take 1 Condition (Exhausted or Torn) when you do.\n\n(B) Advance\nSecond Nature. You don't need a part of a Studied creature or person to take its Full Form, if you've taken that Full Form before.",
+      "advText": "Advance this Move:\n\n(A) Advance\nField Study. You can Study a creature by watching it for a whole Scene, even in a fight. Take **1 Condition** (Exhausted or Torn) when you do.\n\n(B) Advance\nSecond Nature. You need no part of a Studied creature or person to take their Full Form.",
       "used": false,
       "fields": [
        "Studied"
@@ -15592,7 +15593,7 @@ window.BH_RULES = {
      },
      {
       "name": "Slip the Skin",
-      "text": "**Reaction.** While you hold any Adaptation or a Full Form, when you would **take ᴅᴍɢ or suffer a physical consequence**, you may take 1 Condition (Exhausted or Angry) to shed it all and return to your normal form, negating it entirely.",
+      "text": "**Reaction.** While you have an Adaptation or a Full Form, when you would take ᴅᴍɢ, take **1 Condition** (Exhausted or Angry) to shed them all. You're back in your own body, and take no ᴅᴍɢ.",
       "adv": 0,
       "advText": "",
       "used": false
@@ -15601,8 +15602,8 @@ window.BH_RULES = {
       "name": "Many Voices",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Spirit** Domain card you meet the Level for, even if Spirit isn't one of your Domains. It can go in your loadout like any of your cards. If Spirit is already one of your Domains, choose 2 instead, and every Spirit card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Spirit card you chose for another Spirit card you meet the Level for.",
+      "text": "Learn 1 **Spirit** Domain card you meet the Level for, even if Spirit isn't one of your Domains. If it is, learn 2, and swapping in Spirit cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Spirit card you chose for another you meet the Level for.",
       "fields": [
        "Spirit card||The Spirit card (or cards) this Move gives you."
       ]
@@ -15618,59 +15619,59 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Seasoned Styles",
-      "text": "If you **are not a #Warrior**, you gain the Warrior's Starting Move, Fighting Styles, with these changes:\n✦ You learn 2 Fighting Styles, Learned only: you can't Master them, and you learn no more as you level.\n✦ You don't gain Weapon Mastery: that stays the #Warrior's own.\n\nIf you **are a #Warrior**, learn 1 more Fighting Style and Master 1 Style you know.",
+      "text": "**Not a #Warrior:** gain the Warrior's Starting Move, **Fighting Styles**, with 1 Style. You can't Master it, and you learn no more as you level.\n\n**Already a #Warrior:** learn 1 more Style, and Master 1 you know.",
       "adv": 1,
-      "advText": "Advance this Move:\nRise to the Occasion. When you use a Fighting Style, you may take 1 Condition (Exhausted or Angry) to treat it as 1 Rank higher for this use.",
+      "advText": "Advance this Move:\n**Rise to the Occasion.** Once per Scene, take **1 Condition** (Exhausted or Angry) to use the Mastered effect of a Style you haven't Mastered until the Scene ends.",
       "used": false
      },
      {
       "name": "Seen It All Before",
-      "text": "**Free.** When a battle begins, you may ***change your Primary and Secondary weapons*** without taking **1 Condition**.",
+      "text": "**Free.** When a fight starts, swap your Primary and Secondary weapons for any others you carry, for no Strain.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Flawless Form",
-      "text": "**Free.** Whenever you roll a Failure on an **attack**, ***treat the result as a Success with Threat***.",
+      "text": "Once per Scene, when you roll a Failure on an attack, make it a Success with Threat.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Old Comrades & Former Foes",
-      "text": "When you **go looking for someone from a past battle**, friend or foe, choose one below, or two if you owe them or put them at risk (your call):\n✦ They are willing to help you with a current conflict\n✦ They offer guidance, advice, or safety for a time\n✦ They reveal a significant secret or opportunity",
+      "text": "Go looking for someone from a past battle, friend or foe. Choose 1, or 2 if you owe them or put them at risk:\n✦ They help you with a fight you're in now\n✦ They offer advice or a safe place for a while\n✦ They reveal a big secret or a chance worth taking",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Walking Armory",
-      "text": "Gain a **set of Adventuring Gear now**. If you already have Adventuring Gear, refill its Uses instead. You may use Adventuring Gear to withdraw mundane weapons. #One-Handed weapons cost 1 Use, and #Two-Handed weapons cost 2 Uses. Weapons with #Ammo come with matching Ammunition.",
+      "text": "Gain a set of **Adventuring Gear**, or refill the one you have. You can pull ordinary weapons out of it. A #One-Handed one marks 1 Use, and a #Two-Handed one marks 2. Weapons with #Ammo come with Ammunition.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Hidden Arsenal.** Any weapon that isn't #Two-Handed counts as #Hideable for you.",
+      "advText": "Advance this Move:\n**Hidden Arsenal.** Any weapon of yours that isn't #Two-Handed is #Hideable.",
       "used": false
      },
      {
       "name": "Snap the Blade",
-      "text": "**Free.** When you **deal ᴅᴍɢ with a weapon**, you may break it beyond use to deal its ᴅᴍɢ again.\n\nIf the weapon is Unbreakable, it nearly breaks your body instead; mark 2 Debilities.\n\nA weapon broken this way can be repaired for 25 Coin or 1 Use of Adventuring Gear at the start of a Scene.",
+      "text": "**Free.** When you hit with a weapon, Break it to deal its ᴅᴍɢ again. If it can't be Broken, mark 2 Debilities instead. When a Scene starts, you can repair it for 25 Coin or 1 Use of Adventuring Gear.",
       "adv": 1,
-      "advText": "Advance this Move:\nFree Repair. A weapon broken this way is repaired for free when you successfully Make Camp.",
+      "advText": "Advance this Move:\n**Free Repair.** When you *Make Camp*, weapons you Broke this way are repaired for free.",
       "used": false
      },
      {
       "name": "Size Them Up",
-      "text": "When you **study an armed #Foe for a moment**, roll +CUN. ✷On a Success, ask the Oracle two questions below. ✷On a Success with Threat, ask one. ✷On a Failure, ask one anyway, but you're briefly exposed; the Oracle makes a soft Move.\n✦ What do you notice about their weapon or fighting style, and what does it do best?\n✦ Where does it fall short, or what weakness does it leave them open to?\n✦ What are they about to do?\n✦ What are they trying to hide?",
+      "text": "**Maneuver.** Study an armed #Foe and roll your Key Stat.\n✷ **Success:** ask 2.\n✷ **Success with Threat:** ask 1.\n✷ **Failure:** ask 1, but you leave yourself open. The Oracle makes a soft Move.\n✦ What does its weapon or fighting style do best?\n✦ Where does it leave itself open?\n✦ What is it about to do?\n✦ What is it trying to hide?",
       "adv": 1,
-      "advText": "Advance this Move:\nOpening Insight. Gain 1 Boost die on your first Battle Move that acts on an answer.",
+      "advText": "Advance this Move:\n**Opening Insight.** Add 1 Boost die to your first battle Move that acts on an answer.",
       "used": false
      },
      {
       "name": "Old Soldier",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Blade** Domain card you meet the Level for, even if Blade isn't one of your Domains. It can go in your loadout like any of your cards. If Blade is already one of your Domains, choose 2 instead, and every Blade card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Blade card you chose for another Blade card you meet the Level for.",
+      "text": "Learn 1 **Blade** Domain card you meet the Level for, even if Blade isn't one of your Domains. If it is, learn 2, and swapping in Blade cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Blade card you chose for another you meet the Level for.",
       "fields": [
        "Blade card||The Blade card (or cards) this Move gives you."
       ]
@@ -15686,7 +15687,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Swords & Wizardry",
-      "text": "You can **Cast a Spell** +Key by combining a verb and a substance from the Weaver's Schools. Tick the School you have:",
+      "text": "Tick 1 of the Weaver's Schools below. *Cast a Spell* and *Unleash a Spell* with your Key Stat by combining its substance with 1 of its verbs. Any weapon you hold has #Focus.",
       "options": [
        {
         "name": "**Abjuration** (substance: magic itself; verbs: temporarily disable; protect from)",
@@ -15700,9 +15701,9 @@ window.BH_RULES = {
        }
       ],
       "adv": 1,
-      "advText": "Advance this Move:\nBoth Schools. Learn the other School of magic, gaining its Substance and Verbs. Tick it above.",
+      "advText": "Advance this Move:\n**Both Schools.** Learn the other School too. Tick it above.",
       "used": false,
-      "after": "Any weapon you wield gains #Focus, and your unique Success with Threat option is:\n✦ ***Your magic is drained;*** forget one of the Schools of Magic you have access to until you next Make Camp.\n\nIf this Move is what first grants you the ability to Cast a Spell, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).\n\nIf you could already use these Schools, work with the Oracle to create a new verb for each redundant School.",
+      "after": "You can also choose this cost on a Success with Threat:\n✦ *Your magic is drained:* lose 1 School you know until you *Make Camp*\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\nIf you already had one of these Schools, work out a new verb for it with the Oracle.",
       "advX": [
        {
         "checks": [
@@ -15713,45 +15714,45 @@ window.BH_RULES = {
      },
      {
       "name": "Arcane Shield",
-      "text": "**Reaction.** When you **would take ᴅᴍɢ**, you may take 1 Condition (Exhausted or Angry) to take -3 ᴅᴍɢ.",
+      "text": "**Reaction.** When a hit lands on you, take **1 Condition** (Exhausted or Angry) to take 2 less ᴅᴍɢ from it (at least 1), on top of any armor.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Detect Magic",
-      "text": "When you **open your senses to the magic** **around you**, the Oracle tells you what magical presences or effects you can sense. You may then take 1 Condition (Angry or Exhausted) to ask 2:\n✦ What type of magic is it?\n✦ Where is it precisely located?\n✦ What is dangerous about it?\n✦ What is it currently being used for?",
+      "text": "**Maneuver.** Open your senses, and the Oracle tells you what magic is around you. Then you can take **1 Condition** (Afraid or Torn) to ask 2:\n✦ What kind of magic is it?\n✦ Where exactly is it?\n✦ What's dangerous about it?\n✦ What is it being used for?",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Battlemage",
-      "text": "While wearing **Featherweight or Medium** armor, ignore its Brawn requirement.",
+      "text": "Featherweight and Medium armor never makes you [[Encumbered]], whatever your Brawn is.",
       "adv": 1,
-      "advText": "Advance this Move:\nSpellblade. When you deal ᴅᴍɢ with a weapon, deal an additional 1 Magical ᴅᴍɢ. This additional ᴅᴍɢ ignores #Block.",
+      "advText": "Advance this Move:\n**Spellblade.** When you hit with a weapon, it deals 1 more ᴅᴍɢ, and armor can't #Block that 1.",
       "used": false
      },
      {
       "name": "Magebane",
-      "text": "**Reaction.** When a #Foe within #Step of you is about to **create a magical effect**, you may take 1 Condition (Exhausted or Torn) to lunge toward them and attempt to interrupt it; roll +BRA. ✷On a Success, you successfully interrupt the magic. ✷On a Success with Threat, the magic is diminished or redirected, Oracle's call. ✷On a Failure, your intervention makes things worse; the Oracle makes a soft Move.",
+      "text": "**Reaction.** When a #Foe within #Step starts to work magic, take **1 Condition** (Exhausted or Torn), move into #Touch of it and roll your Key Stat.\n✷ **Success:** you stop it.\n✷ **Success with Threat:** the magic is weaker, or goes somewhere else. The Oracle says which.\n✷ **Failure:** you make it worse. The Oracle makes a soft Move.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time):\n\n1st Advance\nSpellbreaker. When a #Foe whose magic you are actively trying to prevent creates a magical effect while within #Touch of you, inflict 1 less ᴅᴍɢ on them, including when your lunge brings you within #Touch of them.\n\n2nd Advance\nSilence the Source. #Foes whose magic you are actively trying to prevent cannot create magical effects while within #Touch of you.",
+      "advText": "Advance this Move:\n\n1st Advance\nSpellbreaker. When you stop a #Foe's magic this way, also deal your weapon's ᴅᴍɢ to it.\n\n2nd Advance\nSilence the Source. On a Success, it can't work magic within #Touch of you until the Scene ends.",
       "used": false
      },
      {
       "name": "Anti-Magic Training",
-      "text": "**Free.** When you **Face the Odds against a magical source** of any kind by confronting, disrupting, or attempting to stop it with force, including while the magic is being created, roll with 1 Boost die.",
+      "text": "Add 1 Boost die when you *Face the Odds* to stop, break or fight through magic.",
       "adv": 1,
-      "advText": "Advance this Move:\nSpell-Breaker's Edge. When you use a Battle Move against a #Foe actively using magic against you or your #Companions, on a Success you may take 1 Condition (Ashamed or Exhausted) to make one additional choice from that Move.",
+      "advText": "Advance this Move:\n**Spell-Breaker's Edge.** When you hit a #Foe that worked magic this Scene, take **1 Condition** (Angry or Exhausted) to choose 1 more from that Move.",
       "used": false
      },
      {
       "name": "Battle Formulae",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Sorcery** Domain card you meet the Level for, even if Sorcery isn't one of your Domains. It can go in your loadout like any of your cards. If Sorcery is already one of your Domains, choose 2 instead, and every Sorcery card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Sorcery card you chose for another Sorcery card you meet the Level for.",
+      "text": "Learn 1 **Sorcery** Domain card you meet the Level for, even if Sorcery isn't one of your Domains. If it is, learn 2, and swapping in Sorcery cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Sorcery card you chose for another you meet the Level for.",
       "fields": [
        "Sorcery card||The Sorcery card (or cards) this Move gives you."
       ]
@@ -15767,9 +15768,9 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Battle Rhythm",
-      "text": "At the start of any battle you're part of, **gain 3 Tempo**. You lose all held Tempo when the Scene ends. While you have Tempo, you may spend it to:\n✦ Spend 1 Tempo to slip free from any nonmagical physical restraint, or to increase the range of a weapon you wield by one step until the end of the Scene, to a maximum of #Field.",
+      "text": "When a fight starts, gain **3 Tempo**. You lose it all when the Scene ends. You can spend it any time, on anyone's turn:\n✦ *Slip free* (1 Tempo): get out of any nonmagical hold\n✦ *Reach out* (1 Tempo): a weapon you hold reaches 1 range farther until the Scene ends, up to #Field",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nRhythm Strike. Spend 2 Tempo when you All Out Attack to deal your weapon's ᴅᴍɢ to every #Foe in an area you choose within your weapon's range. Each #Foe hit this way who can fight back deals 1 ᴅᴍɢ to you.\n\n(B) Advance\nRhythm Guard. Spend 2 Tempo when you would take ᴅᴍɢ from an exchange to ignore that ᴅᴍɢ.",
+      "advText": "Advance this Move:\n\n(A) Advance\nRhythm Strike. When you hit with *All Out Attack*, spend 2 Tempo to deal your weapon's ᴅᴍɢ to every #Foe within #Step. Each one that can hit back deals 1 ᴅᴍɢ to you.\n\n(B) Advance\nRhythm Guard. When a hit would deal ᴅᴍɢ to you, spend 2 Tempo to take none.",
       "used": false,
       "trackers": [
        {
@@ -15783,28 +15784,28 @@ window.BH_RULES = {
      },
      {
       "name": "Mesmerizing Footwork",
-      "text": "When you **enter Battle Rhythm**, choose one creature you can see as the center of your dance. Until the Scene ends or you lose all Tempo, your movement naturally circles around them. While dancing around them, you may:\n✦ Spend 1 Tempo when they attack someone other than you to immediately move into their way or force their attention onto you, if reasonably possible.",
+      "text": "When a fight starts, choose a creature you can see as the center of your dance. When it attacks someone else, spend 1 Tempo to move to it and turn the attack onto you. If it falls or flees, choose another.",
       "adv": 2,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take either Advance first, and the other later if you want it:\n\n(A) Advance\nHypnotic Step. Spend 2 Tempo when you deal ᴅᴍɢ to them to force them to choose: remain focused on you, or give your #Companions an opening to All Out Attack. If they give your #Companions an opening, the next #Companion to act against them gains 1 Boost die.\n\n(B) Advance\nDance Away. Spend 2 Tempo when they attempt to move away from you to immediately follow them, unless magic, flight, an impossible barrier, or another circumstance prevents you. If your chosen center is defeated, flees, or can no longer meaningfully fight, you may choose a new center.",
+      "advText": "Advance this Move:\n\n(A) Advance\nHypnotic Step. When you hit it, spend 2 Tempo. It keeps its eyes on you until the end of next round, or it turns away and the next #Companion to attack it adds 1 Boost die. The Oracle chooses.\n\n(B) Advance\nDance Away. When it moves away from you, spend 1 Tempo to follow it for free.",
       "used": false
      },
      {
       "name": "Closing Step",
-      "text": "**Free.** When you spend 1 Tempo to increase a weapon's range through **Battle Rhythm**, increase it by ***up to two range steps*** instead of one, to a maximum of #Field.",
+      "text": "When you spend 1 Tempo to *Reach out*, your weapon reaches 2 ranges farther, not 1.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Unarmored Grace",
-      "text": "While wearing no armor, gain **#Block (1 All).**",
+      "text": "While you wear no armor, each hit deals 1 less ᴅᴍɢ to you (at least 1).",
       "adv": 1,
-      "advText": "Advance this Move:\n**Bare Defense.** While you're not wearing armor, when you Face the Odds, you may take 1 Condition (Exhausted or Angry) to treat a Success with Threat as a Success.",
+      "advText": "Advance this Move:\n**Bare Defense.** While you wear no armor, when you *Face the Odds*, take **1 Condition** (Exhausted or Angry) to make a Success with Threat a Success.",
       "used": false
      },
      {
       "name": "Windmill",
-      "text": "While you have Tempo, your attacks gain **#Knockback**. When you make an attack against a #Foe, you may spend 1 Tempo to clear 1 marked Condition or 1 Condition as an option.",
+      "text": "While you have Tempo, your attacks have #Knockback. When you hit, you can spend 1 Tempo to clear 1 Condition.",
       "adv": 0,
       "advText": "",
       "used": false
@@ -15813,8 +15814,8 @@ window.BH_RULES = {
       "name": "Dance of Blades",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Duel** Domain card you meet the Level for, even if Duel isn't one of your Domains. It can go in your loadout like any of your cards. If Duel is already one of your Domains, choose 2 instead, and every Duel card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Duel card you chose for another Duel card you meet the Level for.",
+      "text": "Learn 1 **Duel** Domain card you meet the Level for, even if Duel isn't one of your Domains. If it is, learn 2, and swapping in Duel cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Duel card you chose for another you meet the Level for.",
       "fields": [
        "Duel card||The Duel card (or cards) this Move gives you."
       ]
@@ -15830,7 +15831,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Signature Weapon",
-      "text": "You build your own weapon from the ground up, and it gains **#Distinctive**. Build it in the box below, then press **Add to Inventory**: it goes on your sheet as your Signature Weapon.\n\n✦ **Grip:** One-Handed (**2** ᴅᴍɢ) or Two-Handed (**3** ᴅᴍɢ). A One-Handed weapon can also take #Versatile (Secondary) for free.\n✦ **Reach:** the farther it reaches, the less ᴅᴍɢ.\n#Touch (Melee): full ᴅᴍɢ. #Step (Melee): 1 less. #Room (Ranged): 1 less. #Field (Ranged): 1 less, or 2 less for Two-Handed. A Ranged weapon fires Ammunition (or takes #Thrown) and adds 1 Setback die against targets within #Touch. You start with one Ammunition of its type.\n✦ **Stat & type:** any one Stat, and Physical or Magical ᴅᴍɢ.\n✦ **Material:** one or two, free: Wood, Stone, Metal, or Hide, each with a type like Iron, Yew, or Obsidian (see Weapons → Materials for what each suits). Materials never use up a Feature.\n✦ **Features:** choose **4**. Each is a weapon #tag, or you can spend one on **Longer Reach** (use the ➜ Longer Reach counter in the box): it also reaches the next range band, with no ᴅᴍɢ cost (a Melee weapon that reaches #Room becomes Hybrid). You can take the same tag more than once: a numbered tag goes up by 1 each extra time, so two picks of #Deadly make #Deadly (2). A tag with a number starts at its lowest value, like #Deadly (1) or #Aegis (1); Peerless Armament can raise it further. Taking a tag with no number twice adds nothing. A tag that names something, like #Wrecker (Material) or #Retaliate (Hazards), asks you to fill it in. **#Versatile** is a Feature too: it lets you switch the weapon's Stat, ᴅᴍɢ type, Material, or slot (see #Versatile). Tags with Uses, like #Aegis, are tracked as Uses on the weapon in your Inventory; they come back when you **Make Camp**, and running out never breaks your weapon. A few tags are too strong or too specific to one weapon to build in (like #Locked-On, #Devastating or #Piercing); they only come from found or crafted weapons.\n✦ **Grade:** it starts Common and improves like any weapon, by crafting, upgrading, or the Oracle's rewards.\n\n**Lost or broken:** your Signature Weapon is yours. If it's lost, it finds its way back to you by the next time you Make Camp. If it breaks, you rebuild it, with the same or new choices, the next time you Enjoy Downtime. You may also spend 25 Coin to graft a Magic Item or Artifact onto it. The weapon gains the item's properties, Moves, and fitting tags, but holds only one graft at a time. You can remove the graft whenever you like.",
+      "text": "Build your own weapon in the box below, then press **Add to Inventory**. It also has #Distinctive.\n✦ **Grip:** One-Handed (2 ᴅᴍɢ) or Two-Handed (3 ᴅᴍɢ). A One-Handed one can be #Versatile (Secondary) for free\n✦ **Reach:** #Touch deals full ᴅᴍɢ, and #Step or #Room deals 1 less. #Field deals 1 less, or 2 less with Two-Handed. From #Room out it's Ranged: it needs Ammunition (you start with 1 set) or #Thrown, and adds 1 Setback die against targets within #Touch\n✦ **Stat and type:** any 1 Stat, and Physical or Magical ᴅᴍɢ\n✦ **Material:** 1 or 2 from Wood, Stone, Metal or Hide, for free\n✦ **Features:** choose 4. Each is a weapon #tag, or *Longer Reach*: it also reaches the next range, for no ᴅᴍɢ. Take each tag once, at its lowest number. Uses come back when you *Make Camp*. A few tags, like #Locked-On, #Devastating and #Piercing, only come from weapons you find or craft\n✦ **Grade:** Common at first. It improves like any weapon\n\n**Lost or Broken:** if you lose it, it finds you by the next time you *Make Camp*. If it Breaks, build it again when you *Enjoy Downtime*.\n\n**Graft:** for 25 Coin, join 1 Magic Item or Artifact to it. The weapon gains what the item does. Remove it whenever you like.",
       "adv": 0,
       "advText": "",
       "used": false,
@@ -15838,9 +15839,9 @@ window.BH_RULES = {
      },
      {
       "name": "Peerless Armament",
-      "text": "Your Signature Weapon gains ***two upgrades***. Each upgrade is one of these, and you can take the same one more than once:\n✦ **New Feature:** add another weapon #tag. If it already has that numbered tag, the number goes up by 1 instead.\n✦ **Hone a Feature:** raise the number on one of its numbered tags by 1.\n✦ **Heavier Blow:** +1 ᴅᴍɢ (only once).\nChoose them in your Signature Weapon's box.",
+      "text": "Your Signature Weapon gets **2 upgrades**. Choose them in its box, and take the same one twice if you like:\n✦ *New Feature:* add another weapon #tag\n✦ *Hone a Feature:* raise the number of one of its tags by 1\n✦ *Heavier Blow:* +1 ᴅᴍɢ (only once)",
       "adv": 1,
-      "advText": "Advance this Move:\nTwo More Upgrades. Your Signature Weapon gains two more upgrades.",
+      "advText": "Advance this Move:\n**Two More Upgrades.** It gets 2 more upgrades.",
       "used": false,
       "advX": [
        {}
@@ -15848,16 +15849,16 @@ window.BH_RULES = {
      },
      {
       "name": "Hammer and Tongs",
-      "text": "When you **Take a Breather**, you gain this option:\n✦ **Field Adjustment;** swap one of your Signature Weapon's Features or upgrades for another, or change its Material.\n\nYou also gain a new **Enjoy Downtime** option:\n✦ **At the Forge (1 Downtime);** swap any of your Signature Weapon's Features and upgrades, or change its Material or Reach.\n\nWhen you **Make Camp**, you can rebuild your Signature Weapon however you like.",
+      "text": "When you *Take a Breather*, you can choose this:\n✦ *Field Adjustment:* swap 1 of your Signature Weapon's Features or upgrades for another, or change its Material\n\nWhen you *Make Camp*, you can rebuild all of it.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Armament Incarnate",
-      "text": "You can **transform into your Signature Weapon** and back at will, and your belongings transform with you. While transformed, you're still you: you can see, hear, speak, and use Moves your weapon form reasonably allows, including ones that need your voice or worn or carried objects. When you transform, you may also **manifest a form of your own design**. It exists only to wield you and can do nothing else. You control it as your own body, and any ᴅᴍɢ or effects it would take are taken by you instead. If you drop to 0 HP or Reach Your Limit while transformed, you return to your normal form.",
+      "text": "**Maneuver.** Turn into your Signature Weapon, or back. What you carry goes with you. You can still see, hear, speak, and use any Move a weapon could.\n\nYou can also make a body that exists only to wield you. You control it, and any ᴅᴍɢ it would take hits you instead. At 0 HP, you turn back.",
       "adv": 1,
-      "advText": "Advance this Move:\nWielded by Another. When another creature wields you, you may take 1 Condition (Ashamed or Exhausted) to grant them 1 benefit below, until you transform back or change the benefit.\n✦ Guiding Hand; They add 1 Boost die to their next Move made with you.\n✦ Borrowed Strength; When making a Move with you, they may use your Stat or theirs.\n✦ Call to Touch; They may summon you to their hand from anywhere within #Room.\n✦ Shared Technique; Choose 1 of your Moves that could reasonably be performed through you. They may use it as though they had it while wielding you.\n✦ Guardian Steel; The first time they would take ᴅᴍɢ while wielding you, halve it, rounded down.",
+      "advText": "Advance this Move:\n**Wielded by Another.** When someone else wields you, take **1 Condition** (Ashamed or Exhausted) to give them 1 of these until you turn back:\n✦ *Guiding hand:* they add 1 Boost die to their next Move with you\n✦ *Borrowed strength:* they can roll your Stat instead of theirs\n✦ *Call to touch:* they can call you to their hand from within #Room\n✦ *Shared technique:* they can use 1 of your Moves that a weapon could do\n✦ *Guardian steel:* the first hit on them deals half ᴅᴍɢ, rounded down",
       "used": false,
       "advX": [
        {
@@ -15871,8 +15872,8 @@ window.BH_RULES = {
       "name": "Studied Strikes",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Bone** Domain card you meet the Level for, even if Bone isn't one of your Domains. It can go in your loadout like any of your cards. If Bone is already one of your Domains, choose 2 instead, and every Bone card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Bone card you chose for another Bone card you meet the Level for.",
+      "text": "Learn 1 **Bone** Domain card you meet the Level for, even if Bone isn't one of your Domains. If it is, learn 2, and swapping in Bone cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Bone card you chose for another you meet the Level for.",
       "fields": [
        "Bone card||The Bone card (or cards) this Move gives you."
       ]
@@ -15888,7 +15889,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Chaos Unbound",
-      "text": "**Free.** When you **Cast a Spell**, you gain this unique Success with Threat option:\n✦ **Wild Surge**; roll on the ***d20 Wild Magic*** table (see Wild Magic in the Rules) and resolve it as well as the Spell.\n*Once per Scene*, after you **Cast a Spell** without a Wild Surge, you may ***trigger one anyway***. If this Move is what first grants you the ability to **Cast a Spell**, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).\n**Flux** is chaos you've stored up (***max 20***). After you roll a Wild Surge but before you resolve it, ***spend Flux to raise the result by 1 each***. When you resolve a surge exactly as rolled, ***gain 1 Flux***. You may also take 1 Condition (Torn or Exhausted) to gain 1 Flux at any time.",
+      "text": "If you couldn't *Cast a Spell* before, you can now, with your Key Stat. You're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\nYou can also choose this cost on a Success with Threat:\n✦ *Wild Surge:* roll on the d20 table (see *Wild Magic* in the Rules). It happens along with the Spell\n\nOnce per Scene, when you cast without a Wild Surge, you can trigger one anyway.\n\n**Flux** is chaos you've stored up (max 20). After you roll a Wild Surge, spend Flux to raise the result by 1 each. If you leave it exactly as rolled, gain 1 Flux. You can also mark **1 Strain** at any time to gain 1 Flux.",
       "adv": 0,
       "advText": "",
       "used": false,
@@ -15908,14 +15909,14 @@ window.BH_RULES = {
      },
      {
       "name": "Agent of Chaos",
-      "text": "Your Moves gain these options:\n✦ **Face the Odds**; instead of choosing a cost, trigger a Wild Surge, even if no magic was involved.\n✦ **Pull Strings**; instead of choosing a cost, something unexpected changes things for everyone. The Oracle says what, and you gain 1 Flux.\n✦ **Recall Lore**; on a Success, you may also ask, “What strange or unlikely thing is connected to this?” The Oracle answers truthfully.\n✦ **Sense Motive**; you may also ask, “What could make you do something nobody here expects?”\n✦ **Unearth Secrets**; on a Success with Threat, you may find something stranger or bigger than you were looking for. The Oracle says what, and you gain 1 Flux.\n✦ **End the Session**; add this question: “Did your magic or recklessness cause something truly unexpected?” If so, gain 1 Flux. If it changed everything, also mark **1 Experience**.",
+      "text": "You can choose these with your Moves:\n✦ *Face the Odds:* instead of choosing a cost, trigger a Wild Surge\n✦ *Pull Strings:* on a Success with Threat, something nobody expected changes things for everyone, in place of the usual cost. The Oracle says what. Gain 1 Flux\n✦ *Recall Lore:* on a Success, also ask \"What strange thing is connected to this?\"\n✦ *Sense Motive:* you can ask \"What could make you do something nobody here expects?\"\n✦ *Unearth Secrets:* on a Success with Threat, you can find something stranger than you were looking for. The Oracle says what. Gain 1 Flux\n✦ *End the Session:* also ask \"Did your magic cause something truly unexpected?\" If so, gain 3 Flux",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Wild Within",
-      "text": "Gain a new Condition, **Volatile** (track it in Trackers on your sheet). Before you roll a Wild Surge, you may mark Volatile to ***roll twice and choose the result***; if it's already marked, lock it instead. While Volatile is ***marked***, each time you **Cast a Spell** the Oracle may make a ***soft Move*** as wild magic leaks out of you: *a flash, noise, or small strange change around you that gives away your position, draws unwanted attention, or unsettles those nearby*. While it's ***locked***, every Spell you cast ***also triggers a Wild Surge***, and you can't spend Flux on those. While Volatile is marked (not locked), you can ***clear it*** by resolving a Wild Surge exactly as rolled.",
+      "text": "You have **Volatile**, from 0 to 2. Before you roll a Wild Surge, raise it by 1 to roll twice and choose.\n✦ **At 1:** when you *Cast a Spell*, wild magic leaks out of you, like a flash or a loud noise. The Oracle can make a soft Move with it\n✦ **At 2:** the same, and every Spell you cast also triggers a Wild Surge. You can't spend Flux on it\n\nLower it by 1 when you leave a Wild Surge exactly as rolled, and to 0 when you *Make Camp*.",
       "adv": 0,
       "advText": "",
       "used": false,
@@ -15923,35 +15924,37 @@ window.BH_RULES = {
        {
         "id": "volatile",
         "name": "Volatile",
-        "kind": "condition",
-        "hint": "Clear, marked or locked, like any Condition."
+        "kind": "count",
+        "hint": "At 1, your Spells leak wild magic. At 2, each one also triggers a Wild Surge.",
+        "max": 2,
+        "clear": "camp"
        }
       ]
      },
      {
       "name": "Butterfly Effect",
-      "text": "**Free.** When you trigger a Wild Surge, you may name a creature, object, place, or situation and flip a coin. **Heads**, something unexpectedly good happens to it later; **tails**, something unexpectedly bad. The Oracle decides when, and describes the chain of events that led there. Before you flip, you may do ***either or both*** of these, ***taking 1 Condition** (Exhausted or Torn) for each: ***choose the side***, or ***make it happen now***.",
+      "text": "**Free.** When you trigger a Wild Surge, name a creature, object or place and flip a coin. On heads, something surprisingly good happens to it later. On tails, something bad. The Oracle says when. Take **1 Condition** (Exhausted or Torn) for each of these you want:\n✦ Choose the side\n✦ Make it happen now",
       "adv": 1,
-      "advText": "Advance this Move:\nName the Event. Before you flip, also name the event it leads toward. The flip decides whether fate twists that event in the subject’s favor or against them. The Oracle keeps the event recognizable.",
+      "advText": "Advance this Move:\n**Name the Event.** Before you flip, also name an event. The flip decides whether fate twists that event for or against them.",
       "used": false
      },
      {
       "name": "Tempt Chaos",
-      "text": "**Free.** When you roll a Wild Surge, you may Tempt Chaos:\n✦ **Take the Worst**; roll twice and use the lower result. You can't spend Flux on it, and you ***gain 3 Flux*** afterward.\n✦ **Make It Wilder**; *once per Scene*, after you see the result, ask the Oracle to make it worse or stranger. Resolve that version and ***gain Flux equal to 2 × the Spell's ᴍᴀɢ*** (minimum 1).",
+      "text": "**Free.** When you roll a Wild Surge, choose 1:\n✦ *Take the worst:* roll twice, keep the lower one, and gain 3 Flux. You can't spend Flux on it\n✦ *Make it wilder:* once per Scene, ask the Oracle to make the result worse or stranger. Gain Flux equal to twice the Spell's ᴍᴀɢ (at least 1)",
       "adv": 1,
-      "advText": "Advance this Move:\n**Ride the Storm.** When you Take the Worst, also clear 1 Condition.",
+      "advText": "Advance this Move:\n**Ride the Storm.** When you *Take the worst*, also clear 1 Condition.",
       "used": false
      },
      {
       "name": "Chain Reaction",
-      "text": "**Free.** When you trigger a Wild Surge, you may ***take 1 Condition** (Exhausted or Angry) to have a weaker version of it also hit another creature, object, or place within #Step. Mark 1 more Condition (Exhausted or Torn) to give it the full effect. You can keep going to a new target within #Step of the last one, paying again each time.",
+      "text": "**Free.** When you trigger a Wild Surge, take **1 Condition** (Exhausted or Torn) to make a weaker version hit another creature, object or place within #Step of the first. Take 1 more to give it the full effect. You can keep going, from target to target.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Pandemonium",
-      "text": "Roll the ***d100 Wild Magic*** table (see Wild Magic in the Rules) for your Wild Surges instead of the d20. Your **Flux max becomes 100**.",
+      "text": "Roll your Wild Surges on the d100 table, not the d20 (see *Wild Magic* in the Rules). Your Flux max is 100.",
       "adv": 0,
       "advText": "",
       "used": false
@@ -15960,8 +15963,8 @@ window.BH_RULES = {
       "name": "Havoc Heart",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Havoc** Domain card you meet the Level for, even if Havoc isn't one of your Domains. It can go in your loadout like any of your cards. If Havoc is already one of your Domains, choose 2 instead, and every Havoc card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Havoc card you chose for another Havoc card you meet the Level for.",
+      "text": "Learn 1 **Havoc** Domain card you meet the Level for, even if Havoc isn't one of your Domains. If it is, learn 2, and swapping in Havoc cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Havoc card you chose for another you meet the Level for.",
       "fields": [
        "Havoc card||The Havoc card (or cards) this Move gives you."
       ]
@@ -15977,7 +15980,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Deep Study",
-      "text": "If you **are a #Weaver** (or already have **Schools of Magic** from another Path), choose a School you have and work with the Oracle to create ***two greater verbs*** for it, stronger than its first two (like Evocation's incinerate and unleash, or Illusion's make real and bewilder).\n\nIf you don't, learn one School and gain **Schools of Magic** with only that School. It works like the Weaver's: you still roll **Cast a Spell** and pick its Success with Threat options as normal. The limits: you don't gain a Focus Benefit, you Prepare no more Schools as you level, and if this Move first grants you the ability to **Cast a Spell**, your Casting Limit is 1 (plus any bonus you earn in play) (you're a **Pathcaster**).",
+      "text": "**Already have Schools of Magic** (as a #Weaver or from another Path): choose a School you know, and work out 2 **greater verbs** for it with the Oracle. They're stronger than its others, like *incinerate* and *unleash* for Evocation.\n\n**If not:** choose 1 School and gain the Weaver's Starting Move, **Schools of Magic**, with only that one. You have no Focus Benefit, and you Prepare no more Schools as you level.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.",
       "adv": 0,
       "advText": "",
       "used": false,
@@ -15987,36 +15990,36 @@ window.BH_RULES = {
      },
      {
       "name": "Tuned Focus",
-      "text": "Tick a ***Focus Benefit*** below: it applies to every Spell you cast through your arcane focus, whatever form your focus takes, and you can change it when you **Make Camp**. If you're a ***#Weaver***, tick ***one more*** on top of the one on your sheet.",
+      "text": "Tick 1 **Focus Benefit** below. It applies to every Spell you cast through your arcane focus, and you can change it when you *Make Camp*. If you're a #Weaver, this is on top of the one you have.",
       "options": [
        {
-        "name": "**Amplified**; Spells you cast through it deal +1 ᴅᴍɢ of the same type as the Spell.",
+        "name": "**Amplified**; your Spells deal +1 ᴅᴍɢ.",
         "text": "",
         "group": ""
        },
        {
-        "name": "**Assured**; *once per Scene*, **Cast a Spell** with 1 Boost die.",
+        "name": "**Assured**; once per Scene, add 1 Boost die when you *Cast a Spell*.",
         "text": "",
         "group": ""
        },
        {
-        "name": "**Expansive**; *once per Scene*, use a verb or substance from a School you haven't Prepared (with all 8 Prepared, invent a new verb for one School instead).",
+        "name": "**Expansive**; once per Scene, use a verb or substance from a School you haven't Prepared. With all 8 Prepared, make up a new verb instead.",
         "text": "",
         "group": ""
        },
        {
-        "name": "**Manifold**; use 1 extra verb in each Spell you cast.",
+        "name": "**Manifold**; use 1 extra verb in each Spell.",
         "text": "",
         "group": ""
        },
        {
-        "name": "**Renewing**; *once per Scene*, after you **Cast a Spell**, clear 1 marked Condition.",
+        "name": "**Renewing**; once per Scene, after you *Cast a Spell*, clear 1 Condition.",
         "text": "",
         "group": ""
        }
       ],
       "adv": 4,
-      "advText": "Advance this Move (tick a box each time). You choose the order: take any Advance first, and the others later if you want them.\n\n\nA #Weaver has all 5 Focus Benefits after 3 of these Advances, so the 4th box is only for everyone else.\n\n(A) Advance\nAnother Focus Benefit. Tick 1 more Focus Benefit.\n\n(B) Advance\nAnother Focus Benefit. Tick 1 more Focus Benefit.\n\n(C) Advance\nAnother Focus Benefit. Tick 1 more Focus Benefit.\n\n(D) Advance\nAnother Focus Benefit. Tick 1 more Focus Benefit.",
+      "advText": "Advance this Move:\n\n(A) Advance\nAnother Focus Benefit. Tick 1 more.\n\n(B) Advance\nAnother Focus Benefit. Tick 1 more.\n\n(C) Advance\nAnother Focus Benefit. Tick 1 more.\n\n(D) Advance\nAnother Focus Benefit. Tick 1 more.",
       "used": false,
       "fields": [
        "Focus Benefits"
@@ -16024,9 +16027,9 @@ window.BH_RULES = {
      },
      {
       "name": "Signature Spell",
-      "text": "Choose a specific Spell you've cast before and write it below. You always cast it with ***1 Boost die***.",
+      "text": "Write a Spell you've cast before below. Add 1 Boost die whenever you cast it.",
       "adv": 1,
-      "advText": "Advance this Move:\nLighter Burden. Treat its ᴍᴀɢ as 1 lower when you compare it to your Casting Limit.",
+      "advText": "Advance this Move:\n**Lighter Burden.** Treat its ᴍᴀɢ as 1 lower when you compare it to your Casting Limit.",
       "used": false,
       "fields": [
        "Signature Spell"
@@ -16034,7 +16037,7 @@ window.BH_RULES = {
      },
      {
       "name": "Second Discipline",
-      "text": "Create ***two greater verbs*** for another School you have.",
+      "text": "Work out 2 **greater verbs** with the Oracle for another School you know.",
       "adv": 0,
       "advText": "",
       "used": false,
@@ -16044,22 +16047,22 @@ window.BH_RULES = {
      },
      {
       "name": "Ritual Mastery",
-      "text": "**Free.** When you **Perform a Ritual**, ignore ***one requirement*** (not the last one).",
+      "text": "When you *Perform a Ritual*, ignore 1 requirement, but never the last one.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Familiar",
-      "text": "You bind a small magical creature to yourself. It's a #Summoned #Companion #Nonplayer and #Intelligent: it understands your commands and acts on its own to carry them out. You can speak to it mind to mind at any distance and perceive through its senses. When it would reach 0 HP, you may take 1 Condition (Ashamed or Exhausted) to leave it at 1 HP. If it's destroyed, you can bind it again the next time you **Make Camp**. Tick 1 talent below.\n\n**Mob** · Armor 0 Uses · **HP** 4 · **ᴅᴍɢ** 1 #Touch · **Resilient** to Wither\n\nIt deals its ᴅᴍɢ when you make an **attack** through it.",
+      "text": "Bind a small magical creature to you. It's a #Summoned #Companion and #Intelligent: it does what you ask on its own. You can talk mind to mind at any distance and use its senses. It hits when you make an attack through it:\n\n**Mob** · **HP** 4 · **ᴅᴍɢ** 1 #Touch · **Resilient** to Wither\n\nWhen it would reach 0 HP, take **1 Condition** (Ashamed or Exhausted) to leave it at 1 HP. If it's destroyed, bind it again when you *Make Camp*. Tick 1 talent below.",
       "options": [
        {
-        "name": "**Deft**; it handles delicate tasks for you, like picking pockets, untying knots, and fetching small things.",
+        "name": "**Deft**; it picks pockets, unties knots and fetches small things.",
         "text": "",
         "group": ""
        },
        {
-        "name": "**Fierce**; it gains +4 HP and #Deadly (1).",
+        "name": "**Fierce**; it has 4 more HP and deals 1 more ᴅᴍɢ.",
         "text": "",
         "group": ""
        },
@@ -16079,33 +16082,33 @@ window.BH_RULES = {
         "group": ""
        },
        {
-        "name": "**Fleet (Climb)**; it climbs any surface as easily as walking.",
+        "name": "**Fleet (Climb)**; it climbs anything as easily as walking.",
         "text": "",
         "group": ""
        },
        {
-        "name": "**Sharp**; while it's with you, you add 1 Boost die to Keep Watch and Unearth Secrets, and it warns you of anything important.",
+        "name": "**Sharp**; while it's with you, add 1 Boost die to *Keep Watch* and *Unearth Secrets*.",
         "text": "",
         "group": ""
        },
        {
-        "name": "**Unseen**; it's invisible to anyone not actively searching for it.",
+        "name": "**Unseen**; nobody sees it unless they're searching for it.",
         "text": "",
         "group": ""
        },
        {
-        "name": "**Voice**; it can speak any language you know and repeat messages perfectly.",
+        "name": "**Voice**; it speaks any language you know and repeats messages perfectly.",
         "text": "",
         "group": ""
        },
        {
-        "name": "**Wellspring**; you can **Cast a Spell** as if you were where it is.",
+        "name": "**Wellspring**; you can *Cast a Spell* as if you were where it is.",
         "text": "",
         "group": ""
        }
       ],
       "adv": 1,
-      "advText": "Advance this Move:\nMore Talents. Tick 2 more talents.",
+      "advText": "Advance this Move:\n**More Talents.** Tick 2 more talents.",
       "used": false,
       "fields": [
        "Current HP"
@@ -16123,8 +16126,8 @@ window.BH_RULES = {
       "name": "Arcane Scholarship",
       "used": false,
       "adv": 1,
-      "text": "Choose one **Arcana** Domain card you meet the Level for, even if Arcana isn't one of your Domains. It can go in your loadout like any of your cards. If Arcana is already one of your Domains, choose 2 instead, and every Arcana card costs you no Strain to swap in.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Arcana card you chose for another Arcana card you meet the Level for.",
+      "text": "Learn 1 **Arcana** Domain card you meet the Level for, even if Arcana isn't one of your Domains. If it is, learn 2, and swapping in Arcana cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Arcana card you chose for another you meet the Level for.",
       "fields": [
        "Arcana card||The Arcana card (or cards) this Move gives you."
       ]
@@ -16141,7 +16144,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Borrowed Rage",
-      "text": "If you **are not a #Berserker**, you gain the Berserker's Starting Move, **Rage**, with these changes:\n✦ You start with only 1 Rage Gift, not 2, and you learn no more as your Tier rises.\n✦ You can't raise this Move's Tier; anything that counts your Tier counts it as 1.\n\nIf you **are a #Berserker**, learn 1 more Rage Gift instead.",
+      "text": "**Not a #Berserker:** gain the Berserker's Starting Move, **Rage**, with 1 Rage Gift instead of 2. It never grows past Level 1.\n\n**Already a #Berserker:** learn 1 more Rage Gift.",
       "adv": 1,
       "advText": "Advance this Move:\n**Deeper Training.** Learn 1 more Rage Gift.",
       "used": false,
@@ -16151,9 +16154,9 @@ window.BH_RULES = {
      },
      {
       "name": "Wrathborn's Domain",
-      "text": "Choose one **Agony** Domain card you meet the Level for, even if Agony isn't one of your Domains. It can go in your loadout like any of your cards. If Agony is already one of your Domains, choose 2 instead, and every Agony card costs you no Strain to swap in.",
+      "text": "Learn 1 **Agony** Domain card you meet the Level for, even if Agony isn't one of your Domains. If it is, learn 2, and swapping in Agony cards never costs you Strain.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Agony card you chose for another Agony card you meet the Level for.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Agony card you chose for another you meet the Level for.",
       "used": false,
       "fields": [
        "Agony card||The Agony card (or cards) this Move gives you."
@@ -18794,7 +18797,7 @@ window.BH_RULES = {
    },
    {
     "title": "Gear",
-    "text": "## Items\n\n**Uses:** Uses can be restored when you Enjoy Downtime, unless the text says otherwise. Costs are in Coin.\n\n**Kits and tools:** Alchemist's Kit, Artist's Satchel, Cook's Kit, Forge Tools, Gearwright's Kit, Impostor's Kit, Seamster's Kit, Snaremaker's Kit, Stoneshaper's Kit, Thieves' Supplies, Trophy Pouch, Wayfinder's Kit, and Woodwright's Tools work like Adventuring Gear, but for one trade. Items marked Tool can have their Uses restored by effects that refill tools.\n\n## Carrying Items\n\n✦ **Slots:** You carry things in slots. Two hand slots hold your Primary and Secondary weapons (see Weapons). Body slots hold your armor, a Layer, and your carriers. Heavy armor fills **2 Body slots**, and so does a Backpack or Frame Pack. Carriers come in two kinds:\n✦ **Main carrier** (Backpack 6 pack slots, Frame Pack 8, or Weapon Harness): holds the most. In danger, getting something out of a Backpack or Frame Pack takes **Search Your Pack**.\n✦ **Side carrier** (Satchel 4 pack slots, Belt Pouch 2, Quiver, Scabbard, Tool Roll, Potion Belt, or Hidden Pocket): holds a little, but each one is built for something: the Satchel is roomy, the Belt Pouch is instant, and the others hold one kind of thing with a perk (a Quiver refills at camp, a Scabbard draws to strike, a Tool Roll keeps tools safe, a Potion Belt lets you use potions fast, a Hidden Pocket can't be found).\n✦ **Wearing several:** you can wear one pack on your back (Backpack or Frame Pack), a Weapon Harness over it, up to two different side carriers, and a Hidden Pocket. You never wear two of the same carrier, and each one still fills a Body slot (2 for a Backpack or Frame Pack).\nWith no carrier you have no pack slots.\n✦ **Shapes:** Most items fill 1 slot. Some fill 2 (a rectangle you can turn sideways) and heavy or awkward items fill more in a set shape: a Two-Handed weapon fills 2, a Bedroll, a Fishing Rod, Adventuring Gear, a Bag of Books, and the bigger toolkits (Alchemist's Kit, Cook's Kit, Forge Tools, Gearwright's Kit, Stoneshaper's Kit, Woodwright's Tools) fill 2, and an Anvil fills 4 in a square. Anything bigger than 1 slot shows a **#Size (X)** tag, where X is how many slots it fills. Write the item in the slots it fills and turn it however it fits, like packing a case. You can rearrange your pack for free whenever it's calm.\n✦ **Coin Purse:** You start with a Coin Purse. It fills 1 slot and holds up to 250 Coin. Loose Coin outside a purse fills 1 slot per 25.\n✦ **Weapons:** A weapon in a hand slot never needs a pack slot, and a held weapon is always ready. Weapons you stow fill pack slots by size.\n✦ **Armor:** You can't equip armor while in danger or under pressure. Otherwise you can equip armor freely, replacing your active armor. You can't carry spare armor in your pack.\n✦ **One of each:** You can't carry two of the same item. When you get another, it replenishes the one you have instead. You may carry a copy only to hand it to a #Member, and it leaves your pack once you give it. Items with a set number of Uses, like Provisions, refill to their maximum instead of stacking.\n✦ **Activating items:** Whenever an item, Gadget, or brew can be used more than one way, say how you use it: drunk, thrown, injected, poured, worn, wound up, inhaled, applied, or something else the Oracle allows.\n✦ **Using a consumable:** on yourself it is a Maneuver; on someone within #Touch it is your Action. A Potion Belt makes it Free.\n✦ **Flasks and Potions:** **Exploding Potions** are the Alchemist's weapons, and the only thing Formulas mix into. Other **Potions**, like Potions of Healing or a Distiller's brews, are drunk or applied and never take Formulas. **Flasks** are a Bandolier's ready-made brews; they aren't Potions, and nothing that affects Potions affects them.\n✦ **Depleted items:** When an item or weapon has 0 Uses, it is depleted or destroyed. Remove it from your slots.\n✦ **Search Your Pack:** pulling an item from a Backpack or Frame Pack while in danger is the *Search Your Pack* Maneuver, which rolls. In calm moments, it's free.\n\n| **Item** | **Details** |\n| **Adventuring Gear** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out a useful mundane item, like torches, chalk, rope, or spikes. |\n| **Alchemical Vials** | **(3 Uses, 50 Cost).** Mark a Use to draw a vial. Used to deal ᴅᴍɢ, it gains the listed #Infused tag, and you must use its effect. ✦ **Corrosive:** #Infused ([[Suffering]] (acid); 3). ✦ **Fiery:** #Infused ([[Suffering]] (burning); 3). ✦ **Freezing:** #Infused ([[Suffering]] (freezing); 3). ✦ **Voltaic:** #Infused ([[Suffering]] (shock); 3). ✦ **Flashy:** A burst of light and noise to signal, startle, or disorient. |\n| **Alchemist's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out alchemy tools like a mortar, burner, or tongs, or a common reagent like salt, sulfur, or quicksilver. Or mark a Use to restore 1 Use of Ammunition (Reagents). |\n| **Ammunition (Type)** | **(3 Uses, 50 Cost).** Pick a type (Arrows, Bolts, Stones, Reagents, Mana Shot, etc.). A weapon with a matching #Ammo tag marks a Use each attack, unless you rolled a Success and spend 2 Advantage. Variants count as their base type. At 0 Uses, you can't fire until you restock. |\n| **Artist's Satchel** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items like quills, inks, pigments, brushes, a small instrument, dice, or cards. Or mark a Use to share a sample or a performance with a #Nonplayer while you Sense Motive or Pull Strings to roll with 1 Boost die. *Usually made rather than bought* |\n| **Bag of Books** | **(3 Uses, 50 Cost).** Mark a Use to find a relevant record of information. |\n| **Codex of Calm** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, clear Afraid. *Usually found rather than bought or made* |\n| **Cook's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out what's needed to cook or brew, like pots, knives, spices, or brewing gear. |\n| **Fearless Treatise** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, you can't become Afraid until the end of the next Scene. *Usually found rather than bought or made* |\n| **Field Medic's Folio** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, restore 3 HP. *Usually found rather than bought or made* |\n| **Fishing Rod** | **(50 Cost).** While fishing with someone, you can Pull Strings (+CUN) or Sense Motive (+PRE) against them. On a Triumph, you also catch something valuable and gain 25 Coin. |\n| **Forge Tools** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items like a hammer, tongs, or a small anvil, or a small metal item like a nail, hinge, horseshoe, or blade. |\n| **Formulary** | **(Book, 250 Cost).** Spend the Scene to Study a Book. Until the end of the next Scene, you can mix in one Formula you don't know (Alchemical Arsenal). *Usually found rather than bought or made* |\n| **Gearwright's Kit** | **(Tool, 3 Uses, 50 Cost).** Fine files, springs, gears, and loupes, for tinkering, gunsmithing, and jewelry. Mark a Use to repair a mechanical device, refill a weapon's #Stocked count, or set a gem. |\n| **Hearty Feast** | **(50 Cost).** A good, big meal for one person. When you Make Camp, eat it instead of a Use of Provisions. You regain all your HP. You can instead split it into 3 Uses of Provisions. |\n| **Holy Water Vials** | **(3 Uses, 50 Cost).** Mark a Use to make an enemy of your deity lose all its Resiliences until the end of the Scene. *Usually made rather than bought* |\n| **Hopeful Almanac** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, add 1 Boost die to your next Move. *Usually found rather than bought or made* |\n| **Impostor's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items for disguises and forgeries, like wigs, paints, stamps, inks, or spare seals. |\n| **Journal of Resolve** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, clear Ashamed. *Usually found rather than bought or made* |\n| **Medicine** | **(2 Uses, 50 Cost).** Mark a Use to give a patient one of these: end 1 [[Suffering]]; treat a mundane ailment, like a disease, poison, or cold; double the next HP they restore; or perform Tend Wounds. |\n| **Pious Supplies** | **(3 Uses, 50 Cost).** Mark a Use to rummage through them and find an item used in your deity's worship, such as candles, a censer, incense, or holy vestments. Or mark 2 Uses to pull out a Holy Water Vials. |\n| **Poisoner's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to get a common poison below, or make a custom one of equal or lesser potency. Stronger poisons cost more Uses, set by the Oracle. Coat a weapon, a dart or a drink with it; it takes hold the next time it's eaten, drunk, or deals ᴅᴍɢ. ✦ **Bloodweed:** Their attacks deal 2 less ᴅᴍɢ and they can't manage feats of raw strength, until the Scene ends. ✦ **Goldenroot:** They trust the next person they see until the Scene ends, or until given an undeniable reason not to. It doesn't force them to obey. ✦ **Oil of Taggit:** They fall into a deep sleep. Pain, danger, or being shaken awake rouses them. A #Player who wakes adds 1 Setback die to their first roll; a #Nonplayer's first Move after waking is a weak one. ✦ **Serpent's Tears:** Until the Scene ends, attacks against them ignore their Resiliences and their armor's #Block. ✦ **Widow's Kiss:** Their limbs stiffen until the Scene ends. They can't Break Away or give chase, and anyone trying to escape or outpace them rolls with 1 Boost die. |\n| **Provisions** | **(3 Uses, 50 Cost).** Mark a Use to do one of these: regain half your max HP when you Make Camp; or treat one \"no\" as \"yes\" when you Comfort or Support. |\n| **Purifying Psalter** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, end one [[Suffering]] caused by venom, sickness or a curse. *Usually found rather than bought or made* |\n| **Seamster's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items like needles, awls, thread, or patches, or a leather, cloth, or shoe item like a belt, pouch, or boots. Or mark 2 Uses to restore 1 Use of a Hide armor. |\n| **Smelling Salts** | **(2 Uses, 25 Cost).** Mark a Use to rouse an unconscious #Being, or snap someone out of a stupor, trance, or charm. |\n| **Snaremaker's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items for making traps, like rope, snares, wire, bells, or alarms. |\n| **Stoneshaper's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items like chisels, trowels, a small kiln, or a blowpipe, or a small stone, clay, or glass item like a brick, pot, or vial. |\n| **Thieves' Supplies** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items thieves use, like lockpicks, a crowbar, rope, or a glass cutter. |\n| **Tome of the Eight Schools** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, swap 1 Prepared School for another (Schools of Magic). *Usually found rather than bought or made* |\n| **Trophy Pouch** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out a part of a common beast, like a wolf's fur, a bear's tooth, or a hawk's feather. Or mark 2 Uses to pull out a part of a monster without the #Boss or #Mythic tag, like an owlbear's feather or a basilisk's scale. |\n| **Wayfinder's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark 1 Use to pull out an item like a compass, sextant, ink, or a blank map. Or mark 2 Uses to have a map of the area. |\n| **Woodwright's Tools** | **(Tool, 3 Uses, 50 Cost).** Mark 1 Use to pull out items like a saw, plane, carving knife, or fletching glue, or what's needed for one small wooden item like a splint, ladder, or handle. Or mark 1 Use to restore 1 Use of Ammunition (Arrows or Bolts). |\n\n## How Armor Works\n\nArmor keeps you standing by **blocking a little ᴅᴍɢ and spending Uses** to do it. Each armor names what it blocks. When a hit of that type lands on you, mark a Use to take less **ᴅᴍɢ** (see #Block). Most armor blocks 1. Heavy armor blocks 2. With no Uses left, it blocks nothing until you restore them.\n\n| **Category** | **Base Uses** | **Usual #Block** | **Brawn needed** |\n| **Featherweight** | 3 | 1, or none | 1 |\n| **Medium** | 3 | 1 (2 from Advanced) | 2 |\n| **Heavy** | 4 | 2 | 2 |\n\n**Every armor has a purpose:** some block Physical hits, some block one kind of harm (fire, frost, acid), some help you *Weather It*, and some trade protection for stealth, speed or a special trick. The best armor for one fight isn't the best for the next.\n\n**Changing the base:** #Sturdy (X) adds Uses and #Brittle (X) removes them. #Heavier raises the Brawn needed, #Lighter lowers it, and #Unburdened removes it. The numbers written on an armor already include these.\n\n**Encumbered:** wearing armor that needs more Brawn than you have makes you **Encumbered** while you wear it.\n\n**Armor Uses:** *Take a Breather* can restore all of 1 armor's Uses, and *Enjoy Downtime* restores them all. Uses on an armor with nothing to spend them on stay there until it gains something that spends them.\n\n## How Armor Is Written\n\nName, **Uses and Brawn needed**, **category and material**, then its **#tags**. Example:\n\n**Hauberk** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (All) #Underlayer\n\n**Armor Grades:** every armor has stronger versions: **Improved**, **Advanced** and **Legendary**. Each Grade above its starting Grade gives one upgrade, written in its entry, and multiplies its cost by **4**. Upgrades stack: Advanced includes the Improved upgrade.\n\n**Kinds of upgrade:** +2 Uses; a #Block or other tag getting stronger (*old → new*); a drawback gone (*No longer Restrictive*); or a new tag (*Gains Weatherproof*).\n\n### Layering Armor\n\nAn armor with **#Underlayer** can be worn under another armor, and one with **#Overlayer** over it, like mail beneath plate or an apron over leathers. Your **Primary Armor** is the one you wear as normal; a **Secondary Armor** is one layer under or over it. Layering is a trade, not a bonus:\n\n✦ **Primary rules:** only the Primary Armor's category, Uses and Brawn count. The Secondary Armor's Uses are ignored, and so are its tags that spend a Use (like #Block and #Shrug).\n✦ **Its other tags still work,** like #Ward or #Quiet.\n✦ **Heavier load:** while layered, you need **1 more Brawn**, even if the Primary Armor is #Unburdened.\n✦ **Drawbacks stack:** every drawback tag from both armors applies.\n✦ **Takes time:** putting on or taking off a Secondary Armor takes a few minutes, and you can't do it in danger.\n\n## Available Armor\n\nEach entry is written exactly as it goes on your sheet. Cost is in Coin. Lists are sorted cheapest to most expensive. Featherweight is easy to wear and specialized, Medium is balanced, and Heavy blocks the most but usually has a downside. There's no Heavy armor that wards off shock on purpose: plate conducts.\n\n### Featherweight (base 3 Uses, Brawn 1)\n\n| **As written** | **Cost** |\n| **Hooded Cloak** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Camouflage (Shadow) #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Fur Cloak** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Leather Apron** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Gains Weatherproof\n **Advanced:** Gains Nimble\n **Legendary:** +2 Uses | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Leather Armor** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Physical) #Unburdened\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Gains Weatherproof\n **Advanced:** +2 Uses\n **Legendary:** Gains Nimble | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Boiled Leather** — 2 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Duster** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Nimble #Weatherproof #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Gambeson** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Hunter's Leathers** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Camouflage (Forest) #Climber\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Leather Jerkin** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Bleed) #Ward (Bleed) #Unburdened\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Monk's Habit** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Wither) #Ward (Wither) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Oilskin Coat** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Shock) #Ward (Shock) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Quilted Clothing** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Smith's Apron** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Fire) #Ward (Burn) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Creasecoat** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Flattening\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Leather Longcoat** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** Gains Weatherproof | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Mage Robes** — 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Brittle (1) #Unburdened #Enchanted #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** Gains Weatherproof\n **Legendary:** +2 Uses | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Silverweave Armor** — 3 Uses — Featherweight · Metal (Silver) — #Block (1 Magical) #Ward (Hex) #Unburdened #Absorbing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** Gains Weatherproof | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Clerical Vestments** — 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Ward (All) #Shrug (Magic) #Brittle (1) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Dueling Doublet** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Unburdened #Disguised\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Studded Leather** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Enchanter's Robes** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Mnemonic\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 550 / Advanced 2200 / Legendary 8800 |\n| **Hawkguard's Mantle** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Gliding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 550 / Advanced 2200 / Legendary 8800 |\n| **Stormthread Habit** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Absorbing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 550 / Advanced 2200 / Legendary 8800 |\n| **Tyris Soft Armor** — 6 Uses — Featherweight · Hide (Leather) — #Sturdy (1) #Unburdened #Quiet\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 550 / Advanced 2200 / Legendary 8800 |\n| **Spidersilk Tunic** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Wall-Crawling\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 625 / Advanced 2500 / Legendary 10000 |\n| **Astral Raiment** — 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Stellar\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 2150 / Legendary 8600 |\n| **Bellamie Fine Armor** — 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Gilded\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 2150 / Legendary 8600 |\n| **Cloverweave Cloak** — 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Fortune-Favored\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 2150 / Legendary 8600 |\n| **Courtier's Finery** — 4 Uses — Featherweight · Hide (Leather) — #Brittle (3) #Unburdened #Magnificent\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +2 Uses | 2150 / Legendary 8600 |\n| **Channeling Armor** — 8 Uses — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Channeling | 8650 |\n| **Darkweave Shroud** — 8 Uses — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Ghostwalker | 8650 |\n\n### Medium (base 3 Uses, Brawn 2)\n\n| **As written** | **Cost** |\n| **Hauberk** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (All) #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (1 Physical) → Block (2 Physical)\n **Legendary:** Gains Weatherproof | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Lamellar** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Bleed) #Immovable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 Physical) → Block (2 Physical)\n **Legendary:** +1 Use | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Mail Shirt** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Bleed) #Unburdened #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** Block (1 Physical) → Block (2 Physical)\n **Legendary:** +2 Uses | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Rawhide Cuirass** — 3 Uses · Encumbered if Brawn < 2 — Medium · Hide (Rawhide) — #Block (1 All) #Weatherproof #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Chainmail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Ward (All) #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** Block (1 All) → Block (2 All)\n **Legendary:** +2 Uses | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Scale Armor** — 3 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** No longer Restrictive | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Coffinwood Armor** — 3 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (1 Physical) #Splintering\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Gains Weatherproof\n **Advanced:** Block (1 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 275 / Improved 1100 / Advanced 4400 / Legendary 17600 |\n| **Brigandine** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Nimble #Lined\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Coat of Plates** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (1 All) → Block (2 All)\n **Legendary:** No longer Restrictive | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Foundry Mail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Burn) #Insulated (Extreme Heat) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (1 Physical) → Block (2 Physical)\n **Legendary:** No longer Restrictive | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Lacquered Lamellar** — 3 Uses — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Oiled Mail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Shock) #Ward (Shock) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Pilgrim's Mail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Wither) #Ward (Wither) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** No longer Restrictive | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Breastplate** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 350 / Improved 1400 / Advanced 5600 / Legendary 22400 |\n| **Splint Armor** — 4 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Sturdy (1) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 400 / Improved 1600 / Advanced 6400 / Legendary 25600 |\n| **Elvenweave Chain** — 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (1 Magical)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses, Block (1 Magical) → Block (2 Magical)\n **Legendary:** +1 Use | 1075 / Advanced 4300 / Legendary 17200 |\n| **Harrowbone Armor** — 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Bone) — #Block (1 Physical) #Resilient\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (1 Physical) → Block (2 Physical), Gains Weatherproof\n **Legendary:** Block (2 Physical) → Block (2 All) | 1075 / Advanced 4300 / Legendary 17200 |\n| **Irontree Breastplate Armor** — 5 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (1 Physical) #Reinforced\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses, Block (1 Physical) → Block (2 Physical)\n **Legendary:** Gains Weatherproof | 1075 / Advanced 4300 / Legendary 17200 |\n| **Runetan Floating Armor** — 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Physical) #Shifting\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (1 Physical) → Block (2 Physical), Gains Weatherproof\n **Legendary:** +2 Uses | 1075 / Advanced 4300 / Legendary 17200 |\n| **Dragonscale Armor** — 7 Uses · Encumbered if Brawn < 2 — Medium · Hide (Dragon Scale) — #Block (2 Physical) #Impenetrable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 4325 / Legendary 17300 |\n| **Skywarden's Lamellar** — 7 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (2 Physical) #Flexible\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +2 Uses | 4325 / Legendary 17300 |\n| **Trickster's Cloak** — 8 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Magical) #Sturdy (1) #Magic-Only\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +1 Use | 5050 / Legendary 20200 |\n| **Runes of Fortification** — 8 Uses · Encumbered if Brawn < 2 — Medium · Stone (Crystal) — #Block (2 All) #Sturdy (1) #Taxing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +1 Use | 5050 / Legendary 20200 |\n| **Dunamis Silkchain** — 10 Uses · Encumbered if Brawn < 2 — Medium · Metal (Silver) — #Block (2 Physical) #Sturdy (1) #Timeslowing | 17275 |\n| **Emberwoven Armor** — 9 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Physical) #Scorching | 17275 |\n| **Veritas Opal Armor** — 9 Uses · Encumbered if Brawn < 2 — Medium · Stone (Crystal) — #Block (2 Physical) #Truthseeking | 17275 |\n\n### Heavy (base 4 Uses, Brawn 2)\n\n| **As written** | **Cost** |\n| **Baking Tray Breastplate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 Physical) #Ponderous #Cumbersome (Agility)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** No longer Ponderous | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Gargoyle's Carapace** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Stone (Granite) — #Block (2 Physical) #Winged\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Block (2 Physical) → Block (2 All)\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 450 / Improved 1800 / Advanced 7200 / Legendary 28800 |\n| **Tree Bark Armor** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Wood (Oak) — #Block (2 Physical) #Ponderous #Camouflage (Forest) #Self-Repairing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** No longer Ponderous\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 450 / Improved 1800 / Advanced 7200 / Legendary 28800 |\n| **Iron Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 500 / Improved 2000 / Advanced 8000 / Legendary 32000 |\n| **Banded Armor** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 Physical) #Ponderous\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** No longer Ponderous\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 525 / Improved 2100 / Advanced 8400 / Legendary 33600 |\n| **Dawn Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Glowing #Last Light\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +1 Use | 525 / Improved 2100 / Advanced 8400 / Legendary 33600 |\n| **Half Plate** — 3 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Brittle (1) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** No longer Restrictive | 600 / Improved 2400 / Advanced 9600 / Legendary 38400 |\n| **Spiked Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Spiked (1) #Fearsome #Sharp #Retaliate (Bleed)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 650 / Improved 2600 / Advanced 10400 / Legendary 41600 |\n| **Cuirassier Armor** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Bleed) #Ward (Bleed) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** No longer Restrictive\n **Legendary:** +2 Uses | 700 / Improved 2800 / Advanced 11200 / Legendary 44800 |\n| **Fur-Lined Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Frost) #Ward (Frost) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 750 / Improved 3000 / Advanced 12000 / Legendary 48000 |\n| **Steel Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 750 / Improved 3000 / Advanced 12000 / Legendary 48000 |\n| **Enameled Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Acid) #Ward (Acid) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 800 / Improved 3200 / Advanced 12800 / Legendary 51200 |\n| **Foundry Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Ward (Burn) #Heavier (1) #Insulated (Extreme Heat) #Bulky\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** No longer Bulky\n **Legendary:** +2 Uses | 800 / Improved 3200 / Advanced 12800 / Legendary 51200 |\n| **Crusader Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Ward (Wither) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 900 / Improved 3600 / Advanced 14400 / Legendary 57600 |\n| **Full Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** Gains Adamantine, No longer Restrictive | 1000 / Improved 4000 / Advanced 16000 / Legendary 64000 |\n| **Gilded Sunplate** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Gold) — #Block (2 Physical) #Resplendent\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 1800 / Advanced 7200 / Legendary 28800 |\n| **Rosewild Armor** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Wood (Oak) — #Block (2 Physical) #Hopeful\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 1800 / Advanced 7200 / Legendary 28800 |\n| **Trollhide Cuirass** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Hide (Rawhide) — #Block (2 Physical) #Self-Repairing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +1 Use | 1800 / Advanced 7200 / Legendary 28800 |\n| **Wyrdwood Splint Armor** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Wood (Ash) — #Block (2 Physical) #Quick-Striding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses\n **Legendary:** Block (2 Physical) → Block (2 All) | 1800 / Advanced 7200 / Legendary 28800 |\n| **Bloodstone Plate Armor** — 8 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 Physical) #Bloodthirsty\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +2 Uses | 7200 / Legendary 28800 |\n| **Deep-Forged Coral Armor** — 8 Uses · Encumbered if Brawn < 3 — Heavy · Stone (Crystal) — #Block (2 Physical) #Aquatic\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Block (2 Physical) → Block (2 All) | 7200 / Legendary 28800 |\n| **Bladefare Armor** — 8 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Physical-Only\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +1 Use | 8400 / Legendary 33600 |\n| **Circle-Forged Dreadplate** — 9 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Brittle (1) #Accursed | 28800 |\n| **Godbound Laminar** — 9 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Gold) — #Block (2 Physical) #Brittle (1) #Divine | 28800 |\n| **Hallowed Heroplate** — 10 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Gold) — #Block (2 Physical) #Blessed | 28800 |\n| **Resonant Harness** — 10 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Vitreous | 28800 |\n| **Rune-Forged Exosuit** — 10 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Soulbound | 28800 |\n| **Savior Chainmail** — 11 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Sturdy (1) #Difficult #Shrug (Venom, Wither) | 28800 |\n| **Full Fortified Armor** — 7 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Brittle (3) #Fortified | 33600 |\n\n## Armor Tags\n\nTags are grouped by what they do.\n\n### Defense\n\n| **Tag** | **Effect** |\n| **Block (X Type)** | Mark a Use of your armor to take X less ᴅᴍɢ from one hit of the named type: Physical, Magical, All, or a kind like Fire, Frost or Acid. Mark it after the Oracle says the ᴅᴍɢ and before you lose HP. One Use per hit. On a shield or cloak you hold, it still marks a Use of the armor you wear. Only one Block applies to a hit, and it can't take the hit below 1 ᴅᴍɢ. |\n| **Brittle (X)** | Reduce the armor's Uses by X. |\n| **Immovable** | You can't be forcibly moved unless you choose to be. |\n| **Sturdy (X)** | Increase the armor's Uses by X. |\n| **Weatherproof** | Can't be harmed or degraded by ordinary rust, corrosion, rot, extreme weather, or exposure. |\n\n### Special Features\n\n| **Tag** | **Effect** |\n| **Absorbing** | Once per Scene, when you take Magical ᴅᴍɢ, restore 1 Use of this armor. |\n| **Accursed** | Once per Scene, when you lose HP from a melee attack, the attacker takes Afraid. |\n| **Aquatic** | You can breathe underwater, and you add 1 Boost die to Agility rolls while submerged. |\n| **Soulbound** | Your loadout holds 2 fewer Domain Cards, but this armor's Block is 1 higher. |\n| **Blessed** | Once per Make Camp, when you *Face Death*, add 2 Boost dice. |\n| **Bloodthirsty** | When you land a Critical within #Touch, regain 1 HP. |\n| **Channeling** | Add 1 Boost die when you *Cast a Spell*. |\n| **Deflecting** | When you Face the Odds against an attack, mark a Use of this armor to add its remaining Uses to your roll total. |\n| **Difficult** | Add 1 Setback die to all your rolls. |\n| **Divine** | When you mark a Use of this armor, clear 1 Condition (Afraid or Ashamed). |\n| **Enchanted** | Gain extra Uses equal to your Casting Limit. |\n| **Fearsome** | Add 1 Boost die when you *Pull Strings* through fear or intimidation. |\n| **Flattening** | Mark a Use to become paper-thin, along with your gear. You can slip through narrow gaps and lie flush against surfaces, but you can't attack. Lasts until the Scene ends or you end it. |\n| **Fortified** | When you mark a Use of this armor to reduce ᴅᴍɢ, it reduces it twice as much. |\n| **Fortune-Favored** | Once per Scene, after you roll, reroll one die of your choice. |\n| **Ghostwalker** | Once per Make Camp, take 1 Condition (Exhausted or Angry) to move up to Step range through solid objects. |\n| **Gilded** | Mark a Use of this armor to add 1 Boost die to a Presence roll. |\n| **Gliding** | You can glide up to Field range and take no ᴅᴍɢ from falling. |\n| **Glowing** | While you wear it, you can make it glow, lighting the area within Step range around you. It stays lit until the end of the Scene or until you put it out. |\n| **Hopeful** | When you would take a Condition, you can mark a Use of this armor instead. |\n| **Impenetrable** | Once per Make Camp, when you would drop to 0 HP, take 1 Condition (Exhausted or Torn) instead. |\n| **Jarring** | When you take a hit of 3 or more ᴅᴍɢ, take 1 Condition (Exhausted or Angry). |\n| **Last Light** | While you have an unmarked Use, you can light up the area within Step range. When you mark your last Use to reduce ᴅᴍɢ, it reduces it twice as much, then the light goes out. |\n| **Lined** | Take 1 Condition (Exhausted or Angry) to take 1 less ᴅᴍɢ from a hit. |\n| **Magic-Only** | You can't mark a Use of this armor to reduce Physical ᴅᴍɢ. |\n| **Magnificent** | Gain extra Uses equal to your Presence. |\n| **Mnemonic** | Once per Scene, you can replace a Domain Card equipped in your loadout with another Domain Card you know. |\n| **Physical-Only** | You can't mark a Use of this armor to reduce Magical ᴅᴍɢ. |\n| **Quick-Striding** | You can't be Restrained or Pinned and can move up to Field range as part of a roll. |\n| **Reinforced** | When you mark your last Use, the next hit you take before you restore a Use deals 1 less ᴅᴍɢ. |\n| **Resilient** | Once per Make Camp, when you would mark your last Use, don't. |\n| **Resplendent** | Once per Scene, when you clear a Condition, restore 1 Use of this armor. |\n| **Retaliate (Hazards)** | When a creature hits you with a melee attack, it takes Suffering of the named kind (burning, freezing and so on). |\n| **Scorching** | When a #Foe attacks you within Touch range, they mark 1 Escalation. |\n| **Self-Repairing** | Once per Scene, restore 1 Use of this armor. |\n| **Sharp** | Once per Scene, when you hit a creature within #Touch, deal +1 ᴅᴍɢ. |\n| **Shifting** | When you *Face the Odds* against an attack, mark a Use to add 1 Boost die. |\n| **Spiked (X)** | Deal X ᴅᴍɢ to a creature that hits you with a melee attack. |\n| **Splintering** | When you mark a Use of this armor, a creature within #Touch takes 1 ᴅᴍɢ from the splinters. |\n| **Stellar** | Take 1 Condition (Exhausted or Torn) to add 1 Boost die to *Cast a Spell*. |\n| **Taxing** | Each time you mark a Use of this armor, take 1 Condition (Exhausted or Torn). |\n| **Timeslowing** | When you *Face the Odds* against an attack, mark a Use to add 2 Boost dice. |\n| **Truthseeking** | It glows when a creature within Room range knowingly tells a lie. |\n| **Vitreous** | When one hit would deal you 1 or more ᴅᴍɢ, mark 2 Uses to take none of it. Then the armor is cracked: its Block is 1 lower until you repair it during Downtime. |\n| **Wall-Crawling** | You can walk on walls as easily as on the ground. |\n| **Winged** | Mark a Use to fly until the end of the Scene. If you're airborne when it ends, you descend gently. |\n\n### Hazards\n\n| **Tag** | **Effect** |\n| **Insulated (Environments)** | Name hostile environments, like extreme heat, extreme cold, toxic air or deep water. While you wear it, their ordinary dangers don't harm you, and you add 1 Boost die when you *Weather It* against them. |\n| **Shrug (Hazards)** | Mark a Use instead of rolling *Weather It* against a named hazard: it does nothing to you. Magic means anything magical, Mundane anything that isn't, All means any hazard. |\n| **Ward (Hazards)** | Add 1 Boost die when you *Weather It* against a named hazard, like Frost, Fire or Acid. All means every hazard. |\n\n### Movement & Stealth\n\n| **Tag** | **Effect** |\n| **Camouflage (Environments)** | Add 1 Boost die when you *Face the Odds*, *Sneak Past* or *Break Away* while hiding in a named environment, like Forest, Snow or Urban. |\n| **Climber** | Add 1 Boost die when you *Face the Odds* by climbing, jumping or holding on. |\n| **Disguised** | Looks like ordinary clothing. Add 1 Boost die to hide the armor and any weapons under it. |\n| **Flexible** | Add 1 Boost die when you dodge, tumble, squeeze through or slip free. |\n| **Nimble** | Add 1 Boost die when you *Face the Odds* with Agility. |\n| **Quiet** | Add 1 Boost die when you *Sneak Past*. |\n\n### Fit & Penalties\n\n| **Tag** | **Effect** |\n| **Bulky** | Add 1 Setback die to Brawn rolls. |\n| **Burdened** | If you don't meet an armor's Brawn requirement, you're Burdened while wearing it and add 1 Setback die to Brawn and Agility. |\n| **Cumbersome (Stat)** | Add 1 Setback die to rolls with the named Stat. |\n| **Featherweight** | Armor weight class. Base 3 Uses and needs Brawn 1. Light enough for almost anyone. |\n| **Heavier (X)** | Raise the armor's Brawn requirement by X. |\n| **Lighter (X)** | Lower the armor's Brawn requirement by X (never below 1). |\n| **Medium** | Armor weight class. Base 3 Uses and needs Brawn 2. |\n| **Overlayer** | Can be worn over your Primary Armor as Secondary Armor (see Layering Armor). |\n| **Ponderous** | Add 1 Setback die when you *Face the Odds* with Agility. |\n| **Restrictive** | Add 1 Setback die to Agility rolls. |\n| **Unburdened** | Ignore the armor's Brawn requirement. |\n| **Underlayer** | Can be worn under your Primary Armor as Secondary Armor (see Layering Armor). |\n\n### Protection\n\n| **Tag** | **Effect** |\n| **Adamantine** | A Critical on you deals its ᴅᴍɢ but gives you no Wound. |\n\n### Durability & Look\n\n| **Tag** | **Effect** |\n| **Hide** | What it is made of (leather, fur, scales). A #Wrecker weapon and some effects care about an item's Material. |\n\n## Remember\n\n✦ Mark a Use of armor to #Block: take its X less **ᴅᴍɢ** from one hit of the named type. One Block per hit, and a hit that lands always deals at least 1.\n✦ #Ward adds 1 Boost die to *Weather It* against the hazards it names. #Shrug spends a Use to ignore one.\n✦ The category sets base Uses and Brawn. Sturdy, Brittle, Heavier, Lighter and Unburdened change them, and are always written on the armor.\n✦ #Hide, #Metal, #Wood and #Stone always name a type in parentheses.\n"
+    "text": "## Items\n\n**Uses:** Uses can be restored when you Enjoy Downtime, unless the text says otherwise. Costs are in Coin.\n\n**Kits and tools:** Alchemist's Kit, Artist's Satchel, Cook's Kit, Forge Tools, Gearwright's Kit, Impostor's Kit, Seamster's Kit, Snaremaker's Kit, Stoneshaper's Kit, Thieves' Supplies, Trophy Pouch, Wayfinder's Kit, and Woodwright's Tools work like Adventuring Gear, but for one trade. Items marked Tool can have their Uses restored by effects that refill tools.\n\n## Carrying Items\n\n✦ **Slots:** You carry things in slots. Two hand slots hold your Primary and Secondary weapons (see Weapons). Body slots hold your armor, a Layer, and your carriers. Heavy armor fills **2 Body slots**, and so does a Backpack or Frame Pack. Carriers come in two kinds:\n✦ **Main carrier** (Backpack 6 pack slots, Frame Pack 8, or Weapon Harness): holds the most. In danger, getting something out of a Backpack or Frame Pack takes **Search Your Pack**.\n✦ **Side carrier** (Satchel 4 pack slots, Belt Pouch 2, Quiver, Scabbard, Tool Roll, Potion Belt, or Hidden Pocket): holds a little, but each one is built for something: the Satchel is roomy, the Belt Pouch is instant, and the others hold one kind of thing with a perk (a Quiver refills at camp, a Scabbard draws to strike, a Tool Roll keeps tools safe, a Potion Belt lets you use potions fast, a Hidden Pocket can't be found).\n✦ **Wearing several:** you can wear one pack on your back (Backpack or Frame Pack), a Weapon Harness over it, up to two different side carriers, and a Hidden Pocket. You never wear two of the same carrier, and each one still fills a Body slot (2 for a Backpack or Frame Pack).\nWith no carrier you have no pack slots.\n✦ **Shapes:** Most items fill 1 slot. Some fill 2 (a rectangle you can turn sideways) and heavy or awkward items fill more in a set shape: a Two-Handed weapon fills 2, a Bedroll, a Fishing Rod, Adventuring Gear, a Bag of Books, and the bigger toolkits (Alchemist's Kit, Cook's Kit, Forge Tools, Gearwright's Kit, Stoneshaper's Kit, Woodwright's Tools) fill 2, and an Anvil fills 4 in a square. Anything bigger than 1 slot shows a **#Size (X)** tag, where X is how many slots it fills. Write the item in the slots it fills and turn it however it fits, like packing a case. You can rearrange your pack for free whenever it's calm.\n✦ **Coin Purse:** You start with a Coin Purse. It fills 1 slot and holds up to 250 Coin. Loose Coin outside a purse fills 1 slot per 25.\n✦ **Weapons:** A weapon in a hand slot never needs a pack slot, and a held weapon is always ready. Weapons you stow fill pack slots by size.\n✦ **Armor:** You can't equip armor while in danger or under pressure. Otherwise you can equip armor freely, replacing your active armor. You can't carry spare armor in your pack.\n✦ **One of each:** You can't carry two of the same item. When you get another, it replenishes the one you have instead. You may carry a copy only to hand it to a #Member, and it leaves your pack once you give it. Items with a set number of Uses, like Provisions, refill to their maximum instead of stacking.\n✦ **Activating items:** Whenever an item, Gadget, or brew can be used more than one way, say how you use it: drunk, thrown, injected, poured, worn, wound up, inhaled, applied, or something else the Oracle allows.\n✦ **Using a consumable:** on yourself it is a Maneuver; on someone within #Touch it is your Action. A Potion Belt makes it Free.\n✦ **Flasks and Potions:** **Exploding Potions** are the Alchemist's weapons, and the only thing Formulas mix into. Other **Potions**, like Potions of Healing or a Distiller's brews, are drunk or applied and never take Formulas. **Flasks** are a Bandolier's ready-made brews; they aren't Potions, and nothing that affects Potions affects them.\n✦ **Depleted items:** When an item or weapon has 0 Uses, it is depleted or destroyed. Remove it from your slots.\n✦ **Search Your Pack:** pulling an item from a Backpack or Frame Pack while in danger is the *Search Your Pack* Maneuver, which rolls. In calm moments, it's free.\n\n| **Item** | **Details** |\n| **Adventuring Gear** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out a useful mundane item, like torches, chalk, rope, or spikes. |\n| **Alchemical Vials** | **(3 Uses, 50 Cost).** Mark a Use to draw a vial. Used to deal ᴅᴍɢ, it gains the listed #Infused tag, and you must use its effect. ✦ **Corrosive:** #Infused ([[Suffering]] (acid); 3). ✦ **Fiery:** #Infused ([[Suffering]] (burning); 3). ✦ **Freezing:** #Infused ([[Suffering]] (freezing); 3). ✦ **Voltaic:** #Infused ([[Suffering]] (shock); 3). ✦ **Flashy:** A burst of light and noise to signal, startle, or disorient. |\n| **Alchemist's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out alchemy tools like a mortar, burner, or tongs, or a common reagent like salt, sulfur, or quicksilver. Or mark a Use to restore 1 Use of Ammunition (Reagents). |\n| **Ammunition (Type)** | **(3 Uses, 50 Cost).** Pick a type (Arrows, Bolts, Stones, Reagents, Mana Shot, etc.). A weapon with a matching #Ammo tag marks a Use each attack, unless you rolled a Success and spend 2 Advantage. Variants count as their base type. At 0 Uses, you can't fire until you restock. |\n| **Artist's Satchel** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items like quills, inks, pigments, brushes, a small instrument, dice, or cards. Or mark a Use to share a sample or a performance with a #Nonplayer while you Sense Motive or Pull Strings to roll with 1 Boost die. *Usually made rather than bought* |\n| **Bag of Books** | **(3 Uses, 50 Cost).** Mark a Use to find a relevant record of information. |\n| **Codex of Calm** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, clear Afraid. *Usually found rather than bought or made* |\n| **Cook's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out what's needed to cook or brew, like pots, knives, spices, or brewing gear. |\n| **Fearless Treatise** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, you can't become Afraid until the end of the next Scene. *Usually found rather than bought or made* |\n| **Field Medic's Folio** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, restore 3 HP. *Usually found rather than bought or made* |\n| **Fishing Rod** | **(50 Cost).** While fishing with someone, you can Pull Strings (+CUN) or Sense Motive (+PRE) against them. On a Triumph, you also catch something valuable and gain 25 Coin. |\n| **Forge Tools** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items like a hammer, tongs, or a small anvil, or a small metal item like a nail, hinge, horseshoe, or blade. |\n| **Formulary** | **(Book, 250 Cost).** Spend the Scene to Study a Book. Until the end of the next Scene, you can mix in one Formula you don't know (Alchemical Arsenal). *Usually found rather than bought or made* |\n| **Gearwright's Kit** | **(Tool, 3 Uses, 50 Cost).** Fine files, springs, gears, and loupes, for tinkering, gunsmithing, and jewelry. Mark a Use to repair a mechanical device, refill a weapon's #Stocked count, or set a gem. |\n| **Hearty Feast** | **(50 Cost).** A good, big meal for one person. When you Make Camp, eat it instead of a Use of Provisions. You regain all your HP. You can instead split it into 3 Uses of Provisions. |\n| **Holy Water Vials** | **(3 Uses, 50 Cost).** Mark a Use to make an enemy of your deity lose all its Resiliences until the end of the Scene. *Usually made rather than bought* |\n| **Hopeful Almanac** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, this Book holds 3 Boost dice until you next *Make Camp*. Anyone in your group can add 1 of them to a Move before rolling. *Usually found rather than bought or made* |\n| **Impostor's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items for disguises and forgeries, like wigs, paints, stamps, inks, or spare seals. |\n| **Journal of Resolve** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, clear Ashamed. *Usually found rather than bought or made* |\n| **Medicine** | **(2 Uses, 50 Cost).** Mark a Use to give a patient one of these: end 1 [[Suffering]]; treat a mundane ailment, like a disease, poison, or cold; double the next HP they restore; or perform Tend Wounds. |\n| **Pious Supplies** | **(3 Uses, 50 Cost).** Mark a Use to rummage through them and find an item used in your deity's worship, such as candles, a censer, incense, or holy vestments. Or mark 2 Uses to pull out a Holy Water Vials. |\n| **Poisoner's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to get a common poison below, or make a custom one of equal or lesser potency. Stronger poisons cost more Uses, set by the Oracle. Coat a weapon, a dart or a drink with it; it takes hold the next time it's eaten, drunk, or deals ᴅᴍɢ. ✦ **Bloodweed:** Their attacks deal 2 less ᴅᴍɢ and they can't manage feats of raw strength, until the Scene ends. ✦ **Goldenroot:** They trust the next person they see until the Scene ends, or until given an undeniable reason not to. It doesn't force them to obey. ✦ **Oil of Taggit:** They fall into a deep sleep. Pain, danger, or being shaken awake rouses them. A #Player who wakes adds 1 Setback die to their first roll; a #Nonplayer's first Move after waking is a weak one. ✦ **Serpent's Tears:** Until the Scene ends, attacks against them ignore their Resiliences and their armor's #Block. ✦ **Widow's Kiss:** Their limbs stiffen until the Scene ends. They can't Break Away or give chase, and anyone trying to escape or outpace them rolls with 1 Boost die. |\n| **Provisions** | **(3 Uses, 50 Cost).** Mark a Use to do one of these: regain half your max HP when you Make Camp; or treat one \"no\" as \"yes\" when you Comfort or Support. |\n| **Primer of Steady Breath** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, clear all your Strain. Once before you next *Make Camp*, use something that costs Strain without marking any. *Usually found rather than bought or made* |\n| **Purifying Psalter** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, end one [[Suffering]] caused by venom, sickness or a curse. *Usually found rather than bought or made* |\n| **Seamster's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items like needles, awls, thread, or patches, or a leather, cloth, or shoe item like a belt, pouch, or boots. Or mark 2 Uses to restore 1 Use of a Hide armor. |\n| **Smelling Salts** | **(2 Uses, 25 Cost).** Mark a Use to rouse an unconscious #Being, or snap someone out of a stupor, trance, or charm. |\n| **Snaremaker's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items for making traps, like rope, snares, wire, bells, or alarms. |\n| **Stoneshaper's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items like chisels, trowels, a small kiln, or a blowpipe, or a small stone, clay, or glass item like a brick, pot, or vial. |\n| **Thieves' Supplies** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out items thieves use, like lockpicks, a crowbar, rope, or a glass cutter. |\n| **Tome of the Eight Schools** | **(Book, 250 Cost).** Spend the Scene to Study a Book. When the Scene ends, swap 1 Prepared School for another (Schools of Magic). *Usually found rather than bought or made* |\n| **Trophy Pouch** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out a part of a common beast, like a wolf's fur, a bear's tooth, or a hawk's feather. Or mark 2 Uses to pull out a part of a monster without the #Boss or #Mythic tag, like an owlbear's feather or a basilisk's scale. |\n| **Wayfinder's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark 1 Use to pull out an item like a compass, sextant, ink, or a blank map. Or mark 2 Uses to have a map of the area. |\n| **Woodwright's Tools** | **(Tool, 3 Uses, 50 Cost).** Mark 1 Use to pull out items like a saw, plane, carving knife, or fletching glue, or what's needed for one small wooden item like a splint, ladder, or handle. Or mark 1 Use to restore 1 Use of Ammunition (Arrows or Bolts). |\n\n## How Armor Works\n\nArmor keeps you standing by **blocking a little ᴅᴍɢ and spending Uses** to do it. Each armor names what it blocks. When a hit of that type lands on you, mark a Use to take less **ᴅᴍɢ** (see #Block). Most armor blocks 1. Heavy armor blocks 2. With no Uses left, it blocks nothing until you restore them.\n\n| **Category** | **Base Uses** | **Usual #Block** | **Brawn needed** |\n| **Featherweight** | 3 | 1, or none | 1 |\n| **Medium** | 3 | 1 (2 from Advanced) | 2 |\n| **Heavy** | 4 | 2 | 2 |\n\n**Every armor has a purpose:** some block Physical hits, some block one kind of harm (fire, frost, acid), some help you *Weather It*, and some trade protection for stealth, speed or a special trick. The best armor for one fight isn't the best for the next.\n\n**Changing the base:** #Sturdy (X) adds Uses and #Brittle (X) removes them. #Heavier raises the Brawn needed, #Lighter lowers it, and #Unburdened removes it. The numbers written on an armor already include these.\n\n**Encumbered:** wearing armor that needs more Brawn than you have makes you **Encumbered** while you wear it.\n\n**Armor Uses:** *Take a Breather* can restore all of 1 armor's Uses, and *Enjoy Downtime* restores them all. Uses on an armor with nothing to spend them on stay there until it gains something that spends them.\n\n## How Armor Is Written\n\nName, **Uses and Brawn needed**, **category and material**, then its **#tags**. Example:\n\n**Hauberk** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (All) #Underlayer\n\n**Armor Grades:** every armor has stronger versions: **Improved**, **Advanced** and **Legendary**. Each Grade above its starting Grade gives one upgrade, written in its entry, and multiplies its cost by **4**. Upgrades stack: Advanced includes the Improved upgrade.\n\n**Kinds of upgrade:** +2 Uses; a #Block or other tag getting stronger (*old → new*); a drawback gone (*No longer Restrictive*); or a new tag (*Gains Weatherproof*).\n\n### Layering Armor\n\nAn armor with **#Underlayer** can be worn under another armor, and one with **#Overlayer** over it, like mail beneath plate or an apron over leathers. Your **Primary Armor** is the one you wear as normal; a **Secondary Armor** is one layer under or over it. Layering is a trade, not a bonus:\n\n✦ **Primary rules:** only the Primary Armor's category, Uses and Brawn count. The Secondary Armor's Uses are ignored, and so are its tags that spend a Use (like #Block and #Shrug).\n✦ **Its other tags still work,** like #Ward or #Quiet.\n✦ **Heavier load:** while layered, you need **1 more Brawn**, even if the Primary Armor is #Unburdened.\n✦ **Drawbacks stack:** every drawback tag from both armors applies.\n✦ **Takes time:** putting on or taking off a Secondary Armor takes a few minutes, and you can't do it in danger.\n\n## Available Armor\n\nEach entry is written exactly as it goes on your sheet. Cost is in Coin. Lists are sorted cheapest to most expensive. Featherweight is easy to wear and specialized, Medium is balanced, and Heavy blocks the most but usually has a downside. There's no Heavy armor that wards off shock on purpose: plate conducts.\n\n### Featherweight (base 3 Uses, Brawn 1)\n\n| **As written** | **Cost** |\n| **Hooded Cloak** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Camouflage (Shadow) #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Fur Cloak** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Leather Apron** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Gains Weatherproof\n **Advanced:** Gains Nimble\n **Legendary:** +2 Uses | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Leather Armor** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Physical) #Unburdened\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Gains Weatherproof\n **Advanced:** +2 Uses\n **Legendary:** Gains Nimble | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Boiled Leather** — 2 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Duster** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Nimble #Weatherproof #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Gambeson** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Hunter's Leathers** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Camouflage (Forest) #Climber\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Leather Jerkin** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Bleed) #Ward (Bleed) #Unburdened\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Monk's Habit** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Wither) #Ward (Wither) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Oilskin Coat** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Shock) #Ward (Shock) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Quilted Clothing** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Smith's Apron** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Fire) #Ward (Burn) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Creasecoat** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Flattening\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Leather Longcoat** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** Gains Weatherproof | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Mage Robes** — 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Brittle (1) #Unburdened #Enchanted #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** Gains Weatherproof\n **Legendary:** +2 Uses | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Silverweave Armor** — 3 Uses — Featherweight · Metal (Silver) — #Block (1 Magical) #Ward (Hex) #Unburdened #Absorbing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** Gains Weatherproof | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Clerical Vestments** — 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Ward (All) #Shrug (Magic) #Brittle (1) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Dueling Doublet** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Unburdened #Disguised\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Studded Leather** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Enchanter's Robes** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Mnemonic\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 550 / Advanced 2200 / Legendary 8800 |\n| **Hawkguard's Mantle** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Gliding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 550 / Advanced 2200 / Legendary 8800 |\n| **Stormthread Habit** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Absorbing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 550 / Advanced 2200 / Legendary 8800 |\n| **Tyris Soft Armor** — 6 Uses — Featherweight · Hide (Leather) — #Sturdy (1) #Unburdened #Quiet\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 550 / Advanced 2200 / Legendary 8800 |\n| **Spidersilk Tunic** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Wall-Crawling\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 625 / Advanced 2500 / Legendary 10000 |\n| **Astral Raiment** — 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Stellar\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 2150 / Legendary 8600 |\n| **Bellamie Fine Armor** — 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Gilded\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 2150 / Legendary 8600 |\n| **Cloverweave Cloak** — 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Fortune-Favored\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 2150 / Legendary 8600 |\n| **Courtier's Finery** — 4 Uses — Featherweight · Hide (Leather) — #Brittle (3) #Unburdened #Magnificent\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +2 Uses | 2150 / Legendary 8600 |\n| **Channeling Armor** — 8 Uses — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Channeling | 8650 |\n| **Darkweave Shroud** — 8 Uses — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Ghostwalker | 8650 |\n\n### Medium (base 3 Uses, Brawn 2)\n\n| **As written** | **Cost** |\n| **Hauberk** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (All) #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (1 Physical) → Block (2 Physical)\n **Legendary:** Gains Weatherproof | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Lamellar** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Bleed) #Immovable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 Physical) → Block (2 Physical)\n **Legendary:** +1 Use | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Mail Shirt** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Bleed) #Unburdened #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** Block (1 Physical) → Block (2 Physical)\n **Legendary:** +2 Uses | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Rawhide Cuirass** — 3 Uses · Encumbered if Brawn < 2 — Medium · Hide (Rawhide) — #Block (1 All) #Weatherproof #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Chainmail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Ward (All) #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** Block (1 All) → Block (2 All)\n **Legendary:** +2 Uses | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Scale Armor** — 3 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** No longer Restrictive | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Coffinwood Armor** — 3 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (1 Physical) #Splintering\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Gains Weatherproof\n **Advanced:** Block (1 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 275 / Improved 1100 / Advanced 4400 / Legendary 17600 |\n| **Brigandine** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Nimble #Lined\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Coat of Plates** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (1 All) → Block (2 All)\n **Legendary:** No longer Restrictive | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Foundry Mail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Burn) #Insulated (Extreme Heat) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (1 Physical) → Block (2 Physical)\n **Legendary:** No longer Restrictive | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Lacquered Lamellar** — 3 Uses — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Oiled Mail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Shock) #Ward (Shock) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Pilgrim's Mail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Wither) #Ward (Wither) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** No longer Restrictive | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Breastplate** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 350 / Improved 1400 / Advanced 5600 / Legendary 22400 |\n| **Splint Armor** — 4 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Sturdy (1) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 400 / Improved 1600 / Advanced 6400 / Legendary 25600 |\n| **Elvenweave Chain** — 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (1 Magical)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses, Block (1 Magical) → Block (2 Magical)\n **Legendary:** +1 Use | 1075 / Advanced 4300 / Legendary 17200 |\n| **Harrowbone Armor** — 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Bone) — #Block (1 Physical) #Resilient\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (1 Physical) → Block (2 Physical), Gains Weatherproof\n **Legendary:** Block (2 Physical) → Block (2 All) | 1075 / Advanced 4300 / Legendary 17200 |\n| **Irontree Breastplate Armor** — 5 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (1 Physical) #Reinforced\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses, Block (1 Physical) → Block (2 Physical)\n **Legendary:** Gains Weatherproof | 1075 / Advanced 4300 / Legendary 17200 |\n| **Runetan Floating Armor** — 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Physical) #Shifting\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (1 Physical) → Block (2 Physical), Gains Weatherproof\n **Legendary:** +2 Uses | 1075 / Advanced 4300 / Legendary 17200 |\n| **Dragonscale Armor** — 7 Uses · Encumbered if Brawn < 2 — Medium · Hide (Dragon Scale) — #Block (2 Physical) #Impenetrable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 4325 / Legendary 17300 |\n| **Skywarden's Lamellar** — 7 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (2 Physical) #Flexible\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +2 Uses | 4325 / Legendary 17300 |\n| **Trickster's Cloak** — 8 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Magical) #Sturdy (1) #Magic-Only\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +1 Use | 5050 / Legendary 20200 |\n| **Runes of Fortification** — 8 Uses · Encumbered if Brawn < 2 — Medium · Stone (Crystal) — #Block (2 All) #Sturdy (1) #Taxing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +1 Use | 5050 / Legendary 20200 |\n| **Dunamis Silkchain** — 10 Uses · Encumbered if Brawn < 2 — Medium · Metal (Silver) — #Block (2 Physical) #Sturdy (1) #Timeslowing | 17275 |\n| **Emberwoven Armor** — 9 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Physical) #Scorching | 17275 |\n| **Veritas Opal Armor** — 9 Uses · Encumbered if Brawn < 2 — Medium · Stone (Crystal) — #Block (2 Physical) #Truthseeking | 17275 |\n\n### Heavy (base 4 Uses, Brawn 2)\n\n| **As written** | **Cost** |\n| **Baking Tray Breastplate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 Physical) #Ponderous #Cumbersome (Agility)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** No longer Ponderous | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Gargoyle's Carapace** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Stone (Granite) — #Block (2 Physical) #Winged\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Block (2 Physical) → Block (2 All)\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 450 / Improved 1800 / Advanced 7200 / Legendary 28800 |\n| **Tree Bark Armor** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Wood (Oak) — #Block (2 Physical) #Ponderous #Camouflage (Forest) #Self-Repairing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** No longer Ponderous\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 450 / Improved 1800 / Advanced 7200 / Legendary 28800 |\n| **Iron Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 500 / Improved 2000 / Advanced 8000 / Legendary 32000 |\n| **Banded Armor** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 Physical) #Ponderous\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** No longer Ponderous\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 525 / Improved 2100 / Advanced 8400 / Legendary 33600 |\n| **Dawn Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Glowing #Last Light\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +1 Use | 525 / Improved 2100 / Advanced 8400 / Legendary 33600 |\n| **Half Plate** — 3 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Brittle (1) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** No longer Restrictive | 600 / Improved 2400 / Advanced 9600 / Legendary 38400 |\n| **Spiked Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Spiked (1) #Fearsome #Sharp #Retaliate (Bleed)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 650 / Improved 2600 / Advanced 10400 / Legendary 41600 |\n| **Cuirassier Armor** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Bleed) #Ward (Bleed) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** No longer Restrictive\n **Legendary:** +2 Uses | 700 / Improved 2800 / Advanced 11200 / Legendary 44800 |\n| **Fur-Lined Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Frost) #Ward (Frost) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 750 / Improved 3000 / Advanced 12000 / Legendary 48000 |\n| **Steel Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 750 / Improved 3000 / Advanced 12000 / Legendary 48000 |\n| **Enameled Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (1 Acid) #Ward (Acid) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 800 / Improved 3200 / Advanced 12800 / Legendary 51200 |\n| **Foundry Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Ward (Burn) #Heavier (1) #Insulated (Extreme Heat) #Bulky\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** No longer Bulky\n **Legendary:** +2 Uses | 800 / Improved 3200 / Advanced 12800 / Legendary 51200 |\n| **Crusader Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Ward (Wither) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 900 / Improved 3600 / Advanced 14400 / Legendary 57600 |\n| **Full Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** Gains Adamantine, No longer Restrictive | 1000 / Improved 4000 / Advanced 16000 / Legendary 64000 |\n| **Gilded Sunplate** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Gold) — #Block (2 Physical) #Resplendent\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 1800 / Advanced 7200 / Legendary 28800 |\n| **Rosewild Armor** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Wood (Oak) — #Block (2 Physical) #Hopeful\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 1800 / Advanced 7200 / Legendary 28800 |\n| **Trollhide Cuirass** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Hide (Rawhide) — #Block (2 Physical) #Self-Repairing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +1 Use | 1800 / Advanced 7200 / Legendary 28800 |\n| **Wyrdwood Splint Armor** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Wood (Ash) — #Block (2 Physical) #Quick-Striding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses\n **Legendary:** Block (2 Physical) → Block (2 All) | 1800 / Advanced 7200 / Legendary 28800 |\n| **Bloodstone Plate Armor** — 8 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 Physical) #Bloodthirsty\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +2 Uses | 7200 / Legendary 28800 |\n| **Deep-Forged Coral Armor** — 8 Uses · Encumbered if Brawn < 3 — Heavy · Stone (Crystal) — #Block (2 Physical) #Aquatic\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Block (2 Physical) → Block (2 All) | 7200 / Legendary 28800 |\n| **Bladefare Armor** — 8 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Physical-Only\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +1 Use | 8400 / Legendary 33600 |\n| **Circle-Forged Dreadplate** — 9 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Brittle (1) #Accursed | 28800 |\n| **Godbound Laminar** — 9 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Gold) — #Block (2 Physical) #Brittle (1) #Divine | 28800 |\n| **Hallowed Heroplate** — 10 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Gold) — #Block (2 Physical) #Blessed | 28800 |\n| **Resonant Harness** — 10 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Vitreous | 28800 |\n| **Rune-Forged Exosuit** — 10 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Soulbound | 28800 |\n| **Savior Chainmail** — 11 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Sturdy (1) #Difficult #Shrug (Venom, Wither) | 28800 |\n| **Full Fortified Armor** — 7 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Brittle (3) #Fortified | 33600 |\n\n## Armor Tags\n\nTags are grouped by what they do.\n\n### Defense\n\n| **Tag** | **Effect** |\n| **Block (X Type)** | Mark a Use of your armor to take X less ᴅᴍɢ from one hit of the named type: Physical, Magical, All, or a kind like Fire, Frost or Acid. Mark it after the Oracle says the ᴅᴍɢ and before you lose HP. One Use per hit. On a shield or cloak you hold, it still marks a Use of the armor you wear. Only one Block applies to a hit, and it can't take the hit below 1 ᴅᴍɢ. |\n| **Brittle (X)** | Reduce the armor's Uses by X. |\n| **Immovable** | You can't be forcibly moved unless you choose to be. |\n| **Sturdy (X)** | Increase the armor's Uses by X. |\n| **Weatherproof** | Can't be harmed or degraded by ordinary rust, corrosion, rot, extreme weather, or exposure. |\n\n### Special Features\n\n| **Tag** | **Effect** |\n| **Absorbing** | Once per Scene, when you take Magical ᴅᴍɢ, restore 1 Use of this armor. |\n| **Accursed** | Once per Scene, when you lose HP from a melee attack, the attacker takes Afraid. |\n| **Aquatic** | You can breathe underwater, and you add 1 Boost die to Agility rolls while submerged. |\n| **Soulbound** | Your loadout holds 2 fewer Domain Cards, but this armor's Block is 1 higher. |\n| **Blessed** | Once per Make Camp, when you *Face Death*, add 2 Boost dice. |\n| **Bloodthirsty** | When you land a Critical within #Touch, regain 1 HP. |\n| **Channeling** | Add 1 Boost die when you *Cast a Spell*. |\n| **Deflecting** | When you Face the Odds against an attack, mark a Use of this armor to add its remaining Uses to your roll total. |\n| **Difficult** | Add 1 Setback die to all your rolls. |\n| **Divine** | When you mark a Use of this armor, clear 1 Condition (Afraid or Ashamed). |\n| **Enchanted** | Gain extra Uses equal to your Casting Limit. |\n| **Fearsome** | Add 1 Boost die when you *Pull Strings* through fear or intimidation. |\n| **Flattening** | Mark a Use to become paper-thin, along with your gear. You can slip through narrow gaps and lie flush against surfaces, but you can't attack. Lasts until the Scene ends or you end it. |\n| **Fortified** | When you mark a Use of this armor to reduce ᴅᴍɢ, it reduces it twice as much. |\n| **Fortune-Favored** | Once per Scene, after you roll, reroll one die of your choice. |\n| **Ghostwalker** | Once per Make Camp, take 1 Condition (Exhausted or Angry) to move up to Step range through solid objects. |\n| **Gilded** | Mark a Use of this armor to add 1 Boost die to a Presence roll. |\n| **Gliding** | You can glide up to Field range and take no ᴅᴍɢ from falling. |\n| **Glowing** | While you wear it, you can make it glow, lighting the area within Step range around you. It stays lit until the end of the Scene or until you put it out. |\n| **Hopeful** | When you would take a Condition, you can mark a Use of this armor instead. |\n| **Impenetrable** | Once per Make Camp, when you would drop to 0 HP, take 1 Condition (Exhausted or Torn) instead. |\n| **Jarring** | When you take a hit of 3 or more ᴅᴍɢ, take 1 Condition (Exhausted or Angry). |\n| **Last Light** | While you have an unmarked Use, you can light up the area within Step range. When you mark your last Use to reduce ᴅᴍɢ, it reduces it twice as much, then the light goes out. |\n| **Lined** | Take 1 Condition (Exhausted or Angry) to take 1 less ᴅᴍɢ from a hit. |\n| **Magic-Only** | You can't mark a Use of this armor to reduce Physical ᴅᴍɢ. |\n| **Magnificent** | Gain extra Uses equal to your Presence. |\n| **Mnemonic** | Once per Scene, you can replace a Domain Card equipped in your loadout with another Domain Card you know. |\n| **Physical-Only** | You can't mark a Use of this armor to reduce Magical ᴅᴍɢ. |\n| **Quick-Striding** | You can't be Restrained or Pinned and can move up to Field range as part of a roll. |\n| **Reinforced** | When you mark your last Use, the next hit you take before you restore a Use deals 1 less ᴅᴍɢ. |\n| **Resilient** | Once per Make Camp, when you would mark your last Use, don't. |\n| **Resplendent** | Once per Scene, when you clear a Condition, restore 1 Use of this armor. |\n| **Retaliate (Hazards)** | When a creature hits you with a melee attack, it takes Suffering of the named kind (burning, freezing and so on). |\n| **Scorching** | When a #Foe attacks you within Touch range, they mark 1 Escalation. |\n| **Self-Repairing** | Once per Scene, restore 1 Use of this armor. |\n| **Sharp** | Once per Scene, when you hit a creature within #Touch, deal +1 ᴅᴍɢ. |\n| **Shifting** | When you *Face the Odds* against an attack, mark a Use to add 1 Boost die. |\n| **Spiked (X)** | Deal X ᴅᴍɢ to a creature that hits you with a melee attack. |\n| **Splintering** | When you mark a Use of this armor, a creature within #Touch takes 1 ᴅᴍɢ from the splinters. |\n| **Stellar** | Take 1 Condition (Exhausted or Torn) to add 1 Boost die to *Cast a Spell*. |\n| **Taxing** | Each time you mark a Use of this armor, take 1 Condition (Exhausted or Torn). |\n| **Timeslowing** | When you *Face the Odds* against an attack, mark a Use to add 2 Boost dice. |\n| **Truthseeking** | It glows when a creature within Room range knowingly tells a lie. |\n| **Vitreous** | When one hit would deal you 1 or more ᴅᴍɢ, mark 2 Uses to take none of it. Then the armor is cracked: its Block is 1 lower until you repair it during Downtime. |\n| **Wall-Crawling** | You can walk on walls as easily as on the ground. |\n| **Winged** | Mark a Use to fly until the end of the Scene. If you're airborne when it ends, you descend gently. |\n\n### Hazards\n\n| **Tag** | **Effect** |\n| **Insulated (Environments)** | Name hostile environments, like extreme heat, extreme cold, toxic air or deep water. While you wear it, their ordinary dangers don't harm you, and you add 1 Boost die when you *Weather It* against them. |\n| **Shrug (Hazards)** | Mark a Use instead of rolling *Weather It* against a named hazard: it does nothing to you. Magic means anything magical, Mundane anything that isn't, All means any hazard. |\n| **Ward (Hazards)** | Add 1 Boost die when you *Weather It* against a named hazard, like Frost, Fire or Acid. All means every hazard. |\n\n### Movement & Stealth\n\n| **Tag** | **Effect** |\n| **Camouflage (Environments)** | Add 1 Boost die when you *Face the Odds*, *Sneak Past* or *Break Away* while hiding in a named environment, like Forest, Snow or Urban. |\n| **Climber** | Add 1 Boost die when you *Face the Odds* by climbing, jumping or holding on. |\n| **Disguised** | Looks like ordinary clothing. Add 1 Boost die to hide the armor and any weapons under it. |\n| **Flexible** | Add 1 Boost die when you dodge, tumble, squeeze through or slip free. |\n| **Nimble** | Add 1 Boost die when you *Face the Odds* with Agility. |\n| **Quiet** | Add 1 Boost die when you *Sneak Past*. |\n\n### Fit & Penalties\n\n| **Tag** | **Effect** |\n| **Bulky** | Add 1 Setback die to Brawn rolls. |\n| **Burdened** | If you don't meet an armor's Brawn requirement, you're Burdened while wearing it and add 1 Setback die to Brawn and Agility. |\n| **Cumbersome (Stat)** | Add 1 Setback die to rolls with the named Stat. |\n| **Featherweight** | Armor weight class. Base 3 Uses and needs Brawn 1. Light enough for almost anyone. |\n| **Heavier (X)** | Raise the armor's Brawn requirement by X. |\n| **Lighter (X)** | Lower the armor's Brawn requirement by X (never below 1). |\n| **Medium** | Armor weight class. Base 3 Uses and needs Brawn 2. |\n| **Overlayer** | Can be worn over your Primary Armor as Secondary Armor (see Layering Armor). |\n| **Ponderous** | Add 1 Setback die when you *Face the Odds* with Agility. |\n| **Restrictive** | Add 1 Setback die to Agility rolls. |\n| **Unburdened** | Ignore the armor's Brawn requirement. |\n| **Underlayer** | Can be worn under your Primary Armor as Secondary Armor (see Layering Armor). |\n\n### Protection\n\n| **Tag** | **Effect** |\n| **Adamantine** | A Critical on you deals its ᴅᴍɢ but gives you no Wound. |\n\n### Durability & Look\n\n| **Tag** | **Effect** |\n| **Hide** | What it is made of (leather, fur, scales). A #Wrecker weapon and some effects care about an item's Material. |\n\n## Remember\n\n✦ Mark a Use of armor to #Block: take its X less **ᴅᴍɢ** from one hit of the named type. One Block per hit, and a hit that lands always deals at least 1.\n✦ #Ward adds 1 Boost die to *Weather It* against the hazards it names. #Shrug spends a Use to ignore one.\n✦ The category sets base Uses and Brawn. Sturdy, Brittle, Heavier, Lighter and Unburdened change them, and are always written on the armor.\n✦ #Hide, #Metal, #Wood and #Stone always name a type in parentheses.\n"
    },
    {
     "title": "Weapons",
@@ -22044,7 +22047,7 @@ window.BH_RULES = {
    "Enraptured": "An [[Enraptured]] #Foe sees you as a dear friend. It won't willingly harm you, it hears you out, and it gives your words the weight a friend's would (it still won't do something plainly against its nature). It ends when the card says, or at once if you or a #Companion harm or threaten it. Afterward it knows it was charmed.",
    "Captivated": "A [[Captivated]] #Foe's attention is fixed on you: its field of view narrows and it hears nothing but your voice, broadcast, performance, or projection. It ends when the card says."
   },
-  "pathsIntro": "### Classes and Paths\n\n**A class is a way of playing.** It owns an engine you use almost every Scene: a Starting Move that changes how you handle problems, often its own resource (Formulas, Supplies, Effigies, Rage, Cunning Skills), Levels that grow it, Feats, a signature Feature and Class Features. Take the class away and the character plays completely differently.\n\n**A Path is a specialisation on top of your class.** It adds tricks, a technique, a connection, or a lens, but no engine of its own. Three different classes can take the same Path and still feel like three different characters.\n\n**Ask three questions:**\n✦ Does it need a mechanic you use most Scenes? Then it's a class.\n✦ Is it something you learned or chose (a training, a job, a fighting style)? Usually a Path. Is it what you fundamentally are or do? Usually a class.\n✦ Would it make sense stacked on top of most classes? Then it's a Path.\n\n*Example:* **Bruiser** is a Path: dirty fighting and refusing to go down is an attitude a Warrior, a Corsair, or a Berserker can all have. **Hunter** is a class: marking prey, tracking it, and cashing in what you learn about it is a loop that runs the character. The **Tracker** Path is the borrowed, smaller version of that loop.\n\nEvery class has at least one Path that lets other classes borrow a smaller version of its Starting Move.\n\n**When you can use a Path Move:** one you roll takes your **Action**. One you switch on without a roll takes your **Maneuver**. One that answers something happening on someone else's turn is a **Reaction**. One that says *while* or *add* is always on and costs nothing. One that takes minutes or hours happens outside a fight.\n\n**Which Stat:** a Path Move rolls the Stat it names. One that says *your Key Stat* rolls the Stat you chose as your Key.\n\nEvery Path Move that rolls follows the Move rules: on a Failure the Oracle makes a Move and you mark 1 Experience (2 a Session at most). Success with Threat lets you choose 1 cost.",
+  "pathsIntro": "### Classes and Paths\n\n**A class is a way of playing.** It owns an engine you use almost every Scene: a Starting Move that changes how you handle problems, often its own resource (Formulas, Supplies, Effigies, Rage, Cunning Skills), Levels that grow it, Feats, a signature Feature and Class Features. Take the class away and the character plays completely differently.\n\n**A Path is a specialisation on top of your class.** It adds tricks, a technique, a connection, or a lens, but no engine of its own. Three different classes can take the same Path and still feel like three different characters.\n\n**Ask three questions:**\n✦ Does it need a mechanic you use most Scenes? Then it's a class.\n✦ Is it something you learned or chose (a training, a job, a fighting style)? Usually a Path. Is it what you fundamentally are or do? Usually a class.\n✦ Would it make sense stacked on top of most classes? Then it's a Path.\n\n*Example:* **Bruiser** is a Path: dirty fighting and refusing to go down is an attitude a Warrior, a Corsair, or a Berserker can all have. **Hunter** is a class: marking prey, tracking it, and cashing in what you learn about it is a loop that runs the character. The **Tracker** Path is the borrowed, smaller version of that loop.\n\nEvery class has at least one Path that lets other classes borrow a smaller version of its Starting Move.\n\n**When you can use a Path Move:** one you roll takes your **Action**. One you switch on without a roll takes your **Maneuver**. One that answers something happening on someone else's turn is a **Reaction**. One that says *while* or *add* is always on and costs nothing. One that takes minutes or hours happens outside a fight.\n\n**Which Stat:** Path Moves roll your Key Stat, even the ones borrowed from another class.\n\n**Difficulty and results:** a Path Move is Average (2 {difficulty}) unless the Oracle or a #Foe's stat block says otherwise. On a Failure, also mark 1 Experience (2 a Session at most). On a Triumph, choose 1 more, or clear 1 Condition if the Move has no choices.\n\n**A borrowed Move never grows past Level 1:** where that class's text counts your Rank or Tier, count it as 1.",
   "debil": [
    {
     "name": "Weakened (AGI, STR)",
@@ -29154,7 +29157,7 @@ window.BH_RULES = {
    "cat": "Book",
    "slots": 1,
    "cost": "250",
-   "details": "(Book, 250 Cost). Spend the Scene to Study a Book. When the Scene ends, add 1 Boost die to your next Move. *Usually found rather than bought or made*",
+   "details": "(Book, 250 Cost). Spend the Scene to Study a Book. When the Scene ends, this Book holds 3 Boost dice until you next *Make Camp*. Anyone in your group can add 1 of them to a Move before rolling. *Usually found rather than bought or made*",
    "brief": "Book",
    "sec": "ITEMS"
   },
@@ -29228,6 +29231,16 @@ window.BH_RULES = {
    "uses": "3",
    "cost": "50",
    "details": "(3 Uses, 50 Cost). Mark a Use to do one of these: regain half your max HP when you Make Camp; or treat one \"no\" as \"yes\" when you Comfort or Support.",
+   "sec": "ITEMS"
+  },
+  {
+   "name": "Primer of Steady Breath",
+   "type": "Item",
+   "cat": "Book",
+   "slots": 1,
+   "cost": "250",
+   "details": "(Book, 250 Cost). Spend the Scene to Study a Book. When the Scene ends, clear all your Strain. Once before you next *Make Camp*, use something that costs Strain without marking any. *Usually found rather than bought or made*",
+   "brief": "Book",
    "sec": "ITEMS"
   },
   {
@@ -45713,7 +45726,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "While you wear no armor, your body is your armor. You have #Block (1 Physical) and Uses of armor equal to 2 + your Brawn."
+     "text": "While you wear no armor, your body is your armor. You have #Block (1 Physical) and Uses of armor equal to 2 + your Key Stat."
     },
     {
      "name": "Interpose",
@@ -45825,7 +45838,7 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend **3 Advantage** to strike the ground, and attack every #Foe within #Step with your Brawn.\n✷ **Success:** each takes 5 physical ᴅᴍɢ and is thrown back to #Field.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "Spend **3 Advantage** to strike the ground, and attack every #Foe within #Step with your Key Stat.\n✷ **Success:** each takes 5 physical ᴅᴍɢ and is thrown back to #Field.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Hold Fast",
@@ -45846,7 +45859,7 @@ window.BH_RULES = {
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "When you would mark a Use of armor, roll 1d6 per point of your Brawn. If any show a 6, halve the ᴅᴍɢ without marking the Use."
+     "text": "When you would mark a Use of armor, roll 1d6 per point of your Key Stat. If any show a 6, halve the ᴅᴍɢ without marking the Use."
     },
     {
      "name": "Unshattered",
@@ -46238,7 +46251,7 @@ window.BH_RULES = {
      "lv": 8,
      "type": "Ability",
      "recall": "–",
-     "text": "You bind yourself to one strong spirit of the past, who talks with you and teaches you. While this card is in your loadout:\n✦ When you *Make Camp*, clear 1 more Condition\n✦ Add 1 Boost die when you roll Intellect or Cunning\n✦ You have 1 new Trait, which the spirit gives you\n✦ Once per Scene, the Oracle can spend 2 Threat to make the spirit interrupt you. Add 1 Setback die to your next Move"
+     "text": "You bind yourself to one strong spirit of the past, who talks with you and teaches you. While this card is in your loadout:\n✦ When you *Make Camp*, clear 1 more Condition\n✦ Add 1 Boost die when you roll your Key Stat\n✦ You have 1 new Trait, which the spirit gives you\n✦ Once per Scene, the Oracle can spend 2 Threat to make the spirit interrupt you. Add 1 Setback die to your next Move"
     },
     {
      "name": "Scriptures of Anima",
@@ -46273,7 +46286,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "–",
-     "text": "You give yourself to the cold and the night, and come out half dead. While this card is in your loadout:\n✦ You have #Ward (Frost)\n✦ Add 1 Boost die when you roll Brawn or Presence\n✦ You don't age\n✦ Add 1 Setback die when you *Pull Strings* with anyone alive who feels your cold"
+     "text": "You give yourself to the cold and the night, and come out half dead. While this card is in your loadout:\n✦ You have #Ward (Frost)\n✦ Add 1 Boost die when you roll your Key Stat\n✦ You don't age\n✦ Add 1 Setback die when you *Pull Strings* with anyone alive who feels your cold"
     },
     {
      "name": "Blood Price",
@@ -46385,7 +46398,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "1",
-     "text": "*Cast a Spell* to fly.\n✷ **Success:** set this card's counter to your Agility. Lower it by 1 after each Move you make in the air. At 0, you land safely right below you.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
+     "text": "*Cast a Spell* to fly.\n✷ **Success:** set this card's counter to your Key Stat. Lower it by 1 after each Move you make in the air. At 0, you land safely right below you.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Magic Drain",
@@ -46798,7 +46811,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Bastion:\n✦ Add 1 Boost die when you roll Brawn\n✦ When you mark a Use of armor, a #Companion within #Step clears 1 Condition"
+     "text": "While 4 or more of your Domain cards are from Bastion:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ When you mark a Use of armor, a #Companion within #Step clears 1 Condition"
     },
     {
      "name": "Reinforced Plating",
@@ -46973,7 +46986,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when you hit with a physical attack, take **1 Condition** (Exhausted or Angry) to add twice your Brawn to its ᴅᴍɢ."
+     "text": "Once per Scene, when you hit with a physical attack, take **1 Condition** (Exhausted or Angry) to add twice your Key Stat to its ᴅᴍɢ."
     },
     {
      "name": "Outmatched",
@@ -47239,7 +47252,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Add 1 Boost die to your Battle Moves, or 2 if your Agility is 4 or more."
+     "text": "Add 1 Boost die to your Battle Moves, or 2 if your Key Stat is 4 or more."
     },
     {
      "name": "Ferocity",
@@ -47316,14 +47329,14 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Bone:\n✦ Add 1 Boost die when you roll Agility\n✦ Once per Scene, spend **3 Advantage** from a Move you just rolled to stop an attack that hit you"
+     "text": "While 4 or more of your Domain cards are from Bone:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ Once per Scene, spend **3 Advantage** from a Move you just rolled to stop an attack that hit you"
     },
     {
      "name": "Cruel Precision",
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "Your weapon hits deal +1 ᴅᴍɢ. Once per Scene, add your Agility instead."
+     "text": "Your weapon hits deal +1 ᴅᴍɢ. Once per Scene, add your Key Stat instead."
     },
     {
      "name": "Breaking Blow",
@@ -47337,7 +47350,7 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "*Face the Odds* with Agility against every #Foe within #Room.\n✷ **Success:** spend **2 Advantage** to move each #Foe you beat, and any willing #Companions within #Room, anywhere within #Room.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted)."
+     "text": "*Face the Odds* with your Key Stat against every #Foe within #Room.\n✷ **Success:** spend **2 Advantage** to move each #Foe you beat, and any willing #Companions within #Room, anywhere within #Room.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Exhausted)."
     },
     {
      "name": "On the Brink",
@@ -47673,7 +47686,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "You have a device that shoots slime. Choose slippery, sticky or gross, and roll +AGI.\n✷ **Success:** stick a puddle-sized blob to a surface within #Step.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\nTo hit a #Foe instead, roll +AGI against it.\n✷ **Success:** it's [[Restrained]] until the Scene ends or the Oracle spends a Move, and marks 1 [[Escalation]].\n✷ **Success with Threat:** choose 1: not [[Restrained]], or it ends after your next Move."
+     "text": "You have a device that shoots slime. Choose slippery, sticky or gross, and roll your Key Stat.\n✷ **Success:** stick a puddle-sized blob to a surface within #Step.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\nTo hit a #Foe instead, roll your Key Stat against it.\n✷ **Success:** it's [[Restrained]] until the Scene ends or the Oracle spends a Move, and marks 1 [[Escalation]].\n✷ **Success with Threat:** choose 1: not [[Restrained]], or it ends after your next Move."
     },
     {
      "name": "Special Ammo",
@@ -47708,21 +47721,21 @@ window.BH_RULES = {
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +AGI to superheat a metal object within #Touch, no bigger than you.\n✷ **Success:** bend it into another shape, or burn a #Foe touching it. The #Foe takes 2 physical ᴅᴍɢ and [[Suffering]] (burning), and 1 physical ᴅᴍɢ more each time it ends a Move still touching it.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "Roll your Key Stat to superheat a metal object within #Touch, no bigger than you.\n✷ **Success:** bend it into another shape, or burn a #Foe touching it. The #Foe takes 2 physical ᴅᴍɢ and [[Suffering]] (burning), and 1 physical ᴅᴍɢ more each time it ends a Move still touching it.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Wild Spark",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +AGI to fire an arc of electricity within #Step. It can break fragile things, send a signal, or make a machine start or fail.\n✷ **Success:** it does what you want.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn).\n\nTo hit a #Foe instead, roll +AGI against it.\n✷ **Success:** deal 2 magical ᴅᴍɢ and [[Suffering]] (shock). Spend **2 Advantage** to also hit any number of Conductive #Foes in range.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or no [[Suffering]] (shock).\n\n**Conductive:** in the air, wet, or holding or touching metal or machines."
+     "text": "Roll your Key Stat to fire an arc of electricity within #Step. It can break fragile things, send a signal, or make a machine start or fail.\n✷ **Success:** it does what you want.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn).\n\nTo hit a #Foe instead, roll your Key Stat against it.\n✷ **Success:** deal 2 magical ᴅᴍɢ and [[Suffering]] (shock). Spend **2 Advantage** to also hit any number of Conductive #Foes in range.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or no [[Suffering]] (shock).\n\n**Conductive:** in the air, wet, or holding or touching metal or machines."
     },
     {
      "name": "Augmented Specs",
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "You have clever goggles. Turn them on to see heat in the dark until the Scene ends. While they're on, you can roll +CUN.\n✷ **Success:** see through a solid object, learn what something strange does, or zoom in near or far.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
+     "text": "You have clever goggles. Turn them on to see heat in the dark until the Scene ends. While they're on, you can roll your Key Stat.\n✷ **Success:** see through a solid object, learn what something strange does, or zoom in near or far.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Finally, a Jetpack",
@@ -47736,14 +47749,14 @@ window.BH_RULES = {
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Camp, roll +BRA to throw a grenade at a #Foe within #Room. It's very loud, and it destroys most solid things near it.\n✷ **Success:** every creature within #Step of the target takes 4 physical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "Once per Camp, roll your Key Stat to throw a grenade at a #Foe within #Room. It's very loud, and it destroys most solid things near it.\n✷ **Success:** every creature within #Step of the target takes 4 physical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Esoteric Invention",
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, place it in your vault for good, then take a Domain card of level 3 or lower from any Domain. Say what strange invention makes that possible.\n\nYou can use that card, and you roll Intellect if it casts a Spell, even if you don't normally cast."
+     "text": "When you take this card, place it in your vault for good, then take a Domain card of level 3 or lower from any Domain. Say what strange invention makes that possible.\n\nYou can use that card, and you roll your Key Stat if it casts a Spell, even if you don't normally cast."
     },
     {
      "name": "Flying Machine",
@@ -47764,7 +47777,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Carbon:\n✦ Add 1 Boost die when you roll Intellect\n✦ Once per Camp, swap a card in from your vault without paying its Recall"
+     "text": "While 4 or more of your Domain cards are from Carbon:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ Once per Camp, swap a card in from your vault without paying its Recall"
     },
     {
      "name": "Try, Try Again",
@@ -47778,7 +47791,7 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +AGI against a #Foe within #Room.\n✷ **Success:** spend **2 Advantage** to deal 5 magical ᴅᴍɢ and [[Suffering]] (shock), and leave a live wire on the ground between you.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, no [[Suffering]] (shock), or the wire is gone after your next Move.\n\nAny #Foe that crosses the wire takes 3 magical ᴅᴍɢ and [[Suffering]] (shock), and stops moving. The Oracle can spend 2 Threat to halve the ᴅᴍɢ and let it keep going."
+     "text": "Roll your Key Stat against a #Foe within #Room.\n✷ **Success:** spend **2 Advantage** to deal 5 magical ᴅᴍɢ and [[Suffering]] (shock), and leave a live wire on the ground between you.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, no [[Suffering]] (shock), or the wire is gone after your next Move.\n\nAny #Foe that crosses the wire takes 3 magical ᴅᴍɢ and [[Suffering]] (shock), and stops moving. The Oracle can spend 2 Threat to halve the ᴅᴍɢ and let it keep going."
     },
     {
      "name": "Physical Augment",
@@ -47792,28 +47805,28 @@ window.BH_RULES = {
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, roll +AGI to raise a bubble of energy that covers everything within #Step.\n✷ **Success:** set this card's counter to 6. It stays where it is until the counter reaches 0.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nInside it, you and your #Companions are Resilient to magical ᴅᴍɢ, and can lower the counter by 1 instead of marking a Use of armor."
+     "text": "Once per Camp, roll your Key Stat to raise a bubble of energy that covers everything within #Step.\n✷ **Success:** set this card's counter to 6. It stays where it is until the counter reaches 0.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\nInside it, you and your #Companions are Resilient to magical ᴅᴍɢ, and can lower the counter by 1 instead of marking a Use of armor."
     },
     {
      "name": "Teleportation Gun",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Fire this gun to open a portal to wherever you last fired it. Spend **2 Advantage** when any #Companions go through.\n\nOnce per Camp, roll +AGI to fire it at a #Foe within #Field.\n✷ **Success:** it's sent far, far away. To bring it back, the Oracle must spend Threat equal to half your Intellect, rounded up.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
+     "text": "Fire this gun to open a portal to wherever you last fired it. Spend **2 Advantage** when any #Companions go through.\n\nOnce per Camp, roll your Key Stat to fire it at a #Foe within #Field.\n✷ **Success:** it's sent far, far away. To bring it back, the Oracle must spend Threat equal to half your Key Stat, rounded up.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn)."
     },
     {
      "name": "Air Raid",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, spend **2 Advantage** and roll +AGI against every #Foe within #Horizon.\n✷ **Success:** each takes 6 physical ᴅᴍɢ and [[Suffering]] (burning). Choose #Foes equal to your Agility, and they take 3 more.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only.\n\nIf you hit nobody, you can use this again."
+     "text": "Once per Camp, spend **2 Advantage** and roll your Key Stat against every #Foe within #Horizon.\n✷ **Success:** each takes 6 physical ᴅᴍɢ and [[Suffering]] (burning). Choose #Foes equal to your Key Stat, and they take 3 more.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only.\n\nIf you hit nobody, you can use this again."
     },
     {
      "name": "Masterwork",
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "You've finished your Masterwork. Say what it is and how it works.\n\nChoose two other Domain cards of level 7 or lower from 1 Domain and write their names here. You have them while this card is in your loadout, and you roll Intellect if they cast a Spell. You can't choose cards that go to your vault for good."
+     "text": "You've finished your Masterwork. Say what it is and how it works.\n\nChoose two other Domain cards of level 7 or lower from 1 Domain and write their names here. You have them while this card is in your loadout, and you roll your Key Stat if they cast a Spell. You can't choose cards that go to your vault for good."
     }
    ],
    "color": "#424242"
@@ -47911,7 +47924,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Chance:\n✦ Add 1 Boost die when you roll Presence\n✦ Once per Scene, spend **3 Advantage** to make any #Player reroll a Move they just made"
+     "text": "While 4 or more of your Domain cards are from Chance:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ Once per Scene, spend **3 Advantage** to make any #Player reroll a Move they just made"
     },
     {
      "name": "Once More",
@@ -48450,7 +48463,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Add 1 Boost die to Moves to spot a lie, threaten someone or gather information. If that roll also uses a Trait, you can add 2 more. If you do, they never forget you, and the Oracle makes a soft Move.\n\nYou can also take **1 Condition** (Afraid or Torn) and roll +PRE against a #Foe within #Step.\n✷ **Success:** it marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but take the other Condition too."
+     "text": "Add 1 Boost die to Moves to spot a lie, threaten someone or gather information. If that roll also uses a Trait, you can add 2 more. If you do, they never forget you, and the Oracle makes a soft Move.\n\nYou can also take **1 Condition** (Afraid or Torn) and roll your Key Stat against a #Foe within #Step.\n✷ **Success:** it marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Praise",
@@ -48471,7 +48484,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "Ability",
      "recall": "0",
-     "text": "Roll +PRE against a #Foe within #Step.\n✷ **Success:** it backs away to #Room. Spend **2 Advantage** to drive it to #Field instead and make it mark 1 [[Escalation]].\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn)."
+     "text": "Roll your Key Stat against a #Foe within #Step.\n✷ **Success:** it backs away to #Room. Spend **2 Advantage** to drive it to #Field instead and make it mark 1 [[Escalation]].\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn)."
     },
     {
      "name": "Show the Way",
@@ -48485,7 +48498,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "When you have a few peaceful minutes with a crowd, spend **2 Advantage** and roll +PRE against every #Being within #Step. If you succeed, they're **Captivated** until the peaceful talk stops, they take ᴅᴍɢ, or the Oracle spends 2 Threat.\n\n**Captivated:** they add 1 Setback die to Moves that don't involve you, and a #Foe's attacks deal 1 less ᴅᴍɢ unless they target you."
+     "text": "When you have a few peaceful minutes with a crowd, spend **2 Advantage** and roll your Key Stat against every #Being within #Step. If you succeed, they're **Captivated** until the peaceful talk stops, they take ᴅᴍɢ, or the Oracle spends 2 Threat.\n\n**Captivated:** they add 1 Setback die to Moves that don't involve you, and a #Foe's attacks deal 1 less ᴅᴍɢ unless they target you."
     },
     {
      "name": "Sidekick",
@@ -48534,21 +48547,21 @@ window.BH_RULES = {
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "**Reaction.** When a #Foe's attack hits you, roll +PRE.\n✷ **Success:** spend **2 Advantage** to halve the ᴅᴍɢ.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
+     "text": "**Reaction.** When a #Foe's attack hits you, roll your Key Stat.\n✷ **Success:** spend **2 Advantage** to halve the ᴅᴍɢ.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "You Can Do It!",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "When you *Make Camp*, set this card's counter to your Presence.\n\nWhen another #Player within #Step rolls a Failure, cheer them on and lower the counter by 1. They roll again, and a Success counts as a Success with Threat. If they fail again, they add 1 Boost die to their next Move."
+     "text": "When you *Make Camp*, set this card's counter to your Key Stat.\n\nWhen another #Player within #Step rolls a Failure, cheer them on and lower the counter by 1. They roll again, and a Success counts as a Success with Threat. If they fail again, they add 1 Boost die to their next Move."
     },
     {
      "name": "Authority Figure",
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "You can work on a special project, **Crowning Dominion:** become part of what runs a place, like a castle, an organization or a neighborhood.\n\nSet this card's counter to 10. Each 1 Downtime you spend lowers it by 1, or by 2 if you roll a Success with +PRE. At 0, you always have help to call on there. Decide with the Oracle what the help is, what they want, and how you've changed the place for good.\n\nOnce it's done, it's permanent. Until then, you lose all progress if you place this card in your vault."
+     "text": "You can work on a special project, **Crowning Dominion:** become part of what runs a place, like a castle, an organization or a neighborhood.\n\nSet this card's counter to 10. Each 1 Downtime you spend lowers it by 1, or by 2 if you roll a Success with your Key Stat. At 0, you always have help to call on there. Decide with the Oracle what the help is, what they want, and how you've changed the place for good.\n\nOnce it's done, it's permanent. Until then, you lose all progress if you place this card in your vault."
     },
     {
      "name": "Crown-Touched",
@@ -48569,14 +48582,14 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend **2 Advantage** and roll +PRE against every #Foe in front of you within #Step.\n✷ **Success:** each marks 2 [[Escalations]].\n✷ **Success with Threat:** each marks 1 [[Escalation]]."
+     "text": "Spend **2 Advantage** and roll your Key Stat against every #Foe in front of you within #Step.\n✷ **Success:** each marks 2 [[Escalations]].\n✷ **Success with Threat:** each marks 1 [[Escalation]]."
     },
     {
      "name": "A Stupid Mistake",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "**Reaction.** When a #Foe attacks a #Companion, roll +PRE. This can't redirect an area attack.\n✷ **Success:** take **1 Condition** (Exhausted or Angry). The attack hits another #Foe within its reach instead.\n✷ **Success with Threat:** the same, but take both Exhausted and Angry."
+     "text": "**Reaction.** When a #Foe attacks a #Companion, roll your Key Stat. This can't redirect an area attack.\n✷ **Success:** take **1 Condition** (Exhausted or Angry). The attack hits another #Foe within its reach instead.\n✷ **Success with Threat:** the same, but take both Exhausted and Angry."
     },
     {
      "name": "Heavy Is the Crown",
@@ -48653,7 +48666,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "You can switch your active weapon with one in your inventory for free.\n\nOnce per Camp, when a #Companion uses an item you could have handled earlier, roll +AGI.\n✷ **Success:** say how you tampered with it, or swapped it for something like it.\n✷ **Success with Threat:** the same, but they work it out later."
+     "text": "You can switch your active weapon with one in your inventory for free.\n\nOnce per Camp, when a #Companion uses an item you could have handled earlier, roll your Key Stat.\n✷ **Success:** say how you tampered with it, or swapped it for something like it.\n✷ **Success with Threat:** the same, but they work it out later."
     },
     {
      "name": "Quick Draw",
@@ -48688,14 +48701,14 @@ window.BH_RULES = {
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, when you're in danger, say how you escape, or how you planned for exactly this. Take **1 Condition** (Angry or Exhausted) and roll +AGI.\n✷ **Success:** you and #Players up to your Agility each clear 1 Condition, add 1 Boost die to your next Move, and can move anywhere within #Horizon.\n✷ **Success with Threat:** the same, but only for you."
+     "text": "Once per Camp, when you're in danger, say how you escape, or how you planned for exactly this. Take **1 Condition** (Angry or Exhausted) and roll your Key Stat.\n✷ **Success:** you and #Players up to your Key Stat each clear 1 Condition, add 1 Boost die to your next Move, and can move anywhere within #Horizon.\n✷ **Success with Threat:** the same, but only for you."
     },
     {
      "name": "Flamboyant Chase",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +PRE to taunt every #Foe within #Field.\n✷ **Success:** the Oracle must use the next Move of each one you beat to attack you, if it can. For the rest of the Scene, add 2 Boost dice to rolls to flee.\n✷ **Success with Threat:** the same, but take **1 Condition** (Angry or Exhausted)."
+     "text": "Roll your Key Stat to taunt every #Foe within #Field.\n✷ **Success:** the Oracle must use the next Move of each one you beat to attack you, if it can. For the rest of the Scene, add 2 Boost dice to rolls to flee.\n✷ **Success with Threat:** the same, but take **1 Condition** (Angry or Exhausted)."
     },
     {
      "name": "Baited Opening",
@@ -48730,7 +48743,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "When you or another #Player within #Step rolls a Failure, raise this card's counter by 1 (max your Presence). Lower it by 1 or 2 to add that many Boost dice to a Move."
+     "text": "When you or another #Player within #Step rolls a Failure, raise this card's counter by 1 (max your Key Stat). Lower it by 1 or 2 to add that many Boost dice to a Move."
     },
     {
      "name": "Whirling Stand",
@@ -48919,7 +48932,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "The first time you face a #Foe each Scene, roll +PRE against it to show your team its weakness.\n✷ **Success:** the next #Player to attack it adds 2 Boost dice.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn)."
+     "text": "The first time you face a #Foe each Scene, roll your Key Stat against it to show your team its weakness.\n✷ **Success:** the next #Player to attack it adds 2 Boost dice.\n✷ **Success with Threat:** the same, but take **1 Condition** (Ashamed or Torn)."
     },
     {
      "name": "Commanding Glare",
@@ -48975,14 +48988,14 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "**Reaction.** When a #Foe within #Field is about to make a Move, spend **2 Advantage** and roll +PRE against it.\n✷ **Success:** it doesn't make that Move, and it's [[Stunned]].\n✷ **Success with Threat:** it doesn't make that Move, but it isn't [[Stunned]]."
+     "text": "**Reaction.** When a #Foe within #Field is about to make a Move, spend **2 Advantage** and roll your Key Stat against it.\n✷ **Success:** it doesn't make that Move, and it's [[Stunned]].\n✷ **Success with Threat:** it doesn't make that Move, but it isn't [[Stunned]]."
     },
     {
      "name": "Bow or Be Broken",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Take **1 Condition** (Exhausted or Torn) and roll +PRE against up to 3 #Foes within #Field.\n✷ **Success:** it falls [[Prone]], it's [[Harried]], and it can't attack until its next Move ends.\n✷ **Success with Threat:** it fights your will, takes 2 magical ᴅᴍɢ and marks 1 [[Escalation]]."
+     "text": "Take **1 Condition** (Exhausted or Torn) and roll your Key Stat against up to 3 #Foes within #Field.\n✷ **Success:** it falls [[Prone]], it's [[Harried]], and it can't attack until its next Move ends.\n✷ **Success with Threat:** it fights your will, takes 2 magical ᴅᴍɢ and marks 1 [[Escalation]]."
     },
     {
      "name": "Tyrant's Pulse",
@@ -49017,7 +49030,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "**Reaction.** Once per Scene, when the Oracle would make a Move, spend **2 Advantage**, take **1 Condition** (Exhausted or Angry) and roll +CUN.\n✷ **Success:** the Oracle doesn't make it. Choose any #Player to act at once instead, even yourself.\n✷ **Success with Threat:** the same, but take the other Condition too."
+     "text": "**Reaction.** Once per Scene, when the Oracle would make a Move, spend **2 Advantage**, take **1 Condition** (Exhausted or Angry) and roll your Key Stat.\n✷ **Success:** the Oracle doesn't make it. Choose any #Player to act at once instead, even yourself.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "Authority Made Flesh",
@@ -49038,7 +49051,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "Ability",
      "recall": "0",
-     "text": "Take **1 Condition** (Ashamed or Exhausted) to give a #Foe a command without using your Move. Roll +PRE.\n✷ **Success:** it does what you say instead of what it planned, as long as that isn't deadly to it.\n✷ **Success with Threat:** the same, but take the other Condition too."
+     "text": "Take **1 Condition** (Ashamed or Exhausted) to give a #Foe a command without using your Move. Roll your Key Stat.\n✷ **Success:** it does what you say instead of what it planned, as long as that isn't deadly to it.\n✷ **Success with Threat:** the same, but take the other Condition too."
     },
     {
      "name": "The Will That Does Not Bend",
@@ -49738,7 +49751,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "**Reaction.** When an attack targets you, spend **2 Advantage** to add Boost dice equal to your Cunning (max 3) to your Battle Move against it."
+     "text": "**Reaction.** When an attack targets you, spend **2 Advantage** to add Boost dice equal to your Key Stat (max 3) to your Battle Move against it."
     },
     {
      "name": "Your Move",
@@ -49752,7 +49765,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Fate:\n✦ Add 1 Boost die when you roll Cunning\n✦ Once per Scene, add 1 Boost die to a Move"
+     "text": "While 4 or more of your Domain cards are from Fate:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ Once per Scene, add 1 Boost die to a Move"
     },
     {
      "name": "Path of Fortune",
@@ -50137,7 +50150,7 @@ window.BH_RULES = {
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When you *Craft & Repair*, you can make packets of Powder: set this card's counter to your Agility + 2. They keep until you spend them.\n\nWhen you hit with a physical ranged weapon, spend 1 Powder to choose 1:\n✦ *Explosive:* every creature within #Step of the target takes half the ᴅᴍɢ, as magical ᴅᴍɢ\n✦ *Fire:* the next time the target acts, it takes half the ᴅᴍɢ again, as magical ᴅᴍɢ\n✦ *Flash:* the target and every #Foe within #Step that can see deals 1 less ᴅᴍɢ with its next attack\n✦ *Smoke:* everyone within #Step of the target is [[Hidden]] until they move or act"
+     "text": "When you *Craft & Repair*, you can make packets of Powder: set this card's counter to your Key Stat + 2. They keep until you spend them.\n\nWhen you hit with a physical ranged weapon, spend 1 Powder to choose 1:\n✦ *Explosive:* every creature within #Step of the target takes half the ᴅᴍɢ, as magical ᴅᴍɢ\n✦ *Fire:* the next time the target acts, it takes half the ᴅᴍɢ again, as magical ᴅᴍɢ\n✦ *Flash:* the target and every #Foe within #Step that can see deals 1 less ᴅᴍɢ with its next attack\n✦ *Smoke:* everyone within #Step of the target is [[Hidden]] until they move or act"
     },
     {
      "name": "Between Breaths",
@@ -50165,7 +50178,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "✦ Spell · ᴍᴀɢ 2",
      "recall": "2",
-     "text": "You can build complex machines, like hand-cranked tools, moving toys or false limbs.\n\nWhen you *Craft & Repair* with 3 requirements, you can also build an automaton the size of a pet. It has your Brawn and Agility, can use 1 weapon for 1 less ᴅᴍɢ, and only acts when you say so. It falls apart the third time a hit deals it 3 or more ᴅᴍɢ.\n\nEach time you *Make Camp*, it needs 1 Fuel from a Forge card, or it falls apart."
+     "text": "You can build complex machines, like hand-cranked tools, moving toys or false limbs.\n\nWhen you *Craft & Repair* with 3 requirements, you can also build an automaton the size of a pet. It rolls your Key Stat, can use 1 weapon for 1 less ᴅᴍɢ, and only acts when you say so. It falls apart the third time a hit deals it 3 or more ᴅᴍɢ.\n\nEach time you *Make Camp*, it needs 1 Fuel from a Forge card, or it falls apart."
     },
     {
      "name": "Tempered Coating",
@@ -50179,7 +50192,7 @@ window.BH_RULES = {
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "When you *Craft & Repair*, you can make explosives: set this card's counter to your Agility. They keep until you spend them.\n\nSpend 1 to deal 2 magical ᴅᴍɢ in 1 of these ways:\n✦ *Grenade:* throw it up to #Room and attack with your Agility. A Success also deals half ᴅᴍɢ to every #Foe within #Step of the target\n✦ *Trap:* roll Agility to rig an area the size of #Step. On a Success, it goes off when you want\n✦ *Demolition:* roll Intellect. A Success destroys a wall or small building, and deals double ᴅᴍɢ within #Touch\n\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, it ends after your next Move, or 1 #Foe only."
+     "text": "When you *Craft & Repair*, you can make explosives: set this card's counter to your Key Stat. They keep until you spend them.\n\nSpend 1 to deal 2 magical ᴅᴍɢ in 1 of these ways:\n✦ *Grenade:* throw it up to #Room and attack with your Key Stat. A Success also deals half ᴅᴍɢ to every #Foe within #Step of the target\n✦ *Trap:* roll your Key Stat to rig an area the size of #Step. On a Success, it goes off when you want\n✦ *Demolition:* roll your Key Stat. A Success destroys a wall or small building, and deals double ᴅᴍɢ within #Touch\n\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, it ends after your next Move, or 1 #Foe only."
     },
     {
      "name": "Steampack",
@@ -50193,7 +50206,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "When you *Craft & Repair*, you can move Powder, explosives or Fuel from your other Forge cards into this card's boxes (up to your Intellect, max 3). Note which kind each box holds.\n\nSpend **2 Advantage** and uncheck 1 box to use it:\n✦ *Powder:* use it as usual. It also reveals everything invisible or [[Hidden]] within #Room of the target\n✦ *Explosive:* use it as usual, for double ᴅᴍɢ\n✦ *Fuel:* a cone of flame out to #Room deals 4 magical ᴅᴍɢ to every creature in it, and sets fire to anything that burns"
+     "text": "When you *Craft & Repair*, you can move Powder, explosives or Fuel from your other Forge cards into this card's boxes (up to your Key Stat, max 3). Note which kind each box holds.\n\nSpend **2 Advantage** and uncheck 1 box to use it:\n✦ *Powder:* use it as usual. It also reveals everything invisible or [[Hidden]] within #Room of the target\n✦ *Explosive:* use it as usual, for double ᴅᴍɢ\n✦ *Fuel:* a cone of flame out to #Room deals 4 magical ᴅᴍɢ to every creature in it, and sets fire to anything that burns"
     },
     {
      "name": "Refurbishing Touch",
@@ -50207,7 +50220,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Forge:\n✦ Add 1 Boost die when you roll Brawn\n✦ Once per Scene, when you would spend Ammunition, don't\n✦ When you *Enjoy Downtime*, you have 1 more Downtime"
+     "text": "While 4 or more of your Domain cards are from Forge:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ Once per Scene, when you would spend Ammunition, don't\n✦ When you *Enjoy Downtime*, you have 1 more Downtime"
     },
     {
      "name": "Volcanic Heart",
@@ -50221,7 +50234,7 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "You've built a Fusecore, a bag-sized device that powers your machines. this card's counter holds its Fuel, up to your Intellect + 1. When you *Enjoy Downtime*, spend 1 Downtime to refill it.\n\nSpend **2 Advantage** to add 1 Fuel to it, or to move 2 Fuel from it to your other Forge cards.\n\nIf a Critical hits you while your armor has no Uses left, or someone sets an explosive on it, it explodes after your next Move. It deals 5 magical ᴅᴍɢ to everything within #Horizon, +3 for each Fuel left. Then place this card in your vault for good."
+     "text": "You've built a Fusecore, a bag-sized device that powers your machines. this card's counter holds its Fuel, up to your Key Stat + 1. When you *Enjoy Downtime*, spend 1 Downtime to refill it.\n\nSpend **2 Advantage** to add 1 Fuel to it, or to move 2 Fuel from it to your other Forge cards.\n\nIf a Critical hits you while your armor has no Uses left, or someone sets an explosive on it, it explodes after your next Move. It deals 5 magical ᴅᴍɢ to everything within #Horizon, +3 for each Fuel left. Then place this card in your vault for good."
     },
     {
      "name": "Masterpiece",
@@ -50242,7 +50255,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "Ability",
      "recall": "0",
-     "text": "You wear an exoskeleton as your armor. It has #Block (1 Physical) and 4 Uses. When you *Make Camp*, raise this card's counter by 3 (max 6). This is Fuel. Spend 1 Fuel to choose 1:\n✦ Double your Brawn until the Scene ends (only once)\n✦ Restore 1 Use of armor\n✦ End [[Restrained]] on you\n✦ Deal +1 ᴅᴍɢ with a Brawn attack\n✦ Push a #Foe you hit back up to #Room\n\nYou can only swap this card when you *Enjoy Downtime*."
+     "text": "You wear an exoskeleton as your armor. It has #Block (1 Physical) and 4 Uses. When you *Make Camp*, raise this card's counter by 3 (max 6). This is Fuel. Spend 1 Fuel to choose 1:\n✦ Add 1 Boost die to your Moves until the Scene ends (only once)\n✦ Restore 1 Use of armor\n✦ End [[Restrained]] on you\n✦ Deal +1 ᴅᴍɢ with an attack\n✦ Push a #Foe you hit back up to #Room\n\nYou can only swap this card when you *Enjoy Downtime*."
     },
     {
      "name": "Blood Fuel",
@@ -50872,7 +50885,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Add 1 Boost die when you roll Presence."
+     "text": "Add 1 Boost die when you roll your Key Stat."
     },
     {
      "name": "Rise to the Occasion",
@@ -50928,7 +50941,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Say how you taunt a #Foe within #Step, and roll +PRE against it.\n✷ **Success:** it marks 1 [[Escalation]]. The Oracle's next soft Move with it must be an attack on you.\n✷ **Success with Threat:** the same, but it doesn't mark the Escalation."
+     "text": "Say how you taunt a #Foe within #Step, and roll your Key Stat against it.\n✷ **Success:** it marks 1 [[Escalation]]. The Oracle's next soft Move with it must be an attack on you.\n✷ **Success with Threat:** the same, but it doesn't mark the Escalation."
     },
     {
      "name": "Bottle It Up",
@@ -50963,7 +50976,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Heart:\n✦ Add 1 Boost die when you roll Presence\n✦ Once per Scene, when you lose HP, clear 1 Condition"
+     "text": "While 4 or more of your Domain cards are from Heart:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ Once per Scene, when you lose HP, clear 1 Condition"
     },
     {
      "name": "Kill Every Last One",
@@ -51103,7 +51116,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Challenge a #Foe and roll +PRE against it.\n✷ **Success:** it fights you. You add 2 Boost dice to Moves against it, and its attacks on anyone else deal 1 less ᴅᴍɢ. The first time it tries to get away, it's held in place until you take ᴅᴍɢ.\n✷ **Success with Threat:** the same, but it ends after your next Move."
+     "text": "Challenge a #Foe and roll your Key Stat against it.\n✷ **Success:** it fights you. You add 2 Boost dice to Moves against it, and its attacks on anyone else deal 1 less ᴅᴍɢ. The first time it tries to get away, it's held in place until you take ᴅᴍɢ.\n✷ **Success with Threat:** the same, but it ends after your next Move."
     },
     {
      "name": "Slippery Ploy",
@@ -51180,7 +51193,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "When you *Make Camp*, check boxes on this card equal to your Presence. When you encourage a #Companion, uncheck 1 to let them choose 1:\n✦ Clear 1 Condition\n✦ Regain 1 HP\n✦ Add 1 Boost die to their next Move (#Players only)"
+     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat. When you encourage a #Companion, uncheck 1 to let them choose 1:\n✦ Clear 1 Condition\n✦ Regain 1 HP\n✦ Add 1 Boost die to their next Move (#Players only)"
     },
     {
      "name": "Smooth Operator",
@@ -51348,7 +51361,7 @@ window.BH_RULES = {
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend **2 Advantage** and roll +CUN to point out a path only you can see.\n✷ **Success:** up to 3 #Players move up to #Field at once. They ignore difficult terrain, need no roll, and the Oracle can't interrupt them.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
+     "text": "Spend **2 Advantage** and roll your Key Stat to point out a path only you can see.\n✷ **Success:** up to 3 #Players move up to #Field at once. They ignore difficult terrain, need no roll, and the Oracle can't interrupt them.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Slip the Snare",
@@ -51369,7 +51382,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend **2 Advantage** and roll +CUN against a #Being.\n✷ **Success:** the Oracle tells you 1 thing it badly wants to happen, and 1 thing it's terrified will happen. Until the Scene ends, add 1 Boost die to Moves that use this to sway, scare or trick it.\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn)."
+     "text": "Spend **2 Advantage** and roll your Key Stat against a #Being.\n✷ **Success:** the Oracle tells you 1 thing it badly wants to happen, and 1 thing it's terrified will happen. Until the Scene ends, add 1 Boost die to Moves that use this to sway, scare or trick it.\n✷ **Success with Threat:** the same, but take **1 Condition** (Afraid or Torn)."
     },
     {
      "name": "Lantern of the Lost",
@@ -51453,7 +51466,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "Spend **3 Advantage**, take **1 Condition** (Exhausted or Torn) and roll Intellect to open a portal. It stays open for 3 seconds, and anyone touching you can come too.\n✷ **Success:** it leads to any place you've been, even in your backstory.\n✷ **Success with Threat:** it only leads to a place you've been during this campaign.\n✷ **Failure:** you and everyone coming with you take 2 magical ᴅᴍɢ."
+     "text": "Spend **3 Advantage**, take **1 Condition** (Exhausted or Torn) and roll your Key Stat to open a portal. It stays open for 3 seconds, and anyone touching you can come too.\n✷ **Success:** it leads to any place you've been, even in your backstory.\n✷ **Success with Threat:** it only leads to a place you've been during this campaign.\n✷ **Failure:** you and everyone coming with you take 2 magical ᴅᴍɢ."
     },
     {
      "name": "Between All Worlds",
@@ -51936,7 +51949,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you *Make Camp*, check boxes on this card equal to your Cunning (min 1). After you talk with someone for 5 minutes, uncheck 1 to ask the Oracle:\n✦ What do they want?\n✦ What do they fear?\n✦ What are they hiding from themselves?"
+     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat (min 1). After you talk with someone for 5 minutes, uncheck 1 to ask the Oracle:\n✦ What do they want?\n✦ What do they fear?\n✦ What are they hiding from themselves?"
     },
     {
      "name": "Read the Heart",
@@ -51964,7 +51977,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Take **1 Condition** (Exhausted or Torn) to check boxes on this card equal to your Cunning (min 1). Uncheck 1 to find any magic, illusion or invisible thing near you. It gets an outline that everyone can see, so you can act on it as normal. You don't learn which Spell it is."
+     "text": "Take **1 Condition** (Exhausted or Torn) to check boxes on this card equal to your Key Stat (min 1). Uncheck 1 to find any magic, illusion or invisible thing near you. It gets an outline that everyone can see, so you can act on it as normal. You don't learn which Spell it is."
     },
     {
      "name": "Pursuit",
@@ -52020,7 +52033,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Mystery:\n✦ Add 1 Boost die when you roll Cunning\n✦ When you *Enjoy Downtime*, you have 1 more Downtime"
+     "text": "While 4 or more of your Domain cards are from Mystery:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ When you *Enjoy Downtime*, you have 1 more Downtime"
     },
     {
      "name": "Sight beyond Sight",
@@ -52055,7 +52068,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "✦ Spell · ᴍᴀɢ 5",
      "recall": "2",
-     "text": "When a Scene ends, *Cast a Spell* on up to your Cunning creatures within #Field.\n✷ **Success:** they forget everything that happened in it. Spend **4 Advantage** to erase the whole day instead.\n✷ **Success with Threat:** they remember the Scene as a blur."
+     "text": "When a Scene ends, *Cast a Spell* on up to your Key Stat creatures within #Field.\n✷ **Success:** they forget everything that happened in it. Spend **4 Advantage** to erase the whole day instead.\n✷ **Success with Threat:** they remember the Scene as a blur."
     },
     {
      "name": "Mystery No More",
@@ -52797,7 +52810,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "❖ Grimoire · ᴍᴀɢ 4",
      "recall": "2",
-     "text": "**Spiritism:** spend **3 Advantage** to ask 1 question of a dead body, or of the spirit of someone famous who fell where you stand. The Oracle answers truthfully, from its point of view.\n\n**Soul Animation:** spend **3 Advantage** to set this card's counter to your Presence. These are souls. When a #Being within #Step takes ᴅᴍɢ, lower the counter by 1 to raise or lower that ᴅᴍɢ by 1. When you *Make Camp*, set it to 0."
+     "text": "**Spiritism:** spend **3 Advantage** to ask 1 question of a dead body, or of the spirit of someone famous who fell where you stand. The Oracle answers truthfully, from its point of view.\n\n**Soul Animation:** spend **3 Advantage** to set this card's counter to your Key Stat. These are souls. When a #Being within #Step takes ᴅᴍɢ, lower the counter by 1 to raise or lower that ᴅᴍɢ by 1. When you *Make Camp*, set it to 0."
     },
     {
      "name": "Regeneration",
@@ -52944,7 +52957,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Sage:\n✦ Somewhere wild, add 1 Boost die to your Moves\n✦ Once per Scene, double your Agility or Cunning for 1 roll"
+     "text": "While 4 or more of your Domain cards are from Sage:\n✦ Somewhere wild, add 1 Boost die to your Moves\n✦ Once per Scene, double your Key Stat for 1 roll"
     },
     {
      "name": "Wild Surge",
@@ -53308,7 +53321,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "When you act, you can also go on Overwatch. The first time a #Foe within #Field moves or acts, attack it before it does, with 2 Boost dice. Then Overwatch ends.\n\nYou can do this a number of times per Camp equal to your Cunning (min 1)."
+     "text": "When you act, you can also go on Overwatch. The first time a #Foe within #Field moves or acts, attack it before it does, with 2 Boost dice. Then Overwatch ends.\n\nYou can do this a number of times per Camp equal to your Key Stat (min 1)."
     },
     {
      "name": "Shooter's Instinct",
@@ -53399,7 +53412,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Camp, spend **4 Advantage** and make 1 attack with a #Ranged weapon against #Foes within #Field, up to your Intellect (min 2).\n✷ **Success:** each takes your weapon's ᴅᴍɢ +1 and [[Suffering]] (bleeding).\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
+     "text": "Once per Camp, spend **4 Advantage** and make 1 attack with a #Ranged weapon against #Foes within #Field, up to your Key Stat (min 2).\n✷ **Success:** each takes your weapon's ᴅᴍɢ +1 and [[Suffering]] (bleeding).\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Legend of the Long Shot",
@@ -53693,7 +53706,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Spirit:\n✦ Add 1 Boost die when you roll Cunning\n✦ Once per Scene, when a #Companion within #Field would have to *Reach Your Limit*, they clear 1 Condition instead"
+     "text": "While 4 or more of your Domain cards are from Spirit:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ Once per Scene, when a #Companion within #Field would have to *Reach Your Limit*, they clear 1 Condition instead"
     },
     {
      "name": "Borrowed Body",
@@ -53924,14 +53937,14 @@ window.BH_RULES = {
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you *Make Camp*, check boxes on this card equal to your Intellect (min 1). When a #Companion within #Room attacks, uncheck 1 to call the play. They add 1 Boost die or deal +1 ᴅᴍɢ."
+     "text": "When you *Make Camp*, check boxes on this card equal to your Key Stat (min 1). When a #Companion within #Room attacks, uncheck 1 to call the play. They add 1 Boost die or deal +1 ᴅᴍɢ."
     },
     {
      "name": "Knowledgeable Leader",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "✦ When you roll Presence, spend **2 Advantage** to add 1 Boost die\n✦ Once per Scene, when something would give you a Condition, say how your bold presence helps you, and ignore it"
+     "text": "✦ When you roll your Key Stat, spend **2 Advantage** to add 1 Boost die\n✦ Once per Scene, when something would give you a Condition, say how your bold presence helps you, and ignore it"
     },
     {
      "name": "Battle Planner",
@@ -53959,7 +53972,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) to lead yourself and up to 4 #Members within #Field in a formation until the Scene ends. Choose 1:\n✦ *Mobility:* move up to #Horizon at once, and move to #Field or #Horizon without a roll\n✦ *Defensive:* add 1 Boost die to Battle Moves\n✦ *Offensive:* add Boost dice to attacks equal to the leader's Intellect (max 3)\n\nIt ends early for everyone if someone is defeated or gets farther than #Field from the rest."
+     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) to lead yourself and up to 4 #Members within #Field in a formation until the Scene ends. Choose 1:\n✦ *Mobility:* move up to #Horizon at once, and move to #Field or #Horizon without a roll\n✦ *Defensive:* add 1 Boost die to Battle Moves\n✦ *Offensive:* add Boost dice to attacks equal to your Key Stat (max 3)\n\nIt ends early for everyone if someone is defeated or gets farther than #Field from the rest."
     },
     {
      "name": "Not on My Watch",
@@ -53973,7 +53986,7 @@ window.BH_RULES = {
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "Watch a #Foe and *Unearth Secrets* with Intellect.\n✷ **Success:** spend **2 Advantage** to learn 2 of these.\n✷ **Success with Threat:** the same, but only 1.\n\n✦ Its HP and Escalations\n✦ Its #Block\n✦ Its tactics and normal attack ᴅᴍɢ\n✦ Its features and Traits"
+     "text": "Watch a #Foe and *Unearth Secrets* with your Key Stat.\n✷ **Success:** spend **2 Advantage** to learn 2 of these.\n✷ **Success with Threat:** the same, but only 1.\n\n✦ Its HP and Escalations\n✦ Its #Block\n✦ Its tactics and normal attack ᴅᴍɢ\n✦ Its features and Traits"
     },
     {
      "name": "Quick Recovery",
@@ -53987,7 +54000,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when a fight starts, roll +CUN.\n✷ **Success:** ask the Oracle which #Foe is the greatest threat, and where the best cover or way out is. The first attack a #Player makes this Scene adds 1 Boost die.\n✷ **Success with Threat:** the same, but without the Boost die."
+     "text": "Once per Scene, when a fight starts, roll your Key Stat.\n✷ **Success:** ask the Oracle which #Foe is the greatest threat, and where the best cover or way out is. The first attack a #Player makes this Scene adds 1 Boost die.\n✷ **Success with Threat:** the same, but without the Boost die."
     },
     {
      "name": "Flanking Orders",
@@ -54001,7 +54014,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Strategy:\n✦ Add 1 Boost die when you roll Intellect\n✦ Once per Camp, you and every #Companion within #Field can change places with each other, or move within #Room"
+     "text": "While 4 or more of your Domain cards are from Strategy:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ Once per Camp, you and every #Companion within #Field can change places with each other, or move within #Room"
     },
     {
      "name": "Counter-Stroke",
@@ -54071,7 +54084,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Add 1 Boost die when you roll Cunning."
+     "text": "Add 1 Boost die when you roll your Key Stat."
     },
     {
      "name": "Eyes Like a Hawk",
@@ -54127,14 +54140,14 @@ window.BH_RULES = {
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, gain 2 of these for good:\n✦ Any armor you wear has 1 more Use\n✦ When you *Make Camp*, clear 1 more Condition\n✦ Add 1 Boost die when you roll Cunning\n\nThen this card leaves your loadout for good and no longer takes up a loadout slot."
+     "text": "When you take this card, gain 2 of these for good:\n✦ Any armor you wear has 1 more Use\n✦ When you *Make Camp*, clear 1 more Condition\n✦ Add 1 Boost die when you roll your Key Stat\n\nThen this card leaves your loadout for good and no longer takes up a loadout slot."
     },
     {
      "name": "Kindred of the Wild",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Survival:\n✦ Add 1 Boost die when you roll Cunning\n✦ Once per Camp, spend **2 Advantage** to use Field Dressing, Natural Remedy or Rope Trap one more time"
+     "text": "While 4 or more of your Domain cards are from Survival:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ Once per Camp, spend **2 Advantage** to use Field Dressing, Natural Remedy or Rope Trap one more time"
     },
     {
      "name": "Take the Blow",
@@ -54239,7 +54252,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "When you *Make Camp*, set this card's counter to your Cunning. Lower it by 1 to let a #Being within #Touch clear 1 Condition, or a #Player within #Touch add 1 Boost die to their next Move."
+     "text": "When you *Make Camp*, set this card's counter to your Key Stat. Lower it by 1 to let a #Being within #Touch clear 1 Condition, or a #Player within #Touch add 1 Boost die to their next Move."
     },
     {
      "name": "Shared Effort",
@@ -54407,7 +54420,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Your weapon hits deal +1 ᴅᴍɢ. Once per Scene, one of them deals extra ᴅᴍɢ equal to your Intellect, Cunning or Presence instead."
+     "text": "Your weapon hits deal +1 ᴅᴍɢ. Once per Scene, one of them deals extra ᴅᴍɢ equal to your Key Stat instead."
     },
     {
      "name": "Backup Plan",
@@ -54533,7 +54546,7 @@ window.BH_RULES = {
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "When you *Pull Strings* by standing your ground or showing courage, you can roll Brawn instead of Presence."
+     "text": "When you *Pull Strings* by standing your ground or showing courage, you can roll your Key Stat instead of Presence."
     },
     {
      "name": "Critical Inspiration",
@@ -54701,7 +54714,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "**Reaction.** When a physical ranged attack targets you or a #Companion within #Room, take **1 Condition** (Ashamed or Exhausted) and *Face the Odds* with Agility.\n✷ **Success:** you snatch it out of the air, and the attack stops. Spend **2 Advantage** to throw it at a #Foe within #Field for 2 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but you can't throw it."
+     "text": "**Reaction.** When a physical ranged attack targets you or a #Companion within #Room, take **1 Condition** (Ashamed or Exhausted) and *Face the Odds* with your Key Stat.\n✷ **Success:** you snatch it out of the air, and the attack stops. Spend **2 Advantage** to throw it at a #Foe within #Field for 2 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but you can't throw it."
     },
     {
      "name": "Friction Vacuum",
@@ -54722,7 +54735,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "0",
-     "text": "When you move from #Field or #Horizon straight to #Touch of a #Foe and attack it at once, deal extra ᴅᴍɢ equal to 1 + your Agility."
+     "text": "When you move from #Field or #Horizon straight to #Touch of a #Foe and attack it at once, deal extra ᴅᴍɢ equal to 1 + your Key Stat."
     },
     {
      "name": "Cyclone Barrage",
@@ -54764,7 +54777,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Velocity:\n✦ Add 1 Boost die when you roll Agility\n✦ Add 1 Boost die to Battle Moves\n✦ Once per Scene, when you roll a Success with Threat with Agility or to move, make it a plain Success"
+     "text": "While 4 or more of your Domain cards are from Velocity:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ Add 1 Boost die to Battle Moves\n✦ Once per Scene, when you roll a Success with Threat with your Key Stat, make it a plain Success"
     },
     {
      "name": "Relativistic Strike",
@@ -54813,56 +54826,56 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "With a few quiet minutes, roll +your Mixture Stat to make an oil for a #Being within #Touch.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\n✦ *Warrior's Oil:* spend **2 Advantage**. Until you next *Make Camp*, its weapon deals +1 ᴅᴍɢ. Once per Scene, 1 hit deals extra ᴅᴍɢ equal to your Key Stat (min 1) instead\n✦ *Stamina Unguent:* spend **2 Advantage**. It clears 1 Condition right away. This works once per #Companion until you next *Make Camp*"
+     "text": "With a few quiet minutes, roll your Key Stat to make an oil for a #Being within #Touch.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\n✦ *Warrior's Oil:* spend **2 Advantage**. Until you next *Make Camp*, its weapon deals +1 ᴅᴍɢ. Once per Scene, 1 hit deals extra ᴅᴍɢ equal to your Key Stat (min 1) instead\n✦ *Stamina Unguent:* spend **2 Advantage**. It clears 1 Condition right away. This works once per #Companion until you next *Make Camp*"
     },
     {
      "name": "Improvised Mixture",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "When you spend a Mixture, you can raise this card's counter by 1 (up to your Mixture Stat), even while this card is in your vault. When you *Make Camp*, set it to 0.\n\nRoll +your Mixture Stat against a #Foe within #Step.\n✷ **Success:** deal 2 magical ᴅᴍɢ, and its armor can't #Block until the Scene ends or the Oracle spends a Move. Spend **2 Advantage** to lower the counter by any amount and deal +1 ᴅᴍɢ for each.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or its armor still works."
+     "text": "When you spend a Mixture, you can raise this card's counter by 1 (up to your Key Stat), even while this card is in your vault. When you *Make Camp*, set it to 0.\n\nRoll your Key Stat against a #Foe within #Step.\n✷ **Success:** deal 2 magical ᴅᴍɢ, and its armor can't #Block until the Scene ends or the Oracle spends a Move. Spend **2 Advantage** to lower the counter by any amount and deal +1 ᴅᴍɢ for each.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or its armor still works."
     },
     {
      "name": "Mixture",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "You get this card for free if one of your Domains is Vial. It can't be taken like other cards, and it doesn't take up a loadout slot.\n\n**Mixture Stat:** choose Agility, Intellect, Cunning or your Key Stat. You use it for every Vial roll.\n\n**Mixtures:** when you *Make Camp*, set this card's counter to your Mixture Stat. Some Vial cards spend these. Between Scenes, spend **2 Advantage** to refill them."
+     "text": "You get this card for free if one of your Domains is Vial. It can't be taken like other cards, and it doesn't take up a loadout slot.\n\n**Mixtures:** when you *Make Camp*, set this card's counter to your Key Stat. Some Vial cards spend these. Between Scenes, spend **2 Advantage** to refill them."
     },
     {
      "name": "Smoke Bomb",
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +your Mixture Stat.\n✷ **Success:** spend 1 Mixture to fill an area within #Room, the size of #Step, with smoke. Choose 1 of the options below.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\n✦ *Choking smoke:* until they make a Move, #Players inside add 1 Setback die to it, and #Foes inside deal 1 less ᴅᴍɢ with their next attack\n✦ *Thick smoke:* everyone inside is [[Hidden]] until they make a Move"
+     "text": "Roll your Key Stat.\n✷ **Success:** spend 1 Mixture to fill an area within #Room, the size of #Step, with smoke. Choose 1 of the options below.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\n✦ *Choking smoke:* until they make a Move, #Players inside add 1 Setback die to it, and #Foes inside deal 1 less ᴅᴍɢ with their next attack\n✦ *Thick smoke:* everyone inside is [[Hidden]] until they make a Move"
     },
     {
      "name": "Alchemical Poisons",
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When you use a Trait on an attack and spend a Mixture, the targets are [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n\nWith a few quiet minutes, roll +your Mixture Stat to make something for a #Being within #Touch.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\n✦ *Antidote:* spend **3 Advantage**. Every poison on it ends, and it's Resilient to Venom until the Scene ends\n✦ *Sluggish Toxin:* spend **2 Advantage**. Its next weapon hit leaves the target [[Restrained]] until it next acts\n✦ *Instant Poison:* spend **2 Advantage**. Its next weapon hit deals +1 physical ᴅᴍɢ"
+     "text": "When you use a Trait on an attack and spend a Mixture, the targets are [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n\nWith a few quiet minutes, roll your Key Stat to make something for a #Being within #Touch.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\n✦ *Antidote:* spend **3 Advantage**. Every poison on it ends, and it's Resilient to Venom until the Scene ends\n✦ *Sluggish Toxin:* spend **2 Advantage**. Its next weapon hit leaves the target [[Restrained]] until it next acts\n✦ *Instant Poison:* spend **2 Advantage**. Its next weapon hit deals +1 physical ᴅᴍɢ"
     },
     {
      "name": "Deflagration",
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Roll +your Mixture Stat against every #Foe in an area within #Room, the size of #Step.\n✷ **Success:** spend 1 Mixture to throw them all out of the area, up to #Step away.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\nWhen you place this card in your vault, gain 1 Mixture."
+     "text": "Roll your Key Stat against every #Foe in an area within #Room, the size of #Step.\n✷ **Success:** spend 1 Mixture to throw them all out of the area, up to #Step away.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\nWhen you place this card in your vault, gain 1 Mixture."
     },
     {
      "name": "Alchemical Balms",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "With a few quiet minutes, roll +your Mixture Stat to make a balm for a #Being within #Touch.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Repairing Balm:* spend **2 Advantage**. It regains 1 HP or restores 1 Use of armor\n✦ *Calming Balm:* spend **3 Advantage**. It has 1 more Downtime the next time it can *Enjoy Downtime*\n✦ *Encouraging Balm:* spend **3 Advantage**. The next time it spends Advantage, it spends 1 less"
+     "text": "With a few quiet minutes, roll your Key Stat to make a balm for a #Being within #Touch.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Repairing Balm:* spend **2 Advantage**. It regains 1 HP or restores 1 Use of armor\n✦ *Calming Balm:* spend **3 Advantage**. It has 1 more Downtime the next time it can *Enjoy Downtime*\n✦ *Encouraging Balm:* spend **3 Advantage**. The next time it spends Advantage, it spends 1 less"
     },
     {
      "name": "Demolition",
      "lv": 4,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 1 Mixture and roll +your Mixture Stat against every #Foe in an area within #Room, the size of #Step.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and marks 1 [[Escalation]]. #Objects take double ᴅᴍɢ.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only.\n\nIf you also have Deflagration in your loadout, take **1 Condition** (Exhausted or Torn) to throw them out of the area too."
+     "text": "Spend 1 Mixture and roll your Key Stat against every #Foe in an area within #Room, the size of #Step.\n✷ **Success:** each takes 2 magical ᴅᴍɢ and marks 1 [[Escalation]]. #Objects take double ᴅᴍɢ.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or 1 #Foe only.\n\nIf you also have Deflagration in your loadout, take **1 Condition** (Exhausted or Torn) to throw them out of the area too."
     },
     {
      "name": "Alchemical Improv",
@@ -54876,35 +54889,35 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "3",
-     "text": "With a few quiet minutes, roll +your Mixture Stat to brew a potion. It lasts until you next *Make Camp*.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Stat potion:* spend **2 Advantage**, or **3 Advantage** for a major one\n✦ *Life or Stamina potion:* spend **3 Advantage** for a minor one, or **4 Advantage** for a regular one"
+     "text": "With a few quiet minutes, roll your Key Stat to brew a potion. It lasts until you next *Make Camp*.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Stat potion:* spend **2 Advantage**, or **3 Advantage** for a major one\n✦ *Life or Stamina potion:* spend **3 Advantage** for a minor one, or **4 Advantage** for a regular one"
     },
     {
      "name": "Acid Flask",
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "Roll +your Mixture Stat.\n✷ **Success:** spend 1 Mixture to melt a wall or anything solid and nonmagical within #Step, with a lot of bitter, colored smoke. Or throw it at a #Foe: it takes [[Suffering]] (acid) and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\nYou can place this card in your vault instead of spending a Mixture."
+     "text": "Roll your Key Stat.\n✷ **Success:** spend 1 Mixture to melt a wall or anything solid and nonmagical within #Step, with a lot of bitter, colored smoke. Or throw it at a #Foe: it takes [[Suffering]] (acid) and is [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry).\n\nYou can place this card in your vault instead of spending a Mixture."
     },
     {
      "name": "Alchemical Fumigations",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "With a few quiet minutes, roll +your Mixture Stat to burn incense for yourself and every #Companion within #Step.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Stimulating:* spend **2 Advantage** for each target. They add 1 Boost die to their next Move, and you gain 1 Mixture\n✦ *Serenity:* spend **4 Advantage**. Everyone has 1 more Downtime the next time they *Enjoy Downtime*\n✦ *Grounding:* spend **3 Advantage**. Everyone adds 1 Boost die to their next Move"
+     "text": "With a few quiet minutes, roll your Key Stat to burn incense for yourself and every #Companion within #Step.\n✷ **Success:** choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Stimulating:* spend **2 Advantage** for each target. They add 1 Boost die to their next Move, and you gain 1 Mixture\n✦ *Serenity:* spend **4 Advantage**. Everyone has 1 more Downtime the next time they *Enjoy Downtime*\n✦ *Grounding:* spend **3 Advantage**. Everyone adds 1 Boost die to their next Move"
     },
     {
      "name": "Glue",
      "lv": 10,
      "type": "Ability",
      "recall": "1",
-     "text": "✦ With a few quiet minutes, give every #Player 1 Boost die to climb a surface\n✦ Roll +your Mixture Stat to fill an area within #Room, the size of #Step, with glue\n\n✷ **Success:** spend 1 Mixture. Every #Foe in the glue, and any that enters, is [[Restrained]] until the Scene ends or the Oracle spends a Move. Set this card's counter to your Mixture Stat. When a #Foe would break free, lower it by 1 to stop it, but the Oracle makes a soft Move.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
+     "text": "✦ With a few quiet minutes, give every #Player 1 Boost die to climb a surface\n✦ Roll your Key Stat to fill an area within #Room, the size of #Step, with glue\n\n✷ **Success:** spend 1 Mixture. Every #Foe in the glue, and any that enters, is [[Restrained]] until the Scene ends or the Oracle spends a Move. Set this card's counter to your Key Stat. When a #Foe would break free, lower it by 1 to stop it, but the Oracle makes a soft Move.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Quality Ingredients",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "✦ When you use a consumable or spend a Mixture to deal ᴅᴍɢ, deal extra ᴅᴍɢ equal to your Mixture Stat\n✦ Once per Camp, with a few quiet minutes, gain 2 Mixtures. Say what you find and what you make"
+     "text": "✦ When you use a consumable or spend a Mixture to deal ᴅᴍɢ, deal extra ᴅᴍɢ equal to your Key Stat\n✦ Once per Camp, with a few quiet minutes, gain 2 Mixtures. Say what you find and what you make"
     },
     {
      "name": "Here's Your Vial!",
@@ -54918,7 +54931,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Vial:\n✦ Add 1 Boost die when you roll your Mixture Stat\n✦ When you use a consumable, roll a d8. On an 8, it isn't used up"
+     "text": "While 4 or more of your Domain cards are from Vial:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ When you use a consumable, roll a d8. On an 8, it isn't used up"
     },
     {
      "name": "Alchemical Leftovers",
@@ -54939,28 +54952,28 @@ window.BH_RULES = {
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "With a few quiet minutes, roll +your Mixture Stat. This only works on a Triumph.\n\nSpend **4 Advantage** and take **1 Condition** (Exhausted or Torn) to turn a nonmagical object into another material for a while. It must fit in a 3 ft cube, and gold doesn't work either way.\n\nTo make it last forever, spend **3 Advantage** more, take the other Condition too, and place this card in your vault."
+     "text": "With a few quiet minutes, roll your Key Stat. This only works on a Triumph.\n\nSpend **4 Advantage** and take **1 Condition** (Exhausted or Torn) to turn a nonmagical object into another material for a while. It must fit in a 3 ft cube, and gold doesn't work either way.\n\nTo make it last forever, spend **3 Advantage** more, take the other Condition too, and place this card in your vault."
     },
     {
      "name": "Your Papers, Please!",
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend 1 Mixture and roll +your Mixture Stat against a #Foe within #Room.\n✷ **Success:** set this card's counter to 8.\n✷ **Success with Threat:** set it to 4.\n\nEach time it takes ᴅᴍɢ, it takes extra ᴅᴍɢ equal to your Mixture Stat (min 1), and you lower the counter by 1. It ends at 0, or when you use this again."
+     "text": "Spend 1 Mixture and roll your Key Stat against a #Foe within #Room.\n✷ **Success:** set this card's counter to 8.\n✷ **Success with Threat:** set it to 4.\n\nEach time it takes ᴅᴍɢ, it takes extra ᴅᴍɢ equal to your Key Stat (min 1), and you lower the counter by 1. It ends at 0, or when you use this again."
     },
     {
      "name": "Alchemical Elixirs",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "With a few quiet minutes, roll +your Mixture Stat to brew an elixir for a #Player within #Touch.\n✷ **Success:** spend **3 Advantage** and choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Elixir:* they add 1 Boost die to every Move until they next *Make Camp*, and 1 more to the first\n✦ *Supreme Elixir:* the same, but they also regain 1 HP and you gain 1 Mixture. You can only brew 1 per Camp"
+     "text": "With a few quiet minutes, roll your Key Stat to brew an elixir for a #Player within #Touch.\n✷ **Success:** spend **3 Advantage** and choose 1 of these.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Torn).\n\n✦ *Elixir:* they add 1 Boost die to every Move until they next *Make Camp*, and 1 more to the first\n✦ *Supreme Elixir:* the same, but they also regain 1 HP and you gain 1 Mixture. You can only brew 1 per Camp"
     },
     {
      "name": "Diamond Concoction",
      "lv": 18,
      "type": "Ability",
      "recall": "2",
-     "text": "Roll +your Mixture Stat to brew liquid diamond for a #Being within #Touch.\n✷ **Success:** spend **4 Advantage** and take **1 Condition** (Exhausted or Torn). Until the Scene ends, it has #Block (1 Physical) and can't be [[Restrained]].\n✷ **Success with Threat:** the same, but take the other Condition too."
+     "text": "Roll your Key Stat to brew liquid diamond for a #Being within #Touch.\n✷ **Success:** spend **4 Advantage** and take **1 Condition** (Exhausted or Torn). Until the Scene ends, it has #Block (1 Physical) and can't be [[Restrained]].\n✷ **Success with Threat:** the same, but take the other Condition too."
     }
    ],
    "color": "#9513CC"
@@ -55058,7 +55071,7 @@ window.BH_RULES = {
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "While 3 or more of your Domain cards are from Warp:\n✦ Add 1 Boost die when you roll Presence\n✦ You can speak with warped beasts\n✦ Once per Camp, when you have to *Reach Your Limit*, regain 3 HP"
+     "text": "While 3 or more of your Domain cards are from Warp:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ You can speak with warped beasts\n✦ Once per Camp, when you have to *Reach Your Limit*, regain 3 HP"
     },
     {
      "name": "Fungal Bond",
@@ -55135,7 +55148,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Spend 5 Coin to throw a hail of coins at a #Foe within #Room. Attack with Agility.\n✷ **Success:** deal 2 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nThe next time you hit it with a weapon within #Touch, gain 5 Coin, and it marks 1 [[Escalation]]."
+     "text": "Spend 5 Coin to throw a hail of coins at a #Foe within #Room. Attack with your Key Stat.\n✷ **Success:** deal 2 physical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ.\n\nThe next time you hit it with a weapon within #Touch, gain 5 Coin, and it marks 1 [[Escalation]]."
     },
     {
      "name": "Gold Rush",
@@ -55177,7 +55190,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, attack a #Foe within #Step with Agility, and the weight of your wealth.\n✷ **Success:** spend up to 100 Coin. It takes 2 physical ᴅᴍɢ for each 25 Coin.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "Once per Scene, attack a #Foe within #Step with your Key Stat, and the weight of your wealth.\n✷ **Success:** spend up to 100 Coin. It takes 2 physical ᴅᴍɢ for each 25 Coin.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Pay the Ultimate Price",
@@ -55226,7 +55239,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "0",
-     "text": "While 4 or more of your Domain cards are from Wealth:\n✦ Add 1 Boost die when you roll Presence\n✦ When a Session starts, gain 25 Coin and add 1 Boost die to your next Move"
+     "text": "While 4 or more of your Domain cards are from Wealth:\n✦ Add 1 Boost die when you roll your Key Stat\n✦ When a Session starts, gain 25 Coin and add 1 Boost die to your next Move"
     },
     {
      "name": "Hired Hand",
