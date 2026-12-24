@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798103967117">
+<meta name="bh-build" content="1798104413286">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -877,17 +877,24 @@ table.table th {
 
 
 /* Quirks & Drive: same look as the other boxes (plain entries, hairline rules, small-caps labels) */
-.qd { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-start; }
-.qd-panel { flex: 1 1 300px; min-width: 0; display: grid; gap: 7px; }
-.qd-panel.wide { flex: 2 1 460px; }
-.qd-head { padding-bottom: 3px; border-bottom: 1.5px solid var(--rule); }
-.qd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 7px; align-items: start; }
-.qd-card { display: grid; gap: 5px; padding: 7px 9px; border: 1px solid var(--rule); border-radius: 7px; }
-.qd-card .hint { font-size: 13px; }
-.qd-defs { display: grid; }
-.qd-def { display: grid; gap: 1px; padding: 4px 0; border-top: 1px dashed var(--rule); }
-.qd-def > b { font-weight: 800; }
-.qd-panel .add-btn { justify-self: start; }
+/* Drive on top, Flaws under it, #tags as a strip at the bottom. Each part folds to one column by its own width. */
+.fd, .fd-part, .fd-pick { display: grid; gap: 7px; align-content: start; min-width: 0; }
+.fd { gap: 14px; } .fd ::placeholder { color: var(--muted); opacity: 1; }
+.fd-head { display: flex; align-items: center; gap: 4px 12px; flex-wrap: wrap; padding-bottom: 3px; border-bottom: 1.5px solid var(--rule); }
+.fd-head > :first-child { margin-right: auto; }
+.fd-drive { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px 18px; }
+.fd select { width: 100%; font-weight: 700; }
+.fd-ask { display: grid; gap: 3px; font-weight: 700; } .fd-ask textarea { font-weight: 400; }
+.fd-goals { display: grid; gap: 8px; align-content: start; }
+.fd-goal { padding-left: 10px; border-left: 3px solid var(--accent); }
+.fd-goal > b { display: block; font: 800 12.5px var(--caps); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+.fd-goal .rules > :first-child { margin-top: 0; } .fd-goal .rules > :last-child { margin-bottom: 0; }
+.fd-goal .btn { margin-top: 5px; }
+.fd-flaws { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px 18px; align-items: start; }
+.fd-flaw { display: grid; gap: 5px; min-width: 0; }
+.fd-row { display: flex; align-items: center; gap: 6px; min-width: 0; } .fd-row > select { flex: 1; min-width: 0; }
+.fd-flaw .quirk-desc { margin: 0; } .fd-flaw .quirk-desc p { margin: 0; }
+.fd-up { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; white-space: nowrap; }
 
 .tracker-name-input { flex: 1; font-weight: 800; font-size: 15px; }
 .tracker-quick-add { display: flex; gap: 5px; align-items: center; }
@@ -1201,6 +1208,8 @@ body.customizing .editable, .editable.mine, .editable.own { outline: 1px dashed 
 .tag-chip .tip { cursor: help; border-bottom: 1px dotted var(--muted); }
 .tag-chip .x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; padding: 0 5px; border-radius: 50%; }
 .tag-chip .x:hover { color: var(--ink); background: var(--tint2); }
+.tag-chip.shared { background: none; font-weight: 400; }
+.tag-add { display: inline-flex; gap: 5px; flex: 0 1 190px; min-width: 150px; } .tag-add input { flex: 1; min-width: 0; padding: 2px 9px; min-height: 0; }
 .masonry { column-width: 440px; column-gap: 12px; }
 .masonry > * { break-inside: avoid; display: block; width: 100%; margin: 0 0 12px; box-sizing: border-box; }
 .masonry > :first-child { margin-top: 0; }
@@ -1424,9 +1433,6 @@ textarea.grow { resize: none; overflow: hidden; min-height: 34px; display: block
 .section[data-section^="path-"] .section-head, .section[data-section^="rp-"] .section-head { padding-top: 8px; padding-bottom: 8px; }
 .ign-banner { margin: 6px 0; padding: 6px 8px; border: 2px solid var(--accent); border-radius: 8px; background: color-mix(in srgb, var(--accent) 10%, var(--paper)); }
 .stat-picks { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
-.qd-def { display: block !important; margin: 6px 0; padding: 4px 8px; border-left: 3px solid var(--accent); }
-.qd-k { display: block; font: 800 12.5px var(--caps); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-
 .quirk-desc { margin: 4px 0; font-size: 14.5px; }
 
 .bondmate { border: 2px solid var(--bc); border-left-width: 8px; border-radius: 10px; margin: 14px 0 !important; padding: 0 0 8px !important; background: var(--paper); }
@@ -1842,6 +1848,7 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .bh-dd.sheet { left: 8px; right: 8px; max-width: none; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .45); } .bh-dd.sheet .bh-dd-search { font-size: 16px; }
 @media (pointer: coarse) { .bh-dd-opt { min-height: 42px; } }
 .bh-dd-opt { display: block; width: 100%; text-align: left; padding: 6px 10px; border: 0; border-radius: 5px; background: none; color: inherit; font: inherit; cursor: pointer; line-height: 1.25; }
+.bh-dd-opt small { display: block; font-size: 13px; opacity: .78; }
 .bh-dd-opt:hover, .bh-dd-opt:focus-visible { background: var(--tint2); outline: none; }
 .bh-dd-opt.on { background: var(--class); color: var(--on-class); }
 .bh-dd-opt.empty { color: var(--muted); font-style: italic; }
@@ -3065,7 +3072,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798103967117"></script>
+<script src="rules.js?v=1798104413286"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4166,7 +4173,7 @@ return { LOOKS, FONTS, BODY: READ, PARTS, dressUp, COVER, thumb, bat, use, art, 
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798103967117"></script>
+<script src="cloud.js?v=1798104413286"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -5252,20 +5259,20 @@ const OWN_PICK = "✎ My own";
 const ownOpt = cur => `<option${cur === OWN_PICK ? " selected" : ""}>${OWN_PICK}</option>`;
 const ownBox = (cur, path, ph) => cur === OWN_PICK ? `<div class="pick-text">${richBox(path, { min: 40, placeholder: ph || "Write your own option and what it does" })}</div>` : "";
 /** A picker with its entries under their category headings (Talents, Drives). */
-function groupedDropdown(path, list, catKey, empty, extra = "") {
+function groupedDropdown(path, list, catKey, empty, extra = "", noteOf = null) {
   const current = String(getField(path) ?? "");
   const pretty = c => String(c || "Other").toLowerCase().replace(/(^|[\s&])\w/g, m => m.toUpperCase());
   const cats = [...new Set(list.map(x => x[catKey] || ""))];
-  const opts = cats.map(c => `<optgroup label="${escapeHtml(pretty(c))}">${list.filter(x => (x[catKey] || "") === c).map(x => `<option value="${escapeHtml(x.name)}"${current === x.name ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}</optgroup>`).join("");
+  const opts = cats.map(c => `<optgroup label="${escapeHtml(pretty(c))}">${list.filter(x => (x[catKey] || "") === c).map(x => `<option value="${escapeHtml(x.name)}"${noteOf ? ` data-note="${escapeHtml(noteOf(x) || "")}"` : ""}${current === x.name ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}</optgroup>`).join("");
   return `<select class="write" data-path="${escapeHtml(path)}" id="${fieldId(path)}" ${extra}><option value="">${escapeHtml(empty)}</option>${opts}</select>`;
 }
 function dropdown(path, options, empty, extra = "") {
   const current = String(getField(path) ?? "");
   const emptyOpt = empty != null ? `<option value="">${escapeHtml(empty)}</option>` : "";
   const opts = options.map(o => {
-    const [val, lbl] = Array.isArray(o) ? o : [o, o];
+    const [val, lbl, note] = Array.isArray(o) ? o : [o, o];
     const sel = current === String(val) ? " selected" : "";
-    return `<option value="${escapeHtml(val)}"${sel}>${escapeHtml(lbl)}</option>`;
+    return `<option value="${escapeHtml(val)}"${note ? ` data-note="${escapeHtml(note)}"` : ""}${sel}>${escapeHtml(lbl)}</option>`;
   }).join("");
   return `<select class="write" data-path="${escapeHtml(path)}" id="${fieldId(path)}" ${extra}>${emptyOpt}${opts}</select>`;
 }
@@ -5567,7 +5574,9 @@ function endSessionDialog() {
   const mv = (E2R().moves || []).find(c => c.name === "End the Session");
   const qs = String(mv?.md || "").split("\n").filter(l => /^- .*\?\**\s*$/.test(l.trim())).map(l => stripMarks(l.replace(/^-\s*/, "")).replace(/^(?:Each )?#?Players?:\s*/i, "")).map(q => q.charAt(0).toUpperCase() + q.slice(1));
   const xpQ = qs.slice(0, 3), grpQ = qs.slice(3, 5), ownQ = qs.slice(5, 8);
-  const ck = (grp, i, q) => `<label class="eos-q"><input type="checkbox" data-eos="${grp}" data-i="${i}"> <span>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}</span></label>`;
+  // Flaws and the Drive ticked "Came up" on the sheet answer their own questions.
+  const cameUp = q => /\bFlaws?\b/.test(q) ? (s.quirks || []).filter(x => x.up && x.name).map(x => x.name === OWN_PICK ? x.own || "Your own Flaw" : x.name) : /\bDrive\b/.test(q) && s.driveUp && s.drive ? [s.drive === OWN_PICK ? s.driveOwn?.n || "Your own Drive" : s.drive] : [];
+  const ck = (grp, i, q) => { const up = grp === "own" ? cameUp(q) : []; return `<label class="eos-q"><input type="checkbox" data-eos="${grp}" data-i="${i}"${up.length ? " checked" : ""}> <span>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}${up.length ? ` <b>${escapeHtml(up.join(", "))}</b>` : ""}</span></label>`; };
   openDialog("End the Session", `<div class="eos">
     <h4>Together: each "Yes" marks 1 Experience</h4>${xpQ.map((q, i) => ck("xp", i, q)).join("")}
     <h4>Your Group: each "Yes" ticks 1 Progress</h4><p class="hint">This is the Oracle's job: they mark Group Progress for the whole group.</p><ul class="eos-gm">${grpQ.map(q => `<li>${formatRules(q).replace(/^<p>|<\/p>$/g, "")}</li>`).join("")}</ul>
@@ -5586,6 +5595,7 @@ function applyEndSession() {
     else { const h = e2HealHp(2); if (h) done.push(`+${h} HP`); }
   }
   if (+e.failXp) { e.failXp = 0; done.push("Failure Experience ticks cleared"); }
+  (s.quirks || []).forEach(q => { if (q) delete q.up; }); delete s.driveUp;
   const n = resetUsed(2); if (n) done.push(`${n} used box${n === 1 ? "" : "es"} cleared`);
   refillMoveRows("session", done);
   if (trackersReset("session")) done.push("Path trackers reset");
@@ -6715,19 +6725,19 @@ const charTags = () => (Array.isArray(sheet().tags) ? sheet().tags : classTagLis
 function drawCharTags() {
   const s = sheet();
   const list = charTags();
+  // The tags every character has are drawn quieter than the ones that set this one apart.
+  const shared = /^#(being|classed|companion|humanoid|intelligent|member|player)$/i;
   const chips = list.map((t, i) =>
-    `<span class="tag-chip" draggable="true" data-ctag="${i}" title="Drag to reorder"><span class="tip" data-tip="${escapeHtml(tagTip(t) || "No definition for this tag yet. Look it up on the Rules tab, under Tags.")}" tabindex="0">${escapeHtml(t)}</span>`
+    `<span class="tag-chip${shared.test(t) ? " shared" : ""}" draggable="true" data-ctag="${i}" title="Drag to reorder"><span class="tip" data-tip="${escapeHtml(tagTip(t) || "No definition for this tag yet. Look it up on the Rules tab, under Tags.")}" tabindex="0">${escapeHtml(t)}</span>`
     + `<button class="x" data-action="ctag-del" data-i="${i}" aria-label="Remove ${escapeHtml(t)}">×</button></span>`
   ).join("");
   const suggestions = (R.tags || []).filter(t => t.kind === "Character").map(t => `<option value="#${escapeHtml(t.name)}">`).join("") + (sheet()?.ctags || []).map(t => `<option value="${escapeHtml(t.name)}">`).join("");
-  return `<div class="stack">
-    <span class="label">${withTip("Character #tags", (R.notes.charTags || "These describe what your character is. Add or remove any of them. Hover a tag to see what it means."))}</span>
-    <div class="tag-chips">${chips || '<span class="hint">No tags.</span>'}</div>
-    <div class="row">
-      <input class="write" id="newCTag" list="ctagList" placeholder="＋ Add a #tag, then press Enter" aria-label="New tag" style="flex:1">
+  return `<div class="fd-part">
+    <div class="fd-head"><span class="label">${withTip("Character #tags", (R.notes.charTags || "These describe what your character is. Add or remove any of them. Hover a tag to see what it means."))}</span>
+      ${Array.isArray(s.tags) ? `<button class="btn small outline" data-action="ctag-reset" title="Go back to your class's tags">Reset</button>` : ""}</div>
+    <div class="tag-chips">${chips}
+      <span class="tag-add"><input class="write" id="newCTag" list="ctagList" placeholder="＋ Add a #tag" aria-label="New tag"><button class="btn small outline" data-action="ctag-add">Add</button></span>
       <datalist id="ctagList">${suggestions}</datalist>
-      <button class="btn small outline" data-action="ctag-add">Add</button>
-      ${Array.isArray(s.tags) ? `<button class="btn small outline" data-action="ctag-reset" title="Go back to your class's tags">Reset</button>` : ""}
     </div>
     ${editingRules ? `<div class="gm-bar" style="margin:0"><b>Class default tags:</b>${ruleText(`ref.classes.${classIndex()}.tags`, { line: true, tag: "span" })}</div>` : ""}
   </div>`;
@@ -8828,50 +8838,52 @@ const SHEET_SECTIONS = {
 
   quirksDrive() {
     const s = sheet();
-    const quirkList = s.quirks.map((q, i) => {
+    const upTick = (path, what) => `<label class="fd-up">${tickBox(path, 0, "Came up this Session")}${withTip("Came up", `Tick it when ${what} this Session. **End the Session** asks about it, then clears it.`)}</label>`;
+    const flaws = s.quirks.map((q, i) => {
       const info = R.quirks.find(x => x.name === q.name);
-      return `<div class="qd-card">
-        <div class="row">
-          ${dropdown(`quirks.${i}.name`, [...R.quirks.map(x => x.name), OWN_PICK], "Pick a Flaw", 'style="flex:1" data-redraw="1"')}
+      return `<div class="fd-flaw">
+        <div class="fd-row">
+          ${dropdown(`quirks.${i}.name`, [...R.quirks.map(x => [x.name, x.name, x.desc]), OWN_PICK], "Pick a Flaw", 'aria-label="Flaw" data-redraw="1"')}
+          ${q.name ? upTick(`quirks.${i}.up`, "this Flaw shapes what you do") : ""}
+          ${info ? pinBtn(`flaw:${info.name}`, info.name) : ""}
           <button class="remove" data-action="remove-row" data-list="quirks" data-i="${i}" aria-label="Remove">×</button>
         </div>
-        ${info ? `<div class="row" style="align-items:flex-start"><div class="rules quirk-desc" style="flex:1">${formatRules(info.desc)}</div>${pinBtn(`flaw:${info.name}`, info.name)}</div>` : ""}
+        ${info ? `<div class="rules quirk-desc">${formatRules(info.desc)}</div>` : ""}
         ${q.name === OWN_PICK ? textBox(`quirks.${i}.own`, 'placeholder="Your Flaw" aria-label="Your own Flaw"') : ""}
-        ${textBox(`quirks.${i}.desc`, 'placeholder="How it shows up for you"')}
+        ${q.name || q.desc ? textBox(`quirks.${i}.desc`, 'placeholder="How it shows up for you" aria-label="How it shows up for you"') : ""}
       </div>`;
     }).join("");
 
-    const d = R.drives.find(x => x.name === s.drive);
-    const di = R.drives.indexOf(d);
-    const details = d
-      ? `<div class="qd-defs">`
-        + (d.ask || editingRules ? `<div class="qd-def"><b class="qd-k">Name it</b>${ruleText(`ref.drives.${di}.ask`)}</div>` : "")
-        + `<div class="qd-def"><b class="qd-k">Pursue</b>${ruleText(`ref.drives.${di}.pursue`)}</div>`
-        + `<div class="qd-def"><b class="qd-k">Fulfill</b>${ruleText(`ref.drives.${di}.fulfill`)}</div>`
-        + `</div>`
-      : "";
+    const d = R.drives.find(x => x.name === s.drive), di = R.drives.indexOf(d), own = s.drive === OWN_PICK;
+    const intro = R.notes.driveIntro || "";
+    const goal = (name, body) => `<div class="fd-goal"><b>${name}</b>${body}</div>`;
+    const done = (d || own) && s.e2 ? `<button class="btn small outline" data-action="drive-done" data-tip="Mark 2 Experience, then choose a new Drive.">${ico("flag")} Fulfilled (+2 Experience)</button>` : "";
 
     return section(
       "quirksDrive",
       label("secQuirksDrive", "Flaws & Drive"),
-      `<div class="qd">
-      <div class="qd-panel wide">
-        <div class="qd-head"><span class="label">${label("secQuirks", "Flaws")}</span></div>
-        <div class="qd-grid">${quirkList}</div>
-        <button class="add-btn" data-action="add-row" data-list="quirks" data-kind="quirk">＋ Add a Flaw</button>
-      </div>
-      <div class="qd-panel">
-        <div class="qd-head"><span class="label">${label("secDrive", "Drive")}</span></div>
-        <div class="qd-card">
-          ${groupedDropdown("drive", R.drives, "cat", "Pick a Drive").replace("</select>", ownOpt(s.drive) + "</select>")}
-          ${s.drive === OWN_PICK ? textBox("driveOwn.n", 'placeholder="Your Drive" aria-label="Your own Drive"') + textBox("driveOwn.t", 'placeholder="How you pursue it, and what fulfills it" aria-label="How you pursue it"') : ""}
-          ${details}
-          ${R.notes.driveIntro ? `<div class="hint">${formatRules(R.notes.driveIntro).replace(/^<p>|<\/p>$/g, "")}</div>` : ""}
-          ${(d || s.drive === OWN_PICK) && s.e2 ? `<button class="btn small outline" data-action="drive-done" data-tip="Mark 2 Experience, then choose a new Drive.">${ico("flag")} Fulfilled</button>${(s.drivesDone || []).length ? `<span class="hint"> Fulfilled before: ${escapeHtml(s.drivesDone.join(", "))}</span>` : ""}` : ""}
-          <label class="stack">${withTip(label("driveDetail", "Detail"), R.notes.driveDetail, "label")}${textBox("driveDetail")}</label>
+      `<div class="fd">
+      <div class="fd-part">
+        <div class="fd-head"><span class="label">${withTip(label("secDrive", "Drive"), intro)}</span>${s.drive ? upTick("driveUp", "you act on your Drive") : ""}</div>
+        <div class="fd-drive">
+          <div class="fd-pick">
+            ${groupedDropdown("drive", R.drives, "cat", "Pick a Drive", 'aria-label="Drive"', x => x.pursue).replace("</select>", ownOpt(s.drive) + "</select>")}
+            ${own ? textBox("driveOwn.n", 'placeholder="Your Drive" aria-label="Your own Drive"') : ""}
+            ${s.drive || s.driveDetail ? `<label class="fd-ask">${d && (d.ask || editingRules) ? ruleText(`ref.drives.${di}.ask`, { line: true, tag: "span" }) : withTip(label("driveDetail", "Detail"), R.notes.driveDetail)}${textBox("driveDetail", 'placeholder="Who or what it is for you"')}</label>` : ""}
+            ${(s.drivesDone || []).length ? `<span class="hint">Fulfilled before: ${escapeHtml(s.drivesDone.join("; "))}</span>` : ""}
+          </div>
+          <div class="fd-goals">
+            ${d ? goal("Pursue", ruleText(`ref.drives.${di}.pursue`)) + goal("Fulfill", ruleText(`ref.drives.${di}.fulfill`) + done)
+      : own ? goal("Pursue and Fulfill", textBox("driveOwn.t", 'placeholder="How you pursue it, and what fulfills it" aria-label="How you pursue it"') + done)
+      : `<div class="hint">${formatRules(intro).replace(/^<p>|<\/p>$/g, "")}</div>`}
+          </div>
         </div>
-        ${drawCharTags()}
       </div>
+      <div class="fd-part">
+        <div class="fd-head"><span class="label">${label("secQuirks", "Flaws")}</span><button class="btn small outline" data-action="add-row" data-list="quirks" data-kind="quirk">＋ Add a Flaw</button></div>
+        ${flaws ? `<div class="fd-flaws">${flaws}</div>` : ""}
+      </div>
+      ${drawCharTags()}
       </div>`
     );
   },
@@ -13821,7 +13833,8 @@ document.addEventListener("change", e => { if (e.target.dataset?.divColour && sh
     const item = o => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "bh-dd-opt" + (o.selected ? " on" : "") + (o.value === "" ? " empty" : "");
-      b.textContent = o.textContent; b.disabled = o.disabled || !!o.closest("optgroup")?.disabled; b.setAttribute("role", "option"); b.setAttribute("aria-selected", o.selected);
+      b.textContent = o.textContent; if (o.dataset.note) { const n = document.createElement("small"); n.textContent = " " + o.dataset.note; b.append(n); }
+      b.disabled = o.disabled || !!o.closest("optgroup")?.disabled; b.setAttribute("role", "option"); b.setAttribute("aria-selected", o.selected);
       b.addEventListener("click", ev => { ev.preventDefault(); pick(sel, o.value); });
       return b;
     };
@@ -14443,7 +14456,7 @@ document.addEventListener("click", e => {
     case "breather": breatherDialog(); break;
     case "breather-apply": applyBreather(); break;
     case "clear-field": { setField(el.dataset.path, ""); changed(true); break; }
-    case "drive-done": { const s = sheet(), e = e2(); if (!s.drive) break; const own = s.drive === OWN_PICK, n = own ? String(s.driveOwn?.n || "").trim() || "Your Drive" : s.drive; s.drivesDone = [...(s.drivesDone || []), n]; e.xp = (+e.xp || 0) + 2; s.drive = ""; if (own) delete s.driveOwn; changed(true); setStatus(`${n} fulfilled: +2 Experience. Choose a new Drive.`); break; }
+    case "drive-done": { const s = sheet(), e = e2(); if (!s.drive) break; const own = s.drive === OWN_PICK, n = own ? String(s.driveOwn?.n || "").trim() || "Your Drive" : s.drive; const about = String(s.driveDetail || "").trim(); s.drivesDone = [...(s.drivesDone || []), n + (about ? `: ${about}` : "")]; e.xp = (+e.xp || 0) + 2; s.drive = ""; s.driveDetail = ""; delete s.driveUp; if (own) delete s.driveOwn; changed(true); setStatus(`${n} fulfilled: +2 Experience. Choose a new Drive.`); break; }
     case "gm-round-end": { const g = gmData(); g.round = (+g.round || 1) + 1; gmSave(); render(); setStatus(`Round ${g.round}: give your warnings.`); break; }
     case "gm-round-reset": { const g = gmData(); g.round = 1; gmSave(); render(); break; }
     case "gm-clock-add": { const g = gmData(); (g.clocks = g.clocks || []).push({ name: "", size: +el.dataset.n, n: 0 }); gmSave(); render(); break; }
