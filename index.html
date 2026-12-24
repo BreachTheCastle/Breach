@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798084856687">
+<meta name="bh-build" content="1798085004594">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1747,8 +1747,12 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .e2-cond.on { background: color-mix(in srgb, #a8322a 9%, transparent); border-radius: 6px; margin: 0 -6px; padding-left: 6px; padding-right: 6px; }
 /* Your turn runs across the sheet in columns. */
 [data-section="turn"] .e2-rules { columns: 3 270px; column-gap: 28px; } [data-section="turn"] .e2-rules > p:first-child { margin-top: 0; } [data-section="turn"] .e2-rules li { break-inside: avoid; } [data-section="turn"] .e2-rules p:has(+ ul) { break-after: avoid; }
+.att-slot { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 3px 0; border-bottom: 1px dotted var(--line, #d8c9a8); } .att-slot .btn { margin-left: auto; } .att-slot select, .att-slot .bh-dd { flex: 1; min-width: 0; }
+.att-slot .rc-name { font-size: 15.5px; } .att-n { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border: 2px solid var(--accent); border-radius: 50%; font-size: 13px; font-weight: 700; color: var(--accent); } .att-slot.on .att-n { background: var(--accent); color: var(--paper); }
+.blk-from { font-weight: 400; } .blk-from::before { content: "· "; } .section-head .cond-view { color: inherit; border-color: currentColor; background: none; }
+.pick-note { margin-top: 4px; font-size: 14px; } .pick-note .write { flex: 1; min-width: 0; }
 /* At Hand: Moves, cards and items, a line each. */
-.ah-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 12px 24px; align-items: start; }
+.ah-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 24px; align-items: start; }
 .ah-head { display: flex; align-items: center; gap: 8px; min-height: 32px; border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
 .ah-head .label { font-size: 15px; } .ah-count { color: var(--muted, #7a6a55); font-size: 13px; } .ah-head .ah-add, .ah-head .bh-dd { margin-left: auto; flex: 0 0 auto; width: 92px; } .ah-head button.ah-add { width: auto; }
 .ah-row { border-bottom: 1px dotted var(--line, #d8c9a8); border-left: 4px solid var(--cc); padding-left: 8px; margin-top: 3px; }
@@ -2197,6 +2201,7 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
 .section.spec-off > .section-body { opacity: .6; }
 .ico { width: 1.1em; height: 1.1em; vertical-align: -.18em; display: inline-block; flex: none; }
 .session-bar .ico, .tv-top .ico, .top-menu .ico { color: var(--gold, #b8902e); }
+:is([data-look], [data-theme="dark"]) :is(.session-bar, .tv-top) .ico { color: currentColor; }
 .cost.c-adv { --cc2: #2f6b3a; } .cost.c-adv::before { content: "▲"; }
 .cost.c-seal { --cc2: #6b4a1d; } .cost.c-seal::before { content: "◉"; }
 .cost.c-strain { --cc2: #7a3b12; } .cost.c-strain::before { content: "▮"; }
@@ -2805,7 +2810,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798084856687"></script>
+<script src="rules.js?v=1798085004594"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -3260,7 +3265,7 @@ return { LOOKS, use, art, stats, levels, after, rolled, turn, get look() { retur
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798084856687"></script>
+<script src="cloud.js?v=1798085004594"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -5310,9 +5315,13 @@ function fillConditions(board) {
   set(0);
   const r = el.getBoundingClientRect(), after = [...board.children].map(x => x.getBoundingClientRect()).filter(x => x.height && x.top >= r.bottom - 2 && x.left < r.right - 2 && x.right > r.left + 2);
   const room = (after.length ? Math.min(...after.map(x => x.top)) : r.bottom) - r.bottom - 16;
-  if (room < 60) return;
+  const btn = el.querySelector("[data-action=cond-view]"), say = () => { if (btn) { const long = el.classList.contains("roomy"); btn.textContent = long ? "Shorten" : "Show all text"; btn.dataset.to = long ? "short" : "long"; } };
+  // The player's own choice wins over the room there is.
+  if (prefs.condView) { set(prefs.condView === "long" ? 1 : 0); say(); return; }
+  if (room < 60) { say(); return; }
   // In full in one column if it fits, then two, then without how each ends, else just the names.
   for (const mode of [1, 2, 3, 0]) { set(mode); if (el.getBoundingClientRect().height - r.height <= room + (mode > 1 ? 60 : 0)) break; }
+  say();
 }
 
 /**
@@ -8032,7 +8041,7 @@ const SHEET_SECTIONS = {
         ...(p.counters || []).map((c, j) => meter(c.label || "Uses", stepper(`inv.${idx}.counters.${j}.n`, 0, +c.max > 0 ? +c.max : 99, v => v + (+c.max > 0 ? " / " + c.max : ""), c.label || "Uses"))),
       ].join("");
       const tags = (info.tags || []).map(tagChip).join(" ");
-      return row("item:" + p.uid, "var(--accent)", escapeHtml(name) + (p.cname ? ` <span class="hint">(${escapeHtml(p.cname)})</span>` : ""), equippedArmor()?.uid === p.uid ? "Worn" : p.area === "hands" ? "In hand" : "",
+      return row("item:" + p.uid, "var(--accent)", escapeHtml(name) + (p.cname ? ` <span class="hint">(${escapeHtml(p.cname)})</span>` : ""), (hasTag(info, "Attune") && !p.attuned ? "Not Attuned" : p.attuned ? "Attuned" : "") || (equippedArmor()?.uid === p.uid ? "Worn" : p.area === "hands" ? "In hand" : ""),
         `${tags ? `<div class="pin-tags">${tags}</div>` : ""}<div class="rules">${p.custom?.details != null && info.blankinfo ? formatRules(p.custom.details) : itemBoxes(itemDetailHtml(detailsWithoutTags(p)), p)}</div>
         <div class="row">${p.uses != null && capped ? `<button class="btn small outline" data-action="pin-refill" data-uid="${escapeHtml(p.uid)}">Refill</button>` : ""}<button class="btn small outline" data-action="item-pin" data-uid="${escapeHtml(p.uid)}" aria-label="Unpin ${escapeHtml(name)}">Unpin</button></div>`,
         { under: meters ? `<span class="ah-meters">${meters}</span>` : "" });
@@ -8044,6 +8053,7 @@ const SHEET_SECTIONS = {
       + col("Moves", moves.length || "", moveAdd, moveRows, `Pin the Moves you use most here, or press ${ico("pin")} beside any Move, Talent, Path Move, Bond or Struggle.`)
       + col("Loadout cards", `${cards.filter(r => !freeCard(r.c)).length} of ${domainSlots()}`, `<button class="btn small outline ah-add" data-action="guide-go" data-t="domains" data-sec="">Change</button>`, cardRows, "No cards in your loadout yet.")
       + col("Items", items.length || "", itemAdd, itemRows, "Items in your hands, armor you wear and anything with Uses show up here.")
+      + `<div class="ah-col" id="attuneCol"><div class="ah-head">${withTip("Attunement", ATTUNE_TIP, "label")}<span class="ah-count">${attunedCount()} of ${ATTUNE_MAX}</span></div>${attuneSlots()}</div>`
       + `</div>`, { notes: false });
   },
 
@@ -8154,7 +8164,7 @@ const E2_ARMOR_TAGS = ["Blunt", "Slash", "Pierce", "Fire", "Cold"];
 const e2HpMax = () => Math.max(1, (+charClass()?.hpBase || 8) + (+sheet()?.e2?.hpAdj || 0) - (+sheet()?.e2?.hunger || 0));
 const e2Half = m => Math.floor(m / 2);
 const e2Quarter = m => Math.max(1, Math.floor(m / 4));
-const e2ThreeQ = m => Math.ceil(m * 3 / 4);
+const e2ThreeQ = m => Math.floor(m * 3 / 4);
 /** The three Wound thresholds, one for each Debility box. */
 const e2Thr = m => [{ k: "t", n: e2ThreeQ(m), mark: "¾", name: "three-quarters" }, { k: "h", n: e2Half(m), mark: "½", name: "half" }, { k: "q", n: e2Quarter(m), mark: "¼", name: "a quarter" }];
 /* Only what the current Level reaches counts: a Feat picked at Level 6 stays on the sheet after a
@@ -8495,7 +8505,7 @@ function e2Blocks() {
   const a = equippedArmor(); if (!a) return [];
   const held = (sheet().inv || []).filter(p => p.area === "hands");
   const out = [];
-  for (const p of [a, ...held]) for (const g of itemInfo(p).tags || []) { const m = /^#Block \((\d+) ([^)]+)\)/.exec(g); if (m && !out.some(o => o.x === +m[1] && o.type === m[2])) out.push({ x: +m[1], type: m[2] }); }
+  for (const p of [a, ...held]) for (const g of itemInfo(p).tags || []) { const m = /^#Block \((\d+) ([^)]+)\)/.exec(g); if (m && !out.some(o => o.p === p && o.x === +m[1] && o.type === m[2])) out.push({ p, x: +m[1], type: m[2], from: p.custom?.name || itemInfo(p).name, worn: p === a }); }
   return out;
 }
 /* One #Block per hit: after a Block, the buttons wait until Take hit. */
@@ -8503,7 +8513,7 @@ let e2Blocked = false;
 function e2BlockButtons() {
   const a = equippedArmor(), b = e2Blocks(); if (!a || !b.length) return "";
   const left = e2Blocked ? 0 : +a.uses || 0;
-  return b.map(k => `<button class="btn small outline" data-action="e2-block" data-x="${k.x}" data-type="${escapeHtml(k.type)}"${left ? "" : " disabled"} title="Mark a Use of your armor: take ${k.x} less ᴅᴍɢ from a ${escapeHtml(k.type)} hit">${ico("shield")} Block ${k.x} ${escapeHtml(k.type)}</button>`).join("");
+  return b.map(k => `<button class="btn small outline" data-action="e2-block" data-x="${k.x}" data-type="${escapeHtml(k.type)}"${left ? "" : " disabled"} title="${escapeHtml(k.from)}. Mark a Use of ${k.worn ? "it" : "the armor you wear"}: take ${k.x} less ᴅᴍɢ from ${k.type === "All" ? "any hit" : "a " + escapeHtml(k.type) + " hit"}">${ico("shield")} Block ${k.x} ${escapeHtml(k.type)} <span class="blk-from">${escapeHtml(k.from)}</span></button>`).join("");
 }
 /** Brawn an armor needs: its written "Encumbered if Brawn < N", else its category (Featherweight 1, Medium 2, Heavy 3; #Unburdened needs none). */
 function armorBrawn(info) {
@@ -8526,7 +8536,7 @@ function e2ArmorHtml() {
   const info = itemInfo(a), max = a.usesMax ?? info.uses; if (a.uses == null) a.uses = max != null ? +max : 0;
   const i = sheet().inv.indexOf(a), tags = (info.tags || []).join(" ");
   return `<div class="row armor-pick">${sel}<span class="row" style="gap:4px"><span class="label">Uses</span>${stepper(`inv.${i}.uses`, 0, max != null ? +max : 99, null, "Armor Uses")}${max != null ? `<span class="hint">of ${escapeHtml(max)}</span>` : ""}</span></div>
-    ${e2Blocks().length ? `<div class="hint keep">${e2Blocks().map(k => `<b>#Block:</b> mark a Use to take ${k.x} less ᴅᴍɢ from one ${escapeHtml(k.type)} hit`).join("<br>")}</div>` : ""}
+    ${e2Blocks().length ? `<div class="hint keep">${e2Blocks().map(k => `<b>${escapeHtml(k.from)}, #Block:</b> mark a Use${k.worn ? "" : " of the armor you wear"} to take ${k.x} less ᴅᴍɢ from one ${k.type === "All" ? "hit of any type" : escapeHtml(k.type) + " hit"}`).join("<br>")}</div>` : ""}
     ${tags ? `<div class="rules e2-armor-tags">${formatRules(tags)}</div>` : `<div class="hint">This armor has no tags: it doesn't stop ᴅᴍɢ.</div>`}
     ${(() => { const need = armorBrawn(info), have = +e2().stats?.Brawn || 0; return need ? (have < need ? `<div class="callout bad">Needs Brawn ${need}; yours is ${have}. You're <b>Encumbered</b> while you wear it.</div>` : `<div class="hint keep">Needs Brawn ${need}; yours is ${have}.</div>`) : `<div class="hint keep">Needs no Brawn.</div>`; })()}`;
 }
@@ -8550,7 +8560,7 @@ function e2WoundsSection() {
     <div class="e2-hp-track" role="group" aria-label="HP track">${track}</div>
     ${e2StrainHtml()}
     <div class="row e2-extra"><div class="row e2-thp">${withTip('<span class="label">Temp HP</span>', "**Temp HP.** Extra HP that some rules give you. Hits take it first, and losing it never counts toward a Wound, so it never makes you mark a Debility. It doesn't stack: keep the higher. It's gone when you *Make Camp* unless the rule says otherwise.")}${stepper("e2.thp", 0, 99, null, "Temp HP")}</div>${e2BreathHtml()}</div>
-    <div class="e2-hp-key hint keep">${thr.map(x => `<span class="thr-key">${x.mark}</span> Wound at ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
+    <div class="e2-hp-key hint keep">Wound when you drop to ${thr.map(x => `<span class="thr-key">${x.mark}</span> ${x.n}`).join(" &nbsp; ")}${cap < m ? ` &nbsp; <span class="cap-key"></span> an untreated Debility holds you at ${cap}` : ""}</div>
     <div class="row e2-hp-tools"><input class="write" id="e2HitAmt" type="number" min="0" inputmode="numeric" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:64px"><button class="btn small" data-action="e2-hit">Take hit</button>
       <input class="write" id="e2HealAmt" type="number" min="0" inputmode="numeric" placeholder="HP" aria-label="HP regained" style="width:56px"><button class="btn small outline" data-action="e2-heal">Heal</button>
       ${e2BlockButtons()}<button class="btn small outline" data-action="e2-wound" title="A Critical on you gives a Wound">Take a Wound</button></div>
@@ -8616,7 +8626,7 @@ function e2CondSection() {
   return section("conditions", "Conditions", list.filter(c => E2_CLEARABLE.includes(c.name)).map(c => row(c)).join("")
     + `<div class="e2-others">${list.filter(c => !E2_CLEARABLE.includes(c.name)).map(c => row(c, true)).join("")}</div>`
     + (isHauling() && !e.conds.Encumbered ? `<div class="hint">You're carrying more than you can: mark Encumbered.</div>` : "")
-    + (armorTooHeavy() && !e.conds.Encumbered ? `<div class="hint">Your armor needs more Brawn than you have: you're Encumbered while you wear it.</div>` : ""));
+    + (armorTooHeavy() && !e.conds.Encumbered ? `<div class="hint">Your armor needs more Brawn than you have: you're Encumbered while you wear it.</div>` : ""), { extra: `<button class="btn small outline cond-view" data-action="cond-view" data-to="long">Show all text</button>` });
 }
 
 /** Your turn: the Your Turn reference card, on the sheet. */
@@ -8625,6 +8635,16 @@ function e2TurnSection() {
   return section("turn", label("secTurn", "Your turn"),
     `<div class="rules e2-rules">${yt ? e2md(yt.md) : ""}</div>`
     + `<div class="hint">The whole fight is on Rules → Combat.</div>`);
+}
+
+/** What you chose for a Feat, Feature or capstone that lets you choose, and room for notes on any of them. */
+function e2PickNote(x) {
+  if (x.name === "Another Way") {
+    const f = sheet().move?.fields || {}, way = f.w4p === OWN_PICK ? "My own" : f.w4p, look = String(f.w4 || "").trim();
+    return `<div class="row pick-note"><span class="label">Your choice</span>${way || look ? `<b>${escapeHtml(way || "No option yet")}</b>${look ? `<span>${escapeHtml(look)}</span>` : ""}` : `<span>none yet</span>`}<button class="btn small outline" data-action="guide-go" data-t="sheet" data-sec="startingMove">${way || look ? "Change" : "Choose"} it in Living Power</button></div>`;
+  }
+  const key = dotless(x.name);
+  return `<div class="stack pick-note">${/\bChoose\b/.test(x.text) ? `<label class="row"><span class="label">Your choice</span>${textBox(`e2.picks.${key}`, 'placeholder="What you chose"')}</label>` : ""}<div>${notesBox(`e2.pickNotes.${key}`, "Add notes", { min: 50, placeholder: "Details, uses, how it works for you" })}</div></div>`;
 }
 
 function e2LevelsSection() {
@@ -8636,7 +8656,7 @@ function e2LevelsSection() {
   const table = k.levels.map((t, i) => `<div class="e2-lv${i + 1 <= lv ? " got" : ""}"><b>${i + 1}</b> ${escapeHtml(t)}</div>`).join("");
   const usedTick = x => /\bonce (?:per|a) (?:scene|camp|session|fight)\b/i.test(stripMarks(x.text)) ? (() => { const w = SCOPE_WORD[usedScope(x.text)]; return `<label class="row hint">${tickBox(`e2.used.${dotless(x.name)}`, false, `${x.name} used this ${w}`)} used this ${w}</label>`; })() : "";
   const needTxt = x => { const n = e2FeatNeeds(s.cls, x.name); return n && !Object.values(e.feats || {}).includes(n) ? `<div class="hint bad">You need ${escapeHtml(n)} first: this Feat does nothing until you take it.</div>` : ""; };
-  const pick = (path, list, empty) => { const cur = getField(path); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint keep">${e2fmt(x.text)}</div>${needTxt(x)}${usedTick(x)}` : ""); };
+  const pick = (path, list, empty) => { const cur = getField(path); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint keep">${e2fmt(x.text)}</div>${needTxt(x)}${usedTick(x)}${e2PickNote(x)}` : ""); };
   const feats = k.featLevels.filter(L => L <= lv).map(L => `<div class="stack"><span class="label">Level ${L} Feat</span>${pick(`e2.feats.${L}`, k.feats.filter(f => f.name === e.feats[L] || !Object.values(e.feats).includes(f.name)), "Choose a Feat…")}</div>`).join("");
   const picks = (k.styleLevels || []).filter(L => L <= lv).length - (e2Version() === "Commander" ? 1 : 0), used = Object.values(e.styles || {}).reduce((n, x) => n + (x?.l ? 1 : 0) + (x?.m ? 1 : 0), 0);
   const artsN = (si) => { const x = charClass().extras?.[si]; return x ? x.blocks.filter((b, bi) => b.ctl === "check" && getField(`extra.${si}.${bi}`)).length : 0; };
@@ -10033,6 +10053,15 @@ function drawItemDetail(p) {
 /** Attunement: items with #Attune only work once ticked here. Up to ATTUNE_MAX at a time. */
 const ATTUNE_MAX = 3;
 const attunedCount = () => (sheet()?.inv || []).filter(x => x.attuned).length;
+const ATTUNE_TIP = "**Attunement.** Some magic items only work while you're Attuned to them. Hold one while you *Take a Breather* or *Make Camp* to Attune. You can be Attuned to 3 items, and end one at any time.";
+/** The three Attunement slots: what fills each, or a list of what you carry. */
+function attuneSlots() {
+  const inv = sheet()?.inv || [], name = p => escapeHtml(p.custom?.name || itemInfo(p).name), on = inv.filter(p => p.attuned), off = inv.filter(p => !p.attuned && p.area !== "ground");
+  const opt = p => `<option value="${escapeHtml(p.uid)}">${name(p)}</option>`, need = off.filter(p => hasTag(itemInfo(p), "Attune")), rest = off.filter(p => !need.includes(p));
+  const list = (need.length ? `<optgroup label="Needs Attunement">${need.map(opt).join("")}</optgroup>` : "") + (rest.length ? `<optgroup label="Other items">${rest.map(opt).join("")}</optgroup>` : "");
+  return on.map((p, i) => `<div class="att-slot on"><span class="att-n">${i + 1}</span><b class="rc-name">${name(p)}</b><button class="btn small outline" data-action="item-attune" data-uid="${escapeHtml(p.uid)}" aria-label="End Attunement to ${name(p)}">End</button></div>`).join("")
+    + Array.from({ length: Math.max(0, ATTUNE_MAX - on.length) }, (_, i) => `<div class="att-slot"><span class="att-n">${on.length + i + 1}</span>${i ? `<span class="hint keep">Empty</span>` : list ? `<select class="write" data-attune-add aria-label="Attune to an item"><option value="">Attune to an item…</option>${list}</select>` : `<span class="hint keep">Empty. Items you carry can go here.</span>`}</div>`).join("");
+}
 function attuneRow(p, info) {
   if (!hasTag(info, "Attune") && !p.attuned) return "";
   const full = !p.attuned && attunedCount() >= ATTUNE_MAX;
@@ -10120,7 +10149,7 @@ function drawInventory() {
 
   return `<div class="inventory">
     <div class="stack" style="gap:16px">
-      ${section("inventory", label("secInventory", "Inventory"), body, { extra: `<b class="caps-lbl">Packs</b> ${used}/${total} · <b class="caps-lbl">Coin</b> ${coinTotal()}${attunedCount() ? ` · <b class="caps-lbl">Attuned</b> ${attunedCount()}/${ATTUNE_MAX}` : ""}`, onBoard: false })}
+      ${section("inventory", label("secInventory", "Inventory"), body, { extra: `<b class="caps-lbl">Packs</b> ${used}/${total} · <b class="caps-lbl">Coin</b> ${coinTotal()} · <b class="caps-lbl">Attuned</b> ${attunedCount()}/${ATTUNE_MAX}`, onBoard: false })}
       ${drawStartingGear()}
     </div>
     ${drawItemList(true)}
@@ -13188,6 +13217,7 @@ document.addEventListener("click", e => {
     case "hist-now": takeSnapshot(true); historyDialog(); setStatus("Snapshot saved"); break;
     case "hist-restore": restoreSnapshot(+el.dataset.i); break;
     case "moves-full": { prefs.movesFull = !prefs.movesFull; window.bhMovesFull = prefs.movesFull; store.set("bh-ui", prefs); render(); break; }
+    case "cond-view": { prefs.condView = el.dataset.to; store.set("bh-ui", prefs); packBoard(); break; }
     case "table-view": { prefs.tableView = !prefs.tableView; store.set("bh-ui", prefs); render({ top: true }); break; }
     case "play-toggle": { prefs.play = !prefs.play; store.set("bh-ui", prefs); render(); break; }
     case "glance-toggle": { prefs.hideGlance = !prefs.hideGlance; store.set("bh-ui", prefs); render(); break; }
@@ -14095,6 +14125,11 @@ document.addEventListener("change", e => {
   }
   if (s && (t.hasAttribute?.("data-ctag-text") || t.hasAttribute?.("data-ctag-color"))) { const i = +(t.dataset.ctagText ?? t.dataset.ctagColor); if (s.ctags?.[i]) { if (t.hasAttribute("data-ctag-text")) s.ctags[i].text = t.value; else s.ctags[i].color = t.value; changed(true); } return; }
   if (t.hasAttribute?.("data-card-note") && s) { if (t.value) { editRichDialog(t.value, "Card note"); } t.value = ""; return; }
+  if (t.hasAttribute?.("data-attune-add") && s) {
+    const p = s.inv.find(x => x.uid === t.value);
+    if (p && attunedCount() < ATTUNE_MAX) { p.attuned = true; changed(true); setStatus(`Attuned to ${p.custom?.name || itemInfo(p).name}`); }
+    return;
+  }
   if (t.hasAttribute?.("data-pin-add") && s) {
     const p = s.inv.find(x => x.uid === t.value);
     if (p) { p.pin = true; changed(true); }
