@@ -2528,6 +2528,147 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 .np-fcard [data-action="n2-f-del"] { position: absolute; top: 6px; right: 8px; }
 .e2-sb-row.key .chip.strong { width: auto; border: 0; font-style: italic; }
 </style>
+<style>
+@media screen {
+/* ============================================================================
+   Looks (see BHLook). Every rule needs html[data-look], so the normal site is untouched.
+   ============================================================================ */
+#lk-fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 9650; pointer-events: none; }
+#lk-big { position: fixed; inset: 0; z-index: 9640; display: grid; place-items: center; pointer-events: none; padding-bottom: 14vh; }
+#lk-big > div { display: grid; gap: 4px; text-align: center; } #lk-big strong { font-weight: 400; line-height: 1; } #lk-big span { font-size: 22px; }
+#lk-mood { position: fixed; inset: 0; z-index: 9630; pointer-events: none; }
+#lk-mood.mAngry { background: radial-gradient(transparent 50%, #c0180fcc); } #lk-mood.mExhausted { background: linear-gradient(#0c0e18, transparent 38% 62%, #0c0e18); }
+#lk-mood.mAshamed { background: radial-gradient(circle at 50% 45%, transparent 20%, #2a2233dd); } #lk-mood.mAfraid { background: radial-gradient(transparent 26%, #05030af2); }
+#lk-mood.mTorn::before, #lk-mood.mTorn::after { content: ""; position: absolute; inset: 0; background: #120e0c; clip-path: polygon(100% 0,100% 100%,96% 100%,93% 88%,97% 79%,91% 68%,95% 57%,90% 47%,95% 36%,91% 24%,96% 13%,92% 0); } #lk-mood.mTorn::after { transform: scaleX(-1); }
+.lk-k { position: absolute; left: -40%; width: 180%; background: #0b0a0a; font-style: normal; } .lk-k.k1 { top: -20%; height: 62%; } .lk-k.k2 { top: 60%; height: 75%; }
+.lk-k.k3 { top: 33%; height: 34%; background: #f4ecd8; border-block: 12px solid var(--lk-hi, #c8372d); color: #0b0a0a; display: flex; align-items: center; justify-content: center; gap: .35em; white-space: nowrap; font: 800 clamp(58px, 15vw, 190px)/1 "Bodoni Moda", Didot, Georgia, serif; text-transform: uppercase; letter-spacing: -.02em; }
+.lk-k b { flex: none; font-weight: inherit; } .lk-k b:nth-child(odd) { color: var(--lk-hi, #c8372d); }
+.lk-s1, .lk-s2 { position: absolute; inset: -10% -30%; } .lk-s1 { background: linear-gradient(90deg, #fff3d6 0 5px, #ff9a3c 5px 14px, #0b0708 14px calc(100% - 14px), #ff9a3c 0); } .lk-s2 { background: var(--lk-hi, #c8372d); }
+.lk-p { position: absolute; height: 12.7%; border: 3px solid #16141c; box-sizing: border-box; }
+
+/* Shared by all four */
+[data-look] .banner-top { position: relative; overflow: hidden; gap: 10px 22px; padding: 16px 20px; isolation: isolate; }
+[data-look] .banner-top > * { position: relative; z-index: 1; }
+[data-look] .lk-art { flex: none; transform-origin: 50% 0; } [data-look] .lk-art svg { display: block; width: 100%; overflow: visible; }
+[data-look] .name-line { display: grid; gap: 2px; } [data-look] .name-input { width: 100%; max-width: 620px; border-bottom-color: transparent; overflow: visible; } [data-look] .name-input:hover, [data-look] .name-input:focus { border-bottom-color: currentColor; }
+[data-look] .portrait-slot { width: 52px; height: 52px; align-self: end; font-size: 10px; }
+[data-look] .e2-hp-track { gap: 6px 5px; margin: 14px 0 24px; } [data-look] .e2-hp-box i { top: auto; bottom: -18px; font-size: 12px; background: none; color: inherit; }
+[data-look] .lk-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 6px; margin: 4px 0 10px; container-type: inline-size; }
+[data-look] .lk-stat { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; min-width: 0; transition: transform .2s; } [data-look] .lk-stat:hover { transform: translateY(-3px); } [data-look] .lk-stat b { font-size: 13px; font-weight: 700; }
+[data-look] .topbar { background: var(--lk-top); border-bottom-color: var(--gold); } [data-look] body::before { background: var(--lk-top); }
+[data-look] .section-head { background: var(--lk-head); color: var(--lk-onhead); } [data-look] .dialog-head { background: var(--lk-head); color: var(--lk-onhead); } [data-look] .dialog-head .remove { color: inherit; }
+[data-look] .section-head h2, [data-look] .dialog-head, [data-look] .sheet-divider .sd-name, [data-look] .brand { font-family: var(--lk-disp); font-weight: var(--lk-dw); letter-spacing: 0; }
+[data-look] .section-head h2 { font-size: calc(19px * var(--lk-ds)); } [data-look] .dialog-head { font-size: calc(21px * var(--lk-ds)); } [data-look] .sheet-divider .sd-name { font-size: calc(28px * var(--lk-ds)); } [data-look] .brand { font-size: calc(22px * var(--lk-ds)); }
+[data-look] .section[data-section^="path-"] .section-head h2, [data-look] .section[data-section^="rp-"] .section-head h2 { font-size: calc(29px * var(--lk-ds)); }
+[data-look] .rc-name { font-family: var(--lk-disp); font-weight: var(--lk-dw); font-size: calc(22px * var(--lk-ds)); line-height: 1.1; }
+[data-look] .btn:not(.outline):not(.cw-create) { background: var(--lk-btn); color: var(--lk-onbtn); } [data-look] .btn.outline { color: var(--accent); }
+[data-look] .fchip[aria-pressed="true"], [data-look] .rn-g[aria-pressed="true"], [data-look] .item-chips .fchip.on { background: var(--lk-btn); color: var(--lk-onbtn); border-color: var(--lk-btn); }
+[data-look] .fchip.fchip[aria-pressed="true"], [data-look] .rn-g.rn-g[aria-pressed="true"] { color: var(--lk-onbtn) !important; }
+[data-look] .btn.outline[aria-pressed="true"] { color: var(--paper); background: var(--accent); }
+[data-look="hall"] .e2-turn, [data-look="hall"] .res-chip { color: #ffdf9c !important; border-color: #8f7248 !important; }
+[data-look="oath"] :is(.st-BRA, .st-INT, .st-WIL, .st-CUN), [data-look="hall"] :is(.st-BRA, .st-INT, .st-WIL, .st-CUN) { filter: brightness(1.65) saturate(.85) !important; }
+[data-look] .sheet-divider .sd-ico { background: var(--lk-btn); color: var(--lk-onbtn); }
+[data-look] #lk-big strong { font-family: var(--lk-disp); font-weight: var(--lk-dw); }
+@container (max-width: 430px) { [data-look]:not([data-look="oath"]) .lk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  [data-look] .topbar .brand { font-size: 0; } [data-look] .tabs { background: var(--lk-top); }
+  [data-look]:not([data-look="oath"]) .lk-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-look] .banner-top { padding: 14px 12px; gap: 10px 12px; } [data-look] .identity { flex: 1 1 150px; }
+}
+
+/* ---------- Black banner ---------- */
+:root[data-look="oath"] { color-scheme: dark; --bg: #0b0a0a; --paper: #171412; --ink: #e6dac0; --muted: #b7a98c; --faint: #8f8370; --rule: #453d33; --accent: color-mix(in srgb, var(--lk-hi) 55%, #ffe9d0); --tint: color-mix(in srgb, var(--lk-hi) 15%, #171412); --tint2: color-mix(in srgb, var(--lk-hi) 34%, #171412);
+  --write: #26211b; --write-edge: #6d614c; --write-ink: #f1e3bf; --stripe: #1f1b17; --card: #211c18; --card-edge: #8b7d62; --cell: #100e0c; --cell-edge: #453d33; --gold: #d9c7a0; --gold-hi: #f1e3bf; --highlight: #f4ecd8;
+  --serif: "Zilla Slab", Georgia, serif; --caps: "Zilla Slab", Georgia, serif; --lk-disp: "Pirata One", "Alegreya", serif; --lk-dw: 400; --lk-ds: 1.18; --lk-top: #0b0a0a; --lk-head: color-mix(in srgb, var(--lk-hi) 68%, #000); --lk-onhead: #fff; --lk-btn: #d9c7a0; --lk-onbtn: #0b0a0a; }
+[data-look="oath"] body { background: radial-gradient(1000px 620px at 50% 160px, #38312a, transparent) fixed, #0b0a0a; }
+[data-look="oath"] .banner { border-color: #6d614c; } [data-look="oath"] .banner-top { min-height: 318px; background: radial-gradient(75% 130% at 22% 40%, #463d32, #100e0d); }
+[data-look="oath"] .lk-pennant { width: 172px; margin: 6px 26px 0 34px; z-index: 2; } [data-look="oath"] .spokes { transform-origin: 120px 185px; }
+[data-look="oath"] .banner-top > .lk-sash { position: absolute; z-index: 0; left: -10%; width: 120%; height: 62px; bottom: 34px; transform: rotate(-5deg); }
+[data-look="oath"] .name-input { font: 400 clamp(46px, 7vw, 84px)/1 var(--lk-disp); color: #f1e3bf; text-shadow: 3px 3px 0 #0b0a0a, -2px -2px 0 #0b0a0a, 3px -2px 0 #0b0a0a; }
+[data-look="oath"] .class-title { justify-self: start; font: 700 19px/1.2 var(--serif); letter-spacing: 0; padding: 5px 24px; background: color-mix(in srgb, var(--lk-hi) 78%, #000); color: #fff; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%); }
+[data-look="oath"] .class-blurb, [data-look="oath"] .pronouns-input, [data-look="oath"] .level-box { background: #0b0a0ae0; padding: 3px 10px; justify-self: start; opacity: 1; } [data-look="oath"] .level-box { padding: 10px 14px; outline: 1px solid #6d614c; }
+[data-look="oath"] .section, [data-look="oath"] .rcard, [data-look="oath"] .cguide, [data-look="oath"] .banner, [data-look="oath"] .dialog { border-radius: 0; } [data-look="oath"] .btn, [data-look="oath"] .write, [data-look="oath"] .fchip, [data-look="oath"] .rn-g { border-radius: 2px; }
+[data-look="oath"] #main { counter-reset: lk; } [data-look="oath"] #main .section:not(.sheet-divider) { counter-increment: lk; } [data-look="oath"] .section-head { padding: 5px 10px 5px 6px; min-height: 40px; box-shadow: inset 0 -3px 0 #d9c7a0; }
+[data-look="oath"] #main .section:not(.sheet-divider) > .section-head::before { content: counter(lk, upper-alpha); flex: none; display: grid; place-items: center; min-width: 32px; height: 32px; border-radius: 16px; background: #f4ecd8; color: #0b0a0a; font: 700 17px/1 var(--serif); box-shadow: 0 0 0 2px #0b0a0a; }
+[data-look="oath"] .rcard { border-top: 0; padding-top: 0; } [data-look="oath"] .rcard .rc-head { margin: 0 -14px 8px; padding: 8px 14px; background: #d9c7a0; align-items: center; } [data-look="oath"] .rcard .rc-head * { color: #0b0a0a !important; } [data-look="oath"] .rcard .rc-head .e2-turn { border-radius: 0; background: #f4ecd8; }
+[data-look="oath"] .sheet-divider .sd-line { border-bottom: 3px solid #d9c7a0; } [data-look="oath"] .sheet-divider .sd-name { color: #f1e3bf !important; } [data-look="oath"] .sheet-divider .sd-ico { border-radius: 0; transform: rotate(45deg) scale(.8); } [data-look="oath"] .sheet-divider .sd-ico > * { transform: rotate(-45deg); }
+[data-look="oath"] .e2-hp-track { gap: 4px 3px; padding: 0 9px; } [data-look="oath"] .e2-hp-box { width: 31px; height: 62px; border: 0; border-radius: 0; background: #2a241f; color: #cbbb98; font-size: 14px; transform: skewX(-14deg); } [data-look="oath"] .e2-hp-box.on { color: #fff; background: linear-gradient(#f4ecd8 0 12%, color-mix(in srgb, var(--lk-hi) 88%, #000) 12%); } [data-look="oath"] .e2-hp-box span { transform: skewX(14deg); padding-bottom: 7px; } [data-look="oath"] .e2-hp-box i { color: #e6dac0; }
+[data-look="oath"] .e2-hp-box.on:nth-child(odd) { box-shadow: 0 5px 0 -1px color-mix(in srgb, var(--lk-hi) 60%, #000); } [data-look="oath"] .e2-hp-box.on:nth-child(3n) { box-shadow: 0 -5px 0 -1px #f4ecd8; }
+[data-look="oath"] .lk-stats { display: block; position: relative; width: min(100%, 350px); aspect-ratio: 1; margin: 0 auto 10px; } [data-look="oath"] .ring { position: absolute; inset: 0; width: 100%; height: 100%; } [data-look="oath"] .reach { fill: var(--lk-hi); fill-opacity: .72; stroke: #d9c7a0; stroke-width: 2.5; }
+[data-look="oath"] .lk-stat { position: absolute; translate: -50% -50%; width: 88px; gap: 0; } [data-look="oath"] .lk-stat .num { display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; font: 400 34px/1 var(--lk-disp); background: #0b0a0a; color: #f1e3bf; box-shadow: 0 0 0 3px #d9c7a0, 0 0 0 6px #171412, 0 0 0 7px #6d614c; } [data-look="oath"] .lk-stat.key .num { background: #d9c7a0; color: #0b0a0a; } [data-look="oath"] .lk-stat b { margin-top: 8px; padding: 0 7px; font-size: 14px; background: #0b0a0a; color: #d9c7a0; } [data-look="oath"] .lk-stat.key b { background: #d9c7a0; color: #0b0a0a; }
+[data-look="oath"] .lk-stat:nth-of-type(1) { left: 50%; top: 13.5%; } [data-look="oath"] .lk-stat:nth-of-type(2) { left: 82%; top: 32%; } [data-look="oath"] .lk-stat:nth-of-type(3) { left: 82%; top: 70%; } [data-look="oath"] .lk-stat:nth-of-type(4) { left: 50%; top: 88%; } [data-look="oath"] .lk-stat:nth-of-type(5) { left: 18%; top: 70%; } [data-look="oath"] .lk-stat:nth-of-type(6) { left: 18%; top: 32%; }
+.lk-web { position: relative; width: min(100%, 380px); margin: 0 auto; aspect-ratio: 360/400; } .lk-web svg { position: absolute; inset: 0; width: 100%; height: 100%; } .lk-web path { fill: none; stroke: #6d614c; stroke-width: 3; } .lk-web path.on { stroke: var(--lk-hi); stroke-width: 6; }
+.lk-web span { position: absolute; translate: -50% -50%; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #0b0a0a; color: #cbbb98; font: 400 23px/1 var(--lk-disp); text-decoration: none; box-shadow: 0 0 0 2px #6d614c; } .lk-web span.on { background: var(--lk-hi); color: #fff; box-shadow: 0 0 0 3px #0b0a0a, 0 0 0 5px var(--lk-hi); } .lk-web span.cur { box-shadow: 0 0 0 3px #0b0a0a, 0 0 0 6px #f4ecd8; }
+[data-look="oath"] #lk-big > div { width: 120vw; padding: 18px 0 24px; background: #f4ecd8; color: #0b0a0a; rotate: -7deg; box-shadow: 0 -12px 0 var(--lk-hi), 0 12px 0 var(--lk-hi); } [data-look="oath"] #lk-big strong { font-size: clamp(52px, 11vw, 140px); } [data-look="oath"] #lk-big.t-failure > div, [data-look="oath"] #lk-big.t-despair > div { background: #8f1710; color: #fff; } [data-look="oath"] #lk-big.t-threat > div { background: #5d3787; color: #fff; } [data-look="oath"] #lk-big.t-triumph > div { background: #f0c860; }
+@media (min-width: 701px) {
+  [data-look="oath"] .tabs { gap: 0 4px; padding: 4px 0 5px; overflow-y: hidden; } [data-look="oath"] .tabs button { position: relative; padding: 5px 7px; font: 800 15px/1.2 "Bodoni Moda", Didot, Georgia, serif; font-style: normal; text-transform: uppercase; letter-spacing: -.01em; color: #d9c7a0; opacity: 1; border-radius: 0; transform: skewX(-9deg); }
+  [data-look="oath"] .tabs button[aria-selected="true"] { background: #f4ecd8; color: #0b0a0a; font-size: 18px; padding: 5px 13px; box-shadow: none; clip-path: polygon(0 8%, 4% 0, 30% 5%, 62% 0, 97% 6%, 100% 40%, 97% 63%, 100% 96%, 66% 100%, 38% 94%, 5% 100%, 2% 70%, 4% 42%); }
+  [data-look="oath"] .tabs button[data-t]:hover:not([aria-selected="true"]) { color: transparent; } [data-look="oath"] .tabs button[data-t]:hover:not([aria-selected="true"])::before, [data-look="oath"] .tabs button[data-t]:hover:not([aria-selected="true"])::after { content: attr(data-t); position: absolute; inset: 0; display: grid; place-items: center; color: #fff; } [data-look="oath"] .tabs button[data-t]:hover::before { clip-path: inset(0 0 50% 0); transform: translateX(-3px); } [data-look="oath"] .tabs button[data-t]:hover::after { clip-path: inset(50% 0 0 0); transform: translateX(3px); }
+}
+@media (max-width: 700px) { [data-look="oath"] .banner-top { min-height: 0; } [data-look="oath"] .lk-pennant { width: 128px; margin: 4px 10px 0 16px; } [data-look="oath"] .banner-top > .lk-sash { bottom: 46%; height: 44px; } [data-look="oath"] .name-input { font-size: 40px; } [data-look="oath"] .tabs button[aria-selected="true"] { background: #f4ecd8; color: #0b0a0a; border-radius: 0; } }
+
+/* ---------- Illuminated book ---------- */
+:root[data-look="book"] { color-scheme: light; --bg: #182a63; --paper: #fbf1d8; --ink: #231a2e; --muted: #5a4a3c; --faint: #85735c; --rule: #d3b678; --accent: color-mix(in srgb, var(--lk-hi) 62%, #200008); --tint: #f6e6bd; --tint2: #edd79c; --write: #fff8e4; --write-edge: #c99a2e; --write-ink: #231a2e; --stripe: #f5e6c2; --card: #fbf1d8; --card-edge: #a87622; --cell: #f3e2b8; --cell-edge: #d3b678; --gold: #c99a2e; --gold-hi: #f0cf77; --highlight: #1d3a86;
+  --lk-disp: "Grenze Gotisch", "Alegreya", serif; --lk-dw: 700; --lk-ds: 1.2; --lk-top: #14245a; --lk-head: #1d3a86; --lk-onhead: #ffe49a; --lk-btn: color-mix(in srgb, var(--lk-hi) 76%, #000); --lk-onbtn: #fff2cd; }
+[data-look="book"] body { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 0L44 22L22 44L0 22z' fill='none' stroke='%23c99a2e' stroke-opacity='.45'/%3E%3Cpath d='M22 15l2 5 5 2-5 2-2 5-2-5-5-2 5-2z' fill='%23c99a2e' fill-opacity='.65'/%3E%3C/svg%3E") #182a63; }
+[data-look="book"] .page { background: radial-gradient(circle at 50% 300px, #faf0d6, #f0deb4); padding: 24px max(24px, env(safe-area-inset-right, 0px)) 46px max(24px, env(safe-area-inset-left, 0px)); margin: 18px auto 40px; width: calc(100% - 24px); box-sizing: border-box; box-shadow: 0 0 0 2px #7d5a12, 0 0 0 7px #d9ae4a, 0 0 0 8px #7d5a12, 0 20px 50px #0008; }
+[data-look="book"] .bk-layer > main { box-shadow: 0 0 0 24px #f3e4bf; }
+[data-look="book"] .banner { background: none; border: 0; box-shadow: none; } [data-look="book"] .banner-top { background: none; color: var(--ink); overflow: visible; } [data-look="book"] .banner-body { outline: 1px solid var(--gold); }
+[data-look="book"] .lk-initial { position: relative; width: 156px; box-shadow: 0 0 0 3px #e2bb5c, 0 0 0 5px #7d5a12; } [data-look="book"] .lk-initial b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 124px/1 var(--lk-disp); color: #ffe49a; text-shadow: 0 2px 0 #6b4708, 2px 3px 0 #0005; }
+[data-look="book"] .name-input { font: 700 clamp(40px, 5.6vw, 66px)/1.05 var(--lk-disp); color: #1d3a86; } [data-look="book"] .name-input::placeholder, [data-look="book"] .pronouns-input::placeholder { color: #6a5f86; } [data-look="book"] .pronouns-input { color: var(--ink); border-bottom-color: #a87622; } [data-look="book"] .class-title { font: 700 29px/1.1 var(--lk-disp); letter-spacing: 0; color: var(--accent); }
+[data-look="book"] .banner-top .pip, [data-look="glass"] .banner-top .pip { border-color: var(--accent); } [data-look="book"] .banner-top .pip[aria-pressed="true"], [data-look="glass"] .banner-top .pip[aria-pressed="true"] { background: var(--accent); }
+[data-look="book"] .portrait-slot, [data-look="glass"] .portrait-slot { color: var(--ink); border-color: var(--accent); background: #fff6; }
+[data-look="book"] .section { border: 2px solid #1d3a86; border-radius: 0; box-shadow: 0 0 0 2px #f4e6c4, 0 0 0 3px #b9861d; } [data-look="book"] .section-head { min-height: 38px; box-shadow: inset 0 -3px 0 #c99a2e; }
+[data-look="book"] .sheet-divider .sd-line { border-bottom: 2px solid var(--gold); box-shadow: 0 4px 0 -2px var(--gold); } [data-look="book"] .sheet-divider .sd-name { color: #1d3a86 !important; }
+[data-look="book"] .rcard { background: #fffaea; border-color: #c99a2e; border-radius: 3px 18px; } [data-look="book"] .btn { border-radius: 3px 12px; } [data-look="book"] .pip { border-radius: 2px; rotate: 45deg; width: 14px; height: 14px; margin: 2px; }
+[data-look="book"] .cguide, [data-look="book"] .notice { background: #fffaea; }
+[data-look="book"] .tabs button { font: 500 20px/1 var(--lk-disp); letter-spacing: 0; opacity: 1; color: #f7e7b4; } [data-look="book"] .tabs button[aria-selected="true"] { background: #f6e8c6; color: #7a1712; }
+[data-look="book"] .e2-hp-track { padding: 2px 0 4px; background: linear-gradient(#4c6a2a, #4c6a2a) 0 22px / 100% 4px no-repeat; } [data-look="book"] .e2-hp-box { width: 44px; height: 46px; border: 0; background: none; align-items: center; padding: 0; color: #4d4322; font-size: 15px; isolation: isolate; } [data-look="book"] .e2-hp-box:nth-child(even) { top: 7px; } [data-look="book"] .e2-hp-box:nth-child(odd) { top: -5px; }
+[data-look="book"] .e2-hp-box::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 24px; height: 24px; translate: -50% -50%; border-radius: 50%; background: #e4d3a0; box-shadow: inset 0 0 0 2px #8a7a4c; } [data-look="book"] .e2-hp-box.on { color: #fff; text-shadow: 0 1px 2px #0009; background: none; }
+[data-look="book"] .e2-hp-box.on::before { width: 46px; height: 46px; border-radius: 0; box-shadow: none; background: radial-gradient(circle, color-mix(in srgb, var(--lk-hi) 65%, #200) 0 24%, var(--lk-hi) 25% 100%); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 48 48'%3E%3Cg id='a'%3E%3Ccircle cy='-13' r='10'/%3E%3Ccircle cx='12.4' cy='-4' r='10'/%3E%3Ccircle cx='7.6' cy='10.5' r='10'/%3E%3Ccircle cx='-7.6' cy='10.5' r='10'/%3E%3Ccircle cx='-12.4' cy='-4' r='10'/%3E%3Ccircle r='10'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-24 -24 48 48'%3E%3Ccircle cy='-13' r='10'/%3E%3Ccircle cx='12.4' cy='-4' r='10'/%3E%3Ccircle cx='7.6' cy='10.5' r='10'/%3E%3Ccircle cx='-7.6' cy='10.5' r='10'/%3E%3Ccircle cx='-12.4' cy='-4' r='10'/%3E%3Ccircle r='10'/%3E%3C/svg%3E") center / contain no-repeat; } [data-look="book"] .e2-hp-box i { color: #7a1712; text-shadow: none; bottom: -12px; }
+[data-look="book"] .lk-stat .num { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; font: 700 38px/1 var(--lk-disp); color: #1d3a86; background: #fff6db; box-shadow: inset 0 0 0 2px #7d5a12, inset 0 0 0 5px #e2bb5c, inset 0 0 0 6px #7d5a12; } [data-look="book"] .lk-stat.key .num { background: var(--lk-btn); color: #ffe9ae; }
+[data-look="book"] #lk-big > div { padding: 20px 46px 26px; background: radial-gradient(#fdf4da, #f0ddb2); color: #8a5c07; box-shadow: 0 0 0 2px #7d5a12, 0 0 0 8px #d9ae4a, 0 0 0 9px #7d5a12; } [data-look="book"] #lk-big strong { font-size: clamp(50px, 9vw, 110px); } [data-look="book"] #lk-big.t-failure > div, [data-look="book"] #lk-big.t-despair > div { color: #7a1712; } [data-look="book"] #lk-big.t-threat > div { color: #54307c; }
+@media (max-width: 700px) { [data-look="book"] .page { width: calc(100% - 16px); padding: 12px 10px 96px; margin-top: 14px; } [data-look="book"] .lk-initial { width: 108px; } [data-look="book"] .lk-initial b { font-size: 88px; } [data-look="book"] .name-input { font-size: 38px; } [data-look="book"] .bk-layer > main { box-shadow: 0 0 0 10px #f3e4bf; } }
+
+/* ---------- Candlelit hall ---------- */
+:root[data-look="hall"] { color-scheme: dark; --bg: #130c0d; --paper: #1f1616; --ink: #efe3d3; --muted: #c3b2a0; --faint: #96867a; --rule: #4d3a30; --accent: color-mix(in srgb, var(--lk-hi) 42%, #ffdca0); --tint: color-mix(in srgb, var(--lk-hi) 16%, #1f1616); --tint2: color-mix(in srgb, var(--lk-hi) 36%, #1f1616); --write: #2e2120; --write-edge: #7d6038; --write-ink: #fff0d2; --stripe: #281c1b; --card: #2a1e1d; --card-edge: #8f7248; --cell: #150e0e; --cell-edge: #4d3a30; --gold: #d9b569; --gold-hi: #ffdf9c; --highlight: #ffcf6e;
+  --serif: "Spectral", Georgia, serif; --caps: "Spectral", Georgia, serif; --lk-disp: "Texturina", "Spectral", serif; --lk-dw: 700; --lk-ds: .98; --lk-top: #0f090a; --lk-head: linear-gradient(90deg, color-mix(in srgb, var(--lk-hi) 58%, #000), #2a1b19); --lk-onhead: #fff0d2; --lk-btn: color-mix(in srgb, var(--lk-hi) 74%, #000); --lk-onbtn: #fff0d2; }
+[data-look="hall"] body { background: radial-gradient(900px 560px at 50% 180px, color-mix(in srgb, var(--lk-hi) 34%, #24130f), transparent) fixed, #130c0d; }
+[data-look="hall"] .banner { border-color: #6b5033; } [data-look="hall"] .banner-top { min-height: 262px; padding-top: 0; background: radial-gradient(60% 120% at 16% 20%, color-mix(in srgb, var(--lk-hi) 48%, #2a1510), #130c0d); }
+[data-look="hall"] .banner-top::before { content: ""; position: absolute; inset: 0; z-index: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='300'%3E%3Cpath d='M20 300V130Q20 50 95 10Q170 50 170 130V300z' fill='%23080405' fill-opacity='.42'/%3E%3Cpath d='M0 0h10v300H0zM180 0h10v300h-10z' fill='%23080405' fill-opacity='.55'/%3E%3C/svg%3E") 0 100% repeat-x; }
+[data-look="hall"] .lk-banner { width: 164px; align-self: flex-start; margin: 0 8px; } [data-look="hall"] .lk-lv { font: 700 26px var(--lk-disp); }
+[data-look="hall"] .name-input { font: 700 clamp(34px, 5vw, 60px)/1.1 var(--lk-disp); color: #fff0d2; } [data-look="hall"] .class-title { font: 500 23px/1.2 var(--lk-disp); letter-spacing: 0; color: #d9b569; } [data-look="hall"] .identity, [data-look="hall"] .level-box { padding-top: 16px; }
+[data-look="hall"] .section, [data-look="hall"] .rcard, [data-look="hall"] .cguide { border-radius: 0; } [data-look="hall"] .section { border-color: #6b5033; outline: 1px solid #6b503366; outline-offset: -5px; box-shadow: 0 14px 30px #0008; } [data-look="hall"] .section-head { min-height: 38px; position: relative; z-index: 1; }
+[data-look="hall"] .rcard { background: #251a1a; border-color: #6b5033; } [data-look="hall"] .sheet-divider { outline: 0; } [data-look="hall"] .sheet-divider .sd-line { border-bottom: 1px solid #d9b569; } [data-look="hall"] .sheet-divider .sd-name { color: #ffdf9c !important; }
+[data-look="hall"] .btn:not(.outline):not(.small):not(.cw-create) { border-radius: 0; padding-inline: 20px; clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0 50%); }
+[data-look="hall"] .tabs button { font: 500 16px/1.2 var(--lk-disp); letter-spacing: 0; opacity: 1; color: #cdbba5; border-radius: 0; } [data-look="hall"] .tabs button[aria-selected="true"] { color: #fff0d2; background: linear-gradient(#0000, color-mix(in srgb, var(--lk-hi) 75%, #0000)); box-shadow: inset 0 -3px 0 #d9b569; }
+[data-look="hall"] .e2-hp-track { gap: 34px 5px; margin: 38px 0 26px; padding: 0 6px; background: linear-gradient(#3b2a26, #1c1211) 0 100% / 100% 9px no-repeat; padding-bottom: 9px; } [data-look="hall"] .e2-hp-box { width: 30px; height: 46px; border: 0; border-radius: 5px 5px 0 0; font-size: 14px; align-self: flex-end; color: #f0dfc4; background: linear-gradient(90deg, #4a3f36, #7c705c 45%, #524639); } [data-look="hall"] .e2-hp-box.on { color: #2a1a10; background: linear-gradient(90deg, #a38a66, #f4e2bd 45%, #c4a77c); box-shadow: inset 0 9px 6px -4px #ffcf7a; } [data-look="hall"] .e2-hp-box:nth-child(3n+1) { height: 56px; } [data-look="hall"] .e2-hp-box:nth-child(4n+2) { height: 38px; } [data-look="hall"] .e2-hp-box i { bottom: -28px; color: #ffcf9a; }
+[data-look="hall"] .e2-hp-box .fl { display: none; } [data-look="hall"] .e2-hp-box.on .fl { display: block; position: absolute; left: 50%; bottom: 100%; width: 18px; height: 30px; margin-left: -9px; transform-origin: 50% 100%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 34'%3E%3Cpath d='M10 0C12 10 19 14 19 23a9 9 0 0 1-18 0C1 15 8 11 10 0z' fill='%23ff8a2a'/%3E%3Cpath d='M10 12c1 6 5 8 5 13a5 5 0 0 1-10 0c0-5 4-7 5-13z' fill='%23ffe9a8'/%3E%3C/svg%3E") center / contain no-repeat; }
+[data-look="hall"] .e2-hp-box.on::after { content: ""; position: absolute; left: 50%; bottom: 60%; width: 84px; height: 84px; margin-left: -42px; background: radial-gradient(#ffb65044, #ffb65000 68%); pointer-events: none; }
+[data-look="hall"] .lk-stat svg { width: 66px; fill: #33221f; stroke: #d9b569; stroke-width: 2.5; } [data-look="hall"] .lk-stat.key svg { fill: color-mix(in srgb, var(--lk-hi) 80%, #000); } [data-look="hall"] .lk-stat .num { position: absolute; top: 15px; font: 700 31px/1 var(--lk-disp); color: #fff0d2; }
+[data-look="hall"] #lk-big { place-items: start center; padding: 0; } [data-look="hall"] #lk-big > div { padding: 20vh 46px 16vh; background: linear-gradient(90deg, color-mix(in srgb, var(--lk-c) 90%, #000) 50%, color-mix(in srgb, var(--lk-hi) 62%, var(--lk-c)) 50%); color: #ffe3a3; clip-path: polygon(0 0, 100% 0, 100% 84%, 50% 100%, 0 84%); } [data-look="hall"] #lk-big strong { font-size: clamp(34px, 6vw, 82px); } [data-look="hall"] #lk-big.t-failure > div, [data-look="hall"] #lk-big.t-despair > div { background: linear-gradient(90deg, #1a0f10 50%, #2c1718 50%); color: #ff8d7a; } [data-look="hall"] #lk-big.t-threat > div { background: linear-gradient(90deg, #2c1a42 50%, #432a63 50%); color: #e8cfff; }
+@media (max-width: 700px) { [data-look="hall"] .banner-top { min-height: 0; } [data-look="hall"] .lk-banner { width: 112px; margin: 0; } [data-look="hall"] .name-input { font-size: 31px; } }
+
+/* ---------- Stained glass ---------- */
+:root[data-look="glass"] { color-scheme: light; --bg: #ddd6ca; --paper: #f9f6ee; --ink: #1d1a26; --muted: #55505e; --faint: #7b7581; --rule: #b9b0a0; --accent: color-mix(in srgb, var(--lk-hi) 66%, #0a0614); --tint: color-mix(in srgb, var(--lk-hi) 11%, #fff); --tint2: color-mix(in srgb, var(--lk-hi) 24%, #fff); --write: #fff; --write-edge: #16141c; --write-ink: #1d1a26; --stripe: #efeade; --card: #fff; --card-edge: #16141c; --cell: #ebe5d8; --cell-edge: #b9b0a0; --gold: #16141c; --gold-hi: #f6c945; --highlight: #f6c945;
+  --serif: "Alegreya Sans", system-ui, sans-serif; --caps: "Alegreya Sans", system-ui, sans-serif; --lk-disp: "Uncial Antiqua", "Alegreya Sans", serif; --lk-dw: 400; --lk-ds: .92; --lk-top: #16141c; --lk-head: color-mix(in srgb, var(--lk-hi) 78%, #000); --lk-onhead: #fff; --lk-btn: #f6c945; --lk-onbtn: #16141c; }
+[data-look="glass"] body { font-size: 15.5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='140'%3E%3Cpath d='M0 0H240M0 70H240M60 0V70M180 0V70M0 70V140M120 70V140' fill='none' stroke='%23a69c8b' stroke-opacity='.5' stroke-width='1.3'/%3E%3C/svg%3E") #ddd6ca; }
+[data-look="glass"] .topbar { box-shadow: inset 0 -4px 0 var(--lk-hi), 0 2px 10px #0005; }
+[data-look="glass"] .banner { border: 5px solid #16141c; border-radius: 0; } [data-look="glass"] .banner-top { min-height: 268px; background: #e9e3d8; color: var(--ink); } [data-look="glass"] .banner-body { background: #16141c; gap: 4px; border-top: 5px solid #16141c; }
+[data-look="glass"] .lk-window { width: 236px; border-radius: 50%; box-shadow: 0 0 0 7px #c4baa9, 0 0 0 9px #8e8474, 0 10px 26px #0005; margin: 4px 12px; } [data-look="glass"] .heart { transform-origin: 150px 150px; }
+[data-look="glass"] .banner-top > .lk-rays { position: absolute; left: 150px; top: 130px; width: 0; height: 0; z-index: 0; rotate: -72deg; } [data-look="glass"] .lk-rays i { position: absolute; left: -130px; top: 0; width: 260px; height: 1300px; background: linear-gradient(var(--x), #0000 92%); opacity: .4; clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%); transform-origin: 50% 0; }
+[data-look="glass"] .lead path, [data-look="glass"] .lead circle { stroke: #16141c; stroke-width: 4; stroke-linejoin: round; } [data-look="glass"] .lead .shine { fill: #fff; opacity: .28; stroke: none; } [data-look="glass"] .lead .crack { fill: none; stroke: #cfd6e4; stroke-width: 1.6; opacity: 0; } [data-look="glass"] .lost .p { fill: #2b2934; } [data-look="glass"] .lost .crack { opacity: 1; } [data-look="glass"] .lost .shine { opacity: .05; }
+[data-look="glass"] .name-input { font: 400 clamp(30px, 4.4vw, 52px)/1.15 var(--lk-disp); color: #1d1a26; } [data-look="glass"] .name-input::placeholder, [data-look="glass"] .pronouns-input::placeholder { color: #625c6b; } [data-look="glass"] .pronouns-input { color: var(--ink); border-bottom-color: #16141c; } [data-look="glass"] .class-title { font: 800 23px/1.2 var(--serif); letter-spacing: 0; color: var(--accent); }
+[data-look="glass"] .section { border: 4px solid #16141c; border-radius: 0; } [data-look="glass"] .section-head { min-height: 38px; border-bottom: 4px solid #16141c; box-shadow: none; } [data-look="glass"] .sheet-divider .sd-line { border-bottom: 4px solid #16141c; } [data-look="glass"] .sheet-divider .sd-name { color: #1d1a26 !important; }
+[data-look="glass"] .rcard { border: 3px solid #16141c; border-top: 9px solid var(--cc); border-radius: 0; } [data-look="glass"] .btn, [data-look="glass"] .write, [data-look="glass"] .fchip, [data-look="glass"] .rn-g { border-radius: 0; } [data-look="glass"] .btn:not(.outline):not(.cw-create) { box-shadow: inset 0 0 0 2px #16141c; } [data-look="glass"] .fchip[aria-pressed="true"], [data-look="glass"] .rn-g[aria-pressed="true"] { border-color: #16141c; } [data-look="glass"] .cguide { border: 3px solid #16141c; border-radius: 0; }
+[data-look="glass"] .rules .res, [data-look="glass"] .e2-rules .res { border: 2px solid #16141c; border-radius: 0; background: color-mix(in srgb, var(--oc, #888) 22%, #fff); }
+[data-look="glass"] .tabs button { font: 700 16px/1.2 var(--serif); letter-spacing: 0; opacity: 1; border-radius: 0; } [data-look="glass"] .tabs button[aria-selected="true"] { background: #f6c945; color: #16141c; box-shadow: none; }
+[data-look="glass"] .e2-hp-track { gap: 4px; padding: 5px; background: #16141c; width: fit-content; } [data-look="glass"] .e2-hp-box { width: 36px; height: 50px; border: 0; border-radius: 18px 18px 0 0; font-size: 15px; font-weight: 800; color: #cfd6e4; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 50'%3E%3Cpath d='M18 0L14 16L24 26L15 38L20 50M14 16L0 22M24 26L36 22' fill='none' stroke='%23858ba0' stroke-width='1.2'/%3E%3C/svg%3E") #35323f; } [data-look="glass"] .e2-hp-box.on { color: #fff; text-shadow: 0 1px 2px #000a; background: linear-gradient(115deg, #fff5 22%, #fff0 23% 40%, #fff2 41% 48%, #fff0 49%), color-mix(in srgb, var(--lk-hi) 90%, #000); } [data-look="glass"] .e2-hp-box.on:nth-child(even) { background: linear-gradient(115deg, #fff5 22%, #fff0 23% 40%, #fff2 41% 48%, #fff0 49%), color-mix(in srgb, var(--lk-s) 80%, #000); } [data-look="glass"] .e2-hp-box i { color: #f6c945; text-shadow: none; bottom: -17px; } [data-look="glass"] .e2-hp-track { row-gap: 20px; padding-bottom: 20px; }
+[data-look="glass"] .lancet { position: relative; display: grid; gap: 3px; width: 56px; height: 104px; padding: 3px; background: #16141c; border-radius: 28px 28px 0 0/40px 40px 0 0; overflow: hidden; box-sizing: border-box; } [data-look="glass"] .lancet i { background: #5c5a68; } [data-look="glass"] .lancet i:first-child { border-radius: 25px 25px 0 0/30px 30px 0 0; } [data-look="glass"] .lancet .lit { background: var(--lk-hi); } [data-look="glass"] .lancet .lit:nth-child(even) { background: var(--lk-s); } [data-look="glass"] .lancet .num { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fffdf6; border: 3px solid #16141c; box-sizing: border-box; font: 400 18px/1 var(--lk-disp); } [data-look="glass"] .lk-stat.key .num { background: #f6c945; }
+[data-look="glass"] #lk-big > div { padding: 40px 54px 26px; background: #f7f3ea; color: #7d5600; border: 7px solid #16141c; border-radius: 240px 240px 0 0/110px 110px 0 0; box-shadow: 0 0 0 5px var(--lk-hi), 0 0 0 10px #16141c; } [data-look="glass"] #lk-big strong { font-size: clamp(34px, 6vw, 78px); } [data-look="glass"] #lk-big.t-failure > div, [data-look="glass"] #lk-big.t-despair > div { color: #a11d1d; } [data-look="glass"] #lk-big.t-threat > div { color: #5b2f8a; }
+@media (max-width: 700px) { [data-look="glass"] .banner-top { min-height: 0; } [data-look="glass"] .lk-window { width: 142px; margin: 6px; } [data-look="glass"] .banner-top > .lk-rays { left: 90px; top: 90px; rotate: -40deg; } [data-look="glass"] .name-input { font-size: 28px; } }
+}
+</style>
 </head>
 <body>
 <!-- Icons drawn for the sheet, in the same ink-and-gold hand as the dice marks. Used with ico("name"). -->
@@ -2755,6 +2896,268 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
   window.BHMD = { render, inline, esc, die, sym, slug, DICE, SYM_NAMES };
 })();
 
+</script>
+<script>
+/* ============================================================================
+   Looks: four complete styles for the site, picked in Book effects. With none picked, the site is untouched.
+   ============================================================================ */
+window.BHLook = (() => {
+"use strict";
+// Particles and drawn effects on one canvas over the page. It only runs while something is moving.
+const FX = (() => {
+  const cv = document.createElement("canvas"), g = cv.getContext("2d"); cv.id = "lk-fx"; cv.setAttribute("aria-hidden", "true");
+  let W, H, P = [], R = [], on = false, raf = 0, last = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a), any = a => a[Math.random() * a.length | 0];
+  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
+  addEventListener("resize", size); size();
+  const star = (r, n = 4, k = .32) => { g.beginPath(); for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n, q = i % 2 ? r * k : r; g.lineTo(Math.sin(a) * q, -Math.cos(a) * q); } g.closePath(); };
+  const SH = {
+    dot: r => { g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill(); },
+    glow: r => { const a = g.globalAlpha; g.globalAlpha = a * .22; SH.dot(r * 3); g.globalAlpha = a * .45; SH.dot(r * 1.7); g.globalAlpha = a; SH.dot(r * .8); },
+    star: r => { star(r); g.fill(); },
+    foil: r => { g.fillRect(-r, -r * .6, r * 2, r * 1.2); },
+    shard: r => { g.beginPath(); g.moveTo(-r, -r * .5); g.lineTo(r * .9, -r * .9); g.lineTo(r * .2, r); g.fill(); g.strokeStyle = "rgba(255,255,255,.55)"; g.lineWidth = 1; g.stroke(); },
+    petal: r => { g.beginPath(); g.moveTo(0, -r); g.quadraticCurveTo(r, -r * .2, 0, r); g.quadraticCurveTo(-r, -r * .2, 0, -r); g.fill(); },
+    smoke: (r, p) => { const a = g.globalAlpha; g.globalAlpha = a * .25; SH.dot(r * (1 + 3 * (1 - p.l / p.L))); g.globalAlpha = a; },
+    line: (r, p) => { g.rotate(Math.atan2(p.vy, p.vx) - p.rot); g.fillRect(-r * 3, -.9, r * 6, 1.8); },
+    drop: (r, p) => { g.rotate(Math.atan2(p.vy, p.vx) - p.rot); g.beginPath(); g.ellipse(0, 0, r * 1.7, r, 0, 0, 7); g.fill(); },
+    ring: (r, p) => { g.lineWidth = 3 * p.l / p.L + .5; g.strokeStyle = p.c; g.beginPath(); g.arc(0, 0, r * (1 - p.l / p.L), 0, 7); g.stroke(); }
+  };
+  function put(o) { if (P.length < 900) P.push(Object.assign({ x: W / 2, y: H / 2, vx: 0, vy: 0, g: 0, drag: 0, l: 1, L: o.l || 1, r: 3, rot: 0, vr: 0, c: "#fff", t: "dot", sway: 0 }, o)); go(); }
+  function burst(n, x, y, o) {
+    if (!on) return;
+    for (let i = 0; i < n; i++) { const a = rnd(o.a0 ?? 0, o.a1 ?? Math.PI * 2), v = rnd(o.v0 ?? 60, o.v1 ?? 320), l = rnd(o.l0 ?? .6, o.l1 ?? 1.5);
+      put({ x: x + rnd(-1, 1) * (o.sx || 0), y: y + rnd(-1, 1) * (o.sy || 0), vx: Math.cos(a) * v, vy: Math.sin(a) * v, l, L: l, g: o.g ?? 300, drag: o.drag ?? 1, r: rnd(o.r0 ?? 2, o.r1 ?? 5), c: any(o.c), t: any([].concat(o.t || "dot")), rot: rnd(0, 6), vr: rnd(-6, 6), sway: o.sway || 0 }); }
+  }
+  /** A drawn effect: f(ctx, 0..1, W, H) for `s` seconds. */
+  function draw(s, f, wait = 0) { if (!on) return; R.push({ s, f, t: -wait }); go(); }
+  function go() { if (!cv.isConnected) document.body.appendChild(cv); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
+  function step(now) {
+    raf = 0; const dt = Math.min(.05, (now - last) / 1000); last = now; g.clearRect(0, 0, W, H);
+    R = R.filter(r => { r.t += dt; if (r.t < 0) return 1; const k = r.t / r.s; if (k >= 1) return 0; g.save(); r.f(g, k, W, H); g.restore(); return 1; });
+    P = P.filter(p => { p.l -= dt; if (p.l <= 0) return 0; const q = 1 - p.drag * dt; p.vx *= q; p.vy = p.vy * q + p.g * dt; p.x += (p.vx + Math.sin(p.l * 3 + p.r) * p.sway) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      const k = p.l / p.L; g.save(); g.globalAlpha = p.t === "ring" ? k : Math.min(1, k * 2.4, (1 - k) * 8 + .1); g.fillStyle = p.c; g.translate(p.x, p.y); g.rotate(p.rot); SH[p.t](p.r, p); g.restore(); return 1; });
+    if (P.length || R.length) raf = requestAnimationFrame(step);
+  }
+  const ease = k => 1 - Math.pow(1 - k, 3), fade = k => k < .7 ? 1 : 1 - (k - .7) / .3;
+  /** A tapered blade stroke from a to b, bowed by `bow`. */
+  function blade(g, x1, y1, x2, y2, bow, w, k, c) {
+    const h = ease(Math.min(1, k * 2.2)), t = ease(Math.max(0, k * 1.8 - .8)), nx = -(y2 - y1), ny = x2 - x1, m = Math.hypot(nx, ny) || 1, up = [], dn = [];
+    for (let i = 0; i <= 26; i++) { const u = t + (h - t) * i / 26, b = Math.sin(u * Math.PI) * bow, q = Math.sin(i / 26 * Math.PI) * w; const x = x1 + (x2 - x1) * u + nx / m * b, y = y1 + (y2 - y1) * u + ny / m * b; up.push([x + nx / m * q, y + ny / m * q]); dn.unshift([x - nx / m * q * .25, y - ny / m * q * .25]); }
+    g.fillStyle = c; g.beginPath(); up.concat(dn).forEach(p => g.lineTo(p[0], p[1])); g.fill();
+  }
+  function gear(g, x, y, r, n, a, c, hole) { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = c; g.beginPath(); for (let i = 0; i < n * 4; i++) { const q = i / (n * 4) * Math.PI * 2, s = (i % 4 < 2) ? r : r * .82; g.lineTo(Math.cos(q) * s, Math.sin(q) * s); } g.closePath(); g.moveTo(r * .34, 0); g.arc(0, 0, r * .34, 0, 7, true); for (let i = 0; i < 5; i++) { const q = i / 5 * 6.283; g.moveTo(Math.cos(q) * r * .57 + r * .1, Math.sin(q) * r * .57); g.arc(Math.cos(q) * r * .57, Math.sin(q) * r * .57, r * .1, 0, 7, true); } g.fill("evenodd"); g.restore(); }
+  // What each class does to the screen when a Move lands. `k` = the concept's palette.
+  const CAST = {
+    warrior(p) { const x = W / 2, y = H * .42, s = Math.min(W, 700) * .62;
+      draw(.55, (g, k) => { g.globalAlpha = fade(k); blade(g, x - s, y - s * .7, x + s, y + s * .7, 46, 20, k, p.a); blade(g, x - s, y - s * .7, x + s, y + s * .7, 46, 7, k, p.w); });
+      draw(.55, (g, k) => { g.globalAlpha = fade(k); blade(g, x + s, y - s * .7, x - s, y + s * .7, -46, 20, k, p.b); blade(g, x + s, y - s * .7, x - s, y + s * .7, -46, 7, k, p.w); }, .2);
+      setTimeout(() => burst(70, x, y, { c: [p.a, p.b, p.w], t: ["line", p.t], v0: 150, v1: 720, g: 500, r1: 4 }), 330); },
+    conduit(p) { const x = W / 2, y = H * .42, m = Math.hypot(W, H);
+      draw(1.3, (g, k) => { g.translate(x, y); g.rotate(k * .5); g.globalAlpha = (1 - k) * .8; for (let i = 0; i < 18; i++) { g.rotate(Math.PI / 9); g.fillStyle = i % 2 ? p.a : p.b; const L = m * ease(k) * (i % 3 ? .6 : .9), w = 9 + 24 * k; g.beginPath(); g.moveTo(24, 0); g.lineTo(L, -w); g.lineTo(L, w); g.fill(); } g.globalAlpha = 1 - k; g.fillStyle = p.w; g.beginPath(); g.arc(0, 0, 60 * Math.sin(k * Math.PI), 0, 7); g.fill(); });
+      put({ x, y, t: "ring", r: 420, l: .9, L: .9, c: p.a }); put({ x, y, t: "ring", r: 640, l: 1.2, L: 1.2, c: p.b }); burst(70, x, y, { c: [p.a, p.b, p.w], t: ["glow", "star"], g: -60, v0: 80, v1: 460, l1: 2 }); },
+    weaver(p) { const x = W / 2, y = H * .42, r = Math.min(W * .42, 230);
+      draw(1.9, (g, k) => { const d = Math.min(1, k * 2.4), q = k > .72 ? (k - .72) / .28 : 0; g.translate(x, y); g.scale(1 + q * .7, 1 + q * .7); g.globalAlpha = 1 - q; g.lineCap = "round"; g.lineWidth = 3; g.strokeStyle = p.a;
+        g.save(); g.rotate(k * 2); g.beginPath(); g.arc(0, 0, r, 0, d * 6.29); g.stroke(); g.fillStyle = p.w; for (let i = 0; i < 12; i++) if (i / 12 < d) { g.save(); g.rotate(i * Math.PI / 6); g.translate(0, -r * .88); g.beginPath(); g.moveTo(0, -9); g.lineTo(i % 2 ? 7 : 0, 5); g.lineTo(-6, i % 3 ? 5 : -2); g.closePath(); g.lineWidth = 2; g.strokeStyle = p.w; g.stroke(); g.restore(); } g.restore();
+        g.save(); g.rotate(-k * 3); g.strokeStyle = p.b; g.beginPath(); g.arc(0, 0, r * .76, 0, d * 6.29); g.stroke(); for (const o of [0, Math.PI / 4]) { g.save(); g.rotate(o); const s = r * .76 * Math.SQRT1_2; g.setLineDash([s * 8 * d, 9999]); g.strokeRect(-s, -s, s * 2, s * 2); g.restore(); } g.restore();
+        g.fillStyle = p.w; g.rotate(k * 4); star(r * .3 * d, 4, .22); g.fill(); });
+      setTimeout(() => burst(80, x, y, { c: [p.a, p.b, p.w], t: ["star", "glow"], g: 0, v0: 120, v1: 520, drag: 2 }), 1350); },
+    savant(p) { const y = H * .42; for (let i = 0; i < 7; i++) draw(.6, (g, k) => { const e = ease(k), a = -.5 + i * .16; g.translate(-60 + (W + 120) * e, y + 160 - (i * 50) + Math.sin(e * 3.1) * -40); g.rotate(a + (i % 2 ? k * 14 : 0)); g.globalAlpha = fade(k); g.fillStyle = p.w; g.beginPath(); g.moveTo(34, 0); g.lineTo(4, -6); g.lineTo(4, 6); g.fill(); g.fillStyle = p.a; g.fillRect(0, -10, 5, 20); g.fillStyle = p.b; g.fillRect(-18, -3, 18, 6); g.beginPath(); g.arc(-21, 0, 5, 0, 7); g.fill(); g.globalAlpha *= .4; g.fillStyle = p.a; if (!(i % 2)) g.fillRect(-120, -1.5, 100, 3); }, i * .07);
+      setTimeout(() => burst(36, W * .7, y, { c: [p.a, p.b, p.m], t: "smoke", g: -30, v0: 20, v1: 140, r0: 8, r1: 18, l1: 2 }), 420); },
+    artist(p) { const cs = [p.a, p.b, p.s]; cs.forEach((c, i) => { const y = H * (.26 + i * .15), dir = i % 2 ? -1 : 1;
+        draw(1.5, (g, k) => { const e = ease(Math.min(1, k * 2)); g.globalAlpha = k > .6 ? 1 - (k - .6) / .4 : .92; g.strokeStyle = c; g.lineCap = "round"; if (dir < 0) { g.translate(W, 0); g.scale(-1, 1); } for (let b = 0; b < 9; b++) { g.lineWidth = 9 - Math.abs(b - 4); g.beginPath(); const L = (W + 80) * e * (1 - (b * 7 % 5) * .035); for (let x = -40; x <= L - 40; x += 24) g.lineTo(x, y + (b - 4) * 7 + Math.sin(x / 90 + i * 2) * 26); g.stroke(); } }, i * .16);
+        setTimeout(() => burst(22, dir > 0 ? W * .8 : W * .2, y, { c: [c], t: "drop", v0: 60, v1: 420, r0: 2, r1: 8, g: 700 }), 350 + i * 160); }); },
+    gadgeteer(p) { const x = W / 2, y = H * .42, q = Math.min(1, W / 520);
+      draw(1.7, (g, k) => { const s = ease(Math.min(1, k * 3)), o = k > .8 ? (k - .8) / .2 : 0; g.globalAlpha = 1 - o; const a = k * 7; gear(g, x - 78 * q - (1 - s) * W, y + 16, 96 * q, 14, a, p.a); gear(g, x + 80 * q + (1 - s) * W, y - 20, 68 * q, 10, -a * 1.4 + .16, p.b); gear(g, x + 20 * q, y - 134 * q - (1 - s) * H, 54 * q, 8, a * 1.75, p.s); });
+      for (let i = 0; i < 5; i++) setTimeout(() => burst(16, x + 10 * q, y, { c: [p.w, p.s], t: "line", a0: -2.6, a1: -.5, v0: 150, v1: 560, g: 900, r1: 3 }), 430 + i * 150); }
+  };
+  return { burst, put, draw, rnd, any, cast: (id, p) => on && CAST[id](p), set on(v) { on = v; if (!v) { P = []; R = []; } }, get W() { return W; }, get H() { return H; } };
+})();
+const BONE = "#d9c7a0", INK = "#0b0a0a";
+/** A two-tone woodcut figure for each class. Drawn in a 200 x 300 box. */
+function figure(st, hi) { const id = st.cls;
+  const O = `stroke="${INK}" stroke-width="3" stroke-linejoin="round"`, cloak = `<path d="M100 118C62 122 36 158 20 302H180C164 158 138 122 100 118z" fill="${BONE}" ${O}/><path d="M104 118C138 124 164 158 180 302H122C132 230 124 160 104 118z" fill="${INK}"/><path d="M58 300C62 240 70 190 84 150C78 200 76 250 78 300zM36 300C42 250 50 214 62 184C54 226 50 262 50 300zM138 300C146 250 146 210 138 176C156 216 160 262 158 300z" fill="${INK}"/><path d="M146 300C152 256 152 222 146 196C158 226 164 264 164 300z" fill="${BONE}"/>`;
+  const F = {
+    warrior: `<path d="M100 46C118 6 160 8 172 40C156 30 146 38 140 54C130 40 116 42 104 58z" fill="${hi}" ${O}/>${cloak}<path d="M18 176C14 138 44 116 76 126C76 158 52 178 18 176z" fill="${BONE}" ${O}/><path d="M182 176C186 138 156 116 124 126C124 158 148 178 182 176z" fill="${BONE}" ${O}/><path d="M28 166C40 148 54 140 72 138M172 166C160 148 146 140 128 138" fill="none" stroke="${INK}" stroke-width="4"/><path d="M70 82C70 50 84 42 100 40C116 42 130 50 130 82L126 116L100 134L74 116z" fill="${BONE}" ${O}/><path d="M104 40C118 42 130 50 130 82L126 116L104 131z" fill="${INK}"/><path d="M72 78L98 88V96L73 88zM128 78L102 88V96L127 88z" fill="${hi}"/><path d="M84 104v10M91 107v12" stroke="${INK}" stroke-width="3"/><path d="M93 300V176H107V300z" fill="${BONE}" ${O}/><path d="M100 178V300H106V178z" fill="${INK}"/><path d="M66 166H134L128 180H72z" fill="${hi}" ${O}/><path d="M94 136H106V166H94z" fill="${INK}"/><circle cx="100" cy="134" r="8" fill="${BONE}" ${O}/>`,
+    conduit: `${cloak}<path d="M56 134C48 80 74 36 100 28C126 36 152 80 144 134C126 118 74 118 56 134z" fill="${BONE}" ${O}/><path d="M104 28C128 38 152 80 144 134C134 124 120 120 108 119z" fill="${INK}"/><path d="M70 122C68 86 84 64 100 58C116 64 132 86 130 122C114 134 86 134 70 122z" fill="${INK}"/><path d="M80 92l14 6-14 4zM120 92l-14 6 14 4z" fill="${hi}"/><path d="M34 210C30 180 44 170 60 178L88 206L74 224zM166 210C170 180 156 170 140 178L112 206L126 224z" fill="${BONE}" ${O}/><path d="M100 146C118 172 128 182 124 204C122 222 110 230 100 230C90 230 78 222 76 204C74 190 84 184 86 172C92 178 98 166 100 146z" fill="${hi}" ${O}/><path d="M100 184C108 196 112 202 110 212C108 220 92 220 90 212C88 202 98 198 100 184z" fill="${BONE}"/>`,
+    weaver: `${cloak}<path d="M74 96C74 140 84 178 100 196C116 178 126 140 126 96z" fill="${BONE}" ${O}/><path d="M104 100H126C126 140 116 176 104 190z" fill="${INK}"/><path d="M84 112C86 140 92 160 98 172M92 112C94 132 96 146 99 156" fill="none" stroke="${INK}" stroke-width="3"/><path d="M78 92H122V108L100 116L78 108z" fill="${INK}"/><path d="M83 99l12 3-12 3zM117 99l-12 3 12 3z" fill="${hi}"/><path d="M26 96C56 78 144 78 174 96C146 104 54 104 26 96z" fill="${BONE}" ${O}/><path d="M64 88C76 52 92 18 128 4C118 28 128 60 138 88C116 80 86 80 64 88z" fill="${BONE}" ${O}/><path d="M108 18L128 4C118 28 128 60 138 88C130 84 120 83 112 82C114 60 112 40 108 18z" fill="${INK}"/><path d="M66 82C88 74 116 74 136 82L138 90C116 81 86 81 63 90z" fill="${hi}"/><path d="M160 96L168 300H178L168 96z" fill="${BONE}" ${O}/><path d="M164 34L171 60L196 68L171 76L164 104L157 76L132 68L157 60z" fill="${hi}" ${O}/><circle cx="164" cy="68" r="5" fill="${BONE}"/>`,
+    savant: `${cloak}<path d="M54 126C50 76 78 42 112 34C140 50 150 90 146 130C124 114 80 112 54 126z" fill="${BONE}" ${O}/><path d="M112 34C140 50 150 90 146 130C134 121 122 118 112 117C122 90 120 60 112 34z" fill="${INK}"/><path d="M68 112C70 84 86 70 102 68C116 74 128 90 128 114z" fill="${INK}"/><path d="M78 90L96 94L80 99zM120 90L104 94L118 99z" fill="${BONE}"/><path d="M62 106C84 116 114 116 134 106L128 142C110 154 88 154 70 142zM124 132L168 150L156 160L178 172L126 152z" fill="${hi}" ${O}/><path d="M30 118L98 214L88 222z" fill="${BONE}" ${O}/><path d="M170 118L102 214L112 222z" fill="${BONE}" ${O}/><path d="M78 224L102 206L108 214L84 232zM122 224L98 206L92 214L116 232z" fill="${hi}" ${O}/><path d="M98 220L116 250L107 256L90 226zM102 220L84 250L93 256L110 226z" fill="${INK}" stroke="${BONE}" stroke-width="2"/>`,
+    artist: `${cloak}<path d="M74 84C74 118 86 132 100 136C114 132 126 118 126 84z" fill="${BONE}" ${O}/><path d="M106 84H126C126 118 116 130 106 134z" fill="${INK}"/><path d="M80 100q8-6 14 0M108 100q8-6 14 0" fill="none" stroke="${hi}" stroke-width="4"/><path d="M92 119q8 5 16-1" fill="none" stroke="${INK}" stroke-width="3"/><path d="M58 146L72 130L82 144L92 130L100 146L110 130L120 144L130 130L144 146L126 164L112 154L100 168L88 154L74 164z" fill="${hi}" ${O}/><path d="M28 92C40 56 74 48 92 46C126 40 162 56 174 78C140 74 70 84 28 92z" fill="${BONE}" ${O}/><path d="M118 44C146 48 166 60 174 78C154 75 132 77 116 79z" fill="${INK}"/><path d="M62 56C60 14 104-2 150 8C120 18 100 30 90 48z" fill="${hi}" ${O}/><path d="M68 54C80 28 104 14 138 10" fill="none" stroke="${INK}" stroke-width="2.5"/><path d="M50 292C70 230 100 188 160 158C156 206 120 250 72 272z" fill="${BONE}" ${O}/><path d="M60 280C88 236 120 200 152 166M88 244l-4-18M104 226l-2-20M94 252l22-4M112 230l24-8" fill="none" stroke="${INK}" stroke-width="3"/>`,
+    gadgeteer: `${cloak}<path d="M56 92C44 70 60 64 58 44C76 54 78 30 94 28C102 38 118 22 132 36C130 50 150 52 142 70C156 80 142 92 142 102z" fill="${hi}" ${O}/><path d="M70 80C70 118 84 134 100 138C116 134 130 118 130 80C116 66 84 66 70 80z" fill="${BONE}" ${O}/><path d="M104 70C118 72 130 80 130 80C130 118 118 132 104 137z" fill="${INK}"/><path d="M62 84H138V98H62z" fill="${INK}"/><circle cx="82" cy="91" r="15" fill="${BONE}" ${O}/><circle cx="82" cy="91" r="8" fill="${hi}"/><circle cx="118" cy="91" r="15" fill="${BONE}" ${O}/><circle cx="118" cy="91" r="8" fill="${hi}"/><path d="M90 121h16" stroke="${INK}" stroke-width="3"/><path d="M56 160L144 236L136 248L48 172z" fill="${hi}" ${O}/><path d="M50 296L128 178L144 188L66 306z" fill="${BONE}" ${O}/><path d="M126 184C112 168 120 142 142 138L138 160L152 168L168 154C176 176 158 196 138 194z" fill="${BONE}" ${O}/>`
+  };
+  // Any other class: a hooded figure holding up its own emblem.
+  return F[id] || `${cloak}<path d="M56 134C48 80 74 36 100 28C126 36 152 80 144 134C126 118 74 118 56 134z" fill="${BONE}" ${O}/><path d="M104 28C128 38 152 80 144 134C134 124 120 120 108 119z" fill="${INK}"/><path d="M70 122C68 86 84 64 100 58C116 64 132 86 130 122C114 134 86 134 70 122z" fill="${INK}"/><path d="M80 92l14 6-14 4zM120 92l-14 6 14 4z" fill="${hi}"/><circle cx="100" cy="198" r="38" fill="${INK}" stroke="${BONE}" stroke-width="4"/><g transform="translate(74 172) scale(2.16)" color="${hi}">${icon(st)}</g>`;
+}
+/** Hand-cut flame: a base with licking tongues, used behind the name and across the foot of the page. */
+const FLAME = "M0 100C20 70 8 52 26 30C24 52 38 54 40 72C52 52 44 30 68 4C62 34 84 40 80 66C92 58 92 44 90 34C112 52 104 74 118 78C132 66 126 42 150 20C144 48 164 50 160 74C176 66 176 52 172 42C196 58 184 86 206 100C176 92 160 104 134 92C112 106 88 92 64 98C42 90 22 106 0 100z";
+function flames(p) {
+  const f = new Path2D(FLAME);
+  FX.draw(1.7, (g, k) => { const W = FX.W, H = FX.H, up = Math.sin(Math.min(1, k * 1.15) * Math.PI), n = Math.max(2, Math.ceil(W / 330));
+    [[p.b, 1, 0], [p.a, .82, .5], [INK, .5, .2]].forEach(([c, s, o]) => { g.fillStyle = c; for (let i = -1; i <= n; i++) { const w = W / n, h = up * H * .62 * s * (1 + .14 * Math.sin(k * 16 + i * 2 + o * 9)); g.save(); g.translate((i + o) * w, H + h * .14); g.transform(1, 0, Math.sin(k * 11 + i + o * 5) * .12, 1, 0, 0); g.scale(w / 190, h / 100); g.translate(0, -100); g.fill(f); g.restore(); } }); });
+  FX.burst(80, FX.W / 2, FX.H, { c: [p.a, "#f1e3bf"], t: ["glow", "foil"], a0: -2.6, a1: -.5, v0: 200, v1: 1000, g: 300, sx: FX.W / 2, l1: 2.2 });
+}
+/** The rose window: one petal pane for each HP, the class emblem at its heart. */
+function rose(c) { // c: hp now, hp max, colours and emblem
+  const n = c.hp, pt = (r, a) => `${(150 + Math.sin(a) * r).toFixed(1)} ${(150 - Math.cos(a) * r).toFixed(1)}`, T = Math.PI * 2 / n; let out = "", pet = "", gap = "";
+  const cs = [c.hi, c.s];
+  for (let i = 0; i < n; i++) { const a = i * T, b = a + T, m = a + T / 2;
+    pet += `<g class="lk-pane${i < c.now ? "" : " lost"}"><path class="p" fill="${cs[i % 2]}" d="M${pt(46, a)}L${pt(92, a)}A28 28 0 0 1 ${pt(92, b)}L${pt(46, b)}A46 46 0 0 0 ${pt(46, a)}"/><path class="shine" d="M${pt(56, a + T * .2)}L${pt(88, a + T * .16)}L${pt(96, a + T * .4)}L${pt(56, a + T * .42)}z"/><path class="crack" d="M${pt(50, m)}L${pt(68, m + .1)}L${pt(76, m - .12)}L${pt(104, m + .05)}M${pt(68, m + .1)}L${pt(72, b)}M${pt(76, m - .12)}L${pt(84, a)}"/></g>`;
+    gap += `<circle cx="${pt(119, a).split(" ")[0]}" cy="${pt(119, a).split(" ")[1]}" r="11" fill="#f6c945"/>`; }
+  for (let i = 0; i < n * 2; i++) { const a = i * T / 2, b = a + T / 2; out += `<path fill="${[c.c, "#2b5fa8", c.hi, "#2b5fa8"][i % 4]}" d="M${pt(132, a)}A132 132 0 0 1 ${pt(132, b)}L${pt(146, b)}A146 146 0 0 0 ${pt(146, a)}z"/>`; }
+  return `<svg viewBox="0 0 300 300" role="img" aria-label="${c.now} of ${n} HP"><circle cx="150" cy="150" r="149" fill="#16141c"/><circle cx="150" cy="150" r="132" fill="${c.c}"/><g class="lead">${out}${gap}${pet}<circle cx="150" cy="150" r="44" fill="${c.hi}"/><circle cx="150" cy="150" r="34" fill="${c.c}"/></g><g class="heart"><g color="#fff6d8" transform="translate(126 126) scale(2)" fill="none" stroke="#fff6d8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${c.g}</g></g></svg>`;
+}
+
+/* Which look is on, how it draws the banner and Stats, and what it does when something happens. */
+const LOOKS = {
+  oath: { name: "Black banner", theme: "dark", fonts: "family=Pirata+One&family=Bodoni+Moda:opsz,wght@6..96,800&family=Zilla+Slab:ital,wght@0,400;0,700;1,400;1,700", set: { turn: "slam", bg: "ash", mark: "slash" },
+    pal: c => ({ a: c.hi, b: BONE, s: "#f1e3bf", w: "#fffaf0", m: "#57504a", t: "shard" }) },
+  book: { name: "Illuminated book", theme: "light", fonts: "family=Grenze+Gotisch:wght@500;700", set: { turn: "page", bg: "dust", mark: "ink" },
+    pal: c => ({ a: c.hi, b: "#1d3a86", s: "#c99a2e", w: "#f7e7b4", m: "#8d8064", t: "drop" }) },
+  hall: { name: "Candlelit hall", theme: "dark", fonts: "family=Texturina:wght@500;700&family=Spectral:ital,wght@0,400;0,600;0,700;1,400", set: { turn: "steel", bg: "embers", mark: "flame" },
+    pal: c => ({ a: c.hi, b: "#e8a04a", s: "#f3d08a", w: "#fff3d6", m: "#8b7f78", t: "glow" }) },
+  glass: { name: "Stained glass", theme: "light", fonts: "family=Uncial+Antiqua&family=Alegreya+Sans:ital,wght@0,400;0,500;0,800;1,400;1,800", set: { turn: "panes", bg: "motes", mark: "crystal" },
+    pal: c => ({ a: c.hi, b: c.s, s: "#f6c945", w: "#ffffff", m: "#8a8f9c", t: "shard" }) }
+};
+// Brighter partners for the class colours, which are too dark to glow on their own. Other colours are worked out.
+const LK_HI = { "#4e1513": ["#c8372d", "#e9a23b"], "#35134e": ["#8b45c9", "#3fb6c9"], "#132c4e": ["#2f74c8", "#8fd0e8"], "#5a4210": ["#b98518", "#4f9a6b"], "#6e1f47": ["#d13f86", "#f2b33d"], "#2f3e46": ["#3f8f9c", "#e07b3a"], "#6b6a12": ["#8f9418", "#c96a2b"] };
+function lkColours(hex) {
+  hex = (/^#[0-9a-f]{6}$/i.test(hex || "") ? hex : "#4e1513").toLowerCase(); const k = LK_HI[hex]; if (k) return { c: hex, hi: k[0], s: k[1] };
+  const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+  const h = !d ? 0 : mx === r ? 60 * (((g - b) / d + 6) % 6) : mx === g ? 60 * ((b - r) / d + 2) : 60 * ((r - g) / d + 4), sat = d ? d / (1 - Math.abs(mx + mn - 1)) : 0;
+  const hsl = (H, Sa, L) => { const f = n => { const q = (n + H / 30) % 12, a = Sa * Math.min(L, 1 - L); return Math.round(255 * (L - a * Math.max(-1, Math.min(q - 3, 9 - q, 1)))).toString(16).padStart(2, "0"); }; return "#" + f(0) + f(8) + f(4); };
+  return { c: hex, hi: hsl(h, d < .04 ? 0 : Math.max(.45, Math.min(.72, sat)), .45), s: hsl((h + 150) % 360, .55, .55) };
+}
+const lkCast = st => FXCAST.includes(st.cls) ? st.cls : { metamorph: "conduit", alchemist: "conduit", crafter: "gadgeteer" }[st.cls] || (st.casts ? "conduit" : "warrior");
+const FXCAST = ["warrior", "conduit", "weaver", "savant", "artist", "gadgeteer"];
+let CL = () => ({ c: "#4e1513", hi: "#c8372d", s: "#e9a23b" });
+let look = "", prev = null, entered = "", fxOn = true;
+const E = t => String(t ?? "").replace(/[&<>"]/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
+const mid = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+const seen = el => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; };
+const colours = st => { const k = lkColours(st?.colour); CL = () => k; return k; };
+const icon = st => `<g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${st.glyph || `<text x="12" y="17.5" text-anchor="middle" font-size="16" fill="currentColor" stroke="none">${E((st.clsName || "?")[0])}</text>`}</g>`;
+
+/** The picture in the character banner. Empty when the normal look is on. */
+function art(st) {
+  if (!look || !st) return ""; const c = colours(st), pic = st.portrait ? E(st.portrait) : "";
+  if (look === "oath") return `<div class="lk-art lk-pennant"><svg viewBox="0 0 240 400" aria-hidden="true"><g class="spokes" stroke="${BONE}" stroke-width="2.5" stroke-linecap="round">${Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 6.283 + .14, r = i % 2 ? 196 : 218; return `<path d="M${120 + Math.cos(a) * 158} ${185 + Math.sin(a) * 158}L${120 + Math.cos(a) * r} ${185 + Math.sin(a) * r}"/>`; }).join("")}</g>
+    <path d="M8 6H232V296L120 394L8 296z" fill="${INK}" stroke="${BONE}" stroke-width="3"/><path d="M17 15H223V292L120 382L17 292z" fill="#1d1a17" stroke="#8b7d62" stroke-width="1.5"/>
+    <defs><clipPath id="lk-win"><path d="M74 26H166V44L212 90V286L120 366L28 286V90L74 44z"/></clipPath><filter id="lk-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
+    <g clip-path="url(#lk-win)"><rect width="240" height="400" fill="#5c5341"/><path d="M0 0H240V400z" fill="#74684f"/>${pic ? `<image href="${pic}" x="28" y="26" width="184" height="340" preserveAspectRatio="xMidYMid slice"/>` : `<circle cx="120" cy="136" r="76" fill="${BONE}" opacity=".55"/><circle cx="120" cy="136" r="62" fill="${c.hi}"/><g transform="translate(20 62) scale(1 1.02)" filter="url(#lk-rough)">${figure(st, c.hi)}</g>`}</g>
+    <path d="M74 26H166V44L212 90V286L120 366L28 286V90L74 44z" fill="none" stroke="${BONE}" stroke-width="2.5"/><g stroke="${BONE}" stroke-width="1.8">${[0, 1, 2, 3, 4].map(i => { const a = .1 + i * .34; return `<path d="M${24 + Math.cos(a) * 12} ${22 + Math.sin(a) * 12}L${24 + Math.cos(a) * 38} ${22 + Math.sin(a) * 38}M${216 - Math.cos(a) * 12} ${22 + Math.sin(a) * 12}L${216 - Math.cos(a) * 38} ${22 + Math.sin(a) * 38}"/>`; }).join("")}</g></svg></div><svg class="lk-sash" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1000V100H0z" fill="${c.hi}"/><g fill="${c.c}" opacity=".6">${Array.from({ length: 21 }, (_, i) => `<path d="M${i * 50} 0l25 50l-25 50l-25-50z"/>`).join("")}</g></svg>`;
+  if (look === "book") { const vine = [0, 90, 180, 270]; return `<div class="lk-art lk-initial"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="${c.hi}"/><g fill="none" stroke="#f0cf77" stroke-width="2.4" stroke-linecap="round">${vine.map(a => `<path class="grow" pathLength="1" transform="rotate(${a} 60 60)" d="M8 8C40 6 52 18 44 32S20 38 22 26s16-8 14 0M44 32C56 30 60 20 56 10"/>`).join("")}</g><g fill="#f0cf77">${vine.map(a => `<g transform="rotate(${a} 60 60)"><circle cx="57" cy="9" r="3.4"/><circle cx="16" cy="44" r="2.6"/></g>`).join("")}</g></svg><b>${E([...(st.name || st.clsName || "B").trim()][0] || "B")}</b></div>`; }
+  if (look === "hall") return `<div class="lk-art lk-banner"><svg viewBox="0 0 150 210" aria-hidden="true"><path d="M0 4h150" stroke="#c8a35a" stroke-width="8" stroke-linecap="round"/><path d="M8 6h134v168l-67 32l-67-32z" fill="${c.c}"/><path d="M75 6h67v168l-67 32z" fill="${c.hi}" opacity=".45"/><path d="M16 6v162l59 28l59-28V6" fill="none" stroke="#d9b569" stroke-width="2.5"/><path d="M8 174l67 32l67-32" fill="none" stroke="#d9b569" stroke-width="5" stroke-dasharray="2 5"/><circle cx="75" cy="86" r="45" fill="#140c0c" opacity=".45"/><circle cx="75" cy="86" r="45" fill="none" stroke="#d9b569" stroke-width="2"/><g transform="translate(43 54) scale(2.66)" color="#ffe3a3">${icon(st)}</g><text x="75" y="166" text-anchor="middle" class="lk-lv" fill="#ffe3a3">${+st.level || 1}</text></svg></div>`;
+  return `<div class="lk-art lk-window">${rose({ ...c, hp: Math.max(3, st.max), now: st.hp, g: icon(st) })}</div><div class="lk-rays" aria-hidden="true">${[c.hi, c.s, "#f6c945", c.hi, "#3f9bd1"].map((x, i) => `<i style="--x:${x};transform:rotate(${(i - 2) * 17}deg)"></i>`).join("")}</div>`;
+}
+/** Stats drawn in the look's own shape. A tap rolls that Stat, like the Roll button in the table below. */
+function stats(st) {
+  if (!look || !st) return ""; colours(st);
+  const v = st.stats, cell = x => look === "book" ? `<span class="num">${x.v}</span>` : look === "hall" ? `<svg viewBox="0 0 60 70" aria-hidden="true"><path d="M3 4q27 7 54 0v30q0 24-27 33Q3 58 3 34z"/></svg><span class="num">${x.v}</span>` : look === "glass" ? `<span class="lancet">${[5, 4, 3, 2, 1].map(i => `<i class="${i <= x.v ? "lit" : ""}"></i>`).join("")}<span class="num">${x.v}</span></span>` : `<span class="num">${x.v}</span>`;
+  let web = ""; if (look === "oath") { const P = (i, r) => { const a = i * Math.PI / 3; return `${(180 + Math.sin(a) * r).toFixed(1)} ${(180 - Math.cos(a) * r).toFixed(1)}`; }, tri = o => "M" + [0, 2, 4].map(i => P(i + o, 132)).join("L") + "z";
+    web = `<svg class="ring" viewBox="0 0 360 360" aria-hidden="true"><g fill="none" stroke="#6d614c" stroke-width="2"><circle cx="180" cy="180" r="132"/><circle cx="180" cy="180" r="122"/><path d="${tri(0)}${tri(1)}"/></g><path class="reach" d="M${v.map((x, i) => P(i, 14 + Math.min(5, x.v) * 23)).join("L")}z"/></svg>`; }
+  return `<div class="lk-stats">${web}${v.map(x => `<button class="lk-stat${x.key ? " key" : ""}" data-action="e2-roll" data-st="${E(x.name)}" aria-label="Roll ${E(x.name)}, ${x.v}">${cell(x)}<b>${E(x.name)}</b></button>`).join("")}</div>`;
+}
+/** Black banner only: the Levels as a climbing web, lit up to the character's Level. */
+function levels(st) {
+  if (look !== "oath" || !st?.levels?.length) return ""; const at = i => [180 + (i % 2 ? 1 : -1) * (38 + i * 9.5), 372 - i * 36], lv = +st.level || 1;
+  const line = (a, b) => { const [x, y] = at(a), [u, w] = at(b); return `<path class="${b < lv ? "on" : ""}" d="M${x} ${y}Q${(x + u) / 2} ${Math.min(y, w) - 6} ${u} ${w}"/>`; };
+  return `<div class="lk-web"><svg viewBox="0 0 360 400" aria-hidden="true">${st.levels.map((_, i) => (i ? line(i - 1, i) : "") + (i > 1 ? line(i - 2, i) : "")).join("")}</svg>${st.levels.map((t, i) => { const [x, y] = at(i); return `<span class="tip${i < lv ? " on" : ""}${i + 1 === Math.min(lv, st.levels.length) ? " cur" : ""}" tabindex="0" data-tip="${E(`**Level ${i + 1}.** ${t}`)}" style="left:${x / 3.6}%;top:${y / 4}%">${i + 1}</span>`; }).join("")}</div>`;
+}
+
+const anim = (el, kf, o) => el && fxOn ? el.animate(kf, { duration: 500, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards", ...o }) : null;
+/** Endless, gentle movement. Every redraw picks it up where it was, so nothing jumps. */
+function idle() {
+  if (!look || !fxOn) return; const loop = (el, kf, ms, ease = "ease-in-out") => { if (!el) return; const a = el.animate(kf, { duration: ms, iterations: Infinity, easing: ease }); a.currentTime = performance.now() % ms; };
+  const q = s => document.querySelector("#main " + s), all = s => [...document.querySelectorAll("#main " + s)];
+  if (look === "oath") { loop(q(".lk-pennant"), [{ transform: "rotate(-.8deg)" }, { transform: "rotate(.8deg)" }, { transform: "rotate(-.8deg)" }], 7000); loop(q(".lk-pennant .spokes"), [{ transform: "rotate(0)" }, { transform: "rotate(360deg)" }], 60000, "linear"); }
+  if (look === "hall") { loop(q(".lk-banner"), [{ transform: "rotate(-1.6deg) skewX(1deg)" }, { transform: "rotate(1.6deg) skewX(-1.4deg)" }, { transform: "rotate(-1.6deg) skewX(1deg)" }], 5500); all(".e2-hp-box.on b.fl").forEach((f, i) => loop(f, [{ transform: "none" }, { transform: "scale(.9,1.12) skewX(3deg)" }, { transform: "scale(1.06,.92) skewX(-3deg)" }, { transform: "scale(.95,1.07) skewX(-1deg)" }, { transform: "none" }], 900 + (i * 137) % 500)); }
+  if (look === "glass") { loop(q(".lk-window .heart"), [{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: .15 }, { transform: "scale(1)", offset: .3 }, { transform: "scale(1.07)", offset: .42 }, { transform: "scale(1)", offset: .6 }, { transform: "scale(1)" }], prev && prev.hp <= prev.max / 4 ? 800 : 2400); all(".lk-rays i").forEach((r, i) => { const a = (i - 2) * 17; loop(r, [{ transform: `rotate(${a - 3}deg)`, opacity: .3 }, { transform: `rotate(${a + 3}deg)`, opacity: .5 }, { transform: `rotate(${a - 3}deg)`, opacity: .3 }], 8000 + i * 900); }); }
+}
+/** The first time a sheet is seen in a look, it makes an entrance. */
+function enter() {
+  const q = s => document.querySelector("#main " + s), all = s => [...document.querySelectorAll("#main " + s)];
+  if (look === "oath") { anim(q(".lk-art"), [{ transform: "translateY(-120%)" }, { transform: "none" }], { duration: 900, easing: "cubic-bezier(.3,1.3,.5,1)" }); anim(q(".lk-sash"), [{ transform: "rotate(-5deg) translateX(-110%)" }, { transform: "rotate(-5deg)" }], { duration: 800, delay: 200 }); anim(q(".name-line"), [{ transform: "translateX(-60vw) skewX(-40deg)" }, { transform: "none" }], { duration: 550, delay: 450 }); }
+  if (look === "book") { all(".grow").forEach(p => anim(p, [{ strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDasharray: 1, strokeDashoffset: 0 }], { duration: 1500 })); anim(q(".name-line"), [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], { duration: 1100, delay: 200 }); }
+  if (look === "hall") anim(q(".lk-art"), [{ transform: "translateY(-120%)" }, { transform: "none" }], { duration: 900, easing: "cubic-bezier(.3,1.4,.5,1)" });
+  if (look === "glass") anim(q(".lk-window svg"), [{ transform: "rotate(-120deg) scale(.6)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 1300 });
+  all(".e2-hp-box").forEach((b, i) => anim(b, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 380, delay: 500 + i * 45 }));
+}
+function shake(n) { anim(document.getElementById("main"), [0, -n, n * .8, -n * .5, n * .3, 0].map((x, i) => ({ transform: `translate(${x}px,${i % 2 ? n * .4 : 0}px)` })), { duration: 380, easing: "linear" }); }
+/** Big words across the screen. They never block a tap and leave by themselves. */
+function shout(word, sub, tone, ms = 1500) {
+  document.getElementById("lk-big")?.remove(); const b = document.createElement("div"); b.id = "lk-big"; b.className = "t-" + tone; b.setAttribute("aria-hidden", "true"); b.innerHTML = `<div><strong>${E(word)}</strong>${sub ? `<span>${E(sub)}</span>` : ""}</div>`; document.body.appendChild(b); const d = b.firstChild;
+  anim(d, look === "oath" ? [{ transform: "translateX(-110vw) skewX(-30deg)" }, { transform: "translateX(24px) skewX(8deg)", offset: .7 }, { transform: "none" }] : look === "hall" ? [{ transform: "translateY(-110vh)" }, { transform: "translateY(18px)", offset: .7 }, { transform: "none" }] : look === "book" ? [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 -5% 0 0)" }] : [{ transform: "scale(.2) rotate(-25deg)", opacity: 0 }, { transform: "scale(1.08)", opacity: 1, offset: .7 }, { transform: "none" }], { duration: 520 });
+  setTimeout(() => { const a = anim(b, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: "forwards" }); if (a) a.onfinish = () => b.remove(); setTimeout(() => b.remove(), 400); }, ms);
+}
+function hurt(from, to, p) {
+  const at = n => { const b = document.querySelector(`#main .e2-hp-box[data-n="${n}"]`); return seen(b) ? b : document.querySelector("#main .glance .g-hp"); };
+  shake(look === "hall" ? 10 : 7); window.BHBook?.play(look === "glass" ? "glass" : look === "hall" ? "puff" : "whoosh");
+  for (let n = from, i = 0; n > to && i < 12; n--, i++) setTimeout(() => { const b = at(n); if (!seen(b)) return; const [x, y] = mid(b);
+    if (look === "oath") FX.burst(16, x, y, { c: [p.a, p.b], t: ["shard", "line"], v0: 60, v1: 420, g: 800, r0: 3, r1: 10 });
+    if (look === "book") { FX.burst(12, x, y, { c: [p.a, "#e58a6a"], t: "petal", v0: 20, v1: 130, g: 130, l1: 2.6, r0: 4, r1: 8, sway: 60 }); FX.burst(10, x, y, { c: ["#1c2450", "#25306b"], t: "drop", v1: 320, g: 600, r1: 5 }); }
+    if (look === "hall") { FX.burst(9, x, y - 26, { c: ["#a89d96", "#7d736e"], t: "smoke", a0: -2, a1: -1.1, v0: 14, v1: 60, g: -26, r0: 5, r1: 10, l0: 1.2, l1: 2.6, sway: 24 }); FX.burst(10, x, y - 26, { c: ["#ffc46b", "#ff7a2a"], t: "glow", v1: 240, r1: 3 }); }
+    if (look === "glass") { FX.burst(16, x, y, { c: [p.a, p.b, "#fff"], t: "shard", v0: 40, v1: 300, g: 900, r0: 4, r1: 12, l1: 1.7 }); const w = document.querySelector("#main .lk-window"); if (seen(w)) { const [u, v] = mid(w); FX.burst(14, u, v, { c: [p.a, p.b, "#fff"], t: "shard", v0: 60, v1: 340, g: 900, r0: 4, r1: 13 }); } } }, i * 90);
+}
+function mend(from, to, p) { for (let n = from + 1, i = 0; n <= to && i < 14; n++, i++) setTimeout(() => { const b = document.querySelector(`#main .e2-hp-box[data-n="${n}"]`); if (!seen(b)) return; const [x, y] = mid(b); FX.burst(16, x, y, { c: [p.s, p.w, p.a], t: ["star", "glow"], v1: 150, g: -40, r1: 5 }); anim(b, [{ transform: "scale(1.5)" }, { transform: "none" }], { duration: 420 }); }, i * 80); }
+function rise(st, p) {
+  const W = innerWidth, H = innerHeight; shout("Level " + st.level, st.name || st.clsName, "level", 2000); window.BHBook?.play(look === "glass" ? "holy" : look === "book" ? "chime" : "roar");
+  if (look === "oath") flames(p);
+  if (look === "book") for (let i = 0; i < 6; i++) setTimeout(() => FX.burst(34, W * Math.random(), -10, { c: ["#c99a2e", "#f0cf77", "#fff0b8", "#b07f1c"], t: "foil", a0: .4, a1: 2.7, v0: 40, v1: 260, g: 160, r0: 3, r1: 7, l0: 2, l1: 3.6, sway: 90 }), i * 130);
+  if (look === "hall") for (let i = 0; i < 7; i++) setTimeout(() => FX.burst(30, W * (i + .5) / 7, H, { c: ["#ffc46b", "#ff7a2a", "#fff3d6", p.a], t: "glow", a0: -2, a1: -1.14, v0: 300, v1: 1100, g: 420, r1: 5, l1: 2.2 }), 300 + Math.abs(3 - i) * 90);
+  if (look === "glass") { FX.draw(2, (g, k) => { g.translate(W / 2, H / 2); g.rotate(k * .7); for (let i = 0; i < 16; i++) { g.rotate(Math.PI / 8); g.globalAlpha = Math.sin(k * Math.PI) * .5; g.fillStyle = [p.a, p.b, p.s, "#3f9bd1"][i % 4]; g.beginPath(); g.moveTo(0, 0); g.lineTo(W + H, -90); g.lineTo(W + H, 90); g.fill(); } }); FX.burst(80, W / 2, H / 2, { c: [p.a, p.b, p.s, "#fff"], t: ["star", "shard"], v0: 100, v1: 640, g: 200, r1: 9, l1: 2.2 }); }
+}
+/** A Condition you just marked washes over the screen for a moment, then lets you get on with it. */
+function feel(name) {
+  if (!["Angry", "Exhausted", "Ashamed", "Afraid", "Torn"].includes(name)) return; document.getElementById("lk-mood")?.remove(); const m = document.createElement("div"); m.id = "lk-mood"; m.className = "m" + name; m.setAttribute("aria-hidden", "true"); document.body.appendChild(m);
+  const kf = { Angry: [{ opacity: 0 }, { opacity: 1 }, { opacity: .45 }, { opacity: 1 }, { opacity: 0 }], Exhausted: [{ opacity: 0, transform: "scaleY(1.8)" }, { opacity: 1, transform: "scaleY(1)" }, { opacity: 1, transform: "scaleY(1.3)" }, { opacity: 0, transform: "scaleY(1.8)" }], Ashamed: [{ opacity: 0 }, { opacity: 1 }, { opacity: 0 }], Afraid: [{ opacity: 0, transform: "scale(1.5)" }, { opacity: 1, transform: "scale(1.02)" }, { opacity: 1, transform: "scale(1.2)" }, { opacity: 1, transform: "scale(1.02)" }, { opacity: 0, transform: "scale(1.5)" }], Torn: [{ opacity: 0, transform: "scaleX(1.4)" }, { opacity: 1, transform: "none" }, { opacity: 1, transform: "none" }, { opacity: 0, transform: "scaleX(1.4)" }] }[name];
+  const a = m.animate(kf, { duration: 1700, easing: "ease-in-out" }); a.onfinish = () => m.remove(); setTimeout(() => m.remove(), 2200); if (name === "Angry" || name === "Torn") shake(9);
+}
+/** Called after every redraw: compares the sheet with the last one and plays what changed. */
+/** Shrinks the big name until all of it shows. */
+function fitName() {
+  const n = document.querySelector("#main .name-input"); if (!n) return; n.style.fontSize = ""; if (!look) return;
+  for (let z = parseFloat(getComputedStyle(n).fontSize); n.scrollWidth > n.clientWidth && z > 14; z -= 2) n.style.fontSize = z + "px";
+}
+document.addEventListener("input", e => { if (e.target.matches?.(".name-input")) fitName(); });
+document.fonts?.addEventListener?.("loadingdone", () => fitName());
+function after(st) {
+  const r = document.documentElement, c = colours(st); for (const [k, v] of [["--lk-c", c.c], ["--lk-hi", c.hi], ["--lk-s", c.s]]) r.style.setProperty(k, v);
+  const was = prev; prev = st ? { id: st.id, hp: st.hp, max: st.max, level: st.level, conds: st.conds } : null; if (!look) return;
+  document.querySelectorAll("#tabs [data-tab]").forEach(b => { const s = b.textContent.trim(); if (b.dataset.t !== s) b.dataset.t = s; });
+  fitName();
+  if (look === "hall") document.querySelectorAll("#main .e2-hp-box").forEach(b => { if (!b.querySelector(".fl")) b.insertAdjacentHTML("beforeend", '<b class="fl" aria-hidden="true"></b>'); });
+  idle(); const key = look + "|" + (st?.id || "") + "|" + (st?.cls || ""); if (fxOn && entered !== key && document.querySelector("#main .lk-art")) { entered = key; enter(); }
+  if (!fxOn || !st || !was || was.id !== st.id) return; const p = LOOKS[look].pal(c);
+  if (+st.level > +was.level) { rise(st, p); return; }
+  if (st.max === was.max) { if (st.hp < was.hp) hurt(was.hp, st.hp, p); else if (st.hp > was.hp) mend(was.hp, st.hp, p); }
+  const n = st.conds.find(x => !was.conds.includes(x)); if (n) feel(n);
+}
+/** A finished Move roll: the class's own effect when it lands, and the result in the look's lettering. */
+function rolled(r, st) {
+  if (!look || !fxOn) return; const p = LOOKS[look].pal(colours(st)), n = r.net || {}, x = innerWidth / 2, y = innerHeight * .4;
+  const word = r.success ? n.triumph ? "Triumph" : n.adv < 0 ? "Success with Threat" : "Success" : n.despair ? "Despair" : "Failure", tone = word === "Success with Threat" ? "threat" : word.toLowerCase();
+  setTimeout(() => { shout(word, "", tone, 1250);
+    if (r.success) { if (st) FX.cast(lkCast(st), p); FX.burst(n.triumph ? 120 : 34, x, y, { c: [p.s, p.w, p.a], t: ["star", look === "book" ? "foil" : look === "hall" ? "glow" : "shard"], v0: 80, v1: n.triumph ? 720 : 380, g: 260, r1: n.triumph ? 9 : 6, l1: 2 }); if (n.triumph) FX.put({ x, y, t: "ring", r: 500, l: 1, L: 1, c: p.s }); }
+    else { shake(12); FX.burst(n.despair ? 80 : 34, x, y, { c: look === "book" ? ["#12172f", "#2a2118", "#5b1410"] : ["#3a2f33", "#6b2020", "#7a1d1d"], t: look === "hall" ? "smoke" : look === "book" ? "drop" : "shard", v1: 460, g: 500, r1: 12, sx: 80 }); } }, 650);
+}
+/** The page changes that belong to the looks. They can be picked with any look, or with none. Returns false for any other kind. */
+function turn(kind, { L, c, done, play }) {
+  if (!["slam", "steel", "panes"].includes(kind)) return false; const k = CL(), run = (el, kf, o) => el.animate(kf, { fill: "both", ...o }), add = (cls, css = "") => { const i = document.createElement("i"); i.className = cls; i.style.cssText = css; L.appendChild(i); return i; };
+  L.style.setProperty("--lk-hi", k.hi); L.appendChild(c); setTimeout(() => c.remove(), kind === "panes" ? 520 : 420);
+  if (kind === "slam") { const kf = (a, b) => [{ transform: `rotate(-14deg) translateX(${a}%)` }, { transform: "rotate(-14deg) translateX(0)", offset: .38 }, { transform: "rotate(-14deg) translateX(0)", offset: .6 }, { transform: `rotate(-14deg) translateX(${b}%)` }], o = d => ({ duration: 850, delay: d, easing: "cubic-bezier(.7,0,.25,1)" }), w = E(document.querySelector('#tabs [aria-selected="true"]')?.textContent || "");
+    run(add("lk-k k1"), kf(-115, 115), o(0)); run(add("lk-k k2"), kf(115, -115), o(30)); const b = add("lk-k k3"); b.innerHTML = `<b>${w}</b><b>${w}</b><b>${w}</b>`; run(b, kf(-115, 115), o(60)).onfinish = done; play("whoosh"); }
+  if (kind === "steel") { const kf = [{ transform: "translateX(130%) skewX(-24deg)" }, { transform: "translateX(-130%) skewX(-24deg)" }], o = d => ({ duration: 800, delay: d, easing: "cubic-bezier(.6,0,.3,1)" }); run(add("lk-s2"), kf, o(70)).onfinish = done; run(add("lk-s1"), kf, o(0)); play("clang"); }
+  if (kind === "panes") { const n = innerWidth < 700 ? 6 : 12, cs = [k.hi, k.s, "#f6c945", "#3f9bd1", k.hi, k.s, "#fff"]; let last; for (let y = 0; y < 8; y++) for (let x = 0; x < n; x++) last = run(add("lk-p", `left:${x / n * 100}%;top:${y * 12.5}%;width:${100 / n + .1}%;background:${cs[(x * 3 + y * 5 + (x * y) % 4) % cs.length]}`), [{ transform: "scale(0) rotate(-90deg)" }, { transform: "scale(1.02)", offset: .45 }, { transform: "scale(1.02)", offset: .55 }, { transform: "scale(0) rotate(90deg)" }], { duration: 720, delay: (x + y) * (n > 6 ? 18 : 24), easing: "ease-in-out" }); last.onfinish = done; play("glass"); }
+  setTimeout(done, 1700); return true;
+}
+/** Turns a look on (or off with ""). Only touches the page; the caller saves the choice and redraws. */
+function use(k, fx) {
+  look = LOOKS[k] ? k : ""; fxOn = fx !== false; FX.on = !!look && fxOn; const r = document.documentElement; if (look) r.dataset.look = look; else delete r.dataset.look;
+  if (look && !document.getElementById("lk-font-" + look)) { const l = document.createElement("link"); l.id = "lk-font-" + look; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?" + LOOKS[look].fonts + "&display=swap"; document.head.appendChild(l); }
+  if (!look) { entered = ""; document.getElementById("lk-fx")?.remove(); document.getElementById("lk-big")?.remove(); }
+}
+return { LOOKS, use, art, stats, levels, after, rolled, turn, get look() { return look; }, get theme() { return look ? LOOKS[look].theme : ""; } };
+})();
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
@@ -4949,7 +5352,7 @@ function drawBanner() {
 
   return `<section class="banner">
     <div class="banner-top">
-      ${portraitHtml}
+      ${BHLook.art(lookState())}${portraitHtml}
       <div class="identity">
         <div class="name-line">
           <input class="name-input" data-path="name" data-redraw="1" id="f-name" value="${escapeHtml(s.name)}" placeholder="Name your character" aria-label="Character name"${k.namesHint ? ` data-tip="${escapeHtml(k.namesHint)}"` : ""}>
@@ -7741,6 +8144,7 @@ function e2Breakdown(r) {
 }
 /** A Move roll in the roller history, kept as dice so you can take some away or add more after rolling. */
 function e2LogEntry(r, label) {
+  BHLook.rolled(r, lookState());
   rollerState.freshAt = Date.now(); BHBook.play("dice");
   return { e2dice: r.dice, e2label: label, total: r.success ? "✔" : "✘", cls: r.success ? "hit" : "miss", text: `${e2Word(r)}${label ? " · " + label : ""}`, e2: "" };
 }
@@ -7822,7 +8226,7 @@ function e2StatsSection() {
   }).join("");
   const sb = e2StatBuilder();
   return section("stats", label("secStats", "Stats"),
-    `${sb}<table class="table e2-stats"><tbody>${rows}</tbody></table>
+    `${sb}${BHLook.stats(lookState())}<table class="table e2-stats"><tbody>${rows}</tbody></table>
     ${sb ? "" : `<div class="row">${withTip(label("keyStat", "Key Stat"), "Pick any Stat as your Key Stat: every core Move of your class rolls it. It starts at 3. Put 2, 2, 2, 1 and 1 in the other five. No Stat starts above 3, and the most any Stat can reach is 5.", "label")}${dropdown("e2.key", E2_STATS, "Pick one")}<button class="btn small outline" data-action="e2-sb-open">Stat builder</button></div>`}
     <div class="hint">Each point is one ${e2Die("ability")} Ability die. The dice beside a Stat are what you roll before training and the Difficulty, with your Debilities and Conditions in.</div>`);
 }
@@ -7996,6 +8400,7 @@ function e2LevelsSection() {
       <div class="e2-style-t${x.l ? " got" : ""}"><span class="e2-ends-k">Learned</span> ${e2fmt(st.learned)}</div><div class="e2-style-t${x.m ? " got" : ""}"><span class="e2-ends-k">Mastered</span> ${e2fmt(st.mastered)}</div></div>`; }).join("")}</div>`;
   const sig = k.signature?.choice ? e2SigChoiceHtml(k.signature, lv, e) : k.signature ? `<div class="e2-feat"><div class="row"><b>Level ${k.signature.level} · ${escapeHtml(k.signature.name)}</b>${lv >= k.signature.level ? (/\bonce (?:per|a)\b/i.test(stripMarks(k.signature.text)) ? `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this " + SCOPE_WORD[usedScope(k.signature.text)])} used this ${SCOPE_WORD[usedScope(k.signature.text)]}</label>` : "") : '<span class="chip">locked</span>'}</div><div class="hint keep">${e2fmt(k.signature.text)}</div></div>` : "";
   return section("levels", "Levels & Class Features", head
+    + BHLook.levels(lookState())
     + `<details class="e2-table"><summary>${escapeHtml(charClass().name)} levels</summary>${table}</details>`
     + (k.mastery ? `<div class="e2-feat"><b>${escapeHtml(k.mastery.name)}.</b> <span class="hint keep">${e2fmt(k.mastery.text)}</span></div>` : "")
     + styles + sig + (feats || `<div class="hint">Levels 2, 4, 6 and 8: a Feat.</div>`)
@@ -10710,7 +11115,7 @@ function drawVersion() {
    Every sound and every note of music is made here in the browser, so there
    are no sound files and nothing to license. Settings stay on this device.
    ============================================================================ */
-const BOOK_DEF = { turn: "fade", bg: "none", bgAmt: 1, bgPos: "back", mark: "ink", markOn: "marks", box: "unfold", dd: "drop", sfx: true, sfxVol: 0.6, music: true, musicVol: 0.35, musicStyle: "calm" };
+const BOOK_DEF = { look: "", lookFx: true, turn: "fade", bg: "none", bgAmt: 1, bgPos: "back", mark: "ink", markOn: "marks", box: "unfold", dd: "drop", sfx: true, sfxVol: 0.6, music: true, musicVol: 0.35, musicStyle: "calm" };
 const BHBook = (() => {
   let cfg = { ...BOOK_DEF };
   try { Object.assign(cfg, JSON.parse(localStorage.getItem("bh-book") || "{}")); } catch (e) {}
@@ -11043,7 +11448,9 @@ const BHBook = (() => {
     const kind = cfg.turn, { L, top } = layer();
     const main = document.getElementById("main");
     const done = () => { L.remove(); main && main.classList.remove("bk-under"); };
-    if (kind === "page") {
+    if (["slam", "steel", "panes"].includes(kind)) {
+      place(c, r, top); if (!BHLook.turn(kind, { L, c, done, play })) done();
+    } else if (kind === "page") {
       const leaf = document.createElement("div"); leaf.className = "bk-leaf " + (dir > 0 ? "fwd" : "back");
       leaf.style.transformOrigin = (dir > 0 ? r.left : r.right) + "px 0";
       place(c, r, top); leaf.appendChild(c);
@@ -11634,6 +12041,13 @@ const BHBook = (() => {
       if (k === "musicVol" && ac && mTimer) musBus.gain.setTargetAtTime(+v, now(), 0.2);
       if (k === "sfxVol" && ac) sfxBus.gain.setTargetAtTime(+v, now(), 0.05);
     },
+    /** Switches the look and brings its matching page change, click effect and background. What you had before comes back with Normal. */
+    look(v) {
+      const L = window.BHLook?.LOOKS[v];
+      if (L) { if (!cfg.look) cfg.before = { turn: cfg.turn, bg: cfg.bg, mark: cfg.mark }; Object.assign(cfg, L.set, { look: v }); }
+      else { Object.assign(cfg, cfg.before || {}, { look: "" }); delete cfg.before; }
+      save(); bgApply();
+    },
     before, after, play, fold, markFx,
     preview(k) { if (k === "mark") { const was = cfg.mark; markFx(innerWidth / 2, innerHeight / 2, true); return; } const key = lastKey; lastKey = "__old"; before("__preview", () => 1); lastKey = key; snap && after(); },
   };
@@ -11641,7 +12055,15 @@ const BHBook = (() => {
 window.BHBook = BHBook;
 const bookKey = () => (currentId || "") + "|" + tab;
 const bookOrder = k => [...document.querySelectorAll("#tabs [data-tab]")].map(x => x.dataset.tab).indexOf(k.split("|")[1]);
+/** What the looks need to know about the open sheet (see BHLook). */
+function lookState() {
+  const s = sheet(); if (!s) return null; const k = charClass() || {}, e = s.e2 || {};
+  return { id: currentId, cls: s.cls, clsName: k.name, name: s.name, portrait: s.portrait, colour: s.custom?.colour || k.color, glyph: CW_GLYPHS[s.cls] || "", casts: k.casting !== "Cannot Cast",
+    hp: +s.hp?.cur || 0, max: e2HpMax(), level: +s.level || 1, conds: Object.keys(e.conds || {}).filter(c => +e.conds[c]), levels: E2R().classes?.[s.cls]?.levels || [],
+    stats: E2_STATS.map(n => ({ name: n, v: +e.stats?.[n] || 0, key: e.key === n })) };
+}
 function render({ top = false } = {}) {
+  requestAnimationFrame(() => BHLook.after(lookState()));
   BHBook.before(bookKey(), bookOrder); requestAnimationFrame(() => BHBook.after());
   drawVersion();
   document.body.classList.toggle("hide-adv", !!(typeof sheet === "function" && currentId && sheet()?.hideAdv));
@@ -14360,7 +14782,9 @@ document.addEventListener("change", e => {
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.dataset?.rl && e.target.tagName === "INPUT") { e.preventDefault(); rollerState[e.target.dataset.rl] = e.target.value; doRoll(e.target.dataset.rl === "formula" || e.target.dataset.rl === "extra" || e.target.dataset.rl === "dmgBonus" ? "dmg" : "roll"); } });
 function applyUi() {
   const r = document.documentElement;
-  if (prefs.theme === "light" || prefs.theme === "dark") r.setAttribute("data-theme", prefs.theme); else r.removeAttribute("data-theme");
+  BHLook.use(BHBook.get("look"), BHBook.get("lookFx"));
+  const theme = BHLook.theme || prefs.theme; // each look is drawn for one theme
+  if (theme === "light" || theme === "dark") r.setAttribute("data-theme", theme); else r.removeAttribute("data-theme");
   document.body.classList.toggle("compact", !!prefs.compact);
   const tb = $("#themeBtn"); if (tb) tb.textContent = prefs.theme === "light" ? "☀ Light" : prefs.theme === "dark" ? "☾ Dark" : "◐ Auto";
   const cb = $("#compactBtn"); if (cb) cb.setAttribute("aria-pressed", !!prefs.compact);
@@ -14381,7 +14805,10 @@ function bookDialog() {
   openDialog("Book effects", `<div class="stack book-set">
     <p class="hint keep">These are saved on this device only. Every sound and all the music are made by the site itself.</p>
     <div class="book-grid">
-    <b>Changing a page</b>${sel("turn", [["fade", "Fade"], ["page", "Page turn"], ["burn", "Burn away"], ["slide", "Slide away"], ["fold", "Fold up"], ["mist", "Mist"], ["ink", "Ink wash"], ["tear", "Tear into strips"], ["curtain", "Curtains part"], ["zoom", "Zoom through"], ["swirl", "Swirl into a portal"], ["drop", "Drop away"], ["glitch", "Glitch"], ["shatter", "Shatter like glass"], ["crack", "Lightning split"], ["blinds", "Shutters close"], ["melt", "Melt away"], ["iris", "Magic circle closes"], ["dust", "Crumble to dust"], ["flip", "Flip like a card"], ["tv", "Old screen switches off"], ["wind", "Blown away"], ["sink", "Sink under water"], ["arcane", "Unravel into runes"], ["slash", "Sword slash"], ["brew", "Dissolve into a potion"], ["gears", "Clockwork shutter"], ["scribble", "Written in by a quill"], ["radiance", "Holy light"], ["claws", "Claw marks"], ["vanish", "Vanish in smoke"], ["encore", "Bow out to a tune"], ["none", "None"]])}<button class="btn small outline" data-book-try="turn">Try it</button>
+    <b>Look</b><select class="write" data-book-look aria-label="Look">${[["", "Normal"], ...Object.entries(BHLook.LOOKS).map(([k, v]) => [k, v.name])].map(([v, l]) => `<option value="${v}"${(BHBook.get("look") || "") === v ? " selected" : ""}>${l}</option>`).join("")}</select><span></span>
+    <span class="hint keep" style="grid-column:1/-1">Changes the whole site's style on this device. Each look brings its own page change, click effect and background, and you can still change those below.</span>
+    ${BHBook.get("look") ? `${chk("lookFx", "Look animations")}<span class="hint keep">Rolls, hits, Level Ups and Conditions</span><span></span>` : ""}
+    <b>Changing a page</b>${sel("turn", [["fade", "Fade"], ["page", "Page turn"], ["burn", "Burn away"], ["slide", "Slide away"], ["fold", "Fold up"], ["mist", "Mist"], ["ink", "Ink wash"], ["tear", "Tear into strips"], ["curtain", "Curtains part"], ["zoom", "Zoom through"], ["swirl", "Swirl into a portal"], ["drop", "Drop away"], ["glitch", "Glitch"], ["shatter", "Shatter like glass"], ["crack", "Lightning split"], ["blinds", "Shutters close"], ["melt", "Melt away"], ["iris", "Magic circle closes"], ["dust", "Crumble to dust"], ["flip", "Flip like a card"], ["tv", "Old screen switches off"], ["wind", "Blown away"], ["sink", "Sink under water"], ["arcane", "Unravel into runes"], ["slash", "Sword slash"], ["brew", "Dissolve into a potion"], ["gears", "Clockwork shutter"], ["scribble", "Written in by a quill"], ["radiance", "Holy light"], ["claws", "Claw marks"], ["vanish", "Vanish in smoke"], ["encore", "Bow out to a tune"], ["slam", "Black banner slams across"], ["steel", "Steel sweeps past"], ["panes", "Stained glass panes"], ["none", "None"]])}<button class="btn small outline" data-book-try="turn">Try it</button>
     <b>Clicking</b>${sel("mark", [["none", "None"], ["ink", "Ink blot"], ["glow", "Golden glow"], ["stamp", "Wax seal"], ["sparks", "Forge sparks"], ["flame", "Flame"], ["frost", "Frost"], ["rune", "Arcane rune"], ["lightning", "Lightning"], ["holy", "Holy light"], ["shadow", "Shadow"], ["blood", "Blood drops"], ["poison", "Poison bubbles"], ["leaves", "Leaves"], ["petals", "Petals"], ["coins", "Coins"], ["stars", "Stars"], ["hearts", "Hearts"], ["bubbles", "Bubbles"], ["smoke", "Smoke puff"], ["confetti", "Confetti"], ["pixels", "Pixels"], ["notes", "Music notes"], ["skulls", "Skull"], ["swords", "Crossed swords"], ["dice", "Dice"], ["feathers", "Feathers"], ["sunburst", "Sunburst"], ["slash", "Blade swipe"], ["arrow", "Arrow strike"], ["shield", "Shield"], ["potion", "Potion splash"], ["gear", "Spinning gear"], ["quill", "Quill and notes"], ["eye", "Opening eye"], ["chains", "Chains"], ["crystal", "Crystal shards"], ["soul", "Rising soul"], ["moon", "Moon and stars"], ["bats", "Bats"], ["butterflies", "Butterflies"], ["ripple", "Water ripple"], ["fireworks", "Fireworks"], ["circle", "Spell circle"], ["gems", "Gems"], ["shockwave", "Shockwave"], ["paws", "Paw prints"], ["ghosts", "Ghosts"], ["dragon", "Dragon breath"]])}<button class="btn small outline" data-book-try="mark">Try it</button>
     <b>Click effect on</b>${sel("markOn", [["marks", "Ticking boxes and pips"], ["all", "Every click"]])}<span></span>
     <b>Opening boxes</b>${sel("box", [["unfold", "Unfold"], ["scroll", "Unroll like a scroll"], ["pop", "Pop open"], ["fade", "Fade in"], ["swing", "Swing down like a lid"], ["blur", "Come into focus"], ["slide", "Slide in"], ["magic", "Magic glow"], ["zoom", "Zoom in"], ["none", "None"]])}<span></span>
@@ -14401,6 +14828,10 @@ function bookDialog() {
 }
 $("#bookBtn").onclick = () => { $(".top-more")?.removeAttribute("open"); bookDialog(); };
 document.addEventListener("input", e => { const el = e.target.closest?.("[data-book]"); if (!el) return; const k = el.dataset.book; BHBook.set(k, el.type === "checkbox" ? el.checked : el.type === "range" || k === "bgAmt" ? +el.value : el.value); if (k === "music") drawMusicBtn(); });
+document.addEventListener("change", e => {
+  const el = e.target.closest?.("[data-book-look]"); if (el) { BHBook.look(el.value); applyUi(); render(); bookDialog(); }
+  if (e.target.closest?.('[data-book="lookFx"]')) { applyUi(); render(); }
+});
 function setSheetColour(c) { const s = sheet(); if (!s) return; s.custom = s.custom || {}; if (c) s.custom.colour = c; else delete s.custom.colour; useClassColour(); changed(true); }
 document.addEventListener("click", e => { const b = e.target.closest?.("[data-book-colour]"); if (!b) return; setSheetColour(b.dataset.bookColour); bookDialog(); });
 document.addEventListener("change", e => { const el = e.target.closest?.("[data-book-colour-pick]"); if (el) { setSheetColour(el.value); bookDialog(); } });
