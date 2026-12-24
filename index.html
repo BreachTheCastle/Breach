@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798104921224">
+<meta name="bh-build" content="1798105232930">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -587,7 +587,7 @@ table.table th {
   line-height: 1.2;
 }
 .portrait-slot:hover { border-color: #fff; background: rgba(0, 0, 0, .28); }
-.portrait-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portrait-slot .slot-pic { width: 100%; height: 100%; display: block; }
 .portrait-clear {
   position: absolute;
   top: 2px;
@@ -637,6 +637,7 @@ table.table th {
 
 .level-box { display: grid; gap: 3px; }
 .level-box .label { color: inherit; opacity: .85; }
+.level-box .hint { color: inherit; }
 .banner-top .pip { border-color: #fff; }
 .banner-top .pip[aria-pressed="true"] { background: #fff; }
 
@@ -1740,7 +1741,7 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 #wd-flash { position: fixed; inset: 0; z-index: 9645; pointer-events: none; display: grid; place-items: center; background: radial-gradient(transparent 38%, #9c231ce6); }
 #wd-flash > div { display: grid; justify-items: center; gap: 4px; padding: 18px 44px; border-radius: 10px; background: #9c231c; color: #fff; box-shadow: 0 10px 50px #0009; font-size: 18px; } #wd-flash .wd-ico { width: 52px; height: 52px; } #wd-flash strong { font: 700 40px/1.1 var(--caps); }
 .g-item.g-hp.wounded { border-color: #9c231c; box-shadow: inset 0 0 0 1px #9c231c; } .g-hp.wounded .g-chip { background: #9c231c; color: #fff; border-color: #9c231c; }
-.g-st { display: inline-flex; gap: 3px; } .g-st i { width: 14px; height: 11px; border: 1.75px solid #b35c12; border-radius: 3px; } .g-st i.on { background: #b35c12; } .g-item.g-strain { border-color: #b35c1288; } .g-item.g-strain.full { border-color: #b35c12; box-shadow: inset 0 0 0 1px #b35c12; }
+.g-st { display: inline-flex; gap: 3px; } .g-st i { width: 14px; height: 11px; border: 1.75px solid #b35c12; border-radius: 3px; } .g-st i.on { background: #b35c12; } .g-item.g-strain.full { border-color: #b35c12; box-shadow: inset 0 0 0 1px #b35c12; }
 /* Conditions: the five feelings in full; the rest are names until marked, or until there's room for them. */
 .cond-again { margin-left: auto; white-space: nowrap; }
 .e2-others { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-top: 2px; } .e2-others .e2-cond { border-bottom: 0; } .e2-others .cond-t { display: none; } .e2-cond .e2-ends { display: block; }
@@ -1748,7 +1749,7 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .roomy.brief .e2-others .e2-cond:not(.on) .e2-ends { display: none; } .roomy.two .e2-others { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
 .section.stretched:is([data-section="conditions"], [data-section="training"]):not(.closed) { display: flex; flex-direction: column; } .section.stretched:is([data-section="conditions"], [data-section="training"]) > .section-body { flex: 1; align-content: space-between; }
 .e2-cond.on b, .e2-deb.on b { color: color-mix(in srgb, #b8322a 66%, var(--ink)); } .e2-deb.on { border-width: 2.5px; background: color-mix(in srgb, #b8322a 14%, transparent); }
-.st-name, .st-say b, .g-strain b { color: color-mix(in srgb, #c4660f 72%, var(--ink)) !important; }
+.st-name, .st-say b { color: color-mix(in srgb, #c4660f 72%, var(--ink)) !important; }
 .tv-card .e2-wounded { margin-bottom: 6px; }
 .e2-cond.on { background: color-mix(in srgb, #a8322a 9%, transparent); border-radius: 6px; margin: 0 -6px; padding-left: 6px; padding-right: 6px; }
 /* Your turn runs across the sheet in columns. */
@@ -2254,12 +2255,16 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
 .debil .tick[aria-pressed="true"]::after { content: "✕"; border: 0; transform: none; left: 0; top: 0; width: 100%; height: 100%; display: grid; place-items: center; color: #fff; font: 800 12px/1 system-ui, sans-serif; }
 .burden .tick { border-color: var(--c-burden); } .burden .tick[aria-pressed="true"] { background: var(--c-burden); }
 /* glance bar */
-.glance { position: sticky; top: var(--tbh, 0px); z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; margin: 8px 0 12px; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border: 1.5px solid var(--rule); border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,.08); }
+.glance { position: sticky; top: var(--tbh, 0px); z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; margin: 8px 0 12px; background: color-mix(in srgb, var(--paper) 97%, transparent); border: 1.5px solid var(--rule); border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,.08); }
 .g-item { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; padding: 4px 9px; border-radius: 8px; border: 1.5px solid color-mix(in srgb, var(--gc) 45%, transparent); background: color-mix(in srgb, var(--gc) 9%, var(--paper)); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; text-align: left; }
 .g-item:hover { background: color-mix(in srgb, var(--gc) 18%, var(--paper)); }
-.g-item b { font-size: 14px; } .g-ico { color: var(--gc); font-size: 13px; } .g-lbl { font-weight: 700; color: color-mix(in srgb, var(--gc) 80%, var(--ink)); }
+.g-strain b { color: color-mix(in srgb, var(--gc) 80%, var(--ink)); } .g-item b { font-size: 14px; }
+/* placing the character's photo */
+.ph-edit { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 16px; align-items: center; } .ph-view { touch-action: none; cursor: grab; display: grid; place-items: center; padding: 14px; min-height: 260px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 10%, var(--paper)); overflow: hidden; user-select: none; } .ph-view:active { cursor: grabbing; } .ph-view:focus-visible { outline: 3px solid var(--accent); } .ph-view .lk-art { position: relative !important; inset: auto !important; margin: 0 !important; width: min(100%, 250px) !important; height: auto !important; pointer-events: none; float: none; } .ph-view .lk-art > svg { width: 100% !important; height: auto !important; display: block; } .ph-plain { border-radius: 10px; overflow: hidden; }
+.ph-tools { display: grid; gap: 10px; min-width: 0; } .ph-row { display: grid; grid-template-columns: 108px minmax(0, 1fr) 48px; gap: 10px; align-items: center; font-weight: 700; font-size: 14px; } .ph-row input { width: 100%; margin: 0; accent-color: var(--accent); } .ph-row output { text-align: right; font-weight: 400; }
+@media (max-width: 640px) { .ph-edit { grid-template-columns: minmax(0, 1fr); gap: 10px; } .ph-view { min-height: 0; padding: 8px; } .ph-view .lk-art { width: min(58vw, 34vh) !important; } } .g-ico { color: var(--gc); font-size: 13px; } .g-lbl { font-weight: 700; color: color-mix(in srgb, var(--gc) 80%, var(--ink)); }
 .g-hope .g-lbl { color: color-mix(in srgb, var(--c-hope) 55%, var(--ink)); }
-.g-hp { --gc: var(--c-hp); } .g-stress { --gc: var(--c-stress); } .g-hope { --gc: var(--c-hope); } .g-cond { --gc: var(--c-cond); } .g-debil { --gc: var(--c-debil); } .g-burd { --gc: var(--c-burden); }
+.g-hp { --gc: var(--c-hp); } .g-strain { --gc: #c4660f; } .g-stress { --gc: var(--c-stress); } .g-hope { --gc: var(--c-hope); } .g-cond { --gc: var(--c-cond); } .g-debil { --gc: var(--c-debil); } .g-burd { --gc: var(--c-burden); }
 .g-stress.full { border-color: var(--bad); box-shadow: 0 0 0 2px color-mix(in srgb, var(--bad) 35%, transparent); }
 .g-bar { width: 54px; height: 7px; border-radius: 4px; background: color-mix(in srgb, var(--c-hp) 18%, transparent); overflow: hidden; } .g-bar i { display: block; height: 100%; background: var(--c-hp); }
 .g-chip { font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 999px; color: #fff; background: var(--gc); }
@@ -2907,8 +2912,8 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 [data-look="forge"] .lk-web { margin-block: 10px; border: 3px solid #5b626d; border-radius: 6px; overflow: hidden; } [data-look="forge"] .lk-web span { width: 23px; height: 23px; font-size: 15px; background: #20242a; color: #cfd6de; box-shadow: 0 0 0 1.5px #aab3bf; } [data-look="forge"] .lk-web span.on { background: #3a1204; color: #ffd36a; box-shadow: 0 0 0 1.5px #ffe38a; } [data-look="forge"] .lk-web span.cur { background: #fff6da; color: #7a2206; box-shadow: 0 0 0 2px #7a2206, 0 0 14px #ffd36a; scale: 1.15; }
 [data-look="forge"] #lk-big > div { background: linear-gradient(#5b626d, #2c3037); color: #ffd36a; border: 5px solid #ff8a2a; border-radius: 8px; box-shadow: 0 0 50px #ff6a1aaa; } [data-look="forge"] #lk-big strong { text-shadow: 0 0 22px #ff7a1f, 0 3px 0 #3a1204; }
 @media (max-width: 700px) { [data-look="forge"] .section-head { padding-inline: 20px; } [data-look="forge"] .lk-web span { width: 19px; height: 19px; font-size: 12px; } }
-@media (min-width: 701px) and (max-width: 990px) { .topbar-row { flex-wrap: wrap; } }
-@media (max-width: 430px) { .table.e2-stats :is(td, th) { padding-inline: 2px; } .table.e2-stats .pip { width: 17px; height: 17px; margin-inline: 1px; } }
+@media (min-width: 701px) and (max-width: 990px) { .topbar-row { flex-wrap: wrap; } .top-end { margin-left: auto; } }
+@media (max-width: 430px) { .table.e2-stats :is(td, th) { padding-inline: 2px; } .table.e2-stats .pip { width: 17px; height: 17px; margin-inline: 1px; } :is([data-look="book"], [data-look="thunder"]) .table.e2-stats :is(td, th) { padding-inline: 1px; font-size: 13px; letter-spacing: 0; } :is([data-look="book"], [data-look="thunder"]) .table.e2-stats .pip { width: 15px; height: 15px; margin-inline: .5px; } }
 /* ---------- Tomb, court, carnival, cards, fairy ring, black sails ---------- */
 [data-gen] .lk-web svg :is(.wheel7, .sea7) { transform-box: view-box; } [data-gen] .lk-pic :is(.wgL, .wgR) { transform-box: view-box; transform-origin: 130px 34px; } [data-gen] .lk-pic :is(.bwL, .bwR) { transform-box: view-box; transform-origin: 130px 200px; } [data-gen] .lk-pic :is(.spot7, .disk7, .ball7, .moon7), [data-gen] .lk-web .rip7 { transform-box: fill-box; transform-origin: 50% 50%; } [data-gen] .lk-pic .helm7 { transform-box: view-box; transform-origin: 130px 206px; } [data-gen] .lk-web .wheel7 { transform-origin: 180px 158px; } [data-gen] .lk-pic .flag7 { transform-box: view-box; transform-origin: 133px 20px; } [data-gen] .lk-pic :is(.lant7, .sail7) { transform-box: fill-box; transform-origin: 50% 0; } [data-gen] .lk-pic .parrot7, [data-gen] .lk-web .lamp7 { transform-box: fill-box; transform-origin: 50% 100%; } [data-gen] .lk-pic .card7 { transform-box: view-box; transform-origin: 130px 300px; }
 [data-look="tomb"] .lk-pic svg, [data-look="blood"] .lk-pic svg, [data-look="deck"] .lk-pic svg, [data-look="fey"] .lk-pic svg, [data-look="deal"] .lk-pic svg { overflow: visible; } [data-look="tomb"] .lk-photo { bottom: 20%; } [data-look="blood"] .lk-photo { bottom: 32%; } [data-look="fair"] .lk-photo { bottom: 38%; } [data-look="deal"] .lk-photo { bottom: 27%; } [data-look="fey"] .lk-photo { bottom: 16%; } [data-look="deck"] .lk-photo { bottom: 22%; }
@@ -2924,7 +2929,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 [data-look="tomb"] .lk-web { margin-block: 10px; border: 2px solid #d9a93c; overflow: hidden; } [data-look="tomb"] .lk-web span { width: 25px; height: 25px; font-size: 16px; background: #101a36; color: #d8c8a0; box-shadow: 0 0 0 1.5px #8a6a34; } [data-look="tomb"] .lk-web span.on { background: #24489a; color: #ffe9a8; box-shadow: 0 0 0 2px #ffe08a; } [data-look="tomb"] .lk-web span.cur { background: #e8501f; color: #fff6da; box-shadow: 0 0 0 3px #ffe08a, 0 0 16px #ffb03a; scale: 1.15; }
 [data-look="tomb"] #lk-big > div { background: #1a3576; color: #ffe08a; border: 6px double #d9a93c; border-radius: 999px; padding: 26px 74px 30px; box-shadow: 0 0 60px #f0c14a88; }
 
-:root[data-look="blood"] { color-scheme: dark; --bg: #12060b; --paper: #211017; --ink: #f8e8e4; --accent: color-mix(in srgb, var(--lk-hi) 20%, #ffaaa8); --gold: #b3364e; --gold-hi: #ffc4be; --highlight: #ff6a7a; --lk-disp: "Almendra", serif; --lk-dw: 700; --lk-ds: 1.06; --lk-top: linear-gradient(#1c0810, #12060b); --lk-head: linear-gradient(#8a1230, #5c0a20); --lk-onhead: #ffeae0; --lk-btn: linear-gradient(#d4204a, #96102e); --lk-onbtn: #fff2ee; --lk-ban: radial-gradient(420px 300px at 82% 16%, #e8304a66, #e8304a00), radial-gradient(circle 74px at 82% 34%, #b02a3c 97%, #0000), linear-gradient(100deg, #2a0a16, #4a0c1e 70%, #6a1026); --lk-ontab: #fff2ee; --hp-off: linear-gradient(#4c2a34, #38202a); --hp-offink: #e0c4c4; --hp-on: radial-gradient(circle at 34% 58%, #ffd9d0 0 9%, #f02a4a 11%, #b30e2c); --hp-ink: #fff; }
+:root[data-look="blood"] { color-scheme: dark; --bg: #12060b; --paper: #211017; --ink: #f8e8e4; --accent: color-mix(in srgb, var(--lk-hi) 20%, #ffaaa8); --gold: #b3364e; --gold-hi: #ffc4be; --highlight: #ff6a7a; --lk-disp: "Almendra", serif; --lk-dw: 700; --lk-ds: 1.06; --lk-top: linear-gradient(#1c0810, #12060b); --lk-head: linear-gradient(#8a1230, #5c0a20); --lk-onhead: #ffeae0; --lk-btn: linear-gradient(#d4204a, #96102e); --lk-onbtn: #fff2ee; --lk-ban: radial-gradient(420px 300px at 82% 16%, #e8304a66, #e8304a00), radial-gradient(circle 74px at 82% 34%, #b02a3c 97%, #0000), linear-gradient(100deg, #2a0a16, #4a0c1e 70%, #6a1026); --lk-ontab: #fff2ee; --hp-off: linear-gradient(#4c2a34, #38202a); --hp-offink: #e0c4c4; --hp-on: radial-gradient(circle at 36% 52%, #ff5a70, #e0203f 45%, #a80c28); --hp-ink: #fff; }
 [data-look="blood"] body { background: radial-gradient(900px 420px at 50% -80px, #7a122e88, #0000) fixed, radial-gradient(ellipse 9px 15px at 50% 50%, #3a0c1a 97%, #0000) 0 0/58px 74px, radial-gradient(ellipse 9px 15px at 50% 50%, #3a0c1a 97%, #0000) 29px 37px/58px 74px, #1a0810; }
 [data-look="blood"] :is(.section:not(.sheet-divider), .rcard, .banner, .cguide) { border: 2px solid #8a2a40; border-radius: 0 0 20px 20px; box-shadow: inset 0 0 40px #5c0a2055, 0 9px 20px #000a; } [data-look="blood"] .banner { border-radius: 0; }
 [data-look="blood"] .section-head { position: relative; border-bottom: 0; } [data-look="blood"] .section:not(.sheet-divider) > .section-head { margin-bottom: 12px; } [data-look="blood"] .section:not(.sheet-divider) > .section-head::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 17px; pointer-events: none; background: radial-gradient(ellipse 4px 16px at 9px 0, #5c0a20 97%, #0000) 0 0/67px 17px, radial-gradient(ellipse 5px 9px at 26px 0, #5c0a20 97%, #0000) 0 0/67px 17px, radial-gradient(ellipse 4px 13px at 43px 0, #5c0a20 97%, #0000) 0 0/67px 17px, radial-gradient(ellipse 5px 7px at 57px 0, #5c0a20 97%, #0000) 0 0/67px 17px; }
@@ -3075,7 +3080,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798104921224"></script>
+<script src="rules.js?v=1798105232930"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -3291,7 +3296,8 @@ const FX = (() => {
   const cv = document.createElement("canvas"), g = cv.getContext("2d"); cv.id = "lk-fx"; cv.setAttribute("aria-hidden", "true");
   let W, H, P = [], R = [], on = false, raf = 0, last = 0;
   const rnd = (a, b) => a + Math.random() * (b - a), any = a => a[Math.random() * a.length | 0];
-  const size = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
+  let slow = 0;
+  const size = () => { const d = slow > 5 ? 1 : Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); };
   addEventListener("resize", size); size();
   const star = (r, n = 4, k = .32) => { g.beginPath(); for (let i = 0; i < n * 2; i++) { const a = i * Math.PI / n, q = i % 2 ? r * k : r; g.lineTo(Math.sin(a) * q, -Math.cos(a) * q); } g.closePath(); };
   const SH = {
@@ -3306,7 +3312,7 @@ const FX = (() => {
     drop: (r, p) => { g.rotate(Math.atan2(p.vy, p.vx) - p.rot); g.beginPath(); g.ellipse(0, 0, r * 1.7, r, 0, 0, 7); g.fill(); },
     ring: (r, p) => { g.lineWidth = 3 * p.l / p.L + .5; g.strokeStyle = p.c; g.beginPath(); g.arc(0, 0, r * (1 - p.l / p.L), 0, 7); g.stroke(); }
   };
-  function put(o) { if (P.length < 900) P.push(Object.assign({ x: W / 2, y: H / 2, vx: 0, vy: 0, g: 0, drag: 0, l: 1, L: o.l || 1, r: 3, rot: 0, vr: 0, c: "#fff", t: "dot", sway: 0 }, o)); go(); }
+  function put(o) { if (P.length < (slow > 5 ? 260 : 900)) P.push(Object.assign({ x: W / 2, y: H / 2, vx: 0, vy: 0, g: 0, drag: 0, l: 1, L: o.l || 1, r: 3, rot: 0, vr: 0, c: "#fff", t: "dot", sway: 0 }, o)); go(); }
   function burst(n, x, y, o) {
     if (!on) return;
     for (let i = 0; i < n; i++) { const a = rnd(o.a0 ?? 0, o.a1 ?? Math.PI * 2), v = rnd(o.v0 ?? 60, o.v1 ?? 320), l = rnd(o.l0 ?? .6, o.l1 ?? 1.5);
@@ -3316,11 +3322,14 @@ const FX = (() => {
   function draw(s, f, wait = 0) { if (!on) return; R.push({ s, f, t: -wait }); go(); }
   function go() { if (!cv.isConnected) document.body.appendChild(cv); if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); } }
   function step(now) {
-    raf = 0; const dt = Math.max(0, Math.min(.05, (now - last) / 1000)); last = now; g.clearRect(0, 0, W, H);
+    raf = 0;
+    // Real time, however few frames the computer manages: an effect must never outstay its length and cover the sheet.
+    const dt = Math.max(0, Math.min(1, (now - last) / 1000)); last = now;
+    if (dt > .055 && slow <= 5 && ++slow > 5) size(); else if (dt < .03 && slow && slow <= 5) slow--; g.clearRect(0, 0, W, H);
     R = R.filter(r => { r.t += dt; if (r.t < 0) return 1; const k = r.t / r.s; if (k >= 1) return 0; g.save(); r.f(g, k, W, H); g.restore(); return 1; });
-    P = P.filter(p => { p.l -= dt; if (p.l <= 0) return 0; const q = 1 - p.drag * dt; p.vx *= q; p.vy = p.vy * q + p.g * dt; p.x += (p.vx + Math.sin(p.l * 3 + p.r) * p.sway) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+    P = P.filter(p => { p.l -= dt; if (p.l <= 0) return 0; const q = Math.exp(-p.drag * dt); p.vx *= q; p.vy = p.vy * q + p.g * dt; p.x += (p.vx + Math.sin(p.l * 3 + p.r) * p.sway) * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
       const k = p.l / p.L; g.save(); g.globalAlpha = p.t === "ring" ? k : Math.min(1, k * 2.4, (1 - k) * 8 + .1); g.fillStyle = p.c; g.translate(p.x, p.y); g.rotate(p.rot); SH[p.t](p.r, p); g.restore(); return 1; });
-    if (P.length || R.length) raf = requestAnimationFrame(step);
+    if (P.length || R.length) raf = requestAnimationFrame(step); else cv.remove();
   }
   const ease = k => 1 - Math.pow(1 - k, 3), fade = k => k < .7 ? 1 : 1 - (k - .7) / .3;
   /** A tapered blade stroke from a to b, bowed by `bow`. */
@@ -3387,7 +3396,7 @@ function rose(c) { // c: hp now, hp max, colours and emblem
     pet += `<g class="lk-pane${i < c.now ? "" : " lost"}"><path class="p" fill="${cs[i % 2]}" d="${c.pic ? `M${pt(R, a)}L${pt(130, a)}A130 130 0 0 1 ${pt(130, b)}L${pt(R, b)}A${R} ${R} 0 0 0 ${pt(R, a)}` : `M${pt(46, a)}L${pt(92, a)}A28 28 0 0 1 ${pt(92, b)}L${pt(46, b)}A46 46 0 0 0 ${pt(46, a)}`}"/><path class="shine" d="M${c.pic ? `${pt(98, a + T * .2)}L${pt(126, a + T * .16)}L${pt(126, a + T * .4)}L${pt(98, a + T * .42)}z` : `${pt(56, a + T * .2)}L${pt(88, a + T * .16)}L${pt(96, a + T * .4)}L${pt(56, a + T * .42)}z`}"/><path class="crack" d="M${pt(c.pic ? 95 : 50, m)}L${pt(c.pic ? 108 : 68, m + .1)}L${pt(c.pic ? 116 : 76, m - .06)}L${pt(c.pic ? 129 : 104, m + .05)}M${pt(c.pic ? 108 : 68, m + .1)}L${pt(c.pic ? 108 : 72, b)}"/></g>`;
     if (!c.pic) gap += `<circle cx="${pt(119, a).split(" ")[0]}" cy="${pt(119, a).split(" ")[1]}" r="11" fill="#f6c945"/>`; }
   for (let i = 0; i < n * 2; i++) { const a = i * T / 2, b = a + T / 2; out += `<path fill="${[c.c, "#2b5fa8", c.hi, "#2b5fa8"][i % 4]}" d="M${pt(132, a)}A132 132 0 0 1 ${pt(132, b)}L${pt(146, b)}A146 146 0 0 0 ${pt(146, a)}z"/>`; }
-  return `<svg viewBox="0 0 300 300" role="img" aria-label="${c.now} of ${n} HP"><circle cx="150" cy="150" r="149" fill="#16141c"/><circle cx="150" cy="150" r="132" fill="${c.c}"/><g class="lead">${out}${gap}${pet}${c.pic ? `<clipPath id="lk-rose"><circle cx="150" cy="150" r="90"/></clipPath><image href="${c.pic}" x="58" y="58" width="184" height="184" preserveAspectRatio="xMidYMin slice" clip-path="url(#lk-rose)"/><circle cx="150" cy="150" r="91" fill="none"/>` : `<circle cx="150" cy="150" r="44" fill="${c.hi}"/><circle cx="150" cy="150" r="34" fill="${c.c}"/>`}</g><g class="heart">${c.pic ? "" : `<g color="#fff6d8" transform="translate(126 126) scale(2)" fill="none" stroke="#fff6d8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${c.g}</g>`}</g></svg>`;
+  return `<svg viewBox="0 0 300 300" role="img" aria-label="${c.now} of ${n} HP"><circle cx="150" cy="150" r="149" fill="#16141c"/><circle cx="150" cy="150" r="132" fill="${c.c}"/><g class="lead">${out}${gap}${pet}${c.pic ? `<clipPath id="lk-rose"><circle cx="150" cy="150" r="90"/></clipPath><g clip-path="url(#lk-rose)">${photo(c.st, 58, 58, 184, 184)}</g><circle cx="150" cy="150" r="91" fill="none"/>` : `<circle cx="150" cy="150" r="44" fill="${c.hi}"/><circle cx="150" cy="150" r="34" fill="${c.c}"/>`}</g><g class="heart">${c.pic ? "" : `<g color="#fff6d8" transform="translate(126 126) scale(2)" fill="none" stroke="#fff6d8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${c.g}</g>`}</g></svg>`;
 }
 
 /* Which look is on, how it draws the banner and Stats, and what it does when something happens. */
@@ -3405,7 +3414,31 @@ const LOOKS = {
 const A = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join(""), XY = (r, a, x = 0, y = 0) => [+(x + Math.sin(a) * r).toFixed(1), +(y - Math.cos(a) * r).toFixed(1)], at = (...q) => XY(...q).join(" ");
 const emblem = (st, s, col, x, y) => `<g transform="translate(${x - 12 * s} ${y - 12 * s}) scale(${s})" color="${col}">${icon(st)}</g>`;
 /** The character's own photo, filling the box. Faces sit high in most pictures, so it keeps the top. */
-const photo = (st, x, y, w, h) => `<image href="${E(st.portrait)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMin slice"/>`;
+const photo = (st, x, y, w, h, mid) => {
+  const ar = photoRatio(st.portrait), f = st.fit || {}, src = E(st.portrait);
+  if (!ar) return `<image href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMid${mid ? "YMid" : "YMin"} slice"/>`;
+  const p = place(ar, f, w, h, mid), id = `lkph${[x, y, w, h].join("_").replace(/[^\d_]/g, "-")}`;
+  return `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath><g clip-path="url(#${id})"><g class="ph" data-w="${w}" data-h="${h}" data-iw="${p.iw * p.z}" data-ih="${p.ih * p.z}" data-px="${p.x}" data-py="${p.y}" transform="translate(${x + w / 2} ${y + h / 2})"><g transform="rotate(${p.r}) scale(${p.z * (f.fx ? -1 : 1)} ${p.z * (f.fy ? -1 : 1)}) translate(${-p.x * p.iw} ${-p.y * p.ih})"><image href="${src}" width="${p.iw}" height="${p.ih}" preserveAspectRatio="none"/></g></g></g>`;
+};
+/** Where a photo sits in a frame: which point of it is in the middle, how big and how turned. It covers the frame whenever it is big enough to. */
+function place(ar, f, w, h, mid) {
+  const num = (v, d) => Number.isFinite(+v) && v !== null && v !== "" ? +v : d, lim = (v, a, b) => Math.max(a, Math.min(b, v));
+  const z = lim(num(f.z, 1), .3, 6), r = num(f.r, 0) % 360, iw = Math.max(w, h * ar), ih = iw / ar, c = Math.abs(Math.cos(r * Math.PI / 180)), s = Math.abs(Math.sin(r * Math.PI / 180));
+  const ex = (c * w + s * h) / 2 / (iw * z), ey = (s * w + c * h) / 2 / (ih * z), keep = (v, e) => lim(v, Math.min(e, 1 - e, .5), Math.max(e, 1 - e, .5));
+  return { z, r, iw, ih, x: keep(num(f.x, .5), Math.min(ex, 1)), y: keep(num(f.y, mid ? .5 : ey), Math.min(ey, 1)) };
+}
+/** Width over height, read from the picture's own first bytes, so a frame can be drawn before the picture loads. */
+const ratios = new Map();
+function photoRatio(src) {
+  const key = String(src || "").length + String(src || "").slice(-60); if (ratios.has(key)) return ratios.get(key);
+  let ar = 0;
+  try {
+    const b = atob(src.slice(src.indexOf(",") + 1).slice(0, 131072)), n = i => b.charCodeAt(i), two = i => n(i) * 256 + n(i + 1);
+    if (b.startsWith("\x89PNG")) ar = (two(16) * 65536 + two(18)) / (two(20) * 65536 + two(22));
+    else if (n(0) === 255 && n(1) === 216) for (let i = 2; i < b.length - 9;) { if (n(i) !== 255) { i++; continue; } const m = n(i + 1); if (m === 255) { i++; continue; } if (m >= 192 && m <= 207 && ![196, 200, 204].includes(m)) { ar = two(i + 7) / two(i + 5); break; } i += 2 + two(i + 2); }
+  } catch (e) { /* not a picture this can measure: it fills the frame instead */ }
+  if (!(ar > 0 && Number.isFinite(ar))) ar = 0; ratios.set(key, ar); return ar;
+}
 /** The photo if there is one, or else the class figure in this look's two tones. */
 const hero = (st, c, [x, y, w, h], light, dark) => st.portrait ? photo(st, x, y, w, h) : `<g transform="translate(${x + w / 2 - h * .333} ${y}) scale(${h / 300})">${figure(st, c.hi).replaceAll(BONE, light).replaceAll(INK, dark)}</g>`;
 const spots = (n, x, y, rx, ry) => Array.from({ length: n }, (_, i) => { const r = Math.sqrt((i + .6) / n), a = i * 2.39996; return [+(x + Math.cos(a) * r * rx).toFixed(1), +(y + Math.sin(a) * r * ry).toFixed(1)]; });
@@ -4026,7 +4059,7 @@ function loadCss(id, fam) { if (document.getElementById(id)) return; const l = d
 function art(st) { return as("frame", () => artNow(st)); }
 function artNow(st) {
   const h = myArt(draw(st), colours(st)); if (!h) return ""; const pic = !!st.portrait;
-  return h.replace('<div class="lk-art', `<div data-action="pick-portrait" title="${pic ? "Change the photo" : "Add a photo of your character"}" class="lk-art${pic ? " has-pic" : ""}`).replace("</div>", `<button type="button" class="lk-photo" data-action="pick-portrait">${pic ? "Change photo" : "+ Photo"}</button>${pic ? '<button type="button" class="portrait-clear" data-action="clear-portrait" title="Remove photo" aria-label="Remove photo">×</button>' : ""}</div>`);
+  return h.replace('<div class="lk-art', `<div data-action="pick-portrait" title="${pic ? "Move, resize, turn or change the photo" : "Add a photo of your character"}" class="lk-art${pic ? " has-pic" : ""}`).replace("</div>", `<button type="button" class="lk-photo" data-action="pick-portrait">${pic ? "Edit photo" : "+ Photo"}</button>${pic ? '<button type="button" class="portrait-clear" data-action="clear-portrait" title="Remove photo" aria-label="Remove photo">×</button>' : ""}</div>`);
 }
 function draw(st) {
   if (!look || !st) return ""; const c = colours(st), pic = st.portrait ? E(st.portrait) : "";
@@ -4034,11 +4067,11 @@ function draw(st) {
   if (look === "oath") return `<div class="lk-art lk-pennant"><svg viewBox="0 0 240 400" aria-hidden="true"><g class="spokes" stroke="${BONE}" stroke-width="2.5" stroke-linecap="round">${Array.from({ length: 22 }, (_, i) => { const a = i / 22 * 6.283 + .14, r = i % 2 ? 196 : 218; return `<path d="M${120 + Math.cos(a) * 158} ${185 + Math.sin(a) * 158}L${120 + Math.cos(a) * r} ${185 + Math.sin(a) * r}"/>`; }).join("")}</g>
     <path d="M8 6H232V296L120 394L8 296z" fill="${INK}" stroke="${BONE}" stroke-width="3"/><path d="M17 15H223V292L120 382L17 292z" fill="#1d1a17" stroke="#8b7d62" stroke-width="1.5"/>
     <defs><clipPath id="lk-win"><path d="M74 26H166V44L212 90V286L120 366L28 286V90L74 44z"/></clipPath><filter id="lk-rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>
-    <g clip-path="url(#lk-win)"><rect width="240" height="400" fill="#5c5341"/><path d="M0 0H240V400z" fill="#74684f"/>${pic ? `<image href="${pic}" x="28" y="26" width="184" height="340" preserveAspectRatio="xMidYMin slice"/>` : `<circle cx="120" cy="136" r="76" fill="${BONE}" opacity=".55"/><circle cx="120" cy="136" r="62" fill="${c.hi}"/><g transform="translate(20 62) scale(1 1.02)" filter="url(#lk-rough)">${figure(st, c.hi)}</g>`}</g>
+    <g clip-path="url(#lk-win)"><rect width="240" height="400" fill="#5c5341"/><path d="M0 0H240V400z" fill="#74684f"/>${pic ? `${photo(st, 28, 26, 184, 340)}` : `<circle cx="120" cy="136" r="76" fill="${BONE}" opacity=".55"/><circle cx="120" cy="136" r="62" fill="${c.hi}"/><g transform="translate(20 62) scale(1 1.02)" filter="url(#lk-rough)">${figure(st, c.hi)}</g>`}</g>
     <path d="M74 26H166V44L212 90V286L120 366L28 286V90L74 44z" fill="none" stroke="${BONE}" stroke-width="2.5"/><g stroke="${BONE}" stroke-width="1.8">${[0, 1, 2, 3, 4].map(i => { const a = .1 + i * .34; return `<path d="M${24 + Math.cos(a) * 12} ${22 + Math.sin(a) * 12}L${24 + Math.cos(a) * 38} ${22 + Math.sin(a) * 38}M${216 - Math.cos(a) * 12} ${22 + Math.sin(a) * 12}L${216 - Math.cos(a) * 38} ${22 + Math.sin(a) * 38}"/>`; }).join("")}</g></svg></div><svg class="lk-sash" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1000V100H0z" fill="${c.hi}"/><g fill="${c.c}" opacity=".6">${Array.from({ length: 21 }, (_, i) => `<path d="M${i * 50} 0l25 50l-25 50l-25-50z"/>`).join("")}</g></svg>`;
-  if (look === "book") { const vine = [0, 90, 180, 270]; return `<div class="lk-art lk-initial"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="${c.hi}"/><g fill="none" stroke="#f0cf77" stroke-width="${pic ? 1.6 : 2.4}" stroke-linecap="round">${vine.map(a => `<path class="grow" pathLength="1" transform="rotate(${a} 60 60)" d="M8 8C40 6 52 18 44 32S20 38 22 26s16-8 14 0M44 32C56 30 60 20 56 10"/>`).join("")}</g><g fill="#f0cf77">${vine.map(a => `<g transform="rotate(${a} 60 60)"><circle cx="57" cy="9" r="3.4"/><circle cx="16" cy="44" r="2.6"/></g>`).join("")}</g>${pic ? `<image href="${pic}" x="13" y="13" width="94" height="94" preserveAspectRatio="xMidYMin slice"/><rect x="13" y="13" width="94" height="94" fill="none" stroke="#7d5a12" stroke-width="1.5"/>` : ""}</svg>${pic ? "" : `<b>${E([...(st.name || st.clsName || "B").trim()][0] || "B")}</b>`}</div>`; }
-  if (look === "hall") return `<div class="lk-art lk-banner"><svg viewBox="0 0 150 210" aria-hidden="true"><path d="M0 4h150" stroke="#c8a35a" stroke-width="8" stroke-linecap="round"/><path d="M8 6h134v168l-67 32l-67-32z" fill="${c.c}"/><path d="M75 6h67v168l-67 32z" fill="${c.hi}" opacity=".45"/><path d="M16 6v162l59 28l59-28V6" fill="none" stroke="#d9b569" stroke-width="2.5"/><path d="M8 174l67 32l67-32" fill="none" stroke="#d9b569" stroke-width="5" stroke-dasharray="2 5"/>${pic ? `<defs><clipPath id="lk-cloth"><path d="M22 12H128V140H22z"/></clipPath></defs><image href="${pic}" x="22" y="12" width="106" height="128" preserveAspectRatio="xMidYMin slice" clip-path="url(#lk-cloth)"/><path d="M22 12H128V140H22z" fill="none" stroke="#d9b569" stroke-width="2"/>` : `<circle cx="75" cy="86" r="45" fill="#140c0c" opacity=".45"/><circle cx="75" cy="86" r="45" fill="none" stroke="#d9b569" stroke-width="2"/><g transform="translate(43 54) scale(2.66)" color="#ffe3a3">${icon(st)}</g>`}<text x="75" y="166" text-anchor="middle" class="lk-lv" fill="#ffe3a3">${+st.level || 1}</text></svg></div>`;
-  return `<div class="lk-art lk-window">${rose({ ...c, hp: Math.max(3, st.max), now: st.hp, g: icon(st), pic })}</div><div class="lk-rays" aria-hidden="true">${[c.hi, c.s, "#f6c945", c.hi, "#3f9bd1"].map((x, i) => `<i style="--x:${x};transform:rotate(${(i - 2) * 17}deg)"></i>`).join("")}</div>`;
+  if (look === "book") { const vine = [0, 90, 180, 270]; return `<div class="lk-art lk-initial"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" fill="${c.hi}"/><g fill="none" stroke="#f0cf77" stroke-width="${pic ? 1.6 : 2.4}" stroke-linecap="round">${vine.map(a => `<path class="grow" pathLength="1" transform="rotate(${a} 60 60)" d="M8 8C40 6 52 18 44 32S20 38 22 26s16-8 14 0M44 32C56 30 60 20 56 10"/>`).join("")}</g><g fill="#f0cf77">${vine.map(a => `<g transform="rotate(${a} 60 60)"><circle cx="57" cy="9" r="3.4"/><circle cx="16" cy="44" r="2.6"/></g>`).join("")}</g>${pic ? `${photo(st, 13, 13, 94, 94)}<rect x="13" y="13" width="94" height="94" fill="none" stroke="#7d5a12" stroke-width="1.5"/>` : ""}</svg>${pic ? "" : `<b>${E([...(st.name || st.clsName || "B").trim()][0] || "B")}</b>`}</div>`; }
+  if (look === "hall") return `<div class="lk-art lk-banner"><svg viewBox="0 0 150 210" aria-hidden="true"><path d="M0 4h150" stroke="#c8a35a" stroke-width="8" stroke-linecap="round"/><path d="M8 6h134v168l-67 32l-67-32z" fill="${c.c}"/><path d="M75 6h67v168l-67 32z" fill="${c.hi}" opacity=".45"/><path d="M16 6v162l59 28l59-28V6" fill="none" stroke="#d9b569" stroke-width="2.5"/><path d="M8 174l67 32l67-32" fill="none" stroke="#d9b569" stroke-width="5" stroke-dasharray="2 5"/>${pic ? `<defs><clipPath id="lk-cloth"><path d="M22 12H128V140H22z"/></clipPath></defs><g clip-path="url(#lk-cloth)">${photo(st, 22, 12, 106, 128)}</g><path d="M22 12H128V140H22z" fill="none" stroke="#d9b569" stroke-width="2"/>` : `<circle cx="75" cy="86" r="45" fill="#140c0c" opacity=".45"/><circle cx="75" cy="86" r="45" fill="none" stroke="#d9b569" stroke-width="2"/><g transform="translate(43 54) scale(2.66)" color="#ffe3a3">${icon(st)}</g>`}<text x="75" y="166" text-anchor="middle" class="lk-lv" fill="#ffe3a3">${+st.level || 1}</text></svg></div>`;
+  return `<div class="lk-art lk-window">${rose({ ...c, hp: Math.max(3, st.max), now: st.hp, g: icon(st), pic, st })}</div><div class="lk-rays" aria-hidden="true">${[c.hi, c.s, "#f6c945", c.hi, "#3f9bd1"].map((x, i) => `<i style="--x:${x};transform:rotate(${(i - 2) * 17}deg)"></i>`).join("")}</div>`;
 }
 /** Stats drawn in the look's own shape. A tap rolls that Stat, like the Roll button in the table below. */
 function stats(st) { return as("stats", () => statsNow(st)); }
@@ -4173,12 +4206,12 @@ function use(k, fx, big, my) {
   if (!look) { entered = ""; if (!plain) document.getElementById("lk-fx")?.remove(); document.getElementById("lk-big")?.remove(); }
 }
 function loadFont(k) { if (document.getElementById("lk-font-" + k)) return; const l = document.createElement("link"); l.id = "lk-font-" + k; l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?" + LOOKS[k].fonts + "&display=swap"; document.head.appendChild(l); }
-return { LOOKS, FONTS, BODY: READ, PARTS, dressUp, COVER, thumb, bat, use, art, stats, levels, after, rolled, turn, get look() { return look; }, get theme() { return LOOKS[from("colours")] ? themeOf(from("colours")) : ""; } };
+return { photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dressUp, COVER, thumb, bat, use, art, stats, levels, after, rolled, turn, get look() { return look; }, get theme() { return LOOKS[from("colours")] ? themeOf(from("colours")) : ""; } };
 })();
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798104921224"></script>
+<script src="cloud.js?v=1798105232930"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -4448,6 +4481,7 @@ function blankCharacter(classId) {
     cls: k.id,
     name: "",
     portrait: "",
+    photoFit: null,
     pronouns: "",
     level: 0,
     lvl0: 1,
@@ -5996,7 +6030,7 @@ function takeSnapshot(force) {
   const list = store.get(snapKey(), []);
   const last = list[0];
   if (!force && last && Date.now() - last.t < 45 * 60 * 1000) return;
-  const json = JSON.stringify({ ...s, portrait: "" });
+  const json = JSON.stringify({ ...s, portrait: "", photoFit: null });
   if (last && last.json === json) return;
   list.unshift({ t: Date.now(), name: s.name || "", lvl: +s.level || 0, json });
   while (list.length > 15) list.pop();
@@ -6022,9 +6056,9 @@ function historyDialog() {
 function restoreSnapshot(i) {
   const x = store.get(snapKey(), [])[i]; if (!x) return;
   takeSnapshot(true);
-  const keepPortrait = sheet().portrait;
+  const keepPortrait = sheet().portrait, keepFit = sheet().photoFit;
   snapshotNow();
-  const restored = JSON.parse(x.json); restored.portrait = keepPortrait;
+  const restored = JSON.parse(x.json); restored.portrait = keepPortrait; restored.photoFit = keepFit;
   undoStack.push(lastSnap);
   characters[currentId].sheet = restored; upgradeCharacter(restored);
   lastSnap = JSON.stringify(restored);
@@ -6166,9 +6200,9 @@ function sectionCols(id) {
 /** Converts a saved height ("short", "tall", or pixel number) into inline CSS for .section-body. */
 function sectionBodyStyle(height) {
   if (typeof height === "number" && height >= 80) {
-    return `max-height:${Math.round(height)}px;overflow:auto;`;   // a box never shows empty space below its content
+    return `max-height:${Math.round(height)}px;overflow:auto;grid-auto-rows:max-content;`;   // a box never shows empty space below its content
   }
-  if (height === "short") return "max-height:260px;overflow:auto;";
+  if (height === "short") return "max-height:260px;overflow:auto;grid-auto-rows:max-content;";
   if (height === "tall")  return "min-height:520px;";
   return "";
 }
@@ -6446,7 +6480,7 @@ function drawBanner() {
   const portraitHtml = `
     <div class="portrait-slot" data-action="pick-portrait" title="Click to upload character image">
       ${s.portrait
-        ? `<img src="${escapeHtml(s.portrait)}" alt="Character portrait"><button type="button" class="portrait-clear" data-action="clear-portrait" title="Remove image">×</button>`
+        ? `<svg class="slot-pic" viewBox="0 0 100 100" role="img" aria-label="Character portrait">${BHLook.photo(lookState(), 0, 0, 100, 100, true)}</svg><button type="button" class="portrait-clear" data-action="clear-portrait" title="Remove image">×</button>`
         : `<span>＋<br>Image</span>`}
       <input type="file" id="portraitFileInput" accept="image/*" style="display:none">
     </div>`;
@@ -9714,7 +9748,7 @@ function e2GlanceHtml() {
   const hp = +s.hp.cur || 0, m = e2HpMax(), deb = e2DebOn(), conds = [...Object.keys(e.conds).filter(c => e.conds[c]), ...ownList("conds").filter(x => +x.on && x.n).map(x => x.n)];
   const none = `<span class="g-none">none</span>`;
   return `<button class="g-item g-hp${deb.length ? " wounded" : ""}" ${go("wounds")} aria-label="Hit Points"><span class="g-ico">♥</span><b>${hp}/${m}</b><span class="g-bar"><i style="width:${Math.max(0, Math.min(100, hp / m * 100))}%"></i></span>${deb.map(d => `<span class="g-chip">${escapeHtml(d.name)}</span>`).join("")}</button>`
-    + `<button class="g-item g-strain${e2Strain() >= e2StrainMax() ? " full" : ""}" ${go("wounds")} aria-label="Strain ${e2Strain()} of ${e2StrainMax()}"><b>Strain</b><span class="g-st">${e2StrainBoxes().map(i => `<i class="${e2Strain() >= i ? "on" : ""}"></i>`).join("")}</span></button>`
+    + `<button class="g-item g-strain${e2Strain() >= e2StrainMax() ? " full" : ""}" ${go("wounds")} aria-label="Strain ${e2Strain()} of ${e2StrainMax()}"><span class="g-ico"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M7 0L1.500 7H5L4 12L10.500 4.500H6.500z" fill="currentColor"/></svg></span><b>Strain</b><span class="g-st">${e2StrainBoxes().map(i => `<i class="${e2Strain() >= i ? "on" : ""}"></i>`).join("")}</span></button>`
     + `<button class="g-item g-cond" ${go("conditions")}><span class="g-ico">●</span><span class="g-lbl">Conditions</span>${conds.length ? conds.map(c => `<span class="g-chip">${escapeHtml(c)}</span>`).join("") : none}</button>`
     + `<button class="g-item g-hope" ${go("levels")}><span class="g-ico">◆</span><b>Level ${e2Lv()}</b><span class="g-lbl">${+e.xp || 0}/5 Experience</span></button>`;
 }
@@ -11989,6 +12023,90 @@ function openDialog(title, html, onSave, { wide = false, cls = "" } = {}) {
   setTimeout(() => box.querySelector("textarea,input")?.focus({ preventScroll: !!box.querySelector(".lk-cards") }), 0);
 }
 
+/* ---------- The character's photo: pick one, then place it in its frame ---------- */
+function pickPhoto() {
+  const inp = document.getElementById("portraitFileInput"); if (!inp) return;
+  inp.value = "";                                        // picking the same file again still counts
+  inp.onchange = () => {
+    const file = inp.files?.[0], s = sheet(); if (!file || !s) return;
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onerror = () => { URL.revokeObjectURL(url); setStatus("That file isn't a picture this browser can open. Try a JPG or PNG."); };
+    img.onload = () => {
+      const scale = Math.min(1, 800 / Math.max(img.width, img.height)), canvas = document.createElement("canvas");   // big enough to zoom in on
+      canvas.width = Math.max(1, Math.round(img.width * scale)); canvas.height = Math.max(1, Math.round(img.height * scale));
+      const g = canvas.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, canvas.width, canvas.height); g.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      s.portrait = canvas.toDataURL("image/jpeg", 0.84); s.photoFit = null; changed(true); photoDialog();
+    };
+    img.src = url;
+  };
+  inp.click();
+}
+let photoWas = null;                                     // how it sat when the window opened, for Cancel
+function photoDialog() {
+  const s = sheet(); if (!s?.portrait) return;
+  photoWas = JSON.stringify(s.photoFit || null);
+  const slide = (k, label, min, max, step) => `<label class="ph-row"><span>${label}</span><input type="range" data-ph="${k}" min="${min}" max="${max}" step="${step}" aria-label="${label}"><output data-ph-out="${k}"></output></label>`;
+  const btn = (k, t) => `<button class="btn small outline" data-action="photo-do" data-do="${k}">${t}</button>`;
+  openDialog("Your photo", `<div class="ph-edit"><div class="ph-view" id="phView" tabindex="0" role="application" aria-label="Your photo in its frame. Drag it, or use the arrow keys, to move it."></div>
+    <div class="ph-tools"><p class="hint keep">Drag the photo to move it. Scroll or pinch to resize it.</p>
+      ${slide("z", "Size", 30, 600, 1)}${slide("r", "Turn", -180, 180, 1)}${slide("x", "Left and right", 0, 100, .5)}${slide("y", "Up and down", 0, 100, .5)}
+      <div class="row">${btn("left", "Turn left")}${btn("right", "Turn right")}${btn("fx", "Flip sideways")}${btn("fy", "Flip upside down")}</div>
+      <div class="row">${btn("whole", "Fit the whole photo")}${btn("reset", "Start over")}</div>
+      <div class="row">${btn("new", "Choose another photo")}${btn("gone", "Remove photo")}</div></div></div>
+    <div class="toolbar"><button class="btn" data-action="photo-do" data-do="done">Done</button><button class="btn outline" data-action="photo-do" data-do="cancel">Cancel</button></div>`, null, { wide: true });
+  photoDraw();
+  // However the window closes, the sheet saves and shows the photo as it was left.
+  const box = $("#modal"), gone = new MutationObserver(() => { if (document.getElementById("phView")) return; gone.disconnect(); changed(true); }); gone.observe(box, { childList: true });
+}
+/** The frame's own group, with the numbers the photo was drawn with. */
+const photoAt = () => { const g = document.querySelector("#phView .ph"); return g && { g, w: +g.dataset.w, h: +g.dataset.h, iw: +g.dataset.iw, ih: +g.dataset.ih, x: +g.dataset.px, y: +g.dataset.py }; };
+function photoDraw() {
+  const s = sheet(), v = document.getElementById("phView"); if (!v || !s) return;
+  const st = lookState(), art = BHLook.art(st);
+  // The same picture as in the banner. Its clip names get their own prefix, so neither copy borrows the other's.
+  const tmp = document.createElement("div"); tmp.innerHTML = art || `<div class="lk-art ph-plain"><svg viewBox="0 0 100 100" aria-hidden="true">${BHLook.photo(st, 0, 0, 100, 100, true)}</svg></div>`;
+  const pic = tmp.querySelector(".lk-art"); pic.removeAttribute("data-action"); pic.removeAttribute("title"); pic.querySelectorAll("button").forEach(b => b.remove());
+  v.innerHTML = pic.outerHTML.replace(/id="lk/g, 'id="phlk').replace(/url\((&quot;|"|')?#lk/g, "url($1#phlk");
+  const f = s.photoFit || {}, p = photoAt(), vals = { z: Math.round((+f.z || 1) * 100), r: ((Math.round(+f.r || 0) + 180) % 360 + 360) % 360 - 180, x: (p?.x ?? .5) * 100, y: (p?.y ?? .5) * 100 };
+  document.querySelectorAll("#modal [data-ph]").forEach(i => { if (i !== document.activeElement || i.dataset.ph !== photoDraw.by) i.value = vals[i.dataset.ph]; });
+  document.querySelectorAll("#modal [data-ph-out]").forEach(o => { const k = o.dataset.phOut; o.textContent = Math.round(vals[k]) + (k === "r" ? "°" : "%"); });
+}
+function photoSet(o) { const s = sheet(); if (!s) return; s.photoFit = { ...(s.photoFit || {}), ...o }; photoDraw(); }
+/** Moves the photo by a distance in the frame's own units. */
+function photoMove(dx, dy) {
+  const p = photoAt(); if (!p) return; const f = sheet().photoFit || {}, a = -(+f.r || 0) * Math.PI / 180, ux = dx * Math.cos(a) - dy * Math.sin(a), uy = dx * Math.sin(a) + dy * Math.cos(a);
+  photoSet({ x: p.x - ux / p.iw * (f.fx ? -1 : 1), y: p.y - uy / p.ih * (f.fy ? -1 : 1) });
+}
+/** Resizes around the middle of the frame. */
+function photoZoom(k) { const p = photoAt(), z = +(sheet().photoFit || {}).z || 1; if (p) photoSet({ x: p.x, y: p.y, z: Math.max(.3, Math.min(6, z * k)) }); }
+function photoDo(k) {
+  const s = sheet(), f = s.photoFit || {}, p = photoAt(), turn = d => photoSet({ x: p?.x, y: p?.y, r: ((+f.r || 0) + d + 540) % 360 - 180 });
+  if (k === "left") turn(-90); else if (k === "right") turn(90);
+  else if (k === "fx" || k === "fy") photoSet({ x: p?.x, y: p?.y, [k]: f[k] ? 0 : 1 });
+  else if (k === "whole") { if (!p) return; const z = +f.z || 1, a = (+f.r || 0) * Math.PI / 180, c = Math.abs(Math.cos(a)), q = Math.abs(Math.sin(a)), iw = p.iw / z, ih = p.ih / z; photoSet({ x: .5, y: .5, z: Math.max(.3, Math.min(6, p.w / (c * iw + q * ih), p.h / (q * iw + c * ih))) }); }
+  else if (k === "reset") { s.photoFit = null; photoDraw(); }
+  else if (k === "new") pickPhoto();
+  else if (k === "gone") { s.portrait = ""; s.photoFit = null; closeDialog(); }
+  else if (k === "cancel") { s.photoFit = JSON.parse(photoWas); closeDialog(); }
+  else closeDialog();
+}
+{ const held = new Map(); let gap = 0;
+  const unit = () => { const m = document.querySelector("#phView .ph")?.getScreenCTM(); return m && m.inverse(); };
+  const view = e => e.target.closest?.("#phView");
+  document.addEventListener("pointerdown", e => { const v = view(e); if (!v || e.button > 0) return; e.preventDefault(); v.focus({ preventScroll: true }); try { v.setPointerCapture(e.pointerId); } catch (x) { /* a made-up pointer */ } held.set(e.pointerId, [e.clientX, e.clientY]); gap = 0; });
+  document.addEventListener("pointermove", e => {
+    const was = held.get(e.pointerId); if (!was) return; if (!document.getElementById("phView")) { held.clear(); return; }
+    held.set(e.pointerId, [e.clientX, e.clientY]); const m = unit(); if (!m) return;
+    const dx = (e.clientX - was[0]) / held.size, dy = (e.clientY - was[1]) / held.size; photoMove(m.a * dx + m.c * dy, m.b * dx + m.d * dy);
+    if (held.size === 2) { const [a, b] = [...held.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap && d) photoZoom(d / gap); gap = d; }
+  });
+  for (const t of ["pointerup", "pointercancel"]) document.addEventListener(t, e => { held.delete(e.pointerId); gap = 0; });
+  document.addEventListener("wheel", e => { if (!view(e)) return; e.preventDefault(); photoZoom(Math.exp(-Math.max(-60, Math.min(60, e.deltaY)) * .002)); }, { passive: false });
+  document.addEventListener("keydown", e => { if (!view(e)) return; const d = { ArrowLeft: [-3, 0], ArrowRight: [3, 0], ArrowUp: [0, -3], ArrowDown: [0, 3] }[e.key]; if (d) { e.preventDefault(); photoMove(...d); } else if (e.key === "+" || e.key === "=") photoZoom(1.05); else if (e.key === "-") photoZoom(1 / 1.05); });
+  document.addEventListener("input", e => { const i = e.target.closest?.("[data-ph]"); if (!i) return; e.stopPropagation(); const p = photoAt(), k = i.dataset.ph, n = +i.value; photoDraw.by = k; photoSet({ x: p?.x, y: p?.y, [k]: k === "r" ? n : n / 100 }); }, true);
+}
+
 /* ---------- Copying parts between characters (as data, so nothing breaks) ---------- */
 const PARTS = {
   paths:      { label: "Paths (and Paths you made)", keys: ["paths", "custom.paths"] },
@@ -11998,7 +12116,7 @@ const PARTS = {
   domains:    { label: "Domains and Domain cards", keys: ["domains", "cards", "other", "cardNotes", "cardOrder"] },
   group:      { label: "Your Group and its Specialties", keys: ["grp"] },
   sections:   { label: "Your own sections and trackers", keys: ["custom.sections", "custom.trackers"] },
-  appearance: { label: "Appearance and portrait", keys: ["look", "lookParts", "portrait"] },
+  appearance: { label: "Appearance and portrait", keys: ["look", "lookParts", "portrait", "photoFit"] },
   notes:      { label: "Notes", keys: ["notes", "noteList"] },
 };
 const getIn = (o, k) => k.split(".").reduce((x, p) => (x == null ? undefined : x[p]), o);
@@ -13536,7 +13654,7 @@ const bookOrder = k => [...document.querySelectorAll("#tabs [data-tab]")].map(x 
 function lookSample() { return { id: "", cls: "warrior", clsName: "Warrior", name: "", colour: E2R().classes?.warrior?.color || "#7a1f1f", glyph: CW_GLYPHS.warrior || "", hp: 10, max: 10, level: 1, conds: [], levels: [], stats: [] }; }
 function lookState() {
   const s = sheet(); if (!s) return null; const k = charClass() || {}, e = s.e2 || {};
-  return { id: currentId, cls: s.cls, clsName: k.name, name: s.name, portrait: s.portrait, colour: s.custom?.colour || k.color, glyph: CW_GLYPHS[s.cls] || "", casts: k.casting !== "Cannot Cast",
+  return { id: currentId, cls: s.cls, clsName: k.name, name: s.name, portrait: s.portrait, fit: s.photoFit, colour: s.custom?.colour || k.color, glyph: CW_GLYPHS[s.cls] || "", casts: k.casting !== "Cannot Cast",
     hp: +s.hp?.cur || 0, max: e2HpMax(), level: +s.level || 1, conds: Object.keys(e.conds || {}).filter(c => +e.conds[c]), levels: E2R().classes?.[s.cls]?.levels || [],
     stats: E2_STATS.map(n => ({ name: n, v: +e.stats?.[n] || 0, key: e.key === n })) };
 }
@@ -14257,36 +14375,11 @@ document.addEventListener("click", e => {
       break;
     case "clear-portrait":
       e.stopPropagation();
-      s.portrait = "";
+      s.portrait = ""; s.photoFit = null;
       changed(true);
       break;
-    case "pick-portrait": {
-      const inp = document.getElementById("portraitFileInput");
-      if (inp) {
-        inp.onchange = () => {
-          const file = inp.files?.[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            const img = new Image();
-            img.onload = () => {
-              const max = 512;
-              const scale = Math.min(1, max / Math.max(img.width, img.height));
-              const canvas = document.createElement("canvas");
-              canvas.width = Math.round(img.width * scale);
-              canvas.height = Math.round(img.height * scale);
-              canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-              s.portrait = canvas.toDataURL("image/jpeg", 0.85);
-              changed(true);
-            };
-            img.src = reader.result;
-          };
-          reader.readAsDataURL(file);
-        };
-        inp.click();
-      }
-      break;
-    }
+    case "pick-portrait": if (s.portrait) photoDialog(); else pickPhoto(); break;
+    case "photo-do": photoDo(el.dataset.do); break;
 
     // --- Paths, Bonds and tabs you build yourself ---
     case "path-edit":
@@ -15909,6 +16002,7 @@ document.addEventListener("pointermove", e => {
       r.bodyEl.style.maxHeight = "";
       r.bodyEl.style.minHeight = "";
       r.bodyEl.style.overflow = "auto";
+      r.bodyEl.style.gridAutoRows = "max-content";   // rows keep their full height and scroll, so nothing slides over the next
       sheet().custom.layout.height[r.id] = r.heightPx;
       parts.push(`${r.heightPx}px tall`);
     }
