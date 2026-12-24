@@ -2241,7 +2241,16 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
 :root[data-theme="dark"] :is(.rc-name, .rc-cat, .rc-label, .tag-group h3, .tag-name, .spec-title) { color: color-mix(in srgb, var(--cc, var(--accent)) 50%, #fff); }
 
 .session-bar { gap: 6px; margin: 0 0 6px; flex-wrap: wrap; }
-.camp-opt { display: block; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 8px; }
+.e2-ver { margin-bottom: 10px; }
+.e2-ver-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 6px; }
+.e2-ver-opt { text-align: left; font: inherit; color: inherit; background: none; border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 3px; }
+.e2-ver-opt > span { font-size: .88em; }
+.e2-ver-opt:hover { border-color: var(--accent); }
+.e2-ver-opt.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
+#modal input[type="radio"] { width: 16px; height: 16px; margin: 0; flex: none; align-self: center; }
+#modal label.row { display: flex; }
+#modal label.camp-opt { display: flex; }
+.camp-opt { align-items: baseline; flex-wrap: wrap; gap: 4px 8px; padding: 8px 10px; cursor: pointer; border: 1px solid var(--rule); border-radius: 8px; }
 .eos h4 { margin: 12px 0 4px; font-size: 15px; color: var(--accent); }
 .eos-q { display: grid !important; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
 .eos-q > span { display: block; }
@@ -2361,6 +2370,10 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
 .np-fcard { border: 1px solid var(--rule); border-radius: 12px; padding: 8px; }
 .np-fcard .np-card { margin-top: 6px; }
 .n2-use { width: 16px; height: 16px; border: 2px solid #5b6b7a; border-radius: 4px 4px 8px 8px; display: inline-block; cursor: default; }
+.n2-escb { width: 16px; height: 16px; border: 2px solid #a3541f; border-radius: 50%; display: inline-block; position: relative; }
+.n2-escb.on { background: #a3541f; } .n2-escb[role=button] { cursor: pointer; }
+.n2-escb.react::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: #a3541f; }
+.n2-esc { margin-bottom: 9px; gap: 5px; }
 .n2-use.on { background: #5b6b7a; } .n2-use[role=button] { cursor: pointer; }
 .n2-conds { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
 .n2-cond { border: 1px dashed var(--rule); background: none; border-radius: 999px; padding: 1px 8px; font: inherit; font-size: 12px; cursor: pointer; color: var(--ink); }
@@ -2715,7 +2728,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <symbol id="i-save" viewBox="0 0 24 24"><path d="M4.5 4.5h12l3 3v12h-15z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 4.5v5h7v-5M8 19.5v-5.5h8v5.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
 <symbol id="i-scene" viewBox="0 0 24 24"><rect x="3.5" y="9.5" width="17" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5l1.8-5 15.4 2.4-1 2.6M8.6 5.2l-1.4 4.3M13.6 6l-1.4 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
 <symbol id="i-camp" viewBox="0 0 24 24"><path d="M12 3.5c1 3 4.5 4.5 4.5 8.5a4.5 4.5 0 0 1-9 0c0-2.2 1.3-3.3 2-4.6.6 1.3 1.3 1.9 2 2.1-.4-2.4.1-4.3.5-6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 20.5l16-3M20 20.5l-16-3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-<symbol id="i-moon" viewBox="0 0 24 24"><path d="M15.5 3.8A8.5 8.5 0 1 0 20.2 15 7 7 0 0 1 15.5 3.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17.5 6.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" fill="currentColor"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2.5 2.5 0 1 1-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M15.5 3.8A8.5 8.5 0 1 0 20.2 15 7 7 0 0 1 15.5 3.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17.5 6.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z" fill="currentColor"/></symbol>
 <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V3.5M5.5 4.5c3-1.5 5.5 1.5 8.5 0s4-.8 5 0v8c-1-.8-2-1.5-5 0s-5.5-1.5-8.5 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8V11c0 4.8-3.2 8.2-7.5 10-4.3-1.8-7.5-5.2-7.5-10V5.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6.5v11M7.5 10.5h9" stroke="currentColor" stroke-width="1.3" opacity=".7"/></symbol>
 <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15" stroke="currentColor" stroke-width="1.4"/></symbol>
@@ -2853,7 +2866,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
   const RES = {
     success: ["success", "Success"],
     threat: ["threat", "Success with Threat"],
-    advantage: ["advantage", "Failure, with a silver lining"],
+    advantage: ["advantage", "Failure with Advantage"],
     failure: ["failure", "Failure"],
     triumph: ["triumph", "Triumph"],
     despair: ["despair", "Despair"]
@@ -3615,7 +3628,7 @@ function upgradeCharacter(s) {
   // Renamed Feats, Features, Path Moves, cards, items and tags: a saved pick follows its new name.
   {
     const RENAMED = {
-      feats: { warrior: { "Battle Cry": "Rallying Shout" }, savant: { "Borrowed Skill": "Picked It Up", "Steady Hands": "Steady Nerves", "Tools of the Trade": "Hidden Kit" }, artist: { "Captive Audience": "Hold the Room", "Unforgettable": "Lasting Impression", "Thick Skin": "Tough Crowd", "Encore": "Repeat Performance" }, gadgeteer: { "Jury-Rig": "Scrap Gadget" }, conduit: { "Unbound Voice": "Unfettered" }, weaver: { "Unbound": "Every Thread" } },
+      feats: { warrior: { "Battle Cry": "Rallying Shout" }, savant: { "Borrowed Skill": "Picked It Up", "Steady Hands": "Steady Nerves", "Tools of the Trade": "Hidden Kit" }, artist: { "Captive Audience": "Hold the Room", "Unforgettable": "Lasting Impression", "Thick Skin": "Tough Crowd", "Encore": "Repeat Performance" }, gadgeteer: { "Jury-Rig": "Scrap Gadget" }, conduit: { "Unbound Voice": "Unfettered", "Fourth Aspect": "Another Way" }, weaver: { "Unbound": "Every Thread" } },
       pathMoves: { Ascetic: { "Borrowed The Code": "Borrowed Code" }, Bruiser: { "Bully": "Menace", "Hard to Put Down": "Stubborn Frame" }, Evoker: { "Contingency": "Hair Trigger" }, Lawyer: { "Diversionary Tactics": "Cross-Examine" }, Wizard: { "Attuned Focus": "Tuned Focus" } },
       cards: { "Flair|at half HP or less Smile": "Flair|Bloodied Smile", "Sweat|Co\u006fperation": "Sweat|Shared Effort" },
       items: { "Hearty Meal": "Hearty Feast" },
@@ -4050,7 +4063,7 @@ function termTip(name) {
     termStamp = R; termMap = new Map();
     const base = n => n.replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase();
     (R.moves || []).filter(g => g.id !== "reference").forEach(g => (g.cards || []).forEach(c => { const b = stripMarks(c.body || ""); termMap.set(base(c.name), `**${c.name}** (${g.id === "reference" ? "rule" : g.name + " Move"})\n` + (b.length > 260 ? b.slice(0, 257) + "…" : b)); }));
-    (E2R().moves || []).filter(m => m.group !== "reference").forEach(m => { const b = stripMarks(m.md || "").replace(/\{(?:die:|sym:)?([a-z])([a-z]+)\}/g, (x, a, z) => a.toUpperCase() + z).replace(/\n{2,}/g, "\n").replace(/^@(success|threat|failure|advantage|triumph|despair)\b/gm, (x, w) => ({ success: "Success:", threat: "Success with Threat:", failure: "Failure:" })[w] || w + ":"); termMap.set(base(m.name), `**${m.name}** (Move)\n` + (b.length > 260 ? b.slice(0, 257).replace(/\s+\S*$/, "") + "…" : b)); });
+    (E2R().moves || []).filter(m => m.group !== "reference").forEach(m => { const b = stripMarks(m.md || "").replace(/\{(?:die:|sym:)?([a-z])([a-z]+)\}/g, (x, a, z) => a.toUpperCase() + z).replace(/\n{2,}/g, "\n").replace(/^@(success|threat|failure|advantage|triumph|despair)\b/gm, (x, w) => ({ success: "Success:", threat: "Success with Threat:", failure: "Failure:", advantage: "Failure with Advantage:", triumph: "Triumph:", despair: "Despair:" })[w] || w + ":"); termMap.set(base(m.name), `**${m.name}** (Move)\n` + (b.length > 260 ? b.slice(0, 257).replace(/\s+\S*$/, "") + "…" : b)); });
     const N = R.notes || {};
     for (const [k, label] of [["hope", "Hope"], ["stress", "Stress"], ["toughness", "Toughness"], ["hpLimit", "HP Limit"], ["helpless", "Helpless"], ["movement", "Movement"], ["pushYourself", "Push Yourself"], ["condition", "Condition"], ["depth", "Depth"], ["tier", "Tier"], ["domainLimit", "Domain limit"]]) if (N[k] && !termMap.has(label.toLowerCase())) termMap.set(label.toLowerCase(), `**${label}**\n` + stripMarks(String(N[k])).slice(0, 260));
     for (const a of (typeof AFFLICTIONS !== "undefined" ? AFFLICTIONS : [])) if (R.aff?.[a]) termMap.set(a.toLowerCase(), `**${a}**\n` + stripMarks(String(R.aff[a])).slice(0, 240));
@@ -4503,20 +4516,34 @@ function applyCampV1() {
 const E2_CLEARABLE = ["Angry", "Exhausted", "Ashamed", "Afraid", "Torn"];
 function makeCampDialog() {
   const s = sheet(); if (!s) return;
-  const meals = [["prov", "Provisions", "Regain half your max HP."], ["feast", "Hearty Feast", "Regain all your HP."], ["none", "Neither", "Clear nothing at all, not even Conditions, and take Exhausted."], ["skip", "I don't need food", "Skip the meal without penalty."]];
-  openDialog("Make Camp", `<div class="rules"><p>Rest a few hours. When you finish, clear all your Conditions and Strain, and eat. Any Debility treated with Medicine heals. Once-per-Camp and once-per-Scene boxes clear. You can also Attune to an item.</p></div>
-    <div class="stack" style="gap:6px">${meals.map(([v, n, d], i) => `<label class="camp-opt"><input type="radio" name="campMeal" value="${v}"${i === 0 ? " checked" : ""}> <b>${n}</b> <span class="hint">${d}</span></label>`).join("")}</div>
+  const e = e2(), conds = E2_CLEARABLE.filter(c => e.conds[c]), med = e2DebOn().filter(d => e.deb[d.name].care === "medicine").map(d => d.name);
+  const meals = [["prov", "Provisions", "Clear 1 Condition and regain half your max HP."], ["feast", "Hearty Feast", "Clear 1 Condition and regain all your HP."], ["skip", "I don't need food", "Clear 1 Condition."], ["none", "Nothing", "No Condition cleared and no HP. Take Exhausted, and lose a quarter of your max HP until you eat."]];
+  openDialog("Make Camp", `<div class="rules"><p>Rest a few hours.${med.length ? ` ${escapeHtml(med.join(" and "))} heal${med.length > 1 ? "" : "s"}, thanks to Medicine.` : ""} You can also Attune to an item.</p></div>
+    <div class="label">What do you eat?</div>
+    <div class="stack" style="gap:6px">${meals.map(([v, n, d], i) => `<label class="camp-opt"><input type="radio" name="campMeal" value="${v}"${i === 0 ? " checked" : ""}> <b>${n}</b> <span class="hint keep">${d}</span></label>`).join("")}</div>
+    ${conds.length ? `<div class="label" style="margin-top:10px">Condition to clear</div><div class="row wrap" style="gap:10px">${conds.map((c, i) => `<label class="row" style="gap:4px"><input type="radio" name="campCond" value="${escapeHtml(c)}"${i === 0 ? " checked" : ""}> ${escapeHtml(c)}</label>`).join("")}</div>` : ""}
     <div class="toolbar"><button class="btn" data-action="camp-apply">Make Camp</button><button class="btn outline" data-action="dialog-close">Cancel</button></div>`);
 }
-/** What Make Camp gives back: armor Uses, Surge and other class pools, Broken Gadgets, and boxes that refill at Camp. */
+/** Take a Breather: clear all Strain, then one more thing. */
+function breatherDialog() {
+  const s = sheet(); if (!s) return;
+  const e = e2(), conds = E2_CLEARABLE.filter(c => e.conds[c]);
+  const worn = (s.inv || []).filter(p => { const info = itemInfo(p), max = p.usesMax ?? info.uses; return info.type === "Armor" && max != null && max !== "" && +p.uses < +max; });
+  const opts = [...conds.map(c => ["c:" + c, `Clear ${c}`]), ...worn.map(p => ["a:" + p.uid, `Restore all Uses of ${p.custom?.name || p.name}`]), ["own", "Something of your own: an option from your class, a Path, a card or an item"]];
+  openDialog("Take a Breather", `<div class="rules"><p>Rest somewhere safe for a few minutes. ${+e.strain ? "All your Strain clears." : "You have no Strain to clear."} You can also Attune to an item. Then choose 1:</p></div>
+    <div class="stack" style="gap:6px">${opts.map(([v, n], i) => `<label class="camp-opt"><input type="radio" name="brPick" value="${escapeHtml(v)}"${i === 0 ? " checked" : ""}> ${escapeHtml(n)}</label>`).join("")}</div>
+    <div class="toolbar"><button class="btn" data-action="breather-apply">Take a Breather</button><button class="btn outline" data-action="dialog-close">Cancel</button></div>`);
+}
+function applyBreather() {
+  const s = sheet(), e = e2(), pick = $("#modal").querySelector('input[name="brPick"]:checked')?.value || "own", done = [];
+  if (+e.strain) { e.strain = 0; done.push("Strain cleared"); }
+  if (pick.startsWith("c:")) { e.conds[pick.slice(2)] = 0; done.push(`${pick.slice(2)} cleared`); }
+  if (pick.startsWith("a:")) { const p = (s.inv || []).find(x => String(x.uid) === pick.slice(2)); if (p) { p.uses = +(p.usesMax ?? itemInfo(p).uses); done.push(`${p.custom?.name || p.name}: Uses restored`); } }
+  closeDialog(); changed(true);
+  setStatus("Took a Breather: " + (done.join(", ") || "use your own option"));
+}
+/** What Make Camp gives back: Surge and other class pools, Broken Gadgets, and boxes that refill at Camp. */
 function campRefill(s, e, done) {
-  let armor = 0;
-  for (const p of s.inv || []) {
-    const info = itemInfo(p); if (info.type !== "Armor") continue;
-    const max = p.usesMax ?? info.uses;
-    if (max != null && max !== "" && +p.uses !== +max) { p.uses = +max; armor++; }
-  }
-  if (armor) done.push("armor Uses restored");
   const k = E2R().classes?.[s.cls];
   for (const c of k?.signature?.choice || []) if (c.pool && +e[c.pool]) { e[c.pool] = 0; done.push(`${c.poolName || c.name} back`); }
   let fixed = 0;
@@ -4540,15 +4567,19 @@ function refillMoveRows(when, done) {
 function applyCamp() {
   const s = sheet(), e = e2(), box = $("#modal"), done = [];
   const meal = box.querySelector('input[name="campMeal"]:checked')?.value || "skip";
-  if (meal === "none") { e.conds.Exhausted = 1; done.push("no meal: Exhausted"); }
-  else {
-    const cl = E2_CLEARABLE.filter(c => e.conds[c]); cl.forEach(c => { e.conds[c] = 0; }); if (cl.length) done.push("cleared " + cl.join(", "));
-    const med = e2DebOn().filter(d => e.deb[d.name].care === "medicine"); med.forEach(d => { e.deb[d.name] = { on: 0, care: "" }; }); if (med.length) done.push(med.map(d => d.name).join(", ") + " healed");
+  const cond = box.querySelector('input[name="campCond"]:checked')?.value;
+  const med = e2DebOn().filter(d => e.deb[d.name].care === "medicine"); med.forEach(d => { e.deb[d.name] = { on: 0, care: "" }; }); if (med.length) done.push(med.map(d => d.name).join(", ") + " healed");
+  if (meal === "none") {
+    e.conds.Exhausted = 1; done.push("nothing to eat: Exhausted");
+    const loss = Math.min(Math.floor((e2HpMax() + (+e.hunger || 0)) / 4), e2HpMax() - 1);
+    if (loss > 0) { e.hunger = (+e.hunger || 0) + loss; e2SyncHp(); done.push(`max HP −${loss} until you eat`); }
+  } else {
+    if (+e.hunger && meal !== "skip") { done.push(`max HP +${e.hunger} back`); const cur = +s.hp.cur || 0; e.hunger = 0; e2SyncHp(); s.hp.cur = cur; }
+    if (cond && e.conds[cond]) { e.conds[cond] = 0; done.push(`${cond} cleared`); }
     const h = e2HealHp(meal === "feast" ? e2HpMax() : meal === "prov" ? Math.floor(e2HpMax() / 2) : 0); if (h) done.push(`+${h} HP`);
-    campRefill(s, e, done);
   }
+  campRefill(s, e, done);
   if (+e.thp) { e.thp = 0; done.push("Temp HP gone"); }
-  if (+e.strain) { e.strain = 0; done.push("Strain cleared"); }
   const n = resetUsed(1); if (n) done.push(`${n} used box${n === 1 ? "" : "es"} cleared`);
   closeDialog(); changed(true);
   setStatus("Made Camp: " + (done.join(", ") || "nothing changed"));
@@ -5443,6 +5474,13 @@ function drawBanner() {
 const coreRank = lv => [1, 3, 5, 7, 9, 10].filter(L => L <= lv).length;
 const rankFromLevel = s => !!(s?.e2 && !E2R().classes?.[s.cls]);
 function syncCoreRank(s) { if (rankFromLevel(s) && s.move) s.move.tier = coreRank(Math.max(1, +s.level || 1)); }
+/** Some classes let you choose which version of their core Move you play. The first one is the usual one. */
+function e2Version() { const v = e2Class()?.versions; return v?.length ? (v.find(x => x.name === sheet().e2.version) || v[0]).name : ""; }
+function e2VersionHtml() {
+  const v = e2Class()?.versions; if (!v?.length) return "";
+  const cur = e2Version();
+  return `<div class="e2-ver"><div class="move-heading">${withTip("Your version", "Choose 1 when you make your character. You can change it at Level Up if the Oracle agrees.", "label")}</div><div class="e2-ver-opts">${v.map(x => `<button class="e2-ver-opt${x.name === cur ? " on" : ""}" data-action="e2-version" data-v="${escapeHtml(x.name)}" aria-pressed="${x.name === cur}"><b>${escapeHtml(x.name)}</b><span>${e2fmt(x.text)}</span></button>`).join("")}</div></div>`;
+}
 function drawStartingMoveSection() {
   const s = sheet();
   const k = charClass();
@@ -5458,12 +5496,17 @@ function drawStartingMoveSection() {
   const lv = e2Lv(), has = n => !!s.e2 && e2Has(n);
   const isWeaver = k.id === "weaver" && !!s.e2, isSavant = k.id === "savant" && !!s.e2;
   const schoolRows = isWeaver ? move.blocks.map((b, i) => b.t === "row" && b.ctl === "check" ? i : -1).filter(i => i >= 0) : [];
-  const prepMax = has("Master of All Schools") ? schoolRows.length : 2 + [3, 5, 7, 9].filter(L => L <= lv).length;
+  const prepMax = has("Master of All Schools") ? schoolRows.length : 2 + [3, 5, 7, 9].filter(L => L <= lv).length - (e2Version() === "Hedge Weaver" ? 1 : 0);
   const prepN = schoolRows.filter(i => +state.checks?.[i]).length;
   const skillRows = isSavant ? move.blocks.map((b, i) => b.t === "row" && b.ctl === "write" ? i : -1).filter(i => i >= 0) : [];
-  const skillMax = Math.min(skillRows.length, 3 + 2 * [3, 5, 7, 9].filter(L => L <= lv).length + (has("New Tricks") ? 2 : 0));
+  const ver = e2Version();
+  const skillMax = Math.min(skillRows.length, (ver === "Improviser" ? 2 : 3) + 2 * [3, 5, 7, 9].filter(L => L <= lv).length + (has("New Tricks") ? 2 : 0));
   const skillN = skillRows.filter(i => String(state.fields?.[i] ?? "").trim()).length;
+  body += e2VersionHtml();
+  const way = (path, opts, name) => { const cur = getField(path) || "", o = opts.find(x => x.name === cur); return `<select class="write pick-sel" data-path="${path}" data-redraw="1" aria-label="${escapeHtml(name)}"><option value="">Choose what it does…</option>${opts.map(x => `<option${x.name === cur ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}</select>${o ? `<div class="pick-text"><b>${escapeHtml(o.name)}.</b> ${formatRules(o.text).replace(/^<p>|<\/p>$/g, "")}</div>` : ""}`; };
   move.blocks.forEach((b, i) => {
+    // A block with its own key keeps its answers when the blocks around it change.
+    const fk = b.k ?? i;
     // A Savant sees only the Skill lines their Level has unlocked (a filled line always shows).
     if (isSavant && !editingRules && skillRows.indexOf(i) >= skillMax && !String(state.fields?.[i] ?? "").trim()) return;
     const gmTools = editingRules
@@ -5505,9 +5548,8 @@ function drawStartingMoveSection() {
     const labelHtml = (b.label || editingRules)
       ? ruleText(`${base}.blocks.${i}.label`, { line: true, tag: "span", cls: "row-label" })
       : "";
-    const write = b.ctl === "write"
-      ? `<textarea rows="1" class="write full grow" data-path="move.fields.${i}" id="f-movefield-${i}" placeholder="${escapeHtml(stripMarks(b.label) || "Write here")}">${escapeHtml(state.fields[i] ?? "")}</textarea>`
-      : "";
+    const field = ph => `<textarea rows="1" class="write full grow" data-path="move.fields.${fk}" id="f-movefield-${fk}" placeholder="${escapeHtml(ph)}">${escapeHtml(state.fields[fk] ?? "")}</textarea>`;
+    const write = b.ctl === "write" ? field(stripMarks(b.label) || "Write here") : "";
     let text = (b.md || editingRules) ? tierText(ruleText(`${base}.blocks.${i}.md`), +sheet()?.move?.tier || 1) : "";
     // A row that used to be a write-in box keeps what was written there.
     const oldNote = (b.ctl === "pips" || b.ctl === "num") && String(state.fields?.[i] ?? "").trim() ? `<div class="hint">Your note: ${escapeHtml(String(state.fields[i]).trim())} <button class="btn small outline" data-action="clear-field" data-path="move.fields.${i}">Clear</button></div>` : "";
@@ -5517,10 +5559,10 @@ function drawStartingMoveSection() {
     if (pipN) text = `<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">${pips(`move.pips.${i}`, pipN, stripMarks(b.label) || "Boxes")}<span class="hint">${+getField(`move.pips.${i}`) || 0} / ${pipN}</span><button class="btn small outline" data-action="step" data-path="move.pips.${i}" data-d="-99" data-min="0" data-max="${pipN}">Clear</button></div>` + text;
     let pickHtml = "";
     if (b.ctl === "pick") {
-      const cur = state.fields[i] || "";
+      const cur = state.fields[fk] || "";
       const o = (b.opts || []).find(x => x.name === cur);
-      pickHtml = `<select class="write pick-sel" data-path="move.fields.${i}" data-redraw="1" id="f-movefield-${i}" aria-label="${escapeHtml(stripMarks(b.label) || "Option")}"><option value="">Pick an option…</option>${(b.opts || []).map(x => `<option${x.name === cur ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}${ownOpt(cur)}</select>`
-        + (o ? `<div class="pick-text"><b>${escapeHtml(o.name)}.</b> ${formatRules(o.text).replace(/^<p>|<\/p>$/g, "")}</div>` : cur === OWN_PICK ? ownBox(cur, `move.ownpick.${i}`) : `<div class="hint">Pick one. It shows here.</div>`)
+      pickHtml = `<select class="write pick-sel" data-path="move.fields.${fk}" data-redraw="1" id="f-movefield-${fk}" aria-label="${escapeHtml(stripMarks(b.label) || "Option")}"><option value="">Pick an option…</option>${(b.opts || []).map(x => `<option${x.name === cur ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}${ownOpt(cur)}</select>`
+        + (o ? `<div class="pick-text"><b>${escapeHtml(o.name)}.</b> ${formatRules(o.text).replace(/^<p>|<\/p>$/g, "")}</div>` : cur === OWN_PICK ? ownBox(cur, `move.ownpick.${fk}`) : `<div class="hint">Pick one. It shows here.</div>`)
         + (editingRules ? `<details class="gm-bar" style="display:block"><summary>Edit the options</summary>${(b.opts || []).map((x, j) => `<div><b>${escapeHtml(x.name)}</b>${ruleText(`${base}.blocks.${i}.opts.${j}.text`)}</div>`).join("")}</details>` : "");
       if (isWeaver && /Focus Benefit/.test(b.label || "") && (has("Second Focus") || has("Archmage's Focus"))) {
         const cur2 = state.fields[i + "b"] || "", o2 = (b.opts || []).find(x => x.name === cur2);
@@ -5529,17 +5571,27 @@ function drawStartingMoveSection() {
       }
     }
 
-    body += `<div class="move-row${b.ctl === "write" || b.ctl === "pick" ? " has-write" : ""}${control ? "" : " no-ctl"}">`
+    if (b.ctl === "way") {
+      pickHtml = field(b.ph || "What it looks like") + way(`move.fields.${fk}p`, b.opts || [], stripMarks(b.label))
+        // What was written in the old Aspects box shows once, on the first Way, until it's cleared.
+        + (fk === "w1" && String(state.fields?.[2] ?? "").trim() ? `<div class="hint keep">Your note: ${escapeHtml(String(state.fields[2]).trim())} <button class="btn small outline" data-action="clear-field" data-path="move.fields.2">Clear</button></div>` : "")
+        + (editingRules ? `<details class="gm-bar" style="display:block"><summary>Edit the options</summary>${(b.opts || []).map((x, j) => `<div><b>${escapeHtml(x.name)}</b>${ruleText(`${base}.blocks.${i}.opts.${j}.text`)}</div>`).join("")}</details>` : "");
+    }
+    body += `<div class="move-row${/^(write|pick|way)$/.test(b.ctl || "") ? " has-write" : ""}${control ? "" : " no-ctl"}">`
       + `<span>${control}</span>`
       + `<span>${b.tip ? withTip(labelHtml, b.tip) : labelHtml}</span>`
       + `<div class="stack">${b.counter ? `<div class="row-with-counter"><div>${text}</div><div class="row-counter">${withTip(`<b>${escapeHtml(b.counter.label)}</b>`, b.counter.tip || "")}${stepper(`move.nums.c${i}`, 0, +b.counter.max || 99, v => v + (b.counter.max ? " / " + b.counter.max : ""), b.counter.label)}</div></div>` : text}${pickHtml}${write}${gmTools}</div>`
       + `</div>`;
   });
 
+  if (k.id === "conduit" && has("Another Way")) {
+    const ways = move.blocks.filter(b => b.ctl === "way"), taken = ways.map(b => state.fields?.[(b.k) + "p"]);
+    body += `<div class="move-heading">Another Way</div><div class="move-row has-write no-ctl"><span></span><span class="row-label">Your extra option</span><div class="stack">${textBox("move.fields.w4", 'placeholder="What it looks like"')}${way("move.fields.w4p", ways.flatMap(b => b.opts || []).filter(o => !taken.includes(o.name)), "Another Way")}</div></div>`;
+  }
   if (k.id === "conduit" && has("Second Source")) {
-    const f = n => `<textarea rows="1" class="write full grow" data-path="move.src2.${n}" placeholder="${n === "src" ? "Your second Source" : n === "asp" ? "Its 2 Aspects" : "Its Price"}">${escapeHtml(state.src2?.[n] ?? "")}</textarea>`;
+    const f = n => `<textarea rows="1" class="write full grow" data-path="move.src2.${n}" placeholder="${n === "src" ? "Your second Source" : n === "asp" ? "What its Ways look like" : "Its Price"}">${escapeHtml(state.src2?.[n] ?? "")}</textarea>`;
     body += `<div class="move-heading">Second Source</div><div class="move-row has-write no-ctl"><span></span><span class="row-label">Source</span><div class="stack">${f("src")}</div></div>`
-      + `<div class="move-row has-write no-ctl"><span></span><span class="row-label">Aspects (2)</span><div class="stack">${f("asp")}</div></div>`
+      + `<div class="move-row has-write no-ctl"><span></span><span class="row-label">Its Ways</span><div class="stack">${f("asp")}</div></div>`
       + `<div class="move-row has-write no-ctl"><span></span><span class="row-label">Price</span><div class="stack">${f("price")}</div></div>`;
   }
 
@@ -6040,26 +6092,28 @@ function npAction(a, el) {
    HP, ᴅᴍɢ, Tricks). The first-edition builder above stays for old saved stat blocks.
    ============================================================================ */
 const N2_RANKS = {
-  mob: { name: "Mob", up: 0, warn: "1 for the whole group", uses: 0, block: 0, dmg: 1, tricks: "0 to 1", hp: 1 },
-  foe: { name: "Foe", up: 0, warn: "1", uses: 1, block: 1, dmg: 2, tricks: "1", hp: 8 },
-  elite: { name: "Elite", up: 1, warn: "1", uses: 2, block: 1, dmg: 2, tricks: "2", hp: 20 },
-  boss: { name: "#Boss", up: 2, warn: "2", uses: 3, block: 2, dmg: 3, tricks: "3", hp: 26 },
+  mob: { name: "Mob", up: 0, warn: "1 for the whole group", uses: 0, block: 0, dmg: 1, tricks: "0 to 1", hp: 1, esc: 2 },
+  foe: { name: "Foe", up: 0, warn: "1", uses: 1, block: 1, dmg: 2, tricks: "1", hp: 8, esc: 3 },
+  elite: { name: "Elite", up: 1, warn: "1", uses: 2, block: 1, dmg: 2, tricks: "2", hp: 20, esc: 5 },
+  boss: { name: "#Boss", up: 2, warn: "2", uses: 3, block: 2, dmg: 3, tricks: "3", hp: 26, esc: 6 },
 };
 const N2_REACH = ["#Touch", "#Step", "#Room", "#Field", "#Horizon"];
 const N2_KINDS = [["always", "Always on"], ["threat", "Costs Threat"], ["once", "Once per fight"], ["warn", "A warning"]];
 const n2Types = () => { const d = E2R().dmgTypes || {}; return ["All", ...Object.values(d.families || {}).flat()]; };
 const n2Blank = () => ({ v: 2, id: npId(), name: "", pronouns: "", desc: "", tags: "#Nonplayer #Foe", want: "", rank: "foe", group: 5, hp: "", uses: "", block: "", blockType: "All", dmg: "",
-  attacks: [{ name: "Attack", dmg: "", reach: "#Touch", type: "Cutting", extra: "" }], tricks: [], weak: "", resists: "", morale: "", phase2: "", notes: "" });
+  attacks: [{ name: "Attack", dmg: "", reach: "#Touch", type: "Cutting", extra: "" }], tricks: [], esc: [], weak: "", resists: "", morale: "", phase2: "", notes: "" });
 const n2Num = (v, d) => v === "" || v == null || isNaN(+v) ? d : Math.max(0, +v);
 /** The numbers a stat block works out from its Rank, unless the Oracle typed their own. */
 function n2Calc(n) {
   const R2 = N2_RANKS[n.rank] || N2_RANKS.foe, mob = n.rank === "mob";
   // The party's Level sets the usual HP: ×1.5 from Level 5, ×2 from Level 9.
   const hpBase = Math.round(R2.hp * (+n.lv >= 9 ? 2 : +n.lv >= 5 ? 1.5 : 1));
-  return { R: R2, mob, boss: n.rank === "boss", hpBase, hp: mob ? 1 : Math.min(999, n2Num(n.hp, hpBase)), uses: Math.min(10, n2Num(n.uses, R2.uses)), block: n2Num(n.block, R2.block || 1), dmg: n2Num(n.dmg, R2.dmg), group: Math.min(40, Math.max(2, +n.group || 5)) };
+  return { R: R2, mob, boss: n.rank === "boss", hpBase, hp: mob ? 1 : Math.min(999, n2Num(n.hp, hpBase)), uses: Math.min(10, n2Num(n.uses, R2.uses)), esc: R2.esc, block: n2Num(n.block, R2.block || 1), dmg: n2Num(n.dmg, R2.dmg), group: Math.min(40, Math.max(2, +n.group || 5)) };
 }
 const n2Up = c => c.R.up ? `your rolls against it upgrade ${c.R.up} {difficulty} ${c.R.up === 1 ? "die" : "dice"}` : "your rolls against it as normal";
 const n2TrickHead = t => t.kind === "threat" ? `costs ${Math.max(1, +t.cost || 2)} Threat` : t.kind === "once" ? "once per fight" : t.kind === "warn" ? "a warning" : "always on";
+/** Its Escalation reactions, in the order they come up. A box past the end of the track counts as the last one. */
+const n2Esc = n => (n.esc || []).filter(x => x.name || x.text).map((x, i) => ({ ...x, at: Math.max(1, Math.min((N2_RANKS[n.rank] || N2_RANKS.foe).esc, +x.at || i + 1)) })).sort((a, b) => a.at - b.at);
 /** The stat block as game text (copy-friendly; the card renders from it). */
 function n2Text(n) {
   const c = n2Calc(n), L = [];
@@ -6071,6 +6125,8 @@ function n2Text(n) {
     : `**HP** ${c.hp}${c.boss ? " each phase" : ""} · **Armor** ${c.uses ? `${c.uses} Use${c.uses === 1 ? "" : "s"} (#Block (${c.block} ${n.blockType || "All"}))` : "none"} · **ᴅᴍɢ** ${c.dmg}`);
   (n.attacks || []).forEach(a => L.push(`**${a.name || "Attack"}:** ${n2Num(a.dmg, c.dmg)} ${a.type || "Cutting"} ᴅᴍɢ, reaches ${a.reach || "#Touch"}${a.extra ? `. ${a.extra}` : ""}`));
   (n.tricks || []).forEach(t => L.push(`✦ ***${t.name || "Trick"}*** (${n2TrickHead(t)}): ${t.text || ""}`));
+  L.push(`**Escalations** (${c.esc} boxes${c.boss ? " each phase" : ""})${n2Esc(n).length ? "" : ": when the track is full, it Breaks"}`);
+  n2Esc(n).forEach(x => L.push(`✦ **${x.at}:** ${x.name ? `*${x.name}.* ` : ""}${x.text || ""}`));
   if (n.weak) L.push(`**Weak to:** ${n.weak}`);
   if (n.resists) L.push(`**Resilient to:** ${n.resists}`);
   if (c.boss) L.push(`**Phase two:** ${n.phase2 || "when its HP reaches 0 the first time, it changes: a new form, a new weapon, or its lair turns on you. Restore its HP."}`);
@@ -6083,58 +6139,71 @@ function n2From1(o) {
   const boss = /#Boss\b/.test(o.tags || ""), horde = o.kind === "horde";
   const rank = horde ? "mob" : boss || +o.menace >= 4 ? "boss" : +o.menace === 3 ? "elite" : "foe";
   const tricks = [...(o.features || []).map(f => ({ name: f.name, kind: "always", text: f.text })), ...(o.stressF || []).map(f => ({ name: f.name, kind: "threat", cost: 2, text: f.text })),
-    ...(o.fearF || []).map(f => ({ name: f.name, kind: "once", text: f.text })), ...(o.esc || []).map(f => ({ name: f.name, kind: "once", text: f.text }))];
+    ...(o.fearF || []).map(f => ({ name: f.name, kind: "once", text: f.text }))];
   return { ...n2Blank(), id: o.id || npId(), name: o.name || "", pronouns: o.pronouns || "", desc: o.desc || "", tags: o.tags || "#Nonplayer", want: o.want || "", rank, group: o.group || 5,
     attacks: (o.attacks || []).map(a => ({ name: a.name, dmg: "", reach: a.reach || (o.traits?.ranged ? "#Field" : "#Touch"), type: a.type === "Magical" ? "Force" : "Cutting", extra: a.extra || "" })),
-    tricks, weak: o.vul || "", resists: o.res || "", notes: [o.means ? `Means: ${o.means}` : "", o.notes || ""].filter(Boolean).join("\n"), e1: o };
+    tricks, esc: (o.esc || []).map((f, i) => ({ at: i + 1, name: f.name, text: f.text })), weak: o.vul || "", resists: o.res || "", notes: [o.means ? `Means: ${o.means}` : "", o.notes || ""].filter(Boolean).join("\n"), e1: o };
 }
 
 /* ---------- Examples ---------- */
 const N2_EXAMPLES = [
   { name: "Bandit Captain", pronouns: "he/him", desc: "A scarred veteran who keeps his gang in line with a loud voice and a heavy axe.", tags: "#Nonplayer #Foe #Humanoid #Intelligent", want: "Keep the gang paid and feared", rank: "elite", hp: 20, blockType: "Cutting",
     attacks: [{ name: "Greataxe", dmg: 2, reach: "#Touch", type: "Cutting", extra: "" }],
+    esc: [{ at: 2, name: "Insulted", text: "He forgets his plan and calls out whoever hurt his pride. He goes after no one else." }, { at: 4, name: "Cornered", text: "He grabs a hostage, or anything that burns." }],
     tricks: [{ name: "Rally the Gang", kind: "threat", cost: 2, text: "Every fallen Mob member near him gets back up." }, { name: "Dirty Fighter", kind: "once", text: "He throws sand: a #Player within #Touch takes Angry." }],
     weak: "fire (the barrels of oil behind him)", morale: "surrenders when his gang is gone, and offers a cut of the loot" },
   { name: "Bandit Lookout", pronouns: "she/her", desc: "Bored, underpaid, and very good with a whistle.", tags: "#Nonplayer #Foe #Humanoid", want: "Get paid and get out alive", rank: "foe", hp: 6,
     attacks: [{ name: "Crossbow", dmg: 2, reach: "#Field", type: "Piercing", extra: "" }],
+    esc: [{ at: 2, name: "Rattled", text: "She drops the crossbow and runs for the horn at the gate." }],
     tricks: [{ name: "Whistle", kind: "warn", text: "Unless someone stops her, the rest of the gang comes running at the end of the round." }], weak: "a bribe", morale: "bolts for the camp, screaming a warning" },
   { name: "Grey Wolves", desc: "A lean pack that circles, tests, and waits for someone to fall behind.", tags: "#Nonplayer #Foe #Beast", want: "Bring down the weakest and feed the pack", rank: "mob", group: 5,
     attacks: [{ name: "Bite", dmg: 1, reach: "#Touch", type: "Piercing", extra: "The target takes Prone if another wolf is within #Step of them." }],
+    esc: [{ at: 1, name: "Wary", text: "The pack backs out of reach and circles, looking for someone alone." }],
     tricks: [{ name: "Pack Tactics", kind: "always", text: "+1 ᴅᴍɢ when another wolf is within #Touch of the target." }], weak: "fire and loud noise", morale: "scatters into the trees once half the pack is down" },
   { name: "Restless Dead", desc: "A shambling crowd of corpses, called up by something that wants the living gone.", tags: "#Nonplayer #Foe #Undead #Minion", want: "Drag the living down with them", rank: "mob", group: 8,
     attacks: [{ name: "Grasping Hands", dmg: 1, reach: "#Touch", type: "Crushing", extra: "Three or more on one #Player: they take Pinned." }],
+    esc: [{ at: 1, name: "Remembering", text: "One of them says a name, and turns toward a #Player as if it knew them." }],
     tricks: [{ name: "Endless", kind: "threat", cost: 2, text: "2 more claw out of the ground." }], weak: "Radiant and Fire", resists: "Venom, Bleed and Dread", morale: "never breaks; when whatever raised them falls, they fall too" },
   { name: "Clockwork Sentinel", desc: "A brass guardian with a lantern for a face, still obeying orders from a master long dead.", tags: "#Nonplayer #Foe #Construct", want: "Let no one pass without the old password", rank: "foe", hp: 10, block: 1, blockType: "All",
     attacks: [{ name: "Halberd Arm", dmg: 2, reach: "#Step", type: "Cutting", extra: "#Sweep" }],
+    esc: [{ at: 2, name: "Confused orders", text: "It asks for the password in an old tongue, and stops attacking whoever tries to answer." }],
     tricks: [{ name: "Searchlight", kind: "always", text: "Nothing within #Room can take Hidden from it while its eye is lit." }], weak: "Shock, and water in its gears", resists: "Venom, Bleed and Dread", morale: "never flees; halts and asks for the password again when badly hurt" },
   { name: "Cult Fanatic", pronouns: "they/them", desc: "A true believer in a stained robe, sure that their god is watching.", tags: "#Nonplayer #Foe #Humanoid #Intelligent", want: "Prove their devotion, even if it kills them", rank: "foe", hp: 6,
     attacks: [{ name: "Ritual Knife", dmg: 2, reach: "#Touch", type: "Bleed", extra: "" }, { name: "Dark Prayer", dmg: 1, reach: "#Room", type: "Wither", extra: "Direct: armor can't Block it." }],
+    esc: [{ at: 2, name: "Ecstatic", text: "They call on their god out loud, and everyone nearby hears where the fight is." }],
     tricks: [{ name: "Martyr", kind: "always", text: "When they drop, every other fanatic within #Room deals +1 ᴅᴍɢ until the Scene ends." }], resists: "Dread", weak: "proof that their god has abandoned them", morale: "never flees while their leader stands" },
   { name: "Web-Weaver Spider", desc: "A spider the size of a cart, patient as a stone and quick as a dropped knife.", tags: "#Nonplayer #Foe #Beast", want: "Wrap up something warm and save it for later", rank: "elite", hp: 16, blockType: "Cutting",
     attacks: [{ name: "Venomous Bite", dmg: 2, reach: "#Touch", type: "Venom", extra: "The target takes Suffering (Venom)." }, { name: "Web Shot", dmg: 1, reach: "#Room", type: "Crushing", extra: "The target takes Pinned." }],
+    esc: [{ at: 2, name: "Hungry", text: "It drops its target and drags off whoever is easiest to carry." }, { at: 4, name: "Cornered", text: "It cuts its own web: everything hanging in it comes down." }],
     tricks: [{ name: "Drop from Above", kind: "threat", cost: 2, text: "It vanishes into the dark and lands beside any #Player within #Room." }, { name: "Cocoon", kind: "warn", text: "A Pinned #Player is being wrapped up; unless someone frees them, they're hauled into the ceiling at the end of the round." }],
     weak: "Fire", resists: "Venom", morale: "retreats into its web when badly hurt" },
   { name: "Bog Troll", desc: "A moss-covered giant that sleeps under the causeway and wakes up hungry.", tags: "#Nonplayer #Foe #Giant", want: "Eat well and be left alone", rank: "elite", hp: 24, blockType: "Crushing",
     attacks: [{ name: "Bog-Oak Club", dmg: 3, reach: "#Step", type: "Crushing", extra: "#Knockback" }],
+    esc: [{ at: 2, name: "Hangry", text: "It stops to eat something, or someone's pack." }, { at: 4, name: "Homesick", text: "It tears up the causeway to get back under it. The hex becomes rough ground." }],
     tricks: [{ name: "Regrowth", kind: "always", text: "At the end of each round it regains 2 HP, unless it took Fire or Acid ᴅᴍɢ that round." }, { name: "Swallow Whole", kind: "warn", text: "It grabs a #Player within #Step: unless they break free, they take Pinned and 2 ᴅᴍɢ at the end of each round." }],
     weak: "Fire and Acid", resists: "Bleed and Venom", morale: "drags itself back under the causeway at a quarter HP; it bargains for a good meal before that" },
   { name: "Mother Brine", pronouns: "she/her", desc: "A swamp hag who trades in names, years, and drowned things.", tags: "#Nonplayer #Fey #Intelligent", want: "Collect a debt from everyone who crosses her water", rank: "elite", hp: 18, uses: 2, block: 1, blockType: "All",
     attacks: [{ name: "Curse", dmg: 2, reach: "#Room", type: "Wither", extra: "The target takes Torn." }],
+    esc: [{ at: 2, name: "Amused", text: "She offers 1 #Player a bargain, right now, in front of everyone." }, { at: 4, name: "Offended", text: "She calls in an old debt: something drowned climbs out to help her." }],
     tricks: [{ name: "The Mud Grabs", kind: "threat", cost: 2, text: "One #Player takes Pinned." }, { name: "Not Here, Dearie", kind: "once", text: "She steps into the water and out of another pool within #Horizon." }],
     weak: "iron, and her true name", resists: "Frost and Psychic", morale: "offers a bargain to stop the fight: something precious for her life" },
   { name: "Grave Knight", pronouns: "he/him", desc: "A dead champion in rusted plate, still fighting the last battle he lost.", tags: "#Nonplayer #Foe #Undead #Intelligent", want: "Win the battle that killed him, at any cost", rank: "elite", hp: 22, block: 2, blockType: "Cutting",
     attacks: [{ name: "Cursed Greatsword", dmg: 3, reach: "#Step", type: "Wither", extra: "" }],
+    esc: [{ at: 2, name: "Respectful", text: "He salutes a #Player and lets them pick up a dropped weapon before he goes on." }, { at: 4, name: "Haunted", text: "He sees his old war around him, and takes a #Player for a friend who died there." }],
     tricks: [{ name: "Challenge", kind: "once", text: "He names one #Player. Until one of them falls he attacks no one else, and their Moves against anyone else add 1 {setback} die." }, { name: "Unyielding", kind: "once", text: "The first time he would drop to 0 HP, he stays at 1 HP instead." }],
     weak: "Radiant, and anyone who carries his old banner", resists: "Dread, Wither and Bleed", morale: "never flees; a #Player who talks to him about his last battle can end the fight" },
   { name: "Ember Wisps", desc: "Floating coals that giggle like children and set everything they touch alight.", tags: "#Nonplayer #Foe #Elemental", want: "Find something new to burn", rank: "mob", group: 6,
     attacks: [{ name: "Scorching Touch", dmg: 1, reach: "#Touch", type: "Fire", extra: "The target takes Suffering (Fire)." }],
+    esc: [{ at: 1, name: "Giggling", text: "They scatter and set 1 new thing in the hex alight." }],
     tricks: [{ name: "Flare Up", kind: "once", text: "Every wisp bursts at once: every #Player within #Step of one takes 1 Fire ᴅᴍɢ and Suffering (Fire)." }], weak: "Frost, and water", resists: "Fire", morale: "drift off to burn something else when half are out" },
   { name: "Arcane Keeper", pronouns: "he/him", desc: "A patient, bookish wizard who has read everything twice and remembers it all.", tags: "#Nonplayer #Humanoid #Intelligent", want: "Understand how every kind of magic works, and pass that on", rank: "elite", hp: 16, uses: 2, block: 2, blockType: "Force",
     attacks: [{ name: "Keeper's Staff", dmg: 2, reach: "#Field", type: "Force", extra: "#Reliable" }],
+    esc: [{ at: 2, name: "Amused", text: "He copies the last Spell used on him and shows how he'd have done it." }, { at: 4, name: "Embarrassed", text: "He drops the lesson and seals the room, so nobody else sees him lose." }],
     tricks: [{ name: "Counterspell", kind: "threat", cost: 2, text: "Cancel a Spell as it's cast. The caster still pays its cost." }, { name: "Blink", kind: "once", text: "He teleports anywhere within #Room before an attack lands. It misses." }],
     weak: "being goaded through his pride", resists: "Psychic", morale: "opens a portal and bows out, taking one thing with him" },
   { name: "Adult Red Dragon", desc: "A flying, titanic lizard who breathes fire and seems impervious to everything.", tags: "#Nonplayer #Foe #Dragon #Boss", want: "Destroy all who threaten its lair", rank: "boss", hp: 32, block: 2, blockType: "All",
     attacks: [{ name: "Bite and Claws", dmg: 3, reach: "#Step", type: "Cutting", extra: "" }, { name: "Fire Breath", dmg: 3, reach: "#Field", type: "Fire", extra: "Hits everyone in a line or cone, and they take Suffering (Fire)." }],
+    esc: [{ at: 2, name: "Proud", text: "It lands to gloat, within #Step of whoever hurt it." }, { at: 4, name: "Enraged", text: "It brings part of the roof down between the #Players." }, { at: 5, name: "Protective", text: "It turns from the fight to guard its hoard, or its eggs." }],
     tricks: [{ name: "Tail Sweep", kind: "threat", cost: 2, text: "Everyone within #Step takes Prone." }, { name: "Take to the Air", kind: "warn", text: "It rises out of reach; at the end of the round it breathes fire from above unless someone grounds it." }, { name: "Terrifying Roar", kind: "once", text: "Every #Player who hears it takes Afraid." }],
     weak: "Frost", resists: "Fire", phase2: "when its HP reaches 0 the first time, the lair catches fire: every #Player takes Suffering (Fire) and the room fills with smoke. Restore its HP; it fights on the ground, wings torn", morale: "offers treasure or a secret for its life once phase two is half done" },
 ].map(e => ({ ...n2Blank(), ...e, id: "ex2-" + (e.name || "").toLowerCase().replace(/[^a-z]+/g, "-") }));
@@ -6151,22 +6220,36 @@ function n2List(key, cols, addLabel) {
   return (NP2[key] || []).map((x, i) => `<div class="np-li"><div class="np-li-top">${cols.filter(c => c[3] !== "area").map(c => field(x, i, c)).join("")}<button class="remove" data-action="n2-li-del" data-k="${key}" data-i="${i}" aria-label="Remove">×</button></div>${cols.filter(c => c[3] === "area").map(c => field(x, i, c)).join("")}</div>`).join("")
     + `<button class="add-btn" data-action="n2-li-add" data-k="${key}">＋ ${addLabel}</button>`;
 }
-/* Angry, Exhausted, Ashamed or Torn on a foe: its next hit deals 1 less ᴅᴍɢ, then they clear. */
-const N2_SHAKEN = ["Angry", "Exhausted", "Ashamed", "Torn"];
-const n2Shaken = f => N2_SHAKEN.filter(k => f.conds?.[k]).join(", ");
-/** The stat block card. In a fight it also tracks HP (or members left), armor Uses, Conditions and the #Boss phase. */
+/* What a body can suffer. A #Nonplayer's feelings are its Escalations. */
+const N2_BODY = ["Prone", "Pinned", "Hidden", "Suffering"];
+/** Sets how many Escalations are marked: reactions at the boxes just reached happen, and a full track Breaks it. */
+function n2EscSet(f, to) {
+  const c = n2Calc(f.np), was = Math.min(c.esc, +f.esc || 0), now = Math.max(0, Math.min(c.esc, to)), out = [];
+  f.esc = now;
+  if (now <= was) { if (!now) f.shaken = false; return `${f.label}: ${now} of ${c.esc} Escalations.`; }
+  f.shaken = true;
+  n2Esc(f.np).filter(x => x.at > was && x.at <= now).forEach(x => out.push(`${x.name || "Reaction"}: ${stripMarks(x.text || "")}`));
+  if (now >= c.esc) {
+    if (c.boss && (f.phase || 1) === 1) { f.phase = 2; f.hp = c.hp; f.esc = 0; f.shaken = false; out.push(`It Breaks into phase two: ${stripMarks(f.np.phase2 || "it changes, and its HP is restored")}`); }
+    else out.push(`It Breaks: ${stripMarks(f.np.morale || "it flees, surrenders, or makes one last desperate play")}`);
+  }
+  return `${f.label} marks an Escalation (${now} of ${c.esc}). ${out.join(" ") || "Its next hit deals 1 less ᴅᴍɢ."}`;
+}
+/** The stat block card. In a fight it also tracks HP (or members left), armor Uses, Escalations and the #Boss phase. */
 function n2Card(n, { fight = null } = {}) {
   const c = n2Calc(n);
   const body = formatRules(n2Text(n).split("\n").slice(2).filter(l => !/^\*\*HP\*\* /.test(l)).join("\n"));
   const f = fight;
   const usesLeft = f ? Math.max(0, c.uses - (+f.used || 0)) : c.uses;
   const useBoxes = c.uses ? Array.from({ length: c.uses }, (_, i) => `<span class="n2-use${i < usesLeft ? " on" : ""}"${f ? ` data-action="n2-f-use" data-f="${f.fid}" data-n="${i < usesLeft ? c.uses - i : c.uses - i - 1}" role="button" tabindex="0"` : ""} title="Armor Use ${i + 1}"></span>`).join("") : "";
-  const conds = f ? `<div class="n2-conds">${(E2R().conditions || []).filter(x => !/Encumbered/.test(x.name)).map(x => `<button class="n2-cond${f.conds?.[x.name] ? " on" : ""}" data-action="n2-f-cond" data-f="${f.fid}" data-c="${escapeHtml(x.name)}" aria-pressed="${!!f.conds?.[x.name]}"${N2_SHAKEN.includes(x.name) ? ` title="Its next hit deals 1 less ᴅᴍɢ, then this clears"` : ""}>${escapeHtml(x.name)}</button>`).join("")}</div>` : "";
+  const conds = f ? `<div class="n2-conds">${N2_BODY.map(x => `<button class="n2-cond${f.conds?.[x] ? " on" : ""}" data-action="n2-f-cond" data-f="${f.fid}" data-c="${x}" aria-pressed="${!!f.conds?.[x]}">${x}</button>`).join("")}</div>` : "";
+  const reacts = n2Esc(n), marked = f ? Math.min(c.esc, +f.esc || 0) : 0;
+  const escBoxes = `<div class="np-track n2-esc"><span class="np-tl">${withTip("Escalations", "Its feelings, instead of Conditions. Each mark makes its next hit deal 1 less ᴅᴍɢ. A box with a dot has a reaction. When the track is full, it Breaks.")}</span>${Array.from({ length: c.esc }, (_, i) => { const at = reacts.filter(x => x.at === i + 1), t = at.map(x => x.name || "Reaction").join(", "); return `<span class="n2-escb${i < marked ? " on" : ""}${at.length ? " react" : ""}"${f ? ` data-action="n2-f-esc" data-f="${f.fid}" data-n="${i < marked ? i : i + 1}" role="button" tabindex="0" aria-pressed="${i < marked}"` : ""} title="${escapeHtml(`Escalation ${i + 1}${t ? ": " + t : ""}`)}"></span>`; }).join("")}${f && marked >= c.esc ? ' <b class="bad">Breaks</b>' : ""}</div>`;
   return `<div class="np-card n2-card">
     <div class="np-head"><div><b class="np-name">${escapeHtml(n.name || "Unnamed")}</b>${n.pronouns ? ` <span class="hint">(${escapeHtml(n.pronouns)})</span>` : ""}<div class="np-tags">${formatRules(n.tags + (c.mob && !/#Minion/.test(n.tags) ? " #Minion" : "")).replace(/^<p>|<\/p>$/g, "")}</div></div>
     <span class="np-rank" title="${escapeHtml(stripMarks(n2Up(c)).replace(/\{difficulty\}/g, "Difficulty"))}">${escapeHtml(stripMarks(c.R.name))}${c.R.up ? ` · ▲${c.R.up}` : ""}${c.boss && f ? ` · phase ${f.phase || 1}` : ""}</span></div>
-    <div class="np-stats">${c.mob ? `<span><b>Left</b> ${f ? `${f.hp}/` : ""}${c.group}</span>` : `<span><b>HP</b> ${f ? `${f.hp}/` : ""}${c.hp}</span>`}<span><b>Armor</b> ${c.uses ? `${f ? `${usesLeft}/` : ""}${c.uses} Uses · #Block ${c.block} ${escapeHtml(n.blockType || "All")}` : "none"}</span><span><b>ᴅᴍɢ</b> ${c.dmg}${f && n2Shaken(f) ? ` <b class="bad" title="${escapeHtml(n2Shaken(f))}: its next hit deals 1 less ᴅᴍɢ">(next hit ${Math.max(1, c.dmg - 1)})</b> <button class="btn small outline" data-action="n2-f-landed" data-f="${f.fid}" title="Its hit landed: clear ${escapeHtml(n2Shaken(f))}">Hit landed</button>` : ""}</span><span><b>Warnings</b> ${escapeHtml(c.R.warn)}</span></div>
-    ${f && useBoxes ? `<div class="np-track"><span class="np-tl">Armor</span>${useBoxes}</div>` : ""}${conds}
+    <div class="np-stats">${c.mob ? `<span><b>Left</b> ${f ? `${f.hp}/` : ""}${c.group}</span>` : `<span><b>HP</b> ${f ? `${f.hp}/` : ""}${c.hp}</span>`}<span><b>Armor</b> ${c.uses ? `${f ? `${usesLeft}/` : ""}${c.uses} Uses · #Block ${c.block} ${escapeHtml(n.blockType || "All")}` : "none"}</span><span><b>ᴅᴍɢ</b> ${c.dmg}${f && f.shaken ? ` <b class="bad">(next hit ${Math.max(1, c.dmg - 1)})</b> <button class="btn small outline" data-action="n2-f-landed" data-f="${f.fid}" title="Its hit landed: back to full ᴅᴍɢ">Hit landed</button>` : ""}</span><span><b>Warnings</b> ${escapeHtml(c.R.warn)}</span></div>
+    ${f && useBoxes ? `<div class="np-track"><span class="np-tl">Armor</span>${useBoxes}</div>` : ""}${escBoxes}${conds}
     <div class="rules np-body">${body}</div></div>`;
 }
 function n2bHtml({ oracle = false } = {}) {
@@ -6190,12 +6273,15 @@ function n2bHtml({ oracle = false } = {}) {
         ${n2Sel("blockType", "Blocks", types.map(t => [t, t === "All" ? "All ᴅᴍɢ" : t]))}
         <label class="stack"><span class="label">ᴅᴍɢ</span><input class="write" type="number" min="0" data-n2="dmg" value="${escapeHtml(NP2.dmg ?? "")}" placeholder="${c.R.dmg}"></label></div>
       <div class="label">Attacks <span class="hint">(blank ᴅᴍɢ = ${c.dmg})</span></div>
-      ${n2List("attacks", [["name", "Name", 2], ["dmg", "ᴅᴍɢ", 1, "num"], ["reach", "Reach", 1, N2_REACH], ["type", "Type", 1, types.filter(t => t !== "All")], ["extra", "What else a hit does: tags, a Condition (name it), pushing, grabbing…", 3, "area"]], "Add an attack")}
+      ${n2List("attacks", [["name", "Name", 2], ["dmg", "ᴅᴍɢ", 1, "num"], ["reach", "Reach", 1, N2_REACH], ["type", "Type", 1, types.filter(t => t !== "All")], ["extra", "What else a hit does: tags, a Condition for the #Player (name it), pushing, grabbing…", 3, "area"]], "Add an attack")}
       <h4>3. Tricks</h4>
       <div class="hint">One line each. A Trick can be always on, cost Threat from a #Player's roll, happen once per fight, or be a warning that lands at the end of the round unless the #Players stop it.</div>
       ${n2List("tricks", [["name", "Name", 2], ["kind", "When", 1.4, N2_KINDS], ["cost", "Threat", 0.5, "num"], ["text", "What it does", 3, "area"]], "Add a Trick")}
-      <h4>4. Weak spots and morale</h4>
-      <div class="np-grid">${n2In("weak", "Weak to", "Fire, holy light, a bribe…")}${n2In("resists", "Resilient to", "Venom, Dread…")}${n2In("morale", "Morale", "flees or surrenders when half its side is down", { w: 2 })}${c.boss ? n2In("phase2", "Phase two", "What changes when its HP first reaches 0", { area: true, w: 2 }) : ""}${n2In("notes", "Oracle notes", "Tactics, lair, what they know, how to run them", { area: true, w: 2 })}</div>
+      <h4>4. Escalations</h4>
+      <div class="hint">Its feelings: it never takes Conditions like Angry or Afraid. ${escapeHtml(stripMarks(c.R.name))}: ${c.esc} boxes. Write what it does when a box is reached: a new target, a plea, a call for help. When the track is full, it Breaks.</div>
+      ${n2List("esc", [["at", "Box", 0.5, "num"], ["name", "Feeling, like Insulted", 2], ["text", "What it does about it", 3, "area"]], "Add a reaction")}
+      <h4>5. Weak spots and morale</h4>
+      <div class="np-grid">${n2In("weak", "Weak to", "Fire, holy light, a bribe…")}${n2In("resists", "Resilient to", "Venom, Dread…")}${n2In("morale", "Morale: what it does when it Breaks", "flees or surrenders when half its side is down", { w: 2 })}${c.boss ? n2In("phase2", "Phase two", "What changes when its HP first reaches 0", { area: true, w: 2 }) : ""}${n2In("notes", "Oracle notes", "Tactics, lair, what they know, how to run them", { area: true, w: 2 })}</div>
     </div>
     <div class="np-side"><div id="n2Card">${n2Card(NP2)}</div>
       <div class="row wrap" style="gap:6px;margin-top:8px">
@@ -6218,7 +6304,7 @@ function drawNp2Builder() {
 function n2FightHtml() {
   const g = n2Book();
   if (!g.fight2.length) return `<div class="hint">Nobody in the fight yet. Build or open a #Nonplayer and press ⚔ Add to fight.</div>`;
-  return `<div class="np-fight-bar row wrap" style="gap:6px;margin-bottom:8px"><button class="btn small outline" data-action="n2-f-end" data-tip="The fight is over: armor Uses, once-per-fight Tricks and Conditions reset.">${ico("flag")} Fight ends: reset</button><button class="btn small outline" data-action="n2-f-clear">Clear the fight</button></div><div class="np-fight">${g.fight2.map(f => {
+  return `<div class="np-fight-bar row wrap" style="gap:6px;margin-bottom:8px"><button class="btn small outline" data-action="n2-f-end" data-tip="The fight is over: armor Uses, once-per-fight Tricks and effects reset. Escalations stay.">${ico("flag")} Fight ends: reset</button><button class="btn small outline" data-action="n2-f-camp" data-tip="The group Made Camp: every Escalation track clears.">${ico("camp")} Clear Escalations</button><button class="btn small outline" data-action="n2-f-clear">Clear the fight</button></div><div class="np-fight">${g.fight2.map(f => {
     const n = f.np, c = n2Calc(n);
     const tricks = (n.tricks || []).filter(t => t.kind !== "always").map((t, i0) => { const i = n.tricks.indexOf(t), used = t.kind === "once" && f.once?.[i]; return `<button class="btn small${t.kind === "threat" ? "" : " outline"}" data-action="n2-f-trick" data-f="${f.fid}" data-i="${i}"${used ? " disabled" : ""} title="${escapeHtml(stripMarks(t.text || ""))}">${t.kind === "threat" ? `▲${Math.max(1, +t.cost || 2)} ` : t.kind === "warn" ? "⚠ " : "① "}${escapeHtml(t.name || "Trick")}</button>`; }).join("");
     const blk = c.uses ? `<button class="btn small outline" data-action="n2-f-block" data-f="${f.fid}"${c.uses - (+f.used || 0) > 0 ? "" : " disabled"} title="Mark a Use: take ${c.block} less from a ${escapeHtml(n.blockType || "All")} hit">${ico("shield")} Block ${c.block}</button>` : "";
@@ -6240,25 +6326,27 @@ function n2Action(a, el) {
   const save = () => { if (g) gmSave(); };
   const fight = () => g.fight2.find(x => x.fid === el.dataset.f);
   const redraw = () => { if (tab === "oracle") render(); else n2Redraw(); };
-  const down = f => { const c = n2Calc(f.np); if (f.hp > 0) return; if (c.boss && (f.phase || 1) === 1) { f.phase = 2; f.hp = c.hp; setStatus(`${f.label} reaches phase two: ${stripMarks(f.np.phase2 || "it changes, and its HP is restored")}.`); } else setStatus(c.mob ? `${f.label}: the whole group is down.` : `${f.label} is down.`); };
+  const down = f => { const c = n2Calc(f.np); if (f.hp > 0) return; if (c.boss && (f.phase || 1) === 1) { f.phase = 2; f.hp = c.hp; f.esc = 0; f.shaken = false; setStatus(`${f.label} reaches phase two: ${stripMarks(f.np.phase2 || "it changes, and its HP is restored")}.`); } else setStatus(c.mob ? `${f.label}: the whole group is down.` : `${f.label} is down.`); };
   switch (a) {
     case "n2-example": NP2 = JSON.parse(JSON.stringify(N2_EXAMPLES[+el.dataset.i])); NP2.id = npId(); n2Redraw(); setStatus(`Loaded the ${NP2.name} example. Change anything, then Save it as your own.`); break;
     case "n2-new": NP2 = n2Blank(); n2Redraw(); break;
     case "n2-open": { const n = g.bestiary.find(x => x.id === el.dataset.id); if (n) { NP2 = JSON.parse(JSON.stringify(n2From1(n))); n2Redraw(); } break; }
     case "n2-save": { const i = g.bestiary.findIndex(x => x.id === NP2.id); const copy = JSON.parse(JSON.stringify(NP2)); if (i >= 0) g.bestiary[i] = copy; else g.bestiary.push(copy); save(); n2Redraw(); setStatus(`Saved ${NP2.name || "this #Nonplayer"}.`); break; }
     case "n2-del": { if (!confirm(`Delete ${NP2.name || "this #Nonplayer"} from your saved #Nonplayers?`)) break; g.bestiary = g.bestiary.filter(x => x.id !== NP2.id); save(); NP2 = n2Blank(); n2Redraw(); break; }
-    case "n2-fight": { const c = n2Calc(NP2), same = g.fight2.filter(x => x.np.name === NP2.name).length; g.fight2.push({ fid: npId(), label: (NP2.name || "Unnamed") + (same ? ` ${same + 1}` : ""), np: JSON.parse(JSON.stringify(NP2)), hp: c.mob ? c.group : c.hp, used: 0, conds: {}, once: {}, phase: 1 }); save(); redraw(); setStatus(`${NP2.name || "It"} joins the fight.`); break; }
+    case "n2-fight": { const c = n2Calc(NP2), same = g.fight2.filter(x => x.np.name === NP2.name).length; g.fight2.push({ fid: npId(), label: (NP2.name || "Unnamed") + (same ? ` ${same + 1}` : ""), np: JSON.parse(JSON.stringify(NP2)), hp: c.mob ? c.group : c.hp, used: 0, conds: {}, esc: 0, once: {}, phase: 1 }); save(); redraw(); setStatus(`${NP2.name || "It"} joins the fight.`); break; }
     case "n2-copy": navigator.clipboard?.writeText(stripMarks(n2Text(NP2)).replace(/\{difficulty\}/g, "Difficulty")); setStatus("Stat block copied."); break;
-    case "n2-li-add": { const k = el.dataset.k; NP2[k] = NP2[k] || []; NP2[k].push(k === "attacks" ? { name: "", dmg: "", reach: "#Touch", type: "Cutting", extra: "" } : { name: "", kind: "always", cost: 2, text: "" }); n2Redraw(); break; }
+    case "n2-li-add": { const k = el.dataset.k; NP2[k] = NP2[k] || []; NP2[k].push(k === "attacks" ? { name: "", dmg: "", reach: "#Touch", type: "Cutting", extra: "" } : k === "esc" ? { at: Math.min(n2Calc(NP2).esc, 2 * NP2[k].length + 2), name: "", text: "" } : { name: "", kind: "always", cost: 2, text: "" }); n2Redraw(); break; }
     case "n2-li-del": NP2[el.dataset.k].splice(+el.dataset.i, 1); n2Redraw(); break;
     case "n2-f-del": g.fight2 = g.fight2.filter(x => x.fid !== el.dataset.f); save(); redraw(); break;
     case "n2-f-clear": if (!confirm("Take everyone out of the fight?")) break; g.fight2 = []; save(); redraw(); break;
-    case "n2-f-end": g.fight2.forEach(f => { f.used = 0; f.once = {}; f.conds = {}; }); save(); redraw(); setStatus("Fight over: armor Uses, once-per-fight Tricks and Conditions reset."); break;
+    case "n2-f-end": g.fight2.forEach(f => { f.used = 0; f.once = {}; f.conds = {}; f.shaken = false; }); save(); redraw(); setStatus("Fight over: armor Uses, once-per-fight Tricks and effects reset. Escalations stay until the group Makes Camp."); break;
+    case "n2-f-camp": g.fight2.forEach(f => { f.esc = 0; f.shaken = false; }); save(); redraw(); setStatus("Every Escalation track is clear."); break;
     case "n2-f-hp": { const f = fight(); if (!f) break; const c = n2Calc(f.np); f.hp = Math.max(0, Math.min(c.mob ? c.group : c.hp, f.hp + +el.dataset.d)); down(f); save(); redraw(); break; }
     case "n2-f-block": { const f = fight(); if (!f) break; const c = n2Calc(f.np); if (c.uses - (+f.used || 0) <= 0) break; f.used = (+f.used || 0) + 1; const inp = document.getElementById("n2hit-" + f.fid), v = Math.max(0, Math.floor(+inp?.value || 0)); save(); redraw(); const i2 = document.getElementById("n2hit-" + f.fid); if (i2 && v) i2.value = Math.max(1, v - c.block); setStatus(`${f.label} marks an armor Use (${c.uses - f.used} left)${v ? `: the hit drops from ${v} to ${Math.max(1, v - c.block)} ᴅᴍɢ` : ""}.`); break; }
     case "n2-f-hit": { const f = fight(); if (!f) break; const inp = document.getElementById("n2hit-" + f.fid), v = Math.max(0, Math.floor(+inp?.value || 0)); if (!v) { setStatus("Type the ᴅᴍɢ first."); break; } f.hp = Math.max(0, f.hp - v); setStatus(`${f.label} takes ${v} ᴅᴍɢ (${f.hp} HP left).`); down(f); save(); redraw(); break; }
     case "n2-f-use": { const f = fight(); if (!f) break; const c = n2Calc(f.np); f.used = Math.max(0, Math.min(c.uses, +el.dataset.n)); save(); redraw(); break; }
-    case "n2-f-landed": { const f = fight(); if (!f) break; const gone = n2Shaken(f); N2_SHAKEN.forEach(k => { if (f.conds) delete f.conds[k]; }); save(); redraw(); if (gone) setStatus(`${f.label}'s hit lands for 1 less ᴅᴍɢ. ${gone} cleared.`); break; }
+    case "n2-f-landed": { const f = fight(); if (!f) break; f.shaken = false; save(); redraw(); setStatus(`${f.label}'s hit lands for 1 less ᴅᴍɢ.`); break; }
+    case "n2-f-esc": { const f = fight(); if (!f) break; const said = n2EscSet(f, +el.dataset.n); save(); redraw(); setStatus(said); break; }
     case "n2-f-cond": { const f = fight(); if (!f) break; f.conds = f.conds || {}; f.conds[el.dataset.c] = !f.conds[el.dataset.c]; save(); redraw(); break; }
     case "n2-f-trick": { const f = fight(); if (!f) break; const t = f.np.tricks[+el.dataset.i]; if (!t) break; if (t.kind === "once") { f.once = f.once || {}; f.once[+el.dataset.i] = true; save(); redraw(); } setStatus(`${f.label}: ${t.name}${t.kind === "threat" ? ` (${Math.max(1, +t.cost || 2)} Threat)` : ""}. ${stripMarks(t.text || "")}`); break; }
   }
@@ -7013,9 +7101,9 @@ function creatureBuilder(m, pre, ms) {
         ${calls.includes("Demonologist") ? `<select class="write" data-path="${cp}.fiend" data-redraw="1" aria-label="Devil or Demon"><option value="">Devil or Demon?</option>${["Devil", "Demon"].map(o => `<option${c.fiend === o ? " selected" : ""}>${o}</option>`).join("")}</select>` : ""}
         ${planar ? `<select class="write" data-path="${cp}.plane" data-redraw="1" aria-label="Outsider type"><option value="">Which plane?</option>${["Celestial", "Fey", "Etheric", "Shadow", "Fiend", "Elemental"].map(o => `<option${c.plane === o ? " selected" : ""}>${o}</option>`).join("")}</select>` : ""}
         <input class="write" data-path="${cp}.xtags" value="${escapeHtml(c.xtags || "")}" placeholder="+ more tags" aria-label="More tags" style="min-width:150px;flex:1"></div>
-      <div class="cre-stats"><span><b>HP</b> ${hpMax}</span><span><b>Stress</b> ${stressMax}</span><span><b>Attack</b> ${1 + (+mag || 0)} ᴅᴍɢ, #Touch${has("Mighty") ? ", #Deadly (2)" : ""}</span><span><b>Want</b> carry out your command</span></div>
+      <div class="cre-stats"><span><b>HP</b> ${hpMax}</span><span><b>Escalations</b> ${stressMax}</span><span><b>Attack</b> ${1 + (+mag || 0)} ᴅᴍɢ, #Touch${has("Mighty") ? ", #Deadly (2)" : ""}</span><span><b>Want</b> carry out your command</span></div>
       <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><span class="label">HP lost</span>${pips(`${cp}.hp`, hpMax, "HP lost")}
-        <span class="label" data-tip="It marks Stress when it suffers a real setback (Oracle's call). You can mark 1 to push it: it acts right away, or does something beyond what it would normally manage. When its Stress fills, it breaks and vanishes back to where it came from.">Stress ⓘ</span>${pips(`${cp}.st`, stressMax, "Stress")}
+        <span class="label" data-tip="It marks 1 Escalation when it suffers a real setback (Oracle's call). You can mark 1 to push it: it acts right away, or does something beyond what it would normally manage. When the track is full, it Breaks and vanishes back to where it came from.">Escalations ⓘ</span>${pips(`${cp}.st`, stressMax, "Escalations")}
         ${has("Armored") ? `<span class="label">Armor Uses</span>${pips(`${cp}.armor`, 2, "Armor Uses spent")}` : ""}</div>
       <div class="label" style="margin-top:4px">Traits <span class="hint">${used}/${slots} chosen${used > slots ? " (too many for its ᴍᴀɢ)" : ""}${planar ? " · Planar Binder: 1 free Strange Gift, starting at ᴍᴀɢ 2" : ""}</span></div>
       <div class="opt-chips">${traits.map(traitChip).join("")}</div>
@@ -8006,7 +8094,7 @@ const e2Class = (s = sheet()) => E2R().classes?.[s?.cls] || null;
 /* HP and Debilities. Max HP is the class's Starting HP +1 per Level; a Wound threshold at half and at a quarter. */
 const E2_ARMOR_TAGS = ["Blunt", "Slash", "Pierce", "Fire", "Cold"];
 /** Max HP is the class's Starting HP, plus or minus anything that changes it (a curse, a blessing, an old wound). */
-const e2HpMax = () => Math.max(1, (+charClass()?.hpBase || 8) + (+sheet()?.e2?.hpAdj || 0));
+const e2HpMax = () => Math.max(1, (+charClass()?.hpBase || 8) + (+sheet()?.e2?.hpAdj || 0) - (+sheet()?.e2?.hunger || 0));
 const e2Half = m => Math.floor(m / 2);
 const e2Quarter = m => Math.max(1, Math.floor(m / 4));
 const e2ThreeQ = m => Math.ceil(m * 3 / 4);
@@ -8167,14 +8255,15 @@ function e2Word(r) {
 }
 /** What the result means for the player, in plain words. */
 function e2Meaning(r) {
-  const n = r.net, out = [], picks = Math.floor(Math.max(0, n.adv) / 2) + (n.triumph ? 1 : 0);
+  const n = r.net, out = [], picks = Math.floor(Math.max(0, n.adv) / 2);
   if (r.success) out.push(n.adv < 0 ? `You do it, but at a cost: ${-n.adv} Threat is left. Choose 1 cost from the Move's list${n.adv <= -3 ? ", and the Oracle chooses a second" : ""}.`
-    : `You do it.${picks ? ` Take the Move's pick, plus ${picks} more (every 2 spare Advantage${n.triumph ? " and the Triumph" : ""} buys one).` : " Take the Move's pick if it has one."}`);
+    : `You do it.${picks ? ` Take the Move's pick, plus ${picks} more (every 2 spare Advantage buys one).` : " Take the Move's pick if it has one."}`);
   else out.push((n.adv <= -3 || n.despair ? "You don't do it, and the Oracle makes a hard Move." : "You don't do it, and the Oracle makes a soft Move.")
-    + (n.adv > 0 ? " Your spare Advantage gives it a silver lining the Oracle names." : "") + " Mark 1 Experience (Failures give 2 a Session at most).");
-  if (n.triumph && !r.success) out.push("Triumph: something great happens anyway, even though you fail.");
-  if (n.triumph && r.success) out.push("On an attack, the Triumph can be a Critical instead of a pick.");
-  if (n.despair && r.success) out.push("Despair: you still succeed, but the Oracle makes a hard Move on top.");
+    + (n.adv > 0 ? " Your spare Advantage helps: read the Move's Failure with Advantage line." : "") + " Mark 1 Experience (Failures give 2 a Session at most).");
+  if (n.triumph && !r.success) out.push("Triumph: you fail, but choose 1 option from the Move's Triumph line that still makes sense.");
+  if (n.despair && !r.success) out.push("Despair: the Move's Despair line happens.");
+  if (n.triumph && r.success) out.push("Triumph: use the Move's Triumph line instead of its Success line.");
+  if (n.despair && r.success) out.push("Despair: you still succeed, but the Move's Despair line happens too.");
   return out.join(" ");
 }
 /** Step by step: what each die showed, and how the symbols cancelled. */
@@ -8220,7 +8309,7 @@ function e2ResultHtml(r, li, open) {
 const E2_DIE_INFO = {
   ability: { name: "Ability", size: "d8", look: "green diamond", from: "1 for each point in the Stat you roll" },
   proficiency: { name: "Proficiency", size: "d12", look: "yellow hexagon", from: "an Ability die upgraded by your training" },
-  boost: { name: "Boost", size: "d6", look: "blue square", from: "your Ancestry or a Trait, help, aiming, a good plan" },
+  boost: { name: "Boost", size: "d6", look: "blue square", from: "your Ancestry or a Trait, help, a good plan" },
   difficulty: { name: "Difficulty", size: "d8", look: "purple diamond", from: "how hard it is: the Oracle sets it" },
   challenge: { name: "Challenge", size: "d12", look: "red hexagon", from: "a Difficulty die upgraded by a strong foe, or added by a Debility" },
   setback: { name: "Setback", size: "d6", look: "black square", from: "cover, Conditions, bad odds" },
@@ -8244,10 +8333,10 @@ function e2DiceGuide() {
     <li><b>Success with Threat:</b> you do it, but choose 1 cost the Move names (the Oracle adds a second at 3 or more Threat).</li>
     <li><b>Failure:</b> you don't, the Oracle makes a soft Move, and you mark 1 Experience (2 a Session at most).</li></ul>
     <table class="e2-combo"><tr><th>Also on the dice</th><th>What it means</th></tr>
-    <tr><td><b>Spare Advantage</b></td><td>Every 2 left over buys 1 more pick. On a Failure, it gives the failure a silver lining.</td></tr>
+    <tr><td><b>Spare Advantage</b></td><td>Every 2 left over buys 1 more pick. On a Failure, read the Move's Failure with Advantage line.</td></tr>
     <tr><td><b>3 or more spare Threat</b></td><td>On a Success, the Oracle chooses a second cost. On a Failure, the Oracle's Move is a hard one.</td></tr>
-    <tr><td><b>Triumph</b></td><td>1 more pick, or a Critical on an attack. On a Failure, something great happens anyway.</td></tr>
-    <tr><td><b>Despair</b></td><td>The Oracle's Move is a hard one, even on a Success.</td></tr></table>
+    <tr><td><b>Triumph</b></td><td>Every Move says what a Triumph gives you, and you choose. On a Failure, choose 1 option that still makes sense.</td></tr>
+    <tr><td><b>Despair</b></td><td>Every Move says what goes badly wrong. It happens even on a Success.</td></tr></table>
     <h4>Every die and every side</h4>
     <div class="e2-guide-dice">${E2_ORDER.map(die).join("")}</div>
     <p class="hint">The Roll button opens the roller. After any roll, "What happened in this roll" shows the dice, what cancelled what, and what it means.</p></div>
@@ -8422,13 +8511,15 @@ function e2WoundFlash() {
   setTimeout(() => f.remove(), 2400);
 }
 
-/** Strain: 3 boxes that some rules spend instead of a Condition. */
-const e2Strain = () => Math.max(0, Math.min(3, +e2().strain || 0));
+/** Strain: 3 boxes that some rules spend instead of a Condition. The Stamina Talent adds a fourth. */
+const e2StrainMax = () => 3 + ((sheet()?.talents || []).includes("Stamina") ? 1 : 0);
+const e2Strain = () => Math.max(0, Math.min(e2StrainMax(), +e2().strain || 0));
+const e2StrainBoxes = () => Array.from({ length: e2StrainMax() }, (_, i) => i + 1);
 function e2StrainHtml() {
-  const n = e2Strain();
-  return `<div class="e2-strain${n >= 3 ? " full" : n ? " some" : ""}">${withTip("Strain", E2R().strainTip || "**Strain.** Some rules cost Strain instead of a Condition.", "st-name")}
-    <div class="st-boxes" role="group" aria-label="Strain">${[1, 2, 3].map(i => `<button class="st-box" data-action="pips" data-path="e2.strain" data-n="${i}" aria-pressed="${n >= i}" aria-label="Strain ${i}"></button>`).join("")}</div>
-    <span class="st-say">${n >= 3 ? "<b>Full.</b> If you're forced to pay, take <b>Exhausted</b>" : `<b>${3 - n}</b> left to spend`}</span></div>`;
+  const n = e2Strain(), max = e2StrainMax();
+  return `<div class="e2-strain${n >= max ? " full" : n ? " some" : ""}">${withTip("Strain", E2R().strainTip || "**Strain.** Some rules cost Strain instead of a Condition.", "st-name")}
+    <div class="st-boxes" role="group" aria-label="Strain">${e2StrainBoxes().map(i => `<button class="st-box" data-action="pips" data-path="e2.strain" data-n="${i}" aria-pressed="${n >= i}" aria-label="Strain ${i}"></button>`).join("")}</div>
+    <span class="st-say">${n >= max ? "<b>Full.</b> If you're forced to pay, take <b>Exhausted</b>" : `<b>${max - n}</b> left to spend`}</span></div>`;
 }
 /** Hold Your Breath: BRA + 2, +1 more after a deep breath. With none left, each Move costs 1 HP. */
 function e2BreathHtml() {
@@ -8470,7 +8561,7 @@ function e2LevelsSection() {
   const needTxt = x => { const n = e2FeatNeeds(s.cls, x.name); return n && !Object.values(e.feats || {}).includes(n) ? `<div class="hint bad">You need ${escapeHtml(n)} first: this Feat does nothing until you take it.</div>` : ""; };
   const pick = (path, list, empty) => { const cur = getField(path); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint keep">${e2fmt(x.text)}</div>${needTxt(x)}${usedTick(x)}` : ""); };
   const feats = k.featLevels.filter(L => L <= lv).map(L => `<div class="stack"><span class="label">Level ${L} Feat</span>${pick(`e2.feats.${L}`, k.feats.filter(f => f.name === e.feats[L] || !Object.values(e.feats).includes(f.name)), "Choose a Feat…")}</div>`).join("");
-  const picks = (k.styleLevels || []).filter(L => L <= lv).length, used = Object.values(e.styles || {}).reduce((n, x) => n + (x?.l ? 1 : 0) + (x?.m ? 1 : 0), 0);
+  const picks = (k.styleLevels || []).filter(L => L <= lv).length - (e2Version() === "Commander" ? 1 : 0), used = Object.values(e.styles || {}).reduce((n, x) => n + (x?.l ? 1 : 0) + (x?.m ? 1 : 0), 0);
   const artsN = (si) => { const x = charClass().extras?.[si]; return x ? x.blocks.filter((b, bi) => b.ctl === "check" && getField(`extra.${si}.${bi}`)).length : 0; };
   const arts = k.arts ? `<div class="move-heading">${withTip("Arcane Arts", "Tick the Arts you know on the Class Options tab. Minor Arts: 3 at Level 1, and 1 more at Levels 3, 5, 7 and 9. Major Arts: only from a Feat, your Class Feature or your capstone (Paths can add more of either).", "label")}</div>
     <div class="row e2-arts"><span><b>Minor Arts</b> <span class="${artsN(0) > e2MinorArts(k, lv) ? "over" : ""}">${artsN(0)} of ${e2MinorArts(k, lv)}</span> known</span><span><b>Major Arts</b> <span class="${artsN(1) > e2MajorArts(k, e) ? "over" : ""}">${artsN(1)} of ${e2MajorArts(k, e)}</span> known</span><button class="btn small outline" data-action="guide-go" data-t="classOptions" data-sec="">Open Class Options</button></div>` : "";
@@ -8482,7 +8573,7 @@ function e2LevelsSection() {
     + BHLook.levels(lookState())
     + `<details class="e2-table"><summary>${escapeHtml(charClass().name)} levels</summary>${table}</details>`
     + (k.mastery ? `<div class="e2-feat"><b>${escapeHtml(k.mastery.name)}.</b> <span class="hint keep">${e2fmt(k.mastery.text)}</span></div>` : "")
-    + styles + sig + (feats || `<div class="hint">Levels 2, 4, 6 and 8: a Feat.</div>`)
+    + (k.keepStartingMove ? "" : e2VersionHtml()) + styles + sig + (feats || `<div class="hint">Levels 2, 4, 6 and 8: a Feat.</div>`)
     + (lv >= 7 ? `<div class="stack"><span class="label">Level 7 Class Feature</span>${pick("e2.feature", k.features, "Choose a Class Feature…")}</div>` : "")
     + (lv >= 10 ? `<div class="stack"><span class="label">Level 10 capstone</span>${pick("e2.capstone", k.capstones, "Choose your capstone…")}</div>` : "")
     + e2TalentsHtml());
@@ -8517,7 +8608,7 @@ function e2GlanceHtml() {
   const hp = +s.hp.cur || 0, m = e2HpMax(), deb = e2DebOn(), conds = Object.keys(e.conds).filter(c => e.conds[c]);
   const none = `<span class="g-none">none</span>`;
   return `<button class="g-item g-hp${deb.length ? " wounded" : ""}" ${go("wounds")} aria-label="Hit Points"><span class="g-ico">♥</span><b>${hp}/${m}</b><span class="g-bar"><i style="width:${Math.max(0, Math.min(100, hp / m * 100))}%"></i></span>${deb.map(d => `<span class="g-chip">${escapeHtml(d.name)}</span>`).join("")}</button>`
-    + `<button class="g-item g-strain${e2Strain() >= 3 ? " full" : ""}" ${go("wounds")} aria-label="Strain ${e2Strain()} of 3"><b>Strain</b><span class="g-st">${[1, 2, 3].map(i => `<i class="${e2Strain() >= i ? "on" : ""}"></i>`).join("")}</span></button>`
+    + `<button class="g-item g-strain${e2Strain() >= e2StrainMax() ? " full" : ""}" ${go("wounds")} aria-label="Strain ${e2Strain()} of ${e2StrainMax()}"><b>Strain</b><span class="g-st">${e2StrainBoxes().map(i => `<i class="${e2Strain() >= i ? "on" : ""}"></i>`).join("")}</span></button>`
     + `<button class="g-item g-cond" ${go("conditions")}><span class="g-ico">●</span><span class="g-lbl">Conditions</span>${conds.length ? conds.map(c => `<span class="g-chip">${escapeHtml(c)}</span>`).join("") : none}</button>`
     + `<button class="g-item g-hope" ${go("levels")}><span class="g-ico">◆</span><b>Level ${e2Lv()}</b><span class="g-lbl">${+e.xp || 0}/5 Experience</span></button>`;
 }
@@ -8528,7 +8619,7 @@ function e2MoveCard(m, gi, g) {
   const turn = m.turn ? `<span class="e2-turn e2-turn-${m.turn.split(" ")[0].toLowerCase()} tip" data-tip="${escapeHtml(turnTip[m.turn] || "")}">${escapeHtml(m.turn)}</span>` : "";
   const roll = m.roll && !/^(No roll|Reference)$/.test(m.roll) ? `<div class="e2-roll"><span class="e2-ends-k">Roll</span> ${e2inline(m.roll)}</div>` : "";
   return `<div class="rcard e2-move" style="--cc:${CAT_HUES[gi % CAT_HUES.length]}"><div class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(g?.name || "")}</span>${turn}${pinBtn(m.name, m.name)}</div>
-    ${roll}<div class="rules">${e2md(m.md)}</div>${/^@success/m.test(m.md) ? `<div class="e2-also hint keep">${e2inline("**Every roll:** {triumph} 1 more pick, or a Critical on an attack · 2 {advantage} left: 1 more pick, or clear 1 Condition · {despair} the Oracle makes a hard Move")}</div>` : ""}</div>`;
+    ${roll}<div class="rules">${e2md(m.md)}</div></div>`;
 }
 function e2MovesHtml() {
   const D = E2R(), gs = D.groups || [], q = (listSearch.e2moves || "").trim().toLowerCase(), pick = listSearch.e2group || "", turnPick = listSearch.e2turn || "";
@@ -8850,7 +8941,8 @@ function drawSheet() {
 
   const toolbar = `<div class="row session-bar"><span class="label">Session</span>
     <button class="btn small" data-action="new-scene" data-tip="Clears every once-per-Scene box.">${ico("scene")} New Scene</button>
-    <button class="btn small" data-action="make-camp" data-tip="Clear your Conditions and Strain, restore your armor's Uses, eat to regain HP, heal Debilities treated with Medicine, and clear once-per-Camp and once-per-Scene boxes.">${ico("camp")} Make Camp…</button>
+    <button class="btn small" data-action="breather" data-tip="Clear all your Strain, then clear 1 Condition, restore 1 armor's Uses, or use an option of your own.">${ico("wind")} Take a Breather…</button>
+    <button class="btn small" data-action="make-camp" data-tip="Eat, clear 1 Condition, regain HP, and heal Debilities treated with Medicine. Clears once-per-Camp and once-per-Scene boxes too.">${ico("camp")} Make Camp…</button>
     <button class="btn small" data-action="end-session" data-tip="Answer the End the Session questions. Marks Experience, lets you clear 1 Condition or regain 2 HP, then clears every used box.">${ico("moon")} End the Session…</button>
   </div>
   <div class="row sheet-toolbar" style="margin-bottom:12px">
@@ -12963,6 +13055,9 @@ document.addEventListener("click", e => {
     case "cw-pick": cwPick(el.dataset.cls); break;
     case "new-scene": newScene(); break;
     case "gm-grp-prog": { const id = el.dataset.id, sh = grpGet(id) || {}; grpPush(id, { ...sh, prog: Math.max(0, Math.min(3, +el.dataset.n || 0)) }).then(() => { applySharedGroups({ quiet: true }); render(); }); break; }
+    case "e2-version": { e2().version = el.dataset.v; changed(true); break; }
+    case "breather": breatherDialog(); break;
+    case "breather-apply": applyBreather(); break;
     case "clear-field": { setField(el.dataset.path, ""); changed(true); break; }
     case "drive-done": { const s = sheet(), e = e2(); if (!s.drive) break; s.drivesDone = [...(s.drivesDone || []), s.drive]; e.xp = (+e.xp || 0) + 2; const n = s.drive; s.drive = ""; changed(true); setStatus(`${n} fulfilled: +2 Experience. Choose a new Drive.`); break; }
     case "gm-round-end": { const g = gmData(); g.round = (+g.round || 1) + 1; gmSave(); render(); setStatus(`Round ${g.round}: give your warnings.`); break; }
@@ -14708,7 +14803,7 @@ function drawRoller() {
     <div class="hint"><button class="btn small outline" data-rl="e2guide">How the dice work</button> Add or take away any die with − and + before you roll. After you roll, × takes a die away and ＋ rolls one more. Need at least 1 Success left after cancelling. Threat on your roll is the Oracle's to spend; Advantage is yours.</div></div>
     <div class="rl-sec"><div class="rl-t">Ask the Oracle</div>
     <div class="rl-line">${[["likely", "Likely"], ["even", "50/50"], ["unlikely", "Unlikely"]].map(([v, l]) => `<button class="btn small outline" data-rl="e2oracle" data-v="${v}">${l}</button>`).join("")}</div>
-    <div class="hint">A yes-or-no question. Likely rolls ${e2Die("ability")}${e2Die("ability")}${e2Die("ability")} against ${e2Die("difficulty")}, 50/50 ${e2Die("ability")}${e2Die("ability")}${e2Die("boost")} against ${e2Die("difficulty")}${e2Die("difficulty")}, Unlikely ${e2Die("ability")} against ${e2Die("difficulty")}${e2Die("difficulty")}.</div></div>`;
+    <div class="hint">A yes-or-no question. Likely rolls ${e2Die("ability")}${e2Die("ability")}${e2Die("ability")} against ${e2Die("difficulty")}, 50/50 ${e2Die("ability").repeat(3)} against ${e2Die("difficulty").repeat(3)}, Unlikely ${e2Die("ability")} against ${e2Die("difficulty")}${e2Die("difficulty")}.</div></div>`;
    })() : ""}
    ${R_.log.length ? `<div class="rl-line rl-loghead"><span class="rl-t">Rolled</span><button class="btn small outline" data-rl="clearlog">Clear history</button></div>` : ""}
    <div class="rl-log" aria-live="polite">${log}</div></div>`;
@@ -14770,7 +14865,7 @@ document.addEventListener("click", e => {
   else if (k === "e2guide") { rollerState.open = false; drawRoller(); e2DiceGuide(); }
   else if (k === "clearlog") { rollerState.log = []; drawRoller(); }
   else if (k === "e2oracle") {
-    const v = b.dataset.v, pool = v === "likely" ? { ability: 3, difficulty: 1 } : v === "unlikely" ? { ability: 1, difficulty: 2 } : { ability: 2, boost: 1, difficulty: 2 };
+    const v = b.dataset.v, pool = v === "likely" ? { ability: 3, difficulty: 1 } : v === "unlikely" ? { ability: 1, difficulty: 2 } : { ability: 3, difficulty: 3 };
     const r = e2RollPool(pool), n = r.net;
     let ans = r.success ? "Yes" : "No";
     if (n.triumph) ans = "Yes, and something great comes with it";
