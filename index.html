@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798086376321">
+<meta name="bh-build" content="1798086705285">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1805,7 +1805,8 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 /* A Move's results: Success and Failure in full, the rest one line each until pressed. */
 .mv { display: grid; gap: 8px; margin: 8px 0; }
 .mv-side { border: 1px solid color-mix(in srgb, var(--oc) 40%, transparent); border-left: 4px solid var(--oc); border-radius: 0 8px 8px 0; overflow: hidden; }
-.mv-yes { --oc: var(--r-hit); } .mv-no { --oc: var(--r-miss); }
+.mv-yes { --oc: var(--r-hit); } .mv-no { --oc: var(--r-miss); } .mv-any { --oc: var(--r-mixed); }
+.mv-any-k { padding: 4px 9px 3px; font-size: .84em; font-weight: 700; opacity: .85; } .mv-any-k + .mv-row, .mv-any-k + .mv-main { border-top: 0 !important; }
 .rules .mv .res, .e2-rules .mv .res { margin: 0; border: 0; border-radius: 0; padding: 5px 9px; }
 .rules .mv .mv-row, .e2-rules .mv .mv-row { padding: 0; background: none; border-top: 1px solid color-mix(in srgb, var(--oc) 28%, transparent); }
 .mv .mv-main .res-k { display: flex; font-size: 1.06em; margin: 0 0 1px; }
@@ -1819,6 +1820,8 @@ textarea.uses-name { height: 30px; padding-top: 5px; overflow: hidden; }
 .mv .mv-row .res-k { display: flex; margin: 0; }
 .mv-row:not([open]) .res-t { display: block; font-size: .94em; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: .82; }
 .mv-row > ul { padding: 0 9px 7px 26px; }
+.e2-which { display: flex; gap: 6px; align-items: center; margin: 4px 0; font-size: 13px; } .e2-which select { flex: 1; min-width: 0; }
+.e2-adds { margin: 4px 0; padding-left: 18px; } .e2-adds li { margin: 2px 0; }
 .mv .rolled { box-shadow: inset 0 0 0 2px var(--oc); }
 .mv .rolled .res-k::after { content: "You rolled this"; margin-left: 6px; padding: 0 6px; border-radius: 8px; background: var(--oc); color: #fff; font-size: 11px; }
 .res { margin: 4px 0; } .res-k { font-weight: 700; white-space: nowrap; display: inline-flex; gap: 3px; align-items: center; margin-right: 7px; }
@@ -2898,7 +2901,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798086376321"></script>
+<script src="rules.js?v=1798086705285"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -2983,6 +2986,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
     plus: ["advantage", "Success with Advantage"],
     threat: ["threat", "Success with Threat"],
     advantage: ["advantage", "Failure with Advantage"],
+    worse: ["threat", "Failure with Threat"],
     failure: ["failure", "Failure"],
     triumph: ["triumph", "Triumph"],
     despair: ["despair", "Despair"]
@@ -2992,21 +2996,31 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
     return String(s).toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   }
 
-  /** A Move's results in two blocks. Success and Failure are always open; the rarer results are one line each until pressed. */
-  const RES_LINE = /^@(success|plus|threat|advantage|failure|triumph|despair)\s+(.*)$/;
-  const RES_SIDES = [["yes", ["success", "plus", "threat", "triumph"]], ["no", ["failure", "advantage", "despair"]]];
+  /** A Move's results in three blocks: Success, Failure, and what a Triumph or Despair adds to either. The rarer results are one line each until pressed.
+   With opts.only (a list of keys), just those results, open: what one roll came to. */
+  const RES_LINE = /^@(success|plus|threat|advantage|worse|failure|triumph|despair)\s+(.*)$/;
+  const RES_SIDES = [["yes", ["success", "plus", "threat"]], ["no", ["failure", "advantage", "worse"]], ["any", ["triumph", "despair"]]];
   function results(rows, opts) {
     const items = (list) => list.length ? `<ul>${list.map((t) => `<li>${inline(esc(t), opts)}</li>`).join("")}</ul>` : "";
     // A list under a line that doesn't end with ":" belongs to the whole Move. It goes under the first result that chooses from it.
     let shared = [];
     for (const r of rows) if (r.list.length && !/:\s*$/.test(r.text)) { shared = shared.concat(r.list); r.list = []; }
-    if (shared.length) {
+    if (opts.only) {
+      const all = rows;
+      rows = all.filter((r) => opts.only.includes(r.key));
+      // A line that points to another result's list brings that list with it.
+      for (const [name, key] of [["Success", "success"], ["Success with Threat", "threat"], ["Failure", "failure"]]) {
+        const from = all.find((r) => r.key === key), user = rows.find((r) => r.text.includes(`${name} list`) && (name !== "Failure" || from));
+        if (user && from && !rows.includes(from)) user.shared = from.list.length ? from.list : shared;
+      }
+    }
+    if (shared.length && rows.length) {
       const by = (k) => rows.find((r) => r.key === k);
-      const user = ["success", "threat", "failure"].map(by).find((r) => r && !r.list.length && /\bchoose\b/i.test(r.text)) || by("success") || rows[0];
-      user.shared = shared;
+      const user = ["success", "threat", "failure"].map(by).find((r) => r && !r.list.length && /\b(?:chooses?|pick)\b/i.test(r.text)) || (opts.only ? null : by("success") || rows[0]);
+      if (user && !user.shared) user.shared = shared;
     }
     const row = (r) => {
-      const [k, label] = RES[r.key], main = r.key === "success" || r.key === "failure" || rows.length === 1;
+      const [k, label] = RES[r.key], main = r.key === "success" || r.key === "failure" || rows.length === 1 || !!opts.only;
       const head = `<span class="res-k">${sym(k)}${label}</span><span class="res-t">${inline(esc(r.text), opts)}</span>`;
       const list = items(r.list) + (r.shared ? `<div class="mv-from">Choose from</div>${items(r.shared)}` : "");
       const cls = `res res-${r.key === "plus" ? "plus" : k}`;
@@ -3015,7 +3029,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
     };
     return `<div class="mv">${RES_SIDES.map(([side, keys]) => {
       const mine = keys.map((k) => rows.find((r) => r.key === k)).filter(Boolean);
-      return mine.length ? `<div class="mv-side mv-${side}">${mine.map(row).join("")}</div>` : "";
+      return mine.length ? `<div class="mv-side mv-${side}">${side === "any" ? `<div class="mv-any-k">Add to a Success or a Failure</div>` : ""}${mine.map(row).join("")}</div>` : "";
     }).join("")}</div>`;
   }
 
@@ -3044,6 +3058,7 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
           else if (lines[i].trim()) rows[rows.length - 1].list.push(lines[i].replace(/^\s*(?:[-*✦◆]|\d+\.)\s+/, ""));
           i++;
         }
+        if (opts.only) return results(rows, opts);
         out.push(results(rows, opts));
         continue;
       }
@@ -3500,7 +3515,7 @@ return { LOOKS, COVER, thumb, bat, use, art, stats, levels, after, rolled, turn,
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798086376321"></script>
+<script src="cloud.js?v=1798086705285"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -4359,7 +4374,7 @@ function termTip(name) {
     termStamp = R; termMap = new Map();
     const base = n => n.replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase();
     (R.moves || []).filter(g => g.id !== "reference").forEach(g => (g.cards || []).forEach(c => { const b = stripMarks(c.body || ""); termMap.set(base(c.name), `**${c.name}** (${g.id === "reference" ? "rule" : g.name + " Move"})\n` + (b.length > 260 ? b.slice(0, 257) + "…" : b)); }));
-    (E2R().moves || []).filter(m => m.group !== "reference").forEach(m => { const b = stripMarks(m.md || "").replace(/\{(?:die:|sym:)?([a-z])([a-z]+)\}/g, (x, a, z) => a.toUpperCase() + z).replace(/\n{2,}/g, "\n").replace(/^@(success|plus|threat|failure|advantage|triumph|despair)\b/gm, (x, w) => ({ success: "Success:", plus: "Success with Advantage:", threat: "Success with Threat:", failure: "Failure:", advantage: "Failure with Advantage:", triumph: "Triumph:", despair: "Despair:" })[w] || w + ":"); termMap.set(base(m.name), `**${m.name}** (Move)\n` + (b.length > 260 ? b.slice(0, 257).replace(/\s+\S*$/, "") + "…" : b)); });
+    (E2R().moves || []).filter(m => m.group !== "reference").forEach(m => { const b = stripMarks(m.md || "").replace(/\{(?:die:|sym:)?([a-z])([a-z]+)\}/g, (x, a, z) => a.toUpperCase() + z).replace(/\n{2,}/g, "\n").replace(/^@(success|plus|threat|failure|advantage|worse|triumph|despair)\b/gm, (x, w) => ({ worse: "Failure with Threat:", success: "Success:", plus: "Success with Advantage:", threat: "Success with Threat:", failure: "Failure:", advantage: "Failure with Advantage:", triumph: "Triumph:", despair: "Despair:" })[w] || w + ":"); termMap.set(base(m.name), `**${m.name}** (Move)\n` + (b.length > 260 ? b.slice(0, 257).replace(/\s+\S*$/, "") + "…" : b)); });
     const N = R.notes || {};
     for (const [k, label] of [["hope", "Hope"], ["stress", "Stress"], ["toughness", "Toughness"], ["hpLimit", "HP Limit"], ["helpless", "Helpless"], ["movement", "Movement"], ["pushYourself", "Push Yourself"], ["condition", "Condition"], ["depth", "Depth"], ["tier", "Tier"], ["domainLimit", "Domain limit"]]) if (N[k] && !termMap.has(label.toLowerCase())) termMap.set(label.toLowerCase(), `**${label}**\n` + stripMarks(String(N[k])).slice(0, 260));
     for (const a of (typeof AFFLICTIONS !== "undefined" ? AFFLICTIONS : [])) if (R.aff?.[a]) termMap.set(a.toLowerCase(), `**${a}**\n` + stripMarks(String(R.aff[a])).slice(0, 240));
@@ -8379,7 +8394,7 @@ const e2StatWords = h => h.replace(/(^|[\s(\/,>+−-])(\+?)(BRA|AGI|INT|CUN|WIL|
 const FX_SOFT = `<span class="fx fx-soft tip" data-tip="${escapeHtml("**Soft Move.** The Oracle makes things worse, but you get a chance to react.")}">soft Move</span>`;
 const FX_XP = `<span class="fx fx-xp tip" data-tip="${escapeHtml("**Mark 1 Experience.** You learn from it. 5 boxes make a Level, and Failures give 2 a Session at most.")}">+1 Experience</span>`;
 const e2Fx = h => h.replace(/The Oracle makes a soft Move\. Mark 1 Experience\./g, FX_SOFT + " " + FX_XP).replace(/(?<=\S )Mark 1 Experience\.(?=<\/)/g, FX_XP);
-const e2md = t => e2Fx(e2StatWords(window.BHMD ? BHMD.render(autoSymbols(String(t || "")), { symbols: true }) : formatRules(t)));
+const e2md = (t, only) => e2Fx(e2StatWords(window.BHMD ? BHMD.render(autoSymbols(String(t || "")), { symbols: true, only }) : formatRules(t)));
 const e2inline = t => e2StatWords(window.BHMD ? BHMD.inline(escapeHtml(autoSymbols(String(t || "")))) : escapeHtml(String(t || "")));
 function e2Rand(n) { const a = new Uint32Array(1), lim = Math.floor(0x100000000 / n) * n; do { crypto.getRandomValues(a); } while (a[0] >= lim); return a[0] % n; }
 const e2RollDie = k => { const f = e2Rand(E2_FACES[k].length); return { kind: k, face: f + 1, syms: E2_FACES[k][f] }; };
@@ -8558,19 +8573,25 @@ function e2Word(r) {
   const n = r.net, side = n.adv > 0 ? " with Advantage" : n.adv < 0 ? " with Threat" : "";
   return (r.success ? "Success" : "Failure") + side + (n.triumph ? " + Triumph" : "") + (n.despair ? " + Despair" : "");
 }
-/** What the result means for the player, in plain words. */
-function e2Meaning(r) {
-  const n = r.net, out = [], picks = Math.floor(Math.max(0, n.adv) / 2);
-  if (r.success) out.push(n.adv < 0 ? `You do it, but at a cost: ${-n.adv} Threat is left. Choose 1 cost from the Move's list${n.adv <= -3 ? ", and the Oracle chooses a second" : ""}.`
-    : `You do it. ${n.adv > 0 ? "Read the Move's Success with Advantage line." : "Take the Move's pick if it has one."}${picks ? " Or spend 2 Advantage to clear 1 Condition or take another Maneuver." : ""}`);
-  else out.push((n.adv <= -3 || n.despair ? "You don't do it, and the Oracle makes a hard Move." : "You don't do it, and the Oracle makes a soft Move.")
-    + (n.adv > 0 ? " Your spare Advantage helps: read the Move's Failure with Advantage line." : "") + " Mark 1 Experience (Failures give 2 a Session at most).");
-  if (n.triumph && !r.success) out.push("Triumph: you fail, but choose 1 option from the Move's Triumph line that still makes sense.");
-  if (n.despair && !r.success) out.push("Despair: the Move's Despair line happens.");
-  if (n.triumph && r.success) out.push("Triumph: use the Move's Triumph line instead of its Success line.");
-  if (n.despair && r.success) out.push("Despair: you still succeed, but the Move's Despair line happens too.");
-  return out.join(" ");
+/** Every result line a roll adds up to, in reading order: Success or Failure, what's left over, then Triumph and Despair. */
+const e2ResultKeys = r => [r.success ? "success" : "failure", r.net.adv > 0 ? (r.success ? "plus" : "advantage") : r.net.adv < 0 ? (r.success ? "threat" : "worse") : "", r.net.triumph ? "triumph" : "", r.net.despair ? "despair" : ""].filter(Boolean);
+/** What the roll means, one line for each thing that applies. With a Move chosen, the Move's own lines say it. */
+function e2MeaningHtml(r, move) {
+  const n = r.net, adv = Math.max(0, n.adv), thr = Math.max(0, -n.adv), out = [];
+  const m = move && (E2R().moves || []).find(x => x.name === move && /^@success/m.test(x.md));
+  if (!m) {
+    out.push(r.success ? "<b>Success:</b> you do it." : "<b>Failure:</b> you don't do it. The Oracle makes a soft Move, and you mark 1 Experience (2 a Session at most).");
+    if (adv) out.push(r.success ? "<b>With Advantage:</b> you also get the Move's extra." : "<b>With Advantage:</b> some good comes of it anyway.");
+    if (thr) out.push(r.success ? "<b>With Threat:</b> it costs you. Choose 1 cost from the Move." : "<b>With Threat:</b> it gets worse.");
+    if (n.triumph) out.push(`<b>Triumph:</b> choose from the Move's Triumph list${r.success ? "" : ". You still fail, so choose something that makes sense"}.`);
+    if (n.despair) out.push(`<b>Despair:</b> the Move's Despair line happens too${r.success ? ". You still succeed" : ""}.`);
+  } else if (n.triumph && !r.success) out.push("You still fail, so choose something from the Triumph list that makes sense.");
+  if (r.success && adv >= 2) out.push("<b>2 or more Advantage:</b> instead of the extra, you can clear 1 Condition or take another Maneuver.");
+  if (r.success && thr >= 3) out.push("<b>3 or more Threat:</b> the Oracle chooses a second cost.");
+  if (!r.success && thr >= 3) out.push("<b>3 or more Threat:</b> the Oracle's Move is a hard one.");
+  return (m ? `<div class="rules e2-got">${e2md(m.md, e2ResultKeys(r))}</div>` : "") + (out.length ? `<ul class="e2-adds">${out.map(x => `<li>${x}</li>`).join("")}</ul>` : "");
 }
+window.bhReadRoll = e2MeaningHtml;
 /** Step by step: what each die showed, and how the symbols cancelled. */
 function e2Breakdown(r) {
   const c = { s: 0, f: 0, a: 0, t: 0, T: 0, D: 0 }, kinds = {};
@@ -8587,17 +8608,15 @@ function e2Breakdown(r) {
 /** After a roll, every Move on the page opens and marks the result you got, for 3 minutes or until the next roll. */
 let rolledKeys = [], rolledTimer = 0;
 function showRolled() {
-  for (const el of document.querySelectorAll(".mv [data-res]")) {
+  for (const el of document.querySelectorAll("#main .mv [data-res]")) {
     const on = rolledKeys.includes(el.dataset.res);
     if (on && el.tagName === "DETAILS" && !el.classList.contains("rolled")) el.open = true;
     if (on !== el.classList.contains("rolled")) el.classList.toggle("rolled", on);
   }
 }
 function markRolled(r) {
-  const n = r.net;
   for (const el of document.querySelectorAll(".mv details.rolled")) el.open = !!window.bhMovesFull;
-  rolledKeys = [r.success ? (n.triumph ? "triumph" : n.adv > 0 ? "plus" : n.adv < 0 ? "threat" : "success") : n.adv > 0 ? "advantage" : "failure"];
-  if (n.despair) rolledKeys.push("despair");
+  rolledKeys = e2ResultKeys(r);
   clearTimeout(rolledTimer);
   rolledTimer = setTimeout(() => { rolledKeys = []; showRolled(); }, 180000);
   showRolled();
@@ -8626,7 +8645,8 @@ function e2ResultHtml(r, li, open) {
   const faces = r.dice.map((d, j) => `<span class="e2-face" style="--i:${j}" title="${E2_DIE_INFO[d.kind].name} die (${E2_DIE_INFO[d.kind].size}) landed on side ${d.face}">${e2Die(d.kind)}${d.syms.length ? d.syms.map(x => e2Sym(E2_CODE[x])).join("") : '<small class="hint">blank</small>'}${edit ? `<button class="remove e2-drop" data-rl="e2drop" data-log="${li}" data-i="${j}" aria-label="Take this ${d.kind} die away" title="Take this die away">×</button>` : ""}</span>`).join("");
   const add = edit ? `<div class="e2-addafter"><span class="hint">Add a die:</span>${E2_ORDER.map(k => `<button class="btn small outline" data-rl="e2addafter" data-log="${li}" data-k="${k}" aria-label="Roll one more ${k} die" title="Roll one more ${k} die">＋${e2Die(k)}</button>`).join("")}</div>` : "";
   return `<div class="e2-faces">${faces}</div><div class="e2-net">${parts.map(p => `<span>${p}</span>`).join("")}</div>
-    <div class="e2-meaning">${escapeHtml(e2Meaning(r))}</div>
+    ${open ? `<label class="e2-which">Which Move? <select class="write" data-rl="e2move"><option value="">Any Move</option>${(E2R().moves || []).filter(m => /^@success/m.test(m.md)).map(m => `<option${m.name === rollerState.e2move ? " selected" : ""}>${escapeHtml(m.name)}</option>`).join("")}</select></label>` : ""}
+    <div class="e2-meaning">${e2MeaningHtml(r, open ? rollerState.e2move : "")}</div>
     <details class="e2-why"${open ? " open" : ""}><summary>What happened in this roll</summary>${e2Breakdown(r)}</details>${add}`;
 }
 
@@ -8653,15 +8673,15 @@ function e2DiceGuide() {
     <li><b>Difficulty:</b> the Oracle adds ${e2Die("difficulty")} dice, usually 2 (Average). A strong foe turns some into ${e2Die("challenge")}.</li></ol>
     <h4>2. Roll and cancel</h4>
     <ul>${sym("success", "cancels 1 Failure. You need at least 1 left to succeed.")}${sym("failure", "cancels 1 Success.")}${sym("advantage", "cancels 1 Threat. What's left is something good on the side, even on a Failure.")}${sym("threat", "cancels 1 Advantage. What's left is something bad on the side, even on a Success.")}${sym("triumph", "counts as a Success and something great happens. Never cancelled.")}${sym("despair", "counts as a Failure and something terrible happens. Never cancelled.")}</ul>
-    <h4>3. Read the result</h4>
-    <ul><li><b>Success:</b> you do it, and take the Move's pick if it has one.</li>
-    <li><b>Success with Threat:</b> you do it, but choose 1 cost the Move names (the Oracle adds a second at 3 or more Threat).</li>
-    <li><b>Failure:</b> you don't, the Oracle makes a soft Move, and you mark 1 Experience (2 a Session at most).</li></ul>
-    <table class="e2-combo"><tr><th>Also on the dice</th><th>What it means</th></tr>
-    <tr><td><b>Spare Advantage</b></td><td>Every 2 left over buys 1 more pick. On a Failure, read the Move's Failure with Advantage line.</td></tr>
-    <tr><td><b>3 or more spare Threat</b></td><td>On a Success, the Oracle chooses a second cost. On a Failure, the Oracle's Move is a hard one.</td></tr>
-    <tr><td><b>Triumph</b></td><td>Every Move says what a Triumph gives you, and you choose. On a Failure, choose 1 option that still makes sense.</td></tr>
-    <tr><td><b>Despair</b></td><td>Every Move says what goes badly wrong. It happens even on a Success.</td></tr></table>
+    <h4>3. Add it up</h4>
+    <ol><li><b>Success or Failure:</b> read that line of the Move. A Failure also gives you 1 Experience (2 a Session at most).</li>
+    <li><b>Advantage or Threat left over:</b> add the line for it.</li>
+    <li><b>Triumph or Despair:</b> add that line too, whatever else you rolled. You can get both.</li></ol>
+    <p>A Triumph never turns a Failure into a Success, and a Despair never takes a Success away. <i>A Failure with Advantage and a Triumph:</i> you fail, some good comes of it, and you choose from the Triumph list.</p>
+    <table class="e2-combo"><tr><th>Left over</th><th>What else it does</th></tr>
+    <tr><td><b>2 Advantage</b></td><td>On a Success, you can clear 1 Condition or take another Maneuver instead of the Move's extra.</td></tr>
+    <tr><td><b>3 Advantage</b></td><td>A hit is a Critical: +2 ᴅᴍɢ.</td></tr>
+    <tr><td><b>3 Threat</b></td><td>On a Success, the Oracle chooses a second cost. On a Failure, the Oracle's Move is a hard one.</td></tr></table>
     <h4>Every die and every side</h4>
     <div class="e2-guide-dice">${E2_ORDER.map(die).join("")}</div>
     <p class="hint">The Roll button opens the roller. After any roll, "What happened in this roll" shows the dice, what cancelled what, and what it means.</p></div>
