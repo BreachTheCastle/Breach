@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798120986899,
-  "version": "v2.67",
-  "vname": "Clear Table"
+  "stamp": 1798121483586,
+  "version": "v2.68",
+  "vname": "Eleven Fighters"
  },
  "ref": {
   "notes": {
@@ -1459,13 +1459,13 @@ window.BH_RULES = {
     "title": "The Adept",
     "blurb": "Your body is a discipline. Breath, balance, and inner power turn your fists into weapons and your will into armor.",
     "namesHint": "e.g. Anh, Cai, Daro, Isha, Lune, Mei, Oro, Tashi",
-    "hopeFeature": "**Perfect Form:** Spend 4 Advantage to regain all your Ki.",
+    "hopeFeature": "**Perfect Form:** at Level 3. **Maneuver.** Once per Session, regain all your Ki and clear all your Strain.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Adept",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Inner Power",
      "tierMax": 6,
@@ -1473,7 +1473,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You've trained your body until it obeys like a weapon. Your **Unarmed Strikes** deal **1 ᴅᴍɢ**, use your **Key Stat**, and count as a Primary weapon with #Versatile (Secondary).\n\nYou have **Ki** equal to your **Tier + 1**, which you spend on your **Techniques**. You regain all your Ki when you **Make Camp**, and 1 Ki each time you roll a Triumph.\n\nYou know **2 Techniques**, and learn 1 more each time your Tier rises."
+       "md": "You've trained your body until it obeys like a weapon. Your **Unarmed Strikes** deal **2 ᴅᴍɢ** and roll your **Key Stat** when you *Trade Blows* or make an *All Out Attack*.\n\nYou have **2 Ki**, and 1 more at Levels 3, 5, 7, 9 and 10. You spend it on your **Techniques**. You regain all your Ki when you *Make Camp*, and 1 when you *Take a Breather* or roll a Triumph.\n\nYou know **2 Techniques**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -1481,8 +1481,13 @@ window.BH_RULES = {
        "ctl": "pips",
        "md": "",
        "tip": "Fill a box each time you spend 1 Ki. They clear when you Make Camp.",
-       "pips": "R+1",
-       "refill": "camp"
+       "pips": "L+1",
+       "refill": "camp",
+       "breather": 1,
+       "plus": {
+        "Deep Breath": 2,
+        "Stone Body": -1
+       }
       },
       {
        "t": "row",
@@ -1490,38 +1495,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A trained way to spend your Ki.",
+       "grp": "Technique",
+       "lv": 1,
        "opts": [
         {
          "name": "Flowing Step",
-         "text": "**Maneuver.** Spend 1 Ki: move up to #Room, even across walls or water, and #Foes don't get to react to it."
+         "text": "**Maneuver.** Spend 1 Ki to move up to #Room, over walls, gaps or water. The foes you leave can't land their warned attack on you."
         },
         {
          "name": "Iron Body",
-         "text": "**Reaction.** Spend 1 Ki when you take ᴅᴍɢ: reduce it by 2."
+         "text": "**Reaction.** Spend 1 Ki when you're hit to take 2 less ᴅᴍɢ. This can bring it to 0."
         },
         {
          "name": "Thousand Hands",
-         "text": "Spend 1 Ki after you hit with an Unarmed Strike: hit a second #Foe within #Touch for the same ᴅᴍɢ."
+         "text": "When you hit with an Unarmed Strike, spend 1 Ki to hit a second foe within #Touch for the same ᴅᴍɢ."
         },
         {
          "name": "Stillness",
-         "text": "Spend 1 Ki: clear 1 Condition, or end 1 [[Suffering]] on you."
+         "text": "**Maneuver.** Spend 1 Ki to clear 1 Condition, or to end Suffering on yourself."
         },
         {
          "name": "Pressure Point",
-         "text": "Spend 1 Ki after a hit: the #Foe is **[[Harried]]**, or a #Player foe marks 1 Debility box."
+         "text": "When you hit with an Unarmed Strike, spend 1 Ki to numb the foe. It's **Harried** and **Slowed** until the next round ends."
         },
         {
          "name": "Ki Blast",
-         "text": "Spend 1 Ki: make an attack with your Unarmed Strike against a #Foe within #Room."
+         "text": "Spend 1 Ki to make an attack with your Unarmed Strike against a foe within #Field."
         },
         {
          "name": "Heightened Senses",
-         "text": "Spend 1 Ki: until the Scene ends you can't be surprised, and you see through illusions and in darkness."
+         "text": "**Maneuver.** Spend 1 Ki. Until the Scene ends you see in darkness and through illusions, and nothing can surprise you."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Technique below, worked out with the Oracle."
+         "name": "Rooted Stance",
+         "text": "**Maneuver.** Spend 1 Ki. Until you move, nothing can push you or knock you Prone, and your Unarmed Strikes add 1 {boost} die."
+        },
+        {
+         "name": "Open Palm",
+         "text": "When you hit with an Unarmed Strike, spend 1 Ki to throw the foe to #Step and knock it Prone."
+        },
+        {
+         "name": "Borrowed Breath",
+         "text": "**Maneuver.** Spend 1 Ki and touch a #Companion. They regain 1 HP and clear 1 Strain."
         }
        ]
       },
@@ -1531,254 +1546,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A trained way to spend your Ki.",
-       "opts": [
-        {
-         "name": "Flowing Step",
-         "text": "**Maneuver.** Spend 1 Ki: move up to #Room, even across walls or water, and #Foes don't get to react to it."
-        },
-        {
-         "name": "Iron Body",
-         "text": "**Reaction.** Spend 1 Ki when you take ᴅᴍɢ: reduce it by 2."
-        },
-        {
-         "name": "Thousand Hands",
-         "text": "Spend 1 Ki after you hit with an Unarmed Strike: hit a second #Foe within #Touch for the same ᴅᴍɢ."
-        },
-        {
-         "name": "Stillness",
-         "text": "Spend 1 Ki: clear 1 Condition, or end 1 [[Suffering]] on you."
-        },
-        {
-         "name": "Pressure Point",
-         "text": "Spend 1 Ki after a hit: the #Foe is **[[Harried]]**, or a #Player foe marks 1 Debility box."
-        },
-        {
-         "name": "Ki Blast",
-         "text": "Spend 1 Ki: make an attack with your Unarmed Strike against a #Foe within #Room."
-        },
-        {
-         "name": "Heightened Senses",
-         "text": "Spend 1 Ki: until the Scene ends you can't be surprised, and you see through illusions and in darkness."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Technique below, worked out with the Oracle."
-        }
-       ]
+       "grp": "Technique",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Technique 3 (Tier 2)",
+       "label": "Technique 3",
        "ctl": "pick",
        "md": "",
        "tip": "A trained way to spend your Ki.",
-       "opts": [
-        {
-         "name": "Flowing Step",
-         "text": "**Maneuver.** Spend 1 Ki: move up to #Room, even across walls or water, and #Foes don't get to react to it."
-        },
-        {
-         "name": "Iron Body",
-         "text": "**Reaction.** Spend 1 Ki when you take ᴅᴍɢ: reduce it by 2."
-        },
-        {
-         "name": "Thousand Hands",
-         "text": "Spend 1 Ki after you hit with an Unarmed Strike: hit a second #Foe within #Touch for the same ᴅᴍɢ."
-        },
-        {
-         "name": "Stillness",
-         "text": "Spend 1 Ki: clear 1 Condition, or end 1 [[Suffering]] on you."
-        },
-        {
-         "name": "Pressure Point",
-         "text": "Spend 1 Ki after a hit: the #Foe is **[[Harried]]**, or a #Player foe marks 1 Debility box."
-        },
-        {
-         "name": "Ki Blast",
-         "text": "Spend 1 Ki: make an attack with your Unarmed Strike against a #Foe within #Room."
-        },
-        {
-         "name": "Heightened Senses",
-         "text": "Spend 1 Ki: until the Scene ends you can't be surprised, and you see through illusions and in darkness."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Technique below, worked out with the Oracle."
-        }
-       ]
+       "grp": "Technique",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Technique 4 (Tier 3)",
+       "label": "Technique 4",
        "ctl": "pick",
        "md": "",
        "tip": "A trained way to spend your Ki.",
-       "opts": [
-        {
-         "name": "Flowing Step",
-         "text": "**Maneuver.** Spend 1 Ki: move up to #Room, even across walls or water, and #Foes don't get to react to it."
-        },
-        {
-         "name": "Iron Body",
-         "text": "**Reaction.** Spend 1 Ki when you take ᴅᴍɢ: reduce it by 2."
-        },
-        {
-         "name": "Thousand Hands",
-         "text": "Spend 1 Ki after you hit with an Unarmed Strike: hit a second #Foe within #Touch for the same ᴅᴍɢ."
-        },
-        {
-         "name": "Stillness",
-         "text": "Spend 1 Ki: clear 1 Condition, or end 1 [[Suffering]] on you."
-        },
-        {
-         "name": "Pressure Point",
-         "text": "Spend 1 Ki after a hit: the #Foe is **[[Harried]]**, or a #Player foe marks 1 Debility box."
-        },
-        {
-         "name": "Ki Blast",
-         "text": "Spend 1 Ki: make an attack with your Unarmed Strike against a #Foe within #Room."
-        },
-        {
-         "name": "Heightened Senses",
-         "text": "Spend 1 Ki: until the Scene ends you can't be surprised, and you see through illusions and in darkness."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Technique below, worked out with the Oracle."
-        }
-       ]
+       "grp": "Technique",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Technique 5 (Tier 4)",
+       "label": "Technique 5",
        "ctl": "pick",
        "md": "",
        "tip": "A trained way to spend your Ki.",
-       "opts": [
-        {
-         "name": "Flowing Step",
-         "text": "**Maneuver.** Spend 1 Ki: move up to #Room, even across walls or water, and #Foes don't get to react to it."
-        },
-        {
-         "name": "Iron Body",
-         "text": "**Reaction.** Spend 1 Ki when you take ᴅᴍɢ: reduce it by 2."
-        },
-        {
-         "name": "Thousand Hands",
-         "text": "Spend 1 Ki after you hit with an Unarmed Strike: hit a second #Foe within #Touch for the same ᴅᴍɢ."
-        },
-        {
-         "name": "Stillness",
-         "text": "Spend 1 Ki: clear 1 Condition, or end 1 [[Suffering]] on you."
-        },
-        {
-         "name": "Pressure Point",
-         "text": "Spend 1 Ki after a hit: the #Foe is **[[Harried]]**, or a #Player foe marks 1 Debility box."
-        },
-        {
-         "name": "Ki Blast",
-         "text": "Spend 1 Ki: make an attack with your Unarmed Strike against a #Foe within #Room."
-        },
-        {
-         "name": "Heightened Senses",
-         "text": "Spend 1 Ki: until the Scene ends you can't be surprised, and you see through illusions and in darkness."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Technique below, worked out with the Oracle."
-        }
-       ]
+       "grp": "Technique",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Technique 6 (Tier 5)",
+       "label": "Technique 6",
        "ctl": "pick",
        "md": "",
        "tip": "A trained way to spend your Ki.",
-       "opts": [
-        {
-         "name": "Flowing Step",
-         "text": "**Maneuver.** Spend 1 Ki: move up to #Room, even across walls or water, and #Foes don't get to react to it."
-        },
-        {
-         "name": "Iron Body",
-         "text": "**Reaction.** Spend 1 Ki when you take ᴅᴍɢ: reduce it by 2."
-        },
-        {
-         "name": "Thousand Hands",
-         "text": "Spend 1 Ki after you hit with an Unarmed Strike: hit a second #Foe within #Touch for the same ᴅᴍɢ."
-        },
-        {
-         "name": "Stillness",
-         "text": "Spend 1 Ki: clear 1 Condition, or end 1 [[Suffering]] on you."
-        },
-        {
-         "name": "Pressure Point",
-         "text": "Spend 1 Ki after a hit: the #Foe is **[[Harried]]**, or a #Player foe marks 1 Debility box."
-        },
-        {
-         "name": "Ki Blast",
-         "text": "Spend 1 Ki: make an attack with your Unarmed Strike against a #Foe within #Room."
-        },
-        {
-         "name": "Heightened Senses",
-         "text": "Spend 1 Ki: until the Scene ends you can't be surprised, and you see through illusions and in darkness."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Technique below, worked out with the Oracle."
-        }
-       ]
+       "grp": "Technique",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Technique 7 (Tier 6)",
+       "label": "Technique 7",
        "ctl": "pick",
        "md": "",
        "tip": "A trained way to spend your Ki.",
-       "opts": [
-        {
-         "name": "Flowing Step",
-         "text": "**Maneuver.** Spend 1 Ki: move up to #Room, even across walls or water, and #Foes don't get to react to it."
-        },
-        {
-         "name": "Iron Body",
-         "text": "**Reaction.** Spend 1 Ki when you take ᴅᴍɢ: reduce it by 2."
-        },
-        {
-         "name": "Thousand Hands",
-         "text": "Spend 1 Ki after you hit with an Unarmed Strike: hit a second #Foe within #Touch for the same ᴅᴍɢ."
-        },
-        {
-         "name": "Stillness",
-         "text": "Spend 1 Ki: clear 1 Condition, or end 1 [[Suffering]] on you."
-        },
-        {
-         "name": "Pressure Point",
-         "text": "Spend 1 Ki after a hit: the #Foe is **[[Harried]]**, or a #Player foe marks 1 Debility box."
-        },
-        {
-         "name": "Ki Blast",
-         "text": "Spend 1 Ki: make an attack with your Unarmed Strike against a #Foe within #Room."
-        },
-        {
-         "name": "Heightened Senses",
-         "text": "Spend 1 Ki: until the Scene ends you can't be surprised, and you see through illusions and in darkness."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Technique below, worked out with the Oracle."
-        }
-       ]
+       "grp": "Technique",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Technique",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A trained way to spend your Ki.",
+       "label": "Technique 8",
+       "grp": "Technique",
+       "feat": "Another Form",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Technique"
     },
     "extras": [],
     "growth": {
@@ -1789,8 +1630,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#338423",
-    "unfinished": true
+    "color": "#338423"
    },
    {
     "id": "alchemist",
@@ -2356,13 +2196,13 @@ window.BH_RULES = {
     "title": "The Berserker",
     "blurb": "Something in you burns hotter than pain. When it breaks loose, nothing stands in front of you for long.",
     "namesHint": "e.g. Brakka, Dunn, Grisa, Hrolf, Kaz, Maeve, Torva, Ulla",
-    "hopeFeature": "**Unleashed:** Spend 4 Advantage to start Raging without taking a Condition, at full Fury.",
+    "hopeFeature": "**Unleashed:** at Level 3. Once per Scene, start Raging without taking a Condition, and gain 2 Fury.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 1,
     "hpBase": 10,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Berserker",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Rage",
      "tierMax": 6,
@@ -2370,15 +2210,19 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "When you **Rage**, take 1 Condition (Angry or Exhausted) and say what sets you off. Until the Scene ends or you calm down, you're **Raging**:\n✦ Your attacks roll ᴅᴍɢ with 1 Boost die.\n✦ You ignore the penalties of your marked Conditions.\n✦ You can't **Sneak Past**, **Cast a Spell**, or do anything careful or quiet.\n\nWhile Raging, each time you take ᴅᴍɢ or take a #Foe out, gain 1 **Fury** (max your Tier + 2). Spend 1 Fury to add +1 to a ᴅᴍɢ, or to shrug off 1 Condition. When your Rage ends, lose all Fury and take 1 Condition (Angry or Exhausted).\n\nYou know **2 Rage Gifts**, and learn 1 more each time your Tier rises."
+       "md": "**Rage.** As a **Maneuver**, take 1 Condition (Angry or Exhausted) and say what sets you off. Until the Scene ends or you calm down, you're **Raging**:\n\n- Your melee attacks add 1 {boost} die\n- Angry, Exhausted and Afraid add no dice to your rolls and take none away\n- You can't *Sneak Past*, *Cast a Spell* or do anything careful or quiet\n\n**Fury.** While Raging, gain 1 **Fury** each time you lose HP or drop a foe. You can hold 3, and 1 more at Levels 3, 5, 7, 9 and 10. Spend 1 when you hit to deal +1 ᴅᴍɢ, once per hit. When your Rage ends, you lose all your Fury.\n\nYou know **2 Rage Gifts**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
        "label": "Fury",
        "ctl": "pips",
        "md": "",
-       "tip": "Fill a box for each Fury you have.",
-       "pips": "R+2"
+       "tip": "Fill a box for each Fury you have. They clear when a new Scene starts.",
+       "pips": "L+2",
+       "refill": "scene",
+       "plus": {
+        "Deep Anger": 2
+       }
       },
       {
        "t": "row",
@@ -2393,38 +2237,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "What your Rage gives you.",
+       "grp": "Rage Gift",
+       "lv": 1,
        "opts": [
         {
          "name": "Unstoppable",
-         "text": "While Raging, you can't be knocked [[Prone]], **[[Restrained]]**, or **[[Pinned]]**."
+         "text": "While Raging, you can't be knocked Prone, Pinned or moved against your will."
         },
         {
          "name": "Blood Frenzy",
-         "text": "While Raging, each time you take a #Foe out, regain 1 HP."
+         "text": "While Raging, regain 1 HP the first time you drop a foe each round."
         },
         {
          "name": "Thick Hide",
-         "text": "While Raging, gain #Block (1 Physical)."
+         "text": "**Reaction.** While Raging, spend 1 Fury when you're hit to take 2 less ᴅᴍɢ (at least 1)."
         },
         {
          "name": "Terrifying",
-         "text": "When you start Raging, every #Foe within #Step marks 1 Escalation."
+         "text": "When you start Raging, every foe within #Step marks 1 Escalation."
         },
         {
          "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
+         "text": "While Raging, you can swing wide open: that attack deals +1 ᴅᴍɢ, and until the round ends every hit on you deals +1 ᴅᴍɢ."
         },
         {
          "name": "Thrown Weight",
-         "text": "While Raging, you can hurl a #Being or #Object your size as an attack against a #Foe within #Room."
+         "text": "While Raging, you can throw a #Being or #Object your size at a foe within #Room. Roll *Trade Blows* with Brawn. It deals 2 ᴅᴍɢ, to both if you threw a #Being."
         },
         {
          "name": "Too Angry to Die",
-         "text": "While Raging, when you'd **Face Death**, stay on your feet with 1 HP instead. Then your Rage ends."
+         "text": "Once per Session, when you'd *Face Death* while Raging, stay up with 1 HP. Your Rage ends when the round does."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Rage Gift below, worked out with the Oracle."
+         "name": "Break Through",
+         "text": "While Raging, doors, walls and barricades a strong person could break with time give way at once. Spend 1 Fury for stone or iron."
+        },
+        {
+         "name": "Howl",
+         "text": "**Maneuver.** While Raging, spend 1 Fury. Every #Companion within #Room adds 1 {boost} die to their next melee attack."
+        },
+        {
+         "name": "Come Here",
+         "text": "**Maneuver.** While Raging, spend 1 Fury to charge a foe within #Field and engage it. Nothing you pass can stop you."
         }
        ]
       },
@@ -2434,254 +2288,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "What your Rage gives you.",
-       "opts": [
-        {
-         "name": "Unstoppable",
-         "text": "While Raging, you can't be knocked [[Prone]], **[[Restrained]]**, or **[[Pinned]]**."
-        },
-        {
-         "name": "Blood Frenzy",
-         "text": "While Raging, each time you take a #Foe out, regain 1 HP."
-        },
-        {
-         "name": "Thick Hide",
-         "text": "While Raging, gain #Block (1 Physical)."
-        },
-        {
-         "name": "Terrifying",
-         "text": "When you start Raging, every #Foe within #Step marks 1 Escalation."
-        },
-        {
-         "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Thrown Weight",
-         "text": "While Raging, you can hurl a #Being or #Object your size as an attack against a #Foe within #Room."
-        },
-        {
-         "name": "Too Angry to Die",
-         "text": "While Raging, when you'd **Face Death**, stay on your feet with 1 HP instead. Then your Rage ends."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Rage Gift below, worked out with the Oracle."
-        }
-       ]
+       "grp": "Rage Gift",
+       "lv": 1,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Rage Gift 3 (Tier 2)",
+       "label": "Rage Gift 3",
        "ctl": "pick",
        "md": "",
        "tip": "What your Rage gives you.",
-       "opts": [
-        {
-         "name": "Unstoppable",
-         "text": "While Raging, you can't be knocked [[Prone]], **[[Restrained]]**, or **[[Pinned]]**."
-        },
-        {
-         "name": "Blood Frenzy",
-         "text": "While Raging, each time you take a #Foe out, regain 1 HP."
-        },
-        {
-         "name": "Thick Hide",
-         "text": "While Raging, gain #Block (1 Physical)."
-        },
-        {
-         "name": "Terrifying",
-         "text": "When you start Raging, every #Foe within #Step marks 1 Escalation."
-        },
-        {
-         "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Thrown Weight",
-         "text": "While Raging, you can hurl a #Being or #Object your size as an attack against a #Foe within #Room."
-        },
-        {
-         "name": "Too Angry to Die",
-         "text": "While Raging, when you'd **Face Death**, stay on your feet with 1 HP instead. Then your Rage ends."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Rage Gift below, worked out with the Oracle."
-        }
-       ]
+       "grp": "Rage Gift",
+       "lv": 3,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Rage Gift 4 (Tier 3)",
+       "label": "Rage Gift 4",
        "ctl": "pick",
        "md": "",
        "tip": "What your Rage gives you.",
-       "opts": [
-        {
-         "name": "Unstoppable",
-         "text": "While Raging, you can't be knocked [[Prone]], **[[Restrained]]**, or **[[Pinned]]**."
-        },
-        {
-         "name": "Blood Frenzy",
-         "text": "While Raging, each time you take a #Foe out, regain 1 HP."
-        },
-        {
-         "name": "Thick Hide",
-         "text": "While Raging, gain #Block (1 Physical)."
-        },
-        {
-         "name": "Terrifying",
-         "text": "When you start Raging, every #Foe within #Step marks 1 Escalation."
-        },
-        {
-         "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Thrown Weight",
-         "text": "While Raging, you can hurl a #Being or #Object your size as an attack against a #Foe within #Room."
-        },
-        {
-         "name": "Too Angry to Die",
-         "text": "While Raging, when you'd **Face Death**, stay on your feet with 1 HP instead. Then your Rage ends."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Rage Gift below, worked out with the Oracle."
-        }
-       ]
+       "grp": "Rage Gift",
+       "lv": 5,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Rage Gift 5 (Tier 4)",
+       "label": "Rage Gift 5",
        "ctl": "pick",
        "md": "",
        "tip": "What your Rage gives you.",
-       "opts": [
-        {
-         "name": "Unstoppable",
-         "text": "While Raging, you can't be knocked [[Prone]], **[[Restrained]]**, or **[[Pinned]]**."
-        },
-        {
-         "name": "Blood Frenzy",
-         "text": "While Raging, each time you take a #Foe out, regain 1 HP."
-        },
-        {
-         "name": "Thick Hide",
-         "text": "While Raging, gain #Block (1 Physical)."
-        },
-        {
-         "name": "Terrifying",
-         "text": "When you start Raging, every #Foe within #Step marks 1 Escalation."
-        },
-        {
-         "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Thrown Weight",
-         "text": "While Raging, you can hurl a #Being or #Object your size as an attack against a #Foe within #Room."
-        },
-        {
-         "name": "Too Angry to Die",
-         "text": "While Raging, when you'd **Face Death**, stay on your feet with 1 HP instead. Then your Rage ends."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Rage Gift below, worked out with the Oracle."
-        }
-       ]
+       "grp": "Rage Gift",
+       "lv": 7,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Rage Gift 6 (Tier 5)",
+       "label": "Rage Gift 6",
        "ctl": "pick",
        "md": "",
        "tip": "What your Rage gives you.",
-       "opts": [
-        {
-         "name": "Unstoppable",
-         "text": "While Raging, you can't be knocked [[Prone]], **[[Restrained]]**, or **[[Pinned]]**."
-        },
-        {
-         "name": "Blood Frenzy",
-         "text": "While Raging, each time you take a #Foe out, regain 1 HP."
-        },
-        {
-         "name": "Thick Hide",
-         "text": "While Raging, gain #Block (1 Physical)."
-        },
-        {
-         "name": "Terrifying",
-         "text": "When you start Raging, every #Foe within #Step marks 1 Escalation."
-        },
-        {
-         "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Thrown Weight",
-         "text": "While Raging, you can hurl a #Being or #Object your size as an attack against a #Foe within #Room."
-        },
-        {
-         "name": "Too Angry to Die",
-         "text": "While Raging, when you'd **Face Death**, stay on your feet with 1 HP instead. Then your Rage ends."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Rage Gift below, worked out with the Oracle."
-        }
-       ]
+       "grp": "Rage Gift",
+       "lv": 9,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Rage Gift 7 (Tier 6)",
+       "label": "Rage Gift 7",
        "ctl": "pick",
        "md": "",
        "tip": "What your Rage gives you.",
-       "opts": [
-        {
-         "name": "Unstoppable",
-         "text": "While Raging, you can't be knocked [[Prone]], **[[Restrained]]**, or **[[Pinned]]**."
-        },
-        {
-         "name": "Blood Frenzy",
-         "text": "While Raging, each time you take a #Foe out, regain 1 HP."
-        },
-        {
-         "name": "Thick Hide",
-         "text": "While Raging, gain #Block (1 Physical)."
-        },
-        {
-         "name": "Terrifying",
-         "text": "When you start Raging, every #Foe within #Step marks 1 Escalation."
-        },
-        {
-         "name": "Reckless Swing",
-         "text": "While Raging, your attacks add 1 ᴅᴍɢ, but #Foes' attacks on you deal +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Thrown Weight",
-         "text": "While Raging, you can hurl a #Being or #Object your size as an attack against a #Foe within #Room."
-        },
-        {
-         "name": "Too Angry to Die",
-         "text": "While Raging, when you'd **Face Death**, stay on your feet with 1 HP instead. Then your Rage ends."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Rage Gift below, worked out with the Oracle."
-        }
-       ]
+       "grp": "Rage Gift",
+       "lv": 10,
+       "from": 3
       },
       {
        "t": "row",
        "label": "Custom Rage Gift",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "What your Rage gives you.",
+       "label": "Rage Gift 8",
+       "grp": "Rage Gift",
+       "feat": "More Rage",
+       "from": 3
       }
-     ]
+     ],
+     "noun": "Rage Gift"
     },
     "extras": [],
     "growth": {
@@ -2692,8 +2372,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#823a5b",
-    "unfinished": true
+    "color": "#823a5b"
    },
    {
     "id": "binder",
@@ -3033,13 +2712,13 @@ window.BH_RULES = {
     "title": "The Champion",
     "blurb": "You swore an oath, and the oath answered. As long as you keep it, its power runs through your weapon and your hands.",
     "namesHint": "e.g. Aldric, Bethan, Cassia, Dorran, Imra, Leontes, Seraphine, Tomas",
-    "hopeFeature": "**Unbreakable Oath:** Spend 4 Advantage to regain all your Grace.",
+    "hopeFeature": "**Unbreakable Oath:** at Level 3. Once per Scene, Smite without spending a Grace Point. If you're keeping a tenet at a cost right now, it deals +2 ᴅᴍɢ more.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 1,
     "hpBase": 10,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Champion",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Sworn Oath",
      "tierMax": 6,
@@ -3047,7 +2726,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You've sworn an **Oath**, and it grants you **Grace**: a pool equal to your **Tier + 1** that refills when you **Make Camp**.\n\n**Smite:** after you hit with an attack, spend 1 Grace to add **1 magical ᴅᴍɢ**, and say how your Oath burns through.\n\nWhile you keep your tenets, your Oath's **Blessing** is always active. When you break a tenet, lose all your Grace and the Blessing until you atone (the Oracle says what it takes). You know **1 Grace**, and learn 1 more each time your Tier rises."
+       "md": "You swore an **Oath**, and it answered. It gives you **tenets** to live by and a **Blessing** that's always on while you keep them.\n\nYou have **2 Grace Points**, and 1 more at Levels 3, 5, 7, 9 and 10. You regain them all when you *Make Camp*, and 1 when you *Take a Breather* or keep a tenet when it costs you something real.\n\n**Smite.** When you hit with a weapon, spend 1 Grace Point to deal **+2 ᴅᴍɢ** (Radiant, or a type that fits your Oath). Say how your Oath burns through.\n\nIf you break a tenet, you lose your Blessing and can't spend Grace Points until you make it right. The Oracle says what that takes.\n\nYou know **2 Graces**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -3055,41 +2734,52 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "The Oath you swore, its tenets, and its Blessing.",
+       "grp": "Oath",
+       "lv": 1,
        "opts": [
         {
          "name": "Oath of Devotion",
-         "text": "**Tenets:** honesty, courage, compassion. **Blessing:** once per Scene, a #Companion within #Step who would take 1 Condition (Ashamed or Exhausted) doesn't."
+         "text": "**Tenets:** be honest, brave and kind. **Blessing:** once per Scene, when a #Companion within #Step would take a Condition, they don't."
         },
         {
          "name": "Oath of Vengeance",
-         "text": "**Tenets:** punish the guilty, never let a wrong stand. **Blessing:** name a #Foe that did a great wrong; your Smites against it deal +1 ᴅᴍɢ."
+         "text": "**Tenets:** punish the guilty, never let a wrong stand. **Blessing:** name a foe that did a great wrong. Your Smites against it deal +1 ᴅᴍɢ."
         },
         {
          "name": "Oath of the Shield",
-         "text": "**Tenets:** shield the weak, hold your ground. **Blessing:** **Protect Another** adds 1 Boost die, and you can do it from #Step."
+         "text": "**Tenets:** shield the weak, hold your ground. **Blessing:** add 1 {boost} die when you *Protect Another*."
         },
         {
          "name": "Oath of Freedom",
-         "text": "**Tenets:** break chains, defy tyrants. **Blessing:** you and #Companions within #Step can't be **[[Restrained]]** or **[[Pinned]]** while you can see each other."
+         "text": "**Tenets:** break chains, defy tyrants. **Blessing:** you and #Companions within #Step can't be Pinned."
         },
         {
          "name": "Oath of the Dawn",
-         "text": "**Tenets:** destroy the undead and the unnatural. **Blessing:** your Smites add [[Suffering]] (burning) equal to your Tier, and #Undead are **[[Vulnerable]]** to you."
+         "text": "**Tenets:** destroy the undead and the unnatural. **Blessing:** your Smites leave the foe Suffering (burning), and #Undead are always **Vulnerable** to you."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Oath, its tenets, and its Blessing below."
+         "name": "Oath of the Crown",
+         "text": "**Tenets:** serve your ruler, keep the law, honor your word. **Blessing:** add 1 {boost} die to *Pull Strings* with anyone who respects your ruler or the law."
+        },
+        {
+         "name": "Oath of Mercy",
+         "text": "**Tenets:** never kill one who yields, help the hurt. **Blessing:** when you drop a foe without killing it, you or a #Companion within #Step clears 1 Condition."
         }
        ]
       },
       {
        "t": "row",
-       "label": "Grace",
+       "label": "Grace Points",
        "ctl": "pips",
        "md": "",
-       "tip": "Fill a box each time you spend 1 Grace. They clear when you Make Camp.",
-       "pips": "R+1",
-       "refill": "camp"
+       "tip": "Fill a box each time you spend 1 Grace Point. They clear when you Make Camp.",
+       "pips": "L+1",
+       "refill": "camp",
+       "breather": 1,
+       "plus": {
+        "Deep Devotion": 2,
+        "Knight Errant": -1
+       }
       },
       {
        "t": "row",
@@ -3097,206 +2787,127 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A gift your Oath grants you.",
+       "grp": "Grace",
+       "lv": 1,
        "opts": [
         {
          "name": "Lay on Hands",
-         "text": "Spend Grace to touch a #Being: they regain 1 HP per Grace."
+         "text": "**Maneuver.** Touch a #Being and spend Grace Points. It regains 1 HP for each."
         },
         {
          "name": "Aura of Courage",
-         "text": "#Companions within #Step add 1 Boost die against fear and **[[Afraid]]**."
+         "text": "#Companions within #Step ignore Afraid."
         },
         {
          "name": "Divine Sense",
-         "text": "Spend 1 Grace: you sense every #Fiend, #Celestial, and #Undead within #Field, and what they want."
+         "text": "**Maneuver.** Spend 1 Grace Point to sense every #Fiend, #Celestial and #Undead within #Field, and what each one wants."
         },
         {
          "name": "Shining Shield",
-         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1."
+         "text": "**Reaction.** Spend 1 Grace Point when a #Companion within #Step is hit. They take 2 less ᴅᴍɢ (at least 1)."
         },
         {
          "name": "Holy Mount",
-         "text": "You have a loyal steed (a #Mount #Companion) that comes when called and never panics."
+         "text": "You have a loyal steed, a #Mount and #Companion with 8 HP. It comes when you call and never panics. If it falls, it returns when you *Make Camp*."
         },
         {
          "name": "Rebuke",
-         "text": "Spend 1 Grace: every #Foe within #Step that breaks your tenets marks 1 Escalation and is **[[Harried]]**."
+         "text": "**Maneuver.** Spend 1 Grace Point. Every foe within #Step that offends your tenets marks 1 Escalation."
+        },
+        {
+         "name": "Oathlight",
+         "text": "Your weapon glows as bright as a torch when you want it to. Lies spoken in its light make it flicker."
+        },
+        {
+         "name": "Challenge",
+         "text": "**Maneuver.** Spend 1 Grace Point and name a foe within #Room. Its warned attack turns onto you, and your next attack on it adds 1 {boost} die."
+        },
+        {
+         "name": "Purge",
+         "text": "**Maneuver.** Spend 1 Grace Point and touch a #Being to end Suffering, a curse or a possession on it."
         }
        ]
       },
       {
        "t": "row",
-       "label": "Grace 2 (Tier 2)",
+       "label": "Grace 2",
        "ctl": "pick",
        "md": "",
        "tip": "A gift your Oath grants you.",
-       "opts": [
-        {
-         "name": "Lay on Hands",
-         "text": "Spend Grace to touch a #Being: they regain 1 HP per Grace."
-        },
-        {
-         "name": "Aura of Courage",
-         "text": "#Companions within #Step add 1 Boost die against fear and **[[Afraid]]**."
-        },
-        {
-         "name": "Divine Sense",
-         "text": "Spend 1 Grace: you sense every #Fiend, #Celestial, and #Undead within #Field, and what they want."
-        },
-        {
-         "name": "Shining Shield",
-         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1."
-        },
-        {
-         "name": "Holy Mount",
-         "text": "You have a loyal steed (a #Mount #Companion) that comes when called and never panics."
-        },
-        {
-         "name": "Rebuke",
-         "text": "Spend 1 Grace: every #Foe within #Step that breaks your tenets marks 1 Escalation and is **[[Harried]]**."
-        }
-       ]
+       "grp": "Grace",
+       "lv": 1,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Grace 3 (Tier 3)",
+       "label": "Grace 3",
        "ctl": "pick",
        "md": "",
        "tip": "A gift your Oath grants you.",
-       "opts": [
-        {
-         "name": "Lay on Hands",
-         "text": "Spend Grace to touch a #Being: they regain 1 HP per Grace."
-        },
-        {
-         "name": "Aura of Courage",
-         "text": "#Companions within #Step add 1 Boost die against fear and **[[Afraid]]**."
-        },
-        {
-         "name": "Divine Sense",
-         "text": "Spend 1 Grace: you sense every #Fiend, #Celestial, and #Undead within #Field, and what they want."
-        },
-        {
-         "name": "Shining Shield",
-         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1."
-        },
-        {
-         "name": "Holy Mount",
-         "text": "You have a loyal steed (a #Mount #Companion) that comes when called and never panics."
-        },
-        {
-         "name": "Rebuke",
-         "text": "Spend 1 Grace: every #Foe within #Step that breaks your tenets marks 1 Escalation and is **[[Harried]]**."
-        }
-       ]
+       "grp": "Grace",
+       "lv": 3,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Grace 4 (Tier 4)",
+       "label": "Grace 4",
        "ctl": "pick",
        "md": "",
        "tip": "A gift your Oath grants you.",
-       "opts": [
-        {
-         "name": "Lay on Hands",
-         "text": "Spend Grace to touch a #Being: they regain 1 HP per Grace."
-        },
-        {
-         "name": "Aura of Courage",
-         "text": "#Companions within #Step add 1 Boost die against fear and **[[Afraid]]**."
-        },
-        {
-         "name": "Divine Sense",
-         "text": "Spend 1 Grace: you sense every #Fiend, #Celestial, and #Undead within #Field, and what they want."
-        },
-        {
-         "name": "Shining Shield",
-         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1."
-        },
-        {
-         "name": "Holy Mount",
-         "text": "You have a loyal steed (a #Mount #Companion) that comes when called and never panics."
-        },
-        {
-         "name": "Rebuke",
-         "text": "Spend 1 Grace: every #Foe within #Step that breaks your tenets marks 1 Escalation and is **[[Harried]]**."
-        }
-       ]
+       "grp": "Grace",
+       "lv": 5,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Grace 5 (Tier 5)",
+       "label": "Grace 5",
        "ctl": "pick",
        "md": "",
        "tip": "A gift your Oath grants you.",
-       "opts": [
-        {
-         "name": "Lay on Hands",
-         "text": "Spend Grace to touch a #Being: they regain 1 HP per Grace."
-        },
-        {
-         "name": "Aura of Courage",
-         "text": "#Companions within #Step add 1 Boost die against fear and **[[Afraid]]**."
-        },
-        {
-         "name": "Divine Sense",
-         "text": "Spend 1 Grace: you sense every #Fiend, #Celestial, and #Undead within #Field, and what they want."
-        },
-        {
-         "name": "Shining Shield",
-         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1."
-        },
-        {
-         "name": "Holy Mount",
-         "text": "You have a loyal steed (a #Mount #Companion) that comes when called and never panics."
-        },
-        {
-         "name": "Rebuke",
-         "text": "Spend 1 Grace: every #Foe within #Step that breaks your tenets marks 1 Escalation and is **[[Harried]]**."
-        }
-       ]
+       "grp": "Grace",
+       "lv": 7,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Grace 6 (Tier 6)",
+       "label": "Grace 6",
        "ctl": "pick",
        "md": "",
        "tip": "A gift your Oath grants you.",
-       "opts": [
-        {
-         "name": "Lay on Hands",
-         "text": "Spend Grace to touch a #Being: they regain 1 HP per Grace."
-        },
-        {
-         "name": "Aura of Courage",
-         "text": "#Companions within #Step add 1 Boost die against fear and **[[Afraid]]**."
-        },
-        {
-         "name": "Divine Sense",
-         "text": "Spend 1 Grace: you sense every #Fiend, #Celestial, and #Undead within #Field, and what they want."
-        },
-        {
-         "name": "Shining Shield",
-         "text": "Spend 1 Grace when a #Companion within #Step takes ᴅᴍɢ: reduce it by 1."
-        },
-        {
-         "name": "Holy Mount",
-         "text": "You have a loyal steed (a #Mount #Companion) that comes when called and never panics."
-        },
-        {
-         "name": "Rebuke",
-         "text": "Spend 1 Grace: every #Foe within #Step that breaks your tenets marks 1 Escalation and is **[[Harried]]**."
-        }
-       ]
+       "grp": "Grace",
+       "lv": 9,
+       "from": 3
       },
       {
        "t": "row",
        "label": "Custom Oath",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write your tenets and your Blessing here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A gift your Oath grants you.",
+       "label": "Grace 7",
+       "grp": "Grace",
+       "lv": 10,
+       "from": 3
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A gift your Oath grants you.",
+       "label": "Grace 8",
+       "grp": "Grace",
+       "feat": "Another Grace",
+       "from": 3
       }
-     ]
+     ],
+     "noun": "Grace"
     },
     "extras": [],
     "growth": {
@@ -3307,8 +2918,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#959027",
-    "unfinished": true
+    "color": "#959027"
    },
    {
     "id": "chef",
@@ -4254,13 +3864,13 @@ window.BH_RULES = {
     "title": "The Corsair",
     "blurb": "A rogue of the open sea and the back alley, living by luck, nerve, and whatever's within reach.",
     "namesHint": "e.g. Bastian, Coralie, Dash, Esme, Jory, Marisol, Red Anne, Vance",
-    "hopeFeature": "**Daring Escape:** Spend 4 Advantage to vanish from any danger you could reasonably get out of, and reappear somewhere safe nearby.",
+    "hopeFeature": "**Daring Escape:** at Level 3. Once per Session, vanish from any danger you could possibly get out of, with no roll. You turn up somewhere safe nearby. Say how.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Corsair",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Fortune Favors the Bold",
      "tierMax": 6,
@@ -4268,7 +3878,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You live on nerve. You have **Swagger** equal to your **Tier + 1**, refilling when you **Make Camp**.\n\nWhen you do something bold and stylish (swinging in on a rope, a quip in the face of death, a trick shot), spend 1 Swagger to add 1 Boost die on the roll, and on a Success add 1 Boost die to your next Move too. Your attacks with #One-Handed weapons can roll **+Key** instead of their Stat.\n\nYou know **2 Tricks**, and learn 1 more each time your Tier rises."
+       "md": "You live on nerve. You have **2 Swagger**, and 1 more at Levels 3, 5, 7, 9 and 10. You regain it all when you *Make Camp*, and 1 when you *Take a Breather*.\n\nWhen you do something **bold and stylish**, like swinging in on a rope or joking in the face of death, spend 1 Swagger before you roll to add 1 {boost} die. On a Success, your next Move this Scene adds 1 {boost} die too. The Oracle says if it's bold enough, and the same stunt never counts twice in a Scene.\n\nYour battle Moves with a #One-Handed weapon can roll your **Key Stat**.\n\nYou know **2 Tricks**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -4276,8 +3886,12 @@ window.BH_RULES = {
        "ctl": "pips",
        "md": "",
        "tip": "Fill a box each time you spend 1 Swagger. They clear when you Make Camp.",
-       "pips": "R+1",
-       "refill": "camp"
+       "pips": "L+1",
+       "refill": "camp",
+       "breather": 1,
+       "plus": {
+        "Larger Than Life": 2
+       }
       },
       {
        "t": "row",
@@ -4292,38 +3906,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A rogue's trick you've mastered.",
+       "grp": "Trick",
+       "lv": 1,
        "opts": [
         {
          "name": "Low Blow",
-         "text": "When you hit a #Foe that's **[[Vulnerable]]**, **[[Harried]]**, **[[Prone]]**, or doesn't see you coming, add 1 ᴅᴍɢ."
+         "text": "Once per round, your hit deals +1 ᴅᴍɢ to a foe that's Prone, Pinned, **Vulnerable** or didn't see you coming."
         },
         {
          "name": "Light Fingers",
-         "text": "When you lift something from a #Being in reach, you do it unnoticed unless you roll a Failure."
+         "text": "When you lift something from a #Being in #Touch, nobody notices unless you roll a Failure."
         },
         {
          "name": "Swing on the Rigging",
-         "text": "You move across ropes, rigging, chandeliers, and rooftops as easily as walking, and your next attack after one adds 1 Boost die."
+         "text": "You move over ropes, chandeliers and rooftops as easily as on the ground. The first attack you make from one each Scene adds 1 {boost} die."
         },
         {
          "name": "Smooth Talker",
-         "text": "Once per Scene, reroll a **Pull Strings** roll."
+         "text": "Once per Scene, upgrade 1 die when you *Pull Strings*."
         },
         {
          "name": "Two Steps Ahead",
-         "text": "Once per Scene, reveal you already prepared for this: an escape route, a hidden blade, a bribed guard."
+         "text": "Once per Session, reveal that you already prepared for this: a way out, a hidden blade, a bribed guard. The Oracle agrees it was possible."
         },
         {
          "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
+         "text": "You always have a hidden blade (1 ᴅᴍɢ, #Hideable). No search ever finds it."
         },
         {
          "name": "Pistol Whip",
-         "text": "When you hit with an attack, you can make the #Foe drop what it's holding instead of dealing ᴅᴍɢ."
+         "text": "When you hit in melee, you can deal no ᴅᴍɢ to make the foe drop what it's holding instead."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Trick below."
+         "name": "Parting Shot",
+         "text": "When you *Break Away*, spend 1 Swagger to first deal your weapon's ᴅᴍɢ to a foe you leave."
+        },
+        {
+         "name": "Dirty Trick",
+         "text": "**Maneuver.** Spend 1 Swagger to throw sand, spill a drink or pull a cloak over a foe in #Touch. It's **Vulnerable** until the round ends."
+        },
+        {
+         "name": "Lucky Coin",
+         "text": "Once per Scene, after you roll, spend 1 Swagger to remove 1 {setback} die and its result."
         }
        ]
       },
@@ -4333,254 +3957,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A rogue's trick you've mastered.",
-       "opts": [
-        {
-         "name": "Low Blow",
-         "text": "When you hit a #Foe that's **[[Vulnerable]]**, **[[Harried]]**, **[[Prone]]**, or doesn't see you coming, add 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Light Fingers",
-         "text": "When you lift something from a #Being in reach, you do it unnoticed unless you roll a Failure."
-        },
-        {
-         "name": "Swing on the Rigging",
-         "text": "You move across ropes, rigging, chandeliers, and rooftops as easily as walking, and your next attack after one adds 1 Boost die."
-        },
-        {
-         "name": "Smooth Talker",
-         "text": "Once per Scene, reroll a **Pull Strings** roll."
-        },
-        {
-         "name": "Two Steps Ahead",
-         "text": "Once per Scene, reveal you already prepared for this: an escape route, a hidden blade, a bribed guard."
-        },
-        {
-         "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
-        },
-        {
-         "name": "Pistol Whip",
-         "text": "When you hit with an attack, you can make the #Foe drop what it's holding instead of dealing ᴅᴍɢ."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Trick below."
-        }
-       ]
+       "grp": "Trick",
+       "lv": 1,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Trick 3 (Tier 2)",
+       "label": "Trick 3",
        "ctl": "pick",
        "md": "",
        "tip": "A rogue's trick you've mastered.",
-       "opts": [
-        {
-         "name": "Low Blow",
-         "text": "When you hit a #Foe that's **[[Vulnerable]]**, **[[Harried]]**, **[[Prone]]**, or doesn't see you coming, add 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Light Fingers",
-         "text": "When you lift something from a #Being in reach, you do it unnoticed unless you roll a Failure."
-        },
-        {
-         "name": "Swing on the Rigging",
-         "text": "You move across ropes, rigging, chandeliers, and rooftops as easily as walking, and your next attack after one adds 1 Boost die."
-        },
-        {
-         "name": "Smooth Talker",
-         "text": "Once per Scene, reroll a **Pull Strings** roll."
-        },
-        {
-         "name": "Two Steps Ahead",
-         "text": "Once per Scene, reveal you already prepared for this: an escape route, a hidden blade, a bribed guard."
-        },
-        {
-         "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
-        },
-        {
-         "name": "Pistol Whip",
-         "text": "When you hit with an attack, you can make the #Foe drop what it's holding instead of dealing ᴅᴍɢ."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Trick below."
-        }
-       ]
+       "grp": "Trick",
+       "lv": 3,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Trick 4 (Tier 3)",
+       "label": "Trick 4",
        "ctl": "pick",
        "md": "",
        "tip": "A rogue's trick you've mastered.",
-       "opts": [
-        {
-         "name": "Low Blow",
-         "text": "When you hit a #Foe that's **[[Vulnerable]]**, **[[Harried]]**, **[[Prone]]**, or doesn't see you coming, add 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Light Fingers",
-         "text": "When you lift something from a #Being in reach, you do it unnoticed unless you roll a Failure."
-        },
-        {
-         "name": "Swing on the Rigging",
-         "text": "You move across ropes, rigging, chandeliers, and rooftops as easily as walking, and your next attack after one adds 1 Boost die."
-        },
-        {
-         "name": "Smooth Talker",
-         "text": "Once per Scene, reroll a **Pull Strings** roll."
-        },
-        {
-         "name": "Two Steps Ahead",
-         "text": "Once per Scene, reveal you already prepared for this: an escape route, a hidden blade, a bribed guard."
-        },
-        {
-         "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
-        },
-        {
-         "name": "Pistol Whip",
-         "text": "When you hit with an attack, you can make the #Foe drop what it's holding instead of dealing ᴅᴍɢ."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Trick below."
-        }
-       ]
+       "grp": "Trick",
+       "lv": 5,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Trick 5 (Tier 4)",
+       "label": "Trick 5",
        "ctl": "pick",
        "md": "",
        "tip": "A rogue's trick you've mastered.",
-       "opts": [
-        {
-         "name": "Low Blow",
-         "text": "When you hit a #Foe that's **[[Vulnerable]]**, **[[Harried]]**, **[[Prone]]**, or doesn't see you coming, add 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Light Fingers",
-         "text": "When you lift something from a #Being in reach, you do it unnoticed unless you roll a Failure."
-        },
-        {
-         "name": "Swing on the Rigging",
-         "text": "You move across ropes, rigging, chandeliers, and rooftops as easily as walking, and your next attack after one adds 1 Boost die."
-        },
-        {
-         "name": "Smooth Talker",
-         "text": "Once per Scene, reroll a **Pull Strings** roll."
-        },
-        {
-         "name": "Two Steps Ahead",
-         "text": "Once per Scene, reveal you already prepared for this: an escape route, a hidden blade, a bribed guard."
-        },
-        {
-         "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
-        },
-        {
-         "name": "Pistol Whip",
-         "text": "When you hit with an attack, you can make the #Foe drop what it's holding instead of dealing ᴅᴍɢ."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Trick below."
-        }
-       ]
+       "grp": "Trick",
+       "lv": 7,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Trick 6 (Tier 5)",
+       "label": "Trick 6",
        "ctl": "pick",
        "md": "",
        "tip": "A rogue's trick you've mastered.",
-       "opts": [
-        {
-         "name": "Low Blow",
-         "text": "When you hit a #Foe that's **[[Vulnerable]]**, **[[Harried]]**, **[[Prone]]**, or doesn't see you coming, add 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Light Fingers",
-         "text": "When you lift something from a #Being in reach, you do it unnoticed unless you roll a Failure."
-        },
-        {
-         "name": "Swing on the Rigging",
-         "text": "You move across ropes, rigging, chandeliers, and rooftops as easily as walking, and your next attack after one adds 1 Boost die."
-        },
-        {
-         "name": "Smooth Talker",
-         "text": "Once per Scene, reroll a **Pull Strings** roll."
-        },
-        {
-         "name": "Two Steps Ahead",
-         "text": "Once per Scene, reveal you already prepared for this: an escape route, a hidden blade, a bribed guard."
-        },
-        {
-         "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
-        },
-        {
-         "name": "Pistol Whip",
-         "text": "When you hit with an attack, you can make the #Foe drop what it's holding instead of dealing ᴅᴍɢ."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Trick below."
-        }
-       ]
+       "grp": "Trick",
+       "lv": 9,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Trick 7 (Tier 6)",
+       "label": "Trick 7",
        "ctl": "pick",
        "md": "",
        "tip": "A rogue's trick you've mastered.",
-       "opts": [
-        {
-         "name": "Low Blow",
-         "text": "When you hit a #Foe that's **[[Vulnerable]]**, **[[Harried]]**, **[[Prone]]**, or doesn't see you coming, add 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Light Fingers",
-         "text": "When you lift something from a #Being in reach, you do it unnoticed unless you roll a Failure."
-        },
-        {
-         "name": "Swing on the Rigging",
-         "text": "You move across ropes, rigging, chandeliers, and rooftops as easily as walking, and your next attack after one adds 1 Boost die."
-        },
-        {
-         "name": "Smooth Talker",
-         "text": "Once per Scene, reroll a **Pull Strings** roll."
-        },
-        {
-         "name": "Two Steps Ahead",
-         "text": "Once per Scene, reveal you already prepared for this: an escape route, a hidden blade, a bribed guard."
-        },
-        {
-         "name": "Shiv",
-         "text": "When you're searched or disarmed, you always keep one hidden blade (1 ᴅᴍɢ, #Hideable)."
-        },
-        {
-         "name": "Pistol Whip",
-         "text": "When you hit with an attack, you can make the #Foe drop what it's holding instead of dealing ᴅᴍɢ."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Trick below."
-        }
-       ]
+       "grp": "Trick",
+       "lv": 10,
+       "from": 3
       },
       {
        "t": "row",
        "label": "Custom Trick",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A rogue's trick you've mastered.",
+       "label": "Trick 8",
+       "grp": "Trick",
+       "feat": "One More Trick",
+       "from": 3
       }
-     ]
+     ],
+     "noun": "Trick"
     },
     "extras": [],
     "growth": {
@@ -4591,8 +4041,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#5e3474",
-    "unfinished": true
+    "color": "#5e3474"
    },
    {
     "id": "crafter",
@@ -6794,13 +6243,13 @@ window.BH_RULES = {
     "title": "The Guardian",
     "blurb": "You stand between the people you love and everything that wants to hurt them.",
     "namesHint": "e.g. Bern, Callum, Dagny, Holt, Maren, Osric, Sigrid, Wynn",
-    "hopeFeature": "**Last Bastion:** Spend 4 Advantage: until the Scene ends, no #Companion within #Step of you can drop below 1 HP.",
+    "hopeFeature": "**Last Bastion:** at Level 3. **Maneuver.** Once per Session, until the Scene ends, no #Companion within #Step of you can drop below 1 HP.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 1,
     "hpBase": 10,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Guardian",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Sworn Protector",
      "tierMax": 6,
@@ -6808,7 +6257,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "Choose someone to **Guard**: a #Companion within #Step. You can change who you Guard at any time, but not more than once per Scene.\n\nWhile you Guard them, **Protect Another** on them adds 1 Boost die, and when they'd take ᴅᴍɢ you can take it instead with no roll. When you take ᴅᴍɢ for them, gain **1 Resolve** (max your Tier + 1). Spend Resolve to add +1 to a ᴅᴍɢ, or to reduce ᴅᴍɢ you take by 1.\n\nYou know **2 Guardian Techniques**, and learn 1 more each time your Tier rises."
+       "md": "You stand between the people you love and everything that wants to hurt them.\n\n**Guard.** As a **Maneuver**, choose a #Companion within #Step to Guard. You can Guard 1 at a time. When you *Protect Another* and it's them, add 1 {boost} die.\n\n**Take the hit.** As a **Reaction**, once per round, when the one you Guard is hit within #Step of you, the hit lands on you instead, with no roll. Your armor works on it as usual.\n\n**Resolve.** Each time you take ᴅᴍɢ for someone else, gain 1 **Resolve**. You can hold 2, and 1 more at Levels 3, 5, 7, 9 and 10. Spend 1 when you're hit to take 1 less ᴅᴍɢ (at least 1), or when you hit to deal +1 ᴅᴍɢ. You lose it when the Scene ends.\n\nYou know **2 Guardian Techniques**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -6822,8 +6271,12 @@ window.BH_RULES = {
        "label": "Resolve",
        "ctl": "pips",
        "md": "",
-       "tip": "Fill a box for each Resolve you have.",
-       "pips": "R+1"
+       "tip": "Fill a box for each Resolve you have. They clear when a new Scene starts.",
+       "pips": "L+1",
+       "refill": "scene",
+       "plus": {
+        "Deep Resolve": 2
+       }
       },
       {
        "t": "row",
@@ -6831,38 +6284,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "How you protect others.",
+       "grp": "Guardian Technique",
+       "lv": 1,
        "opts": [
         {
          "name": "Shield Ward",
-         "text": "While you hold a shield, #Companions within #Touch of you have #Block (1 All)."
+         "text": "**Reaction.** When a #Companion within #Touch is hit, use your shield's #Block for them."
         },
         {
          "name": "Intercept",
-         "text": "When a #Companion within #Step would be hit, you can move to them and take the hit instead, no roll."
+         "text": "You can Take the hit for any #Companion within #Step, not only the one you Guard. Spend 1 Resolve, and move next to them."
         },
         {
          "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
+         "text": "When a foe hits someone you Guard, your next attack on it adds 1 {boost} die and deals +1 ᴅᴍɢ."
         },
         {
          "name": "Hold the Gate",
-         "text": "While you don't move, no #Foe can get past you without taking 1 Condition."
+         "text": "While you don't move, no foe gets past you in a doorway, on a bridge or in any narrow place. Trying costs it 1 Escalation."
         },
         {
          "name": "Unbending",
-         "text": "When you take ᴅᴍɢ protecting someone, reduce it by your Tier."
+         "text": "When you Take the hit for someone, take 1 less ᴅᴍɢ (at least 1)."
         },
         {
          "name": "Watchful",
-         "text": "You and the one you guard can't be surprised."
+         "text": "Nothing can surprise you or the one you Guard."
         },
         {
          "name": "Rally Point",
-         "text": "Once per Scene, every #Companion who can see you clears 1 Condition."
+         "text": "**Maneuver.** Once per Scene, every #Companion within #Step clears 1 Condition."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Guardian Technique below."
+         "name": "Behind Me",
+         "text": "**Maneuver.** Swap places with a #Companion within #Step. The foes they leave turn their warned attacks onto you."
+        },
+        {
+         "name": "Lean on Me",
+         "text": "When the one you Guard rolls to resist fear or pain, they can use your Stat instead of theirs."
+        },
+        {
+         "name": "Shove Off",
+         "text": "When you Take the hit in melee, spend 1 Resolve to push the foe to #Step and knock it Prone."
         }
        ]
       },
@@ -6872,254 +6335,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "How you protect others.",
-       "opts": [
-        {
-         "name": "Shield Ward",
-         "text": "While you hold a shield, #Companions within #Touch of you have #Block (1 All)."
-        },
-        {
-         "name": "Intercept",
-         "text": "When a #Companion within #Step would be hit, you can move to them and take the hit instead, no roll."
-        },
-        {
-         "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Hold the Gate",
-         "text": "While you don't move, no #Foe can get past you without taking 1 Condition."
-        },
-        {
-         "name": "Unbending",
-         "text": "When you take ᴅᴍɢ protecting someone, reduce it by your Tier."
-        },
-        {
-         "name": "Watchful",
-         "text": "You and the one you guard can't be surprised."
-        },
-        {
-         "name": "Rally Point",
-         "text": "Once per Scene, every #Companion who can see you clears 1 Condition."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Guardian Technique below."
-        }
-       ]
+       "grp": "Guardian Technique",
+       "lv": 1,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Guardian Technique 3 (Tier 2)",
+       "label": "Guardian Technique 3",
        "ctl": "pick",
        "md": "",
        "tip": "How you protect others.",
-       "opts": [
-        {
-         "name": "Shield Ward",
-         "text": "While you hold a shield, #Companions within #Touch of you have #Block (1 All)."
-        },
-        {
-         "name": "Intercept",
-         "text": "When a #Companion within #Step would be hit, you can move to them and take the hit instead, no roll."
-        },
-        {
-         "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Hold the Gate",
-         "text": "While you don't move, no #Foe can get past you without taking 1 Condition."
-        },
-        {
-         "name": "Unbending",
-         "text": "When you take ᴅᴍɢ protecting someone, reduce it by your Tier."
-        },
-        {
-         "name": "Watchful",
-         "text": "You and the one you guard can't be surprised."
-        },
-        {
-         "name": "Rally Point",
-         "text": "Once per Scene, every #Companion who can see you clears 1 Condition."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Guardian Technique below."
-        }
-       ]
+       "grp": "Guardian Technique",
+       "lv": 3,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Guardian Technique 4 (Tier 3)",
+       "label": "Guardian Technique 4",
        "ctl": "pick",
        "md": "",
        "tip": "How you protect others.",
-       "opts": [
-        {
-         "name": "Shield Ward",
-         "text": "While you hold a shield, #Companions within #Touch of you have #Block (1 All)."
-        },
-        {
-         "name": "Intercept",
-         "text": "When a #Companion within #Step would be hit, you can move to them and take the hit instead, no roll."
-        },
-        {
-         "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Hold the Gate",
-         "text": "While you don't move, no #Foe can get past you without taking 1 Condition."
-        },
-        {
-         "name": "Unbending",
-         "text": "When you take ᴅᴍɢ protecting someone, reduce it by your Tier."
-        },
-        {
-         "name": "Watchful",
-         "text": "You and the one you guard can't be surprised."
-        },
-        {
-         "name": "Rally Point",
-         "text": "Once per Scene, every #Companion who can see you clears 1 Condition."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Guardian Technique below."
-        }
-       ]
+       "grp": "Guardian Technique",
+       "lv": 5,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Guardian Technique 5 (Tier 4)",
+       "label": "Guardian Technique 5",
        "ctl": "pick",
        "md": "",
        "tip": "How you protect others.",
-       "opts": [
-        {
-         "name": "Shield Ward",
-         "text": "While you hold a shield, #Companions within #Touch of you have #Block (1 All)."
-        },
-        {
-         "name": "Intercept",
-         "text": "When a #Companion within #Step would be hit, you can move to them and take the hit instead, no roll."
-        },
-        {
-         "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Hold the Gate",
-         "text": "While you don't move, no #Foe can get past you without taking 1 Condition."
-        },
-        {
-         "name": "Unbending",
-         "text": "When you take ᴅᴍɢ protecting someone, reduce it by your Tier."
-        },
-        {
-         "name": "Watchful",
-         "text": "You and the one you guard can't be surprised."
-        },
-        {
-         "name": "Rally Point",
-         "text": "Once per Scene, every #Companion who can see you clears 1 Condition."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Guardian Technique below."
-        }
-       ]
+       "grp": "Guardian Technique",
+       "lv": 7,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Guardian Technique 6 (Tier 5)",
+       "label": "Guardian Technique 6",
        "ctl": "pick",
        "md": "",
        "tip": "How you protect others.",
-       "opts": [
-        {
-         "name": "Shield Ward",
-         "text": "While you hold a shield, #Companions within #Touch of you have #Block (1 All)."
-        },
-        {
-         "name": "Intercept",
-         "text": "When a #Companion within #Step would be hit, you can move to them and take the hit instead, no roll."
-        },
-        {
-         "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Hold the Gate",
-         "text": "While you don't move, no #Foe can get past you without taking 1 Condition."
-        },
-        {
-         "name": "Unbending",
-         "text": "When you take ᴅᴍɢ protecting someone, reduce it by your Tier."
-        },
-        {
-         "name": "Watchful",
-         "text": "You and the one you guard can't be surprised."
-        },
-        {
-         "name": "Rally Point",
-         "text": "Once per Scene, every #Companion who can see you clears 1 Condition."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Guardian Technique below."
-        }
-       ]
+       "grp": "Guardian Technique",
+       "lv": 9,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Guardian Technique 7 (Tier 6)",
+       "label": "Guardian Technique 7",
        "ctl": "pick",
        "md": "",
        "tip": "How you protect others.",
-       "opts": [
-        {
-         "name": "Shield Ward",
-         "text": "While you hold a shield, #Companions within #Touch of you have #Block (1 All)."
-        },
-        {
-         "name": "Intercept",
-         "text": "When a #Companion within #Step would be hit, you can move to them and take the hit instead, no roll."
-        },
-        {
-         "name": "Payback",
-         "text": "When a #Foe hits someone you're guarding, your next attack against it adds 1 Boost die and +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Hold the Gate",
-         "text": "While you don't move, no #Foe can get past you without taking 1 Condition."
-        },
-        {
-         "name": "Unbending",
-         "text": "When you take ᴅᴍɢ protecting someone, reduce it by your Tier."
-        },
-        {
-         "name": "Watchful",
-         "text": "You and the one you guard can't be surprised."
-        },
-        {
-         "name": "Rally Point",
-         "text": "Once per Scene, every #Companion who can see you clears 1 Condition."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Guardian Technique below."
-        }
-       ]
+       "grp": "Guardian Technique",
+       "lv": 10,
+       "from": 3
       },
       {
        "t": "row",
        "label": "Custom Technique",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "How you protect others.",
+       "label": "Guardian Technique 8",
+       "grp": "Guardian Technique",
+       "feat": "Another Technique",
+       "from": 3
       }
-     ]
+     ],
+     "noun": "Guardian Technique"
     },
     "extras": [],
     "growth": {
@@ -7130,8 +6419,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#34746e",
-    "unfinished": true
+    "color": "#34746e"
    },
    {
     "id": "hunter",
@@ -7140,13 +6428,13 @@ window.BH_RULES = {
     "title": "The Hunter",
     "blurb": "You read tracks like letters and fights like hunts. Once you've chosen your prey, it has nowhere to hide.",
     "namesHint": "e.g. Arn, Brisk, Cael, Fenna, Hawke, Lira, Rowan, Tamsin",
-    "hopeFeature": "**The Kill:** Spend 4 Advantage: your next attack against your Quarry deals maximum ᴅᴍɢ.",
+    "hopeFeature": "**The Kill:** at Level 3. Once per Scene, when you hit your Quarry, make it a **Critical**.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 1,
     "hpBase": 9,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Hunter",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Mark Your Quarry",
      "tierMax": 6,
@@ -7154,7 +6442,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "When you study a #Foe for a moment, or find its tracks, you can **Mark it as your Quarry**. You can have one Quarry at a time, and changing it takes a Scene.\n\nAgainst your Quarry:\n✦ You always know which direction it is, and roughly how far.\n✦ Your attacks against it roll your Key Stat instead of the weapon's Stat.\n✦ When it tries to escape you, you **Give Chase** with 1 Boost die.\n\nWhen your Quarry falls, add 1 Boost die to your next Move. You know **2 Hunter's Edges**, and learn 1 more each time your Tier rises."
+       "md": "**Mark Your Quarry.** As a **Maneuver**, when you can see a foe or have found its tracks, name it your **Quarry**. You have 1 at a time. Once per Scene, you can name a new one. When your Quarry falls, you can name another at once.\n\nAgainst your Quarry:\n\n- You always know which way it is, and roughly how far\n- Your battle Moves can roll your **Key Stat**\n- Your first attack on it each round adds 1 {boost} die\n- Add 1 {boost} die when you *Give Chase* to it, track it or *Recall Lore* about it\n\nYou know **2 Hunter's Edges**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -7176,38 +6464,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A trick of the hunt.",
+       "grp": "Hunter's Edge",
+       "lv": 1,
        "opts": [
         {
          "name": "Deadeye",
-         "text": "Your attacks against your Quarry add 1 ᴅᴍɢ."
+         "text": "Once per round, your hit on your Quarry deals +1 ᴅᴍɢ."
         },
         {
          "name": "Hamstring",
-         "text": "When you hit your Quarry, it is **[[Slowed]]** until the Scene ends."
+         "text": "When you hit your Quarry, it's **Slowed** until the next round ends."
         },
         {
          "name": "Trapper",
-         "text": "When you have a few minutes, set a trap: the first #Foe to trigger it takes 2 ᴅᴍɢ and is **[[Restrained]]**."
+         "text": "With a few minutes, set 1 trap. The first foe to trigger it takes 2 ᴅᴍɢ and is **Restrained**. Once per Scene."
         },
         {
          "name": "Know Your Prey",
-         "text": "When you mark a Quarry, ask the Oracle one: what it fears, where it's weak, or what it wants."
+         "text": "When you name a Quarry, ask the Oracle 1: what does it fear, what is it weak to, or what does it want?"
         },
         {
          "name": "Pack Hunter",
-         "text": "#Companions attacking your Quarry add +1 ᴅᴍɢ."
+         "text": "The first #Companion to hit your Quarry each round deals +1 ᴅᴍɢ."
         },
         {
          "name": "Ghost in the Brush",
-         "text": "In the wild, you're **[[Hidden]]** until you attack."
+         "text": "**Maneuver.** Once per Scene, in the wild or in your favored hunting ground, become Hidden."
         },
         {
          "name": "Never Lose the Trail",
-         "text": "You can follow your Quarry anywhere it goes, even across water or through magic, as long as it's on the same plane."
+         "text": "You can follow your Quarry across water, stone or a crowd, and through magic, as long as it's on the same plane."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Hunter's Edge below."
+         "name": "Lie in Wait",
+         "text": "When you start a fight from hiding, your first hit on your Quarry deals +2 ᴅᴍɢ."
+        },
+        {
+         "name": "Hunting Beast",
+         "text": "A hound, hawk or other small beast follows you. It finds, fetches and warns. It never fights, and nobody bothers to hurt it."
+        },
+        {
+         "name": "Nowhere to Run",
+         "text": "When your Quarry tries to flee within #Room, attack it at once for free."
         }
        ]
       },
@@ -7217,254 +6515,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A trick of the hunt.",
-       "opts": [
-        {
-         "name": "Deadeye",
-         "text": "Your attacks against your Quarry add 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Hamstring",
-         "text": "When you hit your Quarry, it is **[[Slowed]]** until the Scene ends."
-        },
-        {
-         "name": "Trapper",
-         "text": "When you have a few minutes, set a trap: the first #Foe to trigger it takes 2 ᴅᴍɢ and is **[[Restrained]]**."
-        },
-        {
-         "name": "Know Your Prey",
-         "text": "When you mark a Quarry, ask the Oracle one: what it fears, where it's weak, or what it wants."
-        },
-        {
-         "name": "Pack Hunter",
-         "text": "#Companions attacking your Quarry add +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Ghost in the Brush",
-         "text": "In the wild, you're **[[Hidden]]** until you attack."
-        },
-        {
-         "name": "Never Lose the Trail",
-         "text": "You can follow your Quarry anywhere it goes, even across water or through magic, as long as it's on the same plane."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Hunter's Edge below."
-        }
-       ]
+       "grp": "Hunter's Edge",
+       "lv": 1,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Hunter's Edge 3 (Tier 2)",
+       "label": "Hunter's Edge 3",
        "ctl": "pick",
        "md": "",
        "tip": "A trick of the hunt.",
-       "opts": [
-        {
-         "name": "Deadeye",
-         "text": "Your attacks against your Quarry add 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Hamstring",
-         "text": "When you hit your Quarry, it is **[[Slowed]]** until the Scene ends."
-        },
-        {
-         "name": "Trapper",
-         "text": "When you have a few minutes, set a trap: the first #Foe to trigger it takes 2 ᴅᴍɢ and is **[[Restrained]]**."
-        },
-        {
-         "name": "Know Your Prey",
-         "text": "When you mark a Quarry, ask the Oracle one: what it fears, where it's weak, or what it wants."
-        },
-        {
-         "name": "Pack Hunter",
-         "text": "#Companions attacking your Quarry add +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Ghost in the Brush",
-         "text": "In the wild, you're **[[Hidden]]** until you attack."
-        },
-        {
-         "name": "Never Lose the Trail",
-         "text": "You can follow your Quarry anywhere it goes, even across water or through magic, as long as it's on the same plane."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Hunter's Edge below."
-        }
-       ]
+       "grp": "Hunter's Edge",
+       "lv": 3,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Hunter's Edge 4 (Tier 3)",
+       "label": "Hunter's Edge 4",
        "ctl": "pick",
        "md": "",
        "tip": "A trick of the hunt.",
-       "opts": [
-        {
-         "name": "Deadeye",
-         "text": "Your attacks against your Quarry add 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Hamstring",
-         "text": "When you hit your Quarry, it is **[[Slowed]]** until the Scene ends."
-        },
-        {
-         "name": "Trapper",
-         "text": "When you have a few minutes, set a trap: the first #Foe to trigger it takes 2 ᴅᴍɢ and is **[[Restrained]]**."
-        },
-        {
-         "name": "Know Your Prey",
-         "text": "When you mark a Quarry, ask the Oracle one: what it fears, where it's weak, or what it wants."
-        },
-        {
-         "name": "Pack Hunter",
-         "text": "#Companions attacking your Quarry add +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Ghost in the Brush",
-         "text": "In the wild, you're **[[Hidden]]** until you attack."
-        },
-        {
-         "name": "Never Lose the Trail",
-         "text": "You can follow your Quarry anywhere it goes, even across water or through magic, as long as it's on the same plane."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Hunter's Edge below."
-        }
-       ]
+       "grp": "Hunter's Edge",
+       "lv": 5,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Hunter's Edge 5 (Tier 4)",
+       "label": "Hunter's Edge 5",
        "ctl": "pick",
        "md": "",
        "tip": "A trick of the hunt.",
-       "opts": [
-        {
-         "name": "Deadeye",
-         "text": "Your attacks against your Quarry add 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Hamstring",
-         "text": "When you hit your Quarry, it is **[[Slowed]]** until the Scene ends."
-        },
-        {
-         "name": "Trapper",
-         "text": "When you have a few minutes, set a trap: the first #Foe to trigger it takes 2 ᴅᴍɢ and is **[[Restrained]]**."
-        },
-        {
-         "name": "Know Your Prey",
-         "text": "When you mark a Quarry, ask the Oracle one: what it fears, where it's weak, or what it wants."
-        },
-        {
-         "name": "Pack Hunter",
-         "text": "#Companions attacking your Quarry add +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Ghost in the Brush",
-         "text": "In the wild, you're **[[Hidden]]** until you attack."
-        },
-        {
-         "name": "Never Lose the Trail",
-         "text": "You can follow your Quarry anywhere it goes, even across water or through magic, as long as it's on the same plane."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Hunter's Edge below."
-        }
-       ]
+       "grp": "Hunter's Edge",
+       "lv": 7,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Hunter's Edge 6 (Tier 5)",
+       "label": "Hunter's Edge 6",
        "ctl": "pick",
        "md": "",
        "tip": "A trick of the hunt.",
-       "opts": [
-        {
-         "name": "Deadeye",
-         "text": "Your attacks against your Quarry add 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Hamstring",
-         "text": "When you hit your Quarry, it is **[[Slowed]]** until the Scene ends."
-        },
-        {
-         "name": "Trapper",
-         "text": "When you have a few minutes, set a trap: the first #Foe to trigger it takes 2 ᴅᴍɢ and is **[[Restrained]]**."
-        },
-        {
-         "name": "Know Your Prey",
-         "text": "When you mark a Quarry, ask the Oracle one: what it fears, where it's weak, or what it wants."
-        },
-        {
-         "name": "Pack Hunter",
-         "text": "#Companions attacking your Quarry add +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Ghost in the Brush",
-         "text": "In the wild, you're **[[Hidden]]** until you attack."
-        },
-        {
-         "name": "Never Lose the Trail",
-         "text": "You can follow your Quarry anywhere it goes, even across water or through magic, as long as it's on the same plane."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Hunter's Edge below."
-        }
-       ]
+       "grp": "Hunter's Edge",
+       "lv": 9,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Hunter's Edge 7 (Tier 6)",
+       "label": "Hunter's Edge 7",
        "ctl": "pick",
        "md": "",
        "tip": "A trick of the hunt.",
-       "opts": [
-        {
-         "name": "Deadeye",
-         "text": "Your attacks against your Quarry add 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Hamstring",
-         "text": "When you hit your Quarry, it is **[[Slowed]]** until the Scene ends."
-        },
-        {
-         "name": "Trapper",
-         "text": "When you have a few minutes, set a trap: the first #Foe to trigger it takes 2 ᴅᴍɢ and is **[[Restrained]]**."
-        },
-        {
-         "name": "Know Your Prey",
-         "text": "When you mark a Quarry, ask the Oracle one: what it fears, where it's weak, or what it wants."
-        },
-        {
-         "name": "Pack Hunter",
-         "text": "#Companions attacking your Quarry add +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Ghost in the Brush",
-         "text": "In the wild, you're **[[Hidden]]** until you attack."
-        },
-        {
-         "name": "Never Lose the Trail",
-         "text": "You can follow your Quarry anywhere it goes, even across water or through magic, as long as it's on the same plane."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Hunter's Edge below."
-        }
-       ]
+       "grp": "Hunter's Edge",
+       "lv": 10,
+       "from": 3
       },
       {
        "t": "row",
        "label": "Custom Edge",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A trick of the hunt.",
+       "label": "Hunter's Edge 8",
+       "grp": "Hunter's Edge",
+       "feat": "Another Edge",
+       "from": 3
       }
-     ]
+     ],
+     "noun": "Hunter's Edge"
     },
     "extras": [],
     "growth": {
@@ -7475,8 +6599,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#7c5e2b",
-    "unfinished": true
+    "color": "#7c5e2b"
    },
    {
     "id": "keeper",
@@ -8170,13 +7293,13 @@ window.BH_RULES = {
     "title": "The Marksman",
     "blurb": "Breathe in. Breathe out. Squeeze. You don't miss, and when you do, it's on purpose.",
     "namesHint": "e.g. Ash, Delano, Hira, Kessler, Lark, Nadia, Quill, Vasco",
-    "hopeFeature": "**One Perfect Shot:** Spend 4 Advantage: your next #Ranged attack counts as a Triumph before you roll.",
+    "hopeFeature": "**One Perfect Shot:** at Level 3. Once per Scene, when you spend Aim on a #Ranged attack, upgrade 2 dice on it, and a hit is a **Critical**.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Marksman",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Take Aim",
      "tierMax": 6,
@@ -8184,15 +7307,19 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "Your #Ranged attacks roll **+Key** instead of the weapon's Stat.\n\n**Aim:** when you take a moment to line up a shot instead of acting, gain 1 **Aim** (max your Tier + 1). You lose all Aim when you move more than a step or take ᴅᴍɢ. Spend 1 Aim to add 1 Boost die on a #Ranged attack, or to add 1 to its ᴅᴍɢ, or to use a **Shot**.\n\nYou know **2 Shots**, and learn 1 more each time your Tier rises."
+       "md": "Your battle Moves with a #Ranged weapon can roll your **Key Stat**.\n\n**Take Aim.** As a **Maneuver**, line up your shot and gain 1 **Aim**, or 2 if you're in cover or your target hasn't noticed you. You can hold 2, and 1 more at Levels 3, 5, 7, 9 and 10. You lose all your Aim when you take a Wound, or when the Scene ends.\n\nSpend 1 Aim on a #Ranged attack for 1 of these:\n\n- *Steady:* before you roll, add 1 {boost} die\n- *True:* when you hit, deal +1 ᴅᴍɢ\n- *A **Shot** you know*\n\nYou can spend more than 1 Aim on an attack, but only once on each thing.\n\nYou know **2 Shots**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
        "label": "Aim",
        "ctl": "pips",
        "md": "",
-       "tip": "Fill a box for each Aim you have.",
-       "pips": "R+1"
+       "tip": "Fill a box for each Aim you have. They clear when a new Scene starts.",
+       "pips": "L+1",
+       "refill": "scene",
+       "plus": {
+        "Long Breath": 2
+       }
       },
       {
        "t": "row",
@@ -8200,38 +7327,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A trick shot you've mastered.",
+       "grp": "Shot",
+       "lv": 1,
        "opts": [
         {
          "name": "Precise Shot",
-         "text": "Spend 1 Aim: choose where you hit. The #Foe drops what it holds, is **[[Prone]]**, or loses one of its Means until the Scene ends."
+         "text": "Spend 1 Aim when you hit to choose where. The foe drops what it holds, falls Prone, or can't use 1 Trick you name until the next round ends."
         },
         {
          "name": "Pinning Shot",
-         "text": "Spend 1 Aim after a hit: the #Foe is **[[Pinned]]** to whatever is behind it until it spends a Move breaking free."
+         "text": "Spend 1 Aim when you hit to Pin the foe to what's behind it."
         },
         {
          "name": "Carom Shot",
-         "text": "Spend 1 Aim: hit a #Foe you can't see directly, off a wall or shield, ignoring cover."
+         "text": "Spend 1 Aim to bounce a shot off a wall or shield. Hit a foe you can't see but know is there, and ignore its cover."
         },
         {
          "name": "Double Tap",
-         "text": "Spend 1 Aim after a hit: hit the same #Foe again for half ᴅᴍɢ."
+         "text": "Spend 2 Aim when you hit to hit the same foe again for half ᴅᴍɢ (round down, at least 1)."
         },
         {
          "name": "Keep Their Heads Down",
-         "text": "Spend 1 Aim: every #Foe in a line out to your range is **[[Harried]]**."
+         "text": "Spend 1 Aim before you roll. Hit or miss, every foe in the target's hex is **Harried**."
         },
         {
          "name": "Covering Fire",
-         "text": "Spend 1 Aim: until your next Move, when a #Foe moves within your range, shoot it first."
+         "text": "**Maneuver.** Spend 1 Aim and name a #Companion. This round, the first foe to come into melee with them takes your weapon's ᴅᴍɢ."
         },
         {
          "name": "Eagle Eye",
-         "text": "Your #Ranged weapons reach one range farther (up to #Horizon)."
+         "text": "Your #Ranged weapons reach 1 range farther, up to #Horizon, and a shot at #Horizon adds no {setback} die."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Shot below."
+         "name": "Arrow in the Dark",
+         "text": "Spend 1 Aim to stay Hidden after a shot."
+        },
+        {
+         "name": "Through and Through",
+         "text": "Spend 1 Aim when you hit to deal 1 ᴅᴍɢ to another foe behind the first."
+        },
+        {
+         "name": "Trick Shot",
+         "text": "Spend 1 Aim to hit a thing instead of a foe: cut a rope, ring a bell, knock a cup from a hand, shut a door. You need no roll unless someone's trying to stop you."
         }
        ]
       },
@@ -8241,254 +7378,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A trick shot you've mastered.",
-       "opts": [
-        {
-         "name": "Precise Shot",
-         "text": "Spend 1 Aim: choose where you hit. The #Foe drops what it holds, is **[[Prone]]**, or loses one of its Means until the Scene ends."
-        },
-        {
-         "name": "Pinning Shot",
-         "text": "Spend 1 Aim after a hit: the #Foe is **[[Pinned]]** to whatever is behind it until it spends a Move breaking free."
-        },
-        {
-         "name": "Carom Shot",
-         "text": "Spend 1 Aim: hit a #Foe you can't see directly, off a wall or shield, ignoring cover."
-        },
-        {
-         "name": "Double Tap",
-         "text": "Spend 1 Aim after a hit: hit the same #Foe again for half ᴅᴍɢ."
-        },
-        {
-         "name": "Keep Their Heads Down",
-         "text": "Spend 1 Aim: every #Foe in a line out to your range is **[[Harried]]**."
-        },
-        {
-         "name": "Covering Fire",
-         "text": "Spend 1 Aim: until your next Move, when a #Foe moves within your range, shoot it first."
-        },
-        {
-         "name": "Eagle Eye",
-         "text": "Your #Ranged weapons reach one range farther (up to #Horizon)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Shot below."
-        }
-       ]
+       "grp": "Shot",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Shot 3 (Tier 2)",
+       "label": "Shot 3",
        "ctl": "pick",
        "md": "",
        "tip": "A trick shot you've mastered.",
-       "opts": [
-        {
-         "name": "Precise Shot",
-         "text": "Spend 1 Aim: choose where you hit. The #Foe drops what it holds, is **[[Prone]]**, or loses one of its Means until the Scene ends."
-        },
-        {
-         "name": "Pinning Shot",
-         "text": "Spend 1 Aim after a hit: the #Foe is **[[Pinned]]** to whatever is behind it until it spends a Move breaking free."
-        },
-        {
-         "name": "Carom Shot",
-         "text": "Spend 1 Aim: hit a #Foe you can't see directly, off a wall or shield, ignoring cover."
-        },
-        {
-         "name": "Double Tap",
-         "text": "Spend 1 Aim after a hit: hit the same #Foe again for half ᴅᴍɢ."
-        },
-        {
-         "name": "Keep Their Heads Down",
-         "text": "Spend 1 Aim: every #Foe in a line out to your range is **[[Harried]]**."
-        },
-        {
-         "name": "Covering Fire",
-         "text": "Spend 1 Aim: until your next Move, when a #Foe moves within your range, shoot it first."
-        },
-        {
-         "name": "Eagle Eye",
-         "text": "Your #Ranged weapons reach one range farther (up to #Horizon)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Shot below."
-        }
-       ]
+       "grp": "Shot",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Shot 4 (Tier 3)",
+       "label": "Shot 4",
        "ctl": "pick",
        "md": "",
        "tip": "A trick shot you've mastered.",
-       "opts": [
-        {
-         "name": "Precise Shot",
-         "text": "Spend 1 Aim: choose where you hit. The #Foe drops what it holds, is **[[Prone]]**, or loses one of its Means until the Scene ends."
-        },
-        {
-         "name": "Pinning Shot",
-         "text": "Spend 1 Aim after a hit: the #Foe is **[[Pinned]]** to whatever is behind it until it spends a Move breaking free."
-        },
-        {
-         "name": "Carom Shot",
-         "text": "Spend 1 Aim: hit a #Foe you can't see directly, off a wall or shield, ignoring cover."
-        },
-        {
-         "name": "Double Tap",
-         "text": "Spend 1 Aim after a hit: hit the same #Foe again for half ᴅᴍɢ."
-        },
-        {
-         "name": "Keep Their Heads Down",
-         "text": "Spend 1 Aim: every #Foe in a line out to your range is **[[Harried]]**."
-        },
-        {
-         "name": "Covering Fire",
-         "text": "Spend 1 Aim: until your next Move, when a #Foe moves within your range, shoot it first."
-        },
-        {
-         "name": "Eagle Eye",
-         "text": "Your #Ranged weapons reach one range farther (up to #Horizon)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Shot below."
-        }
-       ]
+       "grp": "Shot",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Shot 5 (Tier 4)",
+       "label": "Shot 5",
        "ctl": "pick",
        "md": "",
        "tip": "A trick shot you've mastered.",
-       "opts": [
-        {
-         "name": "Precise Shot",
-         "text": "Spend 1 Aim: choose where you hit. The #Foe drops what it holds, is **[[Prone]]**, or loses one of its Means until the Scene ends."
-        },
-        {
-         "name": "Pinning Shot",
-         "text": "Spend 1 Aim after a hit: the #Foe is **[[Pinned]]** to whatever is behind it until it spends a Move breaking free."
-        },
-        {
-         "name": "Carom Shot",
-         "text": "Spend 1 Aim: hit a #Foe you can't see directly, off a wall or shield, ignoring cover."
-        },
-        {
-         "name": "Double Tap",
-         "text": "Spend 1 Aim after a hit: hit the same #Foe again for half ᴅᴍɢ."
-        },
-        {
-         "name": "Keep Their Heads Down",
-         "text": "Spend 1 Aim: every #Foe in a line out to your range is **[[Harried]]**."
-        },
-        {
-         "name": "Covering Fire",
-         "text": "Spend 1 Aim: until your next Move, when a #Foe moves within your range, shoot it first."
-        },
-        {
-         "name": "Eagle Eye",
-         "text": "Your #Ranged weapons reach one range farther (up to #Horizon)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Shot below."
-        }
-       ]
+       "grp": "Shot",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Shot 6 (Tier 5)",
+       "label": "Shot 6",
        "ctl": "pick",
        "md": "",
        "tip": "A trick shot you've mastered.",
-       "opts": [
-        {
-         "name": "Precise Shot",
-         "text": "Spend 1 Aim: choose where you hit. The #Foe drops what it holds, is **[[Prone]]**, or loses one of its Means until the Scene ends."
-        },
-        {
-         "name": "Pinning Shot",
-         "text": "Spend 1 Aim after a hit: the #Foe is **[[Pinned]]** to whatever is behind it until it spends a Move breaking free."
-        },
-        {
-         "name": "Carom Shot",
-         "text": "Spend 1 Aim: hit a #Foe you can't see directly, off a wall or shield, ignoring cover."
-        },
-        {
-         "name": "Double Tap",
-         "text": "Spend 1 Aim after a hit: hit the same #Foe again for half ᴅᴍɢ."
-        },
-        {
-         "name": "Keep Their Heads Down",
-         "text": "Spend 1 Aim: every #Foe in a line out to your range is **[[Harried]]**."
-        },
-        {
-         "name": "Covering Fire",
-         "text": "Spend 1 Aim: until your next Move, when a #Foe moves within your range, shoot it first."
-        },
-        {
-         "name": "Eagle Eye",
-         "text": "Your #Ranged weapons reach one range farther (up to #Horizon)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Shot below."
-        }
-       ]
+       "grp": "Shot",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Shot 7 (Tier 6)",
+       "label": "Shot 7",
        "ctl": "pick",
        "md": "",
        "tip": "A trick shot you've mastered.",
-       "opts": [
-        {
-         "name": "Precise Shot",
-         "text": "Spend 1 Aim: choose where you hit. The #Foe drops what it holds, is **[[Prone]]**, or loses one of its Means until the Scene ends."
-        },
-        {
-         "name": "Pinning Shot",
-         "text": "Spend 1 Aim after a hit: the #Foe is **[[Pinned]]** to whatever is behind it until it spends a Move breaking free."
-        },
-        {
-         "name": "Carom Shot",
-         "text": "Spend 1 Aim: hit a #Foe you can't see directly, off a wall or shield, ignoring cover."
-        },
-        {
-         "name": "Double Tap",
-         "text": "Spend 1 Aim after a hit: hit the same #Foe again for half ᴅᴍɢ."
-        },
-        {
-         "name": "Keep Their Heads Down",
-         "text": "Spend 1 Aim: every #Foe in a line out to your range is **[[Harried]]**."
-        },
-        {
-         "name": "Covering Fire",
-         "text": "Spend 1 Aim: until your next Move, when a #Foe moves within your range, shoot it first."
-        },
-        {
-         "name": "Eagle Eye",
-         "text": "Your #Ranged weapons reach one range farther (up to #Horizon)."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Shot below."
-        }
-       ]
+       "grp": "Shot",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Shot",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A trick shot you've mastered.",
+       "label": "Shot 8",
+       "grp": "Shot",
+       "feat": "Another Shot",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Shot"
     },
     "extras": [],
     "growth": {
@@ -8499,8 +7462,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#8b3147",
-    "unfinished": true
+    "color": "#8b3147"
    },
    {
     "id": "marshal",
@@ -8509,13 +7471,13 @@ window.BH_RULES = {
     "title": "The Marshal",
     "blurb": "You see the whole fight at once, and you know exactly where everyone should be standing.",
     "namesHint": "e.g. Aldous, Brannoch, Captain Ivy, Desmond, Hollis, Petra, Rhea, Sergeant Mott",
-    "hopeFeature": "**Battle Plan:** Spend 4 Advantage to give two Orders at once.",
+    "hopeFeature": "**Battle Plan:** at Level 3. Once per Scene, give 2 different Orders with 1 Maneuver. It counts as 1 Order.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 1,
     "hpBase": 9,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Marshal",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Command",
      "tierMax": 6,
@@ -8523,16 +7485,19 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "Once per Scene per Tier, when you shout, signal, or plan, give an **Order**. Every #Companion who can hear or see you gets its effect, and anyone who follows it adds 1 Boost die to their next Move.\n\n**Read the Field:** when a fight begins, ask the Oracle one: what's their weak point; who's in charge; where's the escape; what are they about to do.\n\nYou know **2 Orders**, and learn 1 more each time your Tier rises."
+       "md": "You see the whole fight at once, and you know where everyone should be standing.\n\n**Give an Order.** As a **Maneuver**, once per round, shout, signal or plan, and give an **Order** you know. It works for each #Companion who can hear or see you. You can give **1 Order each Scene**, and 1 more at Levels 3, 5, 7, 9 and 10. The same Order works only once per Scene.\n\n**Read the Field.** When a fight begins, ask the Oracle 1:\n\n- Who's in charge?\n- What are they about to do?\n- Where's the way out?\n- What here could we use against them?\n\nYou know **2 Orders**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
        "label": "Orders given this Scene",
        "ctl": "pips",
        "md": "",
-       "tip": "Fill a box for each Order you give. They clear at a new Scene.",
-       "pips": "R+0",
-       "refill": "scene"
+       "tip": "Fill a box for each Order you give. They clear when a new Scene starts.",
+       "pips": "L+0",
+       "refill": "scene",
+       "plus": {
+        "Iron Voice": 1
+       }
       },
       {
        "t": "row",
@@ -8540,38 +7505,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A command you can give.",
+       "grp": "Order",
+       "lv": 1,
        "opts": [
         {
          "name": "Charge!",
-         "text": "Every #Companion who hears you can move up to #Room and make an attack with +1."
+         "text": "Each #Companion can *Reposition* for free toward a foe right now, and their next melee attack this round adds 1 {boost} die."
         },
         {
          "name": "Hold!",
-         "text": "Every #Companion who hears you gains #Block (1 Physical) until your next Order."
+         "text": "Until the round ends, each #Companion who doesn't move takes 1 less ᴅᴍɢ from the first hit on them (at least 1)."
         },
         {
          "name": "Focus Fire!",
-         "text": "Name a #Foe: until your next Order, #Companions add 1 ᴅᴍɢ against it."
+         "text": "Name a foe. Until the round ends, the first hit each #Companion lands on it deals +1 ᴅᴍɢ."
         },
         {
          "name": "Fall Back!",
-         "text": "Every #Companion who hears you can **Break Away** with 1 Boost die."
+         "text": "Each #Companion who moves away this round doesn't take the warned attack of a foe they leave, and adds 1 {boost} die to *Break Away*."
         },
         {
          "name": "On Me!",
-         "text": "Every #Companion within #Room moves to you, and clears 1 Condition."
+         "text": "Each #Companion within #Room can move next to you for free. Each who does clears 1 Condition."
         },
         {
          "name": "Flank!",
-         "text": "One #Companion moves behind a #Foe; it's **[[Vulnerable]]** to their next attack."
+         "text": "Name a foe with a #Companion next to it. It's **Vulnerable** until the round ends."
         },
         {
          "name": "Steady!",
-         "text": "Every #Companion who hears you ignores **[[Afraid]]** and fear until your next Order."
+         "text": "Each #Companion clears Afraid, and can't take it until the Scene ends."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Order below."
+         "name": "Get Down!",
+         "text": "Each #Companion can drop Prone or *Take Cover* for free. The next ranged attack or blast on them this round deals half ᴅᴍɢ (round down)."
+        },
+        {
+         "name": "Switch!",
+         "text": "2 #Companions within #Room of each other swap places. Any warned attacks on them swap targets too, if you like."
+        },
+        {
+         "name": "Now!",
+         "text": "1 #Companion who has already acted this round gets another **Maneuver**."
         }
        ]
       },
@@ -8581,254 +7556,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A command you can give.",
-       "opts": [
-        {
-         "name": "Charge!",
-         "text": "Every #Companion who hears you can move up to #Room and make an attack with +1."
-        },
-        {
-         "name": "Hold!",
-         "text": "Every #Companion who hears you gains #Block (1 Physical) until your next Order."
-        },
-        {
-         "name": "Focus Fire!",
-         "text": "Name a #Foe: until your next Order, #Companions add 1 ᴅᴍɢ against it."
-        },
-        {
-         "name": "Fall Back!",
-         "text": "Every #Companion who hears you can **Break Away** with 1 Boost die."
-        },
-        {
-         "name": "On Me!",
-         "text": "Every #Companion within #Room moves to you, and clears 1 Condition."
-        },
-        {
-         "name": "Flank!",
-         "text": "One #Companion moves behind a #Foe; it's **[[Vulnerable]]** to their next attack."
-        },
-        {
-         "name": "Steady!",
-         "text": "Every #Companion who hears you ignores **[[Afraid]]** and fear until your next Order."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Order below."
-        }
-       ]
+       "grp": "Order",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Order 3 (Tier 2)",
+       "label": "Order 3",
        "ctl": "pick",
        "md": "",
        "tip": "A command you can give.",
-       "opts": [
-        {
-         "name": "Charge!",
-         "text": "Every #Companion who hears you can move up to #Room and make an attack with +1."
-        },
-        {
-         "name": "Hold!",
-         "text": "Every #Companion who hears you gains #Block (1 Physical) until your next Order."
-        },
-        {
-         "name": "Focus Fire!",
-         "text": "Name a #Foe: until your next Order, #Companions add 1 ᴅᴍɢ against it."
-        },
-        {
-         "name": "Fall Back!",
-         "text": "Every #Companion who hears you can **Break Away** with 1 Boost die."
-        },
-        {
-         "name": "On Me!",
-         "text": "Every #Companion within #Room moves to you, and clears 1 Condition."
-        },
-        {
-         "name": "Flank!",
-         "text": "One #Companion moves behind a #Foe; it's **[[Vulnerable]]** to their next attack."
-        },
-        {
-         "name": "Steady!",
-         "text": "Every #Companion who hears you ignores **[[Afraid]]** and fear until your next Order."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Order below."
-        }
-       ]
+       "grp": "Order",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Order 4 (Tier 3)",
+       "label": "Order 4",
        "ctl": "pick",
        "md": "",
        "tip": "A command you can give.",
-       "opts": [
-        {
-         "name": "Charge!",
-         "text": "Every #Companion who hears you can move up to #Room and make an attack with +1."
-        },
-        {
-         "name": "Hold!",
-         "text": "Every #Companion who hears you gains #Block (1 Physical) until your next Order."
-        },
-        {
-         "name": "Focus Fire!",
-         "text": "Name a #Foe: until your next Order, #Companions add 1 ᴅᴍɢ against it."
-        },
-        {
-         "name": "Fall Back!",
-         "text": "Every #Companion who hears you can **Break Away** with 1 Boost die."
-        },
-        {
-         "name": "On Me!",
-         "text": "Every #Companion within #Room moves to you, and clears 1 Condition."
-        },
-        {
-         "name": "Flank!",
-         "text": "One #Companion moves behind a #Foe; it's **[[Vulnerable]]** to their next attack."
-        },
-        {
-         "name": "Steady!",
-         "text": "Every #Companion who hears you ignores **[[Afraid]]** and fear until your next Order."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Order below."
-        }
-       ]
+       "grp": "Order",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Order 5 (Tier 4)",
+       "label": "Order 5",
        "ctl": "pick",
        "md": "",
        "tip": "A command you can give.",
-       "opts": [
-        {
-         "name": "Charge!",
-         "text": "Every #Companion who hears you can move up to #Room and make an attack with +1."
-        },
-        {
-         "name": "Hold!",
-         "text": "Every #Companion who hears you gains #Block (1 Physical) until your next Order."
-        },
-        {
-         "name": "Focus Fire!",
-         "text": "Name a #Foe: until your next Order, #Companions add 1 ᴅᴍɢ against it."
-        },
-        {
-         "name": "Fall Back!",
-         "text": "Every #Companion who hears you can **Break Away** with 1 Boost die."
-        },
-        {
-         "name": "On Me!",
-         "text": "Every #Companion within #Room moves to you, and clears 1 Condition."
-        },
-        {
-         "name": "Flank!",
-         "text": "One #Companion moves behind a #Foe; it's **[[Vulnerable]]** to their next attack."
-        },
-        {
-         "name": "Steady!",
-         "text": "Every #Companion who hears you ignores **[[Afraid]]** and fear until your next Order."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Order below."
-        }
-       ]
+       "grp": "Order",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Order 6 (Tier 5)",
+       "label": "Order 6",
        "ctl": "pick",
        "md": "",
        "tip": "A command you can give.",
-       "opts": [
-        {
-         "name": "Charge!",
-         "text": "Every #Companion who hears you can move up to #Room and make an attack with +1."
-        },
-        {
-         "name": "Hold!",
-         "text": "Every #Companion who hears you gains #Block (1 Physical) until your next Order."
-        },
-        {
-         "name": "Focus Fire!",
-         "text": "Name a #Foe: until your next Order, #Companions add 1 ᴅᴍɢ against it."
-        },
-        {
-         "name": "Fall Back!",
-         "text": "Every #Companion who hears you can **Break Away** with 1 Boost die."
-        },
-        {
-         "name": "On Me!",
-         "text": "Every #Companion within #Room moves to you, and clears 1 Condition."
-        },
-        {
-         "name": "Flank!",
-         "text": "One #Companion moves behind a #Foe; it's **[[Vulnerable]]** to their next attack."
-        },
-        {
-         "name": "Steady!",
-         "text": "Every #Companion who hears you ignores **[[Afraid]]** and fear until your next Order."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Order below."
-        }
-       ]
+       "grp": "Order",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Order 7 (Tier 6)",
+       "label": "Order 7",
        "ctl": "pick",
        "md": "",
        "tip": "A command you can give.",
-       "opts": [
-        {
-         "name": "Charge!",
-         "text": "Every #Companion who hears you can move up to #Room and make an attack with +1."
-        },
-        {
-         "name": "Hold!",
-         "text": "Every #Companion who hears you gains #Block (1 Physical) until your next Order."
-        },
-        {
-         "name": "Focus Fire!",
-         "text": "Name a #Foe: until your next Order, #Companions add 1 ᴅᴍɢ against it."
-        },
-        {
-         "name": "Fall Back!",
-         "text": "Every #Companion who hears you can **Break Away** with 1 Boost die."
-        },
-        {
-         "name": "On Me!",
-         "text": "Every #Companion within #Room moves to you, and clears 1 Condition."
-        },
-        {
-         "name": "Flank!",
-         "text": "One #Companion moves behind a #Foe; it's **[[Vulnerable]]** to their next attack."
-        },
-        {
-         "name": "Steady!",
-         "text": "Every #Companion who hears you ignores **[[Afraid]]** and fear until your next Order."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Order below."
-        }
-       ]
+       "grp": "Order",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Order",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A command you can give.",
+       "label": "Order 8",
+       "grp": "Order",
+       "feat": "Another Order",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Order"
     },
     "extras": [],
     "growth": {
@@ -8839,8 +7640,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#276295",
-    "unfinished": true
+    "color": "#276295"
    },
    {
     "id": "mesmer",
@@ -9306,13 +8106,13 @@ window.BH_RULES = {
     "title": "The Monk",
     "blurb": "You live by a Code. It shapes your body and your mind, and you can teach it to anyone willing to learn.",
     "namesHint": "e.g. Brother Aloys, Daichi, Hesed, Lin, Mother Sela, Oswin, Sister Ama, Tenzin",
-    "hopeFeature": "**Enlightenment:** Spend 4 Advantage: until the Scene ends, you gain the Discipline of every Vow you know, even ones you've taught away.",
+    "hopeFeature": "**Enlightenment:** at Level 3. Once per Session, until the Scene ends, you have the Discipline of every Vow, even those you haven't sworn.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 0,
     "hpBase": 8,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Monk",
-    "done": false,
+    "done": true,
     "move": {
      "name": "The Code",
      "tierMax": 6,
@@ -9320,7 +8120,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You live by a **Code** of **Vows**. While you keep a Vow, you have its **Discipline**. Break one and lose its Discipline until you atone at your next **Make Camp** (take 1 Condition (Exhausted or Torn), and say how you made it right).\n\nYour Unarmed Strikes deal **1 ᴅᴍɢ** and use your **Key Stat**.\n\n**Teach the Code:** when you spend a Downtime teaching a #Companion one of your Vows, and they swear it, they gain its Discipline for as long as they keep it. You can have one student per Tier. When a student keeps a Vow at real cost, you add 1 Boost die to your next Move.\n\nYou know **2 Vows**, and learn 1 more each time your Tier rises."
+       "md": "You live by a **Code** of **Vows**. While you keep a Vow, you have its **Discipline**. If you break it, take Ashamed and lose its Discipline until you *Make Camp* and say how you made it right.\n\nYour **Unarmed Strikes** deal **2 ᴅᴍɢ** and roll your **Key Stat** when you *Trade Blows* or make an *All Out Attack*.\n\n**Teach the Code.** When you *Make Camp* or *Enjoy Downtime*, a #Companion can swear 1 of your Vows. They have its Discipline too, as long as they keep it. You can have 1 student, and 1 more at Levels 5 and 9. When a student keeps a Vow at a real cost, you both clear 1 Condition.\n\nYou know **2 Vows**, and learn 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -9335,38 +8135,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A Vow of your Code and the Discipline it gives.",
+       "grp": "Vow",
+       "lv": 1,
        "opts": [
         {
          "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
+         "text": "**Keep it:** never strike first. **Discipline:** when a foe attacks you, your next Unarmed Strike on it adds 1 {boost} die and deals +1 ᴅᴍɢ."
         },
         {
          "name": "Vow of Poverty",
-         "text": "**Keep it:** own nothing but what you carry. **Discipline:** you need no armor; you have #Block (1 All) without it."
+         "text": "**Keep it:** own nothing you don't carry, and wear no armor. **Discipline:** your body counts as armor with #Block (1 Physical) and 3 Uses."
         },
         {
          "name": "Vow of Silence",
-         "text": "**Keep it:** speak only when it truly matters. **Discipline:** you can't be heard moving, and you add 1 Boost die to **Sneak Past**."
+         "text": "**Keep it:** speak only when it truly matters. **Discipline:** nobody hears you move, and you add 1 {boost} die to *Sneak Past*."
         },
         {
          "name": "Vow of Truth",
-         "text": "**Keep it:** never lie. **Discipline:** you always know when you're lied to."
+         "text": "**Keep it:** never lie. **Discipline:** you always know when someone lies to your face."
         },
         {
          "name": "Vow of Stillness",
-         "text": "**Keep it:** meditate every day. **Discipline:** you clear 1 extra Condition when you Make Camp."
+         "text": "**Keep it:** meditate every day. **Discipline:** when you *Take a Breather*, clear 1 Condition on top of what you choose."
         },
         {
          "name": "Vow of Service",
-         "text": "**Keep it:** help anyone who asks. **Discipline:** **Aid Another** gives 1 Boost die and costs you nothing."
+         "text": "**Keep it:** help anyone who asks. **Discipline:** once per Scene, *Aid Another* costs you nothing."
         },
         {
          "name": "Vow of the Open Road",
-         "text": "**Keep it:** never sleep two nights in the same place. **Discipline:** you never get lost, and **Undertake a Perilous Journey** adds +1."
+         "text": "**Keep it:** never sleep 2 nights in the same place. **Discipline:** you never get lost, and add 1 {boost} die to *Undertake a Perilous Journey*."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Vow and its Discipline below."
+         "name": "Vow of Mercy",
+         "text": "**Keep it:** never kill someone who yields. **Discipline:** when you drop a foe, you can leave it alive. It tells you 1 true thing."
+        },
+        {
+         "name": "Vow of the Empty Plate",
+         "text": "**Keep it:** eat only what you need, and give the rest away. **Discipline:** you can *Make Camp* without food and still clear 1 Condition and regain half your max HP."
+        },
+        {
+         "name": "Vow of Patience",
+         "text": "**Keep it:** let others go first. **Discipline:** when you're the last #Player to act in a round, add 1 {boost} die to your roll."
         }
        ]
       },
@@ -9376,254 +8186,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "A Vow of your Code and the Discipline it gives.",
-       "opts": [
-        {
-         "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Vow of Poverty",
-         "text": "**Keep it:** own nothing but what you carry. **Discipline:** you need no armor; you have #Block (1 All) without it."
-        },
-        {
-         "name": "Vow of Silence",
-         "text": "**Keep it:** speak only when it truly matters. **Discipline:** you can't be heard moving, and you add 1 Boost die to **Sneak Past**."
-        },
-        {
-         "name": "Vow of Truth",
-         "text": "**Keep it:** never lie. **Discipline:** you always know when you're lied to."
-        },
-        {
-         "name": "Vow of Stillness",
-         "text": "**Keep it:** meditate every day. **Discipline:** you clear 1 extra Condition when you Make Camp."
-        },
-        {
-         "name": "Vow of Service",
-         "text": "**Keep it:** help anyone who asks. **Discipline:** **Aid Another** gives 1 Boost die and costs you nothing."
-        },
-        {
-         "name": "Vow of the Open Road",
-         "text": "**Keep it:** never sleep two nights in the same place. **Discipline:** you never get lost, and **Undertake a Perilous Journey** adds +1."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Vow and its Discipline below."
-        }
-       ]
+       "grp": "Vow",
+       "lv": 1,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Vow 3 (Tier 2)",
+       "label": "Vow 3",
        "ctl": "pick",
        "md": "",
        "tip": "A Vow of your Code and the Discipline it gives.",
-       "opts": [
-        {
-         "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Vow of Poverty",
-         "text": "**Keep it:** own nothing but what you carry. **Discipline:** you need no armor; you have #Block (1 All) without it."
-        },
-        {
-         "name": "Vow of Silence",
-         "text": "**Keep it:** speak only when it truly matters. **Discipline:** you can't be heard moving, and you add 1 Boost die to **Sneak Past**."
-        },
-        {
-         "name": "Vow of Truth",
-         "text": "**Keep it:** never lie. **Discipline:** you always know when you're lied to."
-        },
-        {
-         "name": "Vow of Stillness",
-         "text": "**Keep it:** meditate every day. **Discipline:** you clear 1 extra Condition when you Make Camp."
-        },
-        {
-         "name": "Vow of Service",
-         "text": "**Keep it:** help anyone who asks. **Discipline:** **Aid Another** gives 1 Boost die and costs you nothing."
-        },
-        {
-         "name": "Vow of the Open Road",
-         "text": "**Keep it:** never sleep two nights in the same place. **Discipline:** you never get lost, and **Undertake a Perilous Journey** adds +1."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Vow and its Discipline below."
-        }
-       ]
+       "grp": "Vow",
+       "lv": 3,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Vow 4 (Tier 3)",
+       "label": "Vow 4",
        "ctl": "pick",
        "md": "",
        "tip": "A Vow of your Code and the Discipline it gives.",
-       "opts": [
-        {
-         "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Vow of Poverty",
-         "text": "**Keep it:** own nothing but what you carry. **Discipline:** you need no armor; you have #Block (1 All) without it."
-        },
-        {
-         "name": "Vow of Silence",
-         "text": "**Keep it:** speak only when it truly matters. **Discipline:** you can't be heard moving, and you add 1 Boost die to **Sneak Past**."
-        },
-        {
-         "name": "Vow of Truth",
-         "text": "**Keep it:** never lie. **Discipline:** you always know when you're lied to."
-        },
-        {
-         "name": "Vow of Stillness",
-         "text": "**Keep it:** meditate every day. **Discipline:** you clear 1 extra Condition when you Make Camp."
-        },
-        {
-         "name": "Vow of Service",
-         "text": "**Keep it:** help anyone who asks. **Discipline:** **Aid Another** gives 1 Boost die and costs you nothing."
-        },
-        {
-         "name": "Vow of the Open Road",
-         "text": "**Keep it:** never sleep two nights in the same place. **Discipline:** you never get lost, and **Undertake a Perilous Journey** adds +1."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Vow and its Discipline below."
-        }
-       ]
+       "grp": "Vow",
+       "lv": 5,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Vow 5 (Tier 4)",
+       "label": "Vow 5",
        "ctl": "pick",
        "md": "",
        "tip": "A Vow of your Code and the Discipline it gives.",
-       "opts": [
-        {
-         "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Vow of Poverty",
-         "text": "**Keep it:** own nothing but what you carry. **Discipline:** you need no armor; you have #Block (1 All) without it."
-        },
-        {
-         "name": "Vow of Silence",
-         "text": "**Keep it:** speak only when it truly matters. **Discipline:** you can't be heard moving, and you add 1 Boost die to **Sneak Past**."
-        },
-        {
-         "name": "Vow of Truth",
-         "text": "**Keep it:** never lie. **Discipline:** you always know when you're lied to."
-        },
-        {
-         "name": "Vow of Stillness",
-         "text": "**Keep it:** meditate every day. **Discipline:** you clear 1 extra Condition when you Make Camp."
-        },
-        {
-         "name": "Vow of Service",
-         "text": "**Keep it:** help anyone who asks. **Discipline:** **Aid Another** gives 1 Boost die and costs you nothing."
-        },
-        {
-         "name": "Vow of the Open Road",
-         "text": "**Keep it:** never sleep two nights in the same place. **Discipline:** you never get lost, and **Undertake a Perilous Journey** adds +1."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Vow and its Discipline below."
-        }
-       ]
+       "grp": "Vow",
+       "lv": 7,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Vow 6 (Tier 5)",
+       "label": "Vow 6",
        "ctl": "pick",
        "md": "",
        "tip": "A Vow of your Code and the Discipline it gives.",
-       "opts": [
-        {
-         "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Vow of Poverty",
-         "text": "**Keep it:** own nothing but what you carry. **Discipline:** you need no armor; you have #Block (1 All) without it."
-        },
-        {
-         "name": "Vow of Silence",
-         "text": "**Keep it:** speak only when it truly matters. **Discipline:** you can't be heard moving, and you add 1 Boost die to **Sneak Past**."
-        },
-        {
-         "name": "Vow of Truth",
-         "text": "**Keep it:** never lie. **Discipline:** you always know when you're lied to."
-        },
-        {
-         "name": "Vow of Stillness",
-         "text": "**Keep it:** meditate every day. **Discipline:** you clear 1 extra Condition when you Make Camp."
-        },
-        {
-         "name": "Vow of Service",
-         "text": "**Keep it:** help anyone who asks. **Discipline:** **Aid Another** gives 1 Boost die and costs you nothing."
-        },
-        {
-         "name": "Vow of the Open Road",
-         "text": "**Keep it:** never sleep two nights in the same place. **Discipline:** you never get lost, and **Undertake a Perilous Journey** adds +1."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Vow and its Discipline below."
-        }
-       ]
+       "grp": "Vow",
+       "lv": 9,
+       "from": 2
       },
       {
        "t": "row",
-       "label": "Vow 7 (Tier 6)",
+       "label": "Vow 7",
        "ctl": "pick",
        "md": "",
        "tip": "A Vow of your Code and the Discipline it gives.",
-       "opts": [
-        {
-         "name": "Vow of Peace",
-         "text": "**Keep it:** never strike first. **Discipline:** when you're attacked, your Unarmed Strike back adds 1 Boost die and +1 ᴅᴍɢ."
-        },
-        {
-         "name": "Vow of Poverty",
-         "text": "**Keep it:** own nothing but what you carry. **Discipline:** you need no armor; you have #Block (1 All) without it."
-        },
-        {
-         "name": "Vow of Silence",
-         "text": "**Keep it:** speak only when it truly matters. **Discipline:** you can't be heard moving, and you add 1 Boost die to **Sneak Past**."
-        },
-        {
-         "name": "Vow of Truth",
-         "text": "**Keep it:** never lie. **Discipline:** you always know when you're lied to."
-        },
-        {
-         "name": "Vow of Stillness",
-         "text": "**Keep it:** meditate every day. **Discipline:** you clear 1 extra Condition when you Make Camp."
-        },
-        {
-         "name": "Vow of Service",
-         "text": "**Keep it:** help anyone who asks. **Discipline:** **Aid Another** gives 1 Boost die and costs you nothing."
-        },
-        {
-         "name": "Vow of the Open Road",
-         "text": "**Keep it:** never sleep two nights in the same place. **Discipline:** you never get lost, and **Undertake a Perilous Journey** adds +1."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Vow and its Discipline below."
-        }
-       ]
+       "grp": "Vow",
+       "lv": 10,
+       "from": 2
       },
       {
        "t": "row",
        "label": "Custom Vow",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it and its Discipline here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "A Vow of your Code and the Discipline it gives.",
+       "label": "Vow 8",
+       "grp": "Vow",
+       "feat": "Another Vow",
+       "from": 2
       }
-     ]
+     ],
+     "noun": "Vow"
     },
     "extras": [],
     "growth": {
@@ -9634,8 +8270,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#722b7c",
-    "unfinished": true
+    "color": "#722b7c"
    },
    {
     "id": "outlander",
@@ -9644,24 +8279,22 @@ window.BH_RULES = {
     "title": "The Outlander",
     "blurb": "A wanderer from the far edges of the map, who survives by grit, wits, and dirty tricks.",
     "namesHint": "e.g. Ash, Brannoc, Corra, Dusk, Hale, Kestrel, Marrow, Oda, Rook, Sable, Tarrin, Wren",
-    "hopeFeature": "**Second Wind:** Once per Scene, spend 2 Advantage: regain all your spent Focus.",
+    "hopeFeature": "**Second Wind:** at Level 3. **Maneuver.** Once per Session, regain all your Focus and 2 HP.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 1,
     "hpBase": 9,
     "color": "#744f34",
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Outlander",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Survivor's Focus",
      "tierMax": 6,
-     "notes": [
-      "Focus\nYou have Focus equal to your Tier + 1. Their size is d4 at Tier 1 and 2, d6 at Tier 3 and 4, and d8 from Tier 5. Spend one and it's gone until you Make Camp. Any Focus die you spend can be rolled once, even if you only need it as a cost."
-     ],
+     "notes": [],
      "blocks": [
       {
        "t": "text",
-       "md": "You've survived the places no one else goes, and you've learned to pick your moment. You have **Focus** equal to your **Tier + 1**, regained when you **Make Camp**. Spend Focus to do any of these:\n✦ **Steady Aim:** before you roll an attack, add 1 {boost} die (2 {boost} dice from Tier 5).\n✦ **Dirty Hit:** when an attack hits, it deals +1 ᴅᴍɢ (+2 from Tier 3, +3 from Tier 5).\n✦ **To the Front:** when danger first breaks out, make your first Move before the Oracle's first warning lands, and move up to #Room for free.\n✦ **Practiced Hand:** before you roll a Move that uses one of your Traits, add 1 {boost} die.\n\n**Traveler:** you climb and swim as easily as you walk, and long roads never slow you."
+       "md": "You've survived places no one else goes, and you've learned to pick your moment. You have **2 Focus**, and 1 more at Levels 3, 5, 7, 9 and 10. You regain it all when you *Make Camp*, and 1 when you *Take a Breather*.\n\nSpend 1 Focus to do 1 of these:\n\n- *Steady Aim:* before you roll an attack, add 1 {boost} die (2 from Level 9)\n- *Dirty Hit:* when you hit, deal +1 ᴅᴍɢ (+2 from Level 9)\n- *To the Front:* when danger breaks out, move up to #Room for free, before anything else happens\n- *Practiced Hand:* before you roll a Move one of your Traits helps with, add 1 more {boost} die\n\n**Traveler:** you climb and swim as easily as you walk, and long roads never give you Exhausted."
       },
       {
        "t": "row",
@@ -9669,8 +8302,13 @@ window.BH_RULES = {
        "ctl": "pips",
        "md": "",
        "tip": "Fill a box each time you spend 1 Focus. They clear when you Make Camp.",
-       "pips": "R+1",
-       "refill": "camp"
+       "pips": "L+1",
+       "refill": "camp",
+       "breather": 1,
+       "plus": {
+        "Deep Focus": 2,
+        "Lone Wolf": 1
+       }
       },
       {
        "t": "h",
@@ -9678,7 +8316,7 @@ window.BH_RULES = {
       },
       {
        "t": "text",
-       "md": "Choose 1 Gimmick now, and a second when your Tier reaches 4. Each spends 1 Focus."
+       "md": "Choose 1 **Gimmick** now, and a second at Level 7. Each use spends 1 Focus."
       },
       {
        "t": "row",
@@ -9686,57 +8324,40 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "Your favorite dirty trick.",
+       "grp": "Gimmick",
+       "lv": 1,
        "opts": [
         {
          "name": "Patient Counter",
-         "text": "When a #Foe in #Touch attacks you, hit or miss, spend 1 Focus to strike back right away: deal your Primary weapon's ᴅᴍɢ. If it drops the #Foe, regain the die."
+         "text": "**Reaction.** When a foe in #Touch attacks you, hit or miss, spend 1 Focus to deal your weapon's ᴅᴍɢ to it at once."
         },
         {
          "name": "While They're Down",
-         "text": "When you hit a #Foe that has already lost HP, spend 1 Focus to deal +2 ᴅᴍɢ. Once per Move. If it drops the #Foe, regain the die."
+         "text": "When you hit a foe that has already lost HP, spend 1 Focus to deal +2 ᴅᴍɢ."
         },
         {
          "name": "Wild Strike",
-         "text": "When you hit with an attack, spend 1 Focus to hit a second #Foe within #Touch of the first and within your weapon's range for the same ᴅᴍɢ. If it drops that #Foe, regain the die."
+         "text": "When you hit, spend 1 Focus to hit a second foe within #Touch of the first for the same ᴅᴍɢ."
         },
         {
          "name": "Read the Fight",
-         "text": "Spend 1 Focus to ask the Oracle one question about a #Foe you can see, as per **Sense Motive**. It answers truthfully, and your next roll against it adds 1 {boost} die."
+         "text": "**Maneuver.** Spend 1 Focus to ask the Oracle 1 question about a foe you can see. Your next roll against it adds 1 {boost} die."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Gimmick below, worked out with the Oracle to cost 1 Focus and pay off about as much as the others."
+         "name": "Sand in the Eyes",
+         "text": "**Maneuver.** Spend 1 Focus on a foe in #Touch. It's **Harried** and **Vulnerable** until the round ends."
         }
        ]
       },
       {
        "t": "row",
-       "label": "Second Gimmick (Tier 4)",
+       "label": "Gimmick 2",
        "ctl": "pick",
        "md": "",
-       "tip": "Your second dirty trick, from Tier 4.",
-       "opts": [
-        {
-         "name": "Patient Counter",
-         "text": "When a #Foe in #Touch attacks you, hit or miss, spend 1 Focus to strike back right away: deal your Primary weapon's ᴅᴍɢ. If it drops the #Foe, regain the die."
-        },
-        {
-         "name": "While They're Down",
-         "text": "When you hit a #Foe that has already lost HP, spend 1 Focus to deal +2 ᴅᴍɢ. Once per Move. If it drops the #Foe, regain the die."
-        },
-        {
-         "name": "Wild Strike",
-         "text": "When you hit with an attack, spend 1 Focus to hit a second #Foe within #Touch of the first and within your weapon's range for the same ᴅᴍɢ. If it drops that #Foe, regain the die."
-        },
-        {
-         "name": "Read the Fight",
-         "text": "Spend 1 Focus to ask the Oracle one question about a #Foe you can see, as per **Sense Motive**. It answers truthfully, and your next roll against it adds 1 {boost} die."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Gimmick below, worked out with the Oracle to cost 1 Focus and pay off about as much as the others."
-        }
-       ]
+       "tip": "Your favorite dirty trick.",
+       "grp": "Gimmick",
+       "lv": 7,
+       "from": 4
       },
       {
        "t": "h",
@@ -9744,7 +8365,7 @@ window.BH_RULES = {
       },
       {
        "t": "text",
-       "md": "The land that made you. Choose 1 Teaching now, a second at Tier 3, and a third at Tier 5."
+       "md": "The land that made you. Choose 1 **Teaching** now, and 1 more at Levels 5 and 9."
       },
       {
        "t": "row",
@@ -9752,119 +8373,93 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "Who or what taught you to survive out there.",
+       "grp": "Teaching",
+       "lv": 1,
        "opts": [
         {
          "name": "Skirmisher",
-         "text": "You never get stuck in a fight. Once per Scene, after you make an attack, move to any range up to #Room for free, even through #Foes. Spending 1 Focus on an attack also gives your next Face the Odds 1 Boost die."
+         "text": "Once per Scene, after you attack, move up to #Room for free, even past foes. They can't land their warned attack on you."
         },
         {
          "name": "Shade Walker",
-         "text": "You see in the dark as if it were dim light. When you Sneak Past or attack from hiding, you can spend 1 Focus to upgrade 1 die on that roll. Darkness counts as partial cover for you."
+         "text": "You see in the dark as if it were dim light. When you *Sneak Past* or attack from hiding, spend 1 Focus to upgrade 1 die."
         },
         {
          "name": "Hereafter",
-         "text": "You hunt what shouldn't walk. Your attacks gain #Bane (#Undead) and #Bane (#Fiend). When a #Foe drops within #Room of you, you can spend 1 Focus to learn one true thing about whatever animated or sent it."
+         "text": "You hunt what shouldn't walk. Your hits deal +1 ᴅᴍɢ to #Undead and #Fiends. When one drops within #Room, spend 1 Focus to learn who raised or sent it."
         },
         {
          "name": "Beast Tracker",
-         "text": "Name a creature type you've hunted. When you track or study one, roll with 1 Boost die. Spending 1 Focus against one also makes it **[[Vulnerable]]** until the end of your next Move."
+         "text": "Name a kind of creature you've hunted. Add 1 {boost} die to track or study it. **Maneuver.** Spend 1 Focus to make one **Vulnerable** until the round ends."
         },
         {
          "name": "Seafarer",
-         "text": "You move on ships, ropes, and rigging as easily as on land, and you can swim in armor. On any unsteady ground (a deck, a rope, ice), spend 1 Focus to knock a #Foe in #Touch prone or overboard instead of dealing ᴅᴍɢ."
+         "text": "You're at home on ships and ropes, and can swim in armor. On unsteady ground, spend 1 Focus when you hit to knock the foe Prone or overboard."
         },
         {
          "name": "Wildlander",
-         "text": "When you lead an **Undertake a Perilous Journey**, add 1 Boost die on the roll. When you **Make Camp** in the wild, you and your #Members never go without Provisions; you forage enough for one meal."
+         "text": "Add 1 {boost} die when you lead an *Undertake a Perilous Journey*. When you *Make Camp* in the wild, nobody needs to spend Provisions."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Teaching below: the kind of land, foe, or life that made you, and what it lets you do with 1 Focus."
+         "name": "Mountain-Born",
+         "text": "Heights, thin air and cold never trouble you. When you'd be pushed, dropped or knocked Prone, spend 1 Focus to stay where you are."
+        },
+        {
+         "name": "Borderlander",
+         "text": "You speak a few words of every tongue near the border, and know the customs. Add 1 {boost} die to your first *Pull Strings* with strangers in a new place."
         }
        ]
       },
       {
        "t": "row",
-       "label": "Second Teaching (Tier 3)",
+       "label": "Teaching 2",
        "ctl": "pick",
        "md": "",
-       "tip": "Another Teaching, from Tier 3.",
-       "opts": [
-        {
-         "name": "Skirmisher",
-         "text": "You never get stuck in a fight. Once per Scene, after you make an attack, move to any range up to #Room for free, even through #Foes. Spending 1 Focus on an attack also gives your next Face the Odds 1 Boost die."
-        },
-        {
-         "name": "Shade Walker",
-         "text": "You see in the dark as if it were dim light. When you Sneak Past or attack from hiding, you can spend 1 Focus to upgrade 1 die on that roll. Darkness counts as partial cover for you."
-        },
-        {
-         "name": "Hereafter",
-         "text": "You hunt what shouldn't walk. Your attacks gain #Bane (#Undead) and #Bane (#Fiend). When a #Foe drops within #Room of you, you can spend 1 Focus to learn one true thing about whatever animated or sent it."
-        },
-        {
-         "name": "Beast Tracker",
-         "text": "Name a creature type you've hunted. When you track or study one, roll with 1 Boost die. Spending 1 Focus against one also makes it **[[Vulnerable]]** until the end of your next Move."
-        },
-        {
-         "name": "Seafarer",
-         "text": "You move on ships, ropes, and rigging as easily as on land, and you can swim in armor. On any unsteady ground (a deck, a rope, ice), spend 1 Focus to knock a #Foe in #Touch prone or overboard instead of dealing ᴅᴍɢ."
-        },
-        {
-         "name": "Wildlander",
-         "text": "When you lead an **Undertake a Perilous Journey**, add 1 Boost die on the roll. When you **Make Camp** in the wild, you and your #Members never go without Provisions; you forage enough for one meal."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Teaching below: the kind of land, foe, or life that made you, and what it lets you do with 1 Focus."
-        }
-       ]
+       "tip": "Who or what taught you to survive out there.",
+       "grp": "Teaching",
+       "lv": 5,
+       "from": 8
       },
       {
        "t": "row",
-       "label": "Third Teaching (Tier 5)",
+       "label": "Teaching 3",
        "ctl": "pick",
        "md": "",
-       "tip": "Another Teaching, from Tier 5.",
-       "opts": [
-        {
-         "name": "Skirmisher",
-         "text": "You never get stuck in a fight. Once per Scene, after you make an attack, move to any range up to #Room for free, even through #Foes. Spending 1 Focus on an attack also gives your next Face the Odds 1 Boost die."
-        },
-        {
-         "name": "Shade Walker",
-         "text": "You see in the dark as if it were dim light. When you Sneak Past or attack from hiding, you can spend 1 Focus to upgrade 1 die on that roll. Darkness counts as partial cover for you."
-        },
-        {
-         "name": "Hereafter",
-         "text": "You hunt what shouldn't walk. Your attacks gain #Bane (#Undead) and #Bane (#Fiend). When a #Foe drops within #Room of you, you can spend 1 Focus to learn one true thing about whatever animated or sent it."
-        },
-        {
-         "name": "Beast Tracker",
-         "text": "Name a creature type you've hunted. When you track or study one, roll with 1 Boost die. Spending 1 Focus against one also makes it **[[Vulnerable]]** until the end of your next Move."
-        },
-        {
-         "name": "Seafarer",
-         "text": "You move on ships, ropes, and rigging as easily as on land, and you can swim in armor. On any unsteady ground (a deck, a rope, ice), spend 1 Focus to knock a #Foe in #Touch prone or overboard instead of dealing ᴅᴍɢ."
-        },
-        {
-         "name": "Wildlander",
-         "text": "When you lead an **Undertake a Perilous Journey**, add 1 Boost die on the roll. When you **Make Camp** in the wild, you and your #Members never go without Provisions; you forage enough for one meal."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Teaching below: the kind of land, foe, or life that made you, and what it lets you do with 1 Focus."
-        }
-       ]
+       "tip": "Who or what taught you to survive out there.",
+       "grp": "Teaching",
+       "lv": 9,
+       "from": 8
       },
       {
        "t": "row",
        "label": "Custom Gimmick or Teaching",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "Your favorite dirty trick.",
+       "label": "Gimmick 3",
+       "grp": "Gimmick",
+       "feat": "New Gimmick",
+       "from": 4
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "Who or what taught you to survive out there.",
+       "label": "Teaching 4",
+       "grp": "Teaching",
+       "feat": "Many Roads",
+       "from": 8
       }
-     ]
+     ],
+     "noun": "Teaching"
     },
     "extras": [],
     "growth": {
@@ -9874,8 +8469,7 @@ window.BH_RULES = {
       "✦ Hard Lesson: Did the wild, a #Foe, or the road teach you something by nearly killing you?"
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
-    },
-    "unfinished": true
+    }
    },
    {
     "id": "planewalker",
@@ -10150,13 +8744,13 @@ window.BH_RULES = {
     "title": "The Rider",
     "blurb": "You and your Mount move as one. Together you're faster, stronger, and braver than either alone.",
     "namesHint": "e.g. Ayla, Bastien, Caspar, Dunya, Kaeso, Mirela, Taro, Wren",
-    "hopeFeature": "**As One:** Spend 4 Advantage: until the Scene ends, you and your Mount share one HP pool (both your HP added together).",
+    "hopeFeature": "**As One:** at Level 3. **Maneuver.** Once per Scene, until the next round ends, you and your Mount can't be hit by the same foe twice, you Charge without moving, and your attacks add 1 {boost} die.",
     "casting": "Cannot Cast",
     "castMode": "none",
     "vig": 1,
     "hpBase": 10,
     "tags": "#Being, #Classed, #Companion, #Humanoid, #Intelligent, #Member, #Player, #Rider",
-    "done": false,
+    "done": true,
     "move": {
      "name": "Bonded Mount",
      "tierMax": 6,
@@ -10164,7 +8758,7 @@ window.BH_RULES = {
      "blocks": [
       {
        "t": "text",
-       "md": "You have a **Mount**: a #Companion and #Mount. Name it and say what it is (horse, giant lizard, griffon, war-boar...). Its HP is 6 + 2 × your Tier, and it heals when you do.\n\nWhile riding:\n✦ **Charge:** when you move at least a range before attacking, your attack adds your Mount's speed: +1 ᴅᴍɢ, and the #Foe is knocked back or **[[Prone]]**.\n✦ Your Mount's moves are yours: **Break Away** and **Give Chase** add 1 Boost die.\n✦ When you'd take ᴅᴍɢ, your Mount can take it instead, and the other way around.\n\nYour Mount has **2 Traits**, and gains 1 more each time your Tier rises."
+       "md": "You and your **Mount** move as one. It's a #Companion and #Mount. Name it and say what it is: a horse, a giant lizard, a griffon, a war-boar.\n\nYour Mount has **8 HP**, and 2 more at Levels 3, 5, 7, 9 and 10. It never rolls, and foes can warn attacks on it. It's back at full HP when you *Make Camp*. At 0 HP it's out until then.\n\nWhile you ride:\n\n- **Fast:** you can move 2 hexes with 1 *Reposition*\n- **Charge:** when you move at least 1 hex and then hit in melee this turn, deal +1 ᴅᴍɢ. Spend 2 Advantage to knock the foe Prone\n- **Get away:** add 1 {boost} die when you *Break Away* or *Give Chase*\n- **Brave heart:** as a **Reaction**, once per round, your Mount takes a hit meant for you, or you take one meant for it\n\nYour Mount has **2 Traits**, and gains 1 more at Levels 3, 5, 7, 9 and 10."
       },
       {
        "t": "row",
@@ -10178,7 +8772,17 @@ window.BH_RULES = {
        "label": "Mount HP",
        "ctl": "num",
        "md": "",
-       "tip": "Your Mount's HP (6 + 2 × your Rank)."
+       "tip": "Your Mount's HP: 8, and 2 more at Levels 3, 5, 7, 9 and 10.",
+       "of": [
+        6,
+        2
+       ],
+       "refill": "camp",
+       "plus": {
+        "Warhorse": 0,
+        "Hardy Stock": 4,
+        "Beast of Legend": 4
+       }
       },
       {
        "t": "row",
@@ -10186,38 +8790,48 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Mount special.",
+       "grp": "Mount Trait",
+       "lv": 1,
        "opts": [
         {
          "name": "Warhorse",
-         "text": "Your Mount has +4 HP and kicks for 1 ᴅᴍɢ."
+         "text": "When you Charge, your Mount kicks or bites too: the foe takes 1 more ᴅᴍɢ."
         },
         {
          "name": "Swift",
-         "text": "Your Mount moves two ranges for free, and you can't be caught when you **Break Away** on it."
+         "text": "Once per Scene, you and your Mount cross up to #Horizon in 1 move, and nothing on the ground can keep up."
         },
         {
          "name": "Sure-Footed",
-         "text": "Your Mount ignores difficult terrain and can climb cliffs and walls."
+         "text": "Rough ground doesn't slow your Mount, and it can climb steep slopes and leap wide gaps."
         },
         {
          "name": "Skyborne",
-         "text": "Your Mount can fly."
+         "text": "Your Mount can fly or glide. When it takes ᴅᴍɢ in the air, it must land this round."
         },
         {
          "name": "Fearless",
-         "text": "Your Mount never panics, and you add 1 Boost die against **[[Afraid]]** while riding."
+         "text": "Your Mount never panics. While you ride, you can't take Afraid."
         },
         {
          "name": "Armored Barding",
-         "text": "Your Mount has #Block (1 Physical)."
+         "text": "Your Mount wears armor with #Block (1 Physical) and 3 Uses. It protects both of you while you ride."
         },
         {
          "name": "Wise Steed",
-         "text": "Your Mount understands speech, fetches help, and remembers every road it's walked."
+         "text": "Your Mount understands speech, comes when you whistle, fetches help and remembers every road."
         },
         {
-         "name": "Custom",
-         "text": "Write your own Mount trait below."
+         "name": "Strong Back",
+         "text": "Your Mount carries 3 people, or a heavy load, and is no slower for it."
+        },
+        {
+         "name": "Swimmer",
+         "text": "Your Mount swims as fast as it runs, and can dive with you for a few minutes."
+        },
+        {
+         "name": "Trample",
+         "text": "Once per Scene, when you ride through a hex full of Mobs, 2 of them drop."
         }
        ]
       },
@@ -10227,254 +8841,80 @@ window.BH_RULES = {
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Mount special.",
-       "opts": [
-        {
-         "name": "Warhorse",
-         "text": "Your Mount has +4 HP and kicks for 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Swift",
-         "text": "Your Mount moves two ranges for free, and you can't be caught when you **Break Away** on it."
-        },
-        {
-         "name": "Sure-Footed",
-         "text": "Your Mount ignores difficult terrain and can climb cliffs and walls."
-        },
-        {
-         "name": "Skyborne",
-         "text": "Your Mount can fly."
-        },
-        {
-         "name": "Fearless",
-         "text": "Your Mount never panics, and you add 1 Boost die against **[[Afraid]]** while riding."
-        },
-        {
-         "name": "Armored Barding",
-         "text": "Your Mount has #Block (1 Physical)."
-        },
-        {
-         "name": "Wise Steed",
-         "text": "Your Mount understands speech, fetches help, and remembers every road it's walked."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Mount trait below."
-        }
-       ]
+       "grp": "Mount Trait",
+       "lv": 1,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Mount Trait 3 (Tier 2)",
+       "label": "Mount Trait 3",
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Mount special.",
-       "opts": [
-        {
-         "name": "Warhorse",
-         "text": "Your Mount has +4 HP and kicks for 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Swift",
-         "text": "Your Mount moves two ranges for free, and you can't be caught when you **Break Away** on it."
-        },
-        {
-         "name": "Sure-Footed",
-         "text": "Your Mount ignores difficult terrain and can climb cliffs and walls."
-        },
-        {
-         "name": "Skyborne",
-         "text": "Your Mount can fly."
-        },
-        {
-         "name": "Fearless",
-         "text": "Your Mount never panics, and you add 1 Boost die against **[[Afraid]]** while riding."
-        },
-        {
-         "name": "Armored Barding",
-         "text": "Your Mount has #Block (1 Physical)."
-        },
-        {
-         "name": "Wise Steed",
-         "text": "Your Mount understands speech, fetches help, and remembers every road it's walked."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Mount trait below."
-        }
-       ]
+       "grp": "Mount Trait",
+       "lv": 3,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Mount Trait 4 (Tier 3)",
+       "label": "Mount Trait 4",
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Mount special.",
-       "opts": [
-        {
-         "name": "Warhorse",
-         "text": "Your Mount has +4 HP and kicks for 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Swift",
-         "text": "Your Mount moves two ranges for free, and you can't be caught when you **Break Away** on it."
-        },
-        {
-         "name": "Sure-Footed",
-         "text": "Your Mount ignores difficult terrain and can climb cliffs and walls."
-        },
-        {
-         "name": "Skyborne",
-         "text": "Your Mount can fly."
-        },
-        {
-         "name": "Fearless",
-         "text": "Your Mount never panics, and you add 1 Boost die against **[[Afraid]]** while riding."
-        },
-        {
-         "name": "Armored Barding",
-         "text": "Your Mount has #Block (1 Physical)."
-        },
-        {
-         "name": "Wise Steed",
-         "text": "Your Mount understands speech, fetches help, and remembers every road it's walked."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Mount trait below."
-        }
-       ]
+       "grp": "Mount Trait",
+       "lv": 5,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Mount Trait 5 (Tier 4)",
+       "label": "Mount Trait 5",
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Mount special.",
-       "opts": [
-        {
-         "name": "Warhorse",
-         "text": "Your Mount has +4 HP and kicks for 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Swift",
-         "text": "Your Mount moves two ranges for free, and you can't be caught when you **Break Away** on it."
-        },
-        {
-         "name": "Sure-Footed",
-         "text": "Your Mount ignores difficult terrain and can climb cliffs and walls."
-        },
-        {
-         "name": "Skyborne",
-         "text": "Your Mount can fly."
-        },
-        {
-         "name": "Fearless",
-         "text": "Your Mount never panics, and you add 1 Boost die against **[[Afraid]]** while riding."
-        },
-        {
-         "name": "Armored Barding",
-         "text": "Your Mount has #Block (1 Physical)."
-        },
-        {
-         "name": "Wise Steed",
-         "text": "Your Mount understands speech, fetches help, and remembers every road it's walked."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Mount trait below."
-        }
-       ]
+       "grp": "Mount Trait",
+       "lv": 7,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Mount Trait 6 (Tier 5)",
+       "label": "Mount Trait 6",
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Mount special.",
-       "opts": [
-        {
-         "name": "Warhorse",
-         "text": "Your Mount has +4 HP and kicks for 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Swift",
-         "text": "Your Mount moves two ranges for free, and you can't be caught when you **Break Away** on it."
-        },
-        {
-         "name": "Sure-Footed",
-         "text": "Your Mount ignores difficult terrain and can climb cliffs and walls."
-        },
-        {
-         "name": "Skyborne",
-         "text": "Your Mount can fly."
-        },
-        {
-         "name": "Fearless",
-         "text": "Your Mount never panics, and you add 1 Boost die against **[[Afraid]]** while riding."
-        },
-        {
-         "name": "Armored Barding",
-         "text": "Your Mount has #Block (1 Physical)."
-        },
-        {
-         "name": "Wise Steed",
-         "text": "Your Mount understands speech, fetches help, and remembers every road it's walked."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Mount trait below."
-        }
-       ]
+       "grp": "Mount Trait",
+       "lv": 9,
+       "from": 3
       },
       {
        "t": "row",
-       "label": "Mount Trait 7 (Tier 6)",
+       "label": "Mount Trait 7",
        "ctl": "pick",
        "md": "",
        "tip": "What makes your Mount special.",
-       "opts": [
-        {
-         "name": "Warhorse",
-         "text": "Your Mount has +4 HP and kicks for 1 ᴅᴍɢ."
-        },
-        {
-         "name": "Swift",
-         "text": "Your Mount moves two ranges for free, and you can't be caught when you **Break Away** on it."
-        },
-        {
-         "name": "Sure-Footed",
-         "text": "Your Mount ignores difficult terrain and can climb cliffs and walls."
-        },
-        {
-         "name": "Skyborne",
-         "text": "Your Mount can fly."
-        },
-        {
-         "name": "Fearless",
-         "text": "Your Mount never panics, and you add 1 Boost die against **[[Afraid]]** while riding."
-        },
-        {
-         "name": "Armored Barding",
-         "text": "Your Mount has #Block (1 Physical)."
-        },
-        {
-         "name": "Wise Steed",
-         "text": "Your Mount understands speech, fetches help, and remembers every road it's walked."
-        },
-        {
-         "name": "Custom",
-         "text": "Write your own Mount trait below."
-        }
-       ]
+       "grp": "Mount Trait",
+       "lv": 10,
+       "from": 3
       },
       {
        "t": "row",
        "label": "Custom Trait",
        "ctl": "write",
        "md": "",
-       "tip": "If you chose Custom, write it here."
+       "tip": "Your own. To add another, choose My own in the list.",
+       "old": 1
+      },
+      {
+       "t": "row",
+       "ctl": "pick",
+       "md": "",
+       "tip": "What makes your Mount special.",
+       "label": "Mount Trait 8",
+       "grp": "Mount Trait",
+       "feat": "Well Trained",
+       "from": 3
       }
-     ]
+     ],
+     "noun": "Mount Trait"
     },
     "extras": [],
     "growth": {
@@ -10485,8 +8925,7 @@ window.BH_RULES = {
      ],
      "filled": "✷ When Growth is filled: Advance your starting Move to its next Tier and gain its benefits."
     },
-    "color": "#31318b",
-    "unfinished": true
+    "color": "#31318b"
    },
    {
     "id": "runescribe",
@@ -23375,6 +21814,1425 @@ window.BH_RULES = {
       {
        "name": "Crackpot",
        "text": "Push a Gadget before you roll: add 2 {boost} dice. It Breaks after the roll, and nothing can stop that."
+      }
+     ]
+    },
+    "adept": {
+     "key": "Willpower",
+     "suggested": {
+      "Willpower": 3,
+      "Brawn": 2,
+      "Agility": 2,
+      "Presence": 2,
+      "Intellect": 1,
+      "Cunning": 1
+     },
+     "training": [
+      "Brawling",
+      "Acrobatics",
+      "Running",
+      "Climbing",
+      "Lifting",
+      "Religion",
+      "Medicine"
+     ],
+     "levels": [
+      "Inner Power (2 Techniques)",
+      "A Feat",
+      "Perfect Form · 1 more Ki and Technique",
+      "A Feat",
+      "1 more Ki and Technique",
+      "A Feat",
+      "A Class Feature · 1 more Ki and Technique",
+      "A Feat",
+      "1 more Ki and Technique",
+      "1 more Ki and Technique · Body of Light or One Perfect Strike"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Another Form",
+       "text": "Learn 1 more Technique."
+      },
+      {
+       "name": "Deep Breath",
+       "text": "You have 2 more Ki."
+      },
+      {
+       "name": "Catch the Arrow",
+       "text": "**Reaction.** Once per Scene, when a ranged attack would hit you, it misses. You can throw what you caught back for 1 ᴅᴍɢ."
+      },
+      {
+       "name": "Empty Cup",
+       "text": "When you *Make Camp*, swap 1 Technique you know for another."
+      },
+      {
+       "name": "Light as a Leaf",
+       "text": "You take no ᴅᴍɢ from falling, and can run across water or up a wall as long as you don't stop there."
+      },
+      {
+       "name": "Loosen the Joints",
+       "text": "No rope, chain or grip holds you for long. Add 2 {boost} dice when you get free of Pinned."
+      },
+      {
+       "name": "Read the Stance",
+       "text": "When you watch someone move, ask the Oracle 1: who trained them, where are they hurt, or are they better than you?"
+      },
+      {
+       "name": "Fist of Iron",
+       "text": "Your Unarmed Strikes can break doors, chains and stone, and count as magical when that helps."
+      }
+     ],
+     "features": [
+      {
+       "name": "Flurry",
+       "text": "Once per round, when you roll 2 or more Advantage on an Unarmed Strike that hits, deal +2 ᴅᴍɢ."
+      },
+      {
+       "name": "Ki Shield",
+       "text": "Once per Scene, use Iron Body for a #Companion within #Step. You don't need to know the Technique."
+      },
+      {
+       "name": "Clear Mind",
+       "text": "Afraid and Angry add nothing to your battle Moves."
+      },
+      {
+       "name": "Unbroken Flow",
+       "text": "The first Technique you use each fight costs no Ki."
+      },
+      {
+       "name": "Master's Eye",
+       "text": "Once per Scene, upgrade 1 die on an Unarmed Strike against a foe you've already hit."
+      },
+      {
+       "name": "Inner Fire",
+       "text": "You don't need food, drink or sleep for up to 7 days, and cold and heat never give you Exhausted."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Body of Light",
+       "text": "Once per Session, until the Scene ends, your Techniques cost no Ki."
+      },
+      {
+       "name": "One Perfect Strike",
+       "text": "Once per Scene, when you hit with an Unarmed Strike, spend any amount of Ki to deal +1 ᴅᴍɢ for each."
+      }
+     ],
+     "signature": {
+      "name": "Perfect Form",
+      "level": 3,
+      "text": "**Maneuver.** Once per Session, regain all your Ki and clear all your Strain."
+     },
+     "keepStartingMove": true,
+     "page": "*Your body is a discipline. Breath, balance, and inner power turn your fists into weapons and your will into armor.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Adepts pick Willpower.\n- **HP:** 8\n- **Suggested Stats:** Willpower 3, Brawn 2, Agility 2, Presence 2, Intellect 1, Cunning 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Brawling, Acrobatics, Running, Climbing, Lifting, Religion, Medicine\n- **Suggested Traits:** Calm, Patient, Stern, Watchful, Brave, Devout\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Inner Power\n\nYou've trained your body until it obeys like a weapon. Your **Unarmed Strikes** deal **2 ᴅᴍɢ** and roll your **Key Stat** when you *Trade Blows* or make an *All Out Attack*.\n\nYou have **2 Ki**, and 1 more at Levels 3, 5, 7, 9 and 10. You spend it on your **Techniques**. You regain all your Ki when you *Make Camp*, and 1 when you *Take a Breather* or roll a Triumph.\n\nYou know **2 Techniques**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Technique | What it does |\n| --- | --- |\n| **Flowing Step** | **Maneuver.** Spend 1 Ki to move up to #Room, over walls, gaps or water. The foes you leave can't land their warned attack on you. |\n| **Iron Body** | **Reaction.** Spend 1 Ki when you're hit to take 2 less ᴅᴍɢ. This can bring it to 0. |\n| **Thousand Hands** | When you hit with an Unarmed Strike, spend 1 Ki to hit a second foe within #Touch for the same ᴅᴍɢ. |\n| **Stillness** | **Maneuver.** Spend 1 Ki to clear 1 Condition, or to end Suffering on yourself. |\n| **Pressure Point** | When you hit with an Unarmed Strike, spend 1 Ki to numb the foe. It's **Harried** and **Slowed** until the next round ends. |\n| **Ki Blast** | Spend 1 Ki to make an attack with your Unarmed Strike against a foe within #Field. |\n| **Heightened Senses** | **Maneuver.** Spend 1 Ki. Until the Scene ends you see in darkness and through illusions, and nothing can surprise you. |\n| **Rooted Stance** | **Maneuver.** Spend 1 Ki. Until you move, nothing can push you or knock you Prone, and your Unarmed Strikes add 1 {boost} die. |\n| **Open Palm** | When you hit with an Unarmed Strike, spend 1 Ki to throw the foe to #Step and knock it Prone. |\n| **Borrowed Breath** | **Maneuver.** Spend 1 Ki and touch a #Companion. They regain 1 HP and clear 1 Strain. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Open Hand** | You start with 2 Techniques and 2 Ki. |\n| **Weapon Form** | Name 1 kind of melee weapon. It rolls your Key Stat, and works with your Techniques like an Unarmed Strike. |\n| **Stone Body** | You have 1 less Ki. Your bare skin counts as armor with #Block (1 Physical) and 3 Uses, as long as you wear none. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Inner Power (2 Techniques) |\n| 2 | A Feat |\n| 3 | Perfect Form · 1 more Ki and Technique |\n| 4 | A Feat |\n| 5 | 1 more Ki and Technique |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Ki and Technique |\n| 8 | A Feat |\n| 9 | 1 more Ki and Technique |\n| 10 | 1 more Ki and Technique · Body of Light or One Perfect Strike |\n\n### Level 3: Perfect Form\n\n**Maneuver.** Once per Session, regain all your Ki and clear all your Strain.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Another Form** | Learn 1 more Technique. |\n| **Deep Breath** | You have 2 more Ki. |\n| **Catch the Arrow** | **Reaction.** Once per Scene, when a ranged attack would hit you, it misses. You can throw what you caught back for 1 ᴅᴍɢ. |\n| **Empty Cup** | When you *Make Camp*, swap 1 Technique you know for another. |\n| **Light as a Leaf** | You take no ᴅᴍɢ from falling, and can run across water or up a wall as long as you don't stop there. |\n| **Loosen the Joints** | No rope, chain or grip holds you for long. Add 2 {boost} dice when you get free of Pinned. |\n| **Read the Stance** | When you watch someone move, ask the Oracle 1: who trained them, where are they hurt, or are they better than you? |\n| **Fist of Iron** | Your Unarmed Strikes can break doors, chains and stone, and count as magical when that helps. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Flurry** | Once per round, when you roll 2 or more Advantage on an Unarmed Strike that hits, deal +2 ᴅᴍɢ. |\n| **Ki Shield** | Once per Scene, use Iron Body for a #Companion within #Step. You don't need to know the Technique. |\n| **Clear Mind** | Afraid and Angry add nothing to your battle Moves. |\n| **Unbroken Flow** | The first Technique you use each fight costs no Ki. |\n| **Master's Eye** | Once per Scene, upgrade 1 die on an Unarmed Strike against a foe you've already hit. |\n| **Inner Fire** | You don't need food, drink or sleep for up to 7 days, and cold and heat never give you Exhausted. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Body of Light** | Once per Session, until the Scene ends, your Techniques cost no Ki. |\n| **One Perfect Strike** | Once per Scene, when you hit with an Unarmed Strike, spend any amount of Ki to deal +1 ᴅᴍɢ for each. |\n",
+     "versions": [
+      {
+       "name": "Open Hand",
+       "text": "You start with 2 Techniques and 2 Ki."
+      },
+      {
+       "name": "Weapon Form",
+       "text": "Name 1 kind of melee weapon. It rolls your Key Stat, and works with your Techniques like an Unarmed Strike."
+      },
+      {
+       "name": "Stone Body",
+       "text": "You have 1 less Ki. Your bare skin counts as armor with #Block (1 Physical) and 3 Uses, as long as you wear none."
+      }
+     ]
+    },
+    "berserker": {
+     "key": "Brawn",
+     "suggested": {
+      "Brawn": 3,
+      "Agility": 2,
+      "Willpower": 2,
+      "Presence": 2,
+      "Intellect": 1,
+      "Cunning": 1
+     },
+     "training": [
+      "Axes",
+      "Brawling",
+      "Swordplay",
+      "Lifting",
+      "Intimidation",
+      "Running",
+      "Hunting"
+     ],
+     "levels": [
+      "Rage (2 Rage Gifts)",
+      "A Feat",
+      "Unleashed · 1 more Fury and Rage Gift",
+      "A Feat",
+      "1 more Fury and Rage Gift",
+      "A Feat",
+      "A Class Feature · 1 more Fury and Rage Gift",
+      "A Feat",
+      "1 more Fury and Rage Gift",
+      "1 more Fury and Rage Gift · Avatar of Ruin or Heart of the Storm"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "More Rage",
+       "text": "Learn 1 more Rage Gift."
+      },
+      {
+       "name": "Deep Anger",
+       "text": "You can hold 2 more Fury."
+      },
+      {
+       "name": "Calm After",
+       "text": "When you *Take a Breather*, you can clear Angry and Exhausted together."
+      },
+      {
+       "name": "Scars Tell Stories",
+       "text": "Add 1 {boost} die when you threaten someone who can see what you've lived through."
+      },
+      {
+       "name": "Two Hands, No Shield",
+       "text": "While you hold a #Two-Handed weapon, ignore #Clumsy and #Heavy."
+      },
+      {
+       "name": "Smell of Blood",
+       "text": "When a fight starts, ask the Oracle which foe is closest to dropping."
+      },
+      {
+       "name": "Shake It Off",
+       "text": "**Maneuver.** While Raging, spend 1 Fury to end Suffering on yourself."
+      },
+      {
+       "name": "Old Rage",
+       "text": "Once per Scene, add 1 {boost} die to a roll that isn't an attack because something makes you furious. Say what."
+      }
+     ],
+     "features": [
+      {
+       "name": "Sweeping Blow",
+       "text": "While Raging, spend 1 Fury when you hit in melee to deal the same ᴅᴍɢ to a second foe within #Touch."
+      },
+      {
+       "name": "Pain Is Fuel",
+       "text": "Each time you take a Wound while Raging, gain 2 Fury instead of 1."
+      },
+      {
+       "name": "Contagious",
+       "text": "While you Rage, #Companions within #Step ignore Afraid."
+      },
+      {
+       "name": "Bone Breaker",
+       "text": "When you roll a Triumph on a melee attack while Raging, the foe's armor is broken until the fight ends."
+      },
+      {
+       "name": "Controlled Burn",
+       "text": "While Raging, you can be careful and quiet, and can end your Rage without losing your Fury until the Scene ends."
+      },
+      {
+       "name": "Bigger Than You",
+       "text": "You count as one size larger for grabbing, shoving, lifting and throwing. Add 1 {boost} die when you *Wrest Control*."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Avatar of Ruin",
+       "text": "Once per Session, Rage until the Scene ends with no limit to your Fury, and gain 1 at the start of each round."
+      },
+      {
+       "name": "Heart of the Storm",
+       "text": "While Raging, take 1 less ᴅᴍɢ from every hit (at least 1)."
+      }
+     ],
+     "signature": {
+      "name": "Unleashed",
+      "level": 3,
+      "text": "Once per Scene, start Raging without taking a Condition, and gain 2 Fury."
+     },
+     "keepStartingMove": true,
+     "page": "*Something in you burns hotter than pain. When it breaks loose, nothing stands in front of you for long.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Berserkers pick Brawn.\n- **HP:** 10\n- **Suggested Stats:** Brawn 3, Agility 2, Willpower 2, Presence 2, Intellect 1, Cunning 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Axes, Brawling, Swordplay, Lifting, Intimidation, Running, Hunting\n- **Suggested Traits:** Reckless, Proud, Blunt, Stubborn, Brave, Grim\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Rage\n\n**Rage.** As a **Maneuver**, take 1 Condition (Angry or Exhausted) and say what sets you off. Until the Scene ends or you calm down, you're **Raging**:\n\n- Your melee attacks add 1 {boost} die\n- Angry, Exhausted and Afraid add no dice to your rolls and take none away\n- You can't *Sneak Past*, *Cast a Spell* or do anything careful or quiet\n\n**Fury.** While Raging, gain 1 **Fury** each time you lose HP or drop a foe. You can hold 3, and 1 more at Levels 3, 5, 7, 9 and 10. Spend 1 when you hit to deal +1 ᴅᴍɢ, once per hit. When your Rage ends, you lose all your Fury.\n\nYou know **2 Rage Gifts**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Rage Gift | What it does |\n| --- | --- |\n| **Unstoppable** | While Raging, you can't be knocked Prone, Pinned or moved against your will. |\n| **Blood Frenzy** | While Raging, regain 1 HP the first time you drop a foe each round. |\n| **Thick Hide** | **Reaction.** While Raging, spend 1 Fury when you're hit to take 2 less ᴅᴍɢ (at least 1). |\n| **Terrifying** | When you start Raging, every foe within #Step marks 1 Escalation. |\n| **Reckless Swing** | While Raging, you can swing wide open: that attack deals +1 ᴅᴍɢ, and until the round ends every hit on you deals +1 ᴅᴍɢ. |\n| **Thrown Weight** | While Raging, you can throw a #Being or #Object your size at a foe within #Room. Roll *Trade Blows* with Brawn. It deals 2 ᴅᴍɢ, to both if you threw a #Being. |\n| **Too Angry to Die** | Once per Session, when you'd *Face Death* while Raging, stay up with 1 HP. Your Rage ends when the round does. |\n| **Break Through** | While Raging, doors, walls and barricades a strong person could break with time give way at once. Spend 1 Fury for stone or iron. |\n| **Howl** | **Maneuver.** While Raging, spend 1 Fury. Every #Companion within #Room adds 1 {boost} die to their next melee attack. |\n| **Come Here** | **Maneuver.** While Raging, spend 1 Fury to charge a foe within #Field and engage it. Nothing you pass can stop you. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Wild Heart** | You start with 2 Rage Gifts. |\n| **Cold Fury** | Your Rage is silent. You can *Sneak Past* while Raging, but your attacks don't add the {boost} die until you've lost HP this Scene. |\n| **War Chanter** | When you start Raging, 1 #Companion who can hear you adds 1 {boost} die to their attacks this round. You take Exhausted, never Angry. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Rage (2 Rage Gifts) |\n| 2 | A Feat |\n| 3 | Unleashed · 1 more Fury and Rage Gift |\n| 4 | A Feat |\n| 5 | 1 more Fury and Rage Gift |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Fury and Rage Gift |\n| 8 | A Feat |\n| 9 | 1 more Fury and Rage Gift |\n| 10 | 1 more Fury and Rage Gift · Avatar of Ruin or Heart of the Storm |\n\n### Level 3: Unleashed\n\nOnce per Scene, start Raging without taking a Condition, and gain 2 Fury.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **More Rage** | Learn 1 more Rage Gift. |\n| **Deep Anger** | You can hold 2 more Fury. |\n| **Calm After** | When you *Take a Breather*, you can clear Angry and Exhausted together. |\n| **Scars Tell Stories** | Add 1 {boost} die when you threaten someone who can see what you've lived through. |\n| **Two Hands, No Shield** | While you hold a #Two-Handed weapon, ignore #Clumsy and #Heavy. |\n| **Smell of Blood** | When a fight starts, ask the Oracle which foe is closest to dropping. |\n| **Shake It Off** | **Maneuver.** While Raging, spend 1 Fury to end Suffering on yourself. |\n| **Old Rage** | Once per Scene, add 1 {boost} die to a roll that isn't an attack because something makes you furious. Say what. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Sweeping Blow** | While Raging, spend 1 Fury when you hit in melee to deal the same ᴅᴍɢ to a second foe within #Touch. |\n| **Pain Is Fuel** | Each time you take a Wound while Raging, gain 2 Fury instead of 1. |\n| **Contagious** | While you Rage, #Companions within #Step ignore Afraid. |\n| **Bone Breaker** | When you roll a Triumph on a melee attack while Raging, the foe's armor is broken until the fight ends. |\n| **Controlled Burn** | While Raging, you can be careful and quiet, and can end your Rage without losing your Fury until the Scene ends. |\n| **Bigger Than You** | You count as one size larger for grabbing, shoving, lifting and throwing. Add 1 {boost} die when you *Wrest Control*. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Avatar of Ruin** | Once per Session, Rage until the Scene ends with no limit to your Fury, and gain 1 at the start of each round. |\n| **Heart of the Storm** | While Raging, take 1 less ᴅᴍɢ from every hit (at least 1). |\n",
+     "versions": [
+      {
+       "name": "Wild Heart",
+       "text": "You start with 2 Rage Gifts."
+      },
+      {
+       "name": "Cold Fury",
+       "text": "Your Rage is silent. You can *Sneak Past* while Raging, but your attacks don't add the {boost} die until you've lost HP this Scene."
+      },
+      {
+       "name": "War Chanter",
+       "text": "When you start Raging, 1 #Companion who can hear you adds 1 {boost} die to their attacks this round. You take Exhausted, never Angry."
+      }
+     ]
+    },
+    "champion": {
+     "key": "Presence",
+     "suggested": {
+      "Presence": 3,
+      "Brawn": 2,
+      "Intellect": 2,
+      "Willpower": 2,
+      "Agility": 1,
+      "Cunning": 1
+     },
+     "training": [
+      "Swordplay",
+      "Shields",
+      "Religion",
+      "Riding",
+      "Persuasion",
+      "Intimidation",
+      "Medicine"
+     ],
+     "levels": [
+      "Sworn Oath (2 Graces)",
+      "A Feat",
+      "Unbreakable Oath · 1 more Grace Point and Grace",
+      "A Feat",
+      "1 more Grace Point and Grace",
+      "A Feat",
+      "A Class Feature · 1 more Grace Point and Grace",
+      "A Feat",
+      "1 more Grace Point and Grace",
+      "1 more Grace Point and Grace · Avatar of the Oath or Beyond Death"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Another Grace",
+       "text": "Learn 1 more Grace."
+      },
+      {
+       "name": "Deep Devotion",
+       "text": "You have 2 more Grace Points."
+      },
+      {
+       "name": "Words of Weight",
+       "text": "When you give your word, honest people believe you. The Oracle tells you who here isn't honest."
+      },
+      {
+       "name": "Far Smite",
+       "text": "You can Smite with ranged attacks, and with your bare hands."
+      },
+      {
+       "name": "Oathkeeper",
+       "text": "When someone swears something to you, you know the moment they break it."
+      },
+      {
+       "name": "Tend the Fallen",
+       "text": "When you *Recover* a #Companion, they regain 1 more HP."
+      },
+      {
+       "name": "Stand Tall",
+       "text": "While a #Companion is within #Step, you can't be knocked Prone or pushed."
+      },
+      {
+       "name": "Last Rites",
+       "text": "The dead you lay to rest can't be raised, and you can ask each one a last question."
+      }
+     ],
+     "features": [
+      {
+       "name": "Wide Aura",
+       "text": "Your Blessing and Graces that reach #Step reach #Room instead."
+      },
+      {
+       "name": "Blinding Smite",
+       "text": "When you Smite, the foe is also **Harried**."
+      },
+      {
+       "name": "Second Oath",
+       "text": "Swear a second Oath. You have its tenets and its Blessing too."
+      },
+      {
+       "name": "Living Banner",
+       "text": "Once per Scene, when you Smite, every #Companion who sees it adds 1 {boost} die to their next roll."
+      },
+      {
+       "name": "Burden Bearer",
+       "text": "Once per Scene, take a Condition from a #Companion you touch. If you already have it, nothing happens to you."
+      },
+      {
+       "name": "Holy Ground",
+       "text": "**Maneuver.** Once per Scene, bless the ground within #Step. #Undead and #Fiends must mark 1 Escalation to enter it, until the Scene ends."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Avatar of the Oath",
+       "text": "Once per Session, until the Scene ends, you glow with your Oath: every hit is a Smite and costs nothing."
+      },
+      {
+       "name": "Beyond Death",
+       "text": "Once per Session, when you or a #Companion within #Step would *Face Death*, that #Being stays up with 3 HP instead."
+      }
+     ],
+     "signature": {
+      "name": "Unbreakable Oath",
+      "level": 3,
+      "text": "Once per Scene, Smite without spending a Grace Point. If you're keeping a tenet at a cost right now, it deals +2 ᴅᴍɢ more."
+     },
+     "keepStartingMove": true,
+     "page": "*You swore an oath, and the oath answered. As long as you keep it, its power runs through your weapon and your hands.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Champions pick Presence.\n- **HP:** 10\n- **Suggested Stats:** Presence 3, Brawn 2, Intellect 2, Willpower 2, Agility 1, Cunning 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Swordplay, Shields, Religion, Riding, Persuasion, Intimidation, Medicine\n- **Suggested Traits:** Brave, Honest, Loyal, Devout, Stern, Proud\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Sworn Oath\n\nYou swore an **Oath**, and it answered. It gives you **tenets** to live by and a **Blessing** that's always on while you keep them.\n\nYou have **2 Grace Points**, and 1 more at Levels 3, 5, 7, 9 and 10. You regain them all when you *Make Camp*, and 1 when you *Take a Breather* or keep a tenet when it costs you something real.\n\n**Smite.** When you hit with a weapon, spend 1 Grace Point to deal **+2 ᴅᴍɢ** (Radiant, or a type that fits your Oath). Say how your Oath burns through.\n\nIf you break a tenet, you lose your Blessing and can't spend Grace Points until you make it right. The Oracle says what that takes.\n\nYou know **2 Graces**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Oath | What it does |\n| --- | --- |\n| **Oath of Devotion** | **Tenets:** be honest, brave and kind. **Blessing:** once per Scene, when a #Companion within #Step would take a Condition, they don't. |\n| **Oath of Vengeance** | **Tenets:** punish the guilty, never let a wrong stand. **Blessing:** name a foe that did a great wrong. Your Smites against it deal +1 ᴅᴍɢ. |\n| **Oath of the Shield** | **Tenets:** shield the weak, hold your ground. **Blessing:** add 1 {boost} die when you *Protect Another*. |\n| **Oath of Freedom** | **Tenets:** break chains, defy tyrants. **Blessing:** you and #Companions within #Step can't be Pinned. |\n| **Oath of the Dawn** | **Tenets:** destroy the undead and the unnatural. **Blessing:** your Smites leave the foe Suffering (burning), and #Undead are always **Vulnerable** to you. |\n| **Oath of the Crown** | **Tenets:** serve your ruler, keep the law, honor your word. **Blessing:** add 1 {boost} die to *Pull Strings* with anyone who respects your ruler or the law. |\n| **Oath of Mercy** | **Tenets:** never kill one who yields, help the hurt. **Blessing:** when you drop a foe without killing it, you or a #Companion within #Step clears 1 Condition. |\n\n| Grace | What it does |\n| --- | --- |\n| **Lay on Hands** | **Maneuver.** Touch a #Being and spend Grace Points. It regains 1 HP for each. |\n| **Aura of Courage** | #Companions within #Step ignore Afraid. |\n| **Divine Sense** | **Maneuver.** Spend 1 Grace Point to sense every #Fiend, #Celestial and #Undead within #Field, and what each one wants. |\n| **Shining Shield** | **Reaction.** Spend 1 Grace Point when a #Companion within #Step is hit. They take 2 less ᴅᴍɢ (at least 1). |\n| **Holy Mount** | You have a loyal steed, a #Mount and #Companion with 8 HP. It comes when you call and never panics. If it falls, it returns when you *Make Camp*. |\n| **Rebuke** | **Maneuver.** Spend 1 Grace Point. Every foe within #Step that offends your tenets marks 1 Escalation. |\n| **Oathlight** | Your weapon glows as bright as a torch when you want it to. Lies spoken in its light make it flicker. |\n| **Challenge** | **Maneuver.** Spend 1 Grace Point and name a foe within #Room. Its warned attack turns onto you, and your next attack on it adds 1 {boost} die. |\n| **Purge** | **Maneuver.** Spend 1 Grace Point and touch a #Being to end Suffering, a curse or a possession on it. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Sworn Knight** | You start with 2 Graces and 2 Grace Points. |\n| **Knight Errant** | You have 1 less Grace Point. Each time you help a stranger who can't repay you, regain 1. |\n| **Penitent** | You broke an Oath once. When you take Ashamed or Torn, regain 1 Grace Point. You can't hide what you did from someone who asks. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Sworn Oath (2 Graces) |\n| 2 | A Feat |\n| 3 | Unbreakable Oath · 1 more Grace Point and Grace |\n| 4 | A Feat |\n| 5 | 1 more Grace Point and Grace |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Grace Point and Grace |\n| 8 | A Feat |\n| 9 | 1 more Grace Point and Grace |\n| 10 | 1 more Grace Point and Grace · Avatar of the Oath or Beyond Death |\n\n### Level 3: Unbreakable Oath\n\nOnce per Scene, Smite without spending a Grace Point. If you're keeping a tenet at a cost right now, it deals +2 ᴅᴍɢ more.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Another Grace** | Learn 1 more Grace. |\n| **Deep Devotion** | You have 2 more Grace Points. |\n| **Words of Weight** | When you give your word, honest people believe you. The Oracle tells you who here isn't honest. |\n| **Far Smite** | You can Smite with ranged attacks, and with your bare hands. |\n| **Oathkeeper** | When someone swears something to you, you know the moment they break it. |\n| **Tend the Fallen** | When you *Recover* a #Companion, they regain 1 more HP. |\n| **Stand Tall** | While a #Companion is within #Step, you can't be knocked Prone or pushed. |\n| **Last Rites** | The dead you lay to rest can't be raised, and you can ask each one a last question. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Wide Aura** | Your Blessing and Graces that reach #Step reach #Room instead. |\n| **Blinding Smite** | When you Smite, the foe is also **Harried**. |\n| **Second Oath** | Swear a second Oath. You have its tenets and its Blessing too. |\n| **Living Banner** | Once per Scene, when you Smite, every #Companion who sees it adds 1 {boost} die to their next roll. |\n| **Burden Bearer** | Once per Scene, take a Condition from a #Companion you touch. If you already have it, nothing happens to you. |\n| **Holy Ground** | **Maneuver.** Once per Scene, bless the ground within #Step. #Undead and #Fiends must mark 1 Escalation to enter it, until the Scene ends. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Avatar of the Oath** | Once per Session, until the Scene ends, you glow with your Oath: every hit is a Smite and costs nothing. |\n| **Beyond Death** | Once per Session, when you or a #Companion within #Step would *Face Death*, that #Being stays up with 3 HP instead. |\n",
+     "versions": [
+      {
+       "name": "Sworn Knight",
+       "text": "You start with 2 Graces and 2 Grace Points."
+      },
+      {
+       "name": "Knight Errant",
+       "text": "You have 1 less Grace Point. Each time you help a stranger who can't repay you, regain 1."
+      },
+      {
+       "name": "Penitent",
+       "text": "You broke an Oath once. When you take Ashamed or Torn, regain 1 Grace Point. You can't hide what you did from someone who asks."
+      }
+     ]
+    },
+    "corsair": {
+     "key": "Agility",
+     "suggested": {
+      "Agility": 3,
+      "Cunning": 2,
+      "Willpower": 2,
+      "Presence": 2,
+      "Brawn": 1,
+      "Intellect": 1
+     },
+     "training": [
+      "Swordplay",
+      "Knife-fighting",
+      "Sailing",
+      "Acrobatics",
+      "Gambling",
+      "Lying",
+      "Pickpocketing"
+     ],
+     "levels": [
+      "Fortune Favors the Bold (2 Tricks)",
+      "A Feat",
+      "Daring Escape · 1 more Swagger and Trick",
+      "A Feat",
+      "1 more Swagger and Trick",
+      "A Feat",
+      "A Class Feature · 1 more Swagger and Trick",
+      "A Feat",
+      "1 more Swagger and Trick",
+      "1 more Swagger and Trick · Fortune's Favorite or Captain"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "One More Trick",
+       "text": "Learn 1 more Trick."
+      },
+      {
+       "name": "Larger Than Life",
+       "text": "You have 2 more Swagger."
+      },
+      {
+       "name": "Riposte",
+       "text": "**Reaction.** Once per Scene, when a melee attack misses you or is blocked, deal your weapon's ᴅᴍɢ to the foe."
+      },
+      {
+       "name": "Friends in Low Places",
+       "text": "In any port or slum, someone gives you a bed, a drink and 1 true rumor."
+      },
+      {
+       "name": "Blade and Cloak",
+       "text": "While your other hand is empty or holds a cloak, take 1 less ᴅᴍɢ from the first hit each fight (at least 1)."
+      },
+      {
+       "name": "Sea Legs",
+       "text": "Nothing knocks you Prone on ships, ropes, ice or any unsteady ground, and you add 1 {boost} die to fight there."
+      },
+      {
+       "name": "Dead Drop",
+       "text": "You can hide something so well that only someone you tell will find it."
+      },
+      {
+       "name": "Bluff",
+       "text": "Once per Scene, when you're caught, say the lie you'd already prepared. They believe it for a few minutes."
+      }
+     ],
+     "features": [
+      {
+       "name": "Contagious Nerve",
+       "text": "When you spend Swagger and succeed, a #Companion who saw it gets the second {boost} die instead of you, if you like."
+      },
+      {
+       "name": "Flashing Steel",
+       "text": "Once per Scene, *Trade Blows* as a **Maneuver** with a #One-Handed weapon."
+      },
+      {
+       "name": "Legend of the Docks",
+       "text": "Your name opens doors. Once per Session, a stranger has heard of you and does you a favor."
+      },
+      {
+       "name": "Slippery",
+       "text": "When you leave a foe's reach, its warned attack doesn't land on you."
+      },
+      {
+       "name": "All In",
+       "text": "Before a roll, spend 2 Swagger to add 2 {boost} dice instead of 1."
+      },
+      {
+       "name": "Keen Edge",
+       "text": "With 2 or more Advantage on a hit with a #One-Handed weapon, it's a **Critical**."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Fortune's Favorite",
+       "text": "Once per Scene, turn 1 of your Failures into a Success with Threat."
+      },
+      {
+       "name": "Captain",
+       "text": "You have a ship, or a hideout, and a crew that would die for you. Once per Session, they arrive when you need them."
+      }
+     ],
+     "signature": {
+      "name": "Daring Escape",
+      "level": 3,
+      "text": "Once per Session, vanish from any danger you could possibly get out of, with no roll. You turn up somewhere safe nearby. Say how."
+     },
+     "keepStartingMove": true,
+     "page": "*A rogue of the open sea and the back alley, living by luck, nerve, and whatever's within reach.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Corsairs pick Agility.\n- **HP:** 8\n- **Suggested Stats:** Agility 3, Cunning 2, Willpower 2, Presence 2, Brawn 1, Intellect 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Swordplay, Knife-fighting, Sailing, Acrobatics, Gambling, Lying, Pickpocketing\n- **Suggested Traits:** Bold, Charming, Reckless, Cheerful, Greedy, Sly\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Fortune Favors the Bold\n\nYou live on nerve. You have **2 Swagger**, and 1 more at Levels 3, 5, 7, 9 and 10. You regain it all when you *Make Camp*, and 1 when you *Take a Breather*.\n\nWhen you do something **bold and stylish**, like swinging in on a rope or joking in the face of death, spend 1 Swagger before you roll to add 1 {boost} die. On a Success, your next Move this Scene adds 1 {boost} die too. The Oracle says if it's bold enough, and the same stunt never counts twice in a Scene.\n\nYour battle Moves with a #One-Handed weapon can roll your **Key Stat**.\n\nYou know **2 Tricks**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Trick | What it does |\n| --- | --- |\n| **Low Blow** | Once per round, your hit deals +1 ᴅᴍɢ to a foe that's Prone, Pinned, **Vulnerable** or didn't see you coming. |\n| **Light Fingers** | When you lift something from a #Being in #Touch, nobody notices unless you roll a Failure. |\n| **Swing on the Rigging** | You move over ropes, chandeliers and rooftops as easily as on the ground. The first attack you make from one each Scene adds 1 {boost} die. |\n| **Smooth Talker** | Once per Scene, upgrade 1 die when you *Pull Strings*. |\n| **Two Steps Ahead** | Once per Session, reveal that you already prepared for this: a way out, a hidden blade, a bribed guard. The Oracle agrees it was possible. |\n| **Shiv** | You always have a hidden blade (1 ᴅᴍɢ, #Hideable). No search ever finds it. |\n| **Pistol Whip** | When you hit in melee, you can deal no ᴅᴍɢ to make the foe drop what it's holding instead. |\n| **Parting Shot** | When you *Break Away*, spend 1 Swagger to first deal your weapon's ᴅᴍɢ to a foe you leave. |\n| **Dirty Trick** | **Maneuver.** Spend 1 Swagger to throw sand, spill a drink or pull a cloak over a foe in #Touch. It's **Vulnerable** until the round ends. |\n| **Lucky Coin** | Once per Scene, after you roll, spend 1 Swagger to remove 1 {setback} die and its result. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Swashbuckler** | You start with 2 Tricks and 2 Swagger. |\n| **Cutpurse** | Spend Swagger on quiet, sneaky stunts instead of bold ones. Nobody has to see them. |\n| **Storyteller** | When you spend Swagger, tell a one-line lie about the last time you did this. If the table laughs, you get it back, once per Scene. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Fortune Favors the Bold (2 Tricks) |\n| 2 | A Feat |\n| 3 | Daring Escape · 1 more Swagger and Trick |\n| 4 | A Feat |\n| 5 | 1 more Swagger and Trick |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Swagger and Trick |\n| 8 | A Feat |\n| 9 | 1 more Swagger and Trick |\n| 10 | 1 more Swagger and Trick · Fortune's Favorite or Captain |\n\n### Level 3: Daring Escape\n\nOnce per Session, vanish from any danger you could possibly get out of, with no roll. You turn up somewhere safe nearby. Say how.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **One More Trick** | Learn 1 more Trick. |\n| **Larger Than Life** | You have 2 more Swagger. |\n| **Riposte** | **Reaction.** Once per Scene, when a melee attack misses you or is blocked, deal your weapon's ᴅᴍɢ to the foe. |\n| **Friends in Low Places** | In any port or slum, someone gives you a bed, a drink and 1 true rumor. |\n| **Blade and Cloak** | While your other hand is empty or holds a cloak, take 1 less ᴅᴍɢ from the first hit each fight (at least 1). |\n| **Sea Legs** | Nothing knocks you Prone on ships, ropes, ice or any unsteady ground, and you add 1 {boost} die to fight there. |\n| **Dead Drop** | You can hide something so well that only someone you tell will find it. |\n| **Bluff** | Once per Scene, when you're caught, say the lie you'd already prepared. They believe it for a few minutes. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Contagious Nerve** | When you spend Swagger and succeed, a #Companion who saw it gets the second {boost} die instead of you, if you like. |\n| **Flashing Steel** | Once per Scene, *Trade Blows* as a **Maneuver** with a #One-Handed weapon. |\n| **Legend of the Docks** | Your name opens doors. Once per Session, a stranger has heard of you and does you a favor. |\n| **Slippery** | When you leave a foe's reach, its warned attack doesn't land on you. |\n| **All In** | Before a roll, spend 2 Swagger to add 2 {boost} dice instead of 1. |\n| **Keen Edge** | With 2 or more Advantage on a hit with a #One-Handed weapon, it's a **Critical**. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Fortune's Favorite** | Once per Scene, turn 1 of your Failures into a Success with Threat. |\n| **Captain** | You have a ship, or a hideout, and a crew that would die for you. Once per Session, they arrive when you need them. |\n",
+     "versions": [
+      {
+       "name": "Swashbuckler",
+       "text": "You start with 2 Tricks and 2 Swagger."
+      },
+      {
+       "name": "Cutpurse",
+       "text": "Spend Swagger on quiet, sneaky stunts instead of bold ones. Nobody has to see them."
+      },
+      {
+       "name": "Storyteller",
+       "text": "When you spend Swagger, tell a one-line lie about the last time you did this. If the table laughs, you get it back, once per Scene."
+      }
+     ]
+    },
+    "guardian": {
+     "key": "Brawn",
+     "suggested": {
+      "Brawn": 3,
+      "Agility": 2,
+      "Willpower": 2,
+      "Presence": 2,
+      "Intellect": 1,
+      "Cunning": 1
+     },
+     "training": [
+      "Shields",
+      "Swordplay",
+      "Spears",
+      "Lifting",
+      "Intimidation",
+      "Medicine",
+      "Riding"
+     ],
+     "levels": [
+      "Sworn Protector (2 Guardian Techniques)",
+      "A Feat",
+      "Last Bastion · 1 more Resolve and Guardian Technique",
+      "A Feat",
+      "1 more Resolve and Guardian Technique",
+      "A Feat",
+      "A Class Feature · 1 more Resolve and Guardian Technique",
+      "A Feat",
+      "1 more Resolve and Guardian Technique",
+      "1 more Resolve and Guardian Technique · Unmovable or Not Today"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Another Technique",
+       "text": "Learn 1 more Guardian Technique."
+      },
+      {
+       "name": "Deep Resolve",
+       "text": "You can hold 2 more Resolve."
+      },
+      {
+       "name": "Two to Guard",
+       "text": "You can Guard 2 #Companions at a time. You still Take 1 hit a round."
+      },
+      {
+       "name": "Good Armor",
+       "text": "When you *Make Camp*, 1 armor or shield you own holds 1 more Use until you next *Make Camp*."
+      },
+      {
+       "name": "Night Watch",
+       "text": "When you keep watch, nobody can surprise your camp, and you don't take Exhausted for it."
+      },
+      {
+       "name": "Heavy Hands",
+       "text": "With a shield in hand, your shield is a weapon that deals 1 ᴅᴍɢ and knocks the foe back to #Step when you like."
+      },
+      {
+       "name": "Reassuring",
+       "text": "When you *Aid Another*, they also clear 1 Strain."
+      },
+      {
+       "name": "Body Language",
+       "text": "When you meet someone, ask the Oracle if they mean harm to anyone you're with. The answer is yes or no."
+      }
+     ],
+     "features": [
+      {
+       "name": "Long Reach",
+       "text": "You Guard and Take the hit out to #Room, and arrive in #Touch when you do."
+      },
+      {
+       "name": "Vengeance",
+       "text": "When someone you Guard drops to 0 HP, gain all the Resolve you can hold."
+      },
+      {
+       "name": "Living Wall",
+       "text": "While you're between them and the danger, #Companions behind you count as being in partial cover."
+      },
+      {
+       "name": "Second Wind",
+       "text": "**Maneuver.** Once per Scene, spend any amount of Resolve to regain 1 HP for each 2."
+      },
+      {
+       "name": "Draw Their Eyes",
+       "text": "When you *Keep Them Busy* to hold a foe's attention, it can't strike back this round."
+      },
+      {
+       "name": "Shared Strength",
+       "text": "Spend your Resolve on the rolls of the one you Guard: 1 Resolve adds 1 {boost} die."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Unmovable",
+       "text": "While you Guard someone, you can't be Pinned, knocked Prone, moved or put to sleep, and you can Take the hit 2 times a round."
+      },
+      {
+       "name": "Not Today",
+       "text": "Once per Session, when someone within #Room would *Face Death*, you reach them, and they don't. They stay up with 1 HP and you take a **Wound**."
+      }
+     ],
+     "signature": {
+      "name": "Last Bastion",
+      "level": 3,
+      "text": "**Maneuver.** Once per Session, until the Scene ends, no #Companion within #Step of you can drop below 1 HP."
+     },
+     "keepStartingMove": true,
+     "page": "*You stand between the people you love and everything that wants to hurt them.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Guardians pick Brawn.\n- **HP:** 10\n- **Suggested Stats:** Brawn 3, Agility 2, Willpower 2, Presence 2, Intellect 1, Cunning 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Shields, Swordplay, Spears, Lifting, Intimidation, Medicine, Riding\n- **Suggested Traits:** Loyal, Brave, Calm, Stubborn, Gentle, Watchful\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Sworn Protector\n\nYou stand between the people you love and everything that wants to hurt them.\n\n**Guard.** As a **Maneuver**, choose a #Companion within #Step to Guard. You can Guard 1 at a time. When you *Protect Another* and it's them, add 1 {boost} die.\n\n**Take the hit.** As a **Reaction**, once per round, when the one you Guard is hit within #Step of you, the hit lands on you instead, with no roll. Your armor works on it as usual.\n\n**Resolve.** Each time you take ᴅᴍɢ for someone else, gain 1 **Resolve**. You can hold 2, and 1 more at Levels 3, 5, 7, 9 and 10. Spend 1 when you're hit to take 1 less ᴅᴍɢ (at least 1), or when you hit to deal +1 ᴅᴍɢ. You lose it when the Scene ends.\n\nYou know **2 Guardian Techniques**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Guardian Technique | What it does |\n| --- | --- |\n| **Shield Ward** | **Reaction.** When a #Companion within #Touch is hit, use your shield's #Block for them. |\n| **Intercept** | You can Take the hit for any #Companion within #Step, not only the one you Guard. Spend 1 Resolve, and move next to them. |\n| **Payback** | When a foe hits someone you Guard, your next attack on it adds 1 {boost} die and deals +1 ᴅᴍɢ. |\n| **Hold the Gate** | While you don't move, no foe gets past you in a doorway, on a bridge or in any narrow place. Trying costs it 1 Escalation. |\n| **Unbending** | When you Take the hit for someone, take 1 less ᴅᴍɢ (at least 1). |\n| **Watchful** | Nothing can surprise you or the one you Guard. |\n| **Rally Point** | **Maneuver.** Once per Scene, every #Companion within #Step clears 1 Condition. |\n| **Behind Me** | **Maneuver.** Swap places with a #Companion within #Step. The foes they leave turn their warned attacks onto you. |\n| **Lean on Me** | When the one you Guard rolls to resist fear or pain, they can use your Stat instead of theirs. |\n| **Shove Off** | When you Take the hit in melee, spend 1 Resolve to push the foe to #Step and knock it Prone. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Bodyguard** | You start with 2 Guardian Techniques. |\n| **Shield of the Many** | You don't choose who to Guard. Take the hit for any #Companion within #Touch, and don't add the {boost} die when you *Protect Another*. |\n| **Oathbound** | Name 1 person when you make your character. You always Guard them, at any range where you can see them, and can only change it in Downtime. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Sworn Protector (2 Guardian Techniques) |\n| 2 | A Feat |\n| 3 | Last Bastion · 1 more Resolve and Guardian Technique |\n| 4 | A Feat |\n| 5 | 1 more Resolve and Guardian Technique |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Resolve and Guardian Technique |\n| 8 | A Feat |\n| 9 | 1 more Resolve and Guardian Technique |\n| 10 | 1 more Resolve and Guardian Technique · Unmovable or Not Today |\n\n### Level 3: Last Bastion\n\n**Maneuver.** Once per Session, until the Scene ends, no #Companion within #Step of you can drop below 1 HP.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Another Technique** | Learn 1 more Guardian Technique. |\n| **Deep Resolve** | You can hold 2 more Resolve. |\n| **Two to Guard** | You can Guard 2 #Companions at a time. You still Take 1 hit a round. |\n| **Good Armor** | When you *Make Camp*, 1 armor or shield you own holds 1 more Use until you next *Make Camp*. |\n| **Night Watch** | When you keep watch, nobody can surprise your camp, and you don't take Exhausted for it. |\n| **Heavy Hands** | With a shield in hand, your shield is a weapon that deals 1 ᴅᴍɢ and knocks the foe back to #Step when you like. |\n| **Reassuring** | When you *Aid Another*, they also clear 1 Strain. |\n| **Body Language** | When you meet someone, ask the Oracle if they mean harm to anyone you're with. The answer is yes or no. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Long Reach** | You Guard and Take the hit out to #Room, and arrive in #Touch when you do. |\n| **Vengeance** | When someone you Guard drops to 0 HP, gain all the Resolve you can hold. |\n| **Living Wall** | While you're between them and the danger, #Companions behind you count as being in partial cover. |\n| **Second Wind** | **Maneuver.** Once per Scene, spend any amount of Resolve to regain 1 HP for each 2. |\n| **Draw Their Eyes** | When you *Keep Them Busy* to hold a foe's attention, it can't strike back this round. |\n| **Shared Strength** | Spend your Resolve on the rolls of the one you Guard: 1 Resolve adds 1 {boost} die. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Unmovable** | While you Guard someone, you can't be Pinned, knocked Prone, moved or put to sleep, and you can Take the hit 2 times a round. |\n| **Not Today** | Once per Session, when someone within #Room would *Face Death*, you reach them, and they don't. They stay up with 1 HP and you take a **Wound**. |\n",
+     "versions": [
+      {
+       "name": "Bodyguard",
+       "text": "You start with 2 Guardian Techniques."
+      },
+      {
+       "name": "Shield of the Many",
+       "text": "You don't choose who to Guard. Take the hit for any #Companion within #Touch, and don't add the {boost} die when you *Protect Another*."
+      },
+      {
+       "name": "Oathbound",
+       "text": "Name 1 person when you make your character. You always Guard them, at any range where you can see them, and can only change it in Downtime."
+      }
+     ]
+    },
+    "hunter": {
+     "key": "Agility",
+     "suggested": {
+      "Agility": 3,
+      "Brawn": 2,
+      "Intellect": 2,
+      "Willpower": 2,
+      "Cunning": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Archery",
+      "Tracking",
+      "Hunting",
+      "Sneaking",
+      "Animal Handling",
+      "Foraging",
+      "Knife-fighting"
+     ],
+     "levels": [
+      "Mark Your Quarry (2 Hunter's Edges)",
+      "A Feat",
+      "The Kill · 1 more Hunter's Edge",
+      "A Feat",
+      "1 more Hunter's Edge",
+      "A Feat",
+      "A Class Feature · 1 more Hunter's Edge",
+      "A Feat",
+      "1 more Hunter's Edge",
+      "1 more Hunter's Edge · Apex Predator or Legendary Hunt"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Another Edge",
+       "text": "Learn 1 more Hunter's Edge."
+      },
+      {
+       "name": "Two Trails",
+       "text": "You can have 2 Quarries at a time."
+      },
+      {
+       "name": "Live off the Land",
+       "text": "When you *Make Camp* in the wild, everyone eats without spending Provisions."
+      },
+      {
+       "name": "Trophy",
+       "text": "Keep a piece of a Quarry you felled. Once per Session, show it to add 2 {boost} dice when you impress or frighten someone."
+      },
+      {
+       "name": "Skin and Bone",
+       "text": "From a beast you've felled, take 1 thing worth about 25 Coin, or a part someone could craft with."
+      },
+      {
+       "name": "Quiet Feet",
+       "text": "You leave no tracks, and neither does anyone who walks behind you."
+      },
+      {
+       "name": "Beast Tongue",
+       "text": "You can tell what an animal is feeling, and what it saw here today."
+      },
+      {
+       "name": "Patient Shot",
+       "text": "When you do nothing else on your turn but attack your Quarry, add 1 more {boost} die."
+      }
+     ],
+     "features": [
+      {
+       "name": "Marked for Death",
+       "text": "Every #Companion adds 1 {boost} die to their first attack each fight on your Quarry."
+      },
+      {
+       "name": "Pin It Down",
+       "text": "When your hit on your Quarry has 2 or more Advantage, you can Pin it."
+      },
+      {
+       "name": "Big Game",
+       "text": "Against a Quarry that's an Elite, a #Boss or bigger than you, your hits deal +1 ᴅᴍɢ."
+      },
+      {
+       "name": "Home Ground",
+       "text": "In your favored hunting ground, upgrade 1 die on every roll to track, hide, find food or find the way."
+      },
+      {
+       "name": "Second Nature",
+       "text": "Naming a Quarry costs you nothing, and you can do it as often as you like."
+      },
+      {
+       "name": "Cut Off",
+       "text": "Once per Scene, when your Quarry moves, you can *Reposition* right away for free."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Apex Predator",
+       "text": "Your Quarry can't Hide from you, surprise you or land its first warned attack each fight on you."
+      },
+      {
+       "name": "Legendary Hunt",
+       "text": "Once per Session, declare a great hunt. Until your Quarry falls, you and every #Companion upgrade 1 die on attacks against it."
+      }
+     ],
+     "signature": {
+      "name": "The Kill",
+      "level": 3,
+      "text": "Once per Scene, when you hit your Quarry, make it a **Critical**."
+     },
+     "keepStartingMove": true,
+     "page": "*You read tracks like letters and fights like hunts. Once you've chosen your prey, it has nowhere to hide.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Hunters pick Agility.\n- **HP:** 9\n- **Suggested Stats:** Agility 3, Brawn 2, Intellect 2, Willpower 2, Cunning 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Archery, Tracking, Hunting, Sneaking, Animal Handling, Foraging, Knife-fighting\n- **Suggested Traits:** Patient, Watchful, Cautious, Grim, Curious, Stubborn\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Mark Your Quarry\n\n**Mark Your Quarry.** As a **Maneuver**, when you can see a foe or have found its tracks, name it your **Quarry**. You have 1 at a time. Once per Scene, you can name a new one. When your Quarry falls, you can name another at once.\n\nAgainst your Quarry:\n\n- You always know which way it is, and roughly how far\n- Your battle Moves can roll your **Key Stat**\n- Your first attack on it each round adds 1 {boost} die\n- Add 1 {boost} die when you *Give Chase* to it, track it or *Recall Lore* about it\n\nYou know **2 Hunter's Edges**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Hunter's Edge | What it does |\n| --- | --- |\n| **Deadeye** | Once per round, your hit on your Quarry deals +1 ᴅᴍɢ. |\n| **Hamstring** | When you hit your Quarry, it's **Slowed** until the next round ends. |\n| **Trapper** | With a few minutes, set 1 trap. The first foe to trigger it takes 2 ᴅᴍɢ and is **Restrained**. Once per Scene. |\n| **Know Your Prey** | When you name a Quarry, ask the Oracle 1: what does it fear, what is it weak to, or what does it want? |\n| **Pack Hunter** | The first #Companion to hit your Quarry each round deals +1 ᴅᴍɢ. |\n| **Ghost in the Brush** | **Maneuver.** Once per Scene, in the wild or in your favored hunting ground, become Hidden. |\n| **Never Lose the Trail** | You can follow your Quarry across water, stone or a crowd, and through magic, as long as it's on the same plane. |\n| **Lie in Wait** | When you start a fight from hiding, your first hit on your Quarry deals +2 ᴅᴍɢ. |\n| **Hunting Beast** | A hound, hawk or other small beast follows you. It finds, fetches and warns. It never fights, and nobody bothers to hurt it. |\n| **Nowhere to Run** | When your Quarry tries to flee within #Room, attack it at once for free. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Stalker** | You start with 2 Hunter's Edges. |\n| **Bounty Hunter** | Your Quarry can be someone you've only heard of. You need a name, a face or something they owned. |\n| **Beast Slayer** | Name 1 kind of creature, like wolves or dragons. Naming one your Quarry is free, and you always know 1 thing it's weak to. Against people, you don't add the {boost} die. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Mark Your Quarry (2 Hunter's Edges) |\n| 2 | A Feat |\n| 3 | The Kill · 1 more Hunter's Edge |\n| 4 | A Feat |\n| 5 | 1 more Hunter's Edge |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Hunter's Edge |\n| 8 | A Feat |\n| 9 | 1 more Hunter's Edge |\n| 10 | 1 more Hunter's Edge · Apex Predator or Legendary Hunt |\n\n### Level 3: The Kill\n\nOnce per Scene, when you hit your Quarry, make it a **Critical**.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Another Edge** | Learn 1 more Hunter's Edge. |\n| **Two Trails** | You can have 2 Quarries at a time. |\n| **Live off the Land** | When you *Make Camp* in the wild, everyone eats without spending Provisions. |\n| **Trophy** | Keep a piece of a Quarry you felled. Once per Session, show it to add 2 {boost} dice when you impress or frighten someone. |\n| **Skin and Bone** | From a beast you've felled, take 1 thing worth about 25 Coin, or a part someone could craft with. |\n| **Quiet Feet** | You leave no tracks, and neither does anyone who walks behind you. |\n| **Beast Tongue** | You can tell what an animal is feeling, and what it saw here today. |\n| **Patient Shot** | When you do nothing else on your turn but attack your Quarry, add 1 more {boost} die. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Marked for Death** | Every #Companion adds 1 {boost} die to their first attack each fight on your Quarry. |\n| **Pin It Down** | When your hit on your Quarry has 2 or more Advantage, you can Pin it. |\n| **Big Game** | Against a Quarry that's an Elite, a #Boss or bigger than you, your hits deal +1 ᴅᴍɢ. |\n| **Home Ground** | In your favored hunting ground, upgrade 1 die on every roll to track, hide, find food or find the way. |\n| **Second Nature** | Naming a Quarry costs you nothing, and you can do it as often as you like. |\n| **Cut Off** | Once per Scene, when your Quarry moves, you can *Reposition* right away for free. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Apex Predator** | Your Quarry can't Hide from you, surprise you or land its first warned attack each fight on you. |\n| **Legendary Hunt** | Once per Session, declare a great hunt. Until your Quarry falls, you and every #Companion upgrade 1 die on attacks against it. |\n",
+     "versions": [
+      {
+       "name": "Stalker",
+       "text": "You start with 2 Hunter's Edges."
+      },
+      {
+       "name": "Bounty Hunter",
+       "text": "Your Quarry can be someone you've only heard of. You need a name, a face or something they owned."
+      },
+      {
+       "name": "Beast Slayer",
+       "text": "Name 1 kind of creature, like wolves or dragons. Naming one your Quarry is free, and you always know 1 thing it's weak to. Against people, you don't add the {boost} die."
+      }
+     ]
+    },
+    "marksman": {
+     "key": "Agility",
+     "suggested": {
+      "Agility": 3,
+      "Intellect": 2,
+      "Cunning": 2,
+      "Willpower": 2,
+      "Brawn": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Archery",
+      "Sneaking",
+      "Hunting",
+      "Climbing",
+      "Navigation",
+      "Spotting Traps",
+      "Acrobatics"
+     ],
+     "levels": [
+      "Take Aim (2 Shots)",
+      "A Feat",
+      "One Perfect Shot · 1 more Aim and Shot",
+      "A Feat",
+      "1 more Aim and Shot",
+      "A Feat",
+      "A Class Feature · 1 more Aim and Shot",
+      "A Feat",
+      "1 more Aim and Shot",
+      "1 more Aim and Shot · Never Miss or From the Horizon"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Another Shot",
+       "text": "Learn 1 more Shot."
+      },
+      {
+       "name": "Long Breath",
+       "text": "You can hold 2 more Aim."
+      },
+      {
+       "name": "Quick Hands",
+       "text": "Reloading, drawing and swapping #Ranged weapons never costs you a Maneuver or Strain."
+      },
+      {
+       "name": "Point Blank",
+       "text": "You can shoot in melee with no trouble. A foe needs 2 Threat to hit you back, not 1."
+      },
+      {
+       "name": "Spotter",
+       "text": "When you look over a place from high up or far away, ask the Oracle 1: how many, who leads, or what's out of place?"
+      },
+      {
+       "name": "Fletcher",
+       "text": "When you *Make Camp*, restore all Uses of your ammunition."
+      },
+      {
+       "name": "Perch",
+       "text": "You climb anything with a handhold, with no roll and no Strain."
+      },
+      {
+       "name": "Warning Shot",
+       "text": "**Maneuver.** Once per Scene, shoot past a foe instead of at it. It marks 1 Escalation."
+      }
+     ],
+     "features": [
+      {
+       "name": "Aim for the Eyes",
+       "text": "When you spend Aim to deal +1 ᴅᴍɢ, armor can't reduce that attack."
+      },
+      {
+       "name": "Moving Target",
+       "text": "You gain Aim when you *Reposition* too, once per round."
+      },
+      {
+       "name": "Deadly Patience",
+       "text": "If you didn't attack last round, your next hit deals +2 ᴅᴍɢ."
+      },
+      {
+       "name": "Rain of Arrows",
+       "text": "Once per Scene, spend 2 Aim to attack every foe in 1 hex. Roll once."
+      },
+      {
+       "name": "Cold Read",
+       "text": "When a fight starts and nobody has surprised you, start it with 2 Aim."
+      },
+      {
+       "name": "No Wind, No Wall",
+       "text": "Partial cover, dark, wind and smoke add no {setback} dice to your shots."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Never Miss",
+       "text": "Once per Scene, when you miss with a #Ranged attack, you hit instead, for your weapon's ᴅᴍɢ and no picks."
+      },
+      {
+       "name": "From the Horizon",
+       "text": "You can shoot any foe you can see, at any distance. The first time each fight that you do, it can't tell where the shot came from."
+      }
+     ],
+     "signature": {
+      "name": "One Perfect Shot",
+      "level": 3,
+      "text": "Once per Scene, when you spend Aim on a #Ranged attack, upgrade 2 dice on it, and a hit is a **Critical**."
+     },
+     "keepStartingMove": true,
+     "page": "*Breathe in. Breathe out. Squeeze. You don't miss, and when you do, it's on purpose.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Marksmans pick Agility.\n- **HP:** 8\n- **Suggested Stats:** Agility 3, Intellect 2, Cunning 2, Willpower 2, Brawn 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Archery, Sneaking, Hunting, Climbing, Navigation, Spotting Traps, Acrobatics\n- **Suggested Traits:** Calm, Patient, Watchful, Proud, Blunt, Cautious\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Take Aim\n\nYour battle Moves with a #Ranged weapon can roll your **Key Stat**.\n\n**Take Aim.** As a **Maneuver**, line up your shot and gain 1 **Aim**, or 2 if you're in cover or your target hasn't noticed you. You can hold 2, and 1 more at Levels 3, 5, 7, 9 and 10. You lose all your Aim when you take a Wound, or when the Scene ends.\n\nSpend 1 Aim on a #Ranged attack for 1 of these:\n\n- *Steady:* before you roll, add 1 {boost} die\n- *True:* when you hit, deal +1 ᴅᴍɢ\n- *A **Shot** you know*\n\nYou can spend more than 1 Aim on an attack, but only once on each thing.\n\nYou know **2 Shots**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Shot | What it does |\n| --- | --- |\n| **Precise Shot** | Spend 1 Aim when you hit to choose where. The foe drops what it holds, falls Prone, or can't use 1 Trick you name until the next round ends. |\n| **Pinning Shot** | Spend 1 Aim when you hit to Pin the foe to what's behind it. |\n| **Carom Shot** | Spend 1 Aim to bounce a shot off a wall or shield. Hit a foe you can't see but know is there, and ignore its cover. |\n| **Double Tap** | Spend 2 Aim when you hit to hit the same foe again for half ᴅᴍɢ (round down, at least 1). |\n| **Keep Their Heads Down** | Spend 1 Aim before you roll. Hit or miss, every foe in the target's hex is **Harried**. |\n| **Covering Fire** | **Maneuver.** Spend 1 Aim and name a #Companion. This round, the first foe to come into melee with them takes your weapon's ᴅᴍɢ. |\n| **Eagle Eye** | Your #Ranged weapons reach 1 range farther, up to #Horizon, and a shot at #Horizon adds no {setback} die. |\n| **Arrow in the Dark** | Spend 1 Aim to stay Hidden after a shot. |\n| **Through and Through** | Spend 1 Aim when you hit to deal 1 ᴅᴍɢ to another foe behind the first. |\n| **Trick Shot** | Spend 1 Aim to hit a thing instead of a foe: cut a rope, ring a bell, knock a cup from a hand, shut a door. You need no roll unless someone's trying to stop you. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Sharpshooter** | You start with 2 Shots. |\n| **Gunslinger** | You gain 1 Aim when you draw a #Ranged weapon or drop a foe, not from cover or surprise. When you're faster than someone and they know it, add 1 {boost} die to *Pull Strings*. |\n| **Knife Thrower** | Your thrown weapons count as #Ranged weapons and are back in your hand at the end of your turn. You can't use Aim with bows or guns. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Take Aim (2 Shots) |\n| 2 | A Feat |\n| 3 | One Perfect Shot · 1 more Aim and Shot |\n| 4 | A Feat |\n| 5 | 1 more Aim and Shot |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Aim and Shot |\n| 8 | A Feat |\n| 9 | 1 more Aim and Shot |\n| 10 | 1 more Aim and Shot · Never Miss or From the Horizon |\n\n### Level 3: One Perfect Shot\n\nOnce per Scene, when you spend Aim on a #Ranged attack, upgrade 2 dice on it, and a hit is a **Critical**.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Another Shot** | Learn 1 more Shot. |\n| **Long Breath** | You can hold 2 more Aim. |\n| **Quick Hands** | Reloading, drawing and swapping #Ranged weapons never costs you a Maneuver or Strain. |\n| **Point Blank** | You can shoot in melee with no trouble. A foe needs 2 Threat to hit you back, not 1. |\n| **Spotter** | When you look over a place from high up or far away, ask the Oracle 1: how many, who leads, or what's out of place? |\n| **Fletcher** | When you *Make Camp*, restore all Uses of your ammunition. |\n| **Perch** | You climb anything with a handhold, with no roll and no Strain. |\n| **Warning Shot** | **Maneuver.** Once per Scene, shoot past a foe instead of at it. It marks 1 Escalation. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Aim for the Eyes** | When you spend Aim to deal +1 ᴅᴍɢ, armor can't reduce that attack. |\n| **Moving Target** | You gain Aim when you *Reposition* too, once per round. |\n| **Deadly Patience** | If you didn't attack last round, your next hit deals +2 ᴅᴍɢ. |\n| **Rain of Arrows** | Once per Scene, spend 2 Aim to attack every foe in 1 hex. Roll once. |\n| **Cold Read** | When a fight starts and nobody has surprised you, start it with 2 Aim. |\n| **No Wind, No Wall** | Partial cover, dark, wind and smoke add no {setback} dice to your shots. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Never Miss** | Once per Scene, when you miss with a #Ranged attack, you hit instead, for your weapon's ᴅᴍɢ and no picks. |\n| **From the Horizon** | You can shoot any foe you can see, at any distance. The first time each fight that you do, it can't tell where the shot came from. |\n",
+     "versions": [
+      {
+       "name": "Sharpshooter",
+       "text": "You start with 2 Shots."
+      },
+      {
+       "name": "Gunslinger",
+       "text": "You gain 1 Aim when you draw a #Ranged weapon or drop a foe, not from cover or surprise. When you're faster than someone and they know it, add 1 {boost} die to *Pull Strings*."
+      },
+      {
+       "name": "Knife Thrower",
+       "text": "Your thrown weapons count as #Ranged weapons and are back in your hand at the end of your turn. You can't use Aim with bows or guns."
+      }
+     ]
+    },
+    "marshal": {
+     "key": "Presence",
+     "suggested": {
+      "Presence": 3,
+      "Brawn": 2,
+      "Intellect": 2,
+      "Cunning": 2,
+      "Agility": 1,
+      "Willpower": 1
+     },
+     "training": [
+      "Swordplay",
+      "Spears",
+      "Riding",
+      "Persuasion",
+      "Intimidation",
+      "History",
+      "Navigation"
+     ],
+     "levels": [
+      "Command (2 Orders)",
+      "A Feat",
+      "Battle Plan · 1 more Order",
+      "A Feat",
+      "1 more Order",
+      "A Feat",
+      "A Class Feature · 1 more Order",
+      "A Feat",
+      "1 more Order",
+      "1 more Order · Grand Strategy or One Will"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Another Order",
+       "text": "Learn 1 more Order."
+      },
+      {
+       "name": "Iron Voice",
+       "text": "You can give 1 more Order each Scene."
+      },
+      {
+       "name": "Hand Signs",
+       "text": "Your #Companions understand you at any distance where they can see you, and no one else knows an Order was given."
+      },
+      {
+       "name": "Map Table",
+       "text": "When you plan a fight before it starts, each #Companion adds 1 {boost} die to their first roll in it."
+      },
+      {
+       "name": "Lead from the Front",
+       "text": "When you hit a foe in melee, the next #Companion to attack it this round adds 1 {boost} die."
+      },
+      {
+       "name": "Old Soldiers",
+       "text": "Guards, soldiers and mercenaries respect you. Add 1 {boost} die to your first *Pull Strings* with each."
+      },
+      {
+       "name": "Know the Uniform",
+       "text": "When you see a group of fighters, you know who they serve, how good they are and what they're missing."
+      },
+      {
+       "name": "No One Left",
+       "text": "When you *Break Away* with #Companions, add 1 {boost} die for each one who's hurt (3 at most)."
+      }
+     ],
+     "features": [
+      {
+       "name": "Tactician",
+       "text": "The same Order can work 2 times per Scene."
+      },
+      {
+       "name": "Inspiring Presence",
+       "text": "The first Order you give each Scene also clears 1 Strain from each #Companion."
+      },
+      {
+       "name": "Read the Next Move",
+       "text": "At the start of each round, ask the Oracle which warning is the most dangerous. Add 1 {boost} die to stop it."
+      },
+      {
+       "name": "Any Port",
+       "text": "Your Orders work for every friendly #Nonplayer who can hear you too. Their next hit deals +1 ᴅᴍɢ."
+      },
+      {
+       "name": "Strike Now",
+       "text": "Once per Scene, give up your **Action**: a #Companion makes an attack at once, outside their turn."
+      },
+      {
+       "name": "Break Their Line",
+       "text": "When you or a #Companion drops a foe's leader, every foe who saw it marks 1 Escalation."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Grand Strategy",
+       "text": "Once per Session, when the Oracle has given all the warnings for a round, cancel up to 3 of them. Say how you saw it coming."
+      },
+      {
+       "name": "One Will",
+       "text": "Each round, one #Companion of your choice upgrades 1 die on their first roll."
+      }
+     ],
+     "signature": {
+      "name": "Battle Plan",
+      "level": 3,
+      "text": "Once per Scene, give 2 different Orders with 1 Maneuver. It counts as 1 Order."
+     },
+     "keepStartingMove": true,
+     "page": "*You see the whole fight at once, and you know exactly where everyone should be standing.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Marshals pick Presence.\n- **HP:** 9\n- **Suggested Stats:** Presence 3, Brawn 2, Intellect 2, Cunning 2, Agility 1, Willpower 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Swordplay, Spears, Riding, Persuasion, Intimidation, History, Navigation\n- **Suggested Traits:** Bold, Stern, Loyal, Calm, Ambitious, Watchful\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Command\n\nYou see the whole fight at once, and you know where everyone should be standing.\n\n**Give an Order.** As a **Maneuver**, once per round, shout, signal or plan, and give an **Order** you know. It works for each #Companion who can hear or see you. You can give **1 Order each Scene**, and 1 more at Levels 3, 5, 7, 9 and 10. The same Order works only once per Scene.\n\n**Read the Field.** When a fight begins, ask the Oracle 1:\n\n- Who's in charge?\n- What are they about to do?\n- Where's the way out?\n- What here could we use against them?\n\nYou know **2 Orders**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Order | What it does |\n| --- | --- |\n| **Charge!** | Each #Companion can *Reposition* for free toward a foe right now, and their next melee attack this round adds 1 {boost} die. |\n| **Hold!** | Until the round ends, each #Companion who doesn't move takes 1 less ᴅᴍɢ from the first hit on them (at least 1). |\n| **Focus Fire!** | Name a foe. Until the round ends, the first hit each #Companion lands on it deals +1 ᴅᴍɢ. |\n| **Fall Back!** | Each #Companion who moves away this round doesn't take the warned attack of a foe they leave, and adds 1 {boost} die to *Break Away*. |\n| **On Me!** | Each #Companion within #Room can move next to you for free. Each who does clears 1 Condition. |\n| **Flank!** | Name a foe with a #Companion next to it. It's **Vulnerable** until the round ends. |\n| **Steady!** | Each #Companion clears Afraid, and can't take it until the Scene ends. |\n| **Get Down!** | Each #Companion can drop Prone or *Take Cover* for free. The next ranged attack or blast on them this round deals half ᴅᴍɢ (round down). |\n| **Switch!** | 2 #Companions within #Room of each other swap places. Any warned attacks on them swap targets too, if you like. |\n| **Now!** | 1 #Companion who has already acted this round gets another **Maneuver**. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Captain** | You start with 2 Orders. |\n| **Standard-Bearer** | You carry a banner in one hand. Your Orders also reach #Field, but you can't give one while the banner is down. |\n| **Mastermind** | Give your Orders before a fight, not during it. When a fight begins, give 1 at once for free. After that, Orders cost your **Action**. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Command (2 Orders) |\n| 2 | A Feat |\n| 3 | Battle Plan · 1 more Order |\n| 4 | A Feat |\n| 5 | 1 more Order |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Order |\n| 8 | A Feat |\n| 9 | 1 more Order |\n| 10 | 1 more Order · Grand Strategy or One Will |\n\n### Level 3: Battle Plan\n\nOnce per Scene, give 2 different Orders with 1 Maneuver. It counts as 1 Order.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Another Order** | Learn 1 more Order. |\n| **Iron Voice** | You can give 1 more Order each Scene. |\n| **Hand Signs** | Your #Companions understand you at any distance where they can see you, and no one else knows an Order was given. |\n| **Map Table** | When you plan a fight before it starts, each #Companion adds 1 {boost} die to their first roll in it. |\n| **Lead from the Front** | When you hit a foe in melee, the next #Companion to attack it this round adds 1 {boost} die. |\n| **Old Soldiers** | Guards, soldiers and mercenaries respect you. Add 1 {boost} die to your first *Pull Strings* with each. |\n| **Know the Uniform** | When you see a group of fighters, you know who they serve, how good they are and what they're missing. |\n| **No One Left** | When you *Break Away* with #Companions, add 1 {boost} die for each one who's hurt (3 at most). |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Tactician** | The same Order can work 2 times per Scene. |\n| **Inspiring Presence** | The first Order you give each Scene also clears 1 Strain from each #Companion. |\n| **Read the Next Move** | At the start of each round, ask the Oracle which warning is the most dangerous. Add 1 {boost} die to stop it. |\n| **Any Port** | Your Orders work for every friendly #Nonplayer who can hear you too. Their next hit deals +1 ᴅᴍɢ. |\n| **Strike Now** | Once per Scene, give up your **Action**: a #Companion makes an attack at once, outside their turn. |\n| **Break Their Line** | When you or a #Companion drops a foe's leader, every foe who saw it marks 1 Escalation. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Grand Strategy** | Once per Session, when the Oracle has given all the warnings for a round, cancel up to 3 of them. Say how you saw it coming. |\n| **One Will** | Each round, one #Companion of your choice upgrades 1 die on their first roll. |\n",
+     "versions": [
+      {
+       "name": "Captain",
+       "text": "You start with 2 Orders."
+      },
+      {
+       "name": "Standard-Bearer",
+       "text": "You carry a banner in one hand. Your Orders also reach #Field, but you can't give one while the banner is down."
+      },
+      {
+       "name": "Mastermind",
+       "text": "Give your Orders before a fight, not during it. When a fight begins, give 1 at once for free. After that, Orders cost your **Action**."
+      }
+     ]
+    },
+    "monk": {
+     "key": "Willpower",
+     "suggested": {
+      "Willpower": 3,
+      "Brawn": 2,
+      "Agility": 2,
+      "Intellect": 2,
+      "Cunning": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Brawling",
+      "Religion",
+      "Medicine",
+      "Acrobatics",
+      "History",
+      "Cooking",
+      "Herbalism"
+     ],
+     "levels": [
+      "The Code (2 Vows)",
+      "A Feat",
+      "Enlightenment · 1 more Vow",
+      "A Feat",
+      "1 more Vow",
+      "A Feat",
+      "A Class Feature · 1 more Vow",
+      "A Feat",
+      "1 more Vow",
+      "1 more Vow · The Code Lives On or Beyond the Body"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Another Vow",
+       "text": "Learn 1 more Vow."
+      },
+      {
+       "name": "Good Teacher",
+       "text": "You can have 1 more student, and they add 1 {boost} die the first time their Vow is tested each Session."
+      },
+      {
+       "name": "Flowing Water",
+       "text": "When a melee attack misses you, you can move the foe to #Step."
+      },
+      {
+       "name": "Temple Friends",
+       "text": "Any temple, monastery or shrine gives you and your #Companions shelter, food and advice."
+      },
+      {
+       "name": "Iron Skin",
+       "text": "Hot, cold, rough and sharp things can't hurt your hands and feet."
+      },
+      {
+       "name": "Tea and Quiet",
+       "text": "When you *Make Camp*, 1 #Being who sits with you clears 1 more Condition."
+      },
+      {
+       "name": "Walk Away",
+       "text": "**Maneuver.** Once per Scene, leave a fight or an argument. Nobody stops you unless you hurt them."
+      },
+      {
+       "name": "Koan",
+       "text": "Once per Scene, ask someone a question they can't answer. While they think, they do nothing else for a moment."
+      }
+     ],
+     "features": [
+      {
+       "name": "Living Example",
+       "text": "When you keep a Vow at a real cost, every #Companion who sees it adds 1 {boost} die to their next roll."
+      },
+      {
+       "name": "Hundred Hands",
+       "text": "When you *Protect Another* with empty hands, take no ᴅᴍɢ on a Success."
+      },
+      {
+       "name": "Body Remembers",
+       "text": "Once per Scene, upgrade 2 dice on an Unarmed Strike or a roll to climb, leap or balance."
+      },
+      {
+       "name": "Forgiven",
+       "text": "When you break a Vow, you don't take Ashamed, and get its Discipline back when the Scene ends."
+      },
+      {
+       "name": "Quiet Strength",
+       "text": "Once per Scene, when you'd take a Condition, you don't."
+      },
+      {
+       "name": "Turn the Blade",
+       "text": "**Reaction.** Once per Scene, when a melee attack would hit you, it hits another foe within #Touch instead."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "The Code Lives On",
+       "text": "Every #Companion can swear 1 of your Vows, on top of your students."
+      },
+      {
+       "name": "Beyond the Body",
+       "text": "Once per Session, when you'd *Face Death*, you don't. You sit still, untouchable, until the Scene ends, then stand up with half your max HP."
+      }
+     ],
+     "signature": {
+      "name": "Enlightenment",
+      "level": 3,
+      "text": "Once per Session, until the Scene ends, you have the Discipline of every Vow, even those you haven't sworn."
+     },
+     "keepStartingMove": true,
+     "page": "*You live by a Code. It shapes your body and your mind, and you can teach it to anyone willing to learn.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Monks pick Willpower.\n- **HP:** 8\n- **Suggested Stats:** Willpower 3, Brawn 2, Agility 2, Intellect 2, Cunning 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Brawling, Religion, Medicine, Acrobatics, History, Cooking, Herbalism\n- **Suggested Traits:** Calm, Patient, Gentle, Devout, Honest, Cautious\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: The Code\n\nYou live by a **Code** of **Vows**. While you keep a Vow, you have its **Discipline**. If you break it, take Ashamed and lose its Discipline until you *Make Camp* and say how you made it right.\n\nYour **Unarmed Strikes** deal **2 ᴅᴍɢ** and roll your **Key Stat** when you *Trade Blows* or make an *All Out Attack*.\n\n**Teach the Code.** When you *Make Camp* or *Enjoy Downtime*, a #Companion can swear 1 of your Vows. They have its Discipline too, as long as they keep it. You can have 1 student, and 1 more at Levels 5 and 9. When a student keeps a Vow at a real cost, you both clear 1 Condition.\n\nYou know **2 Vows**, and learn 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Vow | What it does |\n| --- | --- |\n| **Vow of Peace** | **Keep it:** never strike first. **Discipline:** when a foe attacks you, your next Unarmed Strike on it adds 1 {boost} die and deals +1 ᴅᴍɢ. |\n| **Vow of Poverty** | **Keep it:** own nothing you don't carry, and wear no armor. **Discipline:** your body counts as armor with #Block (1 Physical) and 3 Uses. |\n| **Vow of Silence** | **Keep it:** speak only when it truly matters. **Discipline:** nobody hears you move, and you add 1 {boost} die to *Sneak Past*. |\n| **Vow of Truth** | **Keep it:** never lie. **Discipline:** you always know when someone lies to your face. |\n| **Vow of Stillness** | **Keep it:** meditate every day. **Discipline:** when you *Take a Breather*, clear 1 Condition on top of what you choose. |\n| **Vow of Service** | **Keep it:** help anyone who asks. **Discipline:** once per Scene, *Aid Another* costs you nothing. |\n| **Vow of the Open Road** | **Keep it:** never sleep 2 nights in the same place. **Discipline:** you never get lost, and add 1 {boost} die to *Undertake a Perilous Journey*. |\n| **Vow of Mercy** | **Keep it:** never kill someone who yields. **Discipline:** when you drop a foe, you can leave it alive. It tells you 1 true thing. |\n| **Vow of the Empty Plate** | **Keep it:** eat only what you need, and give the rest away. **Discipline:** you can *Make Camp* without food and still clear 1 Condition and regain half your max HP. |\n| **Vow of Patience** | **Keep it:** let others go first. **Discipline:** when you're the last #Player to act in a round, add 1 {boost} die to your roll. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Teacher** | You start with 2 Vows and can have 1 student. |\n| **Hermit** | You have no students. Swear 1 more Vow, one nobody would ever ask you to teach. |\n| **Wanderer** | When you *Make Camp*, you can swap 1 Vow for another. You must have kept it since you last did. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | The Code (2 Vows) |\n| 2 | A Feat |\n| 3 | Enlightenment · 1 more Vow |\n| 4 | A Feat |\n| 5 | 1 more Vow |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Vow |\n| 8 | A Feat |\n| 9 | 1 more Vow |\n| 10 | 1 more Vow · The Code Lives On or Beyond the Body |\n\n### Level 3: Enlightenment\n\nOnce per Session, until the Scene ends, you have the Discipline of every Vow, even those you haven't sworn.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Another Vow** | Learn 1 more Vow. |\n| **Good Teacher** | You can have 1 more student, and they add 1 {boost} die the first time their Vow is tested each Session. |\n| **Flowing Water** | When a melee attack misses you, you can move the foe to #Step. |\n| **Temple Friends** | Any temple, monastery or shrine gives you and your #Companions shelter, food and advice. |\n| **Iron Skin** | Hot, cold, rough and sharp things can't hurt your hands and feet. |\n| **Tea and Quiet** | When you *Make Camp*, 1 #Being who sits with you clears 1 more Condition. |\n| **Walk Away** | **Maneuver.** Once per Scene, leave a fight or an argument. Nobody stops you unless you hurt them. |\n| **Koan** | Once per Scene, ask someone a question they can't answer. While they think, they do nothing else for a moment. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Living Example** | When you keep a Vow at a real cost, every #Companion who sees it adds 1 {boost} die to their next roll. |\n| **Hundred Hands** | When you *Protect Another* with empty hands, take no ᴅᴍɢ on a Success. |\n| **Body Remembers** | Once per Scene, upgrade 2 dice on an Unarmed Strike or a roll to climb, leap or balance. |\n| **Forgiven** | When you break a Vow, you don't take Ashamed, and get its Discipline back when the Scene ends. |\n| **Quiet Strength** | Once per Scene, when you'd take a Condition, you don't. |\n| **Turn the Blade** | **Reaction.** Once per Scene, when a melee attack would hit you, it hits another foe within #Touch instead. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **The Code Lives On** | Every #Companion can swear 1 of your Vows, on top of your students. |\n| **Beyond the Body** | Once per Session, when you'd *Face Death*, you don't. You sit still, untouchable, until the Scene ends, then stand up with half your max HP. |\n",
+     "versions": [
+      {
+       "name": "Teacher",
+       "text": "You start with 2 Vows and can have 1 student."
+      },
+      {
+       "name": "Hermit",
+       "text": "You have no students. Swear 1 more Vow, one nobody would ever ask you to teach."
+      },
+      {
+       "name": "Wanderer",
+       "text": "When you *Make Camp*, you can swap 1 Vow for another. You must have kept it since you last did."
+      }
+     ]
+    },
+    "outlander": {
+     "key": "Willpower",
+     "suggested": {
+      "Willpower": 3,
+      "Brawn": 2,
+      "Agility": 2,
+      "Intellect": 2,
+      "Cunning": 1,
+      "Presence": 1
+     },
+     "training": [
+      "Hunting",
+      "Tracking",
+      "Foraging",
+      "Climbing",
+      "Swimming",
+      "Archery",
+      "Knife-fighting"
+     ],
+     "levels": [
+      "Survivor's Focus (1 Gimmick, 1 Teaching)",
+      "A Feat",
+      "Second Wind · 1 more Focus",
+      "A Feat",
+      "1 more Focus and Teaching",
+      "A Feat",
+      "A Class Feature · 1 more Focus and Gimmick",
+      "A Feat",
+      "1 more Focus and Teaching",
+      "1 more Focus · Survivor or Edge of the Map"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "New Gimmick",
+       "text": "Learn 1 more Gimmick."
+      },
+      {
+       "name": "Many Roads",
+       "text": "Learn 1 more Teaching."
+      },
+      {
+       "name": "Deep Focus",
+       "text": "You have 2 more Focus."
+      },
+      {
+       "name": "Light Sleeper",
+       "text": "Nothing sneaks up on your camp, and you're never caught without your weapon."
+      },
+      {
+       "name": "Make Do",
+       "text": "Once per Scene, turn junk into 1 tool you need. It breaks when the Scene ends."
+      },
+      {
+       "name": "Weather Eye",
+       "text": "You always know the weather until tomorrow night, and where the nearest shelter is."
+      },
+      {
+       "name": "Scar Tissue",
+       "text": "Once per Scene, when you'd take Exhausted, you don't."
+      },
+      {
+       "name": "Old Trails",
+       "text": "Once per Session, you've been here before. Say when, and name a path, a cave or a person you remember."
+      }
+     ],
+     "features": [
+      {
+       "name": "Finish It",
+       "text": "When you spend Focus on a hit and the foe drops, regain that Focus. Once per round."
+      },
+      {
+       "name": "Unshakable",
+       "text": "Spend 1 Focus to ignore a Condition until the Scene ends."
+      },
+      {
+       "name": "Lead the Way",
+       "text": "When you spend Focus on *To the Front*, every #Companion can move with you."
+      },
+      {
+       "name": "Tough as Roots",
+       "text": "The first time each Scene you'd lose HP, lose 1 less."
+      },
+      {
+       "name": "Dirty Fighter",
+       "text": "Your *Dirty Hit* also makes the foe **Harried**."
+      },
+      {
+       "name": "Sixth Sense",
+       "text": "Before the group walks into an ambush or a trap, the Oracle tells you something's wrong."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Survivor",
+       "text": "Once per Session, when you'd *Face Death*, regain all your Focus and stay up with 2 HP instead."
+      },
+      {
+       "name": "Edge of the Map",
+       "text": "You start every fight with 1 extra Focus that you must spend before it ends."
+      }
+     ],
+     "signature": {
+      "name": "Second Wind",
+      "level": 3,
+      "text": "**Maneuver.** Once per Session, regain all your Focus and 2 HP."
+     },
+     "keepStartingMove": true,
+     "page": "*A wanderer from the far edges of the map, who survives by grit, wits, and dirty tricks.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Outlanders pick Willpower.\n- **HP:** 9\n- **Suggested Stats:** Willpower 3, Brawn 2, Agility 2, Intellect 2, Cunning 1, Presence 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Hunting, Tracking, Foraging, Climbing, Swimming, Archery, Knife-fighting\n- **Suggested Traits:** Stubborn, Watchful, Cautious, Blunt, Grim, Curious\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Survivor's Focus\n\nYou've survived places no one else goes, and you've learned to pick your moment. You have **2 Focus**, and 1 more at Levels 3, 5, 7, 9 and 10. You regain it all when you *Make Camp*, and 1 when you *Take a Breather*.\n\nSpend 1 Focus to do 1 of these:\n\n- *Steady Aim:* before you roll an attack, add 1 {boost} die (2 from Level 9)\n- *Dirty Hit:* when you hit, deal +1 ᴅᴍɢ (+2 from Level 9)\n- *To the Front:* when danger breaks out, move up to #Room for free, before anything else happens\n- *Practiced Hand:* before you roll a Move one of your Traits helps with, add 1 more {boost} die\n\n**Traveler:** you climb and swim as easily as you walk, and long roads never give you Exhausted.\n\n| Gimmick | What it does |\n| --- | --- |\n| **Patient Counter** | **Reaction.** When a foe in #Touch attacks you, hit or miss, spend 1 Focus to deal your weapon's ᴅᴍɢ to it at once. |\n| **While They're Down** | When you hit a foe that has already lost HP, spend 1 Focus to deal +2 ᴅᴍɢ. |\n| **Wild Strike** | When you hit, spend 1 Focus to hit a second foe within #Touch of the first for the same ᴅᴍɢ. |\n| **Read the Fight** | **Maneuver.** Spend 1 Focus to ask the Oracle 1 question about a foe you can see. Your next roll against it adds 1 {boost} die. |\n| **Sand in the Eyes** | **Maneuver.** Spend 1 Focus on a foe in #Touch. It's **Harried** and **Vulnerable** until the round ends. |\n\n| Teaching | What it does |\n| --- | --- |\n| **Skirmisher** | Once per Scene, after you attack, move up to #Room for free, even past foes. They can't land their warned attack on you. |\n| **Shade Walker** | You see in the dark as if it were dim light. When you *Sneak Past* or attack from hiding, spend 1 Focus to upgrade 1 die. |\n| **Hereafter** | You hunt what shouldn't walk. Your hits deal +1 ᴅᴍɢ to #Undead and #Fiends. When one drops within #Room, spend 1 Focus to learn who raised or sent it. |\n| **Beast Tracker** | Name a kind of creature you've hunted. Add 1 {boost} die to track or study it. **Maneuver.** Spend 1 Focus to make one **Vulnerable** until the round ends. |\n| **Seafarer** | You're at home on ships and ropes, and can swim in armor. On unsteady ground, spend 1 Focus when you hit to knock the foe Prone or overboard. |\n| **Wildlander** | Add 1 {boost} die when you lead an *Undertake a Perilous Journey*. When you *Make Camp* in the wild, nobody needs to spend Provisions. |\n| **Mountain-Born** | Heights, thin air and cold never trouble you. When you'd be pushed, dropped or knocked Prone, spend 1 Focus to stay where you are. |\n| **Borderlander** | You speak a few words of every tongue near the border, and know the customs. Add 1 {boost} die to your first *Pull Strings* with strangers in a new place. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Drifter** | You start with 1 Gimmick, 1 Teaching and 2 Focus. |\n| **Guide** | You can spend Focus on the rolls of a #Companion within #Step. You can't use *Dirty Hit*. |\n| **Lone Wolf** | You have 1 more Focus, but you can't regain it with *Take a Breather*. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Survivor's Focus (1 Gimmick, 1 Teaching) |\n| 2 | A Feat |\n| 3 | Second Wind · 1 more Focus |\n| 4 | A Feat |\n| 5 | 1 more Focus and Teaching |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Focus and Gimmick |\n| 8 | A Feat |\n| 9 | 1 more Focus and Teaching |\n| 10 | 1 more Focus · Survivor or Edge of the Map |\n\n### Level 3: Second Wind\n\n**Maneuver.** Once per Session, regain all your Focus and 2 HP.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **New Gimmick** | Learn 1 more Gimmick. |\n| **Many Roads** | Learn 1 more Teaching. |\n| **Deep Focus** | You have 2 more Focus. |\n| **Light Sleeper** | Nothing sneaks up on your camp, and you're never caught without your weapon. |\n| **Make Do** | Once per Scene, turn junk into 1 tool you need. It breaks when the Scene ends. |\n| **Weather Eye** | You always know the weather until tomorrow night, and where the nearest shelter is. |\n| **Scar Tissue** | Once per Scene, when you'd take Exhausted, you don't. |\n| **Old Trails** | Once per Session, you've been here before. Say when, and name a path, a cave or a person you remember. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Finish It** | When you spend Focus on a hit and the foe drops, regain that Focus. Once per round. |\n| **Unshakable** | Spend 1 Focus to ignore a Condition until the Scene ends. |\n| **Lead the Way** | When you spend Focus on *To the Front*, every #Companion can move with you. |\n| **Tough as Roots** | The first time each Scene you'd lose HP, lose 1 less. |\n| **Dirty Fighter** | Your *Dirty Hit* also makes the foe **Harried**. |\n| **Sixth Sense** | Before the group walks into an ambush or a trap, the Oracle tells you something's wrong. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Survivor** | Once per Session, when you'd *Face Death*, regain all your Focus and stay up with 2 HP instead. |\n| **Edge of the Map** | You start every fight with 1 extra Focus that you must spend before it ends. |\n",
+     "versions": [
+      {
+       "name": "Drifter",
+       "text": "You start with 1 Gimmick, 1 Teaching and 2 Focus."
+      },
+      {
+       "name": "Guide",
+       "text": "You can spend Focus on the rolls of a #Companion within #Step. You can't use *Dirty Hit*."
+      },
+      {
+       "name": "Lone Wolf",
+       "text": "You have 1 more Focus, but you can't regain it with *Take a Breather*."
+      }
+     ]
+    },
+    "rider": {
+     "key": "Agility",
+     "suggested": {
+      "Agility": 3,
+      "Brawn": 2,
+      "Willpower": 2,
+      "Presence": 2,
+      "Intellect": 1,
+      "Cunning": 1
+     },
+     "training": [
+      "Riding",
+      "Animal Handling",
+      "Spears",
+      "Swordplay",
+      "Archery",
+      "Navigation",
+      "Running"
+     ],
+     "levels": [
+      "Bonded Mount (2 Mount Traits)",
+      "A Feat",
+      "As One · 1 more Mount Trait",
+      "A Feat",
+      "1 more Mount Trait",
+      "A Feat",
+      "A Class Feature · 1 more Mount Trait",
+      "A Feat",
+      "1 more Mount Trait",
+      "1 more Mount Trait · Beast of Legend or Cavalry of One"
+     ],
+     "featLevels": [
+      2,
+      4,
+      6,
+      8
+     ],
+     "feats": [
+      {
+       "name": "Well Trained",
+       "text": "Your Mount gains 1 more Trait."
+      },
+      {
+       "name": "Hardy Stock",
+       "text": "Your Mount has 4 more HP."
+      },
+      {
+       "name": "Saddle Archer",
+       "text": "Shooting from the saddle adds 1 {boost} die the first time each round you've moved."
+      },
+      {
+       "name": "Pull Them Up",
+       "text": "When you ride past a #Companion, you can pull them up behind you for free. They come with you."
+      },
+      {
+       "name": "Stable Hand",
+       "text": "When you *Take a Breather*, your Mount regains 4 HP."
+      },
+      {
+       "name": "Ride Low",
+       "text": "While you ride, ranged attacks on you count you as being in partial cover."
+      },
+      {
+       "name": "Easy Now",
+       "text": "You can calm any beast that isn't under a spell, with no roll, as long as nobody hurts it."
+      },
+      {
+       "name": "Vault",
+       "text": "Getting on, off or over your Mount is free, and standing on its back is easy for you."
+      }
+     ],
+     "features": [
+      {
+       "name": "Lance Breaker",
+       "text": "Your Charge deals 1 more ᴅᴍɢ, and with a spear or lance it needs only 1 Advantage to knock the foe Prone."
+      },
+      {
+       "name": "Through the Lines",
+       "text": "When you Charge, no foe you pass can land its warned attack on you."
+      },
+      {
+       "name": "Hooves of Thunder",
+       "text": "The first time you Charge each fight, every foe in that hex marks 1 Escalation."
+      },
+      {
+       "name": "Fight as Two",
+       "text": "Once per round, when you hit from the saddle, your Mount deals 1 ᴅᴍɢ to another foe in #Touch."
+      },
+      {
+       "name": "It Knows the Way",
+       "text": "Add 1 {boost} die when you *Undertake a Perilous Journey*, and the group can go Fast without the {setback} die."
+      },
+      {
+       "name": "Loyal to the End",
+       "text": "When you drop to 0 HP, your Mount carries you out of the fight, and nothing can stop it."
+      }
+     ],
+     "capstones": [
+      {
+       "name": "Beast of Legend",
+       "text": "Your Mount becomes a thing out of stories. It has 4 more HP and 2 more Traits, and everyone who sees it remembers it."
+      },
+      {
+       "name": "Cavalry of One",
+       "text": "Once per Scene, Charge through up to 3 hexes and attack 1 foe in each. Roll once."
+      }
+     ],
+     "signature": {
+      "name": "As One",
+      "level": 3,
+      "text": "**Maneuver.** Once per Scene, until the next round ends, you and your Mount can't be hit by the same foe twice, you Charge without moving, and your attacks add 1 {boost} die."
+     },
+     "keepStartingMove": true,
+     "page": "*You and your Mount move as one. Together you're faster, stronger, and braver than either alone.*\n\n- **Key Stat:** your choice, and it starts at 3. Your Domain cards and Path Moves roll it. Most Riders pick Agility.\n- **HP:** 10\n- **Suggested Stats:** Agility 3, Brawn 2, Willpower 2, Presence 2, Intellect 1, Cunning 1\n- **Suggested training** (choose 3, at ranks 2, 1 and 1): Riding, Animal Handling, Spears, Swordplay, Archery, Navigation, Running\n- **Suggested Traits:** Bold, Loyal, Brave, Cheerful, Reckless, Proud\n- **Starting gear:** two Common weapons, one Common armor, one carrier and your Coin Purse\n\n### Core Move: Bonded Mount\n\nYou and your **Mount** move as one. It's a #Companion and #Mount. Name it and say what it is: a horse, a giant lizard, a griffon, a war-boar.\n\nYour Mount has **8 HP**, and 2 more at Levels 3, 5, 7, 9 and 10. It never rolls, and foes can warn attacks on it. It's back at full HP when you *Make Camp*. At 0 HP it's out until then.\n\nWhile you ride:\n\n- **Fast:** you can move 2 hexes with 1 *Reposition*\n- **Charge:** when you move at least 1 hex and then hit in melee this turn, deal +1 ᴅᴍɢ. Spend 2 Advantage to knock the foe Prone\n- **Get away:** add 1 {boost} die when you *Break Away* or *Give Chase*\n- **Brave heart:** as a **Reaction**, once per round, your Mount takes a hit meant for you, or you take one meant for it\n\nYour Mount has **2 Traits**, and gains 1 more at Levels 3, 5, 7, 9 and 10.\n\n| Mount Trait | What it does |\n| --- | --- |\n| **Warhorse** | When you Charge, your Mount kicks or bites too: the foe takes 1 more ᴅᴍɢ. |\n| **Swift** | Once per Scene, you and your Mount cross up to #Horizon in 1 move, and nothing on the ground can keep up. |\n| **Sure-Footed** | Rough ground doesn't slow your Mount, and it can climb steep slopes and leap wide gaps. |\n| **Skyborne** | Your Mount can fly or glide. When it takes ᴅᴍɢ in the air, it must land this round. |\n| **Fearless** | Your Mount never panics. While you ride, you can't take Afraid. |\n| **Armored Barding** | Your Mount wears armor with #Block (1 Physical) and 3 Uses. It protects both of you while you ride. |\n| **Wise Steed** | Your Mount understands speech, comes when you whistle, fetches help and remembers every road. |\n| **Strong Back** | Your Mount carries 3 people, or a heavy load, and is no slower for it. |\n| **Swimmer** | Your Mount swims as fast as it runs, and can dive with you for a few minutes. |\n| **Trample** | Once per Scene, when you ride through a hex full of Mobs, 2 of them drop. |\n\n**Choose your version** at Level 1:\n\n| Version | What it does |\n| --- | --- |\n| **Knight** | Your Mount starts with 2 Traits. |\n| **Beast Rider** | Your Mount is a wild thing that lets only you ride it. It deals 1 ᴅᴍɢ to a foe in #Touch each time you hit one, but every town fears it. |\n| **Courier** | You can't Charge. While you ride, you can *Reposition* once per round for free, and can carry 1 #Companion who acts from the saddle as usual. |\n\n### Levels\n\n| Level | You gain |\n| --- | --- |\n| 1 | Bonded Mount (2 Mount Traits) |\n| 2 | A Feat |\n| 3 | As One · 1 more Mount Trait |\n| 4 | A Feat |\n| 5 | 1 more Mount Trait |\n| 6 | A Feat |\n| 7 | A Class Feature · 1 more Mount Trait |\n| 8 | A Feat |\n| 9 | 1 more Mount Trait |\n| 10 | 1 more Mount Trait · Beast of Legend or Cavalry of One |\n\n### Level 3: As One\n\n**Maneuver.** Once per Scene, until the next round ends, you and your Mount can't be hit by the same foe twice, you Charge without moving, and your attacks add 1 {boost} die.\n\n### Feats\n\nChoose 1 at Levels 2, 4, 6 and 8, each one once.\n\n| Name | What it does |\n| --- | --- |\n| **Well Trained** | Your Mount gains 1 more Trait. |\n| **Hardy Stock** | Your Mount has 4 more HP. |\n| **Saddle Archer** | Shooting from the saddle adds 1 {boost} die the first time each round you've moved. |\n| **Pull Them Up** | When you ride past a #Companion, you can pull them up behind you for free. They come with you. |\n| **Stable Hand** | When you *Take a Breather*, your Mount regains 4 HP. |\n| **Ride Low** | While you ride, ranged attacks on you count you as being in partial cover. |\n| **Easy Now** | You can calm any beast that isn't under a spell, with no roll, as long as nobody hurts it. |\n| **Vault** | Getting on, off or over your Mount is free, and standing on its back is easy for you. |\n\n### Class Features\n\nChoose 1 at Level 7.\n\n| Name | What it does |\n| --- | --- |\n| **Lance Breaker** | Your Charge deals 1 more ᴅᴍɢ, and with a spear or lance it needs only 1 Advantage to knock the foe Prone. |\n| **Through the Lines** | When you Charge, no foe you pass can land its warned attack on you. |\n| **Hooves of Thunder** | The first time you Charge each fight, every foe in that hex marks 1 Escalation. |\n| **Fight as Two** | Once per round, when you hit from the saddle, your Mount deals 1 ᴅᴍɢ to another foe in #Touch. |\n| **It Knows the Way** | Add 1 {boost} die when you *Undertake a Perilous Journey*, and the group can go Fast without the {setback} die. |\n| **Loyal to the End** | When you drop to 0 HP, your Mount carries you out of the fight, and nothing can stop it. |\n\n### Capstones\n\nChoose 1 at Level 10.\n\n| Name | What it does |\n| --- | --- |\n| **Beast of Legend** | Your Mount becomes a thing out of stories. It has 4 more HP and 2 more Traits, and everyone who sees it remembers it. |\n| **Cavalry of One** | Once per Scene, Charge through up to 3 hexes and attack 1 foe in each. Roll once. |\n",
+     "versions": [
+      {
+       "name": "Knight",
+       "text": "Your Mount starts with 2 Traits."
+      },
+      {
+       "name": "Beast Rider",
+       "text": "Your Mount is a wild thing that lets only you ride it. It deals 1 ᴅᴍɢ to a foe in #Touch each time you hit one, but every town fears it."
+      },
+      {
+       "name": "Courier",
+       "text": "You can't Charge. While you ride, you can *Reposition* once per round for free, and can carry 1 #Companion who acts from the saddle as usual."
       }
      ]
     }

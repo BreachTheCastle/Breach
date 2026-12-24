@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798120986899">
+<meta name="bh-build" content="1798121483586">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3114,7 +3114,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798120986899"></script>
+<script src="rules.js?v=1798121483586"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4249,7 +4249,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798120986899"></script>
+<script src="cloud.js?v=1798121483586"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -4660,6 +4660,9 @@ function upgradeCharacter(s) {
     if (old) s.move.gad = { 0: { notes: old } };
     s.move.gadMig = 1;
   }
+  // A rebuilt class has one "My own" option: a saved "Custom" pick becomes it, with the text from its Custom box.
+  { const bl = classById[s.cls]?.move?.blocks || [], F = s.move?.fields, at = bl.findIndex(b => b.old);
+    if (F && at >= 0) bl.forEach((b, i) => { if (b.grp && F[i] === "Custom") { F[i] = OWN_PICK; (s.move.ownpick = s.move.ownpick || {})[i] = s.move.ownpick[i] || String(F[at] || ""); } }); }
   // v1.78: the Stolen Spell boxes from Sticky Fingers' Advance moved onto Arcane Larceny (which now has all six).
   for (const p of s.paths) if (p.name === "Spellthief") {
     const A = p.moves["Arcane Larceny"] = p.moves["Arcane Larceny"] || {}, B = p.moves["Sticky Fingers"] || {};
@@ -5713,6 +5716,7 @@ function applyBreather() {
   if (pick.startsWith("a:")) { const p = (s.inv || []).find(x => String(x.uid) === pick.slice(2)); if (p) { p.uses = +(p.usesMax ?? itemInfo(p).uses); done.push(`${p.custom?.name || p.name}: Uses restored`); } }
   if (pick.startsWith("g:")) { const g = s.move.gad[pick.slice(2)]; g.broken = 0; done.push(`${(g.name || "").trim() || "Gadget"} repaired`); }
   if (pick.startsWith("r:")) { const path = `move.pips.${pick.slice(2)}`; setField(path, Math.max(0, +getField(path) - 1)); done.push("1 Always Prepared box back"); }
+  (charClass().move?.blocks || []).forEach((b, i) => { const n = +getField(`move.pips.${i}`) || 0, back = Math.min(n, +b.breather || 0); if (back) { setField(`move.pips.${i}`, n - back); done.push(`${back} ${stripMarks(b.label)} back`); } });
   closeDialog(); changed(true);
   setStatus("Took a Breather: " + (done.join(", ") || "use your own option"));
 }
@@ -5732,6 +5736,7 @@ function campRefill(s, e, done) {
 /** Boxes on the core Move that refill: a row's "refill" says when ("scene", "camp" or "session"); without one, a row whose text says Make Camp refills at Camp. */
 function refillMoveRows(when, done) {
   (charClass().move?.blocks || []).forEach((b, i) => {
+    if (b.ctl === "num" && b.of && b.refill === when) { setField(`move.nums.${i}`, rowMax(b)); done.push(`${stripMarks(b.label)} full`); }
     if (b.ctl !== "pips") return;
     const at = b.refill || (/Make Camp/i.test(b.md || "") ? "camp" : "");
     const rank = { scene: 0, camp: 1, session: 2 };
@@ -6685,6 +6690,21 @@ function drawBanner() {
 /* A class not yet rebuilt still reads "Tier" on its core Move. On a second-edition sheet that
    Tier is the Core Move Rank, set by Level: 1/2/3/4/5/6 at Levels 1/3/5/7/9/10. */
 const coreRank = lv => [1, 3, 5, 7, 9, 10].filter(L => L <= lv).length;
+/** The options of a pick row. Rows that share one list (Technique, Technique 2...) keep it on the first: the others say "from" which block. */
+const moveOpts = (move, b) => b.opts || move.blocks[b.from]?.opts || [];
+/** Extra boxes a version, Feat, Feature or capstone gives a row: { "Deep Reserves": 2 }. */
+const rowPlus = b => Object.entries(b.plus || {}).reduce((n, [name, v]) => n + (e2Has(name) || e2Version() === name ? +v : 0), 0);
+/** How many boxes a row has: "3", "T+2" from the Tier, "L+2" from the Core Move Rank your Level gives. */
+function pipCount(b, s = sheet()) {
+  const m = /^(?:([TRL])\+(\d+)|(\d+)\+([TRL]))$/.exec(b.pips || ""), by = m && (m[1] || m[4]);
+  const n = m ? +(m[2] || m[3]) + (by === "L" ? coreRank(Math.max(1, +s?.level || 1)) : +s?.move?.tier || 1) : +b.pips || 3;
+  return Math.max(1, Math.min(20, n + (s?.e2 ? rowPlus(b) + (/Always Prepared/.test(b.label || "") && e2Has("Spare Parts") ? 1 : 0) : 0)));
+}
+/** The most a number row can hold, like a Mount's HP: "of": [6, 2] is 6, and 2 more for each Core Move Rank. */
+const rowMax = b => b.of ? b.of[0] + b.of[1] * coreRank(Math.max(1, +sheet()?.level || 1)) + rowPlus(b) : 99;
+const rowFilled = i => !!String(sheet()?.move?.fields?.[i] ?? "").trim();
+/** Whether a pick row is open yet: by Level, by a Feat, or not at all in one version. */
+const rowOpen = b => (b.lv ? b.lv <= (+sheet()?.level || 1) : !b.feat || e2Has(b.feat)) && !(b.not && b.not === e2Version());
 const rankFromLevel = s => !!(s?.e2 && !E2R().classes?.[s.cls]);
 function syncCoreRank(s) { if (rankFromLevel(s) && s.move) s.move.tier = coreRank(Math.max(1, +s.level || 1)); }
 /** Some classes let you choose which version of their core Move you play. The first one is the usual one. */
@@ -6737,7 +6757,10 @@ function drawStartingMoveSection() {
     // A Savant sees only the Skill lines their Level has unlocked (a filled line always shows).
     if (isSavant && !editingRules && skillRows.indexOf(i) >= skillMax && !String(state.fields?.[i] ?? "").trim()) return;
     // A row that comes from a Feat shows once you have the Feat. What was chosen before stays saved.
-    if (b.feat && !editingRules && !has(b.feat)) return;
+    if (b.feat && !b.grp && !editingRules && !has(b.feat)) return;
+    // Rows from a list open as you level. A filled row always shows, and so does a box that only holds something written before.
+    if (b.grp && !editingRules && !rowOpen(b) && !rowFilled(fk)) return;
+    if (b.old && !editingRules && !rowFilled(fk)) return;
     if (isSpec && !editingRules && b.ctl === "pick" && /Focus Benefit/.test(b.label || "")) return;   // "You have no Focus Benefit"
     const gmTools = editingRules
       ? `<span class="gm-tools">`
@@ -6773,9 +6796,9 @@ function drawStartingMoveSection() {
     if (b.ctl === "check") control = lockedSchool(i)
       ? `<button class="tick" aria-pressed="true" disabled aria-label="${escapeHtml(stripMarks(b.label))}, always Prepared"></button>`
       : tickBox(`move.checks.${i}`, schoolRows.includes(i) && !+state.checks?.[i] && prepN >= prepMax, stripMarks(b.label) || "Tick");
-    if (b.ctl === "num")   control = stepper(`move.nums.${i}`, 0, 99, null, stripMarks(b.label));
+    if (b.ctl === "num")   control = stepper(`move.nums.${i}`, 0, rowMax(b), null, stripMarks(b.label));
     // "pips": a row of boxes whose count follows the Tier, like "T+2".
-    const pipN = b.ctl === "pips" ? Math.max(1, Math.min(20, (/^[TR]\+(\d+)$/.exec(b.pips || "") ? +RegExp.$1 + (+sheet()?.move?.tier || 1) : /^(\d+)\+[TR]$/.exec(b.pips || "") ? +RegExp.$1 + (+sheet()?.move?.tier || 1) : +b.pips || 3) + (/Always Prepared/.test(b.label || "") && sheet()?.e2 && e2Has("Spare Parts") ? 1 : 0))) : 0;
+    const pipN = b.ctl === "pips" ? pipCount(b, s) : 0;
 
     const labelHtml = (b.label || editingRules)
       ? ruleText(`${base}.blocks.${i}.label`, { line: true, tag: "span", cls: "row-label" })
@@ -6789,13 +6812,18 @@ function drawStartingMoveSection() {
     if (isWeaver && schoolRows.includes(i) && !lockedSchool(i) && (+state.checks?.[i] || +state.forgot?.[i])) text += `<label class="row hint" style="gap:4px">${tickBox(`move.forgot.${i}`, false, stripMarks(b.label) + " Forgotten")} Forgotten until you Make Camp</label>`;
     if (isSavant && skillRows.indexOf(i) >= skillMax) text += `<div class="hint bad">Your Level hasn't unlocked this line yet.</div>`;
     if (pipN) text = `<div class="row" style="gap:8px;flex-wrap:wrap;align-items:center">${pips(`move.pips.${i}`, pipN, stripMarks(b.label) || "Boxes")}<span class="hint">${+getField(`move.pips.${i}`) || 0} / ${pipN}</span><button class="btn small outline" data-action="step" data-path="move.pips.${i}" data-d="-99" data-min="0" data-max="${pipN}">Clear</button></div>` + text;
+    if (b.ctl === "num" && b.of) text += `<div class="row hint"><span>of ${rowMax(b)}</span><button class="btn small outline" data-action="step" data-path="move.nums.${i}" data-d="99" data-min="0" data-max="${rowMax(b)}">Heal in full</button></div>`;
     let pickHtml = "";
     if (b.ctl === "pick") {
-      const cur = state.fields[fk] || "";
-      const o = (b.opts || []).find(x => x.name === cur);
-      pickHtml = `<select class="write pick-sel" data-path="move.fields.${fk}" data-redraw="1" id="f-movefield-${fk}" aria-label="${escapeHtml(stripMarks(b.label) || "Option")}"><option value="">Pick an option…</option>${(b.opts || []).map(x => `<option${x.name === cur ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}${ownOpt(cur)}</select>`
+      const cur = state.fields[fk] || "", all = moveOpts(move, b);
+      const o = all.find(x => x.name === cur);
+      // What another row of the same list already has can't be picked twice.
+      const taken = b.grp ? move.blocks.map((x, j) => x.grp === b.grp && j !== i ? state.fields[x.k ?? j] : "").filter(Boolean) : [];
+      pickHtml = `<select class="write pick-sel" data-path="move.fields.${fk}" data-redraw="1" id="f-movefield-${fk}" aria-label="${escapeHtml(stripMarks(b.label) || "Option")}"><option value="">Pick an option…</option>${all.filter(x => x.name === cur || !taken.includes(x.name)).map(x => `<option${x.name === cur ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}${ownOpt(cur)}</select>`
         + (o ? `<div class="pick-text"><b>${escapeHtml(o.name)}.</b> ${formatRules(o.text).replace(/^<p>|<\/p>$/g, "")}</div>${onceTick(o.name, o.text)}` : cur === OWN_PICK ? ownBox(cur, `move.ownpick.${fk}`) : `<div class="hint">Pick one. It shows here.</div>`)
-        + (editingRules ? `<details class="gm-bar" style="display:block"><summary>Edit the options</summary>${(b.opts || []).map((x, j) => `<div><b>${escapeHtml(x.name)}</b>${ruleText(`${base}.blocks.${i}.opts.${j}.text`)}</div>`).join("")}</details>` : "");
+        + (b.grp && !rowOpen(b) ? `<div class="hint bad">Your Level hasn't unlocked this line yet.</div>` : "")
+        + (b.grp && b.opts ? `<details class="way-all"><summary>Read all ${all.length} options</summary>${all.map(x => `<p><b>${escapeHtml(x.name)}.</b> ${formatRules(x.text).replace(/^<p>|<\/p>$/g, "")}</p>`).join("")}</details>` : "")
+        + (editingRules && b.opts ? `<details class="gm-bar" style="display:block"><summary>Edit the options</summary>${b.opts.map((x, j) => `<div><b>${escapeHtml(x.name)}</b>${ruleText(`${base}.blocks.${i}.opts.${j}.text`)}</div>`).join("")}</details>` : "");
       if (isWeaver && /Focus Benefit/.test(b.label || "")) {
         // Archmage's Focus gives this focus a 2nd Benefit; Second Focus is another focus, with as many of its own.
         const arch = has("Archmage's Focus"), two = has("Second Focus");
@@ -8402,6 +8430,8 @@ function classMoveRefs(text) {
     const body = (k.move.blocks || []).map(b => {
       if (b.t === "text") return formatRules(b.md || "");
       if (b.t === "h") return `<div class="move-heading">${formatRules(b.md || "").replace(/^<p>|<\/p>$/g, "")}</div>`;
+      if (b.old || b.from != null) return "";
+      if (b.t === "row" && b.grp) return `<div class="move-heading">${escapeHtml(stripMarks(b.label || ""))}</div>${(b.opts || []).map(o => `<div class="cmr-row"><b>${escapeHtml(o.name)}.</b> ${formatRules(o.text).replace(/^<p>|<\/p>$/g, "")}</div>`).join("")}`;
       if (b.t === "row" && (b.md || b.label)) return `<div class="cmr-row"><b>${formatRules(b.label || "").replace(/^<p>|<\/p>$/g, "")}</b>${b.md ? ` ${formatRules(b.md).replace(/^<p>|<\/p>$/g, "")}` : ""}</div>`;
       return "";
     }).join("").replace(/\{T\+(\d)\}/g, "$1 + your Tier").replace(/\{HALF\}/g, "half that").replace(/\{GRADE\}/g, "your Tier's");
@@ -12000,12 +12030,12 @@ function drawRulesTab() {
           <div class="ref-block"><span class="label">Starting Move</span><b class="ref-move-name">${ruleText(`ref.classes.${i}.move.name`, { line: true, tag: "span" })}</b>
             ${(() => {
               const bl = k.move?.blocks || [];
-              const rows = bl.map((bk, j) => ({ bk, j })).filter(x => x.bk.t === "row");
+              const rows = bl.map((bk, j) => ({ bk, j })).filter(x => x.bk.t === "row" && !x.bk.old && x.bk.from == null);
               const texts = bl.map((bk, j) => ({ bk, j })).filter(x => x.bk.t !== "row" && x.bk.t !== "h");
               const first = md => { const t = stripMarks(String(md || "")).split(/\s*Examples?:/i)[0].replace(/\s+/g, " ").trim(); const m = /^(.{20,150}?[.!?])(\s|$)/.exec(t); return m ? m[1] : t.slice(0, 150); };
               const intro = texts.slice(0, 1).map(x => `<div class="ref-move-main">${ruleText(`ref.classes.${i}.move.blocks.${x.j}.md`)}</div>`).join("");
               const sheetList = rows.length ? `<div class="ref-sheet"><div class="ref-sheet-h">What you fill in on your sheet</div>${rows.map(({ bk, j }) => {
-                const lab = escapeHtml(stripMarks(bk.label || "")), what = bk.ctl === "pick" ? `Pick one of ${(bk.opts || []).length}` : bk.ctl === "check" ? "A box to tick" : "Write it";
+                const lab = escapeHtml(stripMarks(bk.label || "")), what = bk.ctl === "pick" ? `Pick one of ${(bk.opts || []).length}` : bk.ctl === "check" ? "A box to tick" : bk.ctl === "pips" ? "Boxes to mark" : bk.ctl === "num" ? "A number" : "Write it";
                 const note = bk.ctl === "pick" ? `<details><summary>What each option does</summary>${(bk.opts || []).map(o => `<div><b>${escapeHtml(o.name)}.</b> ${formatRules(o.text).replace(/^<p>|<\/p>$/g, "")}</div>`).join("")}</details>` : `<span class="hint">${escapeHtml(first(bk.md))}</span>`;
                 return `<div class="ref-sheet-row"><b>${lab}</b><span class="chip">${what}</span>${bk.ctl === "pick" ? `<div class="hint">${(bk.opts || []).map(o => escapeHtml(o.name)).join(" · ")}</div>` : ""}${note}${editingRules ? ruleText(`ref.classes.${i}.move.blocks.${j}.md`) : ""}</div>`;
               }).join("")}</div>` : "";
