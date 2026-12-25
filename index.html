@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798155960211">
+<meta name="bh-build" content="1798158547297">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1634,6 +1634,45 @@ body.compact .cguide{display:none}
   .cw-edge { display: none; }
 }
 
+/* ---------- The character maker: one question at a time ---------- */
+.dialog.maker-box { max-width: min(760px, 97vw); max-height: min(92vh, 92dvh); }
+.cm-wrap { display: grid; gap: 10px; padding: 2px 4px 0; }
+.cm-top { display: grid; gap: 4px; }
+.cm-bar { height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 14%, transparent); overflow: hidden; } .cm-bar i { display: block; height: 100%; background: var(--gold); transition: width .25s; }
+.cm-q { margin: 2px 0 0; font: 700 clamp(22px, 4vw, 28px)/1.2 Cinzel, var(--caps); color: var(--ink); } .cm-q:focus { outline: none !important; box-shadow: none; }
+.cm-help { margin: 0; font-size: 15.5px; line-height: 1.45; color: var(--ink); opacity: .85; }
+.cm-main { display: grid; gap: 12px; }
+.cm-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 8px; }
+.cm-opt, .cm-stat { display: flex; gap: 11px; align-items: flex-start; text-align: left; padding: 11px 13px; min-height: 48px; border: 1.5px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.cm-opt .mv-rest { display: none; }
+.cm-opt .statw { cursor: inherit; }
+.cm-opt[hidden], .cm-group[hidden] { display: none; }
+.cm-opt:hover, .cm-stat:hover, .cm-chip:hover { border-color: var(--gold); }
+.cm-opt[aria-pressed="true"], .cm-stat[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--paper)); }
+.cm-opt[aria-pressed="true"] .cm-name::before { content: "✓ "; color: var(--accent); }
+.cm-body { display: grid; gap: 3px; min-width: 0; flex: 1; } .cm-name { font-weight: 800; font-size: 16.5px; } .cm-text { display: block; font-size: 14.5px; line-height: 1.42; } .cm-text p { margin: 0 0 4px; }
+.cm-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 9px; font-size: 12px; font-weight: 700; vertical-align: 2px; background: var(--gold); color: #241804; }
+.cm-glyph { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff8e6; border: 2px solid var(--gold); } .cm-glyph svg { width: 62%; height: 62%; }
+.cm-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.cm-chip { min-height: 40px; padding: 7px 14px; border: 1.5px solid var(--rule); border-radius: 20px; background: var(--paper); color: var(--ink); font: 600 15px/1.25 var(--serif, inherit); cursor: pointer; }
+.cm-chip.tip-top { border-color: var(--gold); } .cm-chip[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); } .cm-chip small { opacity: .85; }
+.cm-group { display: grid; gap: 6px; } .cm-rest { display: grid; gap: 14px; } .cm-all { justify-self: start; } .cm-find { width: 100%; min-height: 42px; }
+.cm-own { display: flex; gap: 8px; } .cm-own input { flex: 1; min-width: 0; min-height: 42px; }
+.cm-field { display: grid; gap: 7px; } .cm-field input { width: 100%; min-height: 42px; }
+.cm-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 8px; } .cm-num { font-size: 27px; line-height: 1; min-width: 24px; text-align: center; } .cm-stat.key { border-color: var(--gold); }
+.cm-foot { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 2px -17px 0; padding: 10px 17px; background: var(--paper); border-top: 1px solid var(--rule); }
+.cm-foot:not(:has(.btn)) { display: none; } .cm-wrap:not(:has(.cm-foot .btn)) { padding-bottom: 12px; }
+.cm-foot .btn { min-height: 42px; padding-inline: 18px; } .cm-right { margin-left: auto; display: flex; gap: 8px; } .cm-count { font-weight: 700; } .cm-count.full { color: var(--accent); }
+.cm-quick { justify-self: center; margin: -2px 0 8px; padding: 8px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14.5px; text-decoration: underline; cursor: pointer; }
+.cm-list { display: grid; gap: 0; margin: 0; } .cm-list > div { display: grid; grid-template-columns: 132px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 7px 2px; border-bottom: 1px solid var(--rule); } .cm-list dt { font-weight: 700; } .cm-list dd { margin: 0; overflow-wrap: anywhere; } .cm-list .todo dd { font-style: italic; opacity: .75; }
+.cw-new { display: grid; justify-items: center; gap: 4px; margin-top: 8px; text-align: center; font-size: 14.5px; }
+.cw .cw-guided { background: none; color: #5a1410; border: 1.5px solid #8a6a24; box-shadow: none; padding: 7px 16px; border-radius: 6px; font: 700 14px var(--serif); cursor: pointer; } .cw .cw-guided:hover { background: #8a6a2422; }
+@media (max-width: 600px) {
+  .overlay:has(.maker-box) { padding: 0; } .dialog.maker-box { max-width: 100vw; width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; }
+  .cm-list > div { grid-template-columns: minmax(0, 1fr) auto; } .cm-list dd { grid-column: 1; } .cm-list .btn { grid-column: 2; grid-row: 1 / span 2; }
+  .cm-foot .btn { padding-inline: 13px; }
+}
+
 /* ---------- Gilded chrome: gold trim on the class colour, parchment page ---------- */
 .welcome-note { margin: 0 0 10px; color: var(--muted); font-style: italic; text-align: center; }
 body { background-image: radial-gradient(ellipse at 15% 0%, rgba(255, 255, 255, .28), transparent 55%), radial-gradient(ellipse at 90% 100%, rgba(120, 90, 40, .07), transparent 60%); background-attachment: fixed; }
@@ -3193,7 +3232,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798155960211"></script>
+<script src="rules.js?v=1798158547297"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4328,7 +4367,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798155960211"></script>
+<script src="cloud.js?v=1798158547297"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6299,7 +6338,7 @@ function quickRoll(stat, el) {
 }
 document.addEventListener("click", e => {
   const t = e.target.closest?.(".statw, .stat-name");
-  if (!t || editingRules || customizing || !sheet() || e.target.closest(".popover, [data-edit], #roller")) return;
+  if (!t || editingRules || customizing || !sheet() || e.target.closest(".popover, [data-edit], #roller, #maker")) return;
   const m = t.textContent.match(/Brawn|Agility|Intellect|Cunning|Willpower|Presence|BRA|INT|CUN|WIL|AGI|FIN|INS|KNO|PRE|STR|VIG/);
   if (!m) return;
   if (e.altKey || e.shiftKey) return;
@@ -10809,7 +10848,7 @@ function creationGuideE2(s) {
     Ancestry: [() => !!String(s.ancestry || "").trim() && (e.pers || []).filter(x => String(x || "").trim()).length >= 3, "sheet", "training"],
     Training: [() => (e.train || []).filter(x => String(x?.w || "").trim()).length >= 3, "sheet", "training"],
     HP: [() => true, "sheet", "wounds"],
-    Level: [() => moveSet && (!k?.styles || Object.values(e.styles || {}).some(x => x?.l)), "sheet", moveSet ? "levels" : "startingMove"],
+    Level: [() => moveSet && (!k?.styles || e2Version() === "Commander" || Object.values(e.styles || {}).some(x => x?.l)), "sheet", moveSet ? "levels" : "startingMove"],
     Talents: [() => cards && own(2), "sheet", "levels"],
     Story: [() => !!s.drive && (s.quirks || []).some(q => q.name), "sheet", "quirksDrive"],
     Gear: [() => (s.inv || []).some(p => p.area !== "trinkets"), "inventory", ""],
@@ -10820,7 +10859,7 @@ function creationGuideE2(s) {
   const done = steps.filter(x => x[1]).length;
   if (done === steps.length && !(s.guide && s.guide.keep)) return "";
   return `<div class="cguide"><div class="row" style="gap:8px"><b>Making your character</b><span class="chip ${done === steps.length ? "strong" : ""}">${done} / ${steps.length}</span>
-      <button class="btn small outline" data-action="guide-hide" style="margin-left:auto">Hide guide</button></div>
+      <button class="btn small" data-action="cm-resume" style="margin-left:auto">One question at a time</button><button class="btn small outline" data-action="guide-hide">Hide guide</button></div>
     <div class="cguide-steps">${steps.map(([name, ok, t, sec, tp], i) => `<div class="cg-step ${ok ? "ok" : ""}">
       <span class="cg-n">${ok ? "✓" : i + 1}</span>${withTip(escapeHtml(name), tp || name)}
       <button class="btn small" data-action="guide-go" data-t="${t}" data-sec="${sec}">Go</button></div>`).join("")}</div></div>`;
@@ -15229,6 +15268,7 @@ document.addEventListener("click", e => {
   if (a.startsWith("np-")) { npAction(a, el); return; }
   if (a.startsWith("n2-")) { n2Action(a, el); return; }
   if (a.startsWith("fs-")) { fsAction(a, el); return; }
+  if (a.startsWith("cm-")) { makerAction(a, el); return; }
 
   if (a === "dialog-close") {
     if (el.tagName === "BUTTON") askClose();
@@ -15741,13 +15781,7 @@ document.addEventListener("click", e => {
     }
     case "pick-class": {
       closeDialog();
-      const id = charId();
-      characters[id] = { id, updated: Date.now(), sheet: blankCharacter(el.dataset.cls) };
-      currentId = id;
-      store.set("bh-cur", id);
-      tab = "sheet"; prefs.play = false;   // a new character starts on the full sheet, where it is made
-      fillCharacterList();
-      changed(true);
+      newCharacter(el.dataset.cls);
       break;
     }
 
@@ -16181,6 +16215,16 @@ document.addEventListener("click", e => {
   }
 });
 
+/** Adds a new character of this class and opens it. */
+function newCharacter(cls) {
+  const id = charId();
+  characters[id] = { id, updated: Date.now(), sheet: blankCharacter(cls) };
+  currentId = id;
+  store.set("bh-cur", id);
+  tab = "sheet"; prefs.play = false;   // a new character starts on the full sheet, where it is made
+  fillCharacterList();
+  changed(true);
+}
 function chooseClassDialog() {
   openDialog("Choose a class", classWheel(), null, { wide: true, cls: "wheel" });
 }
@@ -16274,6 +16318,7 @@ function cwPanel() {
       </div>
       ${hope ? `<div class="cw-hope"><b>Level 3.</b> ${hope}</div>` : ""}
       <button type="button" class="btn cw-create" data-action="pick-class" data-cls="${escapeHtml(k.id)}">Create ${/^[aeiou]/i.test(k.name) ? "an" : "a"} ${escapeHtml(k.name)}</button>
+      <button type="button" class="cw-guided" data-action="cm-class" data-cls="${escapeHtml(k.id)}">Or one question at a time</button>
     </div>
   </div>`;
 }
@@ -16296,6 +16341,7 @@ function classWheel() {
         <div class="cw-hub">${sel ? `<span class="cw-the">The</span><span class="cw-hubname">${escapeHtml(sel.name)}</span>` : `<span class="cw-hubname">Choose<br>a class</span>`}</div>
       </div>
       ${wip.length ? `<details class="cw-wip"${window.innerWidth > 700 || (sel && sel.done === false) ? " open" : ""}><summary class="cw-kicker small"><span>Unfinished classes</span></summary><div class="cw-strip">${wip.map(k => cwMed(k)).join("")}</div><div class="hint">You can still pick these and fill in the rest yourself.</div></details>` : ""}
+      <div class="cw-new"><span>New to Brightheart?</span><button type="button" class="cw-guided" data-action="cm-open">Help me make a character</button></div>
     </div>
     <div class="cw-right" style="--panel-c:${escapeHtml(sel?.color || "#0b1d4f")}">${CW_EDGE}${cwPanel()}</div>
   </div>`;
@@ -16307,6 +16353,320 @@ function cwPick(id) {
   if (window.innerWidth <= 760) document.querySelector("#modal:not([hidden]) .cw-right, .cw-right")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   document.querySelector(`.cw-med[data-cls="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
 }
+
+/* ---------- The character maker: one question at a time, with suggested picks for new players ----------
+   It writes straight to the sheet, so the sheet's own guide and boxes always agree with it, and it can be closed and
+   picked up again at any step. Suggestions live in rules.js under ref.e2.maker. */
+let maker = null;                                         // { fresh: no sheet made yet, style, at: the step's id, all: long lists shown in full }
+const MK_DATA = () => E2R().maker || {};
+const makerSheet = () => (maker?.fresh ? null : sheet());
+const makerSay = t => formatRules(String(t || "")).replace(/^<p>|<\/p>$/g, "");
+const makerMany = (word, n) => n === 1 || /[^s]s$/.test(word) ? word : /(sh|ch|s|x)$/.test(word) ? word + "es" : word + "s";
+const makerMix = list => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/** Opens the maker. With a class it makes that character first; with resume it goes on with the open one. */
+function makerOpen({ cls = "", resume = false } = {}) {
+  closeDialog();
+  maker = { fresh: !resume, style: "", at: "", all: false };
+  if (cls) makerClass(cls);
+  const steps = makerSteps();
+  maker.at = (resume || cls ? steps.find(x => x.id !== "style" && x.id !== "class" && !makerDone(x)) || steps.at(-1) : steps[0]).id;
+  openDialog("Make a character", `<div class="cm-wrap" id="maker"></div>`, null, { wide: true, cls: "maker-box" });
+  makerDraw(true);
+  // However it closes, the sheet behind it is drawn with every answer in place.
+  const box = $("#modal"), gone = new MutationObserver(() => { if (document.getElementById("maker")) return; gone.disconnect(); maker = null; if (sheet()) render(); }); gone.observe(box, { childList: true });
+}
+/** Makes the character for this class. Changing the class keeps every answer that isn't about the class. */
+function makerClass(cls) {
+  const old = makerSheet();
+  if (old && old.cls === cls) return;
+  if (!old) { newCharacter(cls); maker.fresh = false; }
+  else {
+    const s = blankCharacter(cls), e = old.e2 || {};
+    for (const k of ["name", "pronouns", "ancestry", "drive", "driveDetail", "driveOwn", "quirks", "exps", "look", "lookParts", "portrait", "photoFit", "notes"]) if (old[k] !== undefined) s[k] = old[k];
+    characters[currentId].sheet = s; e2().pers = e.pers || ["", "", ""]; changed(true);
+  }
+  sheet().guide = { ...(sheet().guide || {}), maker: 1 }; changed(false);
+}
+
+/* Each step is { id, q: the question, help, n: how many to choose, opts, get, set, sugg } or has its own html and done. */
+function makerSteps() {
+  const s = makerSheet(), D = MK_DATA(), out = [], ready = R.classes.filter(k => k.done !== false);
+  if (!s || s.guide?.maker) {
+    const st = (D.styles || []).find(x => x.id === maker.style);
+    if ((D.styles || []).length) out.push({ id: "style", q: "What sounds like the most fun?", help: "Pick the one you like best. You can do a bit of everything later.", n: 1, go: true, name: "What you like",
+      opts: D.styles.map(x => ({ id: x.id, name: x.name, text: x.text })), get: () => maker.style ? [maker.style] : [], set: v => { maker.style = v[0] || ""; }, sugg: [] });
+    const list = st ? st.classes.map(id => classById[id]).filter(Boolean) : ready;
+    out.push({ id: "class", q: "Who are you?", help: st ? "These classes fit what you like. The suggested ones are the easiest to start with." : "Your class is what you do best.", n: 1, go: true, name: "Class", glyph: true,
+      opts: list.map(k => ({ id: k.id, name: k.name, text: stripMarks(k.blurb || ""), k })), get: () => makerSheet() ? [makerSheet().cls] : [], set: v => { if (v[0]) makerClass(v[0]); }, sugg: st ? st.classes.slice(0, 2) : [],
+      after: st ? `<button type="button" class="btn small outline" data-action="cm-allclasses">Show every class</button>` : "" });
+  }
+  if (!s) return out;
+  const e = e2(), k = e2Class(s), c = charClass(), mv = c.move || {}, M = (D.classes || {})[s.cls] || {}, F = s.move.fields = s.move.fields || {}, P = M.picks || [], ver = e2Version();
+  const add = x => out.push(x);
+  /** Fills a set of slots, each a place on the sheet, with the chosen names. */
+  const slots = paths => ({ n: paths.length, get: () => paths.map(p => getField(p)).filter(x => String(x ?? "").trim()), set: v => paths.forEach((p, i) => setField(p, v[i] || "")) });
+  const best = (opts, n) => { const own = P.filter(x => opts.some(o => o.id === x)); return own.length >= n ? own : [...own, ...opts.map(o => o.id).filter(x => !own.includes(x))].slice(0, n); };
+  const asOpts = list => list.map(o => ({ id: o.name, name: o.name, text: o.text, g: o.g }));
+
+  // --- What the class asks for at Level 1 ---
+  if (k?.versions?.length) add({ id: "version", q: `Which kind of ${c.name} are you?`, help: "The suggested one is the usual way to play it. You can change it when you Level Up, if the Oracle agrees.", name: "Your version", n: 1, opts: asOpts(k.versions), get: () => k.versions.some(v => v.name === e.version) ? [e.version] : [], set: v => { e.version = v[0] || ""; }, sugg: [k.versions[0].name] });
+  if (k?.styles && ver !== "Commander") add({ id: "styles", q: "How do you fight?", help: "Choose 1 Fighting Style. You learn more, or Master this one, as you level.", name: "Fighting Style", n: 1, opts: k.styles.map(x => ({ id: x.name, name: x.name, text: x.learned })), get: () => k.styles.filter(x => e.styles?.[x.name]?.l).map(x => x.name),
+    set: v => { e.styles = {}; v.forEach(n => { e.styles[n] = { l: 1 }; }); }, sugg: best(k.styles.map(x => ({ id: x.name })), 1) });
+  const seen = new Set(), wayDone = b => !!F[b.k + "p"], ways = mv.blocks?.filter(b => b.ctl === "way") || [];
+  (mv.blocks || []).forEach((b, i) => {
+    if (b.old || b.feat) return;
+    const fk = b.k ?? i;
+    if (b.ctl === "pick") {
+      if (b.grp ? seen.has(b.grp) || !rowOpen(b) : ver === "Specialist") return;
+      const rows = b.grp ? mv.blocks.map((x, j) => x.grp === b.grp && !x.feat && rowOpen(x) ? `move.fields.${x.k ?? j}` : "").filter(Boolean) : [`move.fields.${fk}`];
+      if (b.grp) seen.add(b.grp);
+      // A Crusader's deity has 1 Sphere fewer.
+      if (ver === "Crusader" && b.grp === "Sphere") rows.pop();
+      const word = stripMarks(b.grp || b.label || "option").replace(/\s*·.*$/, ""), opts = asOpts(moveOpts(mv, b)), sl = slots(rows);
+      add({ id: "row" + i, q: `Choose ${sl.n} ${makerMany(word, sl.n)}`, help: [stripMarks(String(b.tip || "").replace(/^[^\n]*\n(?=.)/, "")), b.grp ? "You learn more as you level." : "", ver === "Hermit" ? "As a Hermit you also swear 1 more: make it up with your Oracle and write it on your sheet." : ""].filter(Boolean).join(" "), name: makerMany(word, sl.n), ...sl, opts, sugg: best(opts, sl.n) });
+    } else if (b.ctl === "way") {
+      // An Arcanist casts in 2 Ways, so the third isn't asked once 2 are set.
+      if (ver === "Arcanist" && !wayDone(b) && ways.filter(wayDone).length >= 2) return;
+      const sl = slots(noClassArts() ? [`move.fields.${b.k}p`, `move.fields.${b.k}q`] : [`move.fields.${b.k}p`]), opts = asOpts(b.opts || []);
+      add({ id: "way" + b.k, q: `${b.label}: what does your magic do?`, help: `Choose ${sl.n}${ver === "Arcanist" ? ". An Arcanist has only 2 of the 3 Ways, so you can skip this one" : ""}. Then say what it looks like.`, name: b.label, ...sl, opts, sugg: best(opts, sl.n), more: [{ path: `move.fields.${b.k}`, label: "What it looks like", ph: b.ph || "" }] });
+    }
+  });
+  if (ver === "Single-Minded" && ways.length) {
+    const opts = asOpts(ways.flatMap(b => b.opts || []).filter(o => !ways.some(b => F[b.k + "p"] === o.name))), sl = slots(["move.fields.w5p"]);
+    add({ id: "way5", q: "Choose 1 more thing your magic does", help: "A Single-Minded Conduit has a second option for 1 Way.", name: "Extra option", ...sl, opts, sugg: best(opts, 1) });
+  }
+  const schools = s.cls === "weaver" ? (mv.blocks || []).map((b, i) => b.t === "row" && b.ctl === "check" ? [i, stripMarks(b.label), b.md] : 0).filter(Boolean) : [];
+  if (schools.length) {
+    const sp = ver === "Specialist", n = sp || ver === "Hedge Weaver" ? 1 : 2, opts = schools.map(x => ({ id: x[1], name: x[1], text: x[2] }));
+    if (sp) add({ id: "spec", q: "Which School are you a Specialist in?", help: "It's always Prepared, and you can't lose it.", name: "Your School", n: 1, opts, get: () => F.spec ? [F.spec] : [], set: v => { F.spec = v[0] || ""; }, sugg: best(opts, 1) });
+    const list = opts.filter(o => !sp || o.id !== F.spec), ch = s.move.checks = s.move.checks || {};
+    add({ id: "schools", q: `Prepare ${n} ${sp ? "more " : ""}${n === 1 ? "School" : "Schools"} of Magic`, help: "Your Spells combine a verb and a substance from the Schools you've Prepared. You can change them each time you Make Camp.", name: "Schools Prepared", n, opts: list, get: () => schools.filter(x => +ch[x[0]] && (!sp || x[1] !== F.spec)).map(x => x[1]), set: v => schools.forEach(x => { ch[x[0]] = v.includes(x[1]) ? 1 : 0; }), sugg: best(list, n) });
+  }
+  if (s.cls === "savant") {
+    const rows = (mv.blocks || []).map((b, i) => b.t === "row" && b.ctl === "write" ? `move.fields.${i}` : "").filter(Boolean).slice(0, ver === "Improviser" ? 2 : 3);
+    const tip = (mv.blocks || []).find(b => b.t === "h" && b.tip)?.tip || "", ideas = [...tip.matchAll(/^✦ (.+)$/gm)].map(x => x[1]), sl = slots(rows);
+    add({ id: "skills", q: `What are your ${sl.n} best tricks?`, help: "Your Cunning Skills. When one fits what you're doing, your dice get better.", name: "Cunning Skills", ...sl, chips: true, own: "Or write your own", opts: ideas.map(x => ({ id: x, name: x })), sugg: best(ideas.map(x => ({ id: x })), sl.n) });
+  }
+  (c.extras || []).forEach((x, si) => {
+    const minor = s.cls === "conduit" && si === 0, n = minor ? (artsOff() ? 0 : e2MinorArts(k, 1)) : x.know ? pipCount({ pips: x.know, plus: x.plus }) : 0;
+    if (n < 1) return;
+    const rows = x.blocks.map((b, bi) => b.ctl === "check" ? [bi, stripMarks(b.label), b.md] : 0).filter(Boolean), opts = rows.map(r => ({ id: r[1], name: r[1], text: r[2] })), T = () => (s.extra[si] = s.extra[si] || {});
+    add({ id: "extra" + si, q: `Choose ${n} ${makerMany(stripMarks(x.title).replace(/s$/, ""), n)}`, help: "You learn more as you level.", name: stripMarks(x.title), n, opts, get: () => rows.filter(r => T()[r[0]]).map(r => r[1]), set: v => rows.forEach(r => { T()[r[0]] = v.includes(r[1]) ? 1 : 0; }), sugg: best(opts, n) });
+  });
+  if (mv.gadgets && (D.gadgets || []).length) {
+    const n = +mv.gadget?.count || 3, all = D.gadgets, G = () => (s.move.gad = s.move.gad || {}), used = g => g && (g.name || g.form || swArr(g.f).some(f => f?.k));
+    add({ id: "gadgets", q: `Choose ${n} Gadgets to start with`, help: "These are ready to use. You can rebuild them, or invent your own, on the Class Options tab.", name: "Gadgets", n, opts: all.map(g => ({ id: g.name, name: g.name, text: g.text })), get: () => Array.from({ length: n }, (_, i) => G()[i]).filter(used).map(g => g.name || "Your own Gadget"),
+      set: v => { const was = Object.values(G()); for (let i = 0; i < n; i++) { const p = all.find(g => g.name === v[i]), old = was.find(g => g?.name === v[i]); if (old) G()[i] = old; else if (p) G()[i] = { name: p.name, look: p.text, form: p.form, reach: p.reach, f: copy(p.f) }; else delete G()[i]; } }, sugg: best(all.map(g => ({ id: g.name })), n) });
+  }
+  const asks = (mv.blocks || []).map((b, i) => { const l = stripMarks(b.label || "").replace(/:$/, ""), ideas = b.ctl === "write" && (M.write || {})[l]; return ideas ? { path: `move.fields.${b.k ?? i}`, label: l, ideas } : 0; }).filter(Boolean);
+  if (ver === "Oathbound") { const i = mv.blocks.findIndex(b => b.label === "Guarding"); if (i >= 0) asks.push({ path: `move.fields.${i}`, label: "Who you always Guard", ideas: ["Another player's character", "My little sister", "The heir to the throne"] }); }
+  if (asks.length) add({ id: "asks", q: `What's your ${c.name}'s story?`, help: "A few words is plenty. Tap an idea or write your own.", name: "Your class", fields: asks });
+
+  // --- Who you are ---
+  add({ id: "stats", q: "What are you good at?", help: k ? `These are set up for a ${c.name}. To change them, tap 2 and they trade places.` : "Tap 2 Stats and they trade places.", name: "Stats", done: () => e2StatCheck().ok, fill: makerStats, html: makerStatsHtml, show: () => E2_STATS.slice().sort((a, b) => e.stats[b] - e.stats[a]).map(x => `${x} ${e.stats[x]}`).join(", ") });
+  const people = (/Examples?:\s*(.+?)(?:, or your own)?\.?\s*$/s.exec(R.notes?.ancestry || "") || [])[1]?.split(/,\s*/) || ["Human", "Elf", "Dwarf"];
+  add({ id: "ancestry", q: "What are your people?", help: "Your Ancestry. When being what you are helps, you get an extra die.", name: "Ancestry", n: 1, chips: true, own: "Or write your own", opts: people.map(x => ({ id: x, name: x })), ...slots(["ancestry"]), sugg: [], random: true });
+  const traitTip = (/\*\*Suggested Traits:\*\*\s*(.+)/.exec(k?.page || "") || [])[1]?.split(/,\s*/) || [], traitAll = [...new Set(Object.values(E2R().wordLists?.traits || {}).flatMap(x => String(x).split(/,\s*/)))];
+  while (e.pers.length < 3) e.pers.push("");
+  add({ id: "traits", q: "Which 3 words describe you?", help: "Your Traits: how you act. When one fits what you're doing, you get an extra die.", name: "Traits", chips: true, own: "Or write your own", opts: [...new Set([...traitTip, ...traitAll])].map(x => ({ id: x, name: x })), ...slots([0, 1, 2].map(i => `e2.pers.${i}`)), sugg: traitTip.slice(0, 6) });
+  const words = (k?.training || []).map(x => x.replace(/\s*\(.*\)$/, "")), WL = E2R().wordLists || {}, trainAll = [...new Set([...words, ...Object.values(WL.training || {}).flatMap(x => String(x).split(/,\s*/)), ...String(WL.jobs || "").split(/,\s*/)].filter(Boolean))];
+  add({ id: "training", q: "What have you learned to do?", help: "Choose 3 training words. The first you tap is your best, at rank 2. Skills and old jobs both work.", name: "Training", n: 3, chips: true, first: "rank 2", own: "Or write your own", opts: trainAll.map(x => ({ id: x, name: x })), get: () => e.train.map(x => String(x.w || "").trim()).filter(Boolean), set: v => { e.train = [0, 1, 2].map(i => ({ w: v[i] || "", r: i ? 1 : 2 })); }, sugg: words.slice(0, 6) });
+  // A Talent that names a list asks its own small question under it.
+  add({ id: "talents", q: "Choose 2 Talents", help: "Small powers that make you different from every other " + c.name + ".", name: "Talents", opts: R.talents.map(t => ({ id: t.name, name: t.name, text: t.rules, g: groupName(t.cat) })), ...slots(["talents.0", "talents.1"]), sugg: M.talents || makerMix(R.talents).slice(0, 4).map(t => t.name),
+    after: [0, 1].map(i => { const t = R.talents.find(x => x.name === s.talents[i]); return t && TAL_PICKS[t.name] ? `<div class="cm-field"><b>${escapeHtml(t.name)}</b>${talExtras(i, { ...t, rules: "" })}</div>` : ""; }).join("") });
+
+  // --- Cards ---
+  const doms = RULES.domains.filter(d => d.cards.some(x => x.lv <= 1));
+  add({ id: "domains", q: "Choose 2 Domains", help: "A Domain is a set of cards with powers on them. Anyone can use any Domain, magic or not.", name: "Domains", n: 2, opts: doms.map(d => ({ id: d.name, name: d.name, text: d.desc })), get: () => s.domains.filter(Boolean),
+    set: v => { s.domains = [v[0] || "", v[1] || ""]; for (const key of Object.keys(s.cards)) if (!v.includes(key.split("|")[0])) delete s.cards[key]; }, sugg: M.domains || makerMix(doms).slice(0, 4).map(d => d.name) });
+  const mine = s.domains.filter(Boolean), first = n => M.cards?.[n] || D.cards?.[n];
+  if (mine.length) {
+    const opts = mine.flatMap(n => (domainByName[n]?.cards || []).filter(x => x.lv <= 1 && !freeCard(x)).map(x => ({ id: n + "|" + x.name, name: x.name, text: x.text, g: n }))), n = Math.min(domainSlots(), opts.length);
+    const lead = mine.map(d => (opts.find(o => o.id === d + "|" + first(d)) || opts.find(o => o.g === d))?.id).filter(Boolean);
+    add({ id: "cards", q: `Choose ${n} cards to carry`, help: "These are the powers you have ready. You can swap them for your other cards later.", name: "Cards", n, opts, get: () => opts.filter(o => s.cards[o.id] === "L").map(o => o.id), set: v => opts.forEach(o => { if (v.includes(o.id)) s.cards[o.id] = "L"; else delete s.cards[o.id]; }), sugg: [...lead, ...opts.map(o => o.id).filter(x => !lead.includes(x))].slice(0, n) });
+  }
+
+  // --- Story ---
+  const drive = R.drives.find(x => x.name === s.drive);
+  add({ id: "drive", q: "What do you want most?", help: "Your Drive. You earn Experience when you act on it.", name: "Drive", opts: R.drives.map(x => ({ id: x.name, name: x.name, text: `${x.pursue}`, g: groupName(x.cat) })), ...slots(["drive"]), sugg: M.drives || makerMix(R.drives).slice(0, 3).map(x => x.name), more: drive ? [{ path: "driveDetail", label: drive.ask || "Who or what is it?", ph: "Who or what it is for you" }] : [] });
+  while (s.quirks.length < 2) s.quirks.push({ name: "", desc: "" });
+  add({ id: "flaws", q: "What gets you into trouble?", help: "Choose 2 Flaws. Playing them makes the story better, and earns you Experience.", name: "Flaws", opts: R.quirks.map(x => ({ id: x.name, name: x.name.replace(/\s*\(___\)/, ""), text: x.desc })), ...slots(["quirks.0.name", "quirks.1.name"]), sugg: M.flaws || makerMix(R.quirks).slice(0, 3).map(x => x.name),
+    more: s.quirks.slice(0, 2).map((q, i) => String(q.name).includes("___") ? { path: `quirks.${i}.of`, label: q.name.replace(/\s*\(___\)/, "") + ": of what?", ph: "Spiders, deep water, gambling" } : 0).filter(Boolean) });
+
+  // --- Gear, unless this character already has some ---
+  if (s.gearRule !== "none" && !s.inv.some(p => ["Weapon", "Armor"].includes(itemInfo(p).type) && !itemInfo(p).gadget)) {
+    const q = s.equip, no = String(s.gearBlocked || "").split(/[,;\n]+/).map(x => x.trim().toLowerCase()).filter(Boolean), ok = n => itemRules(n) && !no.includes(n.toLowerCase());
+    const suits = n => { const m = /Stat: ([A-Z]{3}(?:\/[A-Z]{3})*)/.exec(itemRules(n).details || ""); return !m || m[1].split("/").some(x => E2_STATS.some(st => E2_SHORT[st] === x && +e.stats[st] >= 2)); };
+    const line = n => { const d = itemRules(n).details || "", tags = (itemRules(n).tags || []).join(" "); return [(/\d+ ᴅᴍɢ/.exec(d) || [])[0], (/(Melee|Ranged|Hybrid) \([^)]*\)/.exec(d) || [])[0], (/Stat: ([^·—\n]+)/.exec(d) || [])[1] && "rolls " + (/Stat: ([^·—\n]+)/.exec(d) || [])[1].trim(), tags].filter(Boolean).join(" · "); };
+    const SL = [["TH", "Two-handed"], ["OP", "One-handed"], ["OS", "Other hand"]], arms = SL.flatMap(([sl, g]) => (R.equip[sl] || []).filter(n => ok(n) && n !== "Unarmed Strike" && (suits(n) || q[sl] === n)).map(n => ({ id: sl + ":" + n, name: n, text: line(n), g, x: sl })));
+    const kit = []; for (const n of M.weapons || []) { const o = arms.find(a => a.name === n && !kit.some(id => id.split(":")[0] === a.x)); if (o) kit.push(o.id); }
+    for (const a of arms) if (kit.length < 2 && !kit.some(id => id.split(":")[0] === a.x)) kit.push(a.id);
+    add({ id: "weapons", q: "Choose 2 weapons", help: "Only weapons that suit your Stats are shown. Take 1 of a kind: two-handed, one-handed or other hand.", name: "Weapons", n: 2, opts: arms, get: () => SL.map(x => x[0]).filter(sl => q.picks[sl] && q[sl]).map(sl => sl + ":" + q[sl]), set: v => SL.forEach(([sl]) => { const n = v.find(x => x.startsWith(sl + ":")); q.picks[sl] = n ? 1 : 0; q[sl] = n ? n.slice(sl.length + 1) : ""; }), sugg: kit });
+    const wear = [["FW", "Light"], ["MD", "Medium"]].flatMap(([sl, g]) => (R.equip[sl] || []).filter(n => ok(n) && armorBrawn(itemRules(n)) <= (+e.stats.Brawn || 0)).map(n => ({ id: sl + ":" + n, name: n, text: (itemRules(n).tags || []).join(" "), g }))), suit = wear.find(a => a.name === M.armor) || wear.find(a => /#Block/.test(a.text)) || wear[0];
+    if (s.cls !== "adept" || ver !== "Stone Body") add({ id: "armor", q: "What do you wear?", help: "#Block takes damage off a hit. Only armor you're strong enough for is shown.", name: "Armor", n: 1, opts: wear, get: () => ["FW", "MD"].filter(sl => q.picks[sl] && q[sl]).map(sl => sl + ":" + q[sl]), set: v => ["FW", "MD"].forEach(sl => { const on = v[0]?.startsWith(sl + ":"); q.picks[sl] = on ? 1 : 0; q[sl] = on ? v[0].slice(3) : ""; }), sugg: suit ? [suit.id] : [] });
+    const bags = [["Backpack", "The biggest. Holds 6, but in a fight you have to dig for things."], ["Weapon Harness", "Holds 2 more weapons."], ["Satchel", "Holds 4."], ["Belt Pouch", "Holds 2, and taking something out is always free."], ["Quiver", "Holds ammunition."], ["Scabbard", "Holds 1 weapon, and drawing it is free."], ["Tool Roll", "Holds 2 Tools or Books."], ["Potion Belt", "Holds 3 potions or vials, quick to use."]].filter(x => ok(x[0]));
+    add({ id: "carrier", q: "What do you carry your things in?", help: "Choose 1. You can buy more later.", name: "Carrier", n: 1, opts: bags.map(x => ({ id: x[0], name: x[0], text: x[1] })), get: () => [q.carrierMain || q.carrierSide].filter(Boolean), set: v => { const main = ["Backpack", "Weapon Harness"].includes(v[0]); q.carrierMain = main ? v[0] : ""; q.carrierSide = main ? "" : v[0] || ""; }, sugg: ["Backpack"] });
+    const things = RULES.items.filter(x => x.type === "Item" && !x.blankinfo && !x.hidden && x.cat !== "Coin" && (+x.tier || 1) <= 1 && !/^Ammunition/.test(x.name) && ok(x.name));
+    q.other = Array.isArray(q.other) ? q.other : ["", ""];
+    add({ id: "items", q: "Choose 2 more things to bring", help: "You get your Coin Purse and any ammunition you need too.", name: "Other items", opts: things.map(x => ({ id: x.name, name: x.name, text: stripMarks(String(x.details || "").split("\n")[0]).slice(0, 170), g: x.cat })), ...slots(["equip.other.0", "equip.other.1"]), sugg: M.items || ["Medicine", "Provisions"] });
+  }
+  const names = String(c.namesHint || "").replace(/^e\.g\.\s*/i, "").split(/,\s*/).map(x => x.trim()).filter(Boolean);
+  add({ id: "name", q: "What's your name?", help: "Tap one or write your own.", name: "Name", fields: [{ path: "name", label: "Name", ideas: names }, { path: "pronouns", label: "Pronouns", ideas: ["she/her", "he/him", "they/them"], opt: true }] });
+  add({ id: "end", q: "Here's your character", end: true, done: () => true });
+  return out;
+}
+const groupName = c => String(c || "").toLowerCase().replace(/(^|[\s&])\w/g, m => m.toUpperCase());
+const makerFields = st => [...(st.fields || [])];
+/** A step is done when everything it asks for is chosen or written. */
+function makerDone(st) {
+  if (st.done) return st.done();
+  if (st.fields) return st.fields.every(f => f.opt || String(getField(f.path) ?? "").trim());
+  return st.get().length >= st.n;
+}
+/** Takes the suggested picks for one step. What is already chosen stays. */
+function makerFill(st) {
+  if (st.end || makerDone(st)) return;
+  if (st.fill) return st.fill();
+  if (st.fields) return st.fields.forEach(f => { if (!f.opt && !String(getField(f.path) ?? "").trim() && f.ideas?.length) setField(f.path, makerMix(f.ideas)[0]); });
+  const have = st.get(), pool = st.random ? makerMix(st.opts.map(o => o.id)) : [...st.sugg, ...st.opts.map(o => o.id)];
+  for (const id of pool) { if (have.length >= st.n) break; const o = st.opts.find(x => x.id === id); if (o && !have.includes(id) && !(o.x && have.some(h => st.opts.find(y => y.id === h)?.x === o.x))) have.push(id); }
+  st.set(have);
+}
+function makerStats() { const e = e2(), k = e2Class(); e.stats = k?.suggested ? { ...k.suggested } : Object.fromEntries(E2_STATS.map((x, i) => [x, [3, 2, 2, 2, 1, 1][i]])); e.key = k?.key || E2_STATS.find(x => e.stats[x] === 3); }
+function makerStatsHtml() {
+  const e = e2(), use = st => ((E2R().stats || []).find(x => x.name === st) || {}).use || "";
+  return `<div class="cm-stats">${E2_STATS.slice().map(st => `<button type="button" class="cm-stat${e.key === st ? " key" : ""}" data-action="cm-stat" data-id="${st}" aria-pressed="${maker.swap === st}"><b class="cm-num">${+e.stats[st] || 0}</b><span><b class="st-${E2_SHORT[st]}">${st}</b>${e.key === st ? ` <span class="chip strong">Key Stat</span>` : ""}<span class="cm-text">${escapeHtml(use(st))}</span></span></button>`).join("")}</div>
+    <div class="hint keep" role="status">${maker.swap ? `Now tap the Stat that trades with ${maker.swap}.` : "The 3 is your Key Stat: your class's powers roll it."}</div>
+    ${e2Class()?.suggested ? `<button type="button" class="btn small outline" data-action="cm-stats-back">Back to the suggested Stats</button>` : ""}`;
+}
+/** What was chosen in a step, in words. */
+function makerShow(st) {
+  if (st.show) return st.show();
+  if (st.fields) return st.fields.map(f => String(getField(f.path) ?? "").trim()).filter(Boolean).join(" · ");
+  return st.get().map(id => st.opts.find(o => o.id === id)?.name || id).join(", ");
+}
+/** A roll's full table is for the sheet: an option says when you roll and what a Success gives. */
+function makerText(t) {
+  const [lead, ...rest] = String(t).split(/\n+(?=@)/); if (!rest.length) return t;
+  const ok = (/^@success (.+)/.exec(rest.find(x => x.startsWith("@success ")) || "") || [])[1] || "";
+  const picks = [...rest.at(-1).matchAll(/^- \*\*(.+?):?\*\*/gm)].map(m => m[1]);
+  return lead + (ok ? `\n\n**Success:** ${/^Choose/.test(ok) && picks.length ? `${ok.replace(/\.$/, "")}: ${picks.join(", ")}.` : ok}` : "");
+}
+function makerOption(st, o, have) {
+  const on = have.includes(o.id), at = have.indexOf(o.id), tip = st.sugg.includes(o.id);
+  if (st.chips) return `<button type="button" class="cm-chip${tip ? " tip-top" : ""}" data-action="cm-pick" data-id="${escapeHtml(o.id)}" aria-pressed="${on}">${escapeHtml(o.name)}${on && st.first && !at ? ` <small>${st.first}</small>` : ""}</button>`;
+  return `<button type="button" class="cm-opt" data-action="cm-pick" data-id="${escapeHtml(o.id)}" aria-pressed="${on}"${o.k ? ` style="--c:${escapeHtml(o.k.color || "#333")}"` : ""}>${o.k ? `<span class="cm-glyph">${cwGlyph(o.k)}</span>` : ""}<span class="cm-body"><span class="cm-name">${escapeHtml(o.name)}${tip ? `<span class="cm-tag">Suggested</span>` : ""}</span>${o.text ? `<span class="cm-text rules">${e2fmt(makerText(o.text))}</span>` : ""}</span></button>`;
+}
+/** The options: suggested first, and a long list keeps the rest behind a button with a search. */
+function makerOptions(st) {
+  const have = st.get(), all = st.opts, isTop = o => st.sugg.includes(o.id) || have.includes(o.id);
+  const top = [...st.sugg.map(id => all.find(o => o.id === id)).filter(Boolean), ...all.filter(o => have.includes(o.id) && !st.sugg.includes(o.id))], rest = all.filter(o => !isTop(o));
+  const own = have.filter(id => !all.some(o => o.id === id)).map(id => ({ id, name: id })), wrap = h => h ? `<div class="${st.chips ? "cm-chips" : "cm-opts"}">${h}</div>` : "";
+  const html = list => { const gs = [...new Set(list.map(o => o.g || ""))]; return gs.map(g => `<div class="cm-group">${g ? `<div class="label">${escapeHtml(g)}</div>` : ""}${wrap(list.filter(o => (o.g || "") === g).map(o => makerOption(st, o, have)).join(""))}</div>`).join(""); };
+  const long = !st.chips && !st.glyph && all.length > 14 && rest.length > 4;
+  return (st.chips ? wrap([...own, ...top, ...rest].map(o => makerOption(st, o, have)).join("")) : wrap(top.map(o => makerOption(st, o, have)).join(""))
+      + (!rest.length ? "" : long && !maker.all ? `<button type="button" class="btn outline cm-all" data-action="cm-all">See all ${all.length}</button>`
+        : (long ? `<input type="search" class="write cm-find" placeholder="Search" aria-label="Search the options">` : "") + `<div class="cm-rest">${html(rest)}</div>`))
+    + (st.own ? `<form class="cm-own"><input class="write" maxlength="60" placeholder="${escapeHtml(st.own)}" aria-label="${escapeHtml(st.own)}"><button type="submit" class="btn small outline">Add</button></form>` : "");
+}
+const makerField = f => `<div class="cm-field"><label><span class="label">${escapeHtml(f.label)}</span><input class="write" data-path="${escapeHtml(f.path)}" value="${escapeHtml(getField(f.path) ?? "")}" placeholder="${escapeHtml(f.ph || "")}" autocomplete="off"></label>${f.ideas?.length ? `<div class="cm-chips">${f.ideas.map(x => `<button type="button" class="cm-chip" data-action="cm-idea" data-for="${escapeHtml(f.path)}" data-id="${escapeHtml(x)}" aria-pressed="${String(getField(f.path) ?? "") === x}">${escapeHtml(x)}</button>`).join("")}</div>` : ""}</div>`;
+function makerEndHtml(steps) {
+  const s = sheet(), left = steps.filter(x => !x.end && x.id !== "style" && !makerDone(x));
+  return `${left.length ? `<div class="callout"><b>${left.length} left to choose.</b> You can do it now, or later on your sheet. <button type="button" class="btn small" data-action="cm-rest">Choose for me</button></div>` : ""}
+    <dl class="cm-list">${steps.filter(x => !x.end && x.id !== "style").map(x => `<div class="${makerDone(x) ? "" : "todo"}"><dt>${escapeHtml(x.name)}</dt><dd>${escapeHtml(makerShow(x) || "Not chosen yet")}</dd><button type="button" class="btn small outline" data-action="cm-go" data-id="${x.id}" aria-label="Change ${escapeHtml(x.name)}">${makerDone(x) ? "Change" : "Choose"}</button></div>`).join("")}</dl>
+    <p class="hint keep">You start with ${e2HpMax()} HP at Level 1. Bonds are for you and another player, so make those together at the table.</p>`;
+}
+function makerDraw(top) {
+  const box = document.getElementById("maker"); if (!box || !maker) return;
+  const steps = makerSteps(), i = Math.max(0, steps.findIndex(x => x.id === maker.at)), st = steps[i], s = makerSheet();
+  maker.at = st.id;
+  const act = document.activeElement?.closest?.("#maker [data-action]"), back = act && [act.dataset.action, act.dataset.id], scroll = box.closest(".dialog"), was = scroll?.scrollTop || 0;
+  const n = st.n || 0, have = n ? st.get().length : 0, total = s ? steps.length : 0, done = makerDone(st);
+  box.innerHTML = `<div class="cm-top">${total ? `<div class="cm-bar" role="progressbar" aria-label="How far along you are" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${i + 1}"><i style="width:${Math.round((i + 1) / total * 100)}%"></i></div><span class="hint">${st.end ? "Done" : `Question ${i + 1} of ${total - 1}`}</span>` : `<span class="hint">Answer one question at a time. You can change anything later.</span>`}</div>
+    <h2 class="cm-q" tabindex="-1">${escapeHtml(st.q)}</h2>
+    ${st.help ? `<p class="cm-help">${e2fmt(st.help)}</p>` : ""}
+    <div class="cm-main">${st.end ? makerEndHtml(steps) : st.html ? st.html() : st.fields ? st.fields.map(makerField).join("") : makerOptions(st) + (st.more || []).map(makerField).join("")}${st.after || ""}</div>
+    <div class="cm-foot">${i ? `<button type="button" class="btn outline" data-action="cm-back">Back</button>` : ""}
+      ${n > 1 ? `<span class="cm-count" role="status">${have} of ${n}</span>` : ""}
+      <span class="cm-right">${st.end || st.go || done ? "" : `<button type="button" class="btn" data-action="cm-fill">Pick for me</button>`}
+      ${st.end ? `<button type="button" class="btn" data-action="cm-finish">Go to my sheet</button>` : st.go && !done ? "" : `<button type="button" class="btn${done ? "" : " outline"}" data-action="cm-next">${done ? "Next" : "Skip for now"}</button>`}</span></div>
+    ${s && !st.end && !st.go ? `<button type="button" class="cm-quick" data-action="cm-rest">Choose everything else for me</button>` : ""}`;
+  if (top) { if (scroll) scroll.scrollTop = 0; box.querySelector(".cm-q").focus({ preventScroll: true }); }
+  else { if (scroll) scroll.scrollTop = was; if (back) [...box.querySelectorAll(`[data-action="${back[0]}"]`)].find(b => b.dataset.id === back[1])?.focus({ preventScroll: true }); }
+}
+function makerMove(d) {
+  const steps = makerSteps(), i = steps.findIndex(x => x.id === maker.at);
+  if (maker.at === "stats" && d > 0 && e2StatCheck().ok) { e2().statsDone = true; changed(false); }
+  // A character changed from its list of answers goes straight back to that list.
+  maker.at = d > 0 && maker.edit ? "end" : steps[Math.max(0, Math.min(steps.length - 1, i + d))].id;
+  maker.edit = maker.all = false; maker.swap = ""; makerDraw(true);
+}
+function makerPick(id) {
+  const st = makerSteps().find(x => x.id === maker.at); if (!st?.set) return;
+  let have = st.get(); const o = st.opts.find(x => x.id === id);
+  if (have.includes(id)) { if (st.go) return makerMove(1); have = have.filter(x => x !== id); }
+  else {
+    if (o?.x) have = have.filter(h => st.opts.find(y => y.id === h)?.x !== o.x);
+    if (st.n === 1) have = [];
+    if (have.length >= st.n) { const c = document.querySelector("#maker .cm-count"); if (c) { c.textContent = `You have ${st.n}. Tap one of them to swap it.`; c.classList.add("full"); } return; }
+    have.push(id);
+  }
+  st.set(have);
+  if (makerSheet() && st.id !== "style") changed(false);
+  if (st.go) makerMove(1); else makerDraw();
+}
+function makerAction(a, el) {
+  if (a === "cm-open") { makerOpen(); return; }
+  if (a === "cm-class") { makerOpen({ cls: el.dataset.cls }); return; }
+  if (a === "cm-resume") { if (sheet() && !isRO()) makerOpen({ resume: true }); return; }
+  if (!maker) return;
+  const st = makerSteps().find(x => x.id === maker.at), id = el.dataset.id;
+  switch (a) {
+    case "cm-pick": makerPick(id); break;
+    case "cm-next": makerMove(1); break;
+    case "cm-back": maker.edit = false; makerMove(-1); break;
+    case "cm-all": maker.all = true; makerDraw(); document.querySelector("#maker .cm-find")?.focus({ preventScroll: true }); break;
+    case "cm-allclasses": maker.style = ""; makerDraw(true); break;
+    case "cm-fill": makerFill(st); changed(false); makerDraw(); break;
+    case "cm-idea": setField(el.dataset.for, id); changed(false); makerDraw(); break;
+    case "cm-stats-back": makerStats(); maker.swap = ""; changed(false); makerDraw(); break;
+    case "cm-stat": {
+      const e = e2(), from = maker.swap;
+      if (!from) maker.swap = id;
+      else { [e.stats[from], e.stats[id]] = [e.stats[id], e.stats[from]]; e.key = E2_STATS.find(x => +e.stats[x] === 3) || e.key; maker.swap = ""; changed(false); }
+      makerDraw(); break;
+    }
+    case "cm-go": maker.at = id; maker.edit = id !== "class"; maker.all = false; maker.swap = ""; makerDraw(true); break;
+    case "cm-rest": {
+      // One answer can open the next question (Domains, then their cards), so the steps are read again after each.
+      for (let i = 0; i < makerSteps().length; i++) { const x = makerSteps()[i]; if (x.id !== "style" && x.id !== "class") makerFill(x); }
+      if (e2StatCheck().ok) e2().statsDone = true;
+      changed(false); maker.at = "end"; maker.all = false; makerDraw(true); break;
+    }
+    case "cm-finish": {
+      const gear = makerSteps().some(x => ["weapons", "armor"].includes(x.id) && x.get().length);
+      if (e2StatCheck().ok) e2().statsDone = true;
+      tab = "sheet"; closeDialog(); if (gear) giveStartingGear(); else changed(true);
+      setStatus(`${sheet().name || "Your character"} is ready`); break;
+    }
+  }
+}
+document.addEventListener("submit", e => {
+  const f = e.target.closest?.(".cm-own"); if (!f) return;
+  e.preventDefault(); const v = f.querySelector("input").value.trim(); if (v) { makerPick(v); document.querySelector("#maker .cm-own input")?.focus({ preventScroll: true }); }
+});
+document.addEventListener("input", e => {
+  if (e.target.matches?.("#maker .cm-find")) {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll("#maker .cm-rest .cm-group").forEach(g => { let n = 0; g.querySelectorAll(".cm-opt").forEach(b => { b.hidden = !!q && !b.textContent.toLowerCase().includes(q); n += !b.hidden; }); g.hidden = !n; });
+  } else if (e.target.matches?.("#maker [data-path]") && maker) {
+    // Typing leaves the box alone and only brings the buttons under it up to date.
+    const st = makerSteps().find(x => x.id === maker.at), b = document.querySelector('#maker [data-action="cm-next"]');
+    if (st?.fields && b) { const ok = makerDone(st); b.textContent = ok ? "Next" : "Skip for now"; b.classList.toggle("outline", !ok); const p = document.querySelector('#maker [data-action="cm-fill"]'); if (p) p.hidden = ok; }
+    document.querySelectorAll('#maker [data-action="cm-idea"]').forEach(x => { if (x.dataset.for === e.target.dataset.path) x.setAttribute("aria-pressed", x.dataset.id === e.target.value); });
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.("#maker .cm-field input[data-path]")) { e.preventDefault(); makerMove(1); } });
 
 function insertFormatting(spec) {
   const box = $("#modal textarea");

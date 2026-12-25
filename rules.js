@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798155960211,
-  "version": "v2.82",
-  "vname": "Eyes on the Field"
+  "stamp": 1798158547297,
+  "version": "v2.83",
+  "vname": "First Steps"
  },
  "ref": {
   "notes": {
@@ -24122,7 +24122,1924 @@ window.BH_RULES = {
     }
    },
    "strainTip": "**Strain** is how hard you've pushed yourself. Some powers cost it: mark that many boxes. You can never choose to spend Strain you don't have. If someone else forces it on you and you have no box left, lose 1 HP for each Strain you can't mark. Armor can't stop it.\n\n*Make Camp* clears it all. *Take a Breather* can clear 2.",
-   "anyRoll": "@success It works.\n@plus It does a little more. Choose 1: it reaches further, lasts longer or affects 1 more target.\n@threat But it costs you: take **1 Condition** (Exhausted or Torn).\n@failure It fails, or goes wrong. The Oracle makes a soft Move. Mark 1 Experience.\n@advantage But it isn't wasted: add 1 {boost} die to your next Move this Scene.\n@worse And it leaves you open: the next hit on you this Scene deals +1 ᴅᴍɢ.\n@triumph Choose 1:\n\n- *Bigger:* double how many it affects or how long it lasts\n- *Rush of power:* clear 1 Condition\n\n@despair It also lands on you or a #Companion, or breaks something you need. The Oracle says which."
+   "anyRoll": "@success It works.\n@plus It does a little more. Choose 1: it reaches further, lasts longer or affects 1 more target.\n@threat But it costs you: take **1 Condition** (Exhausted or Torn).\n@failure It fails, or goes wrong. The Oracle makes a soft Move. Mark 1 Experience.\n@advantage But it isn't wasted: add 1 {boost} die to your next Move this Scene.\n@worse And it leaves you open: the next hit on you this Scene deals +1 ᴅᴍɢ.\n@triumph Choose 1:\n\n- *Bigger:* double how many it affects or how long it lasts\n- *Rush of power:* clear 1 Condition\n\n@despair It also lands on you or a #Companion, or breaks something you need. The Oracle says which.",
+   "maker": {
+    "styles": [
+     {
+      "id": "close",
+      "name": "Fight up close",
+      "text": "Swords, axes and fists. You're the first one in.",
+      "classes": [
+       "warrior",
+       "guardian",
+       "berserker",
+       "champion",
+       "adept",
+       "corsair",
+       "rider",
+       "monk"
+      ]
+     },
+     {
+      "id": "far",
+      "name": "Fight from far away",
+      "text": "Bows, guns, bombs and traps. They never get near you.",
+      "classes": [
+       "marksman",
+       "hunter",
+       "alchemist",
+       "saboteur",
+       "outlander"
+      ]
+     },
+     {
+      "id": "magic",
+      "name": "Cast spells",
+      "text": "Fire, curses, minds and shapes. You bend the world.",
+      "classes": [
+       "esper",
+       "witch",
+       "conduit",
+       "weaver",
+       "disciple",
+       "runescribe",
+       "planewalker",
+       "metamorph",
+       "mesmer",
+       "shaman",
+       "binder",
+       "effigist"
+      ]
+     },
+     {
+      "id": "sneak",
+      "name": "Sneak and outsmart",
+      "text": "Locks, lies and quiet feet. You're gone before they look.",
+      "classes": [
+       "savant",
+       "corsair",
+       "saboteur",
+       "fixer"
+      ]
+     },
+     {
+      "id": "talk",
+      "name": "Talk and lead",
+      "text": "Charm a crowd, run a crew or call the plan.",
+      "classes": [
+       "showman",
+       "marshal",
+       "artist",
+       "kingpin",
+       "fixer",
+       "mesmer"
+      ]
+     },
+     {
+      "id": "help",
+      "name": "Protect and heal",
+      "text": "Your friends live because you're there.",
+      "classes": [
+       "guardian",
+       "doctor",
+       "chef",
+       "disciple",
+       "champion",
+       "marshal"
+      ]
+     },
+     {
+      "id": "make",
+      "name": "Build and invent",
+      "text": "Gadgets, potions, gear and wild ideas.",
+      "classes": [
+       "crafter",
+       "alchemist",
+       "scientist",
+       "gadgeteer",
+       "runescribe",
+       "chef"
+      ]
+     },
+     {
+      "id": "wild",
+      "name": "Beasts and the wild",
+      "text": "You're at home where the roads end.",
+      "classes": [
+       "tamer",
+       "hunter",
+       "rider",
+       "shaman",
+       "outlander",
+       "metamorph"
+      ]
+     },
+     {
+      "id": "spirits",
+      "name": "Ghosts and old stories",
+      "text": "The dead and the unnatural know your name.",
+      "classes": [
+       "atavist",
+       "keeper",
+       "binder",
+       "effigist",
+       "shaman"
+      ]
+     }
+    ],
+    "cards": {
+     "Aegis": "Interpose",
+     "Aether": "Aether Chaos Bolt",
+     "Agony": "Agonizing Grasp",
+     "Anima": "The Gift of Life",
+     "Arcana": "Rune Ward",
+     "Artillery": "Heavy Volley",
+     "Bastion": "Iron Skin",
+     "Blade": "Not Good Enough",
+     "Blood": "Blood Spike",
+     "Bone": "Untouchable",
+     "Breath": "Inner Force Strikes",
+     "Bulwark": "Steel Skin",
+     "Carbon": "Stim Pack",
+     "Chance": "Double Take",
+     "Codex": "Book of Sparks",
+     "Crest": "Heroic Strike",
+     "Crimson": "Crimson Bolt",
+     "Crown": "Inspiration",
+     "Dare": "Daring Stunt",
+     "Daylight": "Dawn Light",
+     "Dominance": "Break Their Nerve",
+     "Dread": "Blighting Strike",
+     "Duel": "Draw Cut",
+     "Elements": "Control Element",
+     "Elixir": "Prepared Vial",
+     "Fate": "Stroke of Unluck",
+     "Flair": "Bloodied Smile",
+     "Flame": "Warmth",
+     "Forge": "Blacksmith",
+     "Glisten": "Hearthstone Gems",
+     "Grace": "Heartsong",
+     "Havoc": "Quick Burst",
+     "Hazard": "Keen Eye",
+     "Heart": "Tenacious",
+     "Infernal": "Brutal Strikes",
+     "Influence": "Smooth Operator",
+     "Journey": "Step Between Moments",
+     "Maneuver": "Binding Snare",
+     "Marvel": "Runic Shot",
+     "Midnight": "Pick and Pull",
+     "Mystery": "Read the Heart",
+     "Nexus": "Aftershock",
+     "Oath": "Oath of Protection",
+     "Primordial": "Aura Shift",
+     "Pulse": "Wane",
+     "Remains": "Thesis of Vitality",
+     "Sage": "Nature's Tongue",
+     "Scourge": "Mind Pressure",
+     "Shadow": "Shadowcraft",
+     "Sharpshooter": "Steady Aim",
+     "Sorcery": "Force Burst",
+     "Spirit": "Soul-Siphon Bolt",
+     "Splendor": "Mending Touch",
+     "Strategy": "Sure Plan",
+     "Survival": "Field Dressing",
+     "Sweat": "Nice Footwork!",
+     "Tact": "Helping Hand",
+     "Valor": "I Am Your Shield",
+     "Velocity": "Kinetic Flurry",
+     "Vial": "Smoke Bomb",
+     "Warp": "Gifts of the Heart",
+     "Wealth": "Coin Toss",
+     "Weave": "Tome of Bolts",
+     "Wilds": "Nature's Claws",
+     "Will": "Mind Spike"
+    },
+    "gadgets": [
+     {
+      "name": "Grapple Glove",
+      "text": "A glove with a claw on a line. It climbs, swings and grabs.",
+      "form": "Glove",
+      "reach": "Touch",
+      "f": [
+       {
+        "k": "Mobility",
+        "a": "Climbing",
+        "b": "Grappling",
+        "c": "Leaping"
+       },
+       {
+        "k": "Control",
+        "a": "Grab",
+        "b": "Trip",
+        "c": "Disarm"
+       }
+      ]
+     },
+     {
+      "name": "Spark Rod",
+      "text": "A crackling rod that shocks what it hits.",
+      "form": "Rod",
+      "reach": "Step",
+      "f": [
+       {
+        "k": "Weapon",
+        "a": "Reliable",
+        "b": "Guard"
+       },
+       {
+        "k": "Element",
+        "a": "Shock",
+        "b": "Fire"
+       }
+      ]
+     },
+     {
+      "name": "Watchful Goggles",
+      "text": "Lenses that see what your eyes can't.",
+      "form": "Goggles",
+      "reach": "Self",
+      "f": [
+       {
+        "k": "Detector",
+        "a": "Heat",
+        "b": "Magic",
+        "c": "Hidden doors"
+       },
+       {
+        "k": "Utility",
+        "a": "Mapping",
+        "b": "Recording",
+        "c": "Light"
+       }
+      ]
+     },
+     {
+      "name": "Spring Boots",
+      "text": "Boots with coils in the heels.",
+      "form": "Boots",
+      "reach": "Self",
+      "f": [
+       {
+        "k": "Mobility",
+        "a": "Leaping",
+        "b": "Wall-running",
+        "c": "Gliding"
+       },
+       {
+        "k": "Control",
+        "a": "Trip",
+        "b": "Push one range step",
+        "c": "Slow"
+       }
+      ]
+     },
+     {
+      "name": "Sticky Flasks",
+      "text": "Bottles of foam and glue that hold a foe still.",
+      "form": "Flasks",
+      "reach": "Step",
+      "f": [
+       {
+        "k": "Control",
+        "a": "Pin",
+        "b": "Slow"
+       },
+       {
+        "k": "Utility",
+        "a": "Lifting",
+        "b": "Storage"
+       }
+      ]
+     },
+     {
+      "name": "Pocket Workshop",
+      "text": "A belt full of picks, blades and lenses.",
+      "form": "Belt",
+      "reach": "Touch",
+      "f": [
+       {
+        "k": "Utility",
+        "a": "Picking locks",
+        "b": "Cutting",
+        "c": "Disguise"
+       },
+       {
+        "k": "Detector",
+        "a": "Sound",
+        "b": "Metal",
+        "c": "Poison"
+       }
+      ]
+     }
+    ],
+    "classes": {
+     "warrior": {
+      "picks": [
+       "Heavyhitter",
+       "Thrower",
+       "Brawler"
+      ],
+      "talents": [
+       "Hardy Frame",
+       "Giant Killer",
+       "Stamina",
+       "Break the Line"
+      ],
+      "domains": [
+       "Blade",
+       "Valor",
+       "Heart",
+       "Strategy"
+      ],
+      "drives": [
+       "Glory",
+       "Honor",
+       "Rivalry"
+      ],
+      "flaws": [
+       "Proud",
+       "Stubborn",
+       "Rash"
+      ],
+      "weapons": [
+       "Greatsword",
+       "Bundle of Javelins"
+      ],
+      "armor": "Breastplate",
+      "items": [
+       "Medicine",
+       "Bedroll"
+      ]
+     },
+     "conduit": {
+      "picks": [
+       "Bolt",
+       "Mend",
+       "Light",
+       "Lash",
+       "Ward",
+       "Charm",
+       "Storm",
+       "Empowered",
+       "Steady",
+       "Extended",
+       "Sure",
+       "Sculpted"
+      ],
+      "talents": [
+       "Elemental Kin",
+       "Stamina",
+       "Fearsome or Alluring",
+       "Unshakable"
+      ],
+      "domains": [
+       "Elements",
+       "Sorcery",
+       "Arcana",
+       "Flame"
+      ],
+      "drives": [
+       "Understanding",
+       "Becoming",
+       "Prophecy"
+      ],
+      "flaws": [
+       "Rash",
+       "Secretive",
+       "Arrogant"
+      ],
+      "weapons": [
+       "Shortsword",
+       "Hand Runes"
+      ],
+      "armor": "Mage Robes",
+      "items": [
+       "Medicine",
+       "Bedroll"
+      ],
+      "write": {
+       "Your Source": [
+        "A dragon in my bloodline",
+        "A shard of a fallen star",
+        "A pact with a forgotten god",
+        "A lightning strike I lived through"
+       ],
+       "How It Shows": [
+        "My eyes glow",
+        "Frost spreads from my feet",
+        "My shadow moves on its own"
+       ]
+      }
+     },
+     "savant": {
+      "picks": [
+       "notice hidden details",
+       "enter or leave unnoticed",
+       "read people and social dynamics"
+      ],
+      "talents": [
+       "Nimble Fingers",
+       "Trap Savvy",
+       "Rooftop Runner",
+       "Pocket Find"
+      ],
+      "domains": [
+       "Midnight",
+       "Tact",
+       "Shadow",
+       "Hazard"
+      ],
+      "drives": [
+       "Fortune",
+       "Revelation",
+       "Thrill"
+      ],
+      "flaws": [
+       "Grasping",
+       "Secretive",
+       "Suspicious"
+      ],
+      "weapons": [
+       "Shortsword",
+       "Throwing Knives"
+      ],
+      "armor": "Leather Armor",
+      "items": [
+       "Thieves' Supplies",
+       "Medicine"
+      ]
+     },
+     "artist": {
+      "picks": [],
+      "talents": [
+       "Fearsome or Alluring",
+       "Mimic",
+       "Open Doors",
+       "Adapt"
+      ],
+      "domains": [
+       "Grace",
+       "Influence",
+       "Crown",
+       "Flair"
+      ],
+      "drives": [
+       "Artistry",
+       "Glory",
+       "Open Heart"
+      ],
+      "flaws": [
+       "Boastful",
+       "Proud",
+       "Soft-Hearted"
+      ],
+      "weapons": [
+       "Rapier",
+       "Perfume Bottle"
+      ],
+      "armor": "Dueling Doublet",
+      "items": [
+       "Artist's Satchel",
+       "Medicine"
+      ],
+      "write": {
+       "Artistic Skill": [
+        "Music",
+        "Painting",
+        "Poetry",
+        "Dance",
+        "Cooking"
+       ]
+      }
+     },
+     "weaver": {
+      "picks": [
+       "Evocation",
+       "Abjuration",
+       "Illusion",
+       "Amplified"
+      ],
+      "talents": [
+       "Unshakable",
+       "Maker's Eye",
+       "Stamina",
+       "Trance"
+      ],
+      "domains": [
+       "Codex",
+       "Weave",
+       "Arcana",
+       "Sorcery"
+      ],
+      "drives": [
+       "Understanding",
+       "Revelation",
+       "Ascension"
+      ],
+      "flaws": [
+       "Arrogant",
+       "Compulsion",
+       "Careless"
+      ],
+      "weapons": [
+       "Wand",
+       "Tome"
+      ],
+      "armor": "Mage Robes",
+      "items": [
+       "Bag of Books",
+       "Medicine"
+      ]
+     },
+     "gadgeteer": {
+      "picks": [
+       "Grapple Glove",
+       "Spark Rod",
+       "Watchful Goggles"
+      ],
+      "talents": [
+       "Jury-Rig",
+       "Pocket Find",
+       "Maker's Eye",
+       "Trap Savvy"
+      ],
+      "domains": [
+       "Carbon",
+       "Forge",
+       "Marvel",
+       "Hazard"
+      ],
+      "drives": [
+       "Artistry",
+       "Glory",
+       "Understanding"
+      ],
+      "flaws": [
+       "Careless",
+       "Compulsion",
+       "Butterfingers"
+      ],
+      "weapons": [
+       "Runelock Pistol",
+       "Hand Runes"
+      ],
+      "armor": "Leather Armor",
+      "items": [
+       "Gearwright's Kit",
+       "Medicine"
+      ]
+     },
+     "adept": {
+      "picks": [
+       "Flowing Step",
+       "Iron Body",
+       "Pressure Point"
+      ],
+      "talents": [
+       "Quick Reflexes",
+       "Light Step",
+       "Stamina",
+       "Unshakable"
+      ],
+      "domains": [
+       "Breath",
+       "Bone",
+       "Velocity",
+       "Primordial"
+      ],
+      "drives": [
+       "Ascension",
+       "Peace",
+       "Honor"
+      ],
+      "flaws": [
+       "Detachment",
+       "Proud",
+       "Guilt"
+      ],
+      "weapons": [
+       "Spear",
+       "Throwing Knives"
+      ],
+      "armor": "Gambeson",
+      "items": [
+       "Medicine",
+       "Bedroll"
+      ]
+     },
+     "berserker": {
+      "picks": [
+       "Unstoppable",
+       "Blood Frenzy",
+       "Thick Hide"
+      ],
+      "talents": [
+       "Pain Fuel",
+       "Hardy Frame",
+       "Charging Stride",
+       "Giant Killer"
+      ],
+      "domains": [
+       "Heart",
+       "Blood",
+       "Blade",
+       "Flair"
+      ],
+      "drives": [
+       "Redemption",
+       "Glory",
+       "Vengeance"
+      ],
+      "flaws": [
+       "Short-Tempered",
+       "Rash",
+       "Savage"
+      ],
+      "weapons": [
+       "Greataxe",
+       "Bundle of Javelins"
+      ],
+      "armor": "Rawhide Cuirass",
+      "items": [
+       "Provisions",
+       "Bedroll"
+      ],
+      "write": {
+       "What sets you off": [
+        "Someone hurting the weak",
+        "Being called a beast",
+        "The sight of a certain flag"
+       ]
+      }
+     },
+     "champion": {
+      "picks": [
+       "Oath of Devotion",
+       "Oath of the Shield",
+       "Lay on Hands",
+       "Aura of Courage",
+       "Shining Shield"
+      ],
+      "talents": [
+       "Stand Tall",
+       "Hardy Frame",
+       "Unshakable",
+       "Last Stand"
+      ],
+      "domains": [
+       "Oath",
+       "Splendor",
+       "Valor",
+       "Crest"
+      ],
+      "drives": [
+       "Honor",
+       "Justice",
+       "Faith"
+      ],
+      "flaws": [
+       "Guilt",
+       "Proud",
+       "Stubborn"
+      ],
+      "weapons": [
+       "Longsword",
+       "Round Shield"
+      ],
+      "armor": "Chainmail",
+      "items": [
+       "Medicine",
+       "Bedroll"
+      ]
+     },
+     "corsair": {
+      "picks": [
+       "Swing on the Rigging",
+       "Smooth Talker",
+       "Low Blow"
+      ],
+      "talents": [
+       "Quick Reflexes",
+       "Cheap Shot",
+       "Light Step",
+       "Devil's Bargain"
+      ],
+      "domains": [
+       "Dare",
+       "Flair",
+       "Chance",
+       "Wealth"
+      ],
+      "drives": [
+       "Freedom",
+       "Fortune",
+       "Thrill"
+      ],
+      "flaws": [
+       "Gambler",
+       "Boastful",
+       "Greed"
+      ],
+      "weapons": [
+       "Falchion",
+       "Cavalry Pistol"
+      ],
+      "armor": "Dueling Doublet",
+      "items": [
+       "Provisions",
+       "Medicine"
+      ],
+      "write": {
+       "Your ship, crew, or haunt": [
+        "The Gull's Laugh, my old ship",
+        "A gambling den in the lower city",
+        "Nowhere and everywhere"
+       ]
+      }
+     },
+     "guardian": {
+      "picks": [
+       "Shield Ward",
+       "Intercept",
+       "Hold the Gate"
+      ],
+      "talents": [
+       "Hardy Frame",
+       "Thick Skin",
+       "Fortitude",
+       "Stand Tall"
+      ],
+      "domains": [
+       "Aegis",
+       "Valor",
+       "Bastion",
+       "Oath"
+      ],
+      "drives": [
+       "Guardianship",
+       "Fellowship",
+       "Service"
+      ],
+      "flaws": [
+       "Guilt",
+       "Stubborn",
+       "Soft-Hearted"
+      ],
+      "weapons": [
+       "Longsword",
+       "Tower Shield"
+      ],
+      "armor": "Breastplate",
+      "items": [
+       "Medicine",
+       "Bedroll"
+      ]
+     },
+     "hunter": {
+      "picks": [
+       "Deadeye",
+       "Hamstring",
+       "Know Your Prey"
+      ],
+      "talents": [
+       "Lie in Wait",
+       "Scent Tracker",
+       "Hawk's Eye",
+       "Never Lost"
+      ],
+      "domains": [
+       "Survival",
+       "Sharpshooter",
+       "Sage",
+       "Wilds"
+      ],
+      "drives": [
+       "Hunt",
+       "Exploration",
+       "Guardianship"
+      ],
+      "flaws": [
+       "Suspicious",
+       "Withdrawal",
+       "Stubborn"
+      ],
+      "weapons": [
+       "Longbow",
+       "Hatchet"
+      ],
+      "armor": "Leather Armor",
+      "items": [
+       "Snaremaker's Kit",
+       "Provisions"
+      ],
+      "write": {
+       "Favored hunting ground": [
+        "Forests",
+        "Mountains",
+        "Cities",
+        "Swamps",
+        "The deep places"
+       ]
+      }
+     },
+     "marksman": {
+      "picks": [
+       "Precise Shot",
+       "Pinning Shot",
+       "Eagle Eye"
+      ],
+      "talents": [
+       "Hawk's Eye",
+       "Lie in Wait",
+       "Quick Instincts",
+       "Light Step"
+      ],
+      "domains": [
+       "Sharpshooter",
+       "Artillery",
+       "Maneuver",
+       "Chance"
+      ],
+      "drives": [
+       "Rivalry",
+       "Vengeance",
+       "Atonement"
+      ],
+      "flaws": [
+       "Detachment",
+       "Proud",
+       "Secretive"
+      ],
+      "weapons": [
+       "Longbow",
+       "Dagger"
+      ],
+      "armor": "Leather Armor",
+      "items": [
+       "Provisions",
+       "Medicine"
+      ]
+     },
+     "marshal": {
+      "picks": [
+       "Charge!",
+       "Focus Fire!",
+       "Steady!"
+      ],
+      "talents": [
+       "Stand Tall",
+       "Common Folk",
+       "Unshakable",
+       "Hardy Frame"
+      ],
+      "domains": [
+       "Strategy",
+       "Crown",
+       "Crest",
+       "Dominance"
+      ],
+      "drives": [
+       "Fellowship",
+       "Honor",
+       "Legacy"
+      ],
+      "flaws": [
+       "Arrogant",
+       "Guilt",
+       "Stubborn"
+      ],
+      "weapons": [
+       "Rapier",
+       "Round Shield"
+      ],
+      "armor": "Breastplate",
+      "items": [
+       "Wayfinder's Kit",
+       "Medicine"
+      ]
+     },
+     "monk": {
+      "picks": [
+       "Vow of Mercy",
+       "Vow of Truth",
+       "Vow of Patience"
+      ],
+      "talents": [
+       "Trance",
+       "Unshakable",
+       "Light Step",
+       "Common Folk"
+      ],
+      "domains": [
+       "Breath",
+       "Primordial",
+       "Spirit",
+       "Journey"
+      ],
+      "drives": [
+       "Peace",
+       "Mercy",
+       "Legacy"
+      ],
+      "flaws": [
+       "Detachment",
+       "Guilt",
+       "Hesitant"
+      ],
+      "weapons": [
+       "Shortspear",
+       "Bundle of Javelins"
+      ],
+      "armor": "Gambeson",
+      "items": [
+       "Medicine",
+       "Provisions"
+      ]
+     },
+     "outlander": {
+      "picks": [
+       "Patient Counter",
+       "Read the Fight",
+       "Skirmisher",
+       "Wildlander"
+      ],
+      "talents": [
+       "Never Lost",
+       "Scent Tracker",
+       "Cast-Iron Gut",
+       "Lie in Wait"
+      ],
+      "domains": [
+       "Survival",
+       "Sweat",
+       "Wilds",
+       "Journey"
+      ],
+      "drives": [
+       "Exploration",
+       "Freedom",
+       "Belonging"
+      ],
+      "flaws": [
+       "Suspicious",
+       "Restless",
+       "Savage"
+      ],
+      "weapons": [
+       "Machete",
+       "Bundle of Javelins"
+      ],
+      "armor": "Gambeson",
+      "items": [
+       "Wayfinder's Kit",
+       "Bedroll"
+      ]
+     },
+     "rider": {
+      "picks": [
+       "Warhorse",
+       "Swift",
+       "Fearless"
+      ],
+      "talents": [
+       "Charging Stride",
+       "Wild Kinship",
+       "Quick Reflexes",
+       "Hardy Frame"
+      ],
+      "domains": [
+       "Velocity",
+       "Valor",
+       "Sweat",
+       "Sage"
+      ],
+      "drives": [
+       "Glory",
+       "Exploration",
+       "Freedom"
+      ],
+      "flaws": [
+       "Restless",
+       "Rash",
+       "Boastful"
+      ],
+      "weapons": [
+       "Spear",
+       "Lasso"
+      ],
+      "armor": "Breastplate",
+      "items": [
+       "Provisions",
+       "Bedroll"
+      ],
+      "write": {
+       "Mount": [
+        "Bramble, a gray warhorse",
+        "Ash, a dire wolf",
+        "Duchess, a giant goat"
+       ]
+      }
+     },
+     "alchemist": {
+      "picks": [
+       "Elemental Charge",
+       "Healing Mist",
+       "Smoke Cloud",
+       "Tar Bomb"
+      ],
+      "talents": [
+       "Cast-Iron Gut",
+       "Pocket Find",
+       "Quick Instincts",
+       "Jury-Rig"
+      ],
+      "domains": [
+       "Vial",
+       "Elixir",
+       "Hazard",
+       "Carbon"
+      ],
+      "drives": [
+       "Understanding",
+       "Cure",
+       "Fortune"
+      ],
+      "flaws": [
+       "Careless",
+       "Compulsion",
+       "Butterfingers"
+      ],
+      "weapons": [
+       "Hand Crossbow",
+       "Dagger"
+      ],
+      "armor": "Leather Armor",
+      "items": [
+       "Alchemist's Kit",
+       "Alchemical Vials"
+      ]
+     },
+     "atavist": {
+      "picks": [
+       "The Warrior",
+       "The Healer",
+       "The Sage"
+      ],
+      "talents": [
+       "Grave Sense",
+       "Stand Tall",
+       "Hardy Frame",
+       "Unshakable"
+      ],
+      "domains": [
+       "Spirit",
+       "Anima",
+       "Heart",
+       "Remains"
+      ],
+      "drives": [
+       "Kinship",
+       "Legacy",
+       "Requiem"
+      ],
+      "flaws": [
+       "Guilt",
+       "Nightmares",
+       "Proud"
+      ],
+      "weapons": [
+       "Longsword",
+       "Round Shield"
+      ],
+      "armor": "Breastplate",
+      "items": [
+       "Pious Supplies",
+       "Medicine"
+      ],
+      "write": {
+       "Your line": [
+        "A line of sea-raiders",
+        "A family of healers",
+        "A clan that guarded a gate for a thousand years"
+       ]
+      }
+     },
+     "chef": {
+      "picks": [
+       "Hearty Stew",
+       "Fire Peppers",
+       "Comfort Food"
+      ],
+      "talents": [
+       "Cast-Iron Gut",
+       "Open Doors",
+       "Common Folk",
+       "Forge Savvy"
+      ],
+      "domains": [
+       "Bastion",
+       "Sage",
+       "Elixir",
+       "Crest"
+      ],
+      "drives": [
+       "Artistry",
+       "Fellowship",
+       "Legacy"
+      ],
+      "flaws": [
+       "Gluttony",
+       "Soft-Hearted",
+       "Stubborn"
+      ],
+      "weapons": [
+       "Rolling Pin",
+       "Cooking Knife"
+      ],
+      "armor": "Gambeson",
+      "items": [
+       "Cook's Kit",
+       "Provisions"
+      ],
+      "cards": {
+       "Bastion": "Garden Meal"
+      }
+     },
+     "crafter": {
+      "picks": [
+       "Honed",
+       "Plate-Backed",
+       "Built to Last",
+       "Tailored"
+      ],
+      "talents": [
+       "Forge Savvy",
+       "Maker's Eye",
+       "Jury-Rig",
+       "Purposeful Make"
+      ],
+      "domains": [
+       "Forge",
+       "Marvel",
+       "Carbon",
+       "Bulwark"
+      ],
+      "drives": [
+       "Artistry",
+       "Legacy",
+       "Founding"
+      ],
+      "flaws": [
+       "Stubborn",
+       "Guilt",
+       "Withdrawal"
+      ],
+      "weapons": [
+       "Warhammer",
+       "Round Shield"
+      ],
+      "armor": "Smith's Apron",
+      "items": [
+       "Forge Tools",
+       "Medicine"
+      ],
+      "write": {
+       "Crafting Trade": [
+        "Blacksmith",
+        "Leatherworker",
+        "Shipwright",
+        "Architect"
+       ]
+      }
+     },
+     "doctor": {
+      "picks": [
+       "Field Surgery",
+       "Bedside Manner",
+       "Flush"
+      ],
+      "talents": [
+       "Unshakable",
+       "Common Folk",
+       "Cast-Iron Gut",
+       "Pocket Find"
+      ],
+      "domains": [
+       "Splendor",
+       "Survival",
+       "Remains",
+       "Pulse"
+      ],
+      "drives": [
+       "Cure",
+       "Atonement",
+       "Mercy"
+      ],
+      "flaws": [
+       "Guilt",
+       "Detachment",
+       "Nightmares"
+      ],
+      "weapons": [
+       "Twisted Dagger",
+       "Parrying Dagger"
+      ],
+      "armor": "Leather Armor",
+      "items": [
+       "Medicine",
+       "Smelling Salts"
+      ]
+     },
+     "fixer": {
+      "picks": [
+       "The Fence",
+       "The Informant",
+       "The Smuggler"
+      ],
+      "talents": [
+       "Open Doors",
+       "Devil's Bargain",
+       "Pocket Find",
+       "Common Folk"
+      ],
+      "domains": [
+       "Wealth",
+       "Tact",
+       "Influence",
+       "Mystery"
+      ],
+      "drives": [
+       "Fortune",
+       "Secret",
+       "Freedom"
+      ],
+      "flaws": [
+       "Greed",
+       "Secretive",
+       "Suspicious"
+      ],
+      "weapons": [
+       "Rapier",
+       "Cavalry Pistol"
+      ],
+      "armor": "Dueling Doublet",
+      "items": [
+       "Impostor's Kit",
+       "Provisions"
+      ]
+     },
+     "keeper": {
+      "picks": [
+       "Salt and Iron",
+       "Holy Water",
+       "Red Thread"
+      ],
+      "talents": [
+       "Grave Sense",
+       "Common Folk",
+       "Unshakable",
+       "Trap Savvy"
+      ],
+      "domains": [
+       "Mystery",
+       "Daylight",
+       "Survival",
+       "Fate"
+      ],
+      "drives": [
+       "Guardianship",
+       "Hunt",
+       "Legacy"
+      ],
+      "flaws": [
+       "Paranoia",
+       "Suspicious",
+       "Nightmares"
+      ],
+      "weapons": [
+       "Wand",
+       "Wooden Stake"
+      ],
+      "armor": "Gambeson",
+      "items": [
+       "Holy Water Vials",
+       "Medicine"
+      ]
+     },
+     "kingpin": {
+      "picks": [
+       "Protection",
+       "Street Eyes",
+       "Smuggling"
+      ],
+      "talents": [
+       "Dread Visage",
+       "Devil's Bargain",
+       "Open Doors",
+       "Stand Tall"
+      ],
+      "domains": [
+       "Dominance",
+       "Wealth",
+       "Crown",
+       "Dread"
+      ],
+      "drives": [
+       "Conquest",
+       "Fortune",
+       "Sovereignty"
+      ],
+      "flaws": [
+       "Greed",
+       "Proud",
+       "Grudge-Holder"
+      ],
+      "weapons": [
+       "Scepter",
+       "Fighting Cloak"
+      ],
+      "armor": "Dueling Doublet",
+      "items": [
+       "Impostor's Kit",
+       "Provisions"
+      ],
+      "write": {
+       "The Organization": [
+        "The Red Lanterns, who run the docks",
+        "The Quiet Table, who own the night market"
+       ]
+      }
+     },
+     "saboteur": {
+      "picks": [
+       "Smoke Charge",
+       "Breaching Charge",
+       "Tripwire"
+      ],
+      "talents": [
+       "Trap Savvy",
+       "Jury-Rig",
+       "Squeeze Through",
+       "Nimble Fingers"
+      ],
+      "domains": [
+       "Hazard",
+       "Midnight",
+       "Forge",
+       "Shadow"
+      ],
+      "drives": [
+       "Revolution",
+       "Vengeance",
+       "Defiance"
+      ],
+      "flaws": [
+       "Compulsion",
+       "Paranoia",
+       "Rash"
+      ],
+      "weapons": [
+       "Hand Crossbow",
+       "Dagger"
+      ],
+      "armor": "Leather Armor",
+      "items": [
+       "Thieves' Supplies",
+       "Snaremaker's Kit"
+      ]
+     },
+     "scientist": {
+      "picks": [
+       "Chemistry",
+       "Biology",
+       "Physics"
+      ],
+      "talents": [
+       "Maker's Eye",
+       "Inner Compass",
+       "Jury-Rig",
+       "Pocket Find"
+      ],
+      "domains": [
+       "Marvel",
+       "Carbon",
+       "Vial",
+       "Nexus"
+      ],
+      "drives": [
+       "Understanding",
+       "Revelation",
+       "Cure"
+      ],
+      "flaws": [
+       "Compulsion",
+       "Arrogant",
+       "Careless"
+      ],
+      "weapons": [
+       "Runelock Pistol",
+       "Parrying Dagger"
+      ],
+      "armor": "Leather Armor",
+      "items": [
+       "Gearwright's Kit",
+       "Bag of Books"
+      ]
+     },
+     "showman": {
+      "picks": [
+       "Showstopper",
+       "Crowd Pleaser",
+       "Heckle"
+      ],
+      "talents": [
+       "Fearsome or Alluring",
+       "Mimic",
+       "Quick Instincts",
+       "Adapt"
+      ],
+      "domains": [
+       "Flair",
+       "Influence",
+       "Dare",
+       "Grace"
+      ],
+      "drives": [
+       "Glory",
+       "Rivalry",
+       "Artistry"
+      ],
+      "flaws": [
+       "Boastful",
+       "Proud",
+       "Rash"
+      ],
+      "weapons": [
+       "Whip",
+       "Throwing Knives"
+      ],
+      "armor": "Dueling Doublet",
+      "items": [
+       "Artist's Satchel",
+       "Medicine"
+      ]
+     },
+     "tamer": {
+      "picks": [
+       "Ferocious",
+       "Tracker's Nose",
+       "Good Boy"
+      ],
+      "talents": [
+       "Wild Kinship",
+       "Scent Tracker",
+       "Nature's Voice",
+       "Lie in Wait"
+      ],
+      "domains": [
+       "Sage",
+       "Wilds",
+       "Crest",
+       "Survival"
+      ],
+      "drives": [
+       "Fellowship",
+       "Guardianship",
+       "Freedom"
+      ],
+      "flaws": [
+       "Soft-Hearted",
+       "Withdrawal",
+       "Savage"
+      ],
+      "weapons": [
+       "Shortspear",
+       "Lasso"
+      ],
+      "armor": "Gambeson",
+      "items": [
+       "Provisions",
+       "Snaremaker's Kit"
+      ],
+      "write": {
+       "Beast": [
+        "Biscuit, a brown bear",
+        "Needle, a hunting falcon",
+        "Moss, a gray wolf"
+       ]
+      }
+     },
+     "binder": {
+      "picks": [
+       "Spirit of the Storm",
+       "Spirit of the Hearth",
+       "Spirit of Iron"
+      ],
+      "talents": [
+       "Grave Sense",
+       "Devil's Bargain",
+       "Unshakable",
+       "Stamina"
+      ],
+      "domains": [
+       "Spirit",
+       "Anima",
+       "Infernal",
+       "Nexus"
+      ],
+      "drives": [
+       "Secret",
+       "Freedom",
+       "Redemption"
+      ],
+      "flaws": [
+       "Secretive",
+       "Nightmares",
+       "Guilt"
+      ],
+      "weapons": [
+       "Wand",
+       "Focus Runes"
+      ],
+      "armor": "Mage Robes",
+      "items": [
+       "Pious Supplies",
+       "Medicine"
+      ]
+     },
+     "disciple": {
+      "picks": [
+       "Life",
+       "Light",
+       "Divine Favor"
+      ],
+      "talents": [
+       "Unshakable",
+       "Stand Tall",
+       "Common Folk",
+       "Stamina"
+      ],
+      "domains": [
+       "Splendor",
+       "Oath",
+       "Daylight",
+       "Crest"
+      ],
+      "drives": [
+       "Faith",
+       "Service",
+       "Mercy"
+      ],
+      "flaws": [
+       "Guilt",
+       "Stubborn",
+       "Soft-Hearted"
+      ],
+      "weapons": [
+       "Mace",
+       "Round Shield"
+      ],
+      "armor": "Chainmail",
+      "items": [
+       "Pious Supplies",
+       "Holy Water Vials"
+      ],
+      "write": {
+       "Your deity": [
+        "The Lantern-Bearer, a sun god",
+        "Old Mother Moss, a forest spirit",
+        "The Iron Judge"
+       ],
+       "Worshippers": [
+        "Sailors",
+        "The poor",
+        "Soldiers",
+        "Scholars"
+       ],
+       "Enemy": [
+        "The undead",
+        "Tyrants",
+        "Oathbreakers"
+       ]
+      }
+     },
+     "effigist": {
+      "picks": [
+       "Necropath",
+       "Seer"
+      ],
+      "talents": [
+       "Grave Sense",
+       "Unshakable",
+       "Maker's Eye",
+       "Dread Visage"
+      ],
+      "domains": [
+       "Anima",
+       "Remains",
+       "Scourge",
+       "Dread"
+      ],
+      "drives": [
+       "Requiem",
+       "Understanding",
+       "Secret"
+      ],
+      "flaws": [
+       "Detachment",
+       "Secretive",
+       "Nightmares"
+      ],
+      "weapons": [
+       "Censer",
+       "Focus Runes"
+      ],
+      "armor": "Mage Robes",
+      "items": [
+       "Woodwright's Tools",
+       "Pious Supplies"
+      ]
+     },
+     "esper": {
+      "picks": [
+       "Psychokinesis",
+       "Telepathy",
+       "Mind Shield"
+      ],
+      "talents": [
+       "Unshakable",
+       "Trance",
+       "Stamina",
+       "Inner Compass"
+      ],
+      "domains": [
+       "Will",
+       "Pulse",
+       "Nexus",
+       "Aether"
+      ],
+      "drives": [
+       "Freedom",
+       "Becoming",
+       "Secret"
+      ],
+      "flaws": [
+       "Withdrawal",
+       "Nightmares",
+       "Secretive"
+      ],
+      "weapons": [
+       "Wand",
+       "Orb"
+      ],
+      "armor": "Mage Robes",
+      "items": [
+       "Medicine",
+       "Smelling Salts"
+      ]
+     },
+     "mesmer": {
+      "picks": [
+       "Sleep",
+       "Trust",
+       "Forget"
+      ],
+      "talents": [
+       "Fearsome or Alluring",
+       "Mimic",
+       "Devil's Bargain",
+       "Unshakable"
+      ],
+      "domains": [
+       "Will",
+       "Grace",
+       "Influence",
+       "Scourge"
+      ],
+      "drives": [
+       "Fortune",
+       "Revelation",
+       "Secret"
+      ],
+      "flaws": [
+       "Secretive",
+       "Arrogant",
+       "Detachment"
+      ],
+      "weapons": [
+       "Bladed Fan",
+       "Perfume Bottle"
+      ],
+      "armor": "Dueling Doublet",
+      "items": [
+       "Impostor's Kit",
+       "Medicine"
+      ],
+      "write": {
+       "Your focus": [
+        "A silver pendant",
+        "A song",
+        "My eyes",
+        "A scent"
+       ]
+      }
+     },
+     "metamorph": {
+      "picks": [],
+      "talents": [
+       "Sinking Claws",
+       "Scent Tracker",
+       "Spring Heel",
+       "Hardy Frame"
+      ],
+      "domains": [
+       "Wilds",
+       "Warp",
+       "Primordial",
+       "Sage"
+      ],
+      "drives": [
+       "Becoming",
+       "Freedom",
+       "Belonging"
+      ],
+      "flaws": [
+       "Savage",
+       "Restless",
+       "Secretive"
+      ],
+      "weapons": [
+       "Club",
+       "Bundle of Javelins"
+      ],
+      "armor": "Quilted Clothing",
+      "items": [
+       "Provisions",
+       "Medicine"
+      ]
+     },
+     "planewalker": {
+      "picks": [
+       "The Astral Sea",
+       "The Feywild",
+       "The Ember Realm"
+      ],
+      "talents": [
+       "Mist Step",
+       "Never Lost",
+       "Inner Compass",
+       "Quick Instincts"
+      ],
+      "domains": [
+       "Aether",
+       "Journey",
+       "Arcana",
+       "Nexus"
+      ],
+      "drives": [
+       "Exploration",
+       "Search",
+       "Belonging"
+      ],
+      "flaws": [
+       "Restless",
+       "Compulsion",
+       "Rash"
+      ],
+      "weapons": [
+       "Wand",
+       "Boomerang"
+      ],
+      "armor": "Mage Robes",
+      "items": [
+       "Wayfinder's Kit",
+       "Provisions"
+      ]
+     },
+     "runescribe": {
+      "picks": [
+       "Rune of Warding",
+       "Rune of Fire",
+       "Rune of Mending"
+      ],
+      "talents": [
+       "Maker's Eye",
+       "Forge Savvy",
+       "Unshakable",
+       "Stamina"
+      ],
+      "domains": [
+       "Arcana",
+       "Marvel",
+       "Weave",
+       "Primordial"
+      ],
+      "drives": [
+       "Understanding",
+       "Legacy",
+       "Revelation"
+      ],
+      "flaws": [
+       "Compulsion",
+       "Stubborn",
+       "Arrogant"
+      ],
+      "weapons": [
+       "Wand",
+       "Rune Shield"
+      ],
+      "armor": "Mage Robes",
+      "items": [
+       "Stoneshaper's Kit",
+       "Medicine"
+      ]
+     },
+     "shaman": {
+      "picks": [
+       "Spirit of the Wind",
+       "Spirit of Beasts",
+       "Spirit of Green Things"
+      ],
+      "talents": [
+       "Nature's Voice",
+       "Wild Kinship",
+       "Trance",
+       "Unshakable"
+      ],
+      "domains": [
+       "Wilds",
+       "Elements",
+       "Spirit",
+       "Fate"
+      ],
+      "drives": [
+       "Guardianship",
+       "Faith",
+       "Prophecy"
+      ],
+      "flaws": [
+       "Savage",
+       "Suspicious",
+       "Guilt"
+      ],
+      "weapons": [
+       "Shortspear",
+       "Torch"
+      ],
+      "armor": "Gambeson",
+      "items": [
+       "Pious Supplies",
+       "Provisions"
+      ],
+      "write": {
+       "Your land": [
+        "A deep forest",
+        "The frozen tundra",
+        "A river delta",
+        "The high mountains"
+       ]
+      }
+     },
+     "witch": {
+      "picks": [
+       "Fester",
+       "Baleful Gaze",
+       "Witch's Familiar"
+      ],
+      "talents": [
+       "Dread Visage",
+       "Devil's Bargain",
+       "Cast-Iron Gut",
+       "Nature's Voice"
+      ],
+      "domains": [
+       "Dread",
+       "Fate",
+       "Sage",
+       "Vial"
+      ],
+      "drives": [
+       "Vengeance",
+       "Secret",
+       "Freedom"
+      ],
+      "flaws": [
+       "Grudge-Holder",
+       "Secretive",
+       "Suspicious"
+      ],
+      "weapons": [
+       "Casting Dagger",
+       "Focus Runes"
+      ],
+      "armor": "Mage Robes",
+      "items": [
+       "Alchemical Vials",
+       "Medicine"
+      ]
+     }
+    }
+   }
   }
  },
  "items": [
