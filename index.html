@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798168678706">
+<meta name="bh-build" content="1798172552168">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3317,7 +3317,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798168678706"></script>
+<script src="rules.js?v=1798172552168"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4452,7 +4452,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798168678706"></script>
+<script src="cloud.js?v=1798172552168"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -13404,7 +13404,7 @@ function rbHome(chapters) {
     <section class="rb-block"><h3>Symbols and dice</h3><div class="rb-syms">${sy("success", "Success", "you do it")}${sy("failure", "Failure", "cancels a Success")}${sy("advantage", "Advantage", "something good")}${sy("threat", "Threat", "something bad")}${sy("triumph", "Triumph", "something great")}${sy("despair", "Despair", "something terrible")}</div>
       <div class="rb-syms">${die("ability", "your Stat")}${die("proficiency", "your training")}${die("boost", "help and luck")}${die("difficulty", "how hard it is")}${die("challenge", "real danger")}${die("setback", "bad odds")}</div>${glance ? `<button class="btn" ${rbGo(glance.k)}>Open the one-page summary</button>` : ""}</section>
     <section class="rb-block"><h3>Every chapter</h3><div class="rb-chaps">${chapters.map(c => `<article class="rb-chap"><div class="rb-pic">${rbImg(c.art, true)}<h4>${rbIco(c.icon)}${escapeHtml(c.n)}</h4></div>${c.sum ? `<p>${escapeHtml(c.sum)}</p>` : ""}<div class="rb-list">${c.pages.map(p => `<button class="rb-link" ${rbGo(p.k)}>${escapeHtml(p.n)}</button>`).join("")}</div></article>`).join("")}</div></section>
-    <details class="rb-credits"><summary>About the pictures</summary><p>All of them are in the public domain, from The Metropolitan Museum of Art's open collection.</p><ul>${Object.values(rbBook().credits || {}).map(([t, a, d]) => `<li><i>${escapeHtml(t)}</i>${a ? ", " + escapeHtml(a) : ""}${d ? ", " + escapeHtml(d) : ""}</li>`).join("")}</ul></details>`;
+    <details class="rb-credits"><summary>About the pictures</summary><p>The picture of the dice was made for Brightheart. The rest are in the public domain, from The Metropolitan Museum of Art's open collection.</p><ul>${Object.values(rbBook().credits || {}).filter(([, a, d]) => a || d).map(([t, a, d]) => `<li><i>${escapeHtml(t)}</i>${a ? ", " + escapeHtml(a) : ""}${d ? ", " + escapeHtml(d) : ""}</li>`).join("")}</ul></details>`;
 }
 /** A page in its frame: the picture with its title, what's on it, the text, related pages, and the pages before and after. */
 function rbFrame(now, chapters, inner, heads) {

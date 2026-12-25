@@ -2,8 +2,8 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798168678706,
-  "version": "v2.89",
+  "stamp": 1798172552168,
+  "version": "v2.89.1",
   "vname": "The Rulebook"
  },
  "ref": {
@@ -28288,7 +28288,7 @@ window.BH_RULES = {
         "k": "e2:The dice",
         "n": "The dice",
         "icon": "die",
-        "art": "die",
+        "art": "dice",
         "sum": "Build a pool, cancel what's opposite and read what's left.",
         "tips": {
          "Building a pool": "The **Roll** button at the top of the page builds the pool and reads it for you.",
@@ -28926,11 +28926,11 @@ window.BH_RULES = {
       "ca. 1840",
       44
      ],
-     "die": [
-      "Ivory die",
+     "dice": [
+      "The six dice",
       "",
-      "ca. 1st–3rd century CE",
-      55
+      "",
+      54
      ],
      "race": [
       "The Horse Fair",
