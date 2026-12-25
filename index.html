@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798168565731">
+<meta name="bh-build" content="1798168678706">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2123,10 +2123,6 @@ select{background-color:#fff;color:#222}
 </style>
 <style>.domain-card{color:var(--ink)}</style>
 <style>
-.rules-nav{padding:6px 0 8px;margin-bottom:8px;border-bottom:1px solid var(--rule)}
-.rn-groups{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
-.rn-g{font:inherit;font-weight:800;font-size:16px;cursor:pointer;padding:6px 16px;border-radius:8px;border:2px solid var(--accent);background:transparent;color:var(--accent)}
-.rn-g[aria-pressed=true]{background:var(--accent);color:var(--on-class,#fff)}
 .rn-items{display:flex;gap:6px;flex-wrap:wrap}
 .ref-detail,.section-body,.rules{min-width:0;max-width:100%}
 .gear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px;margin:8px 0 14px}
@@ -2143,6 +2139,60 @@ select{background-color:#fff;color:#222}
 .spec-move.advm.on{background:color-mix(in srgb,var(--cc,#888) 22%,var(--paper))}
 </style>
 <style>.rn-find{max-width:340px;margin-top:6px;display:inline-block}</style>
+<style>
+/* The rules book: contents menu, front page, picture banners, sections, tips and links. */
+.rb { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: 14px 22px; align-items: start; }
+.rb-bar { grid-column: 1 / -1; display: flex; gap: 10px; align-items: center; }
+.rb-find { position: relative; flex: 1; max-width: 560px; } .rb-find .ico { position: absolute; left: 12px; top: 50%; translate: 0 -50%; opacity: .6; pointer-events: none; }
+.rb-find input.write { width: 100%; font-size: 17px; padding: 9px 12px 9px 38px; border-radius: 10px; }
+.rb-menu { display: none; }
+.rb-i { width: 1.25em; height: 1.25em; flex: none; }
+.rb-toc { position: sticky; top: calc(var(--tbh, 80px) + 10px); max-height: calc(100vh - var(--tbh, 80px) - 24px); overflow: auto; padding: 8px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; box-shadow: var(--shadow); scrollbar-width: thin; }
+.rb-toc summary, .rb-home { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 8px; border: 0; border-radius: 8px; background: none; color: inherit; font: 700 16px var(--serif); text-align: left; cursor: pointer; list-style: none; }
+.rb-toc summary::-webkit-details-marker { display: none; } .rb-toc summary::after { content: "›"; margin-left: auto; opacity: .55; transition: rotate .15s; } .rb-toc details[open] > summary::after { rotate: 90deg; }
+.rb-toc .rb-i { color: var(--accent); }
+.rb-toc summary:hover, .rb-home:hover, .rb-to:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.rb-to { display: block; width: 100%; padding: 5px 8px 5px 34px; border: 0; border-left: 3px solid transparent; background: none; color: inherit; font: 15px/1.25 var(--serif); text-align: left; cursor: pointer; border-radius: 0 8px 8px 0; }
+.rb-to[aria-current=page], .rb-home[aria-current=page] { font-weight: 800; background: color-mix(in srgb, var(--accent) 14%, transparent); } .rb-to[aria-current=page] { border-left-color: var(--accent); }
+.rb-main { min-width: 0; } .rb-main h2, .rb-main h3, .rb-main h4 { text-wrap: balance; }
+.rb-banner, .rb-hero { position: relative; display: flex; align-items: flex-end; min-height: 240px; margin-bottom: 14px; overflow: hidden; border-radius: 14px; background: #2a1613; color: #fff; box-shadow: var(--shadow); }
+.rb-banner > img, .rb-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+.rb-banner::after, .rb-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #120807f2 0%, #120807a8 36%, #12080722 68%, #12080700); }
+.rb-title, .rb-hero > div { position: relative; z-index: 1; padding: 18px 22px; max-width: 70ch; font-size: 15px; text-shadow: 0 1px 4px #000c; }
+.rb-title h2, .rb-hero h2 { display: flex; align-items: center; gap: 12px; margin: 4px 0 2px; font: 700 clamp(26px, 3.4vw, 38px)/1.1 "Cinzel", var(--caps); color: #fff; letter-spacing: .01em; } .rb-title h2 .rb-i { width: 1.1em; height: 1.1em; color: #f0cf7e; }
+.rb-title p, .rb-hero p { margin: 0; font-size: 18px; color: #f7ecd9; } .rb-crumb { padding: 0; border: 0; background: none; color: #f0cf7e; font: inherit; font-weight: 700; text-shadow: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.rb-cred { position: absolute; z-index: 1; right: 10px; top: 8px; max-width: 60%; padding: 2px 8px; border-radius: 99px; background: #120807a8; color: #f1e5d0; font-size: 12px; text-align: right; }
+.rb-hero { min-height: 300px; } .rb-hero h2 { font-size: clamp(30px, 4.6vw, 52px); }
+.rb-on { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 12px; } .rb-on .fchip { padding: 2px 10px; border-width: 1.5px; } .rb-filter { margin-bottom: 10px; }
+.rb-paper > .section-body.rules { padding: 6px clamp(14px, 2.4vw, 30px) 22px; font-size: 17px; line-height: 1.5; }
+.rb-sec { padding-top: 12px; scroll-margin-top: calc(var(--tbh, 80px) + 12px); } .rb-sec > :is(p, ul, ol) { max-width: 74ch; }
+.rb-sec > h3 { display: flex; align-items: center; gap: 12px; margin: 14px 0 8px; font: 700 24px/1.2 var(--caps); color: var(--accent); } .rb-sec > h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(to right, color-mix(in srgb, var(--gold, #b8902e) 80%, transparent), transparent); }
+.rb-lead > p:first-child { font-size: 20px; line-height: 1.4; margin-top: 6px; }
+.rb-sec ol { padding-left: 0; list-style: none; counter-reset: rb; } .rb-sec ol > li { counter-increment: rb; position: relative; margin: 8px 0; padding-left: 38px; } .rb-sec ol > li::before { content: counter(rb); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--paper); font: 700 15px/26px var(--serif); text-align: center; }
+.rb-sec .tbl { overflow-x: auto; margin: 10px 0 14px; border: 1px solid var(--rule); border-radius: 10px; } .rb-sec .tbl table { width: 100%; margin: 0; border-collapse: collapse; }
+.rb-sec .tbl :is(td, th) { padding: 7px 12px; border: 0; border-bottom: 1px solid var(--rule); vertical-align: top; text-align: left; } .rb-sec .tbl th { font: 700 15px var(--caps); color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--paper)); } .rb-sec .tbl tr:last-child td { border-bottom: 0; } .rb-sec .tbl tbody tr:nth-child(even) { background: color-mix(in srgb, var(--accent) 3.5%, transparent); }
+.rb-sec .tbl :is(.die, .sym) { width: 1.35em; height: 1.35em; }
+.rb-tip { display: flex; gap: 10px; max-width: 74ch; margin: 12px 0; padding: 10px 14px; border: 1px solid color-mix(in srgb, var(--gold, #b8902e) 55%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--gold, #b8902e) 14%, var(--paper)); } .rb-tip > .rb-i { width: 24px; height: 24px; margin-top: 1px; color: color-mix(in srgb, var(--gold, #b8902e) 75%, var(--ink)); } .rb-tip p { display: inline; margin: 0; }
+.rb-link { display: inline; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; } .rb-link:hover { text-decoration-thickness: 2px; } .rb .move-ref { cursor: pointer; }
+.rb-block { margin: 22px 0; } .rb-block > h3, .rb-see > h3 { margin: 0 0 10px; font: 700 23px var(--caps); }
+.rb-first { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; } .rb-first button { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0 0 12px; overflow: hidden; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); font: 16px var(--serif); text-align: left; cursor: pointer; box-shadow: var(--shadow); } .rb-first img { width: 100%; height: 104px; object-fit: cover; object-position: 50% 30%; } .rb-first :is(b, small) { padding: 0 12px; } .rb-first b { margin-top: 9px; font-size: 18px; } .rb-first small { font-size: 14.5px; line-height: 1.3; color: var(--muted); } .rb-first .n { position: absolute; left: 8px; top: 8px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--paper); font: 700 16px/28px var(--serif); text-align: center; box-shadow: 0 0 0 2px #fff9; }
+.rb-first button:hover, .rb-see button:hover, .rb-step:hover, .rb-hit:hover { border-color: var(--accent); }
+.rb-syms { display: grid; grid-template-columns: repeat(auto-fit, minmax(122px, 1fr)); gap: 8px; margin-bottom: 8px; } .rb-sym { display: grid; grid-template-columns: 34px 1fr; column-gap: 9px; align-items: center; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); } .rb-sym > svg { grid-row: 1 / 3; width: 32px; height: 32px; margin: 0; } .rb-sym b { line-height: 1.1; } .rb-sym small { color: var(--muted); font-size: 13.5px; line-height: 1.15; }
+.rb-chaps { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; } .rb-chap { overflow: hidden; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); } .rb-pic { position: relative; height: 120px; overflow: hidden; background: #2a1613; } .rb-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; } .rb-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #120807eb, #12080722 80%); } .rb-pic h4 { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 9px; display: flex; align-items: center; gap: 9px; margin: 0; color: #fff; font: 700 21px var(--caps); } .rb-pic h4 .rb-i { color: #f0cf7e; } .rb-chap p { margin: 10px 14px 6px; color: var(--muted); } .rb-list { display: flex; flex-direction: column; gap: 6px; padding: 2px 14px 14px; } .rb-list .rb-link { font-size: 16px; font-weight: 600; text-decoration-color: transparent; } .rb-list .rb-link:hover { text-decoration-color: currentColor; }
+.rb-see { margin: 22px 0 14px; } .rb-see > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; } .rb-see button { display: flex; align-items: center; gap: 11px; padding: 0 10px 0 0; overflow: hidden; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font: 16px var(--serif); text-align: left; cursor: pointer; } .rb-see img { width: 74px; height: 70px; flex: none; object-fit: cover; object-position: 50% 30%; } .rb-see small { display: block; color: var(--muted); font-size: 14px; line-height: 1.2; }
+.rb-steps { display: flex; justify-content: space-between; gap: 12px; margin: 14px 0; } .rb-step { max-width: 48%; padding: 8px 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font: 17px var(--serif); text-align: left; cursor: pointer; } .rb-step.next { text-align: right; } .rb-step small { display: block; color: var(--muted); }
+.rb-hit { display: block; width: 100%; margin-top: 7px; padding: 9px 13px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font: 16px var(--serif); text-align: left; cursor: pointer; } .rb-hit small { display: block; margin-top: 2px; color: var(--muted); font-size: 14.5px; line-height: 1.3; } .rb-hit mark { background: color-mix(in srgb, var(--highlight) 45%, transparent); color: inherit; border-radius: 3px; }
+.rb-credits { margin: 20px 0; font-size: 14px; } .rb-credits summary { cursor: pointer; }
+@media (min-width: 1100px) { .rb-grid { columns: 2; column-gap: 34px; } .rb-grid .rb-sec { break-inside: avoid; } }
+@media (max-width: 899px) {
+  .rb { grid-template-columns: minmax(0, 1fr); } .rb-menu { display: inline-flex; flex: none; } .rb-toc { display: none; position: static; max-height: none; } .rb-toc.show { display: block; } .rb-find { max-width: none; }
+  .rb-banner { min-height: 170px; } .rb-hero { min-height: 230px; } .rb-title, .rb-hero > div { padding: 14px 16px; } .rb-title p, .rb-hero p { font-size: 16px; }
+  .rb-on { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .rb-on > * { flex: none; } .rb-paper > .section-body.rules { font-size: 16.5px; } .rb-sec > h3 { font-size: 21px; } .rb-sec .tbl :is(td, th) { padding: 6px 9px; }
+  .rb-first { grid-template-columns: 1fr; gap: 8px; } .rb-first button { display: grid; grid-template-columns: 92px 1fr; padding: 0; column-gap: 0; align-content: center; } .rb-first img { grid-row: 1 / 3; width: 92px; height: 100%; min-height: 76px; } .rb-first b { align-self: end; margin: 0; } .rb-first small { align-self: start; }
+}
+[data-look="map"] :is(.rb-block > h3, .rb-see > h3, .rb-on > :not(button), .rb-credits, .rb-main > .hint) { color: #fff3d6; opacity: 1; } [data-look="map"] .rb-credits a { color: inherit; }
+@media print { .rb-toc, .rb-bar, .rb-on, .rb-see, .rb-steps { display: none !important; } .rb { display: block; } }
+</style>
 <style>
 .lib-row{display:flex;gap:6px;align-items:stretch}.lib-row .library-item{flex:1;min-width:0}.lib-add{align-self:center;white-space:nowrap}
 .library-item .tgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;width:100%}.library-item .tg{font-size:12px;background:var(--tint);border-radius:5px;padding:0 6px}
@@ -3267,7 +3317,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798168565731"></script>
+<script src="rules.js?v=1798168678706"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4402,7 +4452,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798168565731"></script>
+<script src="cloud.js?v=1798168678706"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -11086,10 +11136,6 @@ function e2MovesHtml() {
   return `<div class="row" style="margin-bottom:8px"><input class="write" id="e2MoveSearch" data-e2-search="1" placeholder="Search moves" value="${escapeHtml(listSearch.e2moves || "")}" style="flex:1;max-width:360px"><button class="fchip" data-action="moves-full" aria-pressed="${!!prefs.movesFull}">Open every result</button></div><div class="fchips">${chips}</div>${turnChips}${intro ? `<p class="hint">${escapeHtml(intro)}</p>` : ""}<div class="masonry rcards">${cards || '<div class="hint">Nothing matches.</div>'}</div>`;
 }
 
-function e2RulesHtml() {
-  const pages = E2R().pages || [], pi = Math.min(+rulesSel.e2 || 0, Math.max(0, pages.length - 1)), p = pages[pi];
-  return p ? section("e2pg-" + pi, escapeHtml(p.title), `<div class="rules e2-rules">${e2PageBody(p)}</div>`, { notes: false, onBoard: false }) : "";
-}
 
 /* ---------- The example on Range and the map: hexes out from you, colored by range. Press one to see what it means ---------- */
 let rmHex = "3,0";
@@ -12937,7 +12983,7 @@ function drawDomainCards() {
 /* ============================================================================
    13. Rules Reference Tab
    ============================================================================ */
-let rulesTab = "core";
+let rulesTab = "home";
 let rulesQuery = "";
 function applyRulesFilter() {
   const q = rulesQuery.trim().toLowerCase(), els = document.querySelectorAll("#main .rcard, #main .gear-card, #main .spec-card, #main .doc-table tbody tr, #main .tag-group, #main .master-row");
@@ -13209,26 +13255,202 @@ function classEditor(i, k) {
     <div class="row"><button class="gm-btn" data-action="cls-block-add" data-ci="${i}" data-type="text">＋ Text</button><button class="gm-btn" data-action="cls-block-add" data-ci="${i}" data-type="h">＋ Heading</button><button class="gm-btn" data-action="cls-block-add" data-ci="${i}" data-type="write">＋ Write-in</button><button class="gm-btn" data-action="cls-block-add" data-ci="${i}" data-type="check">＋ Tick box</button><button class="gm-btn" data-action="cls-block-add" data-ci="${i}" data-type="pick">＋ Pick-one list</button></div></div>`;
 }
 
+/* ----------------------------------------------------------------------------
+   The rules book: a front page, a contents menu, a search and one page per subject.
+   ref.e2.book in rules.js says which pages there are, in what order, with which picture, icon, tips and links.
+   A page key is "e2:Title" (ref.e2.pages), "pg:Start of title" (ref.pages) or the name of a Rules tab ("classes").
+   ---------------------------------------------------------------------------- */
+const RB_ICONS = {
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5Z"/>', cards: '<rect x="4" y="6" width="10" height="14" rx="1.5"/><path d="m9 6 .7-2.6 9.8 2.7-3.4 12.4-2.1-.6"/>',
+  die: '<path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7Z"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10"/>', hand: '<path d="M7 12V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5.500a1.500 1.500 0 0 1 3 0V13l1.300-2a1.500 1.500 0 0 1 2.600 1.500L17 18c-1 2-2.500 3-5 3-3.500 0-5-2-5-5Z"/>',
+  scroll: '<path d="M6 4h11a2 2 0 0 1 2 2v2h-3M6 4a2 2 0 0 0-2 2v2h3v10a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1h-9v1a2 2 0 0 1-2 2M16 8v9M10 9h3M10 13h3"/>', eye: '<path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  book: '<path d="M12 6c-2-1.700-5-2-9-2v14c4 0 7 .3 9 2 2-1.700 5-2 9-2V4c-4 0-7 .3-9 2ZM12 6v14"/>', person: '<circle cx="12" cy="7.500" r="4"/><path d="M4 21c.500-5 3.500-7.500 8-7.500s7.500 2.500 8 7.500"/>', quill: '<path d="M20 3C11 4 7 9 6 17c7 0 12-5 14-14ZM4 21l8-10"/>',
+  star: '<path d="m12 3 2.700 5.700 6.300.8-4.600 4.300 1.200 6.200-5.600-3.100L6.400 20l1.200-6.200L3 9.500l6.300-.8Z"/>', leaf: '<path d="M5 19C3 10 9 4 20 4c0 11-6 17-15 15ZM5 19 14 10"/>', sword: '<path d="M20 3 9 14l1.500 1.500L21 5ZM6 12l6 6M8.500 15.500 4 20"/>',
+  path: '<path d="M8 21c-4-5 8-6 5-10S7 6 12 3M16 21c4-5-4-7-1-11"/>', spark: '<path d="M12 3v5M12 16v5M3 12h5M16 12h5M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>', stairs: '<path d="M3 20h4v-4h4v-4h4V8h4V4h2"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>', heart: '<path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500Z"/>',
+  flame: '<path d="M12 3c1 4 6 6 6 11.500A6 6 0 0 1 6 14.500C6 12 7.500 11 8 9c1.500 1 2 2 2 3 1.500-2 2.500-5 2-9Z"/>', flag: '<path d="M5 21V4M5 4c5-2.500 8 2.500 14 0v9c-6 2.500-9-2.500-14 0"/>', crack: '<path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500ZM12 7l-2 4 4 2-2 4"/>',
+  wave: '<path d="M2 9c3.500-4 6.500 4 10 0s6.500 4 10 0M2 15c3.500-4 6.500 4 10 0s6.500 4 10 0"/>', link: '<path d="M10 14a4 4 0 0 0 6 .4l3-3A4.200 4.200 0 0 0 13 5.500l-1.500 1.500M14 10a4 4 0 0 0-6-.4l-3 3a4.200 4.200 0 0 0 6 5.900l1.500-1.500"/>',
+  speech: '<path d="M4 5h16v11h-9l-5 4v-4H4Z"/><path d="M8 9h8M8 12h5"/>', people: '<circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.300-4.500 2.500-6.500 6.500-6.500s6.200 2 6.500 6.500M15 5a3.500 3.500 0 0 1 0 6.500M17.500 14c2.500.7 3.800 2.700 4 6"/>', duel: '<path d="M4 4l13 13M20 4 7 17M14.500 19.500l5-5M9.500 19.500l-5-5M17 17l3.500 3.500M7 17l-3.500 3.500"/>',
+  hex: '<path d="M12 2.500 20 7v10l-8 4.500L4 17V7Z"/><circle cx="12" cy="12" r="2.500"/>', drop: '<path d="M12 3c4 5.500 6.500 8.500 6.500 12a6.500 6.500 0 0 1-13 0C5.500 11.500 8 8.500 12 3Z"/>', cloud: '<path d="M7 16a4 4 0 0 1 0-8 5.500 5.500 0 0 1 10.500 1A3.600 3.600 0 0 1 17 16ZM9 19l-1 2M13 19l-1 2M17 19l-1 2"/>',
+  bolt: '<path d="M13 2 5 13.500h6L10 22l9-12.500h-6Z"/>', wand: '<path d="M4 20 15 9M14 4v3M12.500 5.500h3M20 10v3M18.500 11.500h3M18 3l.8 1.700L20.500 5.500l-1.700.8L18 8l-.8-1.700-1.700-.8 1.700-.8Z"/>', moon: '<path d="M15 3a9.300 9.300 0 1 0 6 14A8 8 0 0 1 15 3Z"/>',
+  deck: '<rect x="7" y="4" width="12" height="16" rx="1.500"/><path d="M4 6v14.500h11M13 8.500l2.200 3.500-2.200 3.500-2.200-3.500Z"/>', ring: '<circle cx="12" cy="15" r="6"/><path d="m9 9-1.500-3L10 3h4l2.500 3L15 9M7.500 6h9"/>', swirl: '<path d="M12 12a2 2 0 0 1 3 2c-1 3-6.500 2.500-7-1.500C7.500 7 16 6 18 11.500 20 18 12 22 6.500 18.500M4 8c1.500-3 4-4.500 7-5"/>',
+  tent: '<path d="M12 5 3 20h18ZM12 5l1.500-2M12 5l-1.500-2M12 12l-4 8M12 12l4 8"/>', boot: '<path d="M8 3h7v9c1 2 6 2 6 6v2H6c0-4 2-6 2-9ZM8 7h3M8 10h3"/>', hammer: '<path d="M13 4 6 8l3 5 7-4ZM12 11l6 10M16 9l3-2-3-5-3 2"/>', bag: '<path d="M6 9h12l1.500 11h-15ZM9 9V7a3 3 0 0 1 6 0v2M9 14h6"/>',
+  gem: '<path d="M7 4h10l4 6-9 11L3 10ZM3 10h18M9 10l3 11 3-11-3-6Z"/>', tag: '<path d="M3 12V4h8l10 10-8 8Z"/><circle cx="7.500" cy="8.500" r="1.500"/>', coin: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6"/><path d="M12 9v6"/>', crown: '<path d="M3 18 4.500 7l5 5L12 4l2.500 8 5-5L21 18ZM4 21h16"/>',
+  skull: '<path d="M12 3a8 8 0 0 0-8 8c0 3 1.500 5 4 6v4h8v-4c2.500-1 4-3 4-6a8 8 0 0 0-8-8ZM11 17v4M13 17v4"/><circle cx="9" cy="11" r="1.700"/><circle cx="15" cy="11" r="1.700"/>', gear: '<circle cx="12" cy="12" r="3.500"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.800 2.800M16.200 16.200 19 19M19 5l-2.800 2.800M7.800 16.200 5 19"/><circle cx="12" cy="12" r="6.500"/>',
+  tip: '<path d="M9 18h6M10 21h4M8.500 15A6.500 6.500 0 1 1 15.500 15c-.700.700-.700 1.500-.700 3H9.200c0-1.500 0-2.300-.700-3Z"/>', archive: '<path d="M3 5h18v4H3ZM5 9v11h14V9M10 13h4"/>',
+};
+const rbIco = n => `<svg class="rb-i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${RB_ICONS[n] || RB_ICONS.book}</svg>`;
+const RB_ARCHIVE = { id: "archive", n: "Archive", icon: "archive", art: "tomb", sum: "First-edition rules, kept as they were.", pages: [["pg:Hope", "Hope & Fear"], ["pg:Knacks", "Knacks"], ["pg:Initiative", "Initiative"], ["pg:Quests", "Quests"], ["pg:Menace", "Menace & Ranks"], ["pg:#Nonplayers", "Old #Nonplayers"], ["other", "Conditions & Afflictions"], ["pg:Burdens", "Burdens & Banes"], ["pg:Afflictions", "Afflictions"]].map(([k, n]) => ({ k, n, icon: "archive", art: "tomb", sum: "" })) };
+const rbBook = () => E2R().book || FILE_RULES?.ref?.e2?.book || { chapters: [], start: [] };
+const rbE2Page = t => (E2R().pages || []).findIndex(p => p.title === t);
+const rbPgPage = t => (R.pages || []).findIndex(p => stripMarks(p.title || "").toLowerCase().startsWith(stripMarks(t).toLowerCase()));
+const rbHas = k => k.startsWith("e2:") ? rbE2Page(k.slice(3)) >= 0 : k.startsWith("pg:") ? rbPgPage(k.slice(3)) >= 0 : true;
+/** Every chapter this person can open. A page the rules don't have is left out, and a rules page no chapter names still gets a place. */
+function rbChapters() {
+  const list = rbBook().chapters.map(c => ({ ...c, pages: c.pages.filter(p => rbHas(p.k)) }));
+  const known = new Set(list.flatMap(c => c.pages.map(p => p.k))), rest = (E2R().pages || []).filter(p => !known.has("e2:" + p.title));
+  if (rest.length && list.length) list[0].pages.push(...rest.map(p => ({ k: "e2:" + p.title, n: p.title, icon: "book", art: list[0].art, sum: "" })));
+  // Pages the Oracle added under Edit Rules ("New page").
+  const oldOnes = /^(Introduction|Hope|Knacks|Initiative|Quests|Menace|#?Nonplayers|Burdens|Afflictions)\b/i;
+  const mine = (R.pages || []).filter(p => !oldOnes.test(stripMarks(p.title || "")) && !list.some(c => c.pages.some(x => x.k.startsWith("pg:") && stripMarks(p.title || "").toLowerCase().startsWith(stripMarks(x.k.slice(3)).toLowerCase()))));
+  if (mine.length) list.push({ id: "own", n: "Your group's pages", icon: "quill", art: "page", sum: "", pages: mine.map(p => ({ k: "pg:" + stripMarks(p.title), n: stripMarks(p.title), icon: "quill", art: "page", sum: "" })) });
+  if (canOracle()) list.push({ ...RB_ARCHIVE, pages: RB_ARCHIVE.pages.filter(p => rbHas(p.k)) });
+  return list;
+}
+const rbGo = k => k.startsWith("e2:") ? `data-action="e2-page" data-i="${rbE2Page(k.slice(3))}"` : k.startsWith("pg:") ? `data-action="rules-page" data-i="${rbPgPage(k.slice(3))}"` : `data-action="rules-tab" data-t="${escapeHtml(k)}"`;
+/** The key of the page on screen. */
+function rbNow() {
+  if (rulesTab === "core") return "e2:" + ((E2R().pages || [])[Math.min(+rulesSel.e2 || 0, (E2R().pages || []).length - 1)]?.title || "");
+  if (rulesTab === "pages") { const at = Math.min(rulesSel.pages ?? 0, (R.pages || []).length - 1); return rbChapters().flatMap(c => c.pages).find(p => p.k.startsWith("pg:") && rbPgPage(p.k.slice(3)) === at)?.k || "pg:" + stripMarks((R.pages || [])[at]?.title || ""); }
+  return rulesTab;
+}
+// how far down a picture its interesting part is, in percent
+const rbArtY = art => { const c = (rbBook().credits || {})[art]; return c && c[3] != null ? +c[3] : 32; };
+const rbImg = (art, small, cls = "") => art ? `<img class="${cls}" src="rules-art/${escapeHtml(art)}${small ? "-s" : ""}.webp" alt="" style="object-position:50% ${rbArtY(art)}%" ${small ? 'loading="lazy"' : ""} decoding="async" onerror="this.remove()">` : "";
+/** The text under one heading of a page ("" is the text before the first heading). */
+function rbPart(md, head) {
+  const parts = String(md || "").split(/^(?=### )/m);
+  return head ? (parts.find(x => x.startsWith(`### ${head}\n`)) || "").replace(/^.*\n/, "").trim() : (/^### /.test(parts[0]) ? "" : parts[0].trim());
+}
+/** A page's text with the pieces it borrows put in, so a rule is only ever written once:
+    {{ref.path}} any rules text, {{page:Title#Heading}} part of a page, {{table:Title#Heading}} only its first table, {{range}} the list of ranges. */
+function rbText(md) {
+  const page = t => (E2R().pages || []).find(p => p.title === t)?.md || "";
+  return String(md || "").replace(/\{\{([^{}]+)\}\}/g, (m, what) => {
+    if (what === "range") what = "table:Range and the map";
+    const [, kind, title, , head] = /^(page|table):([^#]+)(#(.+))?$/.exec(what) || [];
+    if (kind) { const full = head ? rbPart(page(title), head) : page(title); return kind === "page" ? full : (/(?:^\|.*\|[ \t]*(?:\n|$))+/m.exec(full)?.[0] || "").trim(); }
+    return String(getRule(what) || "").replace(/^✷\s*/gm, "- ").replace(/^✦ /gm, "- ").replace(/([^\n])\n(?=- )/g, (x, c) => c + "\n").replace(/\*\*\*([^*]+)\*\*\*/g, "*$1*");
+  });
+}
+/** Page names inside the text ("see *Coin*", "(see Damage types)") become links, and a Move's name opens its card. */
+function rbLinks(html, here) {
+  const names = {};
+  rbChapters().forEach(c => c.id !== "archive" && c.pages.forEach(p => { if (p.k !== here) { names[p.n] = p.k; if (/^(e2|pg):/.test(p.k)) names[p.k.slice(3)] = p.k; } }));
+  Object.entries({ "Group & Specialties": "group", "Variant rules": "variants", "Projects": "e2:Crafting, research and rituals", "PvP": "pg:PvP", "Gear": "pg:Gear", "Weapons": "pg:Weapons" }).forEach(([n, k]) => { if (k !== here) names[n] = k; });
+  const link = (t, inner = t) => { const k = names[t.replace(/&amp;/g, "&").replace(/&#39;/g, "'")]; return k && rbHas(k) ? `<button class="rb-link" ${rbGo(k)}>${inner}</button>` : null; };
+  return html.replace(/<i>([^<>]+)<\/i>/g, (m, t) => link(t) || m)
+    .replace(/\(see (?:the )?([A-Z][^()<>.,;]+?)( page)?\)/g, (m, t, pg = "") => { const l = link(t); return l ? `(see ${l}${pg})` : m; })
+    .replace(/<i class="tip move-ref"/g, '<i role="button" tabindex="0" class="tip move-ref"');
+}
+/** One section of a page, with its heading, its tip and its text. */
+function rbSections(p, meta) {
+  const parts = rbText(p.md).split(/^(?=### )/m), tip = h => meta.tips?.[h] ? `<aside class="rb-tip">${rbIco("tip")}<div><b>Quick tip</b> ${e2md(meta.tips[h])}</div></aside>` : "";
+  return parts.map((x, i) => {
+    const m = /^### (.+)\n?/.exec(x), head = m ? m[1].trim() : "", rest = m ? x.slice(m[0].length) : x;
+    if (!head && !rest.trim() && !meta.tips?.[""]) return "";
+    // The playable hallway or map sits under the opening of the range page.
+    const extra = !head && p.title === "Range and the map" && typeof rangeMapHtml === "function" ? rangeMapHtml() : "";
+    return `<section class="rb-sec${head ? "" : " rb-lead"}"${head ? ` id="h-${slugOf(head)}"` : ""}>${head ? `<h3>${BHMD.inline(escapeHtml(head))}</h3>` : ""}${e2md(rest)}${extra}${tip(head)}</section>`;
+  }).join("");
+}
+let rbMenu = false, rbQuery = "";
+/** The contents menu on the left (behind a button on a phone). */
+function rbToc(now, chapters) {
+  const cur = chapters.find(c => c.pages.some(p => p.k === now));
+  return `<nav class="rb-toc${rbMenu ? " show" : ""}" aria-label="Rules contents">
+    <button class="rb-home" data-action="rules-tab" data-t="home" aria-current="${now === "home" ? "page" : "false"}">${rbIco("book")}<span>Front page</span></button>
+    ${chapters.map(c => `<details${c === cur ? " open" : ""}><summary>${rbIco(c.icon)}<span>${escapeHtml(c.n)}</span></summary>${c.pages.map(p => `<button class="rb-to" ${rbGo(p.k)} aria-current="${p.k === now ? "page" : "false"}">${escapeHtml(p.n)}</button>`).join("")}</details>`).join("")}
+  </nav>`;
+}
+const rbSearchBox = id => `<div class="rb-find">${ico("search")}<input id="${id}" class="write" type="search" data-rb-search="1" placeholder="Search the rules: Prone, cover, healing…" value="${escapeHtml(rbQuery)}" aria-label="Search the rules" autocomplete="off"></div>`;
+/** What the search finds: sections of the rules first, then Moves, classes, tags and the rest. */
+let rbIndex = null;
+function rbHits(q) {
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean); if (!terms.length) return [];
+  if (!rbIndex) {
+    const plain = t => stripMarks(String(t || "")).replace(/@(success|plus|threat|failure|advantage|worse|triumph|despair)\b/g, "").replace(/\{(?:\w+:)?(\w+)\}/g, (m, w) => w[0].toUpperCase() + w.slice(1)).replace(/\|[\s:|-]*\|(?=\n|$)/g, "").replace(/\s*\|\s*/g, " · ").replace(/^[ ·]+|[ ·]+$/gm, "").replace(/^(?:#+|[-✦]) /gm, "");
+    rbIndex = [];
+    for (const c of rbChapters()) if (c.id !== "archive") for (const p of c.pages) {
+      if (p.k === "e2:At a glance") continue;
+      const e2 = p.k.startsWith("e2:"), pg = p.k.startsWith("pg:");
+      if (!e2 && !pg) { rbIndex.push({ n: p.n, kind: c.n, t: p.sum, k: p.k, w: 3 }); continue; }
+      const src = e2 ? rbText(E2R().pages[rbE2Page(p.k.slice(3))].md) : R.pages[rbPgPage(p.k.slice(3))].text;
+      src.split(/^(?=#{2,3} )/m).forEach((x, i) => { const m = /^#{2,3} (.+)\n?/.exec(x), h = m ? stripMarks(m[1]).trim() : ""; rbIndex.push({ n: h || p.n, kind: h ? p.n : c.n, t: plain(m ? x.slice(m[0].length) : x), k: p.k, id: h ? "h-" + slugOf(m[1]) : "", w: h ? 2 : 3 }); });
+    }
+    (E2R().moves || []).filter(m => m.group !== "reference").forEach(m => rbIndex.push({ n: m.name, kind: "Move", t: plain(m.md), move: m.name, w: 2 }));
+    buildSearchIndex().filter(e => e.go.rt && !["core", "pages", "moves"].includes(e.go.rt)).forEach(e => rbIndex.push({ n: e.name, kind: e.kind, t: e.text, go: e.go, w: 1 }));
+  }
+  return rbIndex.map(e => {
+    const n = e.n.toLowerCase(), t = e.t.toLowerCase(), kd = e.kind.toLowerCase();
+    if (!terms.every(w => n.includes(w) || t.includes(w) || kd.includes(w))) return null;
+    // A section that defines the word (it opens a line or a table row) beats one that only mentions it.
+    return { e, s: e.w + terms.reduce((a, w) => a + (n === w ? 14 : n.startsWith(w) ? 8 : n.includes(w) ? 6 : 0) + (new RegExp(`(^|\\n)${w.replace(/[^\w ]/g, "\\$&")}`).test(t) ? 5 : 0) + (kd.includes(w) ? 1 : 0), 0) };
+  }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 40).map(x => x.e);
+}
+let rbFound = [];
+function rbShowHits() {
+  const out = document.getElementById("rbHits"), page = document.getElementById("rbPage"); if (!out) return;
+  const q = rbQuery.trim(); out.hidden = !q; if (page) page.hidden = !!q; if (!q) { out.innerHTML = ""; return; }
+  rbFound = rbHits(q); const w = q.toLowerCase().split(/\s+/)[0];
+  const bit = t => { const l = t.toLowerCase(), at = Math.max(0, l.indexOf(w) - 40), s = t.slice(at, at + 170).replace(/\s+/g, " "), i = s.toLowerCase().indexOf(w); return (at ? "…" : "") + (i < 0 ? escapeHtml(s) : escapeHtml(s.slice(0, i)) + "<mark>" + escapeHtml(s.slice(i, i + w.length)) + "</mark>" + escapeHtml(s.slice(i + w.length))); };
+  out.innerHTML = `<div class="hint" role="status">${rbFound.length ? `${rbFound.length}${rbFound.length === 40 ? " or more" : ""} found` : "Nothing found. Try a shorter word."}</div>` + rbFound.map((e, i) => `<button class="rb-hit" data-action="rb-hit" data-i="${i}"><b>${escapeHtml(e.n)}</b> <span class="chip">${escapeHtml(e.kind)}</span><small>${bit(e.t)}</small></button>`).join("");
+}
+function rbOpenMove(name) {
+  const gs = E2R().groups || [], m = (E2R().moves || []).find(x => x.name === name); if (!m) return;
+  const gi = gs.findIndex(g => g.id === m.group);
+  openDialog(m.name, `<div class="rb-move">${e2MoveCard(m, Math.max(0, gi), gs[gi])}</div><div class="toolbar"><button class="btn outline" data-action="dialog-close">Close</button></div>`);
+}
+// On a rules page, pressing a Move's name opens its card.
+document.addEventListener("click", e => { const m = e.target.closest?.(".rb .move-ref, .rb-move .move-ref"); if (m) { e.preventDefault(); rbOpenMove(m.textContent); } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.(".rb .move-ref")) rbOpenMove(e.target.textContent); });
+/** The front page. */
+function rbHome(chapters) {
+  const all = chapters.flatMap(c => c.pages), first = rbBook().start.map(k => all.find(p => p.k === k)).filter(Boolean);
+  const sy = (k, t, d) => `<div class="rb-sym">${e2Sym(k)}<b>${t}</b><small>${d}</small></div>`, die = (k, d) => `<div class="rb-sym">${e2Die(k)}<b>${k[0].toUpperCase() + k.slice(1)}</b><small>${d}</small></div>`;
+  const glance = all.find(p => p.k === "e2:At a glance");
+  return `<header class="rb-hero">${rbImg("dawn")}<div><h2>The Rules of Brightheart</h2><p>Say what you do, roll the dice and see what the symbols bring.</p></div></header>
+    ${first.length ? `<section class="rb-block"><h3>New here? Read these in order</h3><ol class="rb-first">${first.map((p, i) => `<li><button ${rbGo(p.k)}>${rbImg(p.art, true)}<span class="n">${i + 1}</span><b>${escapeHtml(p.n)}</b><small>${escapeHtml(p.sum)}</small></button></li>`).join("")}</ol></section>` : ""}
+    <section class="rb-block"><h3>Symbols and dice</h3><div class="rb-syms">${sy("success", "Success", "you do it")}${sy("failure", "Failure", "cancels a Success")}${sy("advantage", "Advantage", "something good")}${sy("threat", "Threat", "something bad")}${sy("triumph", "Triumph", "something great")}${sy("despair", "Despair", "something terrible")}</div>
+      <div class="rb-syms">${die("ability", "your Stat")}${die("proficiency", "your training")}${die("boost", "help and luck")}${die("difficulty", "how hard it is")}${die("challenge", "real danger")}${die("setback", "bad odds")}</div>${glance ? `<button class="btn" ${rbGo(glance.k)}>Open the one-page summary</button>` : ""}</section>
+    <section class="rb-block"><h3>Every chapter</h3><div class="rb-chaps">${chapters.map(c => `<article class="rb-chap"><div class="rb-pic">${rbImg(c.art, true)}<h4>${rbIco(c.icon)}${escapeHtml(c.n)}</h4></div>${c.sum ? `<p>${escapeHtml(c.sum)}</p>` : ""}<div class="rb-list">${c.pages.map(p => `<button class="rb-link" ${rbGo(p.k)}>${escapeHtml(p.n)}</button>`).join("")}</div></article>`).join("")}</div></section>
+    <details class="rb-credits"><summary>About the pictures</summary><p>All of them are in the public domain, from The Metropolitan Museum of Art's open collection.</p><ul>${Object.values(rbBook().credits || {}).map(([t, a, d]) => `<li><i>${escapeHtml(t)}</i>${a ? ", " + escapeHtml(a) : ""}${d ? ", " + escapeHtml(d) : ""}</li>`).join("")}</ul></details>`;
+}
+/** A page in its frame: the picture with its title, what's on it, the text, related pages, and the pages before and after. */
+function rbFrame(now, chapters, inner, heads) {
+  const flat = chapters.flatMap(c => c.pages.map(p => ({ ...p, c }))), at = flat.findIndex(p => p.k === now), p = flat[at];
+  if (!p) return inner;
+  const cred = rbBook().credits?.[p.art], step = (q, t) => q ? `<button class="rb-step ${t}" ${rbGo(q.k)}><small>${t === "prev" ? "‹ Before" : "Next ›"}</small><b>${escapeHtml(q.n)}</b></button>` : "<span></span>";
+  const see = (p.see || []).map(k => flat.find(x => x.k === k)).filter(Boolean);
+  const filter = !["moves", "classes", "paths", "bonds", "struggles", "talents", "drives", "quirks", "tags", "domainCards", "group"].includes(now) && !now.startsWith("e2:");
+  return `<header class="rb-banner">${rbImg(p.art)}<div class="rb-title"><button class="rb-crumb" data-action="rules-tab" data-t="home">Rules</button> <span aria-hidden="true">›</span> <span>${escapeHtml(p.c.n)}</span><h2>${rbIco(p.icon)}<span>${escapeHtml(p.n)}</span></h2>${p.sum ? `<p>${escapeHtml(p.sum)}</p>` : ""}</div>${cred ? `<small class="rb-cred">${escapeHtml(cred[0])}${cred[1] ? ", " + escapeHtml(cred[1].replace(/ \(.*/, "")) : ""}</small>` : ""}</header>
+    ${p.c.id === "archive" ? `<div class="hint keep">First-edition rules that the second edition replaced, kept as they were. Every removed rule, word for word, is on the <a href="second-edition/archive/index.html" target="_blank" rel="noopener">Archive page</a>.</div>` : ""}
+    ${heads.length > 1 ? `<div class="rb-on"><span class="label">On this page</span>${heads.map(h => `<button class="fchip" data-action="jump" data-id="h-${slugOf(h)}">${escapeHtml(stripMarks(h))}</button>`).join("")}</div>` : ""}
+    ${filter ? `<div class="rb-filter"><input id="rulesFind" class="write rn-find" type="search" placeholder="Filter this page (type a name or word)…" value="${escapeHtml(rulesQuery)}" aria-label="Filter this page"><span id="rulesFindN" class="hint"></span></div>` : ""}
+    ${inner}
+    ${see.length ? `<section class="rb-see"><h3>See also</h3><div>${see.map(x => `<button ${rbGo(x.k)}>${rbImg(x.art, true)}<span><b>${escapeHtml(x.n)}</b><small>${escapeHtml(x.sum)}</small></span></button>`).join("")}</div></section>` : ""}
+    <div class="rb-steps">${step(flat[at - 1], "prev")}${step(flat[at + 1], "next")}</div>`;
+}
+/** The whole Rules tab around whatever page is open. */
+function rbShell(body) {
+  if (editingRules) rbIndex = null;
+  const chapters = rbChapters(), now = rbNow(), flat = chapters.flatMap(c => c.pages), meta = flat.find(p => p.k === now) || {};
+  let heads = [], inner = body;
+  if (now === "home") inner = rbHome(chapters);
+  else {
+    if (now.startsWith("e2:")) {
+      const p = E2R().pages[rbE2Page(now.slice(3))];
+      heads = [...String(p.md).matchAll(/^### (.+)$/gm)].map(m => m[1]);
+      inner = `<div class="section rb-paper"><div class="section-body rules e2-rules${meta.grid ? " rb-grid" : ""}">${editingRules ? `<button class="gm-btn" data-action="goto-editor" data-path="${escapeHtml(JSON.stringify(["ref", "e2", "pages", rbE2Page(now.slice(3)), "md"]))}">⚙ Edit this page</button>` : ""}${rbSections(p, meta)}</div></div>${body}`;
+    }
+    inner = rbFrame(now, chapters, rbLinks(inner, now), heads);
+  }
+  return `<div class="rb"><div class="rb-bar"><button class="btn rb-menu" data-action="rb-menu" aria-expanded="${rbMenu}">☰ Contents</button>${rbSearchBox("rbSearch")}</div>${rbToc(now, chapters)}<div class="rb-main"><div id="rbHits" hidden></div><div id="rbPage">${inner}</div></div></div>`;
+}
+
 function drawRulesTab() {
-  const tabs = [
-    ["core", "Core rules"], ["classes", "Classes"], ["paths", "Paths"], ["bonds", "Bonds"], ["struggles", "Struggles"],
-    ["talents", "Talents"], ["drives", "Drives"], ["quirks", "Flaws"], ["tags", "Tags"],
-    ["moves", "Moves"], ["creation", "Character creation"], ["variants", "Variant rules"], ["wild", "Wild magic"], ["group", "Group & Specialties"],
-    ["other", "Conditions & Afflictions"], ["pages", "Player Reference"],
-  ];
   const card = (id, title, body, cls = "", style = "") => section(id, title, body, { notes: false, onBoard: false, cls, style });
   const gmBtn = (action, label, extra = "") => editingRules ? `<button class="gm-btn" data-action="${action}" ${extra}>${label}</button>` : "";
   let body = "";
 
   if (rulesTab === "core") {
-    body = e2RulesHtml();
     { const ps = E2R().pages || [], p = ps[Math.min(+rulesSel.e2 || 0, ps.length - 1)]; if (p && p.title === "Enemies") body += drawNp2Builder(); }
   } else if (rulesTab === "classes") {
     body = (R.pathsIntro ? `<details class="cvp-box"><summary><b>Class or Path? How to tell them apart</b></summary><div class="rules">${formatRules(R.pathsIntro)}</div></details>` : "") + masterDetail("classes", R.classes.map((k, i) => {
       const unfinished = !k.move?.name || /^new|todo/i.test(k.move.name) || k.unfinished || k.done === false;
       // A class rebuilt for the second edition shows its new rules; the first-edition text is in the Archive.
       const e2p = E2R().classes?.[k.id]?.page;
-      if (e2p && !editingRules) return { name: k.name, color: k.color, sub: k.blurb, unf: false, search: `${k.name} ${k.blurb || ""} ${e2p}`, html: card("cls-" + k.id, escapeHtml(k.name), `<div class="rules e2-rules">${e2md(e2p)}</div>`, "tinted", `--class:${k.color}`) };
+      if (e2p && !editingRules) return { name: k.name, color: k.color, sub: k.blurb, unf: false, search: `${k.name} ${k.blurb || ""} ${e2p}`, html: card("cls-" + k.id, escapeHtml(k.name), `${exampleOf(k.id) ? `<div class="toolbar"><button class="btn small" data-action="ex-open" data-cls="${escapeHtml(k.id)}">See ${escapeHtml(exampleAn("example " + k.name))}</button></div>` : ""}<div class="rules e2-rules">${e2md(e2p)}</div>`, "tinted", `--class:${k.color}`) };
       return {
         name: k.name, color: k.color, sub: k.blurb, unf: unfinished, search: `${k.name} ${k.blurb || ""} ${k.title || ""}`,
         html: card("cls-" + k.id, escapeHtml(k.name) + (unfinished ? UNF_CHIP : ""), `
@@ -13367,27 +13589,7 @@ function drawRulesTab() {
       + `<h3 style="margin:14px 0 6px">Core rules</h3><div class="masonry rcards">` + [["pushYourself", "Push Yourself"], ["movement", "Movement"], ["helpless", "Helpless"], ["stress", "Stress"], ["hope", "Hope"], ["toughness", "Toughness"], ["hpLimit", "HP Limit"]].map(([k, n]) => R.notes[k] ? `<div class="rcard" style="--cc:#3d4fa3"><div class="rc-head"><b class="rc-name">${n}</b></div>${ruleText("ref.notes." + k)}</div>` : "").join("") + `</div>`;
   }
 
-  const pgIdx = t => (R.pages || []).findIndex(p => stripMarks(p.title || "").toLowerCase().startsWith(t.toLowerCase()));
-  const GROUPS = [
-    ["How to play", [["e2:How Brightheart plays", "How it plays"], ["e2:The dice", "The dice"], ["e2:Stats", "Stats"], ["e2:Ancestry, Traits and training", "Ancestry, Traits & training"], ["e2:HP and Debilities", "HP & Debilities"], ["e2:Damage types", "Damage types"], ["e2:Conditions", "Conditions"], ["e2:Combat", "Combat"], ["e2:Range and the map", "Range & the map"], ["moves", "Moves"], ["e2:Reading ❮10+❯ on cards", "Reading ❮10+❯ on cards"], ["e2:Levels 1 to 10", "Levels"], ["e2:Attunement", "Attunement"], ["e2:Coin", "Coin"], ["pg:Game Terms", "Game Terms"], ["pg:PvP", "PvP"], ["group", "Group & Specialties"]]],
-    ["Character", [["e2:Making a character", "Making a character"], ["classes", "Classes"], ["paths", "Paths"], ["bonds", "Bonds"], ["struggles", "Struggles"], ["talents", "Talents"], ["drives", "Drives"], ["quirks", "Flaws"], ["domainsGlance", "Domains at a glance"], ["domainCards", "Domain cards"]]],
-    ["Gear", [["pg:Gear", "Gear"], ["pg:Weapons", "Weapons"], ["pg:Magic Items", "Magic Items & Artifacts"], ["tags", "Tags"]]],
-    ["Oracle", [["e2:Enemies", "Enemies & Builder"], ["e2:The Oracle's Moves", "The Oracle's Moves"]]],
-    ["Optional", [["variants", "Variant rules"], ["wild", "Wild magic"]]],
-    ...(canOracle() ? [["Archive", [["pg:Hope", "Hope & Fear"], ["pg:Knacks", "Knacks"], ["pg:Initiative", "Initiative"], ["pg:Quests", "Quests"], ["pg:Menace", "Menace & Ranks"], ["pg:#Nonplayers", "Old #Nonplayers"], ["other", "Conditions & Afflictions"], ["pg:Burdens", "Burdens & Banes"], ["pg:Afflictions", "Afflictions"]]]] : []),
-  ];
-  const e2Idx = title => (E2R().pages || []).findIndex(p => p.title === title);
-  const curKey = rulesTab === "pages" ? "pg:" + stripMarks((R.pages || [])[rulesSel.pages ?? 0]?.title || "") : rulesTab;
-  const isOn = k => k.startsWith("e2:") ? rulesTab === "core" && e2Idx(k.slice(3)) === Math.min(+rulesSel.e2 || 0, (E2R().pages || []).length - 1)
-    : k.startsWith("pg:") ? curKey.toLowerCase().startsWith(k.toLowerCase()) : curKey === k;
-  const grp = GROUPS.find(([, l]) => l.some(([k]) => isOn(k))) || GROUPS[0];
-  const btn = ([k, n]) => k.startsWith("e2:") ? `<button class="fchip" data-action="e2-page" data-i="${e2Idx(k.slice(3))}" aria-pressed="${isOn(k)}">${escapeHtml(n)}</button>`
-    : k.startsWith("pg:")
-    ? `<button class="fchip" data-action="rules-page" data-i="${pgIdx(k.slice(3))}" aria-pressed="${isOn(k)}">${escapeHtml(n)}</button>`
-    : `<button class="fchip" data-action="rules-tab" data-t="${k}" aria-pressed="${isOn(k)}">${escapeHtml(n)}</button>`;
-  const first = l => l[0][0].startsWith("e2:") ? `data-action="e2-page" data-i="${e2Idx(l[0][0].slice(3))}"` : l[0][0].startsWith("pg:") ? `data-action="rules-page" data-i="${pgIdx(l[0][0].slice(3))}"` : `data-action="rules-tab" data-t="${l[0][0]}"`;
-  return `<div class="rules-nav"><div class="rn-groups">${GROUPS.map(([g, l]) => `<button class="rn-g" ${first(l)} aria-pressed="${g === grp[0]}">${g}</button>`).join("")}</div>`
-    + `<div class="rn-items">${grp[1].map(btn).join("")}</div>${grp[0] === "Archive" ? `<div class="hint">First-edition rules that the second edition replaced, kept as they were. Every removed rule, word for word, is on the <a href="second-edition/archive/index.html" target="_blank" rel="noopener">Archive page</a>.</div>` : ""}<input id="rulesFind" class="write rn-find" type="search" placeholder="Filter this page (type a name or word)…" value="${escapeHtml(rulesQuery)}" aria-label="Filter this page"><span id="rulesFindN" class="hint"></span></div>${body}`;
+  return rbShell(body);
 }
 
 const CAT_HUES = ["#b3261e", "#1d6f42", "#1f5fa8", "#8a4fb8", "#b5651d", "#0f7b86", "#9c2f6b", "#5f6b1a", "#3d4fa3", "#4f5b66"];
@@ -15284,6 +15486,7 @@ function render({ top = false } = {}) {
     if (isRO()) main.querySelectorAll("input,textarea,select,button[data-action]").forEach(e => { if (!e.closest("[data-keep]")) e.disabled = true; });
   }
   if (tab === "rules" && rulesQuery) applyRulesFilter();
+  if (tab === "rules" && rbQuery) rbShowHits();
   main.querySelectorAll(".dom-title").forEach(t => {
     const h = t.closest(".section-head"); if (!h) return;
     const dt = t.style.getPropertyValue("--dt");
@@ -15845,7 +16048,21 @@ document.addEventListener("click", e => {
     case "e2-adv-stat": { const e = e2(), st = el.dataset.st, mx = +el.dataset.max || 4; closeDialog(); if ((+e.stats[st] || 0) >= mx) { setStatus(`${st} is already at its max (${mx}).`); break; } e.stats[st] = (+e.stats[st] || 0) + 1; changed(true); setStatus(`${st} is now ${e.stats[st]}.`); break; }
     case "e2-group": listSearch.e2group = el.dataset.g; render(); break;
     case "e2-turn": listSearch.e2turn = el.dataset.g; render(); break;
-    case "e2-page": rulesSel.e2 = +el.dataset.i; rulesTab = "core"; rulesQuery = ""; render({ top: true }); break;
+    case "e2-page": tab = "rules"; rulesSel.e2 = +el.dataset.i; rulesTab = "core"; rulesQuery = rbQuery = ""; rbMenu = false; render({ top: true }); break;
+    case "rb-menu": rbMenu = !rbMenu; render(); break;
+    case "rb-hit": {
+      const e = rbFound[+el.dataset.i]; if (!e) break;
+      if (e.move) { rbOpenMove(e.move); break; }
+      rbQuery = rulesQuery = "";
+      if (e.go) { rulesTab = e.go.rt; if (e.go.key) rulesSel[e.go.key] = e.go.i; }
+      else if (e.k.startsWith("e2:")) { rulesTab = "core"; rulesSel.e2 = rbE2Page(e.k.slice(3)); }
+      else if (e.k.startsWith("pg:")) { rulesTab = "pages"; rulesSel.pages = rbPgPage(e.k.slice(3)); }
+      else rulesTab = e.k;
+      render({ top: true });
+      if (e.id) setTimeout(() => { HOLD.moved = true; document.getElementById(e.id)?.scrollIntoView({ block: "start" }); }, 120);
+      else if (e.go && !e.go.key) landOn(e.n);
+      break;
+    }
     // --- Character fields ---
     case "toggle": {
       const on = !getField(el.dataset.path);
@@ -16647,12 +16864,12 @@ document.addEventListener("click", e => {
 
     // --- Rules Tab ---
     case "rules-page":
-      if (+el.dataset.i >= 0) { rulesQuery = ""; rulesTab = "pages"; rulesSel.pages = +el.dataset.i; render({ top: true }); }
+      if (+el.dataset.i >= 0) { rulesQuery = rbQuery = ""; rbMenu = false; rulesTab = "pages"; rulesSel.pages = +el.dataset.i; render({ top: true }); }
       break;
     case "rules-tab":
-      rulesQuery = "";
+      rulesQuery = rbQuery = ""; rbMenu = false;
       rulesTab = el.dataset.t;
-      render();
+      render({ top: true });
       break;
     case "cat-filter":
       catFilter[el.dataset.key] = el.dataset.c;
@@ -18963,7 +19180,7 @@ async function start() {
 // Printing shows every result of every Move.
 addEventListener("beforeprint", () => document.querySelectorAll("details.mv-row:not([open])").forEach(d => { d.dataset.shut = 1; d.open = true; }));
 addEventListener("afterprint", () => document.querySelectorAll("details.mv-row[data-shut]").forEach(d => { delete d.dataset.shut; d.open = false; }));
-document.addEventListener("input", e => { if (e.target.id === "rulesFind") { rulesQuery = e.target.value; applyRulesFilter(); } });
+document.addEventListener("input", e => { if (e.target.dataset.rbSearch) { rbQuery = e.target.value; rbShowHits(); return; } if (e.target.id === "rulesFind") { rulesQuery = e.target.value; applyRulesFilter(); } });
 start();
 
 /* ---- Drag character tags to reorder them ---- */
