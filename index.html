@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798168214389">
+<meta name="bh-build" content="1798168565731">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3267,7 +3267,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798168214389"></script>
+<script src="rules.js?v=1798168565731"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4402,7 +4402,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798168214389"></script>
+<script src="cloud.js?v=1798168565731"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -5091,7 +5091,7 @@ function cardTracker(c, key) {
   const anc = /at most (\d+) anchors/i.exec(t);
   if (anc) out.push(`<span class="row" style="gap:4px"><span class="label">Anchors</span>${pips(`cardBoxes.${k}_anc`, +anc[1], c.name + " anchors")}</span>`);
   // Cards that hand you other cards to write down (Masterwork, Esoteric Invention, Teachings of Grace).
-  const took = /write their names here|then take a Domain card of level|choose an Ability card from the \w+ Domain of level/i.exec(t);
+  const took = /write (?:their names|its name) here|then take a Domain card of level|choose an Ability card from the \w+ Domain of level/i.exec(t);
   if (took) out.push(`<label class="stack" style="gap:4px;flex:1;min-width:200px"><span class="label">Card${/two other/i.test(t) ? "s" : ""} you took</span><input class="write" data-path="cardTook.${k}" value="${escapeHtml(getField(`cardTook.${k}`) || "")}" placeholder="${/two other/i.test(t) ? "Two card names" : "Card name"}"></label>`);
   // The Sidekick lives on its card: its HP, the Escalations its role spends, and its armor's Uses.
   if (/^Sidekick$/i.test(c.name)) {
@@ -5393,7 +5393,7 @@ const autoSymbols = s => String(s).replace(/\b(Boost|Setback|Challenge|Difficult
 /** The results a power leaves out. It takes them from the Move its text names: an attack is Trade Blows, and anything else uses the shared lines (e2.anyRoll).
  A Grimoire with several Spells can name more than one Move, and gets one list for each. */
 function restSpecs(text) {
-  const out = new Map(), parts = String(text).split(/^(?=\s*✷ \*\*Success:\*\*)/m), moves = E2R().moves || [];
+  const out = new Map(), parts = String(text).split(/^(?=[ \t]*✷ \*\*Success:\*\*)/m), moves = E2R().moves || [];
   for (let i = 1; i < parts.length; i++) {
     const before = i > 1 ? parts[i - 1].replace(/^\s*✷.*$/gm, "") : parts[0];   // the words that lead into these results
     const has = [["success", /✷ \*\*Success:/], ["plus", /✷ \*\*Success with Advantage:/], ["threat", /✷ \*\*Success with Threat:/], ["failure", /✷ \*\*Failure:/], ["advantage", /✷ \*\*Failure with Advantage:/], ["worse", /✷ \*\*Failure with Threat:/], ["triumph", /✷ \*\*Triumph:/], ["despair", /✷ \*\*Despair:/]].filter(([, re]) => re.test(parts[i])).map(([k]) => k);

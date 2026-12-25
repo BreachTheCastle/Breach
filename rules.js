@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798168214389,
-  "version": "v2.87",
-  "vname": "Battle Map"
+  "stamp": 1798168565731,
+  "version": "v2.88",
+  "vname": "Made to Order"
  },
  "ref": {
   "notes": {
@@ -24357,7 +24357,8 @@ window.BH_RULES = {
      "Wealth": "Coin Toss",
      "Weave": "Tome of Bolts",
      "Wilds": "Nature's Claws",
-     "Will": "Mind Spike"
+     "Will": "Mind Spike",
+     "Wright": "Custom Ordered"
     },
     "gadgets": [
      {
@@ -25327,7 +25328,7 @@ window.BH_RULES = {
        "Forge",
        "Marvel",
        "Carbon",
-       "Bulwark"
+       "Wright"
       ],
       "drives": [
        "Artistry",
@@ -60045,6 +60046,160 @@ window.BH_RULES = {
     }
    ],
    "color": "#6D12E0"
+  },
+  {
+   "name": "Wright",
+   "desc": "Craft, trade and invention. Get ready before trouble starts, then turn your work and your armor into help for everyone around you. Parts: a counter on some of your Wright cards. Each card says how you get them and what they do.",
+   "cards": [
+    {
+     "name": "Custom Ordered",
+     "lv": 0,
+     "type": "Ability",
+     "recall": "1",
+     "text": "Mark **1 Strain** to raise this card's counter by 1 (max 3). These are Parts. When you *Make Camp*, set it to 0.\n\nWhen you or a #Companion within #Very-Close rolls with a tool, spend 1 Part to fit that tool to the job. They add 1 Boost die to that roll, and to every other roll with it for the same job, until you next *Make Camp*."
+    },
+    {
+     "name": "Material Defenses",
+     "lv": 0,
+     "type": "Ability",
+     "recall": "2",
+     "text": "You layer your armor with padding, color and good plates. It has 1 more Use, or 2 more from Level 5.\n\nSwapping this card out and back in doesn't restore those Uses."
+    },
+    {
+     "name": "Material Master",
+     "lv": 0,
+     "type": "Ability",
+     "recall": "0",
+     "text": "Choose 2 materials you know by heart: cloth, drink, food, gems, glass, herbs, leather, metal, pigment, stone or wood. The Oracle can agree to others.\n✦ When you *Make Camp*, make a small everyday item from one of them. With food or drink, you can instead make 1 Use of Provisions feed up to 6 of you\n✦ When you *Craft & Repair* with one of them, a requirement that takes time takes half as long\n✦ Add 1 Boost die when you study, take apart or learn from something made of them"
+    },
+    {
+     "name": "Armored Will",
+     "lv": 2,
+     "type": "Ability",
+     "recall": "1",
+     "text": "**Reaction.** When a magical hit would cost you HP, mark up to 3 Uses of your armor to lose 1 less HP for each. It can take the hit down to 0, and it works on top of a #Block."
+    },
+    {
+     "name": "Stabilize",
+     "lv": 2,
+     "type": "Ability",
+     "recall": "2",
+     "text": "**Maneuver.** Mark 1 Use of your armor to brace a #Companion within #Melee who's at 0 HP. They regain 1 HP and get back up, no roll needed."
+    },
+    {
+     "name": "Countermeasures",
+     "lv": 4,
+     "type": "Ability",
+     "recall": "0",
+     "text": "Take 10 quiet minutes to rig an area up to 3 hexes wide against 1 threat you name, like thieves, wolves or fire. Say how it works, and check this card's box. You can only have 1 ready.\n\nWhen the threat sets it off, uncheck the box and choose 1:\n✦ *Alert:* you and your #Companions know at once, wherever you are, and the threat can't stay [[Hidden]]\n✦ *Capture:* roll your Key Stat against it\n\n✷ **Success:** it marks 1 [[Escalation]] and is [[Restrained]] until the Scene ends or the Oracle spends a Move.\n✷ **Success with Threat:** the same, but it breaks free after your next Move.\n\nFrom Level 8, spend **2 Advantage** when it goes off to make the threat [[Vulnerable]] too, until the Scene ends or the Oracle spends a Move."
+    },
+    {
+     "name": "Traveling Workshop",
+     "lv": 4,
+     "type": "Ability",
+     "recall": "1",
+     "text": "This card's counter holds Parts for all your Wright cards (max 4, max 6 from Level 5, max 8 from Level 8). These Parts keep until you spend them.\n✦ When another Wright card gives you Parts, you can put them here instead\n✦ You can pay for another Wright card with Parts from here, but it costs 1 Part more\n✦ Once per Session, spend **2 Advantage** and roll 1d4 to add that many Parts here"
+    },
+    {
+     "name": "Just the Thing",
+     "lv": 6,
+     "type": "Ability",
+     "recall": "0",
+     "text": "Once per Camp, when you *Face the Odds* against an attack or a sudden danger, add 1 Boost die for each Use your armor has left (max 3). You don't mark them."
+    },
+    {
+     "name": "Professional Regard",
+     "lv": 6,
+     "type": "Ability",
+     "recall": "1",
+     "text": "Once per Scene, mark **1 Strain** to check over your #Companions' gear. For each #Companion within #Close, the next hit on them this Scene deals 1 less ᴅᴍɢ for each Use your armor has left (max 2)."
+    },
+    {
+     "name": "Beyond Constraints",
+     "lv": 8,
+     "type": "Ability",
+     "recall": "2",
+     "text": "Once per Scene, spend **2 Advantage**, roll 1d4 and set this card's counter to the result. These are Parts.\n\n**Maneuver.** Give 1 Part to yourself or a #Companion within #Close. Until your next Move, they can spend it in place of marking a Use of armor. After that, it's gone.\n\nWhen the Scene ends, set the counter to 0 and place this card in your vault."
+    },
+    {
+     "name": "Surveillance",
+     "lv": 8,
+     "type": "Ability",
+     "recall": "1",
+     "text": "Once per Scene, when you take a good look at a place, roll your Key Stat.\n✷ **Success:** ask the Oracle 1 of these. Then mark **1 Strain** to ask 1 more question about the answer.\n✷ **Success with Threat:** ask 1 of these, but no more.\n\n✦ What state is this place in, and how are the people who live here?\n✦ What here is weak, and how could we use it?\n✦ What happened here, and why does it matter to people?\n✦ Where could we take cover or shelter?\n✦ Where could we go without being seen?"
+    },
+    {
+     "name": "Spontaneous Marvels",
+     "lv": 10,
+     "type": "Ability",
+     "recall": "2",
+     "text": "Mark **1 Strain** to improve 1 piece of gear that you or a #Companion within #Very-Close carries. It lasts until you next *Make Camp*, or until someone else takes the gear. Each person can have 1. Choose what it does for them:\n✦ *Balanced:* after they roll with it, they can spend **2 Advantage** to reroll up to 2 dice, once per Scene\n✦ *Fine-Tuned:* as a weapon, it deals +1 ᴅᴍɢ\n✦ *Reinforced:* the first hit on them each Scene deals 1 less ᴅᴍɢ\n✦ *Concealed:* they add 1 Boost die to hide it, and anyone searching for it adds 1 Setback die\n✦ *Protective:* they're Resilient to 1 thing you name, like heat, smoke, sickness or lightning"
+    },
+    {
+     "name": "Walking Hazard",
+     "lv": 10,
+     "type": "Ability",
+     "recall": "1",
+     "text": "**Reaction.** When a #Foe within #Melee hits you for 2 or more ᴅᴍɢ, mark up to 3 Uses of your armor. The #Foe loses 2 HP for each.\n\nYou can still mark a Use to #Block the same hit."
+    },
+    {
+     "name": "Adaptation",
+     "lv": 12,
+     "type": "Ability",
+     "recall": "1",
+     "text": "Mark **1 Strain** to adapt your gear, or the gear of a #Companion within #Very-Close, to 1 #Foe or hazard you name. Set this card's counter to 1 (max 6).\n\nUntil the Scene ends, each time it deals ᴅᴍɢ to them, raise the counter by 1. Then they can lower it by any amount, but never below 1, to take that much less."
+    },
+    {
+     "name": "Wright-Touched",
+     "lv": 12,
+     "type": "Ability",
+     "recall": "2",
+     "text": "While 4 or more of your Domain cards are from Wright:\n✦ *Alchemize:* when you *Make Camp*, turn up to 3 Uses of your armor into that many Parts, or up to 3 Parts into that many Uses\n✦ *Transmute:* once per Camp, spend **2 Advantage** to turn up to 3 Uses of your armor into that much HP regained or Strain cleared, or up to 3 Parts into that many Boost dice on your next Move"
+    },
+    {
+     "name": "Instant Fortification",
+     "lv": 14,
+     "type": "Ability",
+     "recall": "1",
+     "text": "Once per Scene, mark **1 Strain** and roll your Key Stat to throw up a small fort within #Very-Close. It has room for you or 1 #Companion.\n✷ **Success:** set this card's counter to 6. This is the fort's HP.\n✷ **Success with Threat:** the same, but set it to 3.\n\nWhoever is inside can't attack or be attacked. Attacks on the fort always hit it, and at 0 HP it falls apart."
+    },
+    {
+     "name": "Magic Facsimile",
+     "lv": 14,
+     "type": "Ability",
+     "recall": "0",
+     "text": "When you *Make Camp*, build a device that copies 1 Spell card from a Domain you don't have, of half your Level or lower. Check this card's box and write its name here.\n\nUncheck the box to use that Spell once without paying its costs. If it needs a roll, use your Key Stat. It isn't magic, so nothing can sense it as magic or dispel it.\n\nYou can only have 1, and it falls apart when you next *Make Camp*."
+    },
+    {
+     "name": "Contingency Plan",
+     "lv": 16,
+     "type": "Ability",
+     "recall": "2",
+     "text": "Spend **2 Advantage** to plan for what could go wrong. Say what you set up, and check 1 of the boxes on this card (max 3).\n\nAfter any #Player within #Far rolls, uncheck 1 box and say how your plan pays off. Add 1 Success to their roll, or cancel up to 2 Threat on it.\n\nWhen you *Make Camp*, uncheck them all."
+    },
+    {
+     "name": "Pristine State",
+     "lv": 16,
+     "type": "Ability",
+     "recall": "2",
+     "text": "Spend **2 Advantage** to bring 1 tool, weapon or armor within #Touch to perfect condition until you next *Make Camp*. You can only have 1.\n\nWhen anyone rolls a Success with Threat on a Move that relies on it, make it a plain Success."
+    },
+    {
+     "name": "Improbable Supplies",
+     "lv": 18,
+     "type": "Ability",
+     "recall": "2",
+     "text": "Mark **1 Strain** or spend **2 Advantage** to raise this card's counter by 1 (max 5). These are Parts.\n\nWhen a #Companion rolls with a training word, spend 1 Part and say what you packed for exactly this. Add 2 Advantage to their roll."
+    },
+    {
+     "name": "Spark of Invention",
+     "lv": 18,
+     "type": "✦ Spell · ᴍᴀɢ 5",
+     "recall": "2",
+     "text": "When you spend a Part from another Wright card, raise this card's counter by 1 (max 8).\n\nSpend all of it, at least 2, to make something nobody has seen before. Name it and say what it's for, like *Panacea*, which cures disease. It works until you next *Make Camp*.\n\nWhen you or a #Companion uses it for that, spend **2 Advantage** or mark **1 Strain** to add 1 Boost die for every 2 you spent (max 4).\n\nThen place this card in your vault."
+    }
+   ],
+   "color": "#4B7F8C"
   }
  ],
  "labels": {}
