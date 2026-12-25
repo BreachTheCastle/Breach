@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798172552168,
-  "version": "v2.89.1",
-  "vname": "The Rulebook"
+  "stamp": 1798174356885,
+  "version": "v2.90",
+  "vname": "Ties and Pack"
  },
  "ref": {
   "notes": {

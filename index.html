@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798172552168">
+<meta name="bh-build" content="1798174356885">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2194,6 +2194,56 @@ select{background-color:#fff;color:#222}
 @media print { .rb-toc, .rb-bar, .rb-on, .rb-see, .rb-steps { display: none !important; } .rb { display: block; } }
 </style>
 <style>
+/* The Bonds & Struggles and Inventory tabs: banner, picture tiles, quick rules, tips and item pictures. */
+.tk { display: grid; gap: 14px; min-width: 0; } .tk > * { min-width: 0; margin: 0; } .tk .move-ref, .tk-dlg .move-ref { cursor: pointer; }
+.tk [id^="tk-"], .tk [id^="iv-"] { scroll-margin-top: calc(var(--tbh, 80px) + 12px); }
+.tk-banner { min-height: 150px; } .tk-banner h2 { color: #fff !important; }
+.tk .rb-i { vertical-align: -.25em; } .tk .rb-credits { color: var(--ink); }
+.tk-refs .fchip, .iv-view .fchip { display: inline-flex; align-items: center; gap: 6px; } .tk-refs .tk-mv { border-style: dashed; }
+.tk-tip.rb-tip { max-width: none; margin: 0; align-items: center; color: var(--ink); } .tk-tip > div { flex: 1; } .tk-tip > .btn { flex: none; }
+.tk-fold { border: 1px solid var(--rule); border-radius: 10px; background: color-mix(in srgb, var(--accent) 4%, var(--paper)); } .tk-fold > summary { padding: 8px 12px; cursor: pointer; } .tk-fold > .tk-in { padding: 0 12px 10px; }
+.tk-pic { height: 128px; } .tk-pic h4 span { min-width: 0; text-shadow: 0 1px 4px #000c; } .tk-tools { position: absolute; z-index: 2; top: 6px; right: 6px; display: flex; gap: 5px; align-items: center; } .tk-tools .remove { width: 28px; height: 28px; border-radius: 50%; background: #120807b8; color: #fff; }
+.tk-body { display: grid; gap: 8px; padding: 10px 12px 12px; } .tk-desc { margin: 0; font-style: italic; font-size: 16.5px; line-height: 1.35; } .tk-qs p { position: relative; margin: 4px 0; padding-left: 20px; } .tk-qs p::before { content: "✦"; position: absolute; left: 0; color: var(--accent); }
+/* who you're tied to */
+.ties { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; } .tie { display: flex; align-items: stretch; min-height: 88px; padding: 0; overflow: hidden; border: 1px solid var(--rule); border-left: 6px solid var(--bc, var(--accent)); border-radius: 12px; background: var(--paper); color: var(--ink); font: 16px var(--serif); text-align: left; cursor: pointer; box-shadow: var(--shadow); }
+.tie:hover, .kit:hover, .tk-mini:hover, .iv-row:hover { border-color: var(--accent); } .tie-pics { display: flex; flex: none; width: 92px; background: #2a1613; } .tie-pics img { flex: 1; min-width: 0; width: 0; height: 100%; object-fit: cover; } .tie-t { display: grid; align-content: center; gap: 2px; min-width: 0; padding: 8px 12px; } .tie-t b { font-size: 19px; line-height: 1.1; overflow-wrap: anywhere; } .tie-t small { font-size: 14.5px; color: var(--muted); } .tie-t .chip { color: var(--ink); }
+/* swipe rows and the picture book */
+.tk-row { display: grid; grid-auto-flow: column; grid-auto-columns: 178px; gap: 10px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x proximity; } .tk-mini { display: flex; flex-direction: column; justify-content: flex-start; padding: 0 0 9px; overflow: hidden; scroll-snap-align: start; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); font: 15px/1.25 var(--serif); text-align: left; cursor: pointer; } .tk-mini .tk-pic { flex: none; width: 100%; } .tk-mini h4 { font-size: 17px; line-height: 1.1; } .tk-mini small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: 8px 11px 0; font-size: 14.5px; color: var(--muted); }
+.tk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; } .tk-cards.one { grid-template-columns: 1fr; } .tk-cards.one .tk-pic { height: 240px; } .tk-card { overflow: hidden; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); } .tk-card summary { cursor: pointer; font-weight: 700; }
+.tk-strip-pic { height: 130px; overflow: hidden; border-radius: 10px; background: #2a1613; } .tk-strip-pic img { width: 100%; height: 100%; object-fit: cover; }
+.tk-m { margin: 8px 0; padding: 9px 12px; border: 1px solid var(--rule); border-left: 5px solid var(--mk, var(--accent)); border-radius: 10px; background: color-mix(in srgb, var(--mk, var(--accent)) 6%, var(--paper)); } .tk-m.good { --mk: #3f7d57; } .tk-m.bad { --mk: var(--bad); } .tk-m.both { --mk: #b8902e; } .tk-m .sub-name { font-size: 18px; font-weight: 800; } .st-side > .sub-name { font-weight: 800; }
+/* one Bond */
+.bond-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .tk-type { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; } .bm-head { align-items: flex-start; } .bm-main { flex: 1; min-width: 0; display: grid; gap: 4px; } .bm-depth { gap: 6px 10px; } .bm-boxes { gap: 5px; } .bm-see { color: var(--muted); }
+.bm-count { margin-top: 10px; } .bt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 12px; align-items: start; } .bt-grid .bond-type { margin: 4px 0; padding: 0; overflow: hidden; border-left-width: 1px; border-radius: 12px; } @media (min-width: 761px) { .bond-type:only-child { display: grid; grid-template-columns: minmax(220px, 34%) minmax(0, 1fr); } .bond-type:only-child > .tk-pic { height: 100%; max-height: 460px; min-height: 260px; border-radius: 0 0 12px; } .bond-type:only-child > .tk-pic h4 { font-size: 25px; } } .bond-type .sub-move { padding: 7px 8px; } .bond-type .sub-move.off { opacity: 1; } .bond-type .sub-name { font-size: 17px; }
+/* one Struggle */
+.st-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px 20px; align-items: start; } .st-side { display: grid; gap: 10px; } .st-side .tk-pic { height: 240px; border-radius: 12px; } .st-side .tk-pic h4 { font-size: 27px; } .st-moves > .tk-m:first-child { margin-top: 0; }
+.st-track { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 10px; background: color-mix(in srgb, var(--accent) 8%, var(--paper)); } .st-track .label { font-size: 17px; } .st-track .pip { width: 26px; height: 26px; } .tk-note { display: flex; gap: 10px; padding: 9px 12px; border-radius: 10px; background: color-mix(in srgb, #b8902e 14%, var(--paper)); } .tk-note > .rb-i { width: 22px; height: 22px; flex: none; margin-top: 2px; } .tk-note p { margin: 0; }
+.tk-ress { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 8px; } .tk-res { padding: 11px 13px; border: 1px solid var(--rule); border-radius: 12px; background: color-mix(in srgb, var(--accent) 4%, var(--paper)); } .tk-res.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .tk-res > .row > .rb-i { width: 28px; height: 28px; color: var(--accent); }
+/* what you carry, at a glance */
+.kits { display: grid; grid-template-columns: 1.7fr 1.4fr repeat(4, 1fr); gap: 10px; } .kit { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 10px 13px; border: 1px solid var(--rule); border-top: 4px solid var(--accent); border-radius: 12px; background: var(--paper); color: var(--ink); font: 15px var(--serif); text-align: left; cursor: pointer; box-shadow: var(--shadow); } .kit b { font-size: 23px; line-height: 1.1; } .kit b.kit-n { font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; } .kit.full { border-top-color: var(--bad); } .kit-bar { display: block; height: 7px; margin-top: auto; border-radius: 9px; background: color-mix(in srgb, var(--accent) 16%, transparent); overflow: hidden; } .kit-bar i { display: block; height: 100%; background: var(--accent); } .kit.full .kit-bar i { background: var(--bad); }
+.inventory { grid-template-columns: minmax(0, 1fr) minmax(280px, 390px); } .iv-main { display: grid; gap: 14px; min-width: 0; } .iv-side { display: grid; gap: 12px; min-width: 0; position: sticky; top: calc(var(--tbh, 80px) + 10px); max-height: calc(100vh - var(--tbh, 80px) - 22px); overflow: auto; scrollbar-width: thin; } .iv-side .item-library { position: static; } .iv-side:not(.has-open) .item-library { max-height: calc(100vh - var(--tbh, 80px) - 24px); } .iv-side.has-open .item-library { max-height: none; }
+.iv-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .iv-bar .rb-find { flex: 1 1 210px; } .iv-bar .rb-find input.write { padding-block: 7px; font-size: 16px; } #ivFound { margin: 0; } #ivFound:empty { display: none; } .iv-toadd { display: none; } .iv-miss { opacity: .22; }
+.iv-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; align-items: start; } .iv-box, .coin-box.iv-box { margin: 0; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 12px; background: color-mix(in srgb, var(--accent) 4%, var(--paper)); } .iv-box .coin-row { grid-template-columns: max-content minmax(0, 1fr) max-content; } .iv-box .add-btn { width: auto; } .iv-box .coin-row > .hint { grid-column: 2; }
+.unarmed.iv-box { display: grid; grid-template-columns: 62px minmax(0, 1fr) max-content; gap: 12px; align-items: center; } .unarmed .iv-pic { height: 58px; border-radius: 8px; }
+.iv-pic { position: relative; display: grid; place-items: center; overflow: hidden; background: #cfcdc9; color: #5b5350; } .iv-pic > .rb-i { width: 24px; height: 24px; } .iv-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.item-card.pic { padding: 0 0 3px; } .item-card.pic > :not(.iv-pic, .item-badge) { margin: 0 6px; } .item-card.pic .iv-pic { flex: 0 0 38%; margin-bottom: 2px; } .item-card.pic.lie { display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: max-content minmax(0, 1fr); padding: 0; } .item-card.pic.lie .iv-pic { grid-row: 1 / 3; margin: 0; } .item-card.pic.lie .item-name { margin-top: 5px; } .set-down .item-card.pic.lie { display: flex; } .set-down .item-card.pic.lie .iv-pic { flex: 0 0 38%; width: 100%; margin-bottom: 2px; } .item-card .item-name { hyphens: auto; flex: none; } .item-card .item-badge { z-index: 1; color: var(--ink); }
+.slot-group-name { flex-wrap: wrap; font-size: 15px; } .slot-group-name .chip { font: 600 12.5px var(--serif); letter-spacing: 0; } .tk button.chip { background: var(--paper); color: var(--ink); cursor: pointer; }
+.iv-lists { columns: 2 330px; column-gap: 16px; } .iv-group { display: grid; gap: 5px; margin-bottom: 14px; break-inside: avoid; } .iv-row { display: grid; grid-template-columns: 58px minmax(0, 1fr) max-content; gap: 10px; align-items: center; width: 100%; min-height: 58px; padding: 0 10px 0 0; overflow: hidden; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font: 16px/1.2 var(--serif); text-align: left; cursor: pointer; } .iv-row.selected { outline: 2.5px solid var(--accent); } .iv-row .iv-pic { height: 100%; min-height: 58px; } .iv-t { display: grid; gap: 1px; padding: 6px 0; } .iv-t b { font-size: 17px; } .iv-row small { font-size: 14px; color: var(--muted); } .iv-r { display: grid; justify-items: end; gap: 3px; }
+.it-head { display: grid; grid-template-columns: 84px minmax(0, 1fr) max-content; gap: 12px; align-items: center; } .it-head .iv-pic { height: 84px; border-radius: 10px; } .it-head h3 { font-size: 21px; line-height: 1.15; } .it-now:not(:empty) { display: grid; gap: 7px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 6%, var(--paper)); }
+.library-item { position: relative; min-height: 58px; padding-left: 66px !important; } .library-item .iv-pic { position: absolute; left: 0; top: 0; bottom: 0; width: 56px; border-radius: 6px 0 0 6px; } .item-library .tk-fold, .library-filters + .tk-fold { margin: 6px 0; } .tk-fold .item-chips { margin: 0; }
+.sg-row .iv-pic { width: 52px; height: 44px; flex: none; border-radius: 8px; } .sg-row { padding: 4px 6px; border-radius: 10px; } .sg-row.on { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+@media (min-width: 1280px) { html:root { --cell-size: 108px; } }
+@media (max-width: 1100px) { .kits { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 980px) { .inventory { grid-template-columns: minmax(0, 1fr); } .iv-main, .iv-side { display: contents; } .iv-main > .section { order: 1; } .iv-open { order: 2; } #iv-add { order: 3; } .iv-main > [data-section="startgear"] { order: 4; } .iv-side .item-library { max-height: 80vh !important; } .iv-toadd { display: inline-flex; } }
+@media (max-width: 760px) { .st-grid { grid-template-columns: minmax(0, 1fr); } .st-side .tk-pic { height: 190px; } }
+@media (max-width: 640px) {
+  .tk-banner { min-height: 130px; } .tk-refs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tk-refs > * { flex: none; } .ties { grid-template-columns: minmax(0, 1fr); gap: 8px; } .tie { min-height: 74px; } .kits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tk-tip.rb-tip { flex-wrap: wrap; } .tk-tip > div { flex: 1 1 75%; } .tk-tip > .btn { margin-left: 34px; }
+  .item-card.pic .iv-pic { position: absolute; inset: 0; margin: 0; opacity: .28; } .item-card.pic > :not(.iv-pic, .item-badge) { margin: 0 3px; position: relative; } .item-card.pic { padding: 2px 0; } .item-card.pic.lie { display: flex; } .item-card.pic.lie .item-name { margin-top: 0; } .item-card .item-brief { display: none; }
+  .bond-identity { font-size: 15px; } .unarmed.iv-box { grid-template-columns: 50px minmax(0, 1fr); } .unarmed .btn { grid-column: 2; justify-self: start; } .iv-row .iv-r small { display: none; }
+}
+@media print { .tk-refs, .tk-tip, .iv-bar, .tk-banner img, .tk-row { display: none !important; } }
+</style>
+<style>
 .lib-row{display:flex;gap:6px;align-items:stretch}.lib-row .library-item{flex:1;min-width:0}.lib-add{align-self:center;white-space:nowrap}
 .library-item .tgs{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;width:100%}.library-item .tg{font-size:12px;background:var(--tint);border-radius:5px;padding:0 6px}
 </style>
@@ -3317,7 +3367,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798172552168"></script>
+<script src="rules.js?v=1798174356885"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4452,7 +4502,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798172552168"></script>
+<script src="cloud.js?v=1798174356885"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -9633,12 +9683,13 @@ function drawPaths() {
 
 /** Struggles resolutions card (unchanged). */
 function drawStrugglesCard() {
+    const icons = ["stairs", "path", "crown"];
     const rows = R.strug.opts.map((o, i) =>
-      `<div class="row strug-row" style="flex-wrap:nowrap;align-items:flex-start;gap:6px">`
-      + (o[1] === 0 ? '<b class="number" title="Can be chosen again and again" style="width:16px;flex:none;margin-left:-6px;text-align:center">∞</b>' : tickBox("strug.s" + i))
-      + `<span style="flex:1">${ruleText("ref.strug.opts." + i + ".0", { tag: "span" })}</span></div>`
+      `<div class="tk-res${getField("strug.s" + i) ? " on" : ""}"><div class="row">${rbIco(icons[i] || "star")}`
+      + (o[1] === 0 ? '<span class="chip">∞ Can be chosen again and again</span>' : `<label class="row hint">${tickBox("strug.s" + i, 0, "Taken")} Taken</label>`)
+      + `</div>${ruleText("ref.strug.opts." + i + ".0")}</div>`
     ).join("");
-    return section("struggles", label("secStruggles", "Struggle Resolutions"), `<div class="hint">${escapeHtml(R.strug.intro)}</div>${rows}`, { notes: false, onBoard: false });
+    return section("struggles", label("secStruggles", "Struggle Resolutions"), `<div class="hint keep">${escapeHtml(R.strug.intro)}</div><div class="tk-ress">${rows}</div>`, { notes: false, onBoard: false });
   }
 
 /* ---------- Bonds ---------- */
@@ -9684,14 +9735,42 @@ function mixBond(names) {
   return { name, others, main, adjectives };
 }
 
+/** The Relationship on the sheet that belongs to this Bond, found by name. */
+const relOf = who => { const n = String(who || "").trim().toLowerCase(); return n ? (sheet().rel || []).findIndex(r => String(r.name || "").trim().toLowerCase() === n) : -1; };
+const relNeed = r => Math.max(1, Math.min(12, 3 + (+sheet().depthAll || 0) + (+r.dm || 0)));
+const relHas = r => Array.from({ length: relNeed(r) }, (_, j) => !!r.depth?.[j]).filter(Boolean).length;
+const bondCount = b => b.types.map(resolveBond).filter(Boolean).reduce((n, r) => n + r.bond.moves.filter((m, mi) => b.moves[bondMoveKey(r.ref, m, mi)]).length, 0);
+const bondHue = (b, bi) => escapeHtml(b.color || CAT_HUES[bi % CAT_HUES.length]);
+
+/** One Bond type or Struggle with its picture and every word of its Moves. */
+function tkCard(kind, name, ref, { open = false, bi = -1, pfx = "sc" } = {}) {
+  const strug = kind === "struggles", x = strug ? R.struggles.find(y => y.name === ref) : resolveBond(ref)?.bond; if (!x) return "";
+  const [art, icon] = strug ? strugLook(name) : bondLook(name), b = bi >= 0 ? sheet()?.bonds[bi] : null;
+  const has = strug ? sheet() && getField(pfx)?.type === ref : b?.types.includes(ref);
+  const pick = !sheet() || isRO() ? "" : has ? `<span class="chip strong">${strug ? "Yours" : "In this Bond"}</span>`
+    : `<button class="btn small" data-action="tk-pick" data-kind="${kind}" data-ref="${escapeHtml(ref)}" data-bi="${bi}" data-sc="${escapeHtml(pfx)}">${strug ? "Choose this Struggle" : b ? `Add to your Bond${b.with ? " with " + escapeHtml(b.with) : ""}` : "Start a Bond with this"}</button>`;
+  const moves = x.moves.map((m, i) => `<div class="tk-m ${strug ? strugKind(m.kind) : ""}"><div class="row"><b class="sub-name">${escapeHtml(m.name)}</b>${strug ? strugChip(m.kind) : i === 0 ? '<span class="chip">Core Move</span>' : ""}</div><div class="rules">${formatRules(m.text)}</div></div>`).join("");
+  return `<article class="tk-card">${tkPic(art, icon, x.name)}<div class="tk-body">${x.desc ? `<p class="tk-desc">${escapeHtml(x.desc)}</p>` : ""}${x.exclusive ? '<div><span class="chip">Exclusive</span></div>' : ""}
+    ${strug && x.questions ? `<div class="rules tk-qs">${strugQs(formatRules(x.questions))}</div>` : ""}
+    <details${open ? " open" : ""}><summary>${x.moves.length} Move${x.moves.length > 1 ? "s" : ""}: ${x.moves.map(m => escapeHtml(m.name)).join(", ")}</summary>${moves}${x.note ? `<div class="hint">${formatRules(x.note)}</div>` : ""}</details>${pick ? `<div class="row">${pick}</div>` : ""}</div></article>`;
+}
+const tkAll = kind => kind === "struggles" ? R.struggles.map(x => [x.name, x.name, x]) : [...R.bonds.map(x => [x.name, x.name, x]), ...(sheet()?.custom.bonds || []).map(x => [x.name, "my:" + x.id, x])];
+/** The picture book of every Bond type or every Struggle. */
+function tkGallery(kind, ref, o) {
+  const list = tkAll(kind).filter(([, r]) => !ref || r === ref);
+  openDialog(ref ? list[0]?.[0] || "" : kind === "struggles" ? "Every Struggle" : "Every Bond type", `<div class="tk tk-dlg"><div class="tk-cards${ref ? " one" : ""}">${list.map(([n, r]) => tkCard(kind, n, r, { ...o, open: !!ref })).join("")}</div></div><div class="toolbar">${ref ? `<button class="btn outline" data-action="tk-gallery" data-kind="${kind}" data-bi="${o.bi}" data-sc="${escapeHtml(o.pfx)}">See them all</button>` : ""}<button class="btn outline" data-action="dialog-close">Close</button></div>`, null, { wide: true });
+}
+/** A row of small pictures to swipe through. Tap one to read it. */
+const tkRow = (kind, bi = -1, pfx = "sc") => `<div class="tk-row" data-keep role="group" aria-label="${kind === "struggles" ? "Struggles" : "Bond types"}">${tkAll(kind).map(([n, r, x]) => { const [art, icon] = kind === "struggles" ? strugLook(n) : bondLook(n); return `<button class="tk-mini" data-action="tk-gallery" data-kind="${kind}" data-ref="${escapeHtml(r)}" data-bi="${bi}" data-sc="${escapeHtml(pfx)}">${tkPic(art, icon, n)}<small>${escapeHtml(x.desc || "")}</small></button>`; }).join("")}</div>`;
+
 function drawBondCard(b, bi) {
   const s = sheet();
   const res = b.types.map(resolveBond).filter(Boolean);
   const mix = mixBond(res.map(r => r.bond.name));
-  const count = res.reduce((n, r) => n + r.bond.moves.filter((m, mi) => b.moves[bondMoveKey(r.ref, m, mi)]).length, 0);
+  const count = bondCount(b), full = count >= bondLimit(b);
 
   const blocks = res.map(r => {
-    const { bond, base, own, ref } = r;
+    const { bond, base, own, ref } = r, [art, icon] = bondLook(bond.name);
     const editing = own ? !!editOpen["b:" + ref] : editingRules;
     const fieldsHtml = (bond.fields || []).map(f =>
       `<label class="row"><span class="label">${escapeHtml(f)}</span>${textBox(`bonds.${bi}.fields.${dotless(f)}`, 'style="flex:1"')}</label>`
@@ -9700,27 +9779,24 @@ function drawBondCard(b, bi) {
     const moves = bond.moves.map((m, mi) => {
       const key = bondMoveKey(ref, m, mi);
       const have = !!b.moves[key];
-      const headRow = `<span class="sub-name">${escapeHtml(m.name)}</span>${have ? pinBtn(`bond:${ref}|${m.name}`, m.name) + rollMoveBtn(m) : ""}${mi === 0 ? '<span class="chip">Core Move</span>' : ""}`;
-      return `<div class="sub-move ${have ? "on" : "off"}">${tickBox(`bonds.${bi}.moves.${key}`, !have && count >= bondLimit(b), mi === 0 ? "Have this Core Move" : "Have this Move")}`
+      const headRow = `<span class="sub-name">${escapeHtml(m.name)}</span>${mi === 0 ? '<span class="chip">Core Move</span>' : ""}${have ? pinBtn(`bond:${ref}|${m.name}`, m.name) + rollMoveBtn(m) : ""}`;
+      return `<div class="sub-move ${have ? "on" : "off"}">${tickBox(`bonds.${bi}.moves.${key}`, !have && full, mi === 0 ? "Have this Core Move" : "Have this Move")}`
         + `<div class="stack">`
         + (editing ? moveControls(base, mi, bond.moves.length) : "")
         + (have || editing
             ? `<div class="row">${headRow}</div>${ruleText(`${base}.moves.${mi}.text`)}${bond.fieldsAt === m.name ? fieldsHtml : ""}`
-            : `<details class="bm-off"><summary class="row">${headRow}<span class="hint">tick to take · click to read</span></summary>${ruleText(`${base}.moves.${mi}.text`)}</details>`)
+            : `<details class="bm-off" data-tk="bm:${bi}:${escapeHtml(key)}"${tkOpen[`bm:${bi}:${key}`] ? " open" : ""}><summary class="row">${headRow}<span class="hint">${full ? "click to read" : "tick to take · click to read"}</span></summary>${ruleText(`${base}.moves.${mi}.text`)}</details>`)
         + `</div></div>`;
     }).join("");
     const editBtn = own ? `<button class="btn small outline" data-action="bond-edit" data-ref="${escapeHtml(ref)}">${editing ? "Done" : "✎ Edit"}</button>` : "";
     return `<div class="bond-type">
-      <div class="entry-head">
-        <span class="entry-title">${escapeHtml(bond.name)}</span>
-        <i class="hint">${escapeHtml(bond.desc || "")}</i>
-        <span style="margin-left:auto" class="row">${editBtn}<button class="remove" data-action="bond-type-del" data-bi="${bi}" data-ref="${escapeHtml(ref)}" aria-label="Remove ${escapeHtml(bond.name)} from this Bond" title="Take this Bond type out">×</button></span>
-      </div>
+      ${tkPic(art, icon, bond.name, `<span class="tk-tools">${bond.exclusive ? '<span class="chip">Exclusive</span>' : ""}${editBtn}<button class="remove" data-action="bond-type-del" data-bi="${bi}" data-ref="${escapeHtml(ref)}" aria-label="Remove ${escapeHtml(bond.name)} from this Bond" title="Take this Bond type out">×</button></span>`)}
+      <div class="tk-body">${bond.desc ? `<p class="tk-desc">${escapeHtml(bond.desc)}</p>` : ""}
       ${editing ? bondEditor(base) : ""}
       ${fields}
       <label class="stack"><span class="label">${withTip("Your answers", "How did this Bond form? What does each of you get from it, and what would break it? Write your answers together.")}</span>${richBox(`bonds.${bi}.q.${dotless(ref)}`, { min: 50, placeholder: "How did this Bond form? What would break it?" })}</label>
       ${moves}
-      ${editing ? `<button class="add-btn" data-action="struct-add-move" data-base="${escapeHtml(base)}" data-kind="bond">＋ Add a Move</button>` : ""}
+      ${editing ? `<button class="add-btn" data-action="struct-add-move" data-base="${escapeHtml(base)}" data-kind="bond">＋ Add a Move</button>` : ""}</div>
     </div>`;
   }).join("");
 
@@ -9734,7 +9810,7 @@ function drawBondCard(b, bi) {
         ${avail.map(x => `<option value="${escapeHtml(x.ref)}">${escapeHtml(x.bond.name)}${x.bond.exclusive ? " (Exclusive)" : ""}${x.ref.startsWith("my:") ? " (mine)" : ""}</option>`).join("")}
       </select>`;
 
-  const identity = res.length ? res.map(r => escapeHtml(r.bond.name)).join(" <b>+</b> ") : "";
+  const identity = res.map(r => `<span class="tk-type">${rbIco(bondLook(r.bond.name)[1])}${escapeHtml(r.bond.name)}</span>`).join(" <b>+</b> ");
   const autoName = mix?.name || "";
   const nameRow = res.length >= 1 ? `<div class="stack">
       <label class="row"><span class="label">${withTip("Bond name", R.bondRules?.mix || "")}</span>${textBox(`bonds.${bi}.name`, `style="flex:1" placeholder="${escapeHtml(autoName || "Name your Bond")}"`)}</label>
@@ -9743,20 +9819,28 @@ function drawBondCard(b, bi) {
         : (res.length === 1 ? `<div class="row" style="gap:6px"><span class="hint">A Bond with one type:</span><button class="chip strong name-pick" data-action="bond-name" data-bi="${bi}" data-v="${escapeHtml(res[0].bond.name)}">${escapeHtml(res[0].bond.name)}</button><span class="hint">Add a second type to get a mixed name.</span></div>` : "")}
     </div>` : "";
 
-  return `<div class="entry bondmate" style="--bc:${b.color || CAT_HUES[bi % CAT_HUES.length]}">
+  // Depth lives in Relationships on the sheet: the same boxes, ticked from here.
+  const ri = relOf(b.with), rel = s.rel?.[ri], need = rel ? relNeed(rel) : 0;
+  const depth = rel ? `<div class="row bm-depth"><span class="label">${rbIco("heart")} ${withTip("Depth", "From Relationships on your sheet. Both of you mark it.")}</span><span class="row bm-boxes">${Array.from({ length: need }, (_, j) => tickBox(`rel.${ri}.depth.${j}`, 0, `Depth ${j + 1}`)).join("")}</span>
+      ${relHas(rel) >= need ? `<button class="btn small" data-action="tk-move" data-n="Forge a Bond">Full: Forge a Bond</button><button class="btn small outline" data-action="depth-clear" data-i="${ri}">Clear the track</button>` : `<span class="hint">${relHas(rel)} of ${need}</span>`}${rel.desc ? `<i class="bm-see">“${escapeHtml(rel.desc)}”</i>` : ""}</div>`
+    : String(b.with || "").trim() ? `<div class="row bm-depth"><button class="btn small outline" data-action="depth-add" data-bi="${bi}">${rbIco("heart")} Track Depth with them</button></div>` : "";
+
+  return `<div class="entry bondmate" id="tk-bond-${bi}" style="--bc:${bondHue(b, bi)}">
     <div class="entry-head bm-head">
-      <label class="row" style="flex:1"><span class="label">Bond with</span>${textBox(`bonds.${bi}.with`, 'style="flex:1" maxlength="60" placeholder="Their character" list="relNames"', "write bm-who")}</label>
-      <datalist id="relNames">${(s.rel || []).filter(r => r.name).map(r => `<option value="${escapeHtml(r.name)}">`).join("")}</datalist>
-      ${(() => { const r = (s.rel || []).find(x => x.name && x.name.trim().toLowerCase() === String(b.with || "").trim().toLowerCase()); return r ? `<span class="chip" data-tip="From Relationships on your sheet.">Depth ${Object.values(r.depth || {}).filter(Boolean).length + (+r.dm || 0)}</span>` : ""; })()}
-      <input type="color" data-path="bonds.${bi}.color" data-redraw="1" value="${escapeHtml(b.color || CAT_HUES[bi % CAT_HUES.length])}" aria-label="Bond colour" title="Pick a colour for this Bond">
+      <div class="bm-main">
+        <label class="row"><span class="label">Bond with</span>${textBox(`bonds.${bi}.with`, 'style="flex:1" maxlength="60" placeholder="Their character" list="relNames" data-redraw="1"', "write bm-who")}</label>
+        <datalist id="relNames">${(s.rel || []).filter(r => r.name).map(r => `<option value="${escapeHtml(r.name)}">`).join("")}</datalist>
+        ${identity ? `<div class="bond-identity">${identity}<span class="bn-wrap"${b.name ? "" : " hidden"}> <span class="hint">·</span> <b class="bn-live">${escapeHtml(b.name || "")}</b></span></div>` : ""}
+        ${depth}
+      </div>
+      <input type="color" data-path="bonds.${bi}.color" data-redraw="1" value="${bondHue(b, bi)}" aria-label="Bond colour" title="Pick a colour for this Bond">
       <button class="remove" data-action="remove-row" data-list="bonds" data-i="${bi}" aria-label="Remove this Bond" title="Remove this Bond">×</button>
     </div>
-    ${identity ? `<div class="bond-identity">${identity}<span class="bn-wrap"${b.name ? "" : " hidden"}> <span class="hint">·</span> <b class="bn-live">${escapeHtml(b.name || "")}</b></span>
-      <span class="chip ${count > bondLimit(b) ? "bad" : "strong"}" data-tip="${escapeHtml(R.bondRules?.limit || "")}">${count} / ${bondLimit(b)} Bond Moves</span>
+    ${res.length ? `<div class="row bm-count"><span class="chip ${count > bondLimit(b) ? "bad" : "strong"}" data-tip="${escapeHtml(R.bondRules?.limit || "")}">${count} / ${bondLimit(b)} Bond Moves</span>
       <span class="hint">extra with them ${stepper(`bonds.${bi}.extra`, 0, 10, signed, "Extra Bond Moves with this person")}</span></div>` : ""}
     ${nameRow}
-    ${blocks || `<div class="hint">Add the first Bond type below. It brings its Core Move with it.</div>`}
-    <div class="row">${addSelect}<button class="btn small outline" data-action="bond-create" data-bi="${bi}">✦ Make my own Bond type</button></div>
+    ${blocks ? `<div class="bt-grid">${blocks}</div>` : `<div class="hint keep">Pick the first Bond type. It brings its Core Move with it.</div>${isRO() ? "" : tkRow("bonds", bi)}`}
+    <div class="row">${addSelect}<button class="btn small outline" data-action="tk-gallery" data-kind="bonds" data-bi="${bi}">${rbIco("eye")} See them with pictures</button><button class="btn small outline" data-action="bond-create" data-bi="${bi}">✦ Make my own Bond type</button></div>
     <div>${notesBox(`bonds.${bi}.notes`, "Add notes for this Bond", { min: 40, placeholder: "Notes about this Bond" })}</div>
   </div>`;
 }
@@ -9767,11 +9851,10 @@ function drawBondsCard() {
   return section(
     "bonds",
     label("secBonds", "Bonds"),
-    `<details class="callout"><summary><b>How Bonds work</b></summary>${ruleText("ref.bondRules.establish")}${ruleText("ref.bondRules.limit")}<p>Exclusive Bonds can't be mixed with other types.</p></details>
-    ${s.bonds.length ? `<div class="bond-glance">${s.bonds.map((b, bi) => { const rs = b.types.map(resolveBond).filter(Boolean); const n = rs.reduce((c, r) => c + r.bond.moves.filter((m, mi) => b.moves[bondMoveKey(r.ref, m, mi)]).length, 0); return `<div class="bg-row" style="--bc:${b.color || CAT_HUES[bi % CAT_HUES.length]}"><b>${escapeHtml(b.with || "Unnamed")}</b><span>${rs.map(r => escapeHtml(r.bond.name)).join(" + ") || "no type yet"}</span><span class="chip ${n > bondLimit(b) ? "bad" : "strong"}">${n} / ${bondLimit(b)}</span></div>`; }).join("")}</div>` : ""}
+    `${tkFold("bondHow", "<b>How Bonds work</b>", `${ruleText("ref.bondRules.establish")}${ruleText("ref.bondRules.limit")}<p>Exclusive Bonds can't be mixed with other types.</p>`, !s.bonds.length)}
     <div class="row"><span class="label">${withTip("Extra Bond Moves with everyone", "Some Moves and abilities raise the limit of 4 Bond Moves. Add it here for every Bond. For one person only, use the box on their Bond.")}</span>${stepper("bondExtra", 0, 10, signed, "Extra Bond Moves with everyone")}</div>
-    ${list || `<div class="callout">${formatRules("No Bonds yet. Make one with another #Player when your story ties you together.")}</div>`}
-    <div class="row"><button class="btn" data-action="bond-new">＋ New Bond with someone</button>${editingRules ? '<button class="btn small outline" data-action="bond-new-rules">＋ New shared Bond type</button>' : ""}</div>`,
+    ${list || `<div class="callout">${formatRules("No Bonds yet. Make one with another #Player when your story ties you together.")}</div>${tkRow("bonds")}`}
+    <div class="row"><button class="btn" data-action="bond-new">＋ New Bond with someone</button><button class="btn outline" data-keep data-action="tk-gallery" data-kind="bonds">${rbIco("eye")} Every Bond type</button>${editingRules ? '<button class="btn small outline" data-action="bond-new-rules">＋ New shared Bond type</button>' : ""}</div>`,
     { extra: `<b>${s.bonds.length}</b> held`, notes: false, onBoard: false }
   );
 }
@@ -9826,68 +9909,91 @@ function drawCustomTab(id) {
   return head + `<div class="masonry" style="margin-top:12px">${secs}</div>`;
 }
 
+const strugKind = k => k === "+" ? "good" : k === "-" ? "bad" : "both";
+const strugChip = k => k === "+" ? '<span class="chip strong">Benefit (+)</span>'
+  : k === "-" ? '<span class="chip">Drawback (−)</span>'
+  : '<span class="chip">Benefit &amp; Drawback (+/−)</span>';
+/** Chooses a Struggle, with its track at the start. */
+function pickStruggle(pfx, name) {
+  const pick = R.struggles.find(x => x.name === name); if (!pick || getField(pfx)?.type === name) return;
+  setField(pfx, { type: pick.name, q: "", track: pick.track?.start ?? 0, fame: pick.track?.start ?? 1, opts: {} });
+}
+/** Each question of a Struggle on its own line. */
+const strugQs = html => html.includes("data-edit") ? html : html.replace(/\?\s+(?=[A-Z])/g, "?</p><p>");
+
 /** The character's one revealed Struggle: pick it, answer its questions, track it, and read its Benefit (+) and Drawback (-). */
 function drawStruggleCard(pfx = "sc", extraIdx = null) {
-  const s = sheet();
   const sc = getField(pfx);
   const idx = R.struggles.findIndex(x => x.name === sc.type);
   const st = R.struggles[idx];
-  const kindChip = k => k === "+" ? '<span class="chip strong">Benefit (+)</span>'
-    : k === "-" ? '<span class="chip">Drawback (−)</span>'
-    : '<span class="chip">Benefit &amp; Drawback (+/−)</span>';
 
   const opts = R.struggles.map(x => `<option value="${escapeHtml(x.name)}"${x.name === sc.type ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("");
-  const picker = `<select class="write" id="pickStruggle" data-sc="${pfx}" aria-label="Your Struggle"><option value="">${st ? "Change or erase your Struggle…" : "＋ Choose your Struggle…"}</option>${opts}</select>`;
+  const picker = `<div class="row"><select class="write" id="pickStruggle" data-sc="${pfx}" aria-label="Your Struggle"><option value="">${st ? "Change or erase your Struggle…" : "＋ Choose your Struggle…"}</option>${opts}</select><button class="btn outline" data-keep data-action="tk-gallery" data-kind="struggles" data-sc="${pfx}">${rbIco("eye")} Every Struggle</button></div>`;
 
   let detail = "";
   if (st) {
-    const base = `ref.struggles.${idx}`;
-    let tracker = "";
-    if (st.track) {
-      const t = st.track;
-      tracker = t.boxes
-        ? `<div class="row"><span class="label">${escapeHtml(t.label)}</span>${pips(`${pfx}.track`, t.boxes, t.label)}</div>`
-        : `<div class="row"><span class="label">${escapeHtml(t.label)}</span>${stepper(`${pfx}.fame`, t.min, t.max, null, t.label)}<span class="hint">${t.min} to ${t.max}</span></div>`;
-    }
+    const base = `ref.struggles.${idx}`, [art, icon] = strugLook(st.name), t = st.track;
+    const tracker = !t ? "" : `<div class="st-track"><span class="label">${escapeHtml(t.label)}</span>${t.boxes
+        ? `${pips(`${pfx}.track`, t.boxes, t.label)}<span class="hint">${+getField(pfx + ".track") || 0} of ${t.boxes}</span>`
+        : `${stepper(`${pfx}.fame`, t.min, t.max, null, t.label)}<span class="hint">${t.min} to ${t.max}</span>`}</div>`;
     const checks = (st.checks || []).length
       ? `<div class="row" style="flex-wrap:wrap;gap:6px 14px">` + st.checks.map((c, j) =>
           `<label class="row" style="gap:4px">${tickBox(`${pfx}.opts.${j}`, 0, c)}<span>${escapeHtml(c)}</span></label>`).join("") + `</div>`
       : "";
     const moves = st.moves.map((m, mi) =>
-      `<div class="sub-move"><span></span><div class="stack">`
-      + `<div class="row"><span class="sub-name">${escapeHtml(m.name)}</span>${pinBtn(`strug:${st.name}|${m.name}`, m.name)}${kindChip(m.kind)}${extraIdx == null ? rollMoveBtn(m) : ""}</div>`
+      `<div class="tk-m ${strugKind(m.kind)}"><div class="row"><span class="sub-name">${escapeHtml(m.name)}</span>${strugChip(m.kind)}${pinBtn(`strug:${st.name}|${m.name}`, m.name)}${extraIdx == null ? rollMoveBtn(m) : ""}</div>`
       + ruleText(`${base}.moves.${mi}.text`)
-      + (st.track?.boxes && new RegExp("\\bmark(s)? (a|an|1|one|\\d+) " + singularLabel(st.track.label).replace(/^(an?|1) /, "").slice(0, 5), "i").test(m.text)
-          ? `<div class="row"><button class="btn small" data-action="step" data-path="${pfx}.track" data-d="1" data-min="0" data-max="${st.track.boxes}">Mark ${escapeHtml(singularLabel(st.track.label))}</button><span class="hint">${escapeHtml(st.track.label)}: ${+getField(pfx + ".track") || 0} / ${st.track.boxes}</span></div>` : "")
+      + (t?.boxes && new RegExp("\\bmark(s)? (a|an|1|one|\\d+) " + singularLabel(t.label).replace(/^(an?|1) /, "").slice(0, 5), "i").test(m.text)
+          ? `<div class="row"><button class="btn small" data-action="step" data-path="${pfx}.track" data-d="1" data-min="0" data-max="${t.boxes}">Mark ${escapeHtml(singularLabel(t.label))}</button><span class="hint">${escapeHtml(t.label)}: ${+getField(pfx + ".track") || 0} / ${t.boxes}</span></div>` : "")
       + (m.name === "Old Life" ? checks : "")
-      + `</div></div>`).join("");
-    detail = `<div class="entry">`
-      + `<div class="entry-head"><span class="entry-title">${escapeHtml(st.name)}</span></div>`
-      + (st.desc ? `<i class="hint">${escapeHtml(st.desc)}</i>` : "")
-      + tracker
-      + `<div class="sub-name" style="margin-top:6px">Questions</div>${ruleText(`${base}.questions`)}`
-      + `<label class="stack"><span class="label">Your answers</span>${richBox(`${pfx}.q`, { min: 70, placeholder: "Write your answers here" })}</label>`
-      + moves
-      + (st.note ? `<div class="hint">${ruleText(`${base}.note`)}</div>` : "")
-      + `</div>`;
+      + `</div>`).join("");
+    detail = `<div class="st-grid"><div class="st-side">${tkPic(art, icon, st.name)}
+        ${st.desc ? `<p class="tk-desc">${escapeHtml(st.desc)}</p>` : ""}
+        ${tracker}
+        <div class="sub-name">Questions</div><div class="tk-qs">${strugQs(ruleText(`${base}.questions`))}</div>
+        <label class="stack"><span class="label">Your answers</span>${richBox(`${pfx}.q`, { min: 90, placeholder: "Write your answers here" })}</label></div>
+      <div class="st-moves">${moves}${st.note ? `<div class="tk-note">${rbIco("scroll")}${ruleText(`${base}.note`)}</div>` : ""}</div></div>`;
   } else {
-    detail = `<div class="hint">No Struggle chosen yet. Pick one to see its questions, Benefit and Drawback.</div>`;
+    detail = `<div class="hint keep">No Struggle chosen yet. Tap a picture to read its questions, Benefit and Drawback.</div>${tkRow("struggles", -1, pfx)}`;
   }
 
   return section(
     extraIdx == null ? "struggleCard" : "struggleCard" + extraIdx,
     extraIdx == null ? label("secStruggle", "Your Struggle") : `Another Struggle ${extraIdx + 1}`,
-    (extraIdx == null ? `<details class="callout"><summary><b>How Struggles work</b></summary>${ruleText("ref.struggleRules.origins") + ruleText("ref.struggleRules.reveal") + ruleText("ref.struggleRules.one")}</details>` : `<div class="hint">A second Struggle, gained from a Move or ability.</div>`) + picker + detail
+    (extraIdx == null ? tkFold("strugHow", "<b>How Struggles work</b>", ruleText("ref.struggleRules.origins") + ruleText("ref.struggleRules.reveal") + ruleText("ref.struggleRules.one"), !st) : `<div class="hint">A second Struggle, gained from a Move or ability.</div>`) + detail + picker
       + (extraIdx != null ? `<button class="btn small outline" data-action="struggle-del" data-i="${extraIdx}">Remove this Struggle</button>` : ""),
     { extra: st ? escapeHtml(st.name) : "", notes: false, onBoard: false }
   );
 }
 
+/** Everyone you're tied to and what eats at you, as pictures that jump to their place. */
+function drawTies() {
+  const s = sheet(), jump = (id, art, body, hue = "") => `<button class="tie" data-action="jump" data-id="${id}"${hue ? ` style="--bc:${hue}"` : ""}><span class="tie-pics">${art.map(a => rbImg(a, true)).join("")}</span><span class="tie-t">${body}</span></button>`;
+  const bonds = s.bonds.map((b, bi) => {
+    const rs = b.types.map(resolveBond).filter(Boolean), n = bondCount(b), rel = s.rel?.[relOf(b.with)];
+    return jump(`tk-bond-${bi}`, (rs.length ? rs.map(r => bondLook(r.bond.name)[0]) : ["company"]).slice(0, 4), `<b>${escapeHtml(b.with || "Unnamed")}</b><small>${rs.map(r => escapeHtml(r.bond.name)).join(" + ") || "no type yet"}</small><small><span class="chip ${n > bondLimit(b) ? "bad" : "strong"}">${n} / ${bondLimit(b)} Moves</span>${rel ? ` <span class="chip">Depth ${relHas(rel)} / ${relNeed(rel)}</span>` : ""}</small>`, bondHue(b, bi));
+  });
+  const strugs = ["sc", ...(s.moreSc || []).map((_, i) => `moreSc.${i}`)].map(p => {
+    const sc = getField(p), st = R.struggles.find(x => x.name === sc?.type), t = st?.track;
+    return jump("tk-" + dotless(p), [st ? strugLook(st.name)[0] : "storm"], `<b>${st ? escapeHtml(st.name) : "Your Struggle"}</b><small>${st ? "Struggle" : "none chosen yet"}</small>${t ? `<small><span class="chip strong">${escapeHtml(t.label)} ${t.boxes ? `${+sc.track || 0} / ${t.boxes}` : +sc.fame || 0}</span></small>` : ""}`);
+  });
+  return `<div class="ties" data-keep>${bonds.join("")}${strugs.join("")}${jump("tk-resolve", ["joan"], "<b>Resolving it</b><small>Struggle Resolutions</small>")}</div>`;
+}
+
 function drawBondsStruggles() {
-  return `<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(440px, 100%), 1fr));gap:12px;align-items:start">`
-    + drawBondsCard()
-    + `<div style="display:flex;flex-direction:column;gap:12px">${drawStruggleCard()}${(sheet().moreSc || []).map((_, i) => drawStruggleCard(`moreSc.${i}`, i)).join("")}<button class="btn outline" data-action="struggle-add" title="Some Moves and abilities give you another Struggle">＋ Gain another Struggle</button>${drawStrugglesCard()}</div>`
-    + `</div>`;
+  const s = sheet(), arts = [...s.bonds.flatMap(b => b.types.map(resolveBond).filter(Boolean).map(r => bondLook(r.bond.name)[0])), "company", "storm", "joan", ...Object.values(BOND_LOOK).map(x => x[0]), ...Object.values(STRUG_LOOK).map(x => x[0])];
+  return `<div class="tk tk-ties">
+    ${tkBanner("company", "link", "Bonds &amp; Struggles", "The people you're tied to, and the secret that eats at you.")}
+    ${drawTies()}
+    ${tkRefs(["rel", "depth", "bonds", "strug", "Comfort or Support", "Aid Another", "Forge a Bond", "Make Camp"])}
+    ${tkTip("bonds")}
+    ${drawBondsCard()}
+    <div id="tk-sc">${drawStruggleCard()}</div>
+    ${(s.moreSc || []).map((_, i) => `<div id="tk-${dotless(`moreSc.${i}`)}">${drawStruggleCard(`moreSc.${i}`, i)}</div>`).join("")}
+    <div><button class="btn outline" data-action="struggle-add" title="Some Moves and abilities give you another Struggle">＋ Gain another Struggle</button></div>
+    <div id="tk-resolve">${drawStrugglesCard()}</div>
+    ${tkCredits(arts)}
+  </div>`;
 }
 
 /** Checks the starting Stat spread: Key Stat +2, then +1 +1 0 0 −1 on the other five (VIG is set by your class). */
@@ -12123,10 +12229,11 @@ function drawItemCard(p, inGrid) {
   if (shaped) {
     const cs = cellsOf(p);
     const cellsHtml = cs.map(([i, j]) => `<i class="shape-cell" style="left:${i / w * 100}%;top:${j / h * 100}%;width:${100 / w}%;height:${100 / h}%"></i>`).join("");
-    return `<div class="item-card shaped${kind}${selectedItem === p.uid ? " selected" : ""}" data-item="${escapeHtml(p.uid)}" style="${gridStyle}${col}" tabindex="0" aria-label="${escapeHtml(info.name)}">${cellsHtml}`
+    return `<div class="item-card shaped${kind}${selectedItem === p.uid ? " selected" : ""}" data-iv="${escapeHtml(p.uid)}" data-item="${escapeHtml(p.uid)}" style="${gridStyle}${col}" tabindex="0" aria-label="${escapeHtml(info.name)}">${cellsHtml}`
       + `<span class="item-name">${escapeHtml(p.custom?.name || info.name)}</span>${badge}</div>`;
   }
-  return `<div class="item-card${kind}${selectedItem === p.uid ? " selected" : ""}" data-item="${escapeHtml(p.uid)}" style="${gridStyle}${col}" tabindex="0" aria-label="${escapeHtml(info.name)}" title="${escapeHtml(p.custom?.name || info.name)}">`
+  return `<div class="item-card pic${w > h ? " lie" : ""}${kind}${selectedItem === p.uid ? " selected" : ""}" data-iv="${escapeHtml(p.uid)}" data-item="${escapeHtml(p.uid)}" style="${gridStyle}${col}" tabindex="0" aria-label="${escapeHtml(info.name)}" title="${escapeHtml(p.custom?.name || info.name)}">`
+    + itemPic(info)
     + `<span class="item-name">${escapeHtml(p.custom?.name || info.name)}</span>`
     + `<span class="item-brief">${tipTags(escapeHtml(stripMarks(brief)))}</span>`
     + `${badge}</div>`;
@@ -12143,8 +12250,12 @@ function drawSlotGroup(g) {
   const count = g.carrier || g.id === "body" ? `<span class="count">${takenCells(g.id).size} / ${g.w * g.h}</span>` : "";
   const only = g.only ? `<span class="count">${g.only} only</span>` : "";
 
-  return `<div class="slot-group">`
-    + `<div class="slot-group-name">${g.tip ? withTip(escapeHtml(g.name), g.tip) : escapeHtml(g.name)}${count}${only}</div>`
+  // What a carrier's own rules say about taking things out of it.
+  const rule = g.carrier ? carrierRow(g.name) : "", reach = /\*Search Your Pack\*/.test(rule) ? `<button class="chip" data-keep data-action="tk-move" data-n="Search Your Pack" title="In danger, taking something out needs this Move">Search Your Pack</button>` : /\bfree\b/i.test(rule) ? `<span class="chip">Free to reach</span>` : "";
+  const tip = g.tip || stripMarks(rule);
+
+  return `<div class="slot-group" id="iv-${escapeHtml(g.id.replace(":", "-"))}">`
+    + `<div class="slot-group-name">${rbIco(g.carrier ? "bag" : GROUP_ICONS[g.id] || "hand")} ${tip ? withTip(escapeHtml(g.name), tip) : escapeHtml(g.name)}${count}${only}${reach}</div>`
     + (g.cols ? `<div class="slot-names" style="grid-template-columns:repeat(${g.w},var(--cell-size))">${g.cols.map(c => `<span>${escapeHtml(c)}</span>`).join("")}</div>` : "")
     + `<div class="slots" data-group="${escapeHtml(g.id)}" style="grid-template-columns:repeat(${g.w},var(--cell-size))">${cells.join("")}${items}</div>`
     + `</div>`;
@@ -12535,7 +12646,8 @@ function mkSizeBox(p) {
 }
 let mkSizeOpen = false;
 /** The row of buttons that starts a new item. */
-const mkNewRow = () => `<div class="mk-new"><span class="label">Make my own</span>${MK_KINDS.map(([n, t]) => `<button class="btn small outline" data-action="item-create" data-kind="${n}" data-tip="${escapeHtml(t)}">${n}</button>`).join("")}</div>`;
+const MK_ICONS = { Weapon: "sword", Armor: "shirt", Item: "bag", Book: "book", Tool: "hammer", Carrier: "archive", Trinket: "ring", Potion: "flask" };
+const mkNewRow = () => `<div class="mk-new"><span class="label">Make my own</span>${MK_KINDS.map(([n, t]) => `<button class="btn small outline" data-action="item-create" data-kind="${n}" data-tip="${escapeHtml(t)}">${rbIco(MK_ICONS[n] || (/Magic/.test(n) ? "wand" : /Artifact/.test(n) ? "gem" : "spark"))} ${n}</button>`).join("")}</div>`;
 
 function drawItemDetail(p) {
   const info = itemInfo(p);
@@ -12555,11 +12667,12 @@ function drawItemDetail(p) {
       : `<div class="rules">${itemBoxes(formatRules(dt), p)}</div>`;
   }
 
+  let why = "";
   if (info.type === "Weapon" || info.type === "Armor") {
     const WHY2 = ["", "Sentimental", "It's my job / trade", "Family heirloom", "It's cursed or bound to me", "I'm a hoarder", "I swore an oath on it", "I don't know its worth", "Other (write below)"];
-    body += `<div class="why-sell"><span class="label" data-tip="Why wouldn't you sell this, at least not yet? Pick a reason or write your own.">Why you won't sell it</span><select class="write" data-item-field="why" aria-label="Why you won't sell it">${WHY2.map(x => `<option${(p.why || "") === x ? " selected" : ""}>${escapeHtml(x)}</option>`).join("")}</select><textarea class="write grow" rows="1" data-item-field="whyText" placeholder="In your words…">${escapeHtml(p.whyText || "")}</textarea></div>`;
+    why += `<div class="why-sell"><span class="label" data-tip="Why wouldn't you sell this, at least not yet? Pick a reason or write your own.">Why you won't sell it</span><select class="write" data-item-field="why" aria-label="Why you won't sell it">${WHY2.map(x => `<option${(p.why || "") === x ? " selected" : ""}>${escapeHtml(x)}</option>`).join("")}</select><textarea class="write grow" rows="1" data-item-field="whyText" placeholder="In your words…">${escapeHtml(p.whyText || "")}</textarea></div>`;
   }
-  body += `<label class="stack item-notes"><span class="label" data-tip="Your own notes about this item: history, who gave it to you, how you use it. The summary above stays separate.">My notes</span><textarea class="write grow" rows="2" data-item-field="notes" placeholder="Your notes on this item…">${escapeHtml(p.notes || "")}</textarea></label>`;
+  why += `<label class="stack item-notes"><span class="label" data-tip="Your own notes about this item: history, who gave it to you, how you use it. The summary above stays separate.">My notes</span><textarea class="write grow" rows="2" data-item-field="notes" placeholder="Your notes on this item…">${escapeHtml(p.notes || "")}</textarea></label>`;
   const maxUses = p.usesMax ?? info.uses;
   const uses = p.uses != null
     ? `<div class="row"><input class="write uses-name" data-item-field="usesName" data-soft="1" value="${escapeHtml(p.usesName || "")}" placeholder="Uses" aria-label="Name of these Uses (blank: Uses)"><button class="stepper-btn" data-action="uses" data-d="-1" aria-label="Spend a Use">−</button>`
@@ -12583,7 +12696,7 @@ function drawItemDetail(p) {
   const grip = hr === "either" ? `<div class="row"><span class="label" data-tip="**Versatile.** You can hold this in either hand. Say which one you're using it as right now.">Using it as</span>${["Primary", "Secondary"].map(g => `<button class="btn small ${((p.grip || (p.x >= 1 ? "Secondary" : "Primary")) === g) ? "" : "outline"}" data-action="grip-set" data-uid="${escapeHtml(p.uid)}" data-v="${g}">${g}</button>`).join("")}</div>` : "";
   const fam = info.base && !p.custom?.made ? RULES.items.filter(x => x.base === info.base && x.type === info.type) : [];
   const upgrade = fam.length > 1 ? `<div class="row"><span class="label">${withTip("Upgrade", "Switch this to another Grade of the same item. Position, notes and Uses stay.")}</span><select class="write" data-action-change="item-variant" id="variantSel" aria-label="Grade of this item">${fam.map(x => `<option value="${escapeHtml(x.name)}"${x.name === p.name ? " selected" : ""}>${escapeHtml(x.name)} (${typeof x.tier === "number" ? TIER_NAMES[x.tier] : x.tier})</option>`).join("")}</select></div>` : "";
-  const tagsEditor = grip + upgrade + (p.custom?.made ? "" : drawItemTags(p, info)) + myTagsEditor();
+  const tagsEditor = upgrade + (p.custom?.made ? "" : drawItemTags(p, info)) + myTagsEditor();
   const carrierExtra = info.type === "Carrier"
     ? `<div class="row"><span class="label">${withTip("Pack slots", "A carrier gives you pack slots. If a Move, upgrade or house rule gives it more, add them here.")}</span><span class="hint">${(CARRIER_GRIDS[p.name] ? CARRIER_GRIDS[p.name].w * CARRIER_GRIDS[p.name].h : "?")} base +</span><input class="write num" type="number" min="0" max="20" data-item-field="extraSlots" id="pe-extra" value="${+p.extraSlots || 0}" aria-label="Extra pack slots"><span class="hint">extra</span></div>` : "";
   const armorEquip = info.type === "Armor" && p.area === "body"
@@ -12604,9 +12717,10 @@ function drawItemDetail(p) {
   ].filter(Boolean).map(escapeHtml).join(" · ");
 
   return `<div class="item-detail">
-    <h3>${escapeHtml(p.custom?.name || info.name)}</h3>
-    <div class="hint">${meta}</div>
-    ${body}${tagsEditor}${carrierExtra}${armorEquip}${uses}<div class="stack" style="gap:4px;margin-top:4px">${counters}</div>${coin}${attuneRow(p, info)}
+    <div class="it-head">${itemPic(info)}<div><h3>${escapeHtml(p.custom?.name || info.name)}</h3><div class="hint keep">${meta}</div></div><button class="remove" data-keep data-action="item-close" aria-label="Close this item">×</button></div>
+    ${body}
+    <div class="it-now">${uses}${coin}${attuneRow(p, info)}${armorEquip}${grip}${carrierExtra}</div>
+    ${why}${tagsEditor}<div class="stack" style="gap:4px;margin-top:4px">${counters}</div>
     <div class="toolbar">
       ${(size === 2 || info.fw || info.shape) && footprint(p, 0)[0] !== footprint(p, 0)[1] ? `<button class="btn small outline" data-action="item-turn" data-tip="Stand it upright or lay it flat.">Turn</button>` : ""}
       ${p.area === "ground" || p.area === "haul"
@@ -12657,12 +12771,12 @@ function drawStartingGear(onBoard = false) {
     const ammo = info && /Ammo: /.test(info.details || "") ? `<span class="chip" data-tip="You also gain this Ammunition.">+ ${escapeHtml(info.details.match(/Ammo: ([A-Za-z' ]+?)(?: —|$| ·)/)?.[1] || "Ammunition")}</span>` : "";
     const why = sel && q.picks[key] && ["TH", "OP", "OS", "FW", "MD"].includes(key)
       ? `<div class="why-sell"><span class="label" data-tip="Why wouldn't you sell this starting gear, at least not yet? Pick a reason or write your own.">Why you won't sell it</span><select class="write" data-path="equip.why.${key}" aria-label="Why you won't sell it">${WHY.map(x => `<option${(q.why?.[key] || "") === x ? " selected" : ""}>${escapeHtml(x)}</option>`).join("")}</select>${textBox(`equip.whyText.${key}`, ' placeholder="In your words…"', "write")}</div>` : "";
-    return `<div class="row">${tickBox("equip.picks." + key, disabled, name)}<span style="min-width:190px">✦ ${escapeHtml(name)}</span>${dropdown("equip." + key, list, "Pick one")}${ammo}</div>${why}`;
+    return `<div class="row sg-row${q.picks[key] ? " on" : ""}">${tickBox("equip.picks." + key, disabled, name)}${itemPic(info || { type: /^(FW|MD)$/.test(key) ? "Armor" : "Weapon", cat: { TH: "Spears, Polearms & Staves", OP: "Swords", OS: "Shields", FW: "Featherweight", MD: "Medium" }[key] })}<span style="min-width:170px">${escapeHtml(name)}</span>${dropdown("equip." + key, list, "Pick one")}${ammo}</div>${why}`;
   };
 
   const otherItems = RULES.items.filter(x => x.type === "Item" && !x.blankinfo && !x.hidden && x.cat !== "Coin").map(x => x.name);
 
-  return section("startgear", label("secStartGear", "Starting Equipment"), `
+  const body = `
     ${ruleText("labels.equipIntro", { fallback: "Choose two weapons and one armor, all Common, and one carrier. A weapon with #Versatile (Secondary) counts as a One-Handed Secondary, and one with #Versatile (Primary) counts as a One-Handed Primary. If a weapon you choose uses Ammunition, you also gain that Ammunition." })}
     <div class="move-heading">Weapons · choose two <span class="hint">(${picked} of 2)</span></div>
     ${weapons.map(([k, n, l]) => choice(k, n, l, !q.picks[k] && picked >= 2)).join("")}
@@ -12678,7 +12792,79 @@ function drawStartingGear(onBoard = false) {
     <div class="row">${[0, 1].map(i => dropdown("equip.other." + i, otherItems, "Any item")).join("")}</div>
     ${canOracle() ? `<div class="oracle-only row"><span class="label" data-tip="**Oracle-Chosen Gear.** Only the Oracle sees this.">Oracle: starting gear</span><select class="write" data-path="gearRule" data-redraw="1" aria-label="Starting gear rule"><option value="">Normal</option><option value="none"${s.gearRule === "none" ? " selected" : ""}>No starting gear</option></select>${textBox("gearBlocked", ' placeholder="Blocked items, comma separated"', "write")}</div>` : (s.gearRule === "none" ? `<div class="notice">The Oracle has set this character to start with no gear.</div>` : (s.gearBlocked ? `<div class="notice">The Oracle blocked these from starting gear: ${escapeHtml(s.gearBlocked)}.</div>` : ""))}
     <button class="btn" data-action="give-starting-gear"${s.gearRule === "none" ? " disabled" : ""}>Put my starting gear in my inventory</button>
-  `, { notes: false, onBoard });
+  `;
+  return section("startgear", label("secStartGear", "Starting Equipment"), s.inv.length && !onBoard ? tkFold("startGear", "<b>Choose starting gear</b> <span class=\"hint\">You already carry things. Open this to pick again.</span>", body) : body, { notes: false, onBoard });
+}
+
+/** Which museum piece shows an item, and its symbol. A name can say more than the kind does. */
+const ITEM_LOOK = { Swords: ["sword", "sword"], "Knives & Small Blades": ["dagger", "sword"], "Fists & Gloves": ["gauntlet", "hand"], Axes: ["axe", "hammer"], "Clubs, Hammers & Maces": ["mace", "hammer"], "Torches & Lights": ["lamp", "flame"], Shields: ["shield", "shield"], "Whips & Flails": ["flail", "swirl"], "Spears, Polearms & Staves": ["spear", "sword"], Bows: ["arrows", "bow"], Crossbows: ["crossbow", "bow"], Firearms: ["pistols", "bolt"], "Slings & Thrown": ["thrown", "spark"], "Wands, Staves & Implements": ["wand", "wand"], "Off-Hand Foci": ["orb", "gem"], "Enchanted Weapons": ["enchanted", "wand"], Mobility: ["", "gear"],
+  Carrier: ["carrier", "bag"], Tool: ["tool", "hammer"], Book: ["book", "book"], "Potions & Consumables": ["potion", "flask"], "Tools & Wonders": ["ring", "ring"], "Arms & Armor": ["magicarms", "wand"], Artifact: ["artifact", "gem"], Coin: ["@gold", "coin"], Trinket: ["ring", "ring"] };
+function itemLook(info) {
+  const n = String(info.name || ""), type = info.type || "", cat = info.cat || "";
+  if (type === "Armor") { const c = /Heavy/.test(cat) ? "heavy" : /Medium/.test(cat) ? "medium" : /Feather/.test(cat) ? "feather" : /Heavy/.test(info.details || "") ? "heavy" : /Medium/.test(info.details || "") ? "medium" : "feather"; return [c, "shirt"]; }
+  if (type !== "Weapon" && type !== "Book") {
+    if (type === "Carrier") return /Quiver/i.test(n) ? ["arrows", "bow"] : ["carrier", "bag"];
+    if (/^Ammunition|\bArrows?\b|Quiver/i.test(n)) return ["arrows", "bow"];
+    if (/Books|Blueprints|Map\b|Letter/i.test(n)) return ["book", "scroll"];
+    if (/\bHorn\b/i.test(n)) return ["horn", "speech"];
+    if (/Provisions|Feast|Ration/i.test(n)) return ["@harvest", "leaf"];
+    if (/Bedroll|Tent\b/i.test(n)) return ["@campfire", "tent"];
+    if (/Anvil/i.test(n)) return ["@smith", "hammer"];
+    if (/Fishing/i.test(n)) return ["@gulf", "wave"];
+    if (/\bOrb\b/i.test(n)) return ["orb", "gem"]; if (/Wand|Rod\b/i.test(n)) return ["wand", "wand"]; if (/Shield/i.test(n)) return ["shield", "shield"];
+    if (/Axe\b/i.test(n)) return ["axe", "hammer"]; if (/Trident|Staff/i.test(n)) return ["spear", "sword"]; if (/\bArmor\b/i.test(n)) return ["heavy", "shirt"]; if (/Helm\b/i.test(n)) return ["@helm", "crown"];
+    if (isConsumable({ name: n, details: info.details }) || /Bottle|Jug/i.test(n)) return ["potion", "flask"];
+    if (info.gadget) return ["tool", "gear"];
+  }
+  return ITEM_LOOK[cat] || ITEM_LOOK[type] || [type === "Weapon" ? "sword" : "chest", type === "Weapon" ? "sword" : "bag"];
+}
+/** The picture of an item. "@" means one of the paintings. If it can't load, the symbol behind it shows. */
+function itemPic(info, cls = "iv-pic") {
+  const [k, icon] = itemLook(info), at = k[0] === "@" ? k.slice(1) : "";
+  return `<span class="${cls}" aria-hidden="true">${rbIco(icon)}${k ? `<img src="rules-art/${at ? at + "-s" : "it-" + k}.webp" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:50% ${at ? rbArtY(at) : ITEM_PICS[k][1]}%" onerror="this.remove()">` : ""}</span>`;
+}
+const GROUP_ICONS = { hands: "hand", worn: "hand", body: "shirt" };
+/** How fast you can take something out of a carrier, read from its rules. */
+const carrierRow = name => (tkGear("Carrying Items").split("\n").find(l => l.startsWith(`| **${name}** |`)) || "").split("|").slice(2, -1).join("|").trim();
+const itemName = p => p.custom?.name || itemInfo(p).name;
+const ivPlace = p => p.area === "ground" ? "Set down" : p.area === "haul" ? "Hauling" : slotGroups().find(g => g.id === p.area)?.name || "";
+let ivFind = "";
+/** The words an item is found by. */
+const ivWords = p => { const i = itemInfo(p); return [itemName(p), i.name, i.type, i.cat, (i.tags || []).join(" "), stripMarks(i.details || ""), p.cname, p.notes, p.ward].filter(Boolean).join(" ").toLowerCase(); };
+const ivHits = () => { const t = ivFind.trim().toLowerCase().split(/\s+/).filter(Boolean); return t.length ? sheet().inv.filter(p => { const w = ivWords(p); return t.every(x => w.includes(x)); }).sort((a, b) => t.some(x => itemName(b).toLowerCase().includes(x)) - t.some(x => itemName(a).toLowerCase().includes(x))) : []; };
+/** Marks what the find box finds, without drawing the page again. */
+function ivShowFound() {
+  const on = !!ivFind.trim(), hits = on ? ivHits() : [], ids = new Set(hits.map(p => p.uid));
+  document.querySelectorAll("#main .inventory [data-iv]").forEach(e => e.classList.toggle("iv-miss", on && !ids.has(e.dataset.iv)));
+  const out = $("#ivFound"); if (!out) return;
+  out.innerHTML = !on ? "" : hits.length ? hits.map(p => `<button class="fchip" data-action="iv-open" data-uid="${escapeHtml(p.uid)}">${escapeHtml(itemName(p))} <small>${escapeHtml(ivPlace(p))}</small></button>`).join("") : `<span class="hint keep">You don't carry that. Look in the Items list.</span>`;
+}
+document.addEventListener("input", e => { if (e.target.id === "ivFind") { ivFind = e.target.value; ivShowFound(); } });
+
+/** One line for an item, for the list view. */
+function drawItemRow(p) {
+  const info = itemInfo(p), n = +info.slots || 1;
+  const brief = info.type === "Trinket" ? [p.ward, p.drawback && p.drawback !== "none" ? p.drawback : ""].filter(Boolean).join(" · ") : info.blankinfo ? p.custom?.details || "" : p.cname || info.brief || "";
+  const left = p.coin != null ? `${+p.coin || 0}¢` : p.uses != null && p.uses !== "" ? `${p.uses}${(p.usesMax ?? info.uses) ? " / " + (p.usesMax ?? info.uses) : ""} ${p.usesName || "Uses"}` : "";
+  return `<button class="iv-row${selectedItem === p.uid ? " selected" : ""}" data-keep data-iv="${escapeHtml(p.uid)}" data-action="iv-open" data-uid="${escapeHtml(p.uid)}">${itemPic(info)}<span class="iv-t"><b>${escapeHtml(itemName(p))}</b><small>${escapeHtml(stripMarks(brief).replace(/\n/g, " · "))}</small>${info.type === "Weapon" || info.type === "Armor" ? `<small>${escapeHtml((info.tags || []).join(" "))}</small>` : ""}</span><span class="iv-r">${left ? `<span class="chip strong">${escapeHtml(left)}</span>` : ""}${p.attuned ? '<span class="chip">Attuned</span>' : ""}${n > 1 ? `<small>${n} slots</small>` : ""}</span></button>`;
+}
+function drawListGroup(id, name, icon, items, count = "") {
+  return `<div class="iv-group" id="iv-${escapeHtml(id.replace(":", "-"))}"><div class="slot-group-name">${rbIco(icon)} ${escapeHtml(name)}${count ? `<span class="count">${count}</span>` : ""}</div>${items.map(drawItemRow).join("") || '<span class="hint">Nothing here.</span>'}</div>`;
+}
+
+/** What you'd check mid-fight, in one row. Each one jumps to its place. */
+function drawKit() {
+  const s = sheet(), [used, total] = packSlots(), armor = equippedArmor(), hands = s.inv.filter(p => p.area === "hands").sort((a, b) => a.x - b.x), haul = haulUsed(), att = attunedCount(), cap = attuneMax();
+  const tile = (id, icon, name, body, cls = "") => `<button class="kit ${cls}" data-action="jump" data-id="${id}"><span class="label">${rbIco(icon)} ${name}</span>${body}</button>`;
+  const bar = (n, m) => `<i class="kit-bar"><i style="width:${m ? Math.min(100, n / m * 100) : 0}%"></i></i>`, au = armor && armor.uses != null ? `${armor.uses}${(armor.usesMax ?? itemInfo(armor).uses) ? " / " + (armor.usesMax ?? itemInfo(armor).uses) : ""} Uses` : "";
+  return `<div class="kits" data-keep>
+    ${tile("iv-hands", "hand", "In hand", `<b class="kit-n">${hands.map(p => escapeHtml(itemName(p))).join("<br>") || "Empty hands"}</b>`, "wide")}
+    ${tile("iv-body", "shirt", "Armor", `<b class="kit-n">${armor ? escapeHtml(itemName(armor)) : "None worn"}</b>${au ? `<small>${escapeHtml(au)}</small>` : ""}`)}
+    ${tile("iv-packs", "bag", "Packs", `<b>${used} / ${total}</b>${bar(used, total)}`, total && used >= total ? "full" : "")}
+    ${tile("iv-coin", "coin", "Coin", `<b>${coinTotal()}¢</b>`)}
+    ${tile("iv-attune", "ring", "Attuned", `<b>${att} / ${cap}</b>${bar(att, cap)}`)}
+    ${tile("iv-haul", "weight", "Hauling", `<b>${haul} / ${haulMax()}</b>${haul ? "<small>Encumbered</small>" : ""}`, haul ? "full" : "")}
+  </div>`;
 }
 
 function drawInventory() {
@@ -12691,42 +12877,63 @@ function drawInventory() {
   const open = selectedItem && s.inv.find(p => p.uid === selectedItem);
   const setDown = s.inv.filter(p => p.area === "ground");
   const hauling = s.inv.filter(p => p.area === "haul");
+  const asList = !!prefs.ivList;
 
   const ua = RULES.items.find(x => x.name === "Unarmed Strike");
   const uaPath = ua ? `items.${RULES.items.indexOf(ua)}.details` : "";
   const uaText = ua ? String(s.over?.[uaPath] ?? ua.details) : "";
-  const unarmed = ua ? `<div class="row unarmed"><span class="label">${withTip("Unarmed Strike", "Everyone always has an Unarmed Strike. It needs an empty Primary or Secondary slot, and it takes no pack slot.")}</span><span style="flex:1">${formatRules(uaText.replace(/^Common · /, "")).replace(/^<p>|<\/p>$/g, "")}</span><button class="btn small outline" data-edit="${uaPath}" data-scope="over" data-always="1" data-tip="Change your Unarmed Strike, for this character only (a Move, a Talent, claws, a house rule).">✎ Edit${s.over?.[uaPath] != null ? "ed" : ""}</button></div>` : "";
-  const coinRows = sheet().inv.map((p, i) => [p, i]).filter(([p]) => p.coin != null);
-  const coinBox = `<div class="coin-box"><div class="slot-group-name">${withTip("Coin", "Each Coin Purse holds up to 250 Coin and fills 1 slot. Loose Coin holds up to 25 per slot. Name each one so you know which is which.")}<span class="count">${coinTotal()}¢ carried</span></div>
+  const unarmed = ua ? `<div class="unarmed iv-box">${itemPic({ name: "Unarmed Strike", type: "Weapon", cat: "Fists & Gloves" })}<div><div class="slot-group-name">${withTip("Unarmed Strike", "Everyone always has an Unarmed Strike. It needs an empty Primary or Secondary slot, and it takes no pack slot.")}</div><span>${formatRules(uaText.replace(/^Common · /, "")).replace(/^<p>|<\/p>$/g, "")}</span></div><button class="btn small outline" data-edit="${uaPath}" data-scope="over" data-always="1" data-tip="Change your Unarmed Strike, for this character only (a Move, a Talent, claws, a house rule).">✎ Edit${s.over?.[uaPath] != null ? "ed" : ""}</button></div>` : "";
+  const coinRows = s.inv.map((p, i) => [p, i]).filter(([p]) => p.coin != null);
+  const coinBox = `<div class="coin-box iv-box" id="iv-coin"><div class="slot-group-name">${rbIco("coin")} ${withTip("Coin", "Each Coin Purse holds up to 250 Coin and fills 1 slot. Loose Coin holds up to 25 per slot. Name each one so you know which is which.")}<span class="count">${coinTotal()}¢ carried</span></div>
       ${coinRows.map(([p, i]) => { const cap = p.name === "Coin Purse" ? 250 : 25; return `<div class="coin-row${p.area === "ground" ? " dim" : ""}"><span class="chip">${p.name === "Coin Purse" ? "Purse" : "Loose"}</span>${textBox(`inv.${i}.cname`, `placeholder="${p.name === "Coin Purse" ? "Which purse? (belt, hidden, party fund…)" : "Where? (pocket, boot…)"}"`)}${stepper(`inv.${i}.coin`, 0, cap, v => v + "¢ / " + cap, "Coin")}${p.area === "ground" ? '<span class="hint">set down</span>' : ""}</div>`; }).join("") || '<div class="hint">No coin carried.</div>'}
       <div class="row" style="gap:6px"><button class="add-btn" data-action="add-item" data-name="Coin Purse">＋ Coin Purse</button><button class="add-btn" data-action="add-item" data-name="Loose Coin">＋ Loose Coin</button></div></div>`;
+  const attune = `<div class="iv-box" id="iv-attune"><div class="slot-group-name">${rbIco("ring")} ${withTip("Attunement", ATTUNE_TIP)}<span class="count">${attunedCount()} / ${attuneMax()}</span></div>${attuneSlots()}</div>`;
   const xs = s.extraSlots || {};
   const xsOn = Object.values(xs).some(v => +v > 0);
   const extraSlots = `<details class="extra-slots"${xsOn ? " open" : ""}><summary>${withTip("Extra slots", "For anything that gives you more places to hold or wear things: Four Arms, a prehensile tail, a second head, a strange body, a Move or a house rule. An extra hand holds a Secondary weapon or item (never a second Primary). Add only what something actually gives you.")}${xsOn ? ` <span class="hint">${[["hands", "hand"], ["worn", "limb"], ["trinkets", "trinket"], ["body", "body"]].filter(([k]) => +xs[k]).map(([k, n]) => `+${xs[k]} ${n}`).join(", ")}</span>` : ""}</summary>
     <div class="row wrap" style="gap:6px 16px">${[["hands", "Extra hands"], ["worn", "Extra Worn slots"], ["body", "Extra Body slots"]].map(([k, l]) => `<span class="row" style="gap:5px"><span class="label">${l}</span>${stepper(`extraSlots.${k}`, 0, 6, null, l)}</span>`).join("")}
     ${textBox("extraSlotsWhy", 'placeholder="Where they come from (Four Arms, a tail…)" style="flex:1;min-width:200px"')}</div></details>`;
-  const body = `<div class="hint">Drag a card to move it, or drag an item from the Items list straight into a slot. Tap a card to open it.</div>${unarmed}${coinBox}${extraSlots}
-    <div class="slot-groups">${groups.filter(g => !g.carrier).map(drawSlotGroup).join("")}</div>
-    ${groups.some(g => g.carrier)
-      ? `<div class="slot-groups">${groups.filter(g => g.carrier).map(drawSlotGroup).join("")}</div>`
-      : `<div class="notice">Put a carrier (Backpack, Frame Pack, Satchel, Belt Pouch, Quiver, Scabbard, Weapon Harness, Tool Roll, Potion Belt or Hidden Pocket) in a Body slot to open its slots.</div>`}
-    <div class="slot-group haul-group ${hauling.length ? "on" : ""}">
-      <div class="slot-group-name">${withTip("Hauling", "Carried, but not in a slot: a body over your shoulder, a chest in your arms, loot that won't fit your pack. You can haul up to Brawn + 2 items (a Big item counts as 2). While anything is here you're Encumbered: your Speed is 1, you can't Sneak Past, and every roll adds 1 Challenge die.")}<span class="count">${haulUsed()} / ${haulMax()}</span>${hauling.length ? `<span class="chip bad">Encumbered</span>` : ""}</div>
+
+  const packs = groups.filter(g => g.carrier), noPack = `<div class="notice">Put a carrier (Backpack, Frame Pack, Satchel, Belt Pouch, Quiver, Scabbard, Weapon Harness, Tool Roll, Potion Belt or Hidden Pocket) in a Body slot to open its slots.</div>`;
+  const haulName = `${rbIco("weight")} ${withTip("Hauling", "Carried, but not in a slot: a body over your shoulder, a chest in your arms, loot that won't fit your pack. You can haul up to Brawn + 2 items (a Big item counts as 2). While anything is here you're Encumbered: your Speed is 1, you can't Sneak Past, and every roll adds 1 Challenge die.")}<span class="count">${haulUsed()} / ${haulMax()}</span>${hauling.length ? `<span class="chip bad">Encumbered</span>` : ""}`;
+  const slots = `<div class="slot-groups">${groups.filter(g => !g.carrier).map(drawSlotGroup).join("")}</div>${extraSlots}
+    <div id="iv-packs">${packs.length ? `<div class="slot-groups">${packs.map(drawSlotGroup).join("")}</div>` : noPack}</div>
+    <div class="iv-two">
+    <div class="slot-group haul-group ${hauling.length ? "on" : ""}" id="iv-haul">
+      <div class="slot-group-name">${haulName}</div>
       <div class="set-down haul" data-group="haul">${hauling.map(p => drawItemCard(p)).join("") || '<span class="hint">Drag something here to carry it without a slot. You\'ll be Encumbered.</span>'}</div>
     </div>
     <div class="slot-group">
-      <div class="slot-group-name">${withTip("Set down", "Things you've put down or that don't fit. They aren't carried.")}<span class="count">${setDown.length}</span></div>
+      <div class="slot-group-name">${rbIco("ground")} ${withTip("Set down", "Things you've put down or that don't fit. They aren't carried.")}<span class="count">${setDown.length}</span></div>
       <div class="set-down" data-group="ground">${setDown.map(p => drawItemCard(p)).join("") || '<span class="hint">Nothing here.</span>'}</div>
-    </div>
-    ${mkNewRow()}
-    ${open ? drawItemDetail(open) : ""}`;
+    </div></div>`;
+  const inG = id => s.inv.filter(p => p.area === id).sort((a, b) => a.y - b.y || a.x - b.x);
+  const rows = `<div class="iv-lists">${groups.filter(g => !g.carrier && (g.id !== "worn" || inG("worn").length)).map(g => drawListGroup(g.id, g.name, GROUP_ICONS[g.id] || "hand", inG(g.id), g.id === "body" ? `${takenCells("body").size} / ${g.w * g.h}` : "")).join("")}
+    ${packs.map((g, i) => `${i ? "" : '<span id="iv-packs"></span>'}${drawListGroup(g.id, g.name, "bag", inG(g.id), `${takenCells(g.id).size} / ${g.w * g.h}${g.only ? ` · ${g.only} only` : ""}`)}`).join("") || `<div id="iv-packs">${noPack}</div>`}
+    <div class="iv-group" id="iv-haul"><div class="slot-group-name">${haulName}</div>${hauling.map(drawItemRow).join("") || '<span class="hint">Nothing here.</span>'}</div>${drawListGroup("ground", "Set down", "ground", setDown, String(setDown.length))}</div>${extraSlots}`;
 
-  return `<div class="inventory">
-    <div class="stack" style="gap:16px">
-      ${section("inventory", label("secInventory", "Inventory"), body, { extra: `<b class="caps-lbl">Packs</b> ${used}/${total} · <b class="caps-lbl">Coin</b> ${coinTotal()} · <b class="caps-lbl">Attuned</b> ${attunedCount()}/${attuneMax()}`, onBoard: false })}
-      ${drawStartingGear()}
+  const bar = `<div class="iv-bar" data-keep><div class="rb-find">${ico("search")}<input id="ivFind" class="write" type="search" placeholder="Find something you own" value="${escapeHtml(ivFind)}" aria-label="Find something you own" autocomplete="off"></div>
+    <div class="row iv-view" role="group" aria-label="How to show your items">${[["", "grid", "Slots"], ["1", "list", "List"]].map(([v, i, n]) => `<button class="fchip" data-action="iv-view" data-v="${v}" aria-pressed="${asList === !!v}">${rbIco(i)} ${n}</button>`).join("")}</div>
+    <button class="btn small iv-toadd" data-action="jump" data-id="iv-add">＋ Add an item</button></div><div id="ivFound" class="fchips" data-keep role="status"></div>`;
+  const body = `${bar}${s.inv.length ? "" : `<div class="callout">Your bag is empty. Pick your Starting Equipment, or add anything from the Items list.</div>`}${asList ? rows : `<div class="hint">Drag a card to move it, or drag an item from the Items list straight into a slot. Tap a card to open it.</div>${slots}`}
+    <div class="iv-two">${coinBox}${attune}</div>${unarmed}`;
+
+  setTimeout(ivShowFound, 0);
+  const start = drawStartingGear();
+  return `<div class="tk">
+    ${tkBanner("forge", "bag", "Inventory", "What you carry, where it sits and how fast you can reach it.")}
+    ${drawKit()}
+    ${tkRefs(["carry", "use", "armor", "coin", "attune", "Search Your Pack", "Ready or Stow", "Pass It Over", "Resupply", "Study a Book"])}
+    ${tkTip("inv")}
+    <div class="inventory">
+      <div class="iv-main">
+        ${s.inv.length ? "" : start}
+        ${section("inventory", label("secInventory", "Inventory"), body, { extra: `<b class="caps-lbl">Packs</b> ${used}/${total} · <b class="caps-lbl">Coin</b> ${coinTotal()} · <b class="caps-lbl">Attuned</b> ${attunedCount()}/${attuneMax()}`, onBoard: false })}
+        ${s.inv.length ? start : ""}
+      </div>
+      <div class="iv-side${open ? " has-open" : ""}">${open ? `<div class="iv-open">${drawItemDetail(open)}</div>` : ""}<div id="iv-add">${drawItemList(true)}</div></div>
     </div>
-    ${drawItemList(true)}
+    ${tkCredits(["forge", "gold", "harvest", "campfire", "smith", "gulf", "helm"], true)}
   </div>`;
 }
 
@@ -12804,8 +13011,7 @@ function drawItemList(beside) {
       ].filter(Boolean).map(escapeHtml).join(" · ");
 
       detail = `<div class="item-detail">
-        <h3>${escapeHtml(it.name)}</h3>
-        <div class="hint">${meta}</div>
+        <div class="it-head">${itemPic(it)}<div><h3>${escapeHtml(it.name)}</h3><div class="hint keep">${meta}</div></div></div>
         <div class="rules">${itemDetailHtml(it.details)}</div>
         <div class="toolbar">
           ${sheet() && tab === "inventory" ? `<button class="btn small" data-action="add-item" data-name="${escapeHtml(it.name)}">Add to my inventory</button>` : ""}
@@ -12825,6 +13031,7 @@ function drawItemList(beside) {
     const gear = x.type === "Armor" || x.type === "Weapon";
     const tg = gear ? (x.tags || []).slice(0, 5).map(t => { const tip = tagTip(t); return `<span class="tg${tip ? " tip" : ""}"${tip ? ` data-tip="${escapeHtml(tip)}"` : ""}>${escapeHtml(t)}</span>`; }).join("") : "";
     const btn = `<button class="library-item" data-open-item="${escapeHtml(x.name)}">`
+      + itemPic(x)
       + `<span class="n">${escapeHtml(x.name)}</span>`
       + `<span class="chip">${escapeHtml(typeof x.tier === "number" ? TIER_NAMES[x.tier] : x.type)}</span>`
       + `<span class="m">${escapeHtml(stripMarks(x.brief || x.cat || ""))}${gear && x.uses ? " · " + escapeHtml(x.uses) + " Uses" : ""}${gear && x.cost ? " · " + escapeHtml(coinTxt(x)) : ""}</span>`
@@ -12839,9 +13046,9 @@ function drawItemList(beside) {
       <select class="write" id="itemType" aria-label="Type">${typeOpts}</select>
       <select class="write" id="itemTier" aria-label="Grade">${tierOpts}</select>
     </div>
-    <div class="item-chips">${chipSet.map(c => `<button class="fchip${library.chips.includes(c) ? " on" : ""}" data-action="item-chip" data-c="${escapeHtml(c)}"${tagTip(c) ? ` data-tip="${escapeHtml(tagTip(c))}"` : ""}>${escapeHtml(c)}</button>`).join("")}${library.chips.length || library.cat ? `<button class="fchip" data-action="item-chip" data-c="">Clear</button>` : ""}</div>
+    ${tkFold("libWords", `<b>Filter by word</b>${library.chips.length ? ` <span class="chip strong">${library.chips.map(escapeHtml).join(", ")}</span>` : ""}`, `<div class="item-chips">${chipSet.map(c => `<button class="fchip${library.chips.includes(c) ? " on" : ""}" data-action="item-chip" data-c="${escapeHtml(c)}"${tagTip(c) ? ` data-tip="${escapeHtml(tagTip(c))}"` : ""}>${escapeHtml(c)}</button>`).join("")}${library.chips.length || library.cat ? `<button class="fchip" data-action="item-chip" data-c="">Clear</button>` : ""}</div>`)}
     ${[...new Set(RULES.items.filter(x => !x.hidden && (!library.type || x.type === library.type)).map(x => x.cat).filter(Boolean))].length < 60 ? `<select class="write" id="itemCat" aria-label="Weapon or item kind"><option value="">All kinds (Swords, Bows, Firearms…)</option>${[...new Set(RULES.items.filter(x => !x.hidden && (!library.type || x.type === library.type)).map(x => x.cat).filter(Boolean))].sort().map(c => `<option${library.cat === c ? " selected" : ""}>${escapeHtml(c)}</option>`).join("")}</select>` : ""}
-    ${sheet() && !editingRules ? mkNewRow() : ""}
+    ${sheet() && (beside || !editingRules) ? mkNewRow() : ""}
     ${editingRules ? `<div class="mk-new"><span class="label">New item for everyone</span>${MK_KINDS.map(([n, t]) => `<button class="gm-btn" data-action="item-rule-new" data-kind="${n}" data-tip="${escapeHtml(t)}">${n}</button>`).join("")}</div>` : ""}
     ${detail}
     <div class="library-list">
@@ -13304,8 +13511,9 @@ function rbNow() {
   if (rulesTab === "pages") { const at = Math.min(rulesSel.pages ?? 0, (R.pages || []).length - 1); return rbChapters().flatMap(c => c.pages).find(p => p.k.startsWith("pg:") && rbPgPage(p.k.slice(3)) === at)?.k || "pg:" + stripMarks((R.pages || [])[at]?.title || ""); }
   return rulesTab;
 }
+const rbCredit = art => (rbBook().credits || {})[art] || TAB_CREDITS[art];
 // how far down a picture its interesting part is, in percent
-const rbArtY = art => { const c = (rbBook().credits || {})[art]; return c && c[3] != null ? +c[3] : 32; };
+const rbArtY = art => { const c = rbCredit(art); return c && c[3] != null ? +c[3] : 32; };
 const rbImg = (art, small, cls = "") => art ? `<img class="${cls}" src="rules-art/${escapeHtml(art)}${small ? "-s" : ""}.webp" alt="" style="object-position:50% ${rbArtY(art)}%" ${small ? 'loading="lazy"' : ""} decoding="async" onerror="this.remove()">` : "";
 /** The text under one heading of a page ("" is the text before the first heading). */
 function rbPart(md, head) {
@@ -13392,8 +13600,80 @@ function rbOpenMove(name) {
   openDialog(m.name, `<div class="rb-move">${e2MoveCard(m, Math.max(0, gi), gs[gi])}</div><div class="toolbar"><button class="btn outline" data-action="dialog-close">Close</button></div>`);
 }
 // On a rules page, pressing a Move's name opens its card.
-document.addEventListener("click", e => { const m = e.target.closest?.(".rb .move-ref, .rb-move .move-ref"); if (m) { e.preventDefault(); rbOpenMove(m.textContent); } });
-document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.(".rb .move-ref")) rbOpenMove(e.target.textContent); });
+document.addEventListener("click", e => { const m = e.target.closest?.(".rb .move-ref, .rb-move .move-ref, .tk .move-ref"); if (m && !m.closest("[data-edit]")) { e.preventDefault(); rbOpenMove(m.textContent); } });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.(".rb .move-ref, .tk .move-ref")) rbOpenMove(e.target.textContent); });
+/* ---------- Pictures, banner, quick rules and tips for the Bonds & Struggles and Inventory tabs ---------- */
+Object.assign(RB_ICONS, {
+  shield: '<path d="M12 3c3 2 5.500 2.500 8 2.500C20 13 17.500 18 12 21 6.500 18 4 13 4 5.500 6.500 5.500 9 5 12 3Z"/><path d="M12 3v18"/>',
+  flask: '<path d="M10 3h4M11 3v6L5.500 18a2 2 0 0 0 1.800 3h9.400a2 2 0 0 0 1.800-3L13 9V3M8 15h8"/>',
+  bow: '<path d="M6 3c9 1 14 6 15 15M6 3l15 15M3 21 15 9M3 21l1-4M3 21l4-1"/>',
+  weight: '<path d="M7 9h10l3 11H4Z"/><circle cx="12" cy="6" r="3"/>',
+  ground: '<path d="M12 3v11M8 10l4 4 4-4M4 20h16"/>',
+  shirt: '<path d="M8 4 3 7l2 5 2-1v9h10v-9l2 1 2-5-5-3c-1 2-7 2-8 0Z"/>',
+  list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  grid: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
+  mask: '<path d="M4 6c5-2 11-2 16 0 0 8-3 13-8 14C7 19 4 14 4 6ZM7.500 10.500c1-1 2.500-1 3 0M13.500 10.500c.500-1 2-1 3 0M9 15c2 1 4 1 6 0"/>',
+});
+// Paintings used on these tabs: title, painter, date, and how far down the interesting part is (percent).
+const TAB_CREDITS = {
+  sulking: ["Sulking", "Edgar Degas", "ca. 1870", 40], aides: ["A General and His Aide-de-Camp", "Ernest Meissonier", "1869", 42], lute: ["A Woman Playing the Theorbo-Lute and a Cavalier", "Gerard ter Borch the Younger", "ca. 1658", 36],
+  socrates: ["The Death of Socrates", "Jacques Louis David", "1787", 46], steps: ["First Steps, after Millet", "Vincent van Gogh", "1890", 62], couple: ["Rubens, His Wife Helena Fourment, and Their Son Frans", "Peter Paul Rubens", "ca. 1635", 18],
+  brothers: ["The Metropolitan Museum of Art, object 438617", "", "", 26], dance: ["The Dance Class", "Edgar Degas", "1874", 50], revel: ["Merrymakers at Shrovetide", "Frans Hals", "ca. 1616–17", 30], choir: ["The Choir of the Capuchin Church in Rome", "François Marius Granet", "1814–15", 78],
+  mirror: ["The Metropolitan Museum of Art, object 436992", "", "", 36], sister: ["Breton Brother and Sister", "William Bouguereau", "1871", 24], tempest: ["Christ Asleep during the Tempest", "Eugène Delacroix", "ca. 1853", 48], skull: ["Still Life with a Skull and a Writing Quill", "Pieter Claesz", "1628", 40],
+  casement: ["Portrait of a Woman with a Man at a Casement", "Fra Filippo Lippi", "ca. 1440", 24], deerhunt: ["A Forest at Dawn with a Deer Hunt", "Peter Paul Rubens", "ca. 1635", 55], redboy: ["Manuel Osorio Manrique de Zuñiga", "Goya", "1787–88", 24], rome: ["Ancient Rome", "Giovanni Paolo Panini", "1757", 60],
+  toledo: ["View of Toledo", "El Greco", "ca. 1599–1600", 40], winter: ["The Metropolitan Museum of Art, object 437269", "", "", 62], magdalen: ["The Penitent Magdalen", "Georges de La Tour", "ca. 1640", 30], friedland: ["1807, Friedland", "Ernest Meissonier", "ca. 1861–75", 55],
+  masquerade: ["Gustavus Hamilton, Second Viscount Boyne, in Masquerade Costume", "Rosalba Carriera", "1730–31", 26], vanitas: ["Vanitas Still Life", "Edwaert Collier", "1662", 45],
+};
+// Real objects from the museum, one for each kind of item: the museum's number, and how far down to look.
+const ITEM_PICS = { sword: [25412, 58], dagger: [24907, 30], gauntlet: [22337, 40], axe: [24417, 45], mace: [21945, 22], lamp: [451183, 45], shield: [24902, 45], flail: [33867, 22], spear: [21949, 50], arrows: [24208, 40], crossbow: [22397, 45], pistols: [22382, 45], thrown: [32200, 40], wand: [26600, 55], orb: [249864, 50], enchanted: [31303, 38],
+  feather: [22605, 38], medium: [22848, 45], heavy: [35775, 26], carrier: [30397, 40], tool: [24926, 55], book: [27473, 50], potion: [245648, 65], ring: [465276, 55], magicarms: [24959, 50], artifact: [464825, 50], chest: [464046, 55], horn: [27365, 60] };
+const BOND_LOOK = { "Bitter Allies": ["sulking", "duel"], "Business Partners": ["smith", "coin"], "Comrades in Arms": ["aides", "sword"], Enthusiasts: ["lute", "star"], Idealists: ["socrates", "sun"], "Parent & Child": ["steps", "leaf"], Remembrance: ["tomb", "flame"], Rivals: ["joust", "flag"], "Romantic Partners": ["couple", "heart"], Siblings: ["brothers", "people"], "Student & Teacher": ["dance", "book"], Troublemakers: ["revel", "spark"], "Worshipper & Deity": ["choir", "crown"] };
+const STRUG_LOOK = { Amnesia: ["mirror", "cloud"], Betrayed: ["fortune", "crack"], Caretaker: ["sister", "heart"], Coward: ["tempest", "wave"], "Dark Whisperer": ["faust", "eye"], Disillusioned: ["medea", "drop"], Doomed: ["skull", "skull"], Cursed: ["knight", "swirl"], "Emotionally Scarred": ["melancholy", "crack"], "Folk Hero": ["joan", "crown"], "Forbidden Romance": ["casement", "ring"], Hunted: ["deerhunt", "compass"], Indebted: ["gold", "coin"], Innocent: ["redboy", "sun"], Loner: ["storm", "person"], "Lost Heritage": ["rome", "scroll"], "Ominous Dreams": ["toledo", "moon"], Pariah: ["winter", "boot"], Reformed: ["magdalen", "flame"], Renowned: ["friedland", "star"], "Secret Identity": ["masquerade", "mask"], "Treasure Obsession": ["vanitas", "gem"], Vengeful: ["bellona", "sword"] };
+const bondLook = name => BOND_LOOK[name] || ["company", "link"], strugLook = name => STRUG_LOOK[name] || ["storm", "flame"];
+
+/** Parts that fold, and stay as you left them when the page is drawn again. */
+const tkOpen = {};
+const tkFold = (key, sum, body, open = false, cls = "") => `<details class="tk-fold ${cls}" data-tk="${escapeHtml(key)}"${(tkOpen[key] ?? open) ? " open" : ""}><summary>${sum}</summary><div class="tk-in">${body}</div></details>`;
+document.addEventListener("toggle", e => { const k = e.target.dataset?.tk; if (k) tkOpen[k] = e.target.open; }, true);
+
+const tkBanner = (art, icon, title, line) => { const c = rbCredit(art); return `<header class="rb-banner tk-banner">${rbImg(art)}<div class="rb-title"><h2>${rbIco(icon)}<span>${title}</span></h2><p>${line}</p></div>${c ? `<small class="rb-cred">${escapeHtml(c[0])}${c[1] ? ", " + escapeHtml(c[1].replace(/ \(.*/, "")) : ""}</small>` : ""}</header>`; };
+const tkPic = (art, icon, name, more = "") => `<div class="rb-pic tk-pic">${rbImg(art, true)}<h4>${rbIco(icon)}<span>${escapeHtml(name)}</span></h4>${more}</div>`;
+const tkCredits = (arts, items) => `<details class="rb-credits"><summary>About the pictures</summary><p>All of them are in the public domain, from The Metropolitan Museum of Art's open collection.</p><ul>${[...new Set(arts)].map(rbCredit).filter(Boolean).map(([t, a, d]) => `<li><i>${escapeHtml(t)}</i>${a ? ", " + escapeHtml(a) : ""}${d ? ", " + escapeHtml(d) : ""}</li>`).join("")}${items ? `<li>The items are objects ${Object.values(ITEM_PICS).map(x => x[0]).join(", ")} in the museum's catalogue.</li>` : ""}</ul></details>`;
+
+/** Rules one tap away. The text comes from the rules pages, so it is never written twice. */
+const tkPage = t => (E2R().pages || []).find(p => p.title === t)?.md || "", tkGear = h => { const g = (R.pages || [])[rbPgPage("Gear")]?.text || ""; return (g.split(/^(?=## )/m).find(x => x.startsWith(`## ${h}\n`)) || "").replace(/^.*\n/, "").trim(); };
+const TK_REFS = {
+  rel: ["Relationships", "people", "moon", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Relationships"))), "e2:Relationships and Bonds"],
+  depth: ["Depth", "heart", "steps", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Depth"))), "e2:Relationships and Bonds"],
+  bonds: ["Bonds", "link", "company", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Bonds"))), "e2:Relationships and Bonds"],
+  strug: ["Struggles", "flame", "storm", () => e2md(rbText(rbPart(tkPage("Drives, Flaws and Struggles"), "Your Struggle"))), "e2:Drives, Flaws and Struggles"],
+  carry: ["Carrying and carriers", "bag", "wood", () => formatRules(tkGear("Carrying Items")), "pg:Gear"],
+  use: ["Using items", "flask", "smith", () => formatRules(tkGear("Items").split(/^\|/m)[0]), "pg:Gear"],
+  armor: ["How armor works", "shield", "armor", () => formatRules(tkGear("How Armor Works")), "pg:Gear"],
+  coin: ["Coin", "coin", "gold", () => e2md(rbText(tkPage("Coin"))), "e2:Coin"],
+  attune: ["Attunement", "ring", "ram", () => e2md(rbText(tkPage("Attunement"))), "e2:Attunement"],
+};
+/** A Move's full name: "Resupply" is "Resupply (1 Downtime)". */
+const tkMove = k => (E2R().moves || []).find(m => m.name === k || m.name.startsWith(k + " ("))?.name;
+/** A row of buttons: a key of TK_REFS opens that rule, any other name opens that Move's card. */
+const tkRefs = keys => `<div class="rb-on tk-refs" data-keep><span class="label">Quick rules</span>${keys.map(k => TK_REFS[k] ? `<button class="fchip" data-action="tk-ref" data-k="${k}">${rbIco(TK_REFS[k][1])} ${escapeHtml(TK_REFS[k][0])}</button>` : tkMove(k) ? `<button class="fchip tk-mv" data-action="tk-move" data-n="${escapeHtml(tkMove(k))}">${rbIco("hand")} ${escapeHtml(k)}</button>` : "").join("")}</div>`;
+function tkOpenRef(k) {
+  const [n, , art, html, go] = TK_REFS[k] || []; if (!n) return;
+  openDialog(n, `<div class="tk tk-dlg"><div class="tk-strip-pic">${rbImg(art)}</div><div class="rules e2-rules rb-sec">${html()}</div></div><div class="toolbar"><button class="btn" data-action="tk-go" data-k="${k}">Open in the Rules</button><button class="btn outline" data-action="dialog-close">Close</button></div>`, null, { wide: true });
+}
+
+/** Quick tips, one at a time. A pair is a line of a rules page, found by what it says. */
+const TK_TIPS = {
+  bonds: [["e2:Relationships and Bonds", /Being looked after/], ["e2:Relationships and Bonds", /added Depth, everyone/], ["e2:Relationships and Bonds", /Mixed Bonds/], ["e2:Relationships and Bonds", /\*\*Core Move/], "The pin on a Move puts it in At Hand on your sheet, so it's there when you need it.", "Say your answers out loud when you write them. The other player may want to change theirs."],
+  inv: [["Items", /One of each/], ["Items", /Using a consumable/], ["Items", /At 0 Uses/], ["Carrying Items", /Size/], ["Carrying Items", /\*\*Armor/], ["How Armor Works", /Restoring Uses/], ["e2:Coin", /Keeping it/], "Drag a card to move it, or drag an item from the Items list straight into a slot. Tap a card to open it.", "Looking for one thing? Type it in Find something you own, and everything else fades."],
+};
+const tkTipAt = {};
+function tkTip(id) {
+  const lines = TK_TIPS[id].map(t => { if (typeof t === "string") return t; const [from, re] = t, src = from.startsWith("e2:") ? rbText(tkPage(from.slice(3))) : tkGear(from); return (src.split("\n").find(l => re.test(l)) || "").replace(/^(?:[-✦] )/, ""); }).filter(Boolean);
+  if (!lines.length) return "";
+  return `<aside class="rb-tip tk-tip" data-keep>${rbIco("tip")}<div><b>Quick tip:</b> ${formatRules(lines[(tkTipAt[id] || 0) % lines.length])}</div><button class="btn small outline" data-action="tk-tip" data-k="${id}">Another tip</button></aside>`;
+}
+
 /** The front page. */
 function rbHome(chapters) {
   const all = chapters.flatMap(c => c.pages), first = rbBook().start.map(k => all.find(p => p.k === k)).filter(Boolean);
@@ -14168,7 +14448,9 @@ function landOn(name) {
   }, 120);
 }
 /** The item card opens above a long list: bring it into view. */
-const showItemDetail = () => setTimeout(() => { HOLD.moved = true; document.querySelector("#main .item-detail")?.scrollIntoView({ block: "nearest" }); }, 60);
+const showItemDetail = mine => setTimeout(() => { HOLD.moved = true; document.querySelector(mine ? "#main .iv-open" : "#main .item-detail:not(.iv-open *)")?.scrollIntoView({ block: "nearest" }); }, 60);
+/** After an item is closed, back to where it sits. */
+const showItemPlace = uid => setTimeout(() => { HOLD.moved = true; [...document.querySelectorAll("#main [data-iv]")].find(e => e.dataset.iv === uid)?.scrollIntoView({ block: "nearest" }); }, 60);
 let searchIndex = null;
 function openSearch() {
   closeSearch();
@@ -16204,6 +16486,31 @@ document.addEventListener("click", e => {
       s.bonds.push({ with: "", types: [], fields: {}, moves: {}, name: "", notes: "" });
       changed(true);
       break;
+    // --- Bonds & Struggles and Inventory tabs ---
+    case "tk-ref": tkOpenRef(el.dataset.k); break;
+    case "tk-move": rbOpenMove(el.dataset.n); break;
+    case "tk-tip": tkTipAt[el.dataset.k] = (tkTipAt[el.dataset.k] || 0) + 1; render(); break;
+    case "tk-go": {
+      const k = TK_REFS[el.dataset.k]?.[4] || ""; $("#modal").hidden = true; $("#modal").innerHTML = "";
+      tab = "rules"; rulesQuery = rbQuery = ""; rbMenu = false;
+      if (k.startsWith("pg:")) { rulesTab = "pages"; rulesSel.pages = rbPgPage(k.slice(3)); } else { rulesTab = "core"; rulesSel.e2 = rbE2Page(k.slice(3)); }
+      render({ top: true }); break;
+    }
+    case "tk-gallery": tkGallery(el.dataset.kind, el.dataset.ref, { bi: +(el.dataset.bi ?? -1), pfx: el.dataset.sc || "sc" }); break;
+    case "tk-pick": {
+      if (el.dataset.kind === "struggles") pickStruggle(el.dataset.sc, el.dataset.ref);
+      else {
+        let bi = +el.dataset.bi;
+        if (bi < 0) bi = s.bonds.push({ with: "", types: [], fields: {}, moves: {}, name: "", notes: "" }) - 1;
+        addBondType(bi, el.dataset.ref);
+      }
+      $("#modal").hidden = true; $("#modal").innerHTML = "";
+      changed(true); break;
+    }
+    case "depth-add": s.rel.push({ name: s.bonds[+el.dataset.bi].with.trim(), desc: "", depth: {} }); changed(true); break;
+    case "depth-clear": s.rel[+el.dataset.i].depth = {}; changed(true); break;
+    case "iv-view": prefs.ivList = !!el.dataset.v; store.set("bh-ui", prefs); render(); break;
+    case "iv-open": selectedItem = selectedItem === el.dataset.uid ? null : el.dataset.uid; render(); if (selectedItem) showItemDetail(true); break;
     case "bond-new-rules":
       R.bonds.push({ name: "New Bond", desc: "", fields: [], moves: [{ id: newId(), name: "Core Move", text: "" }] });
       saveRules(); indexRules(); render();
@@ -16485,10 +16792,12 @@ document.addEventListener("click", e => {
       }
       break;
     }
-    case "item-close":
-      selectedItem = null;
+    case "item-close": {
+      const was = selectedItem; selectedItem = null;
       render();
+      showItemPlace(was);
       break;
+    }
     case "wild-roll": { const list = R.wild?.d20 || [], r = list[e2Rand(list.length)], out = $("#wildOut"); if (r && out) out.innerHTML = `<div class="callout" style="margin-top:8px"><b>${escapeHtml(r.n)}.</b> ${formatRules(r.text)}</div>`; break; }
     case "item-read": {
       const p = s.inv.find(x => x.uid === selectedItem); if (!p) break;
@@ -17935,7 +18244,7 @@ document.addEventListener("change", e => {
     const cur = getField(pfx);
     const pick = R.struggles.find(x => x.name === t.value);
     if (pick && pick.name !== cur.type) {
-      setField(pfx, { type: pick.name, q: "", track: pick.track?.start ?? 0, fame: pick.track?.start ?? 1, opts: {} });
+      pickStruggle(pfx, pick.name);
     } else if (!pick && t.value === "") {
       if (cur.type && !confirm("Erase this Struggle and its progress?")) { changed(true); return; }
       setField(pfx, { type: "", q: "", track: 0, fame: 1, opts: {} });
@@ -18441,6 +18750,7 @@ document.addEventListener("pointerup", e => {
     if (d.kind === "item" && !d.fresh) {
       selectedItem = selectedItem === d.p.uid ? null : d.p.uid;
       render();
+      if (selectedItem) showItemDetail(true);
     }
     return;
   }
