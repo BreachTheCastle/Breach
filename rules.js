@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798158547297,
-  "version": "v2.83",
-  "vname": "First Steps"
+  "stamp": 1798159144646,
+  "version": "v2.84",
+  "vname": "Said Simply"
  },
  "ref": {
   "notes": {
@@ -222,18 +222,18 @@ window.BH_RULES = {
    ]
   },
   "strug": {
-   "intro": "When you resolve a Struggle, choose one of the rewards:",
+   "intro": "When you resolve a Struggle, choose 1 reward:",
    "opts": [
     [
-     "Gain one Level Up (keeping marked Experience).",
+     "*Level Up* once, and keep your marked Experience.",
      0
     ],
     [
-     "Broaden Your Training. Gain a new Path and its Starting Move.",
+     "**Broaden Your Training:** gain a new Path and its Starting Move.",
      1
     ],
     [
-     "Unlock your Moment of Heroism. When you use it, take control of your character's narrative for one final feat that dramatically changes the world or how it could leave a lasting impact on other #Players. Then decide how your character's story ends, whether through retirement, death, or another conclusion of your choice.",
+     "**Moment of Heroism:** once, take control of your character's story for one last feat that changes the world, or marks the other #Players for good. Then say how your story ends: retirement, death or something else.",
      1
     ]
    ]
@@ -12574,10 +12574,10 @@ window.BH_RULES = {
      {
       "name": "Shards",
       "kind": "+/-",
-      "text": "Once per Session, when you would **Reach Your Limit**, you can mark 1 Memory instead. A memory floods back in the middle of the crisis: describe a flashback that shows how you survived something like this before, then act on it.\n✦ **Clear all your Conditions.** You don't act out an outburst or gain a Flaw.\n✦ Mark 1 Experience.\n✦ **The price:** the Oracle brings someone or something from your old life into the Scene, like a face that knows you, an old debt, or an enemy's mark."
+      "text": "Once per Session, when you'd *Reach Your Limit*, mark 1 Memory instead. Describe a flashback to a time you survived something like this, then act on it:\n✦ Clear all your Conditions\n✦ Mark 1 Experience\n✦ The Oracle brings someone or something from your old life into the Scene, like a face that knows you, an old debt or an enemy's mark"
      }
     ],
-    "note": "When you reach 5 Memories, the picture of your past is complete; confess a truth as terrible or wonderful as you wish, then resolve this Struggle. (see Reveal Your Struggle for details).",
+    "note": "At 5 Memories, your past is complete. Confess a truth as terrible or wonderful as you like, then resolve this Struggle (see *Reveal Your Struggle*).",
     "track": {
      "label": "Memories",
      "boxes": 5,
@@ -12586,72 +12586,72 @@ window.BH_RULES = {
    },
    {
     "name": "Betrayed",
-    "desc": "A dearly beloved double-crossed you, and you’ve never been able to trust again",
+    "desc": "A dearly beloved double-crossed you, and you've never been able to trust again.",
     "questions": "Who was the betrayer to you? How did they betray you? How can you heal that wound?",
     "moves": [
      {
       "name": "Driven",
       "kind": "+",
-      "text": "Once per Scene, you can lose 1 HP to ignore all Condition penalties for your next roll."
+      "text": "Once per Scene, lose 1 HP to ignore all your Condition penalties on your next roll."
      },
      {
       "name": "Hurting",
       "kind": "+",
-      "text": "When you Comfort or Support (or receive it), you may also ask, “Did I tell them about my betrayer?”. If “Yes”, the comforted gets an extra option."
+      "text": "When you give or receive *Comfort or Support*, also ask, \"Did I tell them about my betrayer?\" On a \"Yes\", the one comforted chooses 1 more."
      },
      {
       "name": "Wary",
       "kind": "-",
-      "text": "When you gain Depth with another #Being, take 1 Condition (Exhausted or Torn)."
+      "text": "When you gain Depth with another #Being, take **1 Condition** (Exhausted or Torn)."
      }
     ]
    },
    {
     "name": "Caretaker",
-    "desc": "You travel with an #Being who depends on you for aid or guidance",
+    "desc": "You travel with a #Being who depends on you for aid or guidance.",
     "questions": "Why does this person depend on you so much? Do they know how much you do for them? How do they tax your patience?",
     "moves": [
      {
       "name": "Biggest Fan",
       "kind": "+",
-      "text": "When you give or receive Comfort or Support alongside your dependent, treat one \"No\" as if it were a \"Yes\"."
+      "text": "When you give or receive *Comfort or Support* alongside your dependent, count one \"No\" as a \"Yes\"."
      },
      {
       "name": "Watchful Eye",
       "kind": "+",
-      "text": "When you worry about your dependent, you may take 1 Condition (Exhausted or Torn) to ask the Oracle a question about their location, activities, or wellbeing, and they will answer truthfully. When you End the Session, if you feel your dependent mostly did what you wanted, mark 1 Experience."
+      "text": "When you worry about your dependent, take **1 Condition** (Exhausted or Torn) to ask the Oracle 1 question about where they are, what they're doing or how they feel. The answer is true.\n\nWhen you *End the Session*, mark 1 Experience if your dependent mostly did what you wanted."
      },
      {
       "name": "Troublesome",
       "kind": "-",
-      "text": "When you hurt or fail to protect your dependent (Oracle's call), take 1 Condition (Exhausted or Torn)."
+      "text": "When you hurt your dependent or fail to protect them (Oracle's call), take **1 Condition** (Exhausted or Torn)."
      }
     ]
    },
    {
     "name": "Coward",
-    "desc": "Most adventurers are used to frequent dangers and near death experiences. You are not one of them",
+    "desc": "Most adventurers are used to frequent dangers and near death experiences. You are not one of them.",
     "questions": "Who did you once abandon? How do you try to fight your fears? How do you (over)compensate for them?",
     "moves": [
      {
       "name": "Flinch",
       "kind": "-",
-      "text": "When real danger first threatens you in a Scene, mark Frightened (the box on this Struggle). While Frightened, you add 1 Setback die to your first attack each Scene."
+      "text": "When real danger first threatens you in a Scene, mark Frightened. While Frightened, your first attack each Scene adds 1 Setback die."
      },
      {
       "name": "Skittish",
       "kind": "+",
-      "text": "While Frightened, you add 1 Boost die to rolls made to flee or hide from danger, and *once per Session*, when you make such a roll, mark 1 Experience."
+      "text": "While Frightened, add 1 Boost die to rolls to flee or hide from danger. Once per Session, when you make such a roll, mark 1 Experience."
      },
      {
       "name": "Brave Face",
       "kind": "+",
-      "text": "You may clear Frightened (and its box) by landing the final blow on an enemy, or taking credit for such a blow."
+      "text": "Land the final blow on an enemy, or take credit for one, to clear Frightened."
      },
      {
       "name": "Terrified",
       "kind": "-",
-      "text": "When you mark Frightened, and when you take 1 Condition while already Frightened (other than from this Move), take 1 more Condition (Afraid or Torn)."
+      "text": "When you mark Frightened, take **1 Condition** (Afraid or Torn). While Frightened, each Condition you take from anything but this Move costs you 1 more (Afraid or Torn)."
      }
     ],
     "track": {
@@ -12662,18 +12662,18 @@ window.BH_RULES = {
    },
    {
     "name": "Dark Whisperer",
-    "desc": "A voice tells you truths you couldn’t know—and lies you can’t discern",
+    "desc": "A voice tells you truths you couldn't know—and lies you can't discern.",
     "questions": "How does the voice communicate with you? Which other #Player did they warn you about? How did they help you when no one else could?",
     "moves": [
      {
       "name": "Shoulder Devil",
       "kind": "+",
-      "text": "Your Dark Whisperer is a #Nonplayer that no one else can perceive and that you can’t Sense Motive against. When you ask your Dark Whisperer a question, they will usually tell you the truth or what they want you to do next. If you accept their words, add 1 Boost die to your next roll, but mark a Whisper. While all 5 Whispers are marked, you can't accept their words for 1 Boost die until you try to reject them."
+      "text": "Your Dark Whisperer is a #Nonplayer only you can perceive, and you can't *Sense Motive* on them. Ask them a question, and they usually tell you the truth, or what they want you to do next.\n\nIf you accept their words, mark 1 Whisper and add 1 Boost die to your next roll. With all 5 Whispers marked, you can't do this until you try to reject them."
      },
      {
       "name": "Shadow Puppet",
       "kind": "-",
-      "text": "When you try to reject your Dark Whisperer's words, roll **Willpower** with a training word that fits. Traits and Ancestry don't apply. The Difficulty is **1 {difficulty} die for each Whisper** you have (at most 5). Then erase your Whispers.\n\n@success You shut them down.\n@plus They stay quiet until you next *Make Camp*.\n@threat But their words echo in your mind: take Afraid or Torn.\n@failure You obey them, perhaps without realizing it. The Oracle makes a hard Move. Mark 1 Experience.\n@advantage But a #Companion notices, and can try to stop you.\n@worse And you start again with 1 Whisper.\n@triumph Choose 1:\n\n- *Slip of the tongue:* they give away 1 thing they want\n- *Clear head:* clear 1 Condition\n\n@despair They speak through you, out loud, to whoever is there."
+      "text": "When you try to reject your Dark Whisperer's words, roll **Willpower** with a training word that fits. Ancestry and Traits don't apply. The Difficulty is **1 {difficulty} die for each Whisper** marked. Then erase your Whispers.\n\n@success You shut them down.\n@plus They stay quiet until you next *Make Camp*.\n@threat But their words stay with you: take Afraid or Torn.\n@failure You obey them, perhaps without realizing it. The Oracle makes a hard Move. Mark 1 Experience.\n@advantage But a #Companion notices, and can try to stop you.\n@worse And you start again with 1 Whisper.\n@triumph Choose 1:\n\n- *Slip of the tongue:* they give away 1 thing they want\n- *Clear head:* clear 1 Condition\n\n@despair They speak through you, out loud, to whoever is there."
      }
     ],
     "track": {
@@ -12684,40 +12684,40 @@ window.BH_RULES = {
    },
    {
     "name": "Disillusioned",
-    "desc": "You were once a true believer, a champion, a paragon. No more",
+    "desc": "You were once a true believer, a champion, a paragon. No more.",
     "questions": "What was the cause? What defeat or revelation showed you the meaninglessness of it all? Is there any way to make you believe again?",
     "moves": [
      {
       "name": "Cynic",
       "kind": "+",
-      "text": "You can always ask one extra question when you Sense Motive, even on a Failure. You also add 1 Boost die to Face the Odds when you try to overcome deceptions of any kind."
+      "text": "When you *Sense Motive*, ask 1 more question, even on a Failure. Add 1 Boost die when you *Face the Odds* to overcome a deception."
      },
      {
       "name": "Pessimist",
       "kind": "-",
-      "text": "You can't **Aid Another** for a plan you think will fail (say so out loud) unless you first take 1 Condition (Exhausted or Torn). When you Comfort or Support someone, they get one less option."
+      "text": "When you think a plan will fail, say so. You can't *Aid Another* with it unless you first take **1 Condition** (Exhausted or Torn).\n\nWhen you *Comfort or Support* someone, they choose 1 less."
      }
     ]
    },
    {
     "name": "Doomed",
-    "desc": "A terrible affliction will claim your life (or worse), unless you can find a cure",
+    "desc": "A terrible affliction will claim your life (or worse), unless you can find a cure.",
     "questions": "How were you afflicted? What are the symptoms so far? What dubious lead do you have on a potential cure?",
     "moves": [
      {
       "name": "Good Days",
       "kind": "+",
-      "text": "When you End the Session, ask the group “Did I learn more about my affliction, or made notable progress towards a cure?” If “Yes”, mark 1 Experience, clear a Condition, and clear 1 Doom."
+      "text": "When you *End the Session*, ask the group, \"Did I learn more about my affliction, or make real progress toward a cure?\" On a \"Yes\", mark 1 Experience, clear 1 Condition and clear 1 Doom."
      },
      {
       "name": "Bad Days",
       "kind": "-",
-      "text": "If the answer to the question above is “No”, mark 1 Doom and take 1 Condition (Exhausted or Torn). \nDoom starts at 0 and represents your affliction’s progress. At 5 Doom, it's too late for a cure; your affliction will claim you next session."
+      "text": "On a \"No\" to *Good Days*, mark 1 Doom and take **1 Condition** (Exhausted or Torn). At 5 Doom, it's too late for a cure, and your affliction claims you next Session."
      },
      {
       "name": "Not Like This",
       "kind": "+",
-      "text": "When you would Face Death, you may instead Invoke Your Doom — Say how your affliction (or how others view it) helps you survive, then mark 1 Doom and regain 1 HP. You know it wasn’t your time—yet."
+      "text": "When you'd *Face Death*, say how your affliction, or how others see it, helps you survive. Mark 1 Doom and regain 1 HP instead."
      }
     ],
     "track": {
@@ -12734,12 +12734,12 @@ window.BH_RULES = {
      {
       "name": "Turn It Loose",
       "kind": "+",
-      "text": "Once per Scene, when your curse would cause you trouble, you may take 1 Condition (Afraid or Torn) to turn it on a #Being, #Object, or place within #Room instead. Say what it looks like; the Oracle says what it does to them."
+      "text": "Once per Scene, when your curse would cause you trouble, take **1 Condition** (Afraid or Torn) to turn it on a #Being, #Object or place within #Room instead. You say what it looks like, and the Oracle says what it does."
      },
      {
       "name": "Acting Up",
       "kind": "-",
-      "text": "When your curse acts up at a bad moment (Oracle's call, once per Session, or as part of a Move), take 1 Condition (Afraid or Torn). The Oracle describes the trouble it causes."
+      "text": "When your curse acts up at a bad moment (Oracle's call, once per Session or as part of a Move), take **1 Condition** (Afraid or Torn). The Oracle says what trouble it causes."
      }
     ]
    },
@@ -12751,46 +12751,46 @@ window.BH_RULES = {
      {
       "name": "Don't Provoke Me",
       "kind": "+",
-      "text": "You add 1 Boost die to rolls intended to directly prevent or de-escalate violence."
+      "text": "Add 1 Boost die to rolls to directly prevent or calm violence."
      },
      {
       "name": "Instincts",
       "kind": "-",
-      "text": "Once per scene, when you get hurt or witness unexpected violence, choose one instinct below. Until the violence is over or the scene ends, when you act in a way that doesn't follow this instinct, take 1 Condition (Exhausted or Angry). \n\n✦ Fight: charge, attack, throw, destroy\n✦ Flee: hide, escape, run, fortify\n✦ Freeze: stop, stare, follow orders, hold tightly"
+      "text": "Once per Scene, when you get hurt or see unexpected violence, choose 1 instinct. Until the violence or the Scene ends, each time you act against it, take **1 Condition** (Exhausted or Angry):\n✦ *Fight:* charge, attack, throw or destroy\n✦ *Flee:* hide, escape, run or fortify\n✦ *Freeze:* stop, stare, follow orders or hold on tight"
      }
     ]
    },
    {
     "name": "Folk Hero",
-    "desc": "You once saved a humble community all on your own, and some now see you as a symbol of hope",
+    "desc": "You once saved a humble community all on your own, and some now see you as a symbol of hope.",
     "questions": "What heroic deed did you accomplish in your community? What did you lose? What prophecy of your heroic future have you heard?",
     "moves": [
      {
       "name": "Inspiring Presence",
       "kind": "+",
-      "text": "Anybody who isn’t a noble or someone with power will treat you as family, offering you shelter & whatever resources they have. When you Protect Another to defend ordinary people, on a Success, you can have another #Player clear a Condition (instead of the other options)."
+      "text": "Anyone who isn't a noble or powerful treats you as family, and shares their shelter and what they have.\n\nWhen you *Protect Another* to defend ordinary people, on a Success you can have another #Player clear 1 Condition instead of choosing from the list."
      },
      {
       "name": "Weight of Duty",
       "kind": "-",
-      "text": "When you refuse a chance to help the common folk, take 1 Condition (Exhausted or Torn)."
+      "text": "When you refuse a chance to help ordinary people, take **1 Condition** (Exhausted or Torn)."
      }
     ]
    },
    {
     "name": "Forbidden Romance",
-    "desc": "You and a #Nonplayer are deeply in love, but you must remain apart",
+    "desc": "You and a #Nonplayer are deeply in love, but you must remain apart.",
     "questions": "Who is your loved one? What impossible obstacle stands in your way? What far-fetched solution could bring you together?",
     "moves": [
      {
       "name": "The Power of Love",
       "kind": "+",
-      "text": "Once per session, when you share a memory of your loved one with another #Player, clear Conditions equal to your Depth with them (min 1)."
+      "text": "Once per Session, share a memory of your loved one with another #Player to clear Conditions equal to your Depth with them (at least 1)."
      },
      {
       "name": "Soft Spot",
       "kind": "-",
-      "text": "When you get news that your beloved is in danger, take 1 Condition (Angry or Exhausted), plus another one if you don’t immediately drop everything to go and try saving them."
+      "text": "When you hear that your loved one is in danger, take **1 Condition** (Angry or Exhausted). If you don't drop everything at once to try to save them, take 1 more."
      }
     ]
    },
@@ -12802,12 +12802,12 @@ window.BH_RULES = {
      {
       "name": "Catch Me If You Can",
       "kind": "+",
-      "text": "When the Oracle or a #Foe would give you a Condition, you may mark Heat instead. How do you leave evidence of your presence behind? When you Enjoy Downtime, you may pay 100 Coin to erase your Heat."
+      "text": "When the Oracle or a #Foe would give you a Condition, you can mark 1 Heat instead. Say what trace of you is left behind.\n\nWhen you *Enjoy Downtime*, you can pay 100 Coin to erase your Heat."
      },
      {
       "name": "Reckoning",
       "kind": "-",
-      "text": "When you reach 3 Heat, or Make Camp with 1 or more Heat, roll +Heat then erase your Heat. This is your hunters' roll, so their Success is your bad luck. You mark no Experience for it.\n\n@success Hunters arrive in force, here and now.\n@plus They came prepared for you: your first Move against them adds 1 {setback} die.\n@threat But you have a chance to act before they spot you.\n@failure They get close to finding you, but you slip away. Nothing else happens.\n@advantage But they pick up your trail: start again with 1 Heat.\n@worse And they run off the wrong way: ignore the next Heat you would mark.\n@triumph Their leader is with them, or on the way.\n@despair They fight among themselves. One of them would sell out the rest."
+      "text": "When you reach 3 Heat, or *Make Camp* with any Heat, roll +Heat, then erase it. It's your hunters' roll: their Success is your bad luck, and you mark no Experience.\n\n@success Hunters arrive in force, here and now.\n@plus They came prepared for you: your first Move against them adds 1 {setback} die.\n@threat But you have a chance to act before they spot you.\n@failure They get close to finding you, but you slip away. Nothing else happens.\n@advantage But they pick up your trail: start again with 1 Heat.\n@worse And they run off the wrong way: ignore the next Heat you would mark.\n@triumph Their leader is with them, or on the way.\n@despair They fight among themselves. One of them would sell out the rest."
      }
     ],
     "track": {
@@ -12824,12 +12824,12 @@ window.BH_RULES = {
      {
       "name": "Keep Digging",
       "kind": "+",
-      "text": "When you would spend Coin, you may instead mark 1 Debt for every 100 Coin (or part of it), which represents additional dues beyond what you first owed. When you give your creditor something they really want (Oracle's call), reset Debt to 0."
+      "text": "When you'd spend Coin, you can mark 1 Debt for every 100 Coin instead (round up). It's on top of what you first owed.\n\nWhen you give your creditor something they really want (Oracle's call), clear all your Debt."
      },
      {
       "name": "Collectors",
       "kind": "-",
-      "text": "After you Enjoy Downtime, agents of your creditor approach; roll +Debt. This is your creditor's roll, so their Success is your bad luck. You mark no Experience for it.\n\n@success They want something big, and are prepared to force your hand.\n@plus They know where you sleep, and who you care about.\n@threat But they only want a small favor or item. Take Exhausted or Torn if you refuse.\n@failure They only want to remind you of what you owe.\n@advantage But they look over what you carry, and remember it.\n@worse And they let something slip that you could use against your creditor.\n@triumph Your creditor comes in person.\n@despair One of them is tired of the job, and would help you for a price."
+      "text": "After you *Enjoy Downtime*, your creditor's agents come. Roll +Debt. It's your creditor's roll: their Success is your bad luck, and you mark no Experience.\n\n@success They want something big, and are prepared to force your hand.\n@plus They know where you sleep, and who you care about.\n@threat But they only want a small favor or item. Take Exhausted or Torn if you refuse.\n@failure They only want to remind you of what you owe.\n@advantage But they look over what you carry, and remember it.\n@worse And they let something slip that you could use against your creditor.\n@triumph Your creditor comes in person.\n@despair One of them is tired of the job, and would help you for a price."
      }
     ],
     "track": {
@@ -12840,52 +12840,52 @@ window.BH_RULES = {
    },
    {
     "name": "Innocent",
-    "desc": "You're new to this life, and are still figuring out yourself and the world",
+    "desc": "You're new to this life, and are still figuring out yourself and the world.",
     "questions": "What other #Being first took you in? What do you accept without question? What do you endlessly interrogate?",
     "moves": [
      {
       "name": "Wide-Eyed",
       "kind": "+",
-      "text": "Once per session, when another #Player receives Comfort or Support within #Room of you, you can also receive the same number of benefits (though you can make different choices)."
+      "text": "Once per Session, when another #Player within #Room receives *Comfort or Support*, you receive as many benefits as they do. You can choose different ones."
      },
      {
       "name": "Impressionable",
       "kind": "-",
-      "text": "Once per scene, when you reject the words of a #Player or #Nonplayer, take 1 Condition (Ashamed or Exhausted)."
+      "text": "Once per Scene, when you reject what a #Player or #Nonplayer tells you, take **1 Condition** (Ashamed or Exhausted)."
      }
     ]
    },
    {
     "name": "Loner",
-    "desc": "You’re a misunderstood renegade who doesn't need any friends...right?",
+    "desc": "You're a misunderstood renegade who doesn't need any friends...right?",
     "questions": "What is your (presumably tragic) backstory? How did the last person who got close to you suffer or betray you?",
     "moves": [
      {
       "name": "Guarded",
       "kind": "+",
-      "text": "When you use or receive Comfort or Support, you may also answer 'Did I show that I really do care?' If \"Yes\", the comforted gains a benefit like the other questions. If \"No\", you mark 1 Experience."
+      "text": "When you give or receive *Comfort or Support*, also ask, \"Did I show that I really do care?\" On a \"Yes\", the one comforted chooses 1 more. On a \"No\", mark 1 Experience."
      },
      {
       "name": "Aloof",
       "kind": "-",
-      "text": "Forge a Bond requires 1 additional Depth from both you and the other #Player."
+      "text": "*Forge a Bond* takes 1 more Depth from both you and the other #Player."
      }
     ]
    },
    {
     "name": "Lost Heritage",
-    "desc": "You search for your people (or whatever’s left of them), lost long ago to conquering or catastrophe",
-    "questions": "Who or what took your people away? How did you manage to escape and/or survive? Who or what’s keeping you from learning more?",
+    "desc": "You search for your people (or whatever's left of them), lost long ago to conquering or catastrophe.",
+    "questions": "Who or what took your people away? How did you manage to escape and/or survive? Who or what's keeping you from learning more?",
     "moves": [
      {
       "name": "Seeker",
       "kind": "+",
-      "text": "When you Unearth Secrets or Sneak Past in pursuit of something or someone related to your people, roll with 1 Boost die. Once per session, when you find and study a relic of your people, tell the group what you learned and mark 1 Experience."
+      "text": "Add 1 Boost die when you *Unearth Secrets* or *Sneak Past* to find something or someone tied to your people.\n\nOnce per Session, when you find and study a relic of theirs, tell the group what you learned and mark 1 Experience."
      },
      {
       "name": "Open Wound",
       "kind": "-",
-      "text": "When you encounter an incomplete, lost part of your people’s culture, or a stolen relic, take 1 Condition (Exhausted or Torn)."
+      "text": "When you come across a stolen relic, or a lost or broken piece of your people's culture, take **1 Condition** (Exhausted or Torn)."
      }
     ]
    },
@@ -12896,12 +12896,12 @@ window.BH_RULES = {
      {
       "name": "Saw It Coming",
       "kind": "+",
-      "text": "When you finish Making Camp successfully, gain Wyrd equal to your Cunning (min 1). When something terrible happens to another #Player (your call), you may spend 1 or 2 Wyrd to allow their #Player to re-roll that number of dice after making a roll and seeing the consequences. The new result is what really happens."
+      "text": "When you finish *Make Camp*, gain Wyrd equal to your Cunning (at least 1).\n\nWhen another #Player's roll brings something terrible (your call), spend 1 or 2 Wyrd to let them reroll that many dice. The new result is what really happens."
      },
      {
       "name": "No Rest for the All-Seeing",
       "kind": "-",
-      "text": "When you finish Making Camp successfully, you recover only half the amount of HP you normally would (rounded down)."
+      "text": "When you finish *Make Camp*, regain only half the HP you normally would (round down)."
      }
     ],
     "track": {
@@ -12909,44 +12909,44 @@ window.BH_RULES = {
      "boxes": 5,
      "start": 0
     },
-    "desc": "Your sleep is full of omens. They come true, and they leave you exhausted"
+    "desc": "Your sleep is full of omens. They come true, and they leave you exhausted."
    },
    {
     "name": "Pariah",
-    "desc": "You’re reviled by polite society, and most who learn who you really are reject you",
+    "desc": "You're reviled by polite society, and most who learn who you really are reject you.",
     "questions": "What aspect about you is reviled? Do you hide your reviled aspect or revel in it? If you could, would you get rid of it?",
     "moves": [
      {
       "name": "Monster!",
       "kind": "+",
-      "text": "When you first reveal your reviled aspect to a #Nonplayer, they’re surprised for a moment and they’re now afraid of you (note who). You add 1 Boost die to Face the Odds, Pull Strings, or attacks against any #Nonplayer who’s afraid of you."
+      "text": "When you first show a #Nonplayer what you're reviled for, they freeze for a moment, and from then on they fear you (note who). Add 1 Boost die when you *Face the Odds*, *Pull Strings* or attack against any #Nonplayer who fears you."
      },
      {
       "name": "Wretch",
       "kind": "-",
-      "text": "You add 1 Setback die to Face the Odds, Pull Strings, or attacks against any #Nonplayer who isn’t afraid of you."
+      "text": "Add 1 Setback die when you *Face the Odds*, *Pull Strings* or attack against any #Nonplayer who doesn't fear you."
      }
     ]
    },
    {
     "name": "Reformed",
     "desc": "You did terrible things in the past, and now seek atonement.",
-    "questions": "Which #Being used to be your enemy? Who doesn’t think you've changed? What do you regret the most?",
+    "questions": "Which #Being used to be your enemy? Who doesn't think you've changed? What do you regret the most?",
     "moves": [
      {
       "name": "Haunted",
       "kind": "+/-",
-      "text": "You start with 2 Guilt; mark it now. When you act selfishly, you may mark Guilt to add 1 Boost die to a roll. While you have fewer marked Conditions than Guilt (including when you first gain this Struggle), mark Conditions until they match."
+      "text": "You start with 2 Guilt. When you act selfishly, you can mark 1 Guilt to add 1 Boost die to a roll.\n\nWhenever you have fewer Conditions than Guilt, even when you first gain this Struggle, take Conditions until they match."
      },
      {
       "name": "Reparation",
       "kind": "+",
-      "text": "Once per session, when you significantly help a #Nonplayer (Oracle's call), clear 1 Guilt and a Condition."
+      "text": "Once per Session, when you truly help a #Nonplayer (Oracle's call), clear 1 Guilt and 1 Condition."
      },
      {
       "name": "Retribution",
       "kind": "+",
-      "text": "When you attack with someone from your villainous past, add your Guilt to all ᴅᴍɢ dealt to them."
+      "text": "When you attack someone from your villainous past, add your Guilt to the ᴅᴍɢ."
      }
     ],
     "track": {
@@ -12963,12 +12963,12 @@ window.BH_RULES = {
      {
       "name": "Rumors & Legends",
       "kind": "+/-",
-      "text": "Your Fame starts at 1. At the start of each session, tell the group a story that someone in the world (any #Nonplayer) heard about you. If your Fame is 2 or more, the Oracle may then add a twist or complication someone else heard. When you End the Session, if you lived up to the story (Oracle's final say), gain 1 Fame (max 3). Otherwise, lose 1 Fame (min 0) and take 1 Condition (Exhausted or Torn)."
+      "text": "You start with 1 Fame.\n✦ *When a Session starts:* tell the group a story that a #Nonplayer somewhere has heard about you. At 2 or more Fame, the Oracle can add a twist that someone else heard\n✦ *When you End the Session:* if you lived up to the story (Oracle's call), gain 1 Fame (at most 3). If not, lose 1 Fame (at least 0) and take **1 Condition** (Exhausted or Torn)"
      },
      {
       "name": "Larger Than Life",
       "kind": "+",
-      "text": "When you interact with the public, or try to live up to this session's story, you can roll +Fame instead of another Stat. If you do, you also lose 1 Fame on a Success with Threat or on any Failure."
+      "text": "When you deal with the public, or try to live up to this Session's story, you can roll +Fame instead of a Stat. If you do, lose 1 Fame on a Success with Threat or any Failure."
      }
     ],
     "track": {
@@ -12980,18 +12980,18 @@ window.BH_RULES = {
    },
    {
     "name": "Secret Identity",
-    "desc": "You've been keeping your true identity a secret this whole time, and the wrong people are looking for you",
-    "questions": "What’s your real name and appearance? Who are “the wrong people”? What nefarious scheme do they want you for?",
+    "desc": "You've been keeping your true identity a secret this whole time, and the wrong people are looking for you.",
+    "questions": "What's your real name and appearance? Who are \"the wrong people\"? What nefarious scheme do they want you for?",
     "moves": [
      {
       "name": "Old Life",
       "kind": "+",
-      "text": "Once per session, you can mark one of the following to get access to it until the Scene ends. When you assume your real identity, clear one of the boxes."
+      "text": "Once per Session, mark 1 of these to have it until the Scene ends. When you take on your real identity, clear 1 box."
      },
      {
       "name": "Unmasked",
       "kind": "-",
-      "text": "When your real identity is revealed to someone new, the Oracle may have the wrong people get news of you or the Oracle makes a Move (Oracle’s call)."
+      "text": "When someone new learns your real identity, the Oracle chooses: the wrong people hear about you, or the Oracle makes a soft Move."
      }
     ],
     "checks": [
@@ -13004,18 +13004,18 @@ window.BH_RULES = {
    },
    {
     "name": "Treasure Obsession",
-    "desc": "You’re consumed with finding a legendary lost treasure, to succeed where so many have failed and died",
+    "desc": "You're consumed with finding a legendary lost treasure, to succeed where so many have failed and died.",
     "questions": "What is the treasure and what the legends say about it? Why is it so important to you? Who is a dangerous and deadly competitor for it?",
     "moves": [
      {
       "name": "On the Trail",
       "kind": "+",
-      "text": "Once per session, after you Recall Lore or Unearth Secrets, mark a Lead to ask the Oracle a question about your treasure, such as: who guards it, who could abuse it, or what curse it supposedly places on whoever finds it, just to name a few. When you mark your 5th Lead, you can ask the Oracle: where exactly can I find my treasure?"
+      "text": "Once per Session, after you *Recall Lore* or *Unearth Secrets*, mark 1 Lead to ask the Oracle a question about your treasure, like who guards it, who could abuse it or what curse it carries.\n\nWhen you mark your 5th Lead, you can ask exactly where to find it."
      },
      {
       "name": "Dragon-Sickness",
       "kind": "-",
-      "text": "You can only Comfort or Support (or receive it) from other #Players who have promised to help you obtain your treasure."
+      "text": "You can only give *Comfort or Support* to, or receive it from, #Players who have promised to help you get your treasure."
      }
     ],
     "track": {
@@ -13026,26 +13026,26 @@ window.BH_RULES = {
    },
    {
     "name": "Vengeful",
-    "desc": "There’s no justice in this world, but the one you will wield against your archenemy",
-    "questions": "Who’s your archenemy? What did they take from you? What stands between you and satisfaction?",
+    "desc": "There's no justice in this world, but the one you will wield against your archenemy.",
+    "questions": "Who's your archenemy? What did they take from you? What stands between you and satisfaction?",
     "moves": [
      {
       "name": "Unwavering",
       "kind": "+",
-      "text": "When you make an attack with your archenemy (or anyone associated with them), deal +1 ᴅᴍɢ. Once per session, while pursuing your archenemy, when you would Face Death, you instead stay at 1 HP."
+      "text": "Your attacks on your archenemy, or anyone tied to them, deal 1 more ᴅᴍɢ.\n\nOnce per Session, while you pursue your archenemy, when you'd *Face Death*, stay at 1 HP instead."
      },
      {
       "name": "Consumed",
       "kind": "-",
-      "text": "When you would take a course of action that pulls you away from vengeance against your archenemy, take 1 Condition (Exhausted or Torn)."
+      "text": "When you choose something that pulls you away from vengeance on your archenemy, take **1 Condition** (Exhausted or Torn)."
      }
     ]
    }
   ],
   "struggleRules": {
-   "origins": "**Struggled Origins.** Everyone starts with a Struggle already chosen. When you introduce your #Player to the group, say what your Struggle is.",
-   "reveal": "**Reveal Your Struggle.** When you Make Camp while you have a Debility, or when you Level Up, you may confess a new, terrible truth about your #Player's Struggle. If you do, reveal a new Struggle or add a new detail to one already revealed. If you made it at camp, clear 1 Debility.",
-   "one": "You can only have one revealed Struggle at a time. When your revealed Struggle is resolved, choose 1 reward from Struggle Resolutions, erase the Struggle, and lose both its Benefit (+) and Drawback (-). You can choose a new Struggle in the future."
+   "origins": "**Struggled Origins.** You start with a Struggle. Say what it is when you introduce your #Player to the group.",
+   "reveal": "**Reveal Your Struggle.** When you *Make Camp* with a Debility, or when you *Level Up*, you can confess a terrible truth about your Struggle. Reveal a new Struggle, or add to the one you've revealed. At camp, this clears 1 Debility.",
+   "one": "You can have 1 revealed Struggle at a time. When you resolve it, choose 1 reward from Struggle Resolutions, then erase it with its Benefit (+) and Drawback (−). You can choose a new one later."
   },
   "tags": [
    {
@@ -13202,49 +13202,49 @@ window.BH_RULES = {
     "name": "Block (X Type)",
     "kind": "Armor",
     "cat": "Defense",
-    "text": "Mark a Use of your armor to take X less ᴅᴍɢ from one hit of the named type: Physical, Magical, All, or a kind like Fire, Frost or Acid. Mark it after the Oracle says the ᴅᴍɢ and before you lose HP. One Use per hit. On a shield or cloak you hold, it still marks a Use of the armor you wear. Only one Block applies to a hit, and it can't take the hit below 1 ᴅᴍɢ."
+    "text": "When a hit of the named type lands, mark a Use of the armor you wear to take X less ᴅᴍɢ. The type is Physical, Magical, All, or a kind like Fire, Frost or Acid. Mark it after you hear the ᴅᴍɢ and before you lose HP. One Block per hit, and the hit still deals at least 1. A shield or cloak with this tag also marks your worn armor's Uses."
    },
    {
     "name": "Brittle (X)",
     "kind": "Armor",
     "cat": "Defense",
-    "text": "Reduce the armor's Uses by X."
+    "text": "The armor has X fewer Uses."
    },
    {
     "name": "Immovable",
     "kind": "Armor",
     "cat": "Defense",
-    "text": "You can't be forcibly moved unless you choose to be."
+    "text": "Nothing can move you unless you let it."
    },
    {
     "name": "Spiked (X)",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Deal X ᴅᴍɢ to a creature that hits you with a melee attack."
+    "text": "A creature that hits you with a melee attack takes X ᴅᴍɢ."
    },
    {
     "name": "Sturdy (X)",
     "kind": "Armor",
     "cat": "Defense",
-    "text": "Increase the armor's Uses by X."
+    "text": "The armor has X more Uses."
    },
    {
     "name": "Weatherproof",
     "kind": "Armor",
     "cat": "Defense",
-    "text": "Can't be harmed or degraded by ordinary rust, corrosion, rot, extreme weather, or exposure."
+    "text": "Ordinary rust, rot, weather and wear can't harm it."
    },
    {
     "name": "Shrug (Hazards)",
     "kind": "Armor",
     "cat": "Hazards",
-    "text": "Mark a Use instead of rolling *Weather It* against a named hazard: it does nothing to you. Magic means anything magical, Mundane anything that isn't, All means any hazard."
+    "text": "Mark a Use instead of rolling *Weather It* against a named hazard, and it does nothing to you. Magic means anything magical, Mundane anything that isn't, All means every hazard."
    },
    {
     "name": "Insulated (Environments)",
     "kind": "Armor",
     "cat": "Hazards",
-    "text": "Name hostile environments, like extreme heat, extreme cold, toxic air or deep water. While you wear it, their ordinary dangers don't harm you, and you add 1 Boost die when you *Weather It* against them."
+    "text": "The ordinary dangers of the named environments, like extreme cold, toxic air or deep water, don't harm you. Add 1 Boost die when you *Weather It* against them."
    },
    {
     "name": "Ward (Hazards)",
@@ -13256,25 +13256,25 @@ window.BH_RULES = {
     "name": "Camouflage (Environments)",
     "kind": "Armor",
     "cat": "Movement & Stealth",
-    "text": "Add 1 Boost die when you *Face the Odds*, *Sneak Past* or *Break Away* while hiding in a named environment, like Forest, Snow or Urban."
+    "text": "Add 1 Boost die when you *Face the Odds*, *Sneak Past* or *Break Away* by hiding in a named environment, like Forest, Snow or Urban."
    },
    {
     "name": "Climber",
     "kind": "Armor",
     "cat": "Movement & Stealth",
-    "text": "Add 1 Boost die when you *Face the Odds* by climbing, jumping or holding on."
+    "text": "Add 1 Boost die when you *Face the Odds* to climb, jump or hold on."
    },
    {
     "name": "Disguised",
     "kind": "Armor",
     "cat": "Movement & Stealth",
-    "text": "Looks like ordinary clothing. Add 1 Boost die to hide the armor and any weapons under it."
+    "text": "It looks like ordinary clothing. Add 1 Boost die to hide it and any weapons under it."
    },
    {
     "name": "Fearsome",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Add 1 Boost die when you *Pull Strings* through fear or intimidation."
+    "text": "Add 1 Boost die when you *Pull Strings* through fear."
    },
    {
     "name": "Nimble",
@@ -13298,37 +13298,37 @@ window.BH_RULES = {
     "name": "Burdened",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "Armor you aren't strong enough for leaves you **Encumbered**."
+    "text": "If you aren't strong enough for the armor, you're **Encumbered**."
    },
    {
     "name": "Featherweight",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "Armor weight class. Base 3 Uses and needs Brawn 1. Light enough for almost anyone."
+    "text": "Armor category: 3 Uses, needs Brawn 1."
    },
    {
     "name": "Heavier (X)",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "Raise the armor's Brawn requirement by X."
+    "text": "The armor needs X more Brawn."
    },
    {
     "name": "Lighter (X)",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "Lower the armor's Brawn requirement by X (never below 1)."
+    "text": "The armor needs X less Brawn (at least 1)."
    },
    {
     "name": "Medium",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "Armor weight class. Base 3 Uses and needs Brawn 2."
+    "text": "Armor category: 3 Uses, needs Brawn 2."
    },
    {
     "name": "Overlayer",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "Can be worn over your Primary Armor as Secondary Armor (see Layering Armor)."
+    "text": "Can be worn over your Primary Armor (see *Layering Armor*)."
    },
    {
     "name": "Restrictive",
@@ -13340,19 +13340,19 @@ window.BH_RULES = {
     "name": "Unburdened",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "Ignore the armor's Brawn requirement."
+    "text": "The armor needs no Brawn."
    },
    {
     "name": "Underlayer",
     "kind": "Armor",
     "cat": "Fit & Penalties",
-    "text": "Can be worn under your Primary Armor as Secondary Armor (see Layering Armor)."
+    "text": "Can be worn under your Primary Armor (see *Layering Armor*)."
    },
    {
     "name": "Absorbing",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Once per Scene, when you take Magical ᴅᴍɢ, restore 1 Use of this armor."
+    "text": "Once per Scene, when you take Magical ᴅᴍɢ, restore 1 Use."
    },
    {
     "name": "Accursed",
@@ -13364,13 +13364,13 @@ window.BH_RULES = {
     "name": "Aquatic",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "You can breathe underwater, and you add 1 Boost die to Agility rolls while submerged."
+    "text": "You can breathe underwater. Add 1 Boost die to Agility rolls while submerged."
    },
    {
     "name": "Soulbound",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Your loadout holds 2 fewer Domain Cards, but this armor's Block is 1 higher."
+    "text": "This armor's Block is 1 higher, but your loadout holds 2 fewer Domain Cards."
    },
    {
     "name": "Blessed",
@@ -13412,19 +13412,19 @@ window.BH_RULES = {
     "name": "Divine",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you mark a Use of this armor, clear 1 Condition (Afraid or Ashamed)."
+    "text": "When you mark a Use, clear 1 Condition (Afraid or Ashamed)."
    },
    {
     "name": "Enchanted",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Gain extra Uses equal to your Casting Limit."
+    "text": "The armor has extra Uses equal to your Casting Limit."
    },
    {
     "name": "Flattening",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Mark a Use to become paper-thin, along with your gear. You can slip through narrow gaps and lie flush against surfaces, but you can't attack. Lasts until the Scene ends or you end it."
+    "text": "Mark a Use to turn paper-thin, gear and all. You can slip through narrow gaps and lie flat against surfaces, but you can't attack. It lasts until the Scene ends or you end it."
    },
    {
     "name": "Flexible",
@@ -13436,91 +13436,91 @@ window.BH_RULES = {
     "name": "Fortified",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you mark a Use of this armor to reduce ᴅᴍɢ, it reduces it twice as much."
+    "text": "When you mark a Use to take less ᴅᴍɢ, it takes off twice as much."
    },
    {
     "name": "Fortune-Favored",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Once per Scene, after you roll, reroll one die of your choice."
+    "text": "Once per Scene, after you roll, reroll 1 die."
    },
    {
     "name": "Ghostwalker",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Once per Make Camp, take 1 Condition (Exhausted or Angry) to move up to Step range through solid objects."
+    "text": "Once per Make Camp, take 1 Condition (Exhausted or Angry) to move through solid objects to a spot within #Step."
    },
    {
     "name": "Gilded",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Mark a Use of this armor to add 1 Boost die to a Presence roll."
+    "text": "Mark a Use to add 1 Boost die to a Presence roll."
    },
    {
     "name": "Gliding",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "You can glide up to Field range and take no ᴅᴍɢ from falling."
+    "text": "You can glide to a spot within #Field, and take no ᴅᴍɢ from falling."
    },
    {
     "name": "Glowing",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "While you wear it, you can make it glow, lighting the area within Step range around you. It stays lit until the end of the Scene or until you put it out."
+    "text": "While you wear it, you can make it glow, lighting everything within #Step of you. It stays lit until the end of the Scene or until you put it out."
    },
    {
     "name": "Hopeful",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you would take a Condition, you can mark a Use of this armor instead."
+    "text": "When you'd take a Condition, you can mark a Use instead."
    },
    {
     "name": "Impenetrable",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Once per Make Camp, when you would drop to 0 HP, take 1 Condition (Exhausted or Torn) instead."
+    "text": "Once per Make Camp, when you'd drop to 0 HP, take **1 Condition** (Exhausted or Torn) instead."
    },
    {
     "name": "Jarring",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you take a hit of 3 or more ᴅᴍɢ, take 1 Condition (Exhausted or Angry)."
+    "text": "When a hit deals you 3 or more ᴅᴍɢ, take **1 Condition** (Exhausted or Angry)."
    },
    {
     "name": "Last Light",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "While you have an unmarked Use, you can light up the area within Step range. When you mark your last Use to reduce ᴅᴍɢ, it reduces it twice as much, then the light goes out."
+    "text": "While you have an unmarked Use, you can light everything within #Step of you. When you mark your last Use to reduce ᴅᴍɢ, it reduces it twice as much, then the light goes out."
    },
    {
     "name": "Lined",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Take 1 Condition (Exhausted or Angry) to take 1 less ᴅᴍɢ from a hit."
+    "text": "Take **1 Condition** (Exhausted or Angry) to take 1 less ᴅᴍɢ from a hit."
    },
    {
     "name": "Magic-Only",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "You can't mark a Use of this armor to reduce Physical ᴅᴍɢ."
+    "text": "You can't mark a Use against Physical ᴅᴍɢ."
    },
    {
     "name": "Magnificent",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Gain extra Uses equal to your Presence."
+    "text": "The armor has extra Uses equal to your Presence."
    },
    {
     "name": "Mnemonic",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Once per Scene, you can replace a Domain Card equipped in your loadout with another Domain Card you know."
+    "text": "Once per Scene, swap a Domain Card in your loadout for another you know."
    },
    {
     "name": "Physical-Only",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "You can't mark a Use of this armor to reduce Magical ᴅᴍɢ."
+    "text": "You can't mark a Use against Magical ᴅᴍɢ."
    },
    {
     "name": "Ponderous",
@@ -13532,43 +13532,43 @@ window.BH_RULES = {
     "name": "Quick-Striding",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "You can't be Restrained or Pinned and can move up to Field range as part of a roll."
+    "text": "You can't be Restrained or Pinned and can move to a spot within #Field as part of a roll."
    },
    {
     "name": "Reinforced",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you mark your last Use, the next hit you take before you restore a Use deals 1 less ᴅᴍɢ."
+    "text": "After you mark your last Use, the next hit deals you 1 less ᴅᴍɢ. This ends if you restore a Use first."
    },
    {
     "name": "Resilient",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Once per Make Camp, when you would mark your last Use, don't."
+    "text": "Once per Make Camp, when you'd mark your last Use, don't."
    },
    {
     "name": "Resplendent",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Once per Scene, when you clear a Condition, restore 1 Use of this armor."
+    "text": "Once per Scene, when you clear a Condition, restore 1 Use."
    },
    {
     "name": "Scorching",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When a #Foe attacks you within Touch range, they mark 1 Escalation."
+    "text": "When a #Foe attacks you within #Touch, it marks 1 Escalation."
    },
    {
     "name": "Self-Repairing",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Once per Scene, restore 1 Use of this armor."
+    "text": "Once per Scene, restore 1 Use."
    },
    {
     "name": "Sharp",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Once per Scene, when you hit a creature within #Touch, deal +1 ᴅᴍɢ."
+    "text": "Once per Scene, when you hit a creature within #Touch, deal 1 more ᴅᴍɢ."
    },
    {
     "name": "Shifting",
@@ -13580,19 +13580,19 @@ window.BH_RULES = {
     "name": "Splintering",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When you mark a Use of this armor, a creature within #Touch takes 1 ᴅᴍɢ from the splinters."
+    "text": "When you mark a Use, a creature within #Touch takes 1 ᴅᴍɢ."
    },
    {
     "name": "Stellar",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Take 1 Condition (Exhausted or Torn) to add 1 Boost die to *Cast a Spell*."
+    "text": "Take **1 Condition** (Exhausted or Torn) to add 1 Boost die when you *Cast a Spell*."
    },
    {
     "name": "Taxing",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Each time you mark a Use of this armor, take 1 Condition (Exhausted or Torn)."
+    "text": "Each time you mark a Use, take **1 Condition** (Exhausted or Torn)."
    },
    {
     "name": "Timeslowing",
@@ -13604,37 +13604,37 @@ window.BH_RULES = {
     "name": "Truthseeking",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "It glows when a creature within Room range knowingly tells a lie."
+    "text": "It glows when a creature within #Room knowingly tells a lie."
    },
    {
     "name": "Vitreous",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When one hit would deal you 1 or more ᴅᴍɢ, mark 2 Uses to take none of it. Then the armor is cracked: its Block is 1 lower until you repair it during Downtime."
+    "text": "When a hit would deal you ᴅᴍɢ, mark 2 Uses to take none. The armor cracks: its Block is 1 lower until you repair it during Downtime."
    },
    {
     "name": "Wall-Crawling",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "You can walk on walls as easily as on the ground."
+    "text": "You can walk on walls as if they were the ground."
    },
    {
     "name": "Winged",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "Mark a Use to fly until the end of the Scene. If you're airborne when it ends, you descend gently."
+    "text": "Mark a Use to fly until the Scene ends. If you're still in the air then, you drift down gently."
    },
    {
     "name": "Adamantine",
     "kind": "Armor",
     "cat": "Protection",
-    "text": "A Critical on you deals its ᴅᴍɢ but gives you no Wound."
+    "text": "A Critical on you deals its ᴅᴍɢ but gives no Wound."
    },
    {
     "name": "Retaliate (Hazards)",
     "kind": "Armor",
     "cat": "Special Features",
-    "text": "When a creature hits you with a melee attack, it takes Suffering of the named kind (burning, freezing and so on)."
+    "text": "A creature that hits you with a melee attack takes Suffering of the named kind, like burning or freezing."
    },
    {
     "name": "Focus",
@@ -14468,7 +14468,7 @@ window.BH_RULES = {
     "name": "Hide",
     "kind": "Armor",
     "cat": "Durability & Look",
-    "text": "What it is made of (leather, fur, scales). A #Wrecker weapon and some effects care about an item's Material."
+    "text": "Made of leather, fur or scales. A #Wrecker weapon and some effects care about it."
    },
    {
     "name": "Hushed",
@@ -14690,7 +14690,7 @@ window.BH_RULES = {
    },
    {
     "title": "Gear",
-    "text": "## Items\n\nCosts are in Coin. Uses come back when you *Enjoy Downtime*, unless the text says otherwise.\n\n✦ **Tools:** each one works like Adventuring Gear, but for one trade. Anything that refills tools works on items marked Tool.\n✦ **Books:** read one with *Study a Book* to gain its benefit. You usually find them. They're rarely bought or made.\n✦ **Using an item:** say how: drink it, throw it, pour it, wear it or something else the Oracle allows.\n✦ **Using a consumable:** on yourself it's a Maneuver. On someone within #Touch it's your Action. From a Potion Belt it's free.\n✦ **At 0 Uses:** a consumable is gone, so remove it. Anything else waits until its Uses come back.\n✦ **One of each:** you can't carry 2 of the same item. A second one refills the first. You can carry a spare only to hand it to a #Member.\n✦ **Potions and Flasks:** Exploding Potions are the Alchemist's weapons, and the only thing Formulas mix into. Other Potions are drunk or applied. A Bandolier's Flasks aren't Potions.\n\n| **Item** | **Details** |\n| **Adventuring Gear** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out a useful, ordinary item, like a torch, chalk, rope or spikes. |\n| **Alchemical Vials** | **(3 Uses, 50 Cost).** Mark a Use to draw a vial. When you deal **ᴅᴍɢ** with it, it has the tag listed, and you must use its effect:  ✦ **Corrosive:** #Infused ([[Suffering]] (acid); 3)  ✦ **Fiery:** #Infused ([[Suffering]] (burning); 3)  ✦ **Freezing:** #Infused ([[Suffering]] (freezing); 3)  ✦ **Voltaic:** #Infused ([[Suffering]] (shock); 3)  ✦ **Flashy:** no **ᴅᴍɢ**, but its light and noise signal, startle or disorient |\n| **Alchemist's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to do 1 of these:  ✦ Pull out an alchemy tool or a common reagent, like a mortar, a burner, salt or quicksilver  ✦ Restore 1 Use of Ammunition (Reagents) |\n| **Ammunition (Type)** | **(3 Uses, 50 Cost).** Pick a type: Arrows, Bolts, Stones, Reagents, Mana Shot or another.  ✦ A weapon with that #Ammo tag marks a Use each attack. On a Success, spend 2 Advantage to mark none  ✦ Special versions count as their basic type  ✦ At 0 Uses you can't fire until you restock |\n| **Anvil** | A heavy forge anvil. Its 4 slots form a square. |\n| **Artist's Satchel** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to do 1 of these:  ✦ Pull out something for your art, like ink, pigments, brushes, a small instrument, dice or cards  ✦ Share your art with a #Nonplayer to add 1 Boost die to *Sense Motive* or *Pull Strings* with them |\n| **Bag of Books** | **(3 Uses, 50 Cost).** Mark a Use to find a book or record about what you need to know. |\n| **Bedroll** | A bed for *Make Camp*. |\n| **Blueprints** | Plans for one thing, written as Blueprints (Fighting Cloak). While anyone holds them, *Craft & Repair* on that thing needs 1 fewer requirement (minimum 1). If you've made something before, you can draw its Blueprints with *Craft & Repair*. There are no Blueprints for Blueprints. |\n| **Codex of Calm** | **(Book, 250 Cost).** When the Scene ends, clear Afraid. |\n| **Cook's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out what you need to cook or brew, like a pot, a knife or spices. |\n| **Fearless Treatise** | **(Book, 250 Cost).** When the Scene ends, clear Afraid for every #Companion you read it to. |\n| **Field Medic's Folio** | **(Book, 250 Cost).** When the Scene ends, restore 3 HP. |\n| **Fishing Rod** | **(50 Cost).** While you fish with someone, you can use *Pull Strings* (with CUN) or *Sense Motive* (with PRE) on them. On a Triumph, you also catch something worth 25 Coin. |\n| **Forge Tools** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out a smith's tool or a small metal item, like a hammer, tongs, a nail, a hinge or a horseshoe. |\n| **Formulary** | **(Book, 250 Cost).** Until the end of the next Scene, you can mix in 1 Formula you don't know (Alchemical Arsenal). |\n| **Gearwright's Kit** | **(Tool, 3 Uses, 50 Cost).** Fine tools for tinkering, gunsmithing and jewelry. Mark a Use to do 1 of these:  ✦ Repair a mechanical device  ✦ Refill a weapon's #Stocked count  ✦ Set a gem |\n| **Hearty Feast** | **(75 Cost).** A big meal for one. When you *Make Camp*, eat it in place of a Use of Provisions to regain all your HP. Or split it into 3 Uses of Provisions. |\n| **Holy Water Vials** | **(3 Uses, 50 Cost).** Mark a Use on an enemy of your deity. It loses all its Resiliences until the Scene ends. *Usually made rather than bought* |\n| **Hopeful Almanac** | **(Book, 250 Cost).** When the Scene ends, clear 1 Condition for a #Companion you read it to. |\n| **Impostor's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out something for a disguise or a forgery, like a wig, paint, a stamp or a spare seal. |\n| **Journal of Resolve** | **(Book, 250 Cost).** When the Scene ends, clear Ashamed. |\n| **Medicine** | **(2 Uses, 50 Cost).** Mark a Use to do 1 of these for a patient:  ✦ End 1 [[Suffering]]  ✦ Treat an ordinary disease, poison or cold  ✦ Double the next HP they regain  ✦ Use *Tend Wounds* on them |\n| **Mender's Litany** | **(Book, 250 Cost).** When the Scene ends, clear Torn. |\n| **Pious Supplies** | **(3 Uses, 50 Cost).** Mark a Use to pull out something used to worship your deity, like candles, incense or vestments. Mark 2 Uses to pull out a Holy Water Vial (1 Use). |\n| **Poisoner's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use for a common poison below, or your own of the same strength. The Oracle sets how many Uses a stronger one costs. Coat a weapon or a dart, or slip it into food or drink. It works the next time it deals **ᴅᴍɢ** or is swallowed. Each lasts until the Scene ends:  ✦ **Bloodweed:** their attacks deal 2 less **ᴅᴍɢ**, and they can't do anything that takes raw strength  ✦ **Goldenroot:** they trust the next person they see, until given a clear reason not to. They don't have to obey  ✦ **Oil of Taggit:** they fall asleep until pain, danger or shaking wakes them. A #Player adds 1 Setback die to their first roll awake. A #Nonplayer's first Move awake is a soft one  ✦ **Serpent's Tears:** attacks on them ignore Resiliences and #Block  ✦ **Widow's Kiss:** they can't *Break Away* or give chase. Anyone escaping or outpacing them adds 1 Boost die |\n| **Primer of Steady Breath** | **(Book, 250 Cost).** When the Scene ends, clear 2 Strain. |\n| **Provisions** | **(3 Uses, 50 Cost).** Mark a Use to do 1 of these:  ✦ Regain half your max HP when you *Make Camp*  ✦ Count 1 more “Yes” when you *Comfort or Support* |\n| **Purifying Psalter** | **(Book, 250 Cost).** When the Scene ends, clear 1 [[Suffering]]. |\n| **Restful Hymnal** | **(Book, 250 Cost).** When the Scene ends, clear Exhausted. |\n| **Seamster's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark Uses to do 1 of these:  ✦ **1 Use:** pull out a sewing tool or a small cloth or leather item, like a needle, thread, a patch, a belt or a pouch  ✦ **2 Uses:** restore 1 Use of a Hide armor |\n| **Smelling Salts** | **(2 Uses, 25 Cost).** Mark a Use to wake an unconscious #Being, or to snap someone out of a stupor, a trance or a charm. |\n| **Snaremaker's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out something for a trap, like rope, a snare, wire, a bell or an alarm. |\n| **Stoneshaper's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out a mason's or glassblower's tool, or a small stone, clay or glass item like a brick, a pot or a vial. |\n| **Thieves' Supplies** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out something a thief needs, like lockpicks, a crowbar, rope or a glass cutter. |\n| **Tome of the Eight Schools** | **(Book, 250 Cost).** When the Scene ends, swap 1 Prepared School for another (Schools of Magic). |\n| **Trophy Pouch** | **(Tool, 3 Uses, 50 Cost).** Mark Uses to do 1 of these:  ✦ **1 Use:** pull out a part of a common beast, like a wolf's fur or a hawk's feather  ✦ **2 Uses:** pull out a part of a monster that isn't a #Boss or #Mythic, like a basilisk's scale |\n| **Verses of Patience** | **(Book, 250 Cost).** When the Scene ends, clear Angry. |\n| **Wayfinder's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark Uses to do 1 of these:  ✦ **1 Use:** pull out something to find your way, like a compass, a sextant or a blank map  ✦ **2 Uses:** pull out a map of the area |\n| **Woodwright's Tools** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to do 1 of these:  ✦ Pull out a woodworker's tool or a small wooden item, like a saw, a splint, a ladder or a handle  ✦ Restore 1 Use of Ammunition (Arrows or Bolts) |\n\n## Carrying Items\n\nEverything you carry fills slots.\n\n✦ **Hands:** 2 slots, for your Primary and Secondary weapons. A held weapon is always ready.\n✦ **Body:** your armor, a Layer and your carriers. Heavy armor fills 2 Body slots.\n✦ **Pack:** the slots your carriers give you. With no carrier, you have none.\n\nYou can wear 1 Backpack or Frame Pack, a Weapon Harness over it, up to 2 different side carriers, and a Hidden Pocket. You can't wear 2 of the same carrier.\n\n| **Carrier** | **What it does** |\n| **Backpack** | Main carrier, 2 body slots. Gives 6 pack slots, 3 wide and 2 tall. In danger, taking something out needs *Search Your Pack*. |\n| **Frame Pack** | Main carrier, 2 body slots. Gives 8 pack slots, 4 wide and 2 tall. In danger:  ✦ Taking something out needs *Search Your Pack*  ✦ Your Agility rolls add 1 Setback die  ✦ You can't *Sneak Past* |\n| **Weapon Harness** | Main carrier, 1 body slot. Holds 2 slots of weapons, 1 wide and 2 tall. Swapping to one of them is free. |\n| **Satchel** | Side carrier, 1 body slot. Gives 4 pack slots, 2 wide and 2 tall. In danger, taking something out needs *Search Your Pack*. |\n| **Belt Pouch** | Side carrier, 1 body slot. Gives 2 pack slots. Taking something out is always free, even mid-fight. |\n| **Quiver** | Side carrier, 1 body slot. Holds 2 slots of Ammunition. Drawing from it is free. When you *Make Camp*, restore 1 Use of Ammunition in it. |\n| **Scabbard** | Side carrier, 1 body slot. Holds one 1-slot weapon:  ✦ Drawing it is free  ✦ It can't be knocked away or stolen while sheathed  ✦ Once per Scene, an attack straight from the sheath adds 1 Boost die |\n| **Tool Roll** | Side carrier, 1 body slot. Holds 2 Tools or Books. Taking one out is free, and a Success with Threat can't lose or break them. |\n| **Potion Belt** | Side carrier, 1 body slot. Holds 3 small consumables: potions, vials, salts, oils or Medicine. Taking one out and using it is free, on yourself or on another #Player within #Touch. |\n| **Hidden Pocket** | Side carrier, 1 body slot. Holds one 1-slot item that isn't a weapon. Only magic or a thorough search can find it. You can reach it even while Pinned. |\n\n**Size.** Most items fill 1 slot. Bigger ones have a **#Size (X)** tag and fill X slots in a set shape: 2 for a Two-Handed weapon, a Bedroll or a big toolkit, 4 for an Anvil. Turn an item however it fits, and rearrange your pack for free when it's calm.\n\n**Coin.** You start with a Coin Purse. It fills 1 slot and holds 250 Coin. Every 25 Loose Coin outside it fills a slot.\n\n**Armor.** Change armor freely when it's calm, never in danger. You can't carry spare armor in your pack.\n\n## How Armor Works\n\nArmor keeps you standing by **blocking a little ᴅᴍɢ and spending Uses** to do it. Each armor names what it blocks. When a hit of that type lands on you, mark a Use to take less **ᴅᴍɢ** (see #Block). Most armor blocks 1. Heavy armor blocks 2. With no Uses left, it blocks nothing until you restore them.\n\n| **Category** | **Base Uses** | **Usual #Block** | **Brawn needed** |\n| **Featherweight** | 3 | 1, or none | 1 |\n| **Medium** | 3 | 1 (2 from Advanced) | 2 |\n| **Heavy** | 4 | 2 | 3 |\n\n**Every armor has a purpose:** some block Physical hits, some block one kind of harm (fire, frost, acid), some help you *Weather It*, and some trade protection for stealth, speed or a special trick. The best armor for one fight isn't the best for the next.\n\n**Changing the base:** #Sturdy (X) adds Uses and #Brittle (X) removes them. #Heavier raises the Brawn needed, #Lighter lowers it, and #Unburdened removes it. The numbers written on an armor already include these.\n\n**Encumbered:** wearing armor that needs more Brawn than you have makes you **Encumbered** while you wear it.\n\n**Armor Uses:** *Take a Breather* can restore all of 1 armor's Uses, and *Enjoy Downtime* restores them all. Uses on an armor with nothing to spend them on stay there until it gains something that spends them.\n\n## How Armor Is Written\n\nName, **Uses and Brawn needed**, **category and material**, then its **#tags**. Example:\n\n**Hauberk** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (All) #Underlayer\n\n**Armor Grades:** every armor has stronger versions: **Improved**, **Advanced** and **Legendary**. Each Grade above its starting Grade gives one upgrade, written in its entry, and multiplies its cost by **4**. Upgrades stack: Advanced includes the Improved upgrade.\n\n**Kinds of upgrade:** +2 Uses; a #Block or other tag getting stronger (*old → new*); a drawback gone (*No longer Restrictive*); or a new tag (*Gains Weatherproof*).\n\n### Layering Armor\n\nAn armor with **#Underlayer** can be worn under another armor, and one with **#Overlayer** over it, like mail beneath plate or an apron over leathers. Your **Primary Armor** is the one you wear as normal; a **Secondary Armor** is one layer under or over it. Layering is a trade, not a bonus:\n\n✦ **Primary rules:** only the Primary Armor's category, Uses and Brawn count. The Secondary Armor's Uses are ignored, and so are its tags that spend a Use (like #Block and #Shrug).\n✦ **Its other tags still work,** like #Ward or #Quiet.\n✦ **Heavier load:** while layered, you need **1 more Brawn**, even if the Primary Armor is #Unburdened.\n✦ **Drawbacks stack:** every drawback tag from both armors applies.\n✦ **Takes time:** putting on or taking off a Secondary Armor takes a few minutes, and you can't do it in danger.\n\n## Available Armor\n\nEach entry is written exactly as it goes on your sheet. Cost is in Coin. Lists are sorted cheapest to most expensive. Featherweight is easy to wear and specialized, Medium is balanced, and Heavy blocks the most but usually has a downside. There's no Heavy armor that wards off shock on purpose: plate conducts.\n\n### Featherweight (base 3 Uses, Brawn 1)\n\n| **As written** | **Cost** |\n| **Leather Longcoat** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** Gains Weatherproof | 40 / Improved 160 / Advanced 640 / Legendary 2560 |\n| **Studded Leather** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 40 / Improved 160 / Advanced 640 / Legendary 2560 |\n| **Hooded Cloak** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Camouflage (Shadow) #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Boiled Leather** — 2 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Fur Cloak** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Leather Apron** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Gains Weatherproof\n **Advanced:** Gains Nimble\n **Legendary:** +2 Uses | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Leather Armor** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Physical) #Unburdened\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Gains Weatherproof\n **Advanced:** +2 Uses\n **Legendary:** Gains Nimble | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Duster** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Nimble #Weatherproof #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Gambeson** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Hunter's Leathers** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Camouflage (Forest) #Climber\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Leather Jerkin** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Bleed) #Ward (Bleed) #Unburdened\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Monk's Habit** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Wither) #Ward (Wither) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Oilskin Coat** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Shock) #Ward (Shock) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Quilted Clothing** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Smith's Apron** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Fire) #Ward (Burn) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Creasecoat** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Flattening\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Mage Robes** — 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Brittle (1) #Unburdened #Enchanted #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** Gains Weatherproof\n **Legendary:** +2 Uses | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Silverweave Armor** — 3 Uses — Featherweight · Metal (Silver) — #Block (1 Magical) #Ward (Hex) #Unburdened #Absorbing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** Gains Weatherproof | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Clerical Vestments** — 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Ward (All) #Shrug (Magic) #Brittle (1) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Dueling Doublet** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Unburdened #Disguised\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Enchanter's Robes** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Mnemonic\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 550 / Advanced 2200 / Legendary 8800 |\n| **Hawkguard's Mantle** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Gliding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 550 / Advanced 2200 / Legendary 8800 |\n| **Stormthread Habit** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Absorbing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 550 / Advanced 2200 / Legendary 8800 |\n| **Tyris Soft Armor** — 6 Uses — Featherweight · Hide (Leather) — #Sturdy (1) #Unburdened #Quiet\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 550 / Advanced 2200 / Legendary 8800 |\n| **Spidersilk Tunic** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Wall-Crawling\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 625 / Advanced 2500 / Legendary 10000 |\n| **Astral Raiment** — 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Stellar\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 2150 / Legendary 8600 |\n| **Bellamie Fine Armor** — 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Gilded\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 2150 / Legendary 8600 |\n| **Cloverweave Cloak** — 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Fortune-Favored\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 2150 / Legendary 8600 |\n| **Courtier's Finery** — 4 Uses — Featherweight · Hide (Leather) — #Brittle (3) #Unburdened #Magnificent\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +2 Uses | 2150 / Legendary 8600 |\n| **Channeling Armor** — 8 Uses — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Channeling | 8650 |\n| **Darkweave Shroud** — 8 Uses — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Ghostwalker | 8650 |\n\n### Medium (base 3 Uses, Brawn 2)\n\n| **As written** | **Cost** |\n| **Scale Armor** — 3 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** No longer Restrictive | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Coat of Plates** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (1 All) → Block (2 All)\n **Legendary:** +1 Use, No longer Restrictive | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Lacquered Lamellar** — 3 Uses — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Oiled Mail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Shock) #Ward (Shock) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Pilgrim's Mail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Wither) #Ward (Wither) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** No longer Restrictive | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Breastplate** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use, Block (1 All) → Block (2 All)\n **Legendary:** +2 Uses | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Splint Armor** — 4 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Sturdy (1) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n| **Hauberk** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (All) #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (1 Physical) → Block (2 Physical)\n **Legendary:** Gains Weatherproof | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Lamellar** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Bleed) #Immovable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 Physical) → Block (2 Physical)\n **Legendary:** +1 Use | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Mail Shirt** — 3 Uses — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Bleed) #Unburdened #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** Block (1 Physical) → Block (2 Physical)\n **Legendary:** +2 Uses | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Rawhide Cuirass** — 3 Uses · Encumbered if Brawn < 2 — Medium · Hide (Rawhide) — #Block (1 All) #Weatherproof #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Chainmail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Ward (All) #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** Block (1 All) → Block (2 All)\n **Legendary:** +2 Uses | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Coffinwood Armor** — 3 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (1 Physical) #Splintering\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Gains Weatherproof\n **Advanced:** Block (1 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 275 / Improved 1100 / Advanced 4400 / Legendary 17600 |\n| **Brigandine** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Nimble #Lined\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Foundry Mail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Burn) #Insulated (Extreme Heat) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (1 Physical) → Block (2 Physical)\n **Legendary:** No longer Restrictive | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Elvenweave Chain** — 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (1 Magical)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses, Block (1 Magical) → Block (2 Magical)\n **Legendary:** +1 Use | 1075 / Advanced 4300 / Legendary 17200 |\n| **Harrowbone Armor** — 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Bone) — #Block (1 Physical) #Resilient\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (1 Physical) → Block (2 Physical), Gains Weatherproof\n **Legendary:** Block (2 Physical) → Block (2 All) | 1075 / Advanced 4300 / Legendary 17200 |\n| **Irontree Breastplate Armor** — 5 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (1 Physical) #Reinforced\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses, Block (1 Physical) → Block (2 Physical)\n **Legendary:** Gains Weatherproof | 1075 / Advanced 4300 / Legendary 17200 |\n| **Runetan Floating Armor** — 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Physical) #Shifting\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (1 Physical) → Block (2 Physical), Gains Weatherproof\n **Legendary:** +2 Uses | 1075 / Advanced 4300 / Legendary 17200 |\n| **Dragonscale Armor** — 7 Uses · Encumbered if Brawn < 2 — Medium · Hide (Dragon Scale) — #Block (2 Physical) #Impenetrable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 4325 / Legendary 17300 |\n| **Skywarden's Lamellar** — 7 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (2 Physical) #Flexible\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +2 Uses | 4325 / Legendary 17300 |\n| **Trickster's Cloak** — 8 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Magical) #Sturdy (1) #Magic-Only\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +1 Use | 5050 / Legendary 20200 |\n| **Runes of Fortification** — 8 Uses · Encumbered if Brawn < 2 — Medium · Stone (Crystal) — #Block (2 All) #Sturdy (1) #Taxing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +1 Use | 5050 / Legendary 20200 |\n| **Dunamis Silkchain** — 10 Uses · Encumbered if Brawn < 2 — Medium · Metal (Silver) — #Block (2 Physical) #Sturdy (1) #Timeslowing | 17275 |\n| **Emberwoven Armor** — 9 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Physical) #Scorching | 17275 |\n| **Veritas Opal Armor** — 9 Uses · Encumbered if Brawn < 2 — Medium · Stone (Crystal) — #Block (2 Physical) #Truthseeking | 17275 |\n\n### Heavy (base 4 Uses, Brawn 2)\n\n| **As written** | **Cost** |\n| **Baking Tray Breastplate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 Physical) #Ponderous #Cumbersome (Agility)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** No longer Ponderous | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Banded Armor** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 Physical) #Ponderous\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** No longer Ponderous\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Half Plate** — 3 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Brittle (1) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** No longer Restrictive | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Full Plate** — 4 Uses · Encumbered if Brawn < 4 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** Gains Adamantine, No longer Restrictive | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Iron Plate** — 4 Uses · Encumbered if Brawn < 4 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 400 / Improved 1600 / Advanced 6400 / Legendary 25600 |\n| **Steel Plate** — 4 Uses · Encumbered if Brawn < 4 — Heavy · Metal (Steel) — #Block (2 All) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 400 / Improved 1600 / Advanced 6400 / Legendary 25600 |\n| **Gargoyle's Carapace** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Stone (Granite) — #Block (2 Physical) #Winged\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Block (2 Physical) → Block (2 All)\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 450 / Improved 1800 / Advanced 7200 / Legendary 28800 |\n| **Tree Bark Armor** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Wood (Oak) — #Block (2 Physical) #Ponderous #Camouflage (Forest) #Self-Repairing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** No longer Ponderous\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 450 / Improved 1800 / Advanced 7200 / Legendary 28800 |\n| **Dawn Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Glowing #Last Light\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +1 Use | 525 / Improved 2100 / Advanced 8400 / Legendary 33600 |\n| **Spiked Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Spiked (1) #Fearsome #Sharp #Retaliate (Bleed)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 650 / Improved 2600 / Advanced 10400 / Legendary 41600 |\n| **Cuirassier Armor** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (3 Bleed) #Ward (Bleed) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** No longer Restrictive\n **Legendary:** +2 Uses | 700 / Improved 2800 / Advanced 11200 / Legendary 44800 |\n| **Fur-Lined Plate** — 4 Uses · Encumbered if Brawn < 4 — Heavy · Metal (Steel) — #Block (2 All) #Block (3 Frost) #Ward (Frost) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 750 / Improved 3000 / Advanced 12000 / Legendary 48000 |\n| **Enameled Plate** — 4 Uses · Encumbered if Brawn < 4 — Heavy · Metal (Steel) — #Block (2 All) #Block (3 Acid) #Ward (Acid) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 800 / Improved 3200 / Advanced 12800 / Legendary 51200 |\n| **Foundry Plate** — 4 Uses · Encumbered if Brawn < 4 — Heavy · Metal (Iron) — #Block (2 All) #Ward (Burn) #Heavier (1) #Insulated (Extreme Heat) #Bulky\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** No longer Bulky\n **Legendary:** +2 Uses | 800 / Improved 3200 / Advanced 12800 / Legendary 51200 |\n| **Crusader Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Ward (Wither) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 900 / Improved 3600 / Advanced 14400 / Legendary 57600 |\n| **Gilded Sunplate** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Gold) — #Block (2 Physical) #Resplendent\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 1800 / Advanced 7200 / Legendary 28800 |\n| **Rosewild Armor** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Wood (Oak) — #Block (2 Physical) #Hopeful\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 1800 / Advanced 7200 / Legendary 28800 |\n| **Trollhide Cuirass** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Hide (Rawhide) — #Block (2 Physical) #Self-Repairing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +1 Use | 1800 / Advanced 7200 / Legendary 28800 |\n| **Wyrdwood Splint Armor** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Wood (Ash) — #Block (2 Physical) #Quick-Striding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses\n **Legendary:** Block (2 Physical) → Block (2 All) | 1800 / Advanced 7200 / Legendary 28800 |\n| **Bladefare Armor** — 8 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Physical-Only\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +1 Use | 7000 / Legendary 28000 |\n| **Bloodstone Plate Armor** — 8 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 Physical) #Bloodthirsty\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +2 Uses | 7200 / Legendary 28800 |\n| **Deep-Forged Coral Armor** — 8 Uses · Encumbered if Brawn < 3 — Heavy · Stone (Crystal) — #Block (2 Physical) #Aquatic\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Block (2 Physical) → Block (2 All) | 7200 / Legendary 28800 |\n| **Circle-Forged Dreadplate** — 9 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Brittle (1) #Accursed | 28800 |\n| **Godbound Laminar** — 9 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Gold) — #Block (2 Physical) #Brittle (1) #Divine | 28800 |\n| **Hallowed Heroplate** — 10 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Gold) — #Block (2 Physical) #Blessed | 28800 |\n| **Resonant Harness** — 10 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Vitreous | 28800 |\n| **Rune-Forged Exosuit** — 10 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Soulbound | 28800 |\n| **Savior Chainmail** — 11 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Sturdy (1) #Difficult #Shrug (Venom, Wither) | 28800 |\n| **Full Fortified Armor** — 7 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Brittle (3) #Fortified | 33600 |\n\n## Armor Tags\n\nTags are grouped by what they do.\n\n### Defense\n\n| **Tag** | **Effect** |\n| **Block (X Type)** | Mark a Use of your armor to take X less ᴅᴍɢ from one hit of the named type: Physical, Magical, All, or a kind like Fire, Frost or Acid. Mark it after the Oracle says the ᴅᴍɢ and before you lose HP. One Use per hit. On a shield or cloak you hold, it still marks a Use of the armor you wear. Only one Block applies to a hit, and it can't take the hit below 1 ᴅᴍɢ. |\n| **Brittle (X)** | Reduce the armor's Uses by X. |\n| **Immovable** | You can't be forcibly moved unless you choose to be. |\n| **Sturdy (X)** | Increase the armor's Uses by X. |\n| **Weatherproof** | Can't be harmed or degraded by ordinary rust, corrosion, rot, extreme weather, or exposure. |\n\n### Special Features\n\n| **Tag** | **Effect** |\n| **Absorbing** | Once per Scene, when you take Magical ᴅᴍɢ, restore 1 Use of this armor. |\n| **Accursed** | Once per Scene, when you lose HP from a melee attack, the attacker takes Afraid. |\n| **Aquatic** | You can breathe underwater, and you add 1 Boost die to Agility rolls while submerged. |\n| **Soulbound** | Your loadout holds 2 fewer Domain Cards, but this armor's Block is 1 higher. |\n| **Blessed** | Once per Make Camp, when you *Face Death*, add 2 Boost dice. |\n| **Bloodthirsty** | When you land a Critical within #Touch, regain 1 HP. |\n| **Channeling** | Add 1 Boost die when you *Cast a Spell*. |\n| **Deflecting** | When you Face the Odds against an attack, mark a Use of this armor to add its remaining Uses to your roll total. |\n| **Difficult** | Add 1 Setback die to all your rolls. |\n| **Divine** | When you mark a Use of this armor, clear 1 Condition (Afraid or Ashamed). |\n| **Enchanted** | Gain extra Uses equal to your Casting Limit. |\n| **Fearsome** | Add 1 Boost die when you *Pull Strings* through fear or intimidation. |\n| **Flattening** | Mark a Use to become paper-thin, along with your gear. You can slip through narrow gaps and lie flush against surfaces, but you can't attack. Lasts until the Scene ends or you end it. |\n| **Fortified** | When you mark a Use of this armor to reduce ᴅᴍɢ, it reduces it twice as much. |\n| **Fortune-Favored** | Once per Scene, after you roll, reroll one die of your choice. |\n| **Ghostwalker** | Once per Make Camp, take 1 Condition (Exhausted or Angry) to move up to Step range through solid objects. |\n| **Gilded** | Mark a Use of this armor to add 1 Boost die to a Presence roll. |\n| **Gliding** | You can glide up to Field range and take no ᴅᴍɢ from falling. |\n| **Glowing** | While you wear it, you can make it glow, lighting the area within Step range around you. It stays lit until the end of the Scene or until you put it out. |\n| **Hopeful** | When you would take a Condition, you can mark a Use of this armor instead. |\n| **Impenetrable** | Once per Make Camp, when you would drop to 0 HP, take 1 Condition (Exhausted or Torn) instead. |\n| **Jarring** | When you take a hit of 3 or more ᴅᴍɢ, take 1 Condition (Exhausted or Angry). |\n| **Last Light** | While you have an unmarked Use, you can light up the area within Step range. When you mark your last Use to reduce ᴅᴍɢ, it reduces it twice as much, then the light goes out. |\n| **Lined** | Take 1 Condition (Exhausted or Angry) to take 1 less ᴅᴍɢ from a hit. |\n| **Magic-Only** | You can't mark a Use of this armor to reduce Physical ᴅᴍɢ. |\n| **Magnificent** | Gain extra Uses equal to your Presence. |\n| **Mnemonic** | Once per Scene, you can replace a Domain Card equipped in your loadout with another Domain Card you know. |\n| **Physical-Only** | You can't mark a Use of this armor to reduce Magical ᴅᴍɢ. |\n| **Quick-Striding** | You can't be Restrained or Pinned and can move up to Field range as part of a roll. |\n| **Reinforced** | When you mark your last Use, the next hit you take before you restore a Use deals 1 less ᴅᴍɢ. |\n| **Resilient** | Once per Make Camp, when you would mark your last Use, don't. |\n| **Resplendent** | Once per Scene, when you clear a Condition, restore 1 Use of this armor. |\n| **Retaliate (Hazards)** | When a creature hits you with a melee attack, it takes Suffering of the named kind (burning, freezing and so on). |\n| **Scorching** | When a #Foe attacks you within Touch range, they mark 1 Escalation. |\n| **Self-Repairing** | Once per Scene, restore 1 Use of this armor. |\n| **Sharp** | Once per Scene, when you hit a creature within #Touch, deal +1 ᴅᴍɢ. |\n| **Shifting** | When you *Face the Odds* against an attack, mark a Use to add 1 Boost die. |\n| **Spiked (X)** | Deal X ᴅᴍɢ to a creature that hits you with a melee attack. |\n| **Splintering** | When you mark a Use of this armor, a creature within #Touch takes 1 ᴅᴍɢ from the splinters. |\n| **Stellar** | Take 1 Condition (Exhausted or Torn) to add 1 Boost die to *Cast a Spell*. |\n| **Taxing** | Each time you mark a Use of this armor, take 1 Condition (Exhausted or Torn). |\n| **Timeslowing** | When you *Face the Odds* against an attack, mark a Use to add 2 Boost dice. |\n| **Truthseeking** | It glows when a creature within Room range knowingly tells a lie. |\n| **Vitreous** | When one hit would deal you 1 or more ᴅᴍɢ, mark 2 Uses to take none of it. Then the armor is cracked: its Block is 1 lower until you repair it during Downtime. |\n| **Wall-Crawling** | You can walk on walls as easily as on the ground. |\n| **Winged** | Mark a Use to fly until the end of the Scene. If you're airborne when it ends, you descend gently. |\n\n### Hazards\n\n| **Tag** | **Effect** |\n| **Insulated (Environments)** | Name hostile environments, like extreme heat, extreme cold, toxic air or deep water. While you wear it, their ordinary dangers don't harm you, and you add 1 Boost die when you *Weather It* against them. |\n| **Shrug (Hazards)** | Mark a Use instead of rolling *Weather It* against a named hazard: it does nothing to you. Magic means anything magical, Mundane anything that isn't, All means any hazard. |\n| **Ward (Hazards)** | Add 1 Boost die when you *Weather It* against a named hazard, like Frost, Fire or Acid. All means every hazard. |\n\n### Movement & Stealth\n\n| **Tag** | **Effect** |\n| **Camouflage (Environments)** | Add 1 Boost die when you *Face the Odds*, *Sneak Past* or *Break Away* while hiding in a named environment, like Forest, Snow or Urban. |\n| **Climber** | Add 1 Boost die when you *Face the Odds* by climbing, jumping or holding on. |\n| **Disguised** | Looks like ordinary clothing. Add 1 Boost die to hide the armor and any weapons under it. |\n| **Flexible** | Add 1 Boost die when you dodge, tumble, squeeze through or slip free. |\n| **Nimble** | Add 1 Boost die when you *Face the Odds* with Agility. |\n| **Quiet** | Add 1 Boost die when you *Sneak Past*. |\n\n### Fit & Penalties\n\n| **Tag** | **Effect** |\n| **Bulky** | Add 1 Setback die to Brawn rolls. |\n| **Burdened** | Armor you aren't strong enough for leaves you **Encumbered**. |\n| **Cumbersome (Stat)** | Add 1 Setback die to rolls with the named Stat. |\n| **Featherweight** | Armor weight class. Base 3 Uses and needs Brawn 1. Light enough for almost anyone. |\n| **Heavier (X)** | Raise the armor's Brawn requirement by X. |\n| **Lighter (X)** | Lower the armor's Brawn requirement by X (never below 1). |\n| **Medium** | Armor weight class. Base 3 Uses and needs Brawn 2. |\n| **Overlayer** | Can be worn over your Primary Armor as Secondary Armor (see Layering Armor). |\n| **Ponderous** | Add 1 Setback die when you *Face the Odds* with Agility. |\n| **Restrictive** | Add 1 Setback die to Agility rolls. |\n| **Unburdened** | Ignore the armor's Brawn requirement. |\n| **Underlayer** | Can be worn under your Primary Armor as Secondary Armor (see Layering Armor). |\n\n### Protection\n\n| **Tag** | **Effect** |\n| **Adamantine** | A Critical on you deals its ᴅᴍɢ but gives you no Wound. |\n\n### Durability & Look\n\n| **Tag** | **Effect** |\n| **Hide** | What it is made of (leather, fur, scales). A #Wrecker weapon and some effects care about an item's Material. |\n\n## Remember\n\n✦ Mark a Use of armor to #Block: take its X less **ᴅᴍɢ** from one hit of the named type. One Block per hit, and a hit that lands always deals at least 1.\n✦ #Ward adds 1 Boost die to *Weather It* against the hazards it names. #Shrug spends a Use to ignore one.\n✦ The category sets base Uses and Brawn. Sturdy, Brittle, Heavier, Lighter and Unburdened change them, and are always written on the armor.\n✦ #Hide, #Metal, #Wood and #Stone always name a type in parentheses.\n"
+    "text": "## Items\n\nCosts are in Coin. Uses come back when you *Enjoy Downtime*, unless the text says otherwise.\n\n✦ **Tools:** each one works like Adventuring Gear, but for one trade. Anything that refills tools works on items marked Tool.\n✦ **Books:** read one with *Study a Book* to gain its benefit. You usually find them. They're rarely bought or made.\n✦ **Using an item:** say how: drink it, throw it, pour it, wear it or something else the Oracle allows.\n✦ **Using a consumable:** on yourself it's a Maneuver. On someone within #Touch it's your Action. From a Potion Belt it's free.\n✦ **At 0 Uses:** a consumable is gone, so remove it. Anything else waits until its Uses come back.\n✦ **One of each:** you can't carry 2 of the same item. A second one refills the first. You can carry a spare only to hand it to a #Member.\n✦ **Potions and Flasks:** Exploding Potions are the Alchemist's weapons, and the only thing Formulas mix into. Other Potions are drunk or applied. A Bandolier's Flasks aren't Potions.\n\n| **Item** | **Details** |\n| **Adventuring Gear** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out a useful, ordinary item, like a torch, chalk, rope or spikes. |\n| **Alchemical Vials** | **(3 Uses, 50 Cost).** Mark a Use to draw a vial. When you deal **ᴅᴍɢ** with it, it has the tag listed, and you must use its effect:  ✦ **Corrosive:** #Infused ([[Suffering]] (acid); 3)  ✦ **Fiery:** #Infused ([[Suffering]] (burning); 3)  ✦ **Freezing:** #Infused ([[Suffering]] (freezing); 3)  ✦ **Voltaic:** #Infused ([[Suffering]] (shock); 3)  ✦ **Flashy:** no **ᴅᴍɢ**, but its light and noise signal, startle or disorient |\n| **Alchemist's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to do 1 of these:  ✦ Pull out an alchemy tool or a common reagent, like a mortar, a burner, salt or quicksilver  ✦ Restore 1 Use of Ammunition (Reagents) |\n| **Ammunition (Type)** | **(3 Uses, 50 Cost).** Pick a type: Arrows, Bolts, Stones, Reagents, Mana Shot or another.  ✦ A weapon with that #Ammo tag marks a Use each attack. On a Success, spend 2 Advantage to mark none  ✦ Special versions count as their basic type  ✦ At 0 Uses you can't fire until you restock |\n| **Anvil** | A heavy forge anvil. Its 4 slots form a square. |\n| **Artist's Satchel** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to do 1 of these:  ✦ Pull out something for your art, like ink, pigments, brushes, a small instrument, dice or cards  ✦ Share your art with a #Nonplayer to add 1 Boost die to *Sense Motive* or *Pull Strings* with them |\n| **Bag of Books** | **(3 Uses, 50 Cost).** Mark a Use to find a book or record about what you need to know. |\n| **Bedroll** | A bed for *Make Camp*. |\n| **Blueprints** | Plans for one thing, written as Blueprints (Fighting Cloak). While anyone holds them, *Craft & Repair* on that thing needs 1 fewer requirement (minimum 1). If you've made something before, you can draw its Blueprints with *Craft & Repair*. There are no Blueprints for Blueprints. |\n| **Codex of Calm** | **(Book, 250 Cost).** When the Scene ends, clear Afraid. |\n| **Cook's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out what you need to cook or brew, like a pot, a knife or spices. |\n| **Fearless Treatise** | **(Book, 250 Cost).** When the Scene ends, clear Afraid for every #Companion you read it to. |\n| **Field Medic's Folio** | **(Book, 250 Cost).** When the Scene ends, restore 3 HP. |\n| **Fishing Rod** | **(50 Cost).** While you fish with someone, you can use *Pull Strings* (with CUN) or *Sense Motive* (with PRE) on them. On a Triumph, you also catch something worth 25 Coin. |\n| **Forge Tools** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out a smith's tool or a small metal item, like a hammer, tongs, a nail, a hinge or a horseshoe. |\n| **Formulary** | **(Book, 250 Cost).** Until the end of the next Scene, you can mix in 1 Formula you don't know (Alchemical Arsenal). |\n| **Gearwright's Kit** | **(Tool, 3 Uses, 50 Cost).** Fine tools for tinkering, gunsmithing and jewelry. Mark a Use to do 1 of these:  ✦ Repair a mechanical device  ✦ Refill a weapon's #Stocked count  ✦ Set a gem |\n| **Hearty Feast** | **(75 Cost).** A big meal for one. When you *Make Camp*, eat it in place of a Use of Provisions to regain all your HP. Or split it into 3 Uses of Provisions. |\n| **Holy Water Vials** | **(3 Uses, 50 Cost).** Mark a Use on an enemy of your deity. It loses all its Resiliences until the Scene ends. *Usually made rather than bought* |\n| **Hopeful Almanac** | **(Book, 250 Cost).** When the Scene ends, clear 1 Condition for a #Companion you read it to. |\n| **Impostor's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out something for a disguise or a forgery, like a wig, paint, a stamp or a spare seal. |\n| **Journal of Resolve** | **(Book, 250 Cost).** When the Scene ends, clear Ashamed. |\n| **Medicine** | **(2 Uses, 50 Cost).** Mark a Use to do 1 of these for a patient:  ✦ End 1 [[Suffering]]  ✦ Treat an ordinary disease, poison or cold  ✦ Double the next HP they regain  ✦ Use *Tend Wounds* on them |\n| **Mender's Litany** | **(Book, 250 Cost).** When the Scene ends, clear Torn. |\n| **Pious Supplies** | **(3 Uses, 50 Cost).** Mark a Use to pull out something used to worship your deity, like candles, incense or vestments. Mark 2 Uses to pull out a Holy Water Vial (1 Use). |\n| **Poisoner's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use for a common poison below, or your own of the same strength. The Oracle sets how many Uses a stronger one costs. Coat a weapon or a dart, or slip it into food or drink. It works the next time it deals **ᴅᴍɢ** or is swallowed. Each lasts until the Scene ends:  ✦ **Bloodweed:** their attacks deal 2 less **ᴅᴍɢ**, and they can't do anything that takes raw strength  ✦ **Goldenroot:** they trust the next person they see, until given a clear reason not to. They don't have to obey  ✦ **Oil of Taggit:** they fall asleep until pain, danger or shaking wakes them. A #Player adds 1 Setback die to their first roll awake. A #Nonplayer's first Move awake is a soft one  ✦ **Serpent's Tears:** attacks on them ignore Resiliences and #Block  ✦ **Widow's Kiss:** they can't *Break Away* or give chase. Anyone escaping or outpacing them adds 1 Boost die |\n| **Primer of Steady Breath** | **(Book, 250 Cost).** When the Scene ends, clear 2 Strain. |\n| **Provisions** | **(3 Uses, 50 Cost).** Mark a Use to do 1 of these:  ✦ Regain half your max HP when you *Make Camp*  ✦ Count 1 more “Yes” when you *Comfort or Support* |\n| **Purifying Psalter** | **(Book, 250 Cost).** When the Scene ends, clear 1 [[Suffering]]. |\n| **Restful Hymnal** | **(Book, 250 Cost).** When the Scene ends, clear Exhausted. |\n| **Seamster's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark Uses to do 1 of these:  ✦ **1 Use:** pull out a sewing tool or a small cloth or leather item, like a needle, thread, a patch, a belt or a pouch  ✦ **2 Uses:** restore 1 Use of a Hide armor |\n| **Smelling Salts** | **(2 Uses, 25 Cost).** Mark a Use to wake an unconscious #Being, or to snap someone out of a stupor, a trance or a charm. |\n| **Snaremaker's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out something for a trap, like rope, a snare, wire, a bell or an alarm. |\n| **Stoneshaper's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out a mason's or glassblower's tool, or a small stone, clay or glass item like a brick, a pot or a vial. |\n| **Thieves' Supplies** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to pull out something a thief needs, like lockpicks, a crowbar, rope or a glass cutter. |\n| **Tome of the Eight Schools** | **(Book, 250 Cost).** When the Scene ends, swap 1 Prepared School for another (Schools of Magic). |\n| **Trophy Pouch** | **(Tool, 3 Uses, 50 Cost).** Mark Uses to do 1 of these:  ✦ **1 Use:** pull out a part of a common beast, like a wolf's fur or a hawk's feather  ✦ **2 Uses:** pull out a part of a monster that isn't a #Boss or #Mythic, like a basilisk's scale |\n| **Verses of Patience** | **(Book, 250 Cost).** When the Scene ends, clear Angry. |\n| **Wayfinder's Kit** | **(Tool, 3 Uses, 50 Cost).** Mark Uses to do 1 of these:  ✦ **1 Use:** pull out something to find your way, like a compass, a sextant or a blank map  ✦ **2 Uses:** pull out a map of the area |\n| **Woodwright's Tools** | **(Tool, 3 Uses, 50 Cost).** Mark a Use to do 1 of these:  ✦ Pull out a woodworker's tool or a small wooden item, like a saw, a splint, a ladder or a handle  ✦ Restore 1 Use of Ammunition (Arrows or Bolts) |\n\n## Carrying Items\n\nEverything you carry fills slots.\n\n✦ **Hands:** 2 slots, for your Primary and Secondary weapons. A held weapon is always ready.\n✦ **Body:** your armor, a Layer and your carriers. Heavy armor fills 2 Body slots.\n✦ **Pack:** the slots your carriers give you. With no carrier, you have none.\n\nYou can wear 1 Backpack or Frame Pack, a Weapon Harness over it, up to 2 different side carriers, and a Hidden Pocket. You can't wear 2 of the same carrier.\n\n| **Carrier** | **What it does** |\n| **Backpack** | Main carrier, 2 body slots. Gives 6 pack slots, 3 wide and 2 tall. In danger, taking something out needs *Search Your Pack*. |\n| **Frame Pack** | Main carrier, 2 body slots. Gives 8 pack slots, 4 wide and 2 tall. In danger:  ✦ Taking something out needs *Search Your Pack*  ✦ Your Agility rolls add 1 Setback die  ✦ You can't *Sneak Past* |\n| **Weapon Harness** | Main carrier, 1 body slot. Holds 2 slots of weapons, 1 wide and 2 tall. Swapping to one of them is free. |\n| **Satchel** | Side carrier, 1 body slot. Gives 4 pack slots, 2 wide and 2 tall. In danger, taking something out needs *Search Your Pack*. |\n| **Belt Pouch** | Side carrier, 1 body slot. Gives 2 pack slots. Taking something out is always free, even mid-fight. |\n| **Quiver** | Side carrier, 1 body slot. Holds 2 slots of Ammunition. Drawing from it is free. When you *Make Camp*, restore 1 Use of Ammunition in it. |\n| **Scabbard** | Side carrier, 1 body slot. Holds one 1-slot weapon:  ✦ Drawing it is free  ✦ It can't be knocked away or stolen while sheathed  ✦ Once per Scene, an attack straight from the sheath adds 1 Boost die |\n| **Tool Roll** | Side carrier, 1 body slot. Holds 2 Tools or Books. Taking one out is free, and a Success with Threat can't lose or break them. |\n| **Potion Belt** | Side carrier, 1 body slot. Holds 3 small consumables: potions, vials, salts, oils or Medicine. Taking one out and using it is free, on yourself or on another #Player within #Touch. |\n| **Hidden Pocket** | Side carrier, 1 body slot. Holds one 1-slot item that isn't a weapon. Only magic or a thorough search can find it. You can reach it even while Pinned. |\n\n**Size.** Most items fill 1 slot. Bigger ones have a **#Size (X)** tag and fill X slots in a set shape: 2 for a Two-Handed weapon, a Bedroll or a big toolkit, 4 for an Anvil. Turn an item however it fits, and rearrange your pack for free when it's calm.\n\n**Coin.** You start with a Coin Purse. It fills 1 slot and holds 250 Coin. Every 25 Loose Coin outside it fills a slot.\n\n**Armor.** Change armor freely when it's calm, never in danger. You can't carry spare armor in your pack.\n\n## How Armor Works\n\nEach armor names what it blocks. When a hit of that type lands on you, mark a Use to take less **ᴅᴍɢ** (see #Block). With no Uses left, it blocks nothing.\n\n| **Category** | **Base Uses** | **Usual #Block** | **Brawn needed** |\n| **Featherweight** | 3 | 1, or none | 1 |\n| **Medium** | 3 | 1 (2 from Advanced) | 2 |\n| **Heavy** | 4 | 2 | 3 |\n\n✦ **Pick for the job:** some armor blocks Physical hits, some blocks one kind of harm like fire or frost, some helps you *Weather It*, and some gives up protection for stealth, speed or a special trick.\n✦ **Too heavy:** while you wear armor that needs more Brawn than you have, you're **Encumbered**.\n✦ **Restoring Uses:** *Take a Breather* can restore all Uses of 1 armor. *Enjoy Downtime* restores them all.\n✦ **Nothing to spend Uses on:** they stay there until the armor gains something that spends them.\n\n## How Armor Is Written\n\nName, **Uses and Brawn needed**, **category and material**, then its **#tags**:\n\n**Hauberk** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (All) #Underlayer\n\nThe numbers already count tags that change them, like #Sturdy, #Brittle, #Heavier, #Lighter and #Unburdened.\n\n**Grades:** armor comes in stronger versions: **Improved**, **Advanced** and **Legendary**. Each Grade costs **4** times the one before, adds the upgrade in its entry, and keeps the earlier ones. An upgrade is more Uses, a stronger tag (*old → new*), a new tag (*Gains Weatherproof*) or a drawback gone (*No longer Restrictive*).\n\n### Layering Armor\n\nYou can wear 1 **Secondary Armor** with your **Primary Armor**: under it if it has **#Underlayer**, over it if it has **#Overlayer**.\n\n✦ **What counts:** only the Primary Armor's category, Uses and Brawn. The Secondary Armor's Uses don't, and neither do its tags that spend one, like #Block and #Shrug\n✦ **What still works:** its other tags, like #Ward or #Quiet, and every drawback of both armors\n✦ **Heavier load:** you need **1 more Brawn**, even if the Primary Armor is #Unburdened\n✦ **Takes time:** a few minutes to put on or take off, never in danger\n\n## Available Armor\n\nCost is in Coin, cheapest first. Featherweight is light and specialized, Medium is balanced, and Heavy blocks the most but usually has a downside. No Heavy armor wards off shock: plate conducts.\n\n### Featherweight (base 3 Uses, Brawn 1)\n\n| **As written** | **Cost** |\n| **Leather Longcoat** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** Gains Weatherproof | 40 / Improved 160 / Advanced 640 / Legendary 2560 |\n| **Studded Leather** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 40 / Improved 160 / Advanced 640 / Legendary 2560 |\n| **Hooded Cloak** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Quiet #Camouflage (Shadow) #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Boiled Leather** — 2 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Brittle (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Fur Cloak** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Leather Apron** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Acid) #Ward (Acid) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Gains Weatherproof\n **Advanced:** Gains Nimble\n **Legendary:** +2 Uses | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Leather Armor** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Physical) #Unburdened\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Gains Weatherproof\n **Advanced:** +2 Uses\n **Legendary:** Gains Nimble | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Duster** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Nimble #Weatherproof #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Gambeson** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Insulated (Extreme Cold) #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Hunter's Leathers** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Camouflage (Forest) #Climber\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Leather Jerkin** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Bleed) #Ward (Bleed) #Unburdened\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Monk's Habit** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Wither) #Ward (Wither) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Oilskin Coat** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Shock) #Ward (Shock) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Quilted Clothing** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Smith's Apron** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 Fire) #Ward (Burn) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Creasecoat** — 3 Uses — Featherweight · Hide (Leather) — #Unburdened #Flattening\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Mage Robes** — 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Brittle (1) #Unburdened #Enchanted #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** Gains Weatherproof\n **Legendary:** +2 Uses | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Silverweave Armor** — 3 Uses — Featherweight · Metal (Silver) — #Block (1 Magical) #Ward (Hex) #Unburdened #Absorbing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** Gains Weatherproof | 125 / Improved 500 / Advanced 2000 / Legendary 8000 |\n| **Clerical Vestments** — 2 Uses — Featherweight · Hide (Leather) — #Block (1 Magical) #Ward (All) #Shrug (Magic) #Brittle (1) #Unburdened #Overlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Dueling Doublet** — 3 Uses — Featherweight · Hide (Leather) — #Block (1 All) #Unburdened #Disguised\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 150 / Improved 600 / Advanced 2400 / Legendary 9600 |\n| **Enchanter's Robes** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Mnemonic\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 550 / Advanced 2200 / Legendary 8800 |\n| **Hawkguard's Mantle** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Gliding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 550 / Advanced 2200 / Legendary 8800 |\n| **Stormthread Habit** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Absorbing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Gains Weatherproof\n **Legendary:** Gains Nimble | 550 / Advanced 2200 / Legendary 8800 |\n| **Tyris Soft Armor** — 6 Uses — Featherweight · Hide (Leather) — #Sturdy (1) #Unburdened #Quiet\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 550 / Advanced 2200 / Legendary 8800 |\n| **Spidersilk Tunic** — 5 Uses — Featherweight · Hide (Leather) — #Unburdened #Flexible #Wall-Crawling\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 625 / Advanced 2500 / Legendary 10000 |\n| **Astral Raiment** — 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Stellar\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 2150 / Legendary 8600 |\n| **Bellamie Fine Armor** — 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Gilded\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 2150 / Legendary 8600 |\n| **Cloverweave Cloak** — 7 Uses — Featherweight · Hide (Leather) — #Unburdened #Fortune-Favored\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 2150 / Legendary 8600 |\n| **Courtier's Finery** — 4 Uses — Featherweight · Hide (Leather) — #Brittle (3) #Unburdened #Magnificent\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +2 Uses | 2150 / Legendary 8600 |\n| **Channeling Armor** — 8 Uses — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Channeling | 8650 |\n| **Darkweave Shroud** — 8 Uses — Featherweight · Hide (Leather) — #Brittle (1) #Unburdened #Ghostwalker | 8650 |\n\n### Medium (base 3 Uses, Brawn 2)\n\n| **As written** | **Cost** |\n| **Scale Armor** — 3 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Frost) #Ward (Frost) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** No longer Restrictive | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Coat of Plates** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (1 All) → Block (2 All)\n **Legendary:** +1 Use, No longer Restrictive | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Lacquered Lamellar** — 3 Uses — Medium · Metal (Iron) — #Block (1 Acid) #Ward (Acid) #Lighter (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 50 / Improved 200 / Advanced 800 / Legendary 3200 |\n| **Oiled Mail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Shock) #Ward (Shock) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Pilgrim's Mail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Wither) #Ward (Wither) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** No longer Restrictive | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Breastplate** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use, Block (1 All) → Block (2 All)\n **Legendary:** +2 Uses | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Splint Armor** — 4 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Sturdy (1) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 175 / Improved 700 / Advanced 2800 / Legendary 11200 |\n| **Hauberk** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (All) #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (1 Physical) → Block (2 Physical)\n **Legendary:** Gains Weatherproof | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Lamellar** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Bleed) #Immovable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 Physical) → Block (2 Physical)\n **Legendary:** +1 Use | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Mail Shirt** — 3 Uses — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Bleed) #Unburdened #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** Block (1 Physical) → Block (2 Physical)\n **Legendary:** +2 Uses | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Rawhide Cuirass** — 3 Uses · Encumbered if Brawn < 2 — Medium · Hide (Rawhide) — #Block (1 All) #Weatherproof #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 200 / Improved 800 / Advanced 3200 / Legendary 12800 |\n| **Chainmail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Ward (All) #Underlayer\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** Block (1 All) → Block (2 All)\n **Legendary:** +2 Uses | 250 / Improved 1000 / Advanced 4000 / Legendary 16000 |\n| **Coffinwood Armor** — 3 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (1 Physical) #Splintering\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Gains Weatherproof\n **Advanced:** Block (1 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 275 / Improved 1100 / Advanced 4400 / Legendary 17600 |\n| **Brigandine** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 All) #Nimble #Lined\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses, Block (1 All) → Block (2 All)\n **Legendary:** +1 Use | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Foundry Mail** — 3 Uses · Encumbered if Brawn < 2 — Medium · Metal (Iron) — #Block (1 Physical) #Ward (Burn) #Insulated (Extreme Heat) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (1 Physical) → Block (2 Physical)\n **Legendary:** No longer Restrictive | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Elvenweave Chain** — 5 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (1 Magical)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses, Block (1 Magical) → Block (2 Magical)\n **Legendary:** +1 Use | 1075 / Advanced 4300 / Legendary 17200 |\n| **Harrowbone Armor** — 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Bone) — #Block (1 Physical) #Resilient\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (1 Physical) → Block (2 Physical), Gains Weatherproof\n **Legendary:** Block (2 Physical) → Block (2 All) | 1075 / Advanced 4300 / Legendary 17200 |\n| **Irontree Breastplate Armor** — 5 Uses · Encumbered if Brawn < 2 — Medium · Wood (Oak) — #Block (1 Physical) #Reinforced\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses, Block (1 Physical) → Block (2 Physical)\n **Legendary:** Gains Weatherproof | 1075 / Advanced 4300 / Legendary 17200 |\n| **Runetan Floating Armor** — 5 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (1 Physical) #Shifting\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (1 Physical) → Block (2 Physical), Gains Weatherproof\n **Legendary:** +2 Uses | 1075 / Advanced 4300 / Legendary 17200 |\n| **Dragonscale Armor** — 7 Uses · Encumbered if Brawn < 2 — Medium · Hide (Dragon Scale) — #Block (2 Physical) #Impenetrable\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Gains Weatherproof | 4325 / Legendary 17300 |\n| **Skywarden's Lamellar** — 7 Uses · Encumbered if Brawn < 2 — Medium · Metal (Steel) — #Block (2 Physical) #Flexible\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +2 Uses | 4325 / Legendary 17300 |\n| **Trickster's Cloak** — 8 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Magical) #Sturdy (1) #Magic-Only\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +1 Use | 5050 / Legendary 20200 |\n| **Runes of Fortification** — 8 Uses · Encumbered if Brawn < 2 — Medium · Stone (Crystal) — #Block (2 All) #Sturdy (1) #Taxing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +1 Use | 5050 / Legendary 20200 |\n| **Dunamis Silkchain** — 10 Uses · Encumbered if Brawn < 2 — Medium · Metal (Silver) — #Block (2 Physical) #Sturdy (1) #Timeslowing | 17275 |\n| **Emberwoven Armor** — 9 Uses · Encumbered if Brawn < 2 — Medium · Hide (Leather) — #Block (2 Physical) #Scorching | 17275 |\n| **Veritas Opal Armor** — 9 Uses · Encumbered if Brawn < 2 — Medium · Stone (Crystal) — #Block (2 Physical) #Truthseeking | 17275 |\n\n### Heavy (base 4 Uses, Brawn 3)\n\n| **As written** | **Cost** |\n| **Baking Tray Breastplate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 Physical) #Ponderous #Cumbersome (Agility)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** No longer Ponderous | 75 / Improved 300 / Advanced 1200 / Legendary 4800 |\n| **Banded Armor** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 Physical) #Ponderous\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** No longer Ponderous\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Half Plate** — 3 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Brittle (1) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** No longer Restrictive | 100 / Improved 400 / Advanced 1600 / Legendary 6400 |\n| **Full Plate** — 4 Uses · Encumbered if Brawn < 4 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** Gains Adamantine, No longer Restrictive | 300 / Improved 1200 / Advanced 4800 / Legendary 19200 |\n| **Iron Plate** — 4 Uses · Encumbered if Brawn < 4 — Heavy · Metal (Iron) — #Block (2 All) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 400 / Improved 1600 / Advanced 6400 / Legendary 25600 |\n| **Steel Plate** — 4 Uses · Encumbered if Brawn < 4 — Heavy · Metal (Steel) — #Block (2 All) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 400 / Improved 1600 / Advanced 6400 / Legendary 25600 |\n| **Gargoyle's Carapace** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Stone (Granite) — #Block (2 Physical) #Winged\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** Block (2 Physical) → Block (2 All)\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 450 / Improved 1800 / Advanced 7200 / Legendary 28800 |\n| **Tree Bark Armor** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Wood (Oak) — #Block (2 Physical) #Ponderous #Camouflage (Forest) #Self-Repairing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** No longer Ponderous\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 450 / Improved 1800 / Advanced 7200 / Legendary 28800 |\n| **Dawn Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Glowing #Last Light\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +1 Use | 525 / Improved 2100 / Advanced 8400 / Legendary 33600 |\n| **Spiked Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 All) #Spiked (1) #Fearsome #Sharp #Retaliate (Bleed)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +1 Use\n **Legendary:** +2 Uses | 650 / Improved 2600 / Advanced 10400 / Legendary 41600 |\n| **Cuirassier Armor** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Block (3 Bleed) #Ward (Bleed) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** No longer Restrictive\n **Legendary:** +2 Uses | 700 / Improved 2800 / Advanced 11200 / Legendary 44800 |\n| **Fur-Lined Plate** — 4 Uses · Encumbered if Brawn < 4 — Heavy · Metal (Steel) — #Block (2 All) #Block (3 Frost) #Ward (Frost) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +2 Uses\n **Advanced:** +1 Use\n **Legendary:** +1 Use | 750 / Improved 3000 / Advanced 12000 / Legendary 48000 |\n| **Enameled Plate** — 4 Uses · Encumbered if Brawn < 4 — Heavy · Metal (Steel) — #Block (2 All) #Block (3 Acid) #Ward (Acid) #Heavier (1)\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 800 / Improved 3200 / Advanced 12800 / Legendary 51200 |\n| **Foundry Plate** — 4 Uses · Encumbered if Brawn < 4 — Heavy · Metal (Iron) — #Block (2 All) #Ward (Burn) #Heavier (1) #Insulated (Extreme Heat) #Bulky\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** No longer Bulky\n **Legendary:** +2 Uses | 800 / Improved 3200 / Advanced 12800 / Legendary 51200 |\n| **Crusader Plate** — 4 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Ward (Wither) #Restrictive\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Improved:** +1 Use\n **Advanced:** +2 Uses\n **Legendary:** +1 Use | 900 / Improved 3600 / Advanced 14400 / Legendary 57600 |\n| **Gilded Sunplate** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Gold) — #Block (2 Physical) #Resplendent\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 1800 / Advanced 7200 / Legendary 28800 |\n| **Rosewild Armor** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Wood (Oak) — #Block (2 Physical) #Hopeful\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +2 Uses | 1800 / Advanced 7200 / Legendary 28800 |\n| **Trollhide Cuirass** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Hide (Rawhide) — #Block (2 Physical) #Self-Repairing\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** Block (2 Physical) → Block (2 All)\n **Legendary:** +1 Use | 1800 / Advanced 7200 / Legendary 28800 |\n| **Wyrdwood Splint Armor** — 6 Uses · Encumbered if Brawn < 3 — Heavy · Wood (Ash) — #Block (2 Physical) #Quick-Striding\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Advanced:** +2 Uses\n **Legendary:** Block (2 Physical) → Block (2 All) | 1800 / Advanced 7200 / Legendary 28800 |\n| **Bladefare Armor** — 8 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Physical-Only\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +1 Use | 7000 / Legendary 28000 |\n| **Bloodstone Plate Armor** — 8 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Iron) — #Block (2 Physical) #Bloodthirsty\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** +2 Uses | 7200 / Legendary 28800 |\n| **Deep-Forged Coral Armor** — 8 Uses · Encumbered if Brawn < 3 — Heavy · Stone (Crystal) — #Block (2 Physical) #Aquatic\n**Upgrades** *(each Grade keeps the earlier ones)*:\n **Legendary:** Block (2 Physical) → Block (2 All) | 7200 / Legendary 28800 |\n| **Circle-Forged Dreadplate** — 9 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Brittle (1) #Accursed | 28800 |\n| **Godbound Laminar** — 9 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Gold) — #Block (2 Physical) #Brittle (1) #Divine | 28800 |\n| **Hallowed Heroplate** — 10 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Gold) — #Block (2 Physical) #Blessed | 28800 |\n| **Resonant Harness** — 10 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Vitreous | 28800 |\n| **Rune-Forged Exosuit** — 10 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Soulbound | 28800 |\n| **Savior Chainmail** — 11 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 Physical) #Sturdy (1) #Difficult #Shrug (Venom, Wither) | 28800 |\n| **Full Fortified Armor** — 7 Uses · Encumbered if Brawn < 3 — Heavy · Metal (Steel) — #Block (2 All) #Brittle (3) #Fortified | 33600 |\n\n## Armor Tags\n\nTags are grouped by what they do.\n\n### Defense\n\n| **Tag** | **Effect** |\n| **Block (X Type)** | When a hit of the named type lands, mark a Use of the armor you wear to take X less ᴅᴍɢ. The type is Physical, Magical, All, or a kind like Fire, Frost or Acid. Mark it after you hear the ᴅᴍɢ and before you lose HP. One Block per hit, and the hit still deals at least 1. A shield or cloak with this tag also marks your worn armor's Uses. |\n| **Brittle (X)** | The armor has X fewer Uses. |\n| **Immovable** | Nothing can move you unless you let it. |\n| **Sturdy (X)** | The armor has X more Uses. |\n| **Weatherproof** | Ordinary rust, rot, weather and wear can't harm it. |\n\n### Special Features\n\n| **Tag** | **Effect** |\n| **Absorbing** | Once per Scene, when you take Magical ᴅᴍɢ, restore 1 Use. |\n| **Accursed** | Once per Scene, when you lose HP from a melee attack, the attacker takes Afraid. |\n| **Aquatic** | You can breathe underwater. Add 1 Boost die to Agility rolls while submerged. |\n| **Soulbound** | This armor's Block is 1 higher, but your loadout holds 2 fewer Domain Cards. |\n| **Blessed** | Once per Make Camp, when you *Face Death*, add 2 Boost dice. |\n| **Bloodthirsty** | When you land a Critical within #Touch, regain 1 HP. |\n| **Channeling** | Add 1 Boost die when you *Cast a Spell*. |\n| **Deflecting** | When you Face the Odds against an attack, mark a Use of this armor to add its remaining Uses to your roll total. |\n| **Difficult** | Add 1 Setback die to all your rolls. |\n| **Divine** | When you mark a Use, clear 1 Condition (Afraid or Ashamed). |\n| **Enchanted** | The armor has extra Uses equal to your Casting Limit. |\n| **Fearsome** | Add 1 Boost die when you *Pull Strings* through fear. |\n| **Flattening** | Mark a Use to turn paper-thin, gear and all. You can slip through narrow gaps and lie flat against surfaces, but you can't attack. It lasts until the Scene ends or you end it. |\n| **Fortified** | When you mark a Use to take less ᴅᴍɢ, it takes off twice as much. |\n| **Fortune-Favored** | Once per Scene, after you roll, reroll 1 die. |\n| **Ghostwalker** | Once per Make Camp, take 1 Condition (Exhausted or Angry) to move through solid objects to a spot within #Step. |\n| **Gilded** | Mark a Use to add 1 Boost die to a Presence roll. |\n| **Gliding** | You can glide to a spot within #Field, and take no ᴅᴍɢ from falling. |\n| **Glowing** | While you wear it, you can make it glow, lighting everything within #Step of you. It stays lit until the end of the Scene or until you put it out. |\n| **Hopeful** | When you'd take a Condition, you can mark a Use instead. |\n| **Impenetrable** | Once per Make Camp, when you'd drop to 0 HP, take **1 Condition** (Exhausted or Torn) instead. |\n| **Jarring** | When a hit deals you 3 or more ᴅᴍɢ, take **1 Condition** (Exhausted or Angry). |\n| **Last Light** | While you have an unmarked Use, you can light everything within #Step of you. When you mark your last Use to reduce ᴅᴍɢ, it reduces it twice as much, then the light goes out. |\n| **Lined** | Take **1 Condition** (Exhausted or Angry) to take 1 less ᴅᴍɢ from a hit. |\n| **Magic-Only** | You can't mark a Use against Physical ᴅᴍɢ. |\n| **Magnificent** | The armor has extra Uses equal to your Presence. |\n| **Mnemonic** | Once per Scene, swap a Domain Card in your loadout for another you know. |\n| **Physical-Only** | You can't mark a Use against Magical ᴅᴍɢ. |\n| **Quick-Striding** | You can't be Restrained or Pinned and can move to a spot within #Field as part of a roll. |\n| **Reinforced** | After you mark your last Use, the next hit deals you 1 less ᴅᴍɢ. This ends if you restore a Use first. |\n| **Resilient** | Once per Make Camp, when you'd mark your last Use, don't. |\n| **Resplendent** | Once per Scene, when you clear a Condition, restore 1 Use. |\n| **Retaliate (Hazards)** | A creature that hits you with a melee attack takes Suffering of the named kind, like burning or freezing. |\n| **Scorching** | When a #Foe attacks you within #Touch, it marks 1 Escalation. |\n| **Self-Repairing** | Once per Scene, restore 1 Use. |\n| **Sharp** | Once per Scene, when you hit a creature within #Touch, deal 1 more ᴅᴍɢ. |\n| **Shifting** | When you *Face the Odds* against an attack, mark a Use to add 1 Boost die. |\n| **Spiked (X)** | A creature that hits you with a melee attack takes X ᴅᴍɢ. |\n| **Splintering** | When you mark a Use, a creature within #Touch takes 1 ᴅᴍɢ. |\n| **Stellar** | Take **1 Condition** (Exhausted or Torn) to add 1 Boost die when you *Cast a Spell*. |\n| **Taxing** | Each time you mark a Use, take **1 Condition** (Exhausted or Torn). |\n| **Timeslowing** | When you *Face the Odds* against an attack, mark a Use to add 2 Boost dice. |\n| **Truthseeking** | It glows when a creature within #Room knowingly tells a lie. |\n| **Vitreous** | When a hit would deal you ᴅᴍɢ, mark 2 Uses to take none. The armor cracks: its Block is 1 lower until you repair it during Downtime. |\n| **Wall-Crawling** | You can walk on walls as if they were the ground. |\n| **Winged** | Mark a Use to fly until the Scene ends. If you're still in the air then, you drift down gently. |\n\n### Hazards\n\n| **Tag** | **Effect** |\n| **Insulated (Environments)** | The ordinary dangers of the named environments, like extreme cold, toxic air or deep water, don't harm you. Add 1 Boost die when you *Weather It* against them. |\n| **Shrug (Hazards)** | Mark a Use instead of rolling *Weather It* against a named hazard, and it does nothing to you. Magic means anything magical, Mundane anything that isn't, All means every hazard. |\n| **Ward (Hazards)** | Add 1 Boost die when you *Weather It* against a named hazard, like Frost, Fire or Acid. All means every hazard. |\n\n### Movement & Stealth\n\n| **Tag** | **Effect** |\n| **Camouflage (Environments)** | Add 1 Boost die when you *Face the Odds*, *Sneak Past* or *Break Away* by hiding in a named environment, like Forest, Snow or Urban. |\n| **Climber** | Add 1 Boost die when you *Face the Odds* to climb, jump or hold on. |\n| **Disguised** | It looks like ordinary clothing. Add 1 Boost die to hide it and any weapons under it. |\n| **Flexible** | Add 1 Boost die when you dodge, tumble, squeeze through or slip free. |\n| **Nimble** | Add 1 Boost die when you *Face the Odds* with Agility. |\n| **Quiet** | Add 1 Boost die when you *Sneak Past*. |\n\n### Fit & Penalties\n\n| **Tag** | **Effect** |\n| **Bulky** | Add 1 Setback die to Brawn rolls. |\n| **Burdened** | If you aren't strong enough for the armor, you're **Encumbered**. |\n| **Cumbersome (Stat)** | Add 1 Setback die to rolls with the named Stat. |\n| **Featherweight** | Armor category: 3 Uses, needs Brawn 1. |\n| **Heavier (X)** | The armor needs X more Brawn. |\n| **Lighter (X)** | The armor needs X less Brawn (at least 1). |\n| **Medium** | Armor category: 3 Uses, needs Brawn 2. |\n| **Overlayer** | Can be worn over your Primary Armor (see *Layering Armor*). |\n| **Ponderous** | Add 1 Setback die when you *Face the Odds* with Agility. |\n| **Restrictive** | Add 1 Setback die to Agility rolls. |\n| **Unburdened** | The armor needs no Brawn. |\n| **Underlayer** | Can be worn under your Primary Armor (see *Layering Armor*). |\n\n### Protection\n\n| **Tag** | **Effect** |\n| **Adamantine** | A Critical on you deals its ᴅᴍɢ but gives no Wound. |\n\n### Durability & Look\n\n| **Tag** | **Effect** |\n| **Hide** | Made of leather, fur or scales. A #Wrecker weapon and some effects care about it. |\n\n## Remember\n\n✦ #Block: mark a Use to take X less **ᴅᴍɢ** from one hit of the named type. One Block per hit, and the hit still deals at least 1.\n✦ #Ward adds 1 Boost die to *Weather It* against the hazards it names. #Shrug marks a Use to ignore one.\n✦ #Hide, #Metal, #Wood and #Stone always name a type in parentheses."
    },
    {
     "title": "Weapons",
@@ -14718,7 +14718,7 @@ window.BH_RULES = {
    },
    {
     "title": "Burdens & Banes",
-    "text": "**In one sentence:** Burdens are short troubles you can shake off with the right Move, and Banes are lasting scars that need real work to clear.\n\nTick the ones you have in the **Burdens & Banes** box on your sheet. They stack with your Conditions. Each one says when you get it, what it does, and how it clears.\n\n### Burdens in a fight\n\n**[[Helpless]]**\n✦ *When you get it:* You reach 0 HP.\n✦ *What it does:* If you lose any HP while Helpless, you die. You can still talk and crawl, but taking decisive action means you **Face Death**.\n✦ *How it clears:* Recover any HP (lock one of your Conditions when you do), or the Scene ends.\n\n**[[Prone]]**\n✦ *When you get it:* You're knocked down: a heavy hit, a trip, a shove, ice underfoot, a foe's Move. You can also drop flat on purpose.\n✦ *What it does:* Attacks against you from #Touch have ᴀᴅᴠ, but attacks against you from #Field or farther have ᴅɪꜱ. You can't move farther than #Touch. Standing up takes your next Move, unless you **Face the Odds+AGI** to spring up and act at once.\n✦ *How it clears:* Stand up.\n\n**[[Restrained]]**\n✦ *When you get it:* Something holds you where you are but leaves your hands free: a grab, a snare, roots, a chain, a web, 5 [[Frost]].\n✦ *What it does:* You can't move from where you are. You can still attack, cast, and act on anything within #Touch.\n✦ *How it clears:* Break free with **Face the Odds+STR**, get cut loose, or the hold ends (whatever caused it says when).\n\n**[[Pinned]]**\n✦ *When you get it:* Something holds you down completely: a foe pinning you to the ground, a collapsed beam, a net over you, a crushing grip.\n✦ *What it does:* You're [[Restrained]], and the only thing you can do is try to escape: **Face the Odds+STR** to wrench free, or **+AGI** to wriggle out.\n✦ *How it clears:* Escape, get freed by someone else, or whatever pins you lets go.\n\n**[[Hidden]]**\n✦ *When you get it:* You get out of sight while no one is watching: a ❮7+❯ on **Sneak Past**, a Move that says so, or slipping away when the Oracle agrees no one saw.\n✦ *What it does:* Nobody knows exactly where you are. Attacks against you have ᴅɪꜱ. Your first attack from hiding has ᴀᴅᴠ.\n✦ *How it clears:* When you attack, make noise, or step into the open.\n\n### Burdens on the road and in your head\n\n**[[Encumbered]]**\n✦ *When you get it:* Anything is in **Hauling** on your Inventory tab: more than your carriers hold, or something big and awkward like a body, a chest, a wounded friend, or a stack of loot. The sheet ticks it for you.\n✦ *What it does:* In danger, only #Touch and #Step are free moves for you; reaching #Room or farther takes **Face the Odds+AGI** with ᴅɪꜱ. You can't **Sneak Past**. You can haul up to **STR + 2** items (minimum 1); Big items count as 2.\n✦ *How it clears:* The moment you drop the load or empty Hauling.\n\n**[[Unprepared]]**\n✦ *When you get it:* The Oracle gives it when you face something that needs gear you don't have, and names what for: no light in the dark, no rope at the cliff, no warm clothes in the snow, no tools for the lock.\n✦ *What it does:* Every Move that relies on the missing gear has ᴅɪꜱ. Unprepared for the dark, you have ᴅɪꜱ to search, fight, read, or move carefully where you can't see. It doesn't touch Moves that don't need that gear.\n✦ *How it clears:* Get the gear: buy it, borrow it, pull it out with **Search Your Pack**, choose *Make do* on **Scavenge for Resources**, or leave the place that needs it.\n\n**[[Rattled]]**\n✦ *When you get it:* Fear, shock, or grief gets its hooks in you. **Steel Yourself** (*Shaken*) and **Face Desolation** give it.\n✦ *What it does:* You don't gain Hope from rolling a ❮10+❯.\n✦ *How it clears:* A ❮10+❯ on **Steel Yourself**, *Collect yourself* on **Take a Breather**, or another #Player making **Comfort or Support** for you.\n\n**[[Lost]]**\n✦ *When you get it:* The Oracle gives it to whoever is leading a Journey when the way is gone: a storm, a wrong turn, a missed landmark, a ❮6-❯ while finding the way.\n✦ *What it does:* **Undertake a Perilous Journey** has ᴅɪꜱ for the whole group while anyone leading it is Lost, and you can't choose a safe route.\n✦ *How it clears:* A ❮10+❯ on **Scout Ahead** or **Recall Lore**, a map you trust, or a guide who knows the way.\n\n### Banes\n\n**[[Scarred]]**\n✦ *When you get it:* You **Face Death** and accept the loss. You can be Scarred more than once.\n✦ *What it does:* You lose part of your body for good. Each Scar lowers your max HP by 2. You choose which part (or the Oracle does):\n✦ *An eye:* ᴅɪꜱ on attacks at #Field or farther, and on anything that needs depth or the side you lost.\n✦ *A hand:* you can only hold one thing, you can't wield #Two-Handed weapons, and fine work with your hands has ᴅɪꜱ.\n✦ *An arm:* as a hand, and you can't use a shield or climb without help.\n✦ *A leg:* in danger, reaching #Room or farther takes **Face the Odds+AGI** with ᴅɪꜱ, and you can't **Sneak Past** or run without a crutch or prosthetic.\n✦ *An ear:* ᴅɪꜱ on anything that relies on hearing.\n✦ *Your voice or tongue:* you can't speak clearly; ᴅɪꜱ on **Pull Strings** and on Spells you speak aloud.\n✦ *Your face:* ᴅɪꜱ on **Pull Strings** with strangers, and anyone who's seen you remembers you.\n✦ *How it clears:* A lost part doesn't grow back on its own. A prosthetic or a master healer (**Seek Treatment**: 4 Downtime and 500 Coin) removes that Scar's ᴅɪꜱ but not its lost max HP. Only magic of ᴍᴀɢ 4 or more regrows the part and removes the Scar completely.\n\n**[[Hounded]]**\n✦ *When you get it:* You break on **Face Desolation** while already [[Rattled]], or you choose *It follows you* when you **Abandon a Quest**.\n✦ *What it does:* Something followed you back, and the Oracle decides what it is: a monster on your trail, a ghost, a voice in your head, a rival, a curse, a debt collector. Once per Session, the Oracle can make a Move against you as if it spent 1 Fear, without spending it.\n✦ *How it clears:* Whatever it takes to end that particular thing, and the Oracle says what that is: kill it, stop it, outrun it for good, pay it off, finish a Quest, or **Perform a Ritual** to lay it to rest.\n\n**[[Beholden]]**\n✦ *When you get it:* You bargain on **Face Death**: death, a god, a fey, a devil, or a crime boss now has a claim on you.\n✦ *What it does:* You owe them one task (the Oracle names it, or you suggest one and the Oracle approves). Until it's done, **you can't gain Hope at all**.\n✦ *How it clears:* Finish the task. Refuse it outright, and the Oracle names a worse price instead.\n\n*When you gain one, describe it. What does [[Encumbered]] look like: a strap biting your shoulder, a body over your back? What does [[Hounded]] sound like at night? Who in the group notices first?*"
+    "text": "Burdens are short troubles you shake off with the right Move. Banes are lasting scars that take real work to clear. They stack with your Conditions.\n\n### Burdens in a fight\n\n**[[Helpless]]**\n✦ *When:* You reach 0 HP.\n✦ *Effect:* If you lose any HP, you die. You can talk and crawl, but anything decisive means you **Face Death**.\n✦ *Ends:* Recover any HP (then lock 1 of your Conditions), or the Scene ends.\n\n**[[Prone]]**\n✦ *When:* You're knocked down, or you drop flat on purpose.\n✦ *Effect:* Attacks against you have ᴀᴅᴠ from #Touch, and ᴅɪꜱ from #Field or farther. You can't move farther than #Touch.\n✦ *Ends:* Stand up. It takes your next Move, unless you **Face the Odds+AGI** to spring up and act at once.\n\n**[[Restrained]]**\n✦ *When:* Something holds you but leaves your hands free: a grab, a snare, roots, a chain, a web.\n✦ *Effect:* You can't move from where you are. You can still attack, cast and act on anything within #Touch.\n✦ *Ends:* Break free: a #Player can *Face the Odds*, and a #Foe spends its Move. It also ends if someone cuts you loose, or when whatever caused it says.\n\n**[[Pinned]]**\n✦ *When:* Something holds you down completely: a foe, a collapsed beam, a net, a crushing grip.\n✦ *Effect:* You're [[Restrained]], and all you can do is try to escape: **Face the Odds+STR** to wrench free, or **+AGI** to wriggle out.\n✦ *Ends:* Escape, get freed, or whatever pins you lets go.\n\n**[[Hidden]]**\n✦ *When:* You get out of sight while no one watches: a ❮7+❯ on **Sneak Past**, a Move that says so, or the Oracle agrees no one saw.\n✦ *Effect:* Nobody knows exactly where you are. Attacks against you have ᴅɪꜱ, and your first attack from hiding has ᴀᴅᴠ.\n✦ *Ends:* You attack, make noise or step into the open.\n\n### Burdens on the road and in your head\n\n**[[Encumbered]]**\n✦ *When:* **Hauling** holds anything: more than your carriers fit, or something big like a body, a chest or a wounded friend.\n✦ *Effect:* In danger, only #Touch and #Step are free moves. Going to #Room or farther takes **Face the Odds+AGI** with ᴅɪꜱ. You can't **Sneak Past**. You can haul **STR + 2** items (at least 1), and Big items count as 2.\n✦ *Ends:* Drop the load, or empty Hauling.\n\n**[[Unprepared]]**\n✦ *When:* You face something without the gear for it, and the Oracle names what's missing: a light, a rope, warm clothes, lockpicks.\n✦ *Effect:* ᴅɪꜱ on every Move that needs the missing gear. In the dark, that's searching, fighting, reading and moving carefully.\n✦ *Ends:* Get the gear: buy it, borrow it, **Search Your Pack**, *Make do* on **Scavenge for Resources**, or leave the place that needs it.\n\n**[[Rattled]]**\n✦ *When:* Fear, shock or grief gets to you, from **Steel Yourself** (*Shaken*) or **Face Desolation**.\n✦ *Effect:* A ❮10+❯ gives you no Hope.\n✦ *Ends:* A ❮10+❯ on **Steel Yourself**, *Collect yourself* on **Take a Breather**, or another #Player's **Comfort or Support**.\n\n**[[Lost]]**\n✦ *When:* You lead a Journey and the way is gone: a storm, a wrong turn, a missed landmark, a ❮6-❯ while finding the way. The Oracle gives it.\n✦ *Effect:* The whole group has ᴅɪꜱ on **Undertake a Perilous Journey**, and you can't choose a safe route.\n✦ *Ends:* A ❮10+❯ on **Scout Ahead** or **Recall Lore**, a map you trust, or a guide who knows the way.\n\n### Banes\n\n**[[Scarred]]**\n✦ *When:* You **Face Death** and accept the loss. It can happen more than once.\n✦ *Effect:* You lose a body part for good, and 2 max HP. You or the Oracle choose which:\n✦ *An eye:* ᴅɪꜱ on attacks at #Field or farther, and on anything that needs depth or your blind side\n✦ *A hand:* you hold only 1 thing, can't wield #Two-Handed weapons, and have ᴅɪꜱ on fine handwork\n✦ *An arm:* the same as a hand, and you can't use a shield or climb without help\n✦ *A leg:* in danger, going to #Room or farther takes **Face the Odds+AGI** with ᴅɪꜱ. Without a crutch or prosthetic, you can't run or **Sneak Past**\n✦ *An ear:* ᴅɪꜱ on anything that needs hearing\n✦ *Your voice or tongue:* you can't speak clearly, and have ᴅɪꜱ on **Pull Strings** and spoken Spells\n✦ *Your face:* ᴅɪꜱ on **Pull Strings** with strangers, and everyone remembers you\n✦ *Ends:* A prosthetic or a master healer (**Seek Treatment**: 4 Downtime and 500 Coin) removes the ᴅɪꜱ, but not the lost max HP. Only magic of ᴍᴀɢ 4 or more regrows the part and removes the Scar.\n\n**[[Hounded]]**\n✦ *When:* You break on **Face Desolation** while [[Rattled]], or choose *It follows you* when you **Abandon a Quest**.\n✦ *Effect:* Something followed you back, and the Oracle decides what: a monster, a ghost, a voice in your head, a rival, a debt collector. Once per Session, the Oracle can make a Move against you as if it spent 1 Fear, for free.\n✦ *Ends:* End that one thing for good, and the Oracle says how: kill it, outrun it, pay it off, finish a Quest or **Perform a Ritual**.\n\n**[[Beholden]]**\n✦ *When:* You bargain on **Face Death**, and death, a god, a fey, a devil or a crime boss has a claim on you.\n✦ *Effect:* You owe them 1 task, named by the Oracle, or by you if the Oracle agrees. Until it's done, **you can't gain Hope**.\n✦ *Ends:* Finish the task. If you refuse it, the Oracle names a worse price.\n\n*What does it look or sound like, and who in the group notices first?*"
    },
    {
     "title": "Initiative",
@@ -17824,109 +17824,109 @@ window.BH_RULES = {
     "name": "Encumbered",
     "kind": "Burden",
     "group": "Travel",
-    "when": "Anything is in **Hauling** on your Inventory tab: more than your carriers hold, or something big and awkward like a body, a chest, a wounded friend, or a stack of loot. The sheet ticks it for you.",
-    "effect": "In danger, only #Touch and #Step are free moves for you; reaching #Room or farther takes **Face the Odds+AGI** with ᴅɪꜱ. You can't **Sneak Past**. You can haul up to **STR + 2** items (minimum 1); Big items count as 2.",
-    "clear": "The moment you drop the load or empty Hauling.",
-    "text": "✦ **When you get it:** Anything is in **Hauling** on your Inventory tab: more than your carriers hold, or something big and awkward like a body, a chest, a wounded friend, or a stack of loot. The sheet ticks it for you.\n✦ **What it does:** In danger, only #Touch and #Step are free moves for you; reaching #Room or farther takes **Face the Odds+AGI** with ᴅɪꜱ. You can't **Sneak Past**. You can haul up to **STR + 2** items (minimum 1); Big items count as 2.\n✦ **How it clears:** The moment you drop the load or empty Hauling."
+    "when": "**Hauling** holds anything: more than your carriers fit, or something big like a body, a chest or a wounded friend.",
+    "effect": "In danger, only #Touch and #Step are free moves. Going to #Room or farther takes **Face the Odds+AGI** with ᴅɪꜱ. You can't **Sneak Past**. You can haul **STR + 2** items (at least 1), and Big items count as 2.",
+    "clear": "Drop the load, or empty Hauling.",
+    "text": "✦ **When:** **Hauling** holds anything: more than your carriers fit, or something big like a body, a chest or a wounded friend.\n✦ **Effect:** In danger, only #Touch and #Step are free moves. Going to #Room or farther takes **Face the Odds+AGI** with ᴅɪꜱ. You can't **Sneak Past**. You can haul **STR + 2** items (at least 1), and Big items count as 2.\n✦ **Ends:** Drop the load, or empty Hauling."
    },
    {
     "name": "Unprepared",
     "kind": "Burden",
     "group": "Travel",
-    "when": "The Oracle gives it when you face something that needs gear you don't have, and names what for: no light in the dark, no rope at the cliff, no warm clothes in the snow, no tools for the lock.",
-    "effect": "Every Move that relies on the missing gear has ᴅɪꜱ. Unprepared for the dark, you have ᴅɪꜱ to search, fight, read, or move carefully where you can't see. It doesn't touch Moves that don't need that gear.",
-    "clear": "Get the gear: buy it, borrow it, pull it out with **Search Your Pack**, choose *Make do* on **Scavenge for Resources**, or leave the place that needs it.",
-    "text": "✦ **When you get it:** The Oracle gives it when you face something that needs gear you don't have, and names what for: no light in the dark, no rope at the cliff, no warm clothes in the snow, no tools for the lock.\n✦ **What it does:** Every Move that relies on the missing gear has ᴅɪꜱ. Unprepared for the dark, you have ᴅɪꜱ to search, fight, read, or move carefully where you can't see. It doesn't touch Moves that don't need that gear.\n✦ **How it clears:** Get the gear: buy it, borrow it, pull it out with **Search Your Pack**, choose *Make do* on **Scavenge for Resources**, or leave the place that needs it."
+    "when": "You face something without the gear for it, and the Oracle names what's missing: a light, a rope, warm clothes, lockpicks.",
+    "effect": "ᴅɪꜱ on every Move that needs the missing gear. In the dark, that's searching, fighting, reading and moving carefully.",
+    "clear": "Get the gear: buy it, borrow it, **Search Your Pack**, *Make do* on **Scavenge for Resources**, or leave the place that needs it.",
+    "text": "✦ **When:** You face something without the gear for it, and the Oracle names what's missing: a light, a rope, warm clothes, lockpicks.\n✦ **Effect:** ᴅɪꜱ on every Move that needs the missing gear. In the dark, that's searching, fighting, reading and moving carefully.\n✦ **Ends:** Get the gear: buy it, borrow it, **Search Your Pack**, *Make do* on **Scavenge for Resources**, or leave the place that needs it."
    },
    {
     "name": "Rattled",
     "kind": "Burden",
     "group": "Mind",
-    "when": "Fear, shock, or grief gets its hooks in you. **Steel Yourself** (*Shaken*) and **Face Desolation** give it.",
-    "effect": "You don't gain Hope from rolling a ❮10+❯.",
-    "clear": "A ❮10+❯ on **Steel Yourself**, *Collect yourself* on **Take a Breather**, or another #Player making **Comfort or Support** for you.",
-    "text": "✦ **When you get it:** Fear, shock, or grief gets its hooks in you. **Steel Yourself** (*Shaken*) and **Face Desolation** give it.\n✦ **What it does:** You don't gain Hope from rolling a ❮10+❯.\n✦ **How it clears:** A ❮10+❯ on **Steel Yourself**, *Collect yourself* on **Take a Breather**, or another #Player making **Comfort or Support** for you."
+    "when": "Fear, shock or grief gets to you, from **Steel Yourself** (*Shaken*) or **Face Desolation**.",
+    "effect": "A ❮10+❯ gives you no Hope.",
+    "clear": "A ❮10+❯ on **Steel Yourself**, *Collect yourself* on **Take a Breather**, or another #Player's **Comfort or Support**.",
+    "text": "✦ **When:** Fear, shock or grief gets to you, from **Steel Yourself** (*Shaken*) or **Face Desolation**.\n✦ **Effect:** A ❮10+❯ gives you no Hope.\n✦ **Ends:** A ❮10+❯ on **Steel Yourself**, *Collect yourself* on **Take a Breather**, or another #Player's **Comfort or Support**."
    },
    {
     "name": "Lost",
     "kind": "Burden",
     "group": "Travel",
-    "when": "The Oracle gives it to whoever is leading a Journey when the way is gone: a storm, a wrong turn, a missed landmark, a ❮6-❯ while finding the way.",
-    "effect": "**Undertake a Perilous Journey** has ᴅɪꜱ for the whole group while anyone leading it is Lost, and you can't choose a safe route.",
+    "when": "You lead a Journey and the way is gone: a storm, a wrong turn, a missed landmark, a ❮6-❯ while finding the way. The Oracle gives it.",
+    "effect": "The whole group has ᴅɪꜱ on **Undertake a Perilous Journey**, and you can't choose a safe route.",
     "clear": "A ❮10+❯ on **Scout Ahead** or **Recall Lore**, a map you trust, or a guide who knows the way.",
-    "text": "✦ **When you get it:** The Oracle gives it to whoever is leading a Journey when the way is gone: a storm, a wrong turn, a missed landmark, a ❮6-❯ while finding the way.\n✦ **What it does:** **Undertake a Perilous Journey** has ᴅɪꜱ for the whole group while anyone leading it is Lost, and you can't choose a safe route.\n✦ **How it clears:** A ❮10+❯ on **Scout Ahead** or **Recall Lore**, a map you trust, or a guide who knows the way."
+    "text": "✦ **When:** You lead a Journey and the way is gone: a storm, a wrong turn, a missed landmark, a ❮6-❯ while finding the way. The Oracle gives it.\n✦ **Effect:** The whole group has ᴅɪꜱ on **Undertake a Perilous Journey**, and you can't choose a safe route.\n✦ **Ends:** A ❮10+❯ on **Scout Ahead** or **Recall Lore**, a map you trust, or a guide who knows the way."
    },
    {
     "name": "Helpless",
     "kind": "Burden",
     "group": "Battle",
     "when": "You reach 0 HP.",
-    "effect": "If you lose any HP while Helpless, you die. You can still talk and crawl, but taking decisive action means you **Face Death**.",
-    "clear": "Recover any HP (lock one of your Conditions when you do), or the Scene ends.",
-    "text": "✦ **When you get it:** You reach 0 HP.\n✦ **What it does:** If you lose any HP while Helpless, you die. You can still talk and crawl, but taking decisive action means you **Face Death**.\n✦ **How it clears:** Recover any HP (lock one of your Conditions when you do), or the Scene ends."
+    "effect": "If you lose any HP, you die. You can talk and crawl, but anything decisive means you **Face Death**.",
+    "clear": "Recover any HP (then lock 1 of your Conditions), or the Scene ends.",
+    "text": "✦ **When:** You reach 0 HP.\n✦ **Effect:** If you lose any HP, you die. You can talk and crawl, but anything decisive means you **Face Death**.\n✦ **Ends:** Recover any HP (then lock 1 of your Conditions), or the Scene ends."
    },
    {
     "name": "Prone",
     "kind": "Burden",
     "group": "Battle",
-    "when": "You're knocked down: a heavy hit, a trip, a shove, ice underfoot, a foe's Move. You can also drop flat on purpose.",
-    "effect": "Attacks against you from #Touch have ᴀᴅᴠ, but attacks against you from #Field or farther have ᴅɪꜱ. You can't move farther than #Touch. Standing up takes your next Move, unless you **Face the Odds+AGI** to spring up and act at once.",
-    "clear": "Stand up.",
-    "text": "✦ **When you get it:** You're knocked down: a heavy hit, a trip, a shove, ice underfoot, a foe's Move. You can also drop flat on purpose.\n✦ **What it does:** Attacks against you from #Touch have ᴀᴅᴠ, but attacks against you from #Field or farther have ᴅɪꜱ. You can't move farther than #Touch. Standing up takes your next Move, unless you **Face the Odds+AGI** to spring up and act at once.\n✦ **How it clears:** Stand up."
+    "when": "You're knocked down, or you drop flat on purpose.",
+    "effect": "Attacks against you have ᴀᴅᴠ from #Touch, and ᴅɪꜱ from #Field or farther. You can't move farther than #Touch.",
+    "clear": "Stand up. It takes your next Move, unless you **Face the Odds+AGI** to spring up and act at once.",
+    "text": "✦ **When:** You're knocked down, or you drop flat on purpose.\n✦ **Effect:** Attacks against you have ᴀᴅᴠ from #Touch, and ᴅɪꜱ from #Field or farther. You can't move farther than #Touch.\n✦ **Ends:** Stand up. It takes your next Move, unless you **Face the Odds+AGI** to spring up and act at once."
    },
    {
     "name": "Restrained",
     "kind": "Burden",
     "group": "Battle",
-    "when": "Something holds you where you are but leaves your hands free: a grab, a snare, roots, a chain, a web, 5 [[Frost]].",
-    "effect": "You can't move from where you are. You can still attack, cast, and act on anything within #Touch.",
-    "clear": "Break free with **Face the Odds+STR**, get cut loose, or the hold ends (whatever caused it says when).",
-    "text": "✦ **When you get it:** Something holds you where you are but leaves your hands free: a grab, a snare, roots, a chain, a web, 5 [[Frost]].\n✦ **What it does:** You can't move from where you are. You can still attack, cast, and act on anything within #Touch.\n✦ **How it clears:** Break free with **Face the Odds+STR**, get cut loose, or the hold ends (whatever caused it says when)."
+    "when": "Something holds you but leaves your hands free: a grab, a snare, roots, a chain, a web.",
+    "effect": "You can't move from where you are. You can still attack, cast and act on anything within #Touch.",
+    "clear": "Break free: a #Player can *Face the Odds*, and a #Foe spends its Move. It also ends if someone cuts you loose, or when whatever caused it says.",
+    "text": "✦ **When:** Something holds you but leaves your hands free: a grab, a snare, roots, a chain, a web.\n✦ **Effect:** You can't move from where you are. You can still attack, cast and act on anything within #Touch.\n✦ **Ends:** Break free: a #Player can *Face the Odds*, and a #Foe spends its Move. It also ends if someone cuts you loose, or when whatever caused it says."
    },
    {
     "name": "Pinned",
     "kind": "Burden",
     "group": "Battle",
-    "when": "Something holds you down completely: a foe pinning you to the ground, a collapsed beam, a net over you, a crushing grip.",
-    "effect": "You're [[Restrained]], and the only thing you can do is try to escape: **Face the Odds+STR** to wrench free, or **+AGI** to wriggle out.",
-    "clear": "Escape, get freed by someone else, or whatever pins you lets go.",
-    "text": "✦ **When you get it:** Something holds you down completely: a foe pinning you to the ground, a collapsed beam, a net over you, a crushing grip.\n✦ **What it does:** You're [[Restrained]], and the only thing you can do is try to escape: **Face the Odds+STR** to wrench free, or **+AGI** to wriggle out.\n✦ **How it clears:** Escape, get freed by someone else, or whatever pins you lets go."
+    "when": "Something holds you down completely: a foe, a collapsed beam, a net, a crushing grip.",
+    "effect": "You're [[Restrained]], and all you can do is try to escape: **Face the Odds+STR** to wrench free, or **+AGI** to wriggle out.",
+    "clear": "Escape, get freed, or whatever pins you lets go.",
+    "text": "✦ **When:** Something holds you down completely: a foe, a collapsed beam, a net, a crushing grip.\n✦ **Effect:** You're [[Restrained]], and all you can do is try to escape: **Face the Odds+STR** to wrench free, or **+AGI** to wriggle out.\n✦ **Ends:** Escape, get freed, or whatever pins you lets go."
    },
    {
     "name": "Hidden",
     "kind": "Burden",
     "group": "Battle",
-    "when": "You get out of sight while no one is watching: a ❮7+❯ on **Sneak Past**, a Move that says so, or slipping away when the Oracle agrees no one saw.",
-    "effect": "Nobody knows exactly where you are. Attacks against you have ᴅɪꜱ. Your first attack from hiding has ᴀᴅᴠ.",
-    "clear": "When you attack, make noise, or step into the open.",
-    "text": "✦ **When you get it:** You get out of sight while no one is watching: a ❮7+❯ on **Sneak Past**, a Move that says so, or slipping away when the Oracle agrees no one saw.\n✦ **What it does:** Nobody knows exactly where you are. Attacks against you have ᴅɪꜱ. Your first attack from hiding has ᴀᴅᴠ.\n✦ **How it clears:** When you attack, make noise, or step into the open."
+    "when": "You get out of sight while no one watches: a ❮7+❯ on **Sneak Past**, a Move that says so, or the Oracle agrees no one saw.",
+    "effect": "Nobody knows exactly where you are. Attacks against you have ᴅɪꜱ, and your first attack from hiding has ᴀᴅᴠ.",
+    "clear": "You attack, make noise or step into the open.",
+    "text": "✦ **When:** You get out of sight while no one watches: a ❮7+❯ on **Sneak Past**, a Move that says so, or the Oracle agrees no one saw.\n✦ **Effect:** Nobody knows exactly where you are. Attacks against you have ᴅɪꜱ, and your first attack from hiding has ᴀᴅᴠ.\n✦ **Ends:** You attack, make noise or step into the open."
    },
    {
     "name": "Scarred",
     "kind": "Bane",
     "group": "Body",
-    "when": "You **Face Death** and accept the loss. You can be Scarred more than once.",
-    "effect": "You lose part of your body for good. Each Scar lowers your max HP by 2. You choose which part (or the Oracle does):\n✦ *An eye:* ᴅɪꜱ on attacks at #Field or farther, and on anything that needs depth or the side you lost.\n✦ *A hand:* you can only hold one thing, you can't wield #Two-Handed weapons, and fine work with your hands has ᴅɪꜱ.\n✦ *An arm:* as a hand, and you can't use a shield or climb without help.\n✦ *A leg:* in danger, reaching #Room or farther takes **Face the Odds+AGI** with ᴅɪꜱ, and you can't **Sneak Past** or run without a crutch or prosthetic.\n✦ *An ear:* ᴅɪꜱ on anything that relies on hearing.\n✦ *Your voice or tongue:* you can't speak clearly; ᴅɪꜱ on **Pull Strings** and on Spells you speak aloud.\n✦ *Your face:* ᴅɪꜱ on **Pull Strings** with strangers, and anyone who's seen you remembers you.",
-    "clear": "A lost part doesn't grow back on its own. A prosthetic or a master healer (**Seek Treatment**: 4 Downtime and 500 Coin) removes that Scar's ᴅɪꜱ but not its lost max HP. Only magic of ᴍᴀɢ 4 or more regrows the part and removes the Scar completely.",
-    "text": "✦ **When you get it:** You **Face Death** and accept the loss. You can be Scarred more than once.\n✦ **What it does:** You lose part of your body for good. Each Scar lowers your max HP by 2. You choose which part (or the Oracle does):\n✦ *An eye:* ᴅɪꜱ on attacks at #Field or farther, and on anything that needs depth or the side you lost.\n✦ *A hand:* you can only hold one thing, you can't wield #Two-Handed weapons, and fine work with your hands has ᴅɪꜱ.\n✦ *An arm:* as a hand, and you can't use a shield or climb without help.\n✦ *A leg:* in danger, reaching #Room or farther takes **Face the Odds+AGI** with ᴅɪꜱ, and you can't **Sneak Past** or run without a crutch or prosthetic.\n✦ *An ear:* ᴅɪꜱ on anything that relies on hearing.\n✦ *Your voice or tongue:* you can't speak clearly; ᴅɪꜱ on **Pull Strings** and on Spells you speak aloud.\n✦ *Your face:* ᴅɪꜱ on **Pull Strings** with strangers, and anyone who's seen you remembers you.\n✦ **How it clears:** A lost part doesn't grow back on its own. A prosthetic or a master healer (**Seek Treatment**: 4 Downtime and 500 Coin) removes that Scar's ᴅɪꜱ but not its lost max HP. Only magic of ᴍᴀɢ 4 or more regrows the part and removes the Scar completely."
+    "when": "You **Face Death** and accept the loss. It can happen more than once.",
+    "effect": "You lose a body part for good, and 2 max HP. You or the Oracle choose which:\n✦ *An eye:* ᴅɪꜱ on attacks at #Field or farther, and on anything that needs depth or your blind side\n✦ *A hand:* you hold only 1 thing, can't wield #Two-Handed weapons, and have ᴅɪꜱ on fine handwork\n✦ *An arm:* the same as a hand, and you can't use a shield or climb without help\n✦ *A leg:* in danger, going to #Room or farther takes **Face the Odds+AGI** with ᴅɪꜱ. Without a crutch or prosthetic, you can't run or **Sneak Past**\n✦ *An ear:* ᴅɪꜱ on anything that needs hearing\n✦ *Your voice or tongue:* you can't speak clearly, and have ᴅɪꜱ on **Pull Strings** and spoken Spells\n✦ *Your face:* ᴅɪꜱ on **Pull Strings** with strangers, and everyone remembers you",
+    "clear": "A prosthetic or a master healer (**Seek Treatment**: 4 Downtime and 500 Coin) removes the ᴅɪꜱ, but not the lost max HP. Only magic of ᴍᴀɢ 4 or more regrows the part and removes the Scar.",
+    "text": "✦ **When:** You **Face Death** and accept the loss. It can happen more than once.\n✦ **Effect:** You lose a body part for good, and 2 max HP. You or the Oracle choose which:\n✦ *An eye:* ᴅɪꜱ on attacks at #Field or farther, and on anything that needs depth or your blind side\n✦ *A hand:* you hold only 1 thing, can't wield #Two-Handed weapons, and have ᴅɪꜱ on fine handwork\n✦ *An arm:* the same as a hand, and you can't use a shield or climb without help\n✦ *A leg:* in danger, going to #Room or farther takes **Face the Odds+AGI** with ᴅɪꜱ. Without a crutch or prosthetic, you can't run or **Sneak Past**\n✦ *An ear:* ᴅɪꜱ on anything that needs hearing\n✦ *Your voice or tongue:* you can't speak clearly, and have ᴅɪꜱ on **Pull Strings** and spoken Spells\n✦ *Your face:* ᴅɪꜱ on **Pull Strings** with strangers, and everyone remembers you\n✦ **Ends:** A prosthetic or a master healer (**Seek Treatment**: 4 Downtime and 500 Coin) removes the ᴅɪꜱ, but not the lost max HP. Only magic of ᴍᴀɢ 4 or more regrows the part and removes the Scar."
    },
    {
     "name": "Hounded",
     "kind": "Bane",
     "group": "Mind",
-    "when": "You break on **Face Desolation** while already [[Rattled]], or you choose *It follows you* when you **Abandon a Quest**.",
-    "effect": "Something followed you back, and the Oracle decides what it is: a monster on your trail, a ghost, a voice in your head, a rival, a curse, a debt collector. Once per Session, the Oracle can make a Move against you as if it spent 1 Fear, without spending it.",
-    "clear": "Whatever it takes to end that particular thing, and the Oracle says what that is: kill it, stop it, outrun it for good, pay it off, finish a Quest, or **Perform a Ritual** to lay it to rest.",
-    "text": "✦ **When you get it:** You break on **Face Desolation** while already [[Rattled]], or you choose *It follows you* when you **Abandon a Quest**.\n✦ **What it does:** Something followed you back, and the Oracle decides what it is: a monster on your trail, a ghost, a voice in your head, a rival, a curse, a debt collector. Once per Session, the Oracle can make a Move against you as if it spent 1 Fear, without spending it.\n✦ **How it clears:** Whatever it takes to end that particular thing, and the Oracle says what that is: kill it, stop it, outrun it for good, pay it off, finish a Quest, or **Perform a Ritual** to lay it to rest."
+    "when": "You break on **Face Desolation** while [[Rattled]], or choose *It follows you* when you **Abandon a Quest**.",
+    "effect": "Something followed you back, and the Oracle decides what: a monster, a ghost, a voice in your head, a rival, a debt collector. Once per Session, the Oracle can make a Move against you as if it spent 1 Fear, for free.",
+    "clear": "End that one thing for good, and the Oracle says how: kill it, outrun it, pay it off, finish a Quest or **Perform a Ritual**.",
+    "text": "✦ **When:** You break on **Face Desolation** while [[Rattled]], or choose *It follows you* when you **Abandon a Quest**.\n✦ **Effect:** Something followed you back, and the Oracle decides what: a monster, a ghost, a voice in your head, a rival, a debt collector. Once per Session, the Oracle can make a Move against you as if it spent 1 Fear, for free.\n✦ **Ends:** End that one thing for good, and the Oracle says how: kill it, outrun it, pay it off, finish a Quest or **Perform a Ritual**."
    },
    {
     "name": "Beholden",
     "kind": "Bane",
     "group": "Soul",
-    "when": "You bargain on **Face Death**: death, a god, a fey, a devil, or a crime boss now has a claim on you.",
-    "effect": "You owe them one task (the Oracle names it, or you suggest one and the Oracle approves). Until it's done, **you can't gain Hope at all**.",
-    "clear": "Finish the task. Refuse it outright, and the Oracle names a worse price instead.",
-    "text": "✦ **When you get it:** You bargain on **Face Death**: death, a god, a fey, a devil, or a crime boss now has a claim on you.\n✦ **What it does:** You owe them one task (the Oracle names it, or you suggest one and the Oracle approves). Until it's done, **you can't gain Hope at all**.\n✦ **How it clears:** Finish the task. Refuse it outright, and the Oracle names a worse price instead."
+    "when": "You bargain on **Face Death**, and death, a god, a fey, a devil or a crime boss has a claim on you.",
+    "effect": "You owe them 1 task, named by the Oracle, or by you if the Oracle agrees. Until it's done, **you can't gain Hope**.",
+    "clear": "Finish the task. If you refuse it, the Oracle names a worse price.",
+    "text": "✦ **When:** You bargain on **Face Death**, and death, a god, a fey, a devil or a crime boss has a claim on you.\n✦ **Effect:** You owe them 1 task, named by the Oracle, or by you if the Oracle agrees. Until it's done, **you can't gain Hope**.\n✦ **Ends:** Finish the task. If you refuse it, the Oracle names a worse price."
    }
   ],
   "domainTerms": {
@@ -23854,7 +23854,7 @@ window.BH_RULES = {
      "group": "personal",
      "name": "Reveal Your Struggle",
      "roll": "No roll",
-     "md": "When you ***Make Camp*** **with a Debility**, or when you *Level Up*, you may confess a terrible truth about your Struggle. Reveal a new Struggle, or add to the one you've revealed. If you're at camp, clear 1 Debility.\n\nYou can have 1 revealed Struggle at a time. When it's resolved, *Level Up* (keep your marked Experience), then erase it with its Benefit and Drawback.\n\n*Who hears it first?*",
+     "md": "When you ***Make Camp*** **with a Debility**, or when you *Level Up*, you may confess a terrible truth about your Struggle. Reveal a new Struggle, or add to the one you've revealed. If you're at camp, clear 1 Debility.\n\nYou can have 1 revealed Struggle at a time. When you resolve it, choose 1 reward from Struggle Resolutions, then erase it with its Benefit and Drawback.\n\n*Who hears it first?*",
      "turn": "Not in a fight"
     },
     {
