@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798207924609,
-  "version": "v2.95",
-  "vname": "Fall and Lantern"
+  "stamp": 1798240304568,
+  "version": "v2.96",
+  "vname": "Quick to Mend"
  },
  "ref": {
   "notes": {
@@ -551,7 +551,7 @@ window.BH_RULES = {
    {
     "name": "Rapid Recovery",
     "cat": "BODY & ENDURANCE",
-    "rules": "**Maneuver.** Once per Camp, mark **1 Strain** to clear 1 Debility. Missing body parts also grow back: small ones quickly, large or vital ones over several camps.",
+    "rules": "**Maneuver.** Once per Camp, clear 1 Debility.\n\nYou also clear 1 Debility each time you *Make Camp* or *Take a Breather*. Missing body parts also grow back: small ones quickly, large or vital ones over several camps.",
     "fits": "Fits:  Reptilian  ·  Mushroomfolk  ·  Healer"
    },
    {
