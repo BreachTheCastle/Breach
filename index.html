@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798154362880">
+<meta name="bh-build" content="1798155960211">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2474,6 +2474,52 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
 .n2-conds { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
 .n2-cond { border: 1px dashed var(--rule); background: none; border-radius: 999px; padding: 1px 8px; font: inherit; font-size: 12px; cursor: pointer; color: var(--ink); }
 .n2-cond.on { background: #7a1f1f; color: #fff; border-style: solid; border-color: #7a1f1f; }
+/* The Fight tab */
+.fs-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.fs-bar > input { flex: 0 1 240px; font-weight: 700; } .fs-bar h3 { margin: 0; font-size: 22px; } .fs-gap { flex: 1; }
+.fs-round { font-size: 17px; } .fs-round b { font-size: 26px; line-height: 1; }
+.fs-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 370px); gap: 14px; align-items: start; }
+.fs-cols.nomap { grid-template-columns: minmax(0, 1fr); }
+.fs-main, .fs-side { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.fs-side > *, .fs-main > * { min-width: 0; } .fs-side .o-card .o-card { border: 0; padding: 6px 0 0; box-shadow: none; }
+.fs > .o-card { margin-top: 14px; }
+@media (max-width: 1000px) { .fs-cols { grid-template-columns: minmax(0, 1fr); } }
+.fs-tools { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.fs-tool { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13.5px; padding: 5px 10px; border: 1.5px solid var(--rule); border-radius: 8px; background: var(--paper); color: var(--ink); cursor: pointer; }
+.fs-tool i, .fs-legend i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #2a1a14; display: inline-block; }
+.fs-tool.on { background: #7a1f1f; border-color: #7a1f1f; color: #fff; }
+.fs-tray { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; } .fs-tray:empty { display: none; }
+.fs-chip { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 13.5px; padding: 2px 10px 2px 3px; border: 1.5px solid var(--rule); border-radius: 99px; background: var(--paper); color: var(--ink); cursor: grab; touch-action: none; user-select: none; }
+.fs-chip i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--tc); color: #fff; font: 700 10px/1 system-ui, sans-serif; } .fs-chip.foe i { border-radius: 7px; }
+.fs-chip.on { border-color: #c9851f; box-shadow: 0 0 0 2px #e8a33a; }
+.fs-scroll { overflow: auto; max-height: 78vh; margin: 8px 0; border-radius: 10px; background: #e4d6bb; border: 1.5px solid var(--rule); }
+.fs-svg { display: block; width: 100%; height: auto; margin: 0 auto; outline: none; user-select: none; }
+.fs-svg.paint { touch-action: none; cursor: crosshair; } .fs-svg.paint .fs-toks { pointer-events: none; }
+.fs-svg text { text-anchor: middle; font-family: system-ui, sans-serif; pointer-events: none; }
+.fs-cell polygon { stroke: #2a1a14; stroke-width: 1.2; } .fs-ghost polygon { fill: transparent; stroke: #a8926b; stroke-width: .6; stroke-dasharray: 2 3; }
+.fs-cell:hover polygon { stroke: #7a1f1f; stroke-width: 2; }
+.fs-hid polygon { opacity: .45; } .fs-veil, .fs-mark { fill: none; stroke: #2a1a14; stroke-width: 1.4; stroke-linecap: round; pointer-events: none; } .fs-mark { stroke-width: 1.2; opacity: .75; }
+.fs-place { font-size: 7.5px; font-weight: 700; fill: #2a1a14; paint-order: stroke; stroke: #fff8ea; stroke-width: 1.5px; } .fs-place.lt { fill: #fff; stroke: #2a1a14; }
+.fs-tok { cursor: grab; touch-action: none; } .fs-tok > circle, .fs-tok > rect { stroke: #fff; stroke-width: 1.4; } .fs-tok.foe > rect { fill: #8c1c13; }
+.fs-tok > text { fill: #fff; font-weight: 800; } .fs-tok > .fs-nm { fill: #1b100c; font-size: 6.5px; font-weight: 700; paint-order: stroke; stroke: #fff8ea; stroke-width: 2px; }
+.fs-tok.sel > circle, .fs-tok.sel > rect { stroke: #f0a92e; stroke-width: 3.5; } .fs-tok.down { opacity: .55; } .fs-tok.hid > rect { stroke-dasharray: 3 2; fill: #6b5450; }
+.fs-x { stroke: #1b100c; stroke-width: 1.6; } .fs-n circle { fill: #1b100c; stroke: #fff; stroke-width: .8; } .fs-n text { fill: #fff; font-size: 6.5px; font-weight: 800; }
+.fs-cur { fill: none; stroke: #1a5fa0; stroke-width: 2.5; stroke-dasharray: 4 3; pointer-events: none; opacity: 0; } .fs-svg:focus-visible .fs-cur { opacity: 1; }
+.fs-fly { position: fixed; z-index: 3000; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; display: grid; place-items: center; color: #fff; font: 800 14px/1 system-ui, sans-serif; border: 2px solid #f0a92e; pointer-events: none; } .fs-fly.foe { border-radius: 10px; }
+.fs-pc { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 14.5px; } .fs-pc:last-child { border-bottom: 0; } .fs-pc b { overflow-wrap: anywhere; } .fs-pc .remove { margin-left: auto; }
+.fs-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; } .fs-dot.sq { width: 26px; height: 26px; border-radius: 7px; background: #8c1c13; color: #fff; display: grid; place-items: center; font: 700 10.5px/1 system-ui, sans-serif; }
+.fs-foe .fs-pc { border: 0; } .fs-foe + .fs-foe { border-top: 1px solid var(--rule); } .fs-foe.down { opacity: .6; }
+.fs-warn { margin: 0 0 7px 36px; padding: 5px 9px; border-left: 4px solid #b3541e; background: color-mix(in srgb, #b3541e 12%, transparent); border-radius: 0 7px 7px 0; overflow-wrap: anywhere; }
+.fs-segs { display: inline-flex; gap: 3px; } .fs-segs i { width: 16px; height: 16px; border: 2px solid #7a1f1f; border-radius: 3px; } .fs-segs i.on { background: #7a1f1f; }
+.fs-rate { padding: 6px 10px; border: 1.5px solid var(--rule); border-radius: 8px; margin: 6px 0; } .fs-rate b { font-size: 17px; }
+.fs-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; } .fs-legend span { display: inline-flex; gap: 6px; align-items: center; }
+.fs-wait { padding: 40px 16px; text-align: center; font-size: 18px; }
+.fs-foerow { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; } .fs-foerow input { flex: 1; min-width: 150px; }
+.fs .fchip[aria-pressed="true"] { background: #7a1f1f; color: #fff; }
+#fsCall { position: fixed; z-index: 1500; left: 50%; bottom: 84px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 9px 14px; border-radius: 12px; background: var(--paper); color: var(--ink); border: 2px solid var(--gold); box-shadow: 0 6px 22px rgba(0,0,0,.35); width: max-content; max-width: calc(100vw - 24px); }
+#tabs [data-tab="fight"].live::after { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2eb04a; margin-left: 6px; }
+body.fs-window > :not(#fsWin) { display: none !important; } body.fs-window { background: var(--paper); }
+#fsWin { padding: 16px 20px; min-height: 100vh; box-sizing: border-box; background: var(--paper); color: var(--ink); } #fsWin .fs-svg { max-height: 84vh; } #fsWin .fs-scroll { max-height: none; }
 .tier-num { background: var(--highlight); color: #2a1d00; border-radius: 5px; padding: 0 5px; }
 .cls-move-ref { margin: 6px 0; border: 1px dashed var(--rule); border-radius: 8px; padding: 4px 10px; background: var(--tint, transparent); }
 .cls-move-ref > summary { cursor: pointer; font-size: 13.5px; }
@@ -3147,7 +3193,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798154362880"></script>
+<script src="rules.js?v=1798155960211"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4282,7 +4328,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798154362880"></script>
+<script src="cloud.js?v=1798155960211"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -5981,12 +6027,13 @@ async function gmLoadCloud() {
     const body = await cloud.gmLoad(); gmWhere = "account";
     if (body && body.notes) { gm = body; store.set("bh-gm", gm); }
     else if (store.get("bh-gm", null)) await cloud.gmSave(gmData());   // first time: move this browser's notes into your account
-    if (tab === "oracle") render();
+    if (tab === "oracle" || tab === "fight") render();
   }
   catch (e) { gmWhere = "browser"; }
 }
 function gmSave() {
   store.set("bh-gm", gm);
+  fsPublishSoon();
   clearTimeout(gmTimer);
   gmTimer = setTimeout(async () => { if (gmWhere === "account" && cloud?.gmSave) { try { await cloud.gmSave(gm); } catch (e) { gmWhere = "browser"; } } }, 800);
 }
@@ -6058,7 +6105,7 @@ function drawOracleTab() {
       ${e2OracleCards(g, "round")}
       ${e2OracleCards(g, "moves")}
       ${e2OracleCards(g, "clocks")}
-      <div class="o-card o-wide"><h3>The fight</h3>${n2FightHtml()}</div>
+      <div class="o-card o-wide"><h3>The fight</h3><div class="row wrap" style="gap:10px"><button class="btn" data-action="fs-open">Open the Fight tab</button><span class="hint">${n2Book().fight2.length ? `${n2Book().fight2.length} in the fight. ` : ""}Foes, the map and the players' screen are there.</span></div></div>
       <div class="o-card o-wide"><h3>The party</h3>${party}</div>
       ${gmGroupsHtml()}
       <div class="o-card o-wide"><h3>#Nonplayer builder</h3>${n2bHtml({ oracle: true })}</div>
@@ -7501,6 +7548,25 @@ function n2Calc(n) {
   const hpBase = Math.round(R2.hp * (+n.lv >= 9 ? 2 : +n.lv >= 5 ? 1.5 : 1));
   return { R: R2, mob, boss: n.rank === "boss", hpBase, hp: mob ? 1 : Math.min(999, n2Num(n.hp, hpBase)), uses: Math.min(10, n2Num(n.uses, R2.uses)), esc: R2.esc, block: n2Num(n.block, R2.block || 1), dmg: n2Num(n.dmg, R2.dmg), group: Math.min(40, Math.max(2, +n.group || 2 * (+n.party || 4))) };
 }
+/** How hard a fight is, by the points on the Enemies page. foes: stat blocks (a Mob is one). party: the #Players' Levels. */
+const FIGHT_COST = { mob: 2, foe: 2, elite: 3, boss: 10 };
+const FIGHT_PER = [3, 4, 5];   // points for each #Player: Easy, Hard, Deadly
+function fightRating(foes, party) {
+  if (!foes || !foes.length || !party || !party.length) return null;
+  const lv = Math.round(party.reduce((a, b) => a + (+b || 1), 0) / party.length), n = party.length;
+  const points = foes.reduce((sum, np) => {
+    const c = n2Calc(np), rank = N2_RANKS[np.rank] ? np.rank : "foe", usual = n2Calc({ rank, lv });
+    if (c.mob) return sum + FIGHT_COST.mob;
+    const dmg = Math.max(c.dmg, ...(np.attacks || []).map(a => n2Num(a.dmg, c.dmg)));
+    const more = Math.max(0, Math.floor(c.hp / usual.hp) - 1) + Math.max(0, dmg - usual.dmg);
+    return sum + FIGHT_COST[rank] + more * (c.boss ? 3 : 1);
+  }, 0);
+  const [easy, hard, deadly] = FIGHT_PER.map(x => (x + (lv >= 10 ? 1 : 0)) * n), over = points > deadly;
+  const word = points <= easy ? "Easy" : points <= hard ? "Hard" : "Deadly", who = `${n} player${n === 1 ? "" : "s"}`;
+  const why = over ? `${points} points, and ${who} can take ${deadly} at most. Leave them a way out.`
+    : `${points} points. For ${who}, Easy is up to ${easy}, Hard up to ${hard} and Deadly up to ${deadly}.`;
+  return { word, why, points, easy, hard, deadly, over };
+}
 const n2Up = c => c.R.up ? `your rolls against it upgrade ${c.R.up} {difficulty} ${c.R.up === 1 ? "die" : "dice"}` : "your rolls against it as normal";
 const n2TrickHead = t => t.kind === "threat" ? `costs ${Math.max(1, +t.cost || 2)} Threat` : t.kind === "once" ? "once per fight" : t.kind === "warn" ? "a warning" : "always on";
 /** Its Escalation reactions, in the order they come up. A box past the end of the track counts as the last one. */
@@ -7645,11 +7711,11 @@ function n2Card(n, { fight = null } = {}) {
   const reacts = n2Esc(n), marked = f ? Math.min(c.esc, +f.esc || 0) : 0;
   const escBoxes = `<div class="np-track n2-esc"><span class="np-tl">${withTip("Escalations", "Its feelings, instead of Conditions. Each mark makes its next hit deal 1 less ᴅᴍɢ. A box with a dot has a reaction. When the track is full, it Breaks.")}</span>${Array.from({ length: c.esc }, (_, i) => { const at = reacts.filter(x => x.at === i + 1), t = at.map(x => x.name || "Reaction").join(", "); return `<span class="n2-escb${i < marked ? " on" : ""}${at.length ? " react" : ""}"${f ? ` data-action="n2-f-esc" data-f="${f.fid}" data-n="${i < marked ? i : i + 1}" role="button" tabindex="0" aria-pressed="${i < marked}"` : ""} title="${escapeHtml(`Escalation ${i + 1}${t ? ": " + t : ""}`)}"></span>`; }).join("")}${f && marked >= c.esc ? ' <b class="bad">Breaks</b>' : ""}</div>`;
   return `<div class="np-card n2-card">
-    <div class="np-head"><div><b class="np-name">${escapeHtml(n.name || "Unnamed")}</b>${n.pronouns ? ` <span class="hint">(${escapeHtml(n.pronouns)})</span>` : ""}<div class="np-tags">${formatRules(n.tags + (c.mob && !/#Minion/.test(n.tags) ? " #Minion" : "")).replace(/^<p>|<\/p>$/g, "")}</div></div>
-    <span class="np-rank" title="${escapeHtml(stripMarks(n2Up(c)).replace(/\{difficulty\}/g, "Difficulty"))}">${escapeHtml(stripMarks(c.R.name))}${c.R.up ? ` · ▲${c.R.up}` : ""}${c.boss && f ? ` · phase ${f.phase || 1}` : ""}</span></div>
-    <div class="np-stats">${c.mob ? `<span><b>Left</b> ${f ? `${f.hp}/` : ""}${c.group}</span>` : `<span><b>HP</b> ${f ? `${f.hp}/` : ""}${c.hp}</span>`}<span><b>Armor</b> ${c.uses ? `${f ? `${usesLeft}/` : ""}${c.uses} Uses · #Block ${c.block} ${escapeHtml(n.blockType || "All")}` : "none"}</span><span><b>ᴅᴍɢ</b> ${c.dmg}${f && f.shaken ? ` <b class="bad">(next hit ${Math.max(1, c.dmg - (+f.shaken || 0))})</b> <button class="btn small outline" data-action="n2-f-landed" data-f="${f.fid}" title="Its hit landed: back to full ᴅᴍɢ">Hit landed</button>` : ""}</span><span><b>Warnings</b> ${escapeHtml(c.R.warn)}</span></div>
+    ${f ? "" : `<div class="np-head"><div><b class="np-name">${escapeHtml(n.name || "Unnamed")}</b>${n.pronouns ? ` <span class="hint">(${escapeHtml(n.pronouns)})</span>` : ""}<div class="np-tags">${formatRules(n.tags + (c.mob && !/#Minion/.test(n.tags) ? " #Minion" : "")).replace(/^<p>|<\/p>$/g, "")}</div></div>
+    <span class="np-rank" title="${escapeHtml(stripMarks(n2Up(c)).replace(/\{difficulty\}/g, "Difficulty"))}">${escapeHtml(stripMarks(c.R.name))}${c.R.up ? ` · ▲${c.R.up}` : ""}</span></div>`}
+    <div class="np-stats">${f ? "" : c.mob ? `<span><b>Left</b> ${c.group}</span>` : `<span><b>HP</b> ${c.hp}</span>`}<span><b>Armor</b> ${c.uses ? `${f ? `${usesLeft}/` : ""}${c.uses} Uses · #Block ${c.block} ${escapeHtml(n.blockType || "All")}` : "none"}</span><span><b>ᴅᴍɢ</b> ${c.dmg}${f && f.shaken ? ` <b class="bad">(next hit ${Math.max(1, c.dmg - (+f.shaken || 0))})</b> <button class="btn small outline" data-action="n2-f-landed" data-f="${f.fid}" title="Its hit landed: back to full ᴅᴍɢ">Hit landed</button>` : ""}</span><span><b>Warnings</b> ${escapeHtml(c.R.warn)}</span></div>
     ${f && useBoxes ? `<div class="np-track"><span class="np-tl">Armor</span>${useBoxes}</div>` : ""}${escBoxes}${conds}
-    <div class="rules np-body">${body}</div></div>`;
+    ${f ? `<details class="n2-more" data-fsd="sb-${f.fid}"${fsOpen["sb-" + f.fid] ? " open" : ""}><summary>Full stat block</summary><div class="rules np-body">${body}</div></details>` : `<div class="rules np-body">${body}</div>`}</div>`;
 }
 function n2bHtml({ oracle = false } = {}) {
   const c = n2Calc(NP2), book = oracle ? n2Book() : null, types = n2Types();
@@ -7698,22 +7764,25 @@ function n2Redraw(full = true) {
   else { const c = document.getElementById("n2Card"); if (c) c.innerHTML = n2Card(NP2); }
 }
 function drawNp2Builder() {
-  return section("n2b", "#Nonplayer Builder", `<div class="hint">Build a #Nonplayer step by step; the stat block on the right updates as you go. The Oracle can save them and run fights from the 🔮 Oracle tab.</div>` + n2bHtml({ oracle: false }), { notes: false, onBoard: false });
+  return section("n2b", "#Nonplayer Builder", `<div class="hint">Build a #Nonplayer step by step; the stat block on the right updates as you go. The Oracle can save them and put them in a fight on the Fight tab.</div>` + n2bHtml({ oracle: false }), { notes: false, onBoard: false });
 }
 /** The fight tracker: every #Nonplayer in the current fight. */
 function n2FightHtml() {
   const g = n2Book();
-  if (!g.fight2.length) return `<div class="hint">Nobody in the fight yet. Build or open a #Nonplayer and press Add to fight.</div>`;
+  if (!g.fight2.length) return `<div class="hint">Nobody in the fight yet. Tap a foe under Add foes, or make your own.</div>`;
+  // A ᴅᴍɢ number typed but not used yet survives a redraw.
+  const typed = Object.fromEntries([...document.querySelectorAll(".n2-hit")].filter(x => x.value).map(x => [x.id, x.value])), pos = fsData().pos;
   return `<div class="np-fight-bar row wrap" style="gap:6px;margin-bottom:8px"><button class="btn small outline" data-action="n2-f-end" data-tip="The fight is over: armor Uses, once-per-fight Tricks and effects reset. HP and Escalations stay.">${ico("flag")} Fight ends: reset</button><button class="btn small outline" data-action="n2-f-camp" data-tip="The group Made Camp: every Escalation track clears.">${ico("camp")} Clear Escalations</button><button class="btn small outline" data-action="n2-f-clear">Clear the fight</button></div><div class="np-fight">${g.fight2.map(f => {
     const n = f.np, c = n2Calc(n);
     const tricks = (n.tricks || []).filter(t => t.kind !== "always").map((t, i0) => { const i = n.tricks.indexOf(t), used = t.kind === "once" && f.once?.[i]; return `<button class="btn small${t.kind === "threat" ? "" : " outline"}" data-action="n2-f-trick" data-f="${f.fid}" data-i="${i}"${used ? " disabled" : ""} title="${escapeHtml(stripMarks(t.text || ""))}">${t.kind === "threat" ? `${Math.max(1, +t.cost || 2)} Threat: ` : t.kind === "warn" ? "Warning: " : "Once: "}${escapeHtml(t.name || "Trick")}</button>`; }).join("");
     const blk = c.uses ? `<button class="btn small outline" data-action="n2-f-block" data-f="${f.fid}"${c.uses - (+f.used || 0) > 0 && !f.blocked ? "" : " disabled"} title="Mark a Use: take ${c.block} less from a ${escapeHtml(n.blockType || "All")} hit">${ico("shield")} Block ${c.block}</button>` : "";
     const down = f.hp <= 0, warns = c.boss ? 2 : 1;
     const warnRows = down ? "" : Array.from({ length: warns }, (_, i) => `<div class="row n2-warn"><input class="write" data-n2warn="${f.fid}" data-i="${i}" value="${escapeHtml(f.warn?.[i] || "")}" placeholder="Warning" aria-label="Warning ${i + 1} from ${escapeHtml(f.label)}"><button class="btn small outline" data-action="n2-f-stopped" data-f="${f.fid}" data-i="${i}">Stopped</button><button class="btn small outline" data-action="n2-f-lands" data-f="${f.fid}" data-i="${i}">Lands</button></div>`).join("");
-    return `<div class="np-fcard${down ? " n2-down" : ""}"><div class="row wrap" style="gap:6px;align-items:center"><b>${escapeHtml(f.label)}</b>${down ? '<span class="chip strong">Down</span>' : ""}
+    return `<div class="np-fcard${down ? " n2-down" : ""}"><div class="row wrap" style="gap:6px;align-items:center"><b class="np-name">${escapeHtml(f.label)}</b><span class="np-rank" title="${escapeHtml(stripMarks(n2Up(c)).replace(/\{difficulty\}/g, "Difficulty"))}">${escapeHtml(stripMarks(c.R.name))}${c.R.up ? ` · ▲${c.R.up}` : ""}${c.boss ? ` · phase ${f.phase || 1}` : ""}</span>${down ? '<span class="chip strong">Down</span>' : ""}
       <span class="hint">${c.mob ? "left" : "HP"}</span><button class="btn small outline" data-action="n2-f-hp" data-f="${f.fid}" data-d="-1" aria-label="Lower">−</button><b>${f.hp}/${c.mob ? c.group : c.hp}</b><button class="btn small outline" data-action="n2-f-hp" data-f="${f.fid}" data-d="1" aria-label="Raise">＋</button>
-      ${c.mob ? "" : `<input class="write n2-hit" type="number" min="0" id="n2hit-${f.fid}" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:62px">${blk}<button class="btn small" data-action="n2-f-hit" data-f="${f.fid}">Take hit</button>`}
+      ${c.mob ? "" : `<input class="write n2-hit" type="number" min="0" id="n2hit-${f.fid}" value="${escapeHtml(typed["n2hit-" + f.fid] || "")}" placeholder="ᴅᴍɢ" aria-label="ᴅᴍɢ taken" style="width:62px">${blk}<button class="btn small" data-action="n2-f-hit" data-f="${f.fid}">Take hit</button>`}
       <button class="remove" data-action="n2-f-del" data-f="${f.fid}" aria-label="Remove from fight" style="margin-left:auto">×</button></div>
+      <div class="fs-foerow"><button class="fchip" data-action="fs-hide" data-f="${f.fid}" aria-pressed="${!!f.hide}">${f.hide ? "Hidden from players" : "Players can see it"}</button>${down ? "" : `<button class="fchip" data-action="fs-used" data-f="${f.fid}" aria-pressed="${!!f.acted}">${f.acted ? "Attack used" : "Attack ready"}</button>`}<button class="btn small outline" data-action="fs-pick" data-f="${f.fid}">${pos[f.fid] ? "Move on the map" : "Put on the map"}</button><input class="write" data-fs-alias="${f.fid}" maxlength="60" value="${escapeHtml(f.alias || "")}" placeholder="Name players see: ${escapeHtml(f.label)}" aria-label="Name players see for ${escapeHtml(f.label)}"></div>
       ${f.said ? `<div class="n2-said" role="status"><span>${escapeHtml(f.said)}</span><button class="remove" data-action="n2-f-hush" data-f="${f.fid}" aria-label="Dismiss">×</button></div>` : ""}
       ${c.mob && !down ? '<div class="hint">A hit drops 1, +1 for each Success beyond the first.</div>' : ""}
       ${warnRows}
@@ -7728,11 +7797,18 @@ document.addEventListener("input", e => {
   if (t.dataset?.n2 != null) { NP2[t.dataset.n2] = t.value; n2Redraw(t.tagName === "SELECT"); }
   else if (t.dataset?.n2List) { const it = NP2[t.dataset.n2List]?.[+t.dataset.i]; if (it) { it[t.dataset.f] = t.value; n2Redraw(false); } }
 });
+/** Puts a copy of a stat block in the fight, numbered when its name is taken. */
+function n2Join(np) {
+  const g = n2Book(), c = n2Calc(np), name = np.name || "Unnamed", taken = new Set(g.fight2.map(x => x.label));
+  let label = name; for (let i = 2; taken.has(label); i++) label = `${name} ${i}`;
+  const f = { fid: npId(), label, np: JSON.parse(JSON.stringify(np)), hp: c.mob ? c.group : c.hp, used: 0, conds: {}, esc: 0, once: {}, phase: 1 };
+  g.fight2.push(f); return f;
+}
 function n2Action(a, el) {
   const g = typeof gmData === "function" ? n2Book() : null;
   const save = () => { if (g) gmSave(); };
   const fight = () => g.fight2.find(x => x.fid === el.dataset.f);
-  const redraw = () => { if (tab === "oracle") render(); else n2Redraw(); };
+  const redraw = () => { if (tab === "oracle" || tab === "fight") render(); else n2Redraw(); };
   /* What just happened shows on that fighter's card, and in the status line. */
   const tell = (f, msg) => { f.said = msg; save(); redraw(); setStatus(msg); };
   const down = f => { const c = n2Calc(f.np); if (f.hp > 0) return ""; if (c.boss && (f.phase || 1) === 1) { f.phase = 2; f.hp = c.hp; f.esc = 0; f.shaken = 0; return `${f.label} reaches phase two: ${stripMarks(f.np.phase2 || "it changes, and its HP is restored")}.`; } return c.mob ? `${f.label}: the whole group is down.` : `${f.label} is down.`; };
@@ -7742,25 +7818,379 @@ function n2Action(a, el) {
     case "n2-open": { const n = g.bestiary.find(x => x.id === el.dataset.id); if (n) { NP2 = JSON.parse(JSON.stringify(n2From1(n))); n2Redraw(); } break; }
     case "n2-save": { const i = g.bestiary.findIndex(x => x.id === NP2.id); const copy = JSON.parse(JSON.stringify(NP2)); if (i >= 0) g.bestiary[i] = copy; else g.bestiary.push(copy); save(); n2Redraw(); setStatus(`Saved ${NP2.name || "this #Nonplayer"}.`); break; }
     case "n2-del": { if (!confirm(`Delete ${NP2.name || "this #Nonplayer"} from your saved #Nonplayers?`)) break; g.bestiary = g.bestiary.filter(x => x.id !== NP2.id); save(); NP2 = n2Blank(); n2Redraw(); break; }
-    case "n2-fight": { const c = n2Calc(NP2), same = g.fight2.filter(x => x.np.name === NP2.name).length; g.fight2.push({ fid: npId(), label: (NP2.name || "Unnamed") + (same ? ` ${same + 1}` : ""), np: JSON.parse(JSON.stringify(NP2)), hp: c.mob ? c.group : c.hp, used: 0, conds: {}, esc: 0, once: {}, phase: 1 }); save(); redraw(); setStatus(`${NP2.name || "It"} joins the fight.`); break; }
+    case "n2-fight": { const f = n2Join(NP2); save(); redraw(); setStatus(`${f.label} joins the fight.`); break; }
     case "n2-f-hush": { const f = fight(); if (!f) break; f.said = ""; save(); redraw(); break; }
     case "n2-f-stopped": { const f = fight(); if (!f) break; (f.warn = f.warn || [])[+el.dataset.i] = ""; tell(f, `${f.label}: warning stopped.`); break; }
-    case "n2-f-lands": { const f = fight(); if (!f) break; const c = n2Calc(f.np), w = String(f.warn?.[+el.dataset.i] || "").trim(), d = Math.max(1, c.dmg - (+f.shaken || 0)); (f.warn = f.warn || [])[+el.dataset.i] = ""; f.shaken = 0; tell(f, `${f.label}${w ? `: ${w}` : ""} lands for ${d} ᴅᴍɢ.`); break; }
+    case "n2-f-lands": { const f = fight(); if (!f) break; const c = n2Calc(f.np), w = String(f.warn?.[+el.dataset.i] || "").trim(), d = Math.max(1, c.dmg - (+f.shaken || 0)); (f.warn = f.warn || [])[+el.dataset.i] = ""; f.shaken = 0; f.acted = true; tell(f, `${f.label}${w ? `: ${w}` : ""} lands for ${d} ᴅᴍɢ.`); break; }
     case "n2-copy": navigator.clipboard?.writeText(stripMarks(n2Text(NP2)).replace(/\{difficulty\}/g, "Difficulty")); setStatus("Stat block copied."); break;
     case "n2-li-add": { const k = el.dataset.k; NP2[k] = NP2[k] || []; NP2[k].push(k === "attacks" ? { name: "", dmg: "", reach: "#Touch", type: "Cutting", extra: "" } : k === "esc" ? { at: Math.min(n2Calc(NP2).esc, 2 * NP2[k].length + 2), name: "", text: "" } : { name: "", kind: "always", cost: 2, text: "" }); n2Redraw(); break; }
     case "n2-li-del": NP2[el.dataset.k].splice(+el.dataset.i, 1); n2Redraw(); break;
-    case "n2-f-del": g.fight2 = g.fight2.filter(x => x.fid !== el.dataset.f); save(); redraw(); break;
-    case "n2-f-clear": if (!confirm("Take everyone out of the fight?")) break; g.fight2 = []; save(); redraw(); break;
-    case "n2-f-end": g.fight2.forEach(f => { f.used = 0; f.once = {}; f.conds = {}; f.shaken = 0; f.said = ""; f.warn = []; f.blocked = false; }); save(); redraw(); setStatus("Fight over: armor Uses, once-per-fight Tricks and effects reset. Escalations stay until the group Makes Camp."); break;
+    case "n2-f-del": g.fight2 = g.fight2.filter(x => x.fid !== el.dataset.f); delete fsData().pos[el.dataset.f]; save(); redraw(); break;
+    case "n2-f-clear": if (!confirm("Take everyone out of the fight?")) break; g.fight2.forEach(f => { delete fsData().pos[f.fid]; }); g.fight2 = []; save(); redraw(); break;
+    case "n2-f-end": g.fight2.forEach(f => { f.used = 0; f.once = {}; f.conds = {}; f.shaken = 0; f.said = ""; f.warn = []; f.blocked = false; f.acted = false; }); fsData().acted = {}; save(); redraw(); setStatus("Fight over: armor Uses, once-per-fight Tricks and effects reset. Escalations stay until the group Makes Camp."); break;
     case "n2-f-camp": g.fight2.forEach(f => { f.esc = 0; f.shaken = 0; }); save(); redraw(); setStatus("Every Escalation track is clear."); break;
     case "n2-f-hp": { const f = fight(); if (!f) break; const c = n2Calc(f.np); f.hp = Math.max(0, Math.min(c.mob ? c.group : c.hp, f.hp + +el.dataset.d)); const m = down(f); if (m) tell(f, m); else { save(); redraw(); } break; }
     case "n2-f-block": { const f = fight(); if (!f) break; const c = n2Calc(f.np); if (c.uses - (+f.used || 0) <= 0) break; if (f.blocked) break; f.used = (+f.used || 0) + 1; f.blocked = true; const inp = document.getElementById("n2hit-" + f.fid), v = Math.max(0, Math.floor(+inp?.value || 0)); tell(f, `${f.label} marks an armor Use (${c.uses - f.used} left)${v ? `: the hit drops from ${v} to ${Math.max(1, v - c.block)} ᴅᴍɢ` : ""}.`); const i2 = document.getElementById("n2hit-" + f.fid); if (i2 && v) i2.value = Math.max(1, v - c.block); break; }
-    case "n2-f-hit": { const f = fight(); if (!f) break; const inp = document.getElementById("n2hit-" + f.fid), v = Math.max(0, Math.floor(+inp?.value || 0)); if (!v) { setStatus("Type the ᴅᴍɢ first."); break; } f.hp = Math.max(0, f.hp - v); f.blocked = false; const m = `${f.label} takes ${v} ᴅᴍɢ (${f.hp} HP left).`; tell(f, down(f) || m); break; }
+    case "n2-f-hit": { const f = fight(); if (!f) break; const inp = document.getElementById("n2hit-" + f.fid), v = Math.max(0, Math.floor(+inp?.value || 0)); if (!v) { setStatus("Type the ᴅᴍɢ first."); break; } f.hp = Math.max(0, f.hp - v); f.blocked = false; if (inp) inp.value = ""; const m = `${f.label} takes ${v} ᴅᴍɢ (${f.hp} HP left).`; tell(f, down(f) || m); break; }
     case "n2-f-use": { const f = fight(); if (!f) break; const c = n2Calc(f.np); f.used = Math.max(0, Math.min(c.uses, +el.dataset.n)); save(); redraw(); break; }
     case "n2-f-landed": { const f = fight(); if (!f) break; const d = Math.max(1, n2Calc(f.np).dmg - (+f.shaken || 0)); f.shaken = 0; tell(f, `${f.label}'s hit lands for ${d} ᴅᴍɢ.`); break; }
     case "n2-f-esc": { const f = fight(); if (!f) break; tell(f, n2EscSet(f, +el.dataset.n)); break; }
     case "n2-f-cond": { const f = fight(); if (!f) break; f.conds = f.conds || {}; f.conds[el.dataset.c] = !f.conds[el.dataset.c]; save(); redraw(); break; }
     case "n2-f-trick": { const f = fight(); if (!f) break; const t = f.np.tricks[+el.dataset.i]; if (!t) break; if (t.kind === "once") { f.once = f.once || {}; f.once[+el.dataset.i] = true; } tell(f, `${f.label}: ${t.name}${t.kind === "threat" ? ` (${Math.max(1, +t.cost || 2)} Threat)` : ""}. ${stripMarks(t.text || "")}`); break; }
+  }
+}
+
+/* ============================================================================
+   The Fight tab. The Oracle builds a fight, draws a hex map as fine or as broad as they like, and tracks every foe.
+   Players see fsPublic() only: hidden foes, hidden hexes and private numbers are taken out before anything leaves this page.
+   g.fight2 holds the foes; g.fs the map and what is shown: { on, name, size, cells: {"c,r": {k, n, h}}, pos: {token: "c,r"}, party, acted, hp, warns }.
+   ============================================================================ */
+const FS_KINDS = [["open", "Open", "#f3e3c3"], ["cover", "Partial cover", "#a9bf8a"], ["full", "Full cover", "#6f8f5e"], ["rough", "Rough ground", "#c79a62"], ["danger", "Danger", "#e2794b"], ["water", "Water", "#8fbcd4"], ["wall", "Wall", "#4b3d37"]];
+const FS_SIZES = { few: ["A few big hexes", 6, 4], some: ["Medium", 11, 7], many: ["Many small hexes", 18, 11], most: ["Tiny hexes", 28, 17] };
+const FS_R = 30, FS_W = Math.sqrt(3) * FS_R;
+const FS_HP = [["words", "How hurt they look"], ["exact", "Exact HP"], ["none", "Nothing"]];
+let fsTool = "move", fsSel = "", fsName = "", fsCur = "0,0", fsZoom = 1, fsPreview = false, fsDrag = null, fsUndo = [], fsSent = null, fsTimer = null;
+const fsOpen = { add: true };
+function fsData() {
+  const g = n2Book(), d = g.fs = g.fs || {};
+  d.size = FS_SIZES[d.size] ? d.size : "some"; d.cells = d.cells || {}; d.pos = d.pos || {}; d.party = d.party || []; d.acted = d.acted || {};
+  d.hp = d.hp || "words"; if (d.warns == null) d.warns = true;
+  return d;
+}
+const fsXY = k => { const [c, r] = k.split(",").map(Number); return { c, r, x: FS_W * (c + 0.5 + (r & 1) / 2), y: FS_R * (1.5 * r + 1) }; };
+const fsShort = name => { const w = String(name || "?").trim().split(/\s+/), num = /^\d+$/.test(w[w.length - 1]) && w.length > 1 ? w.pop() : ""; return (num ? w[0][0] : w.length > 1 ? w[0][0] + w[1][0] : w[0].slice(0, 2)).toUpperCase() + num; };
+const fsClip = (t, n) => { t = String(t || ""); return t.length > n ? t.slice(0, n - 1) + "…" : t; };
+/** A party member: read live from their sheet, or just a name for someone without one. */
+function fsMember(p) {
+  const s = characters[p.char]?.sheet, k = s && classById[s.cls], name = s?.name || p.name || "Unnamed";
+  const max = s ? Math.max(0, +s.hp?.max || 0) : 0;
+  return { id: p.id, kind: "pc", name, level: s ? Math.max(1, +s.level || 1) : 0, hp: s ? +s.hp?.cur || 0 : null, max, strain: s ? +s.e2?.strain || 0 : 0,
+    conds: s ? [...Object.keys(s.e2?.conds || {}).filter(c => +s.e2.conds[c] > 0), ...Object.keys(s.e2?.deb || {}).filter(c => s.e2.deb[c]?.on)] : [], color: s?.custom?.colour || k?.color || "#3d5a80", down: !!s && max > 0 && (+s.hp?.cur || 0) <= 0 };
+}
+/** How a foe looks from the outside. */
+function fsLooks(f) {
+  const c = n2Calc(f.np), max = c.mob ? c.group : c.hp;
+  if (f.hp <= 0) return "Down";
+  if (c.mob) return `${f.hp} left`;
+  return f.hp >= max ? "Unhurt" : f.hp <= max / 2 ? "Badly hurt" : "Hurt";
+}
+function fsTokens() {
+  const g = n2Book(), d = fsData();
+  return [...d.party.map(p => { const m = fsMember(p); return { ...m, at: d.pos[p.id] || "" }; }),
+    ...g.fight2.map(f => { const c = n2Calc(f.np); return { id: f.fid, kind: "foe", name: f.label, at: d.pos[f.fid] || "", down: f.hp <= 0, n: c.mob ? f.hp : 0, hide: !!f.hide }; })];
+}
+/** Everything the players may see, and nothing else. */
+function fsPublic() {
+  const g = n2Book(), d = fsData();
+  if (!d.on) return { on: false };
+  const cells = {}, seen = at => at && d.cells[at] && !d.cells[at].h;
+  for (const [k, x] of Object.entries(d.cells)) if (!x.h) cells[k] = x.n ? { k: x.k, n: x.n } : { k: x.k };
+  const foes = g.fight2.filter(f => !f.hide && !(d.pos[f.fid] && !seen(d.pos[f.fid]))).map(f => {
+    const c = n2Calc(f.np), o = { id: f.fid, name: String(f.alias || "").trim() || f.label, down: f.hp <= 0, at: d.pos[f.fid] || "" };
+    if (d.hp !== "none") { o.looks = fsLooks(f); if (c.mob) o.n = f.hp; }
+    if (d.hp === "exact" && !c.mob) { o.hp = f.hp; o.max = c.hp; }
+    const conds = Object.keys(f.conds || {}).filter(x => f.conds[x]); if (conds.length) o.conds = conds;
+    if (d.warns && f.hp > 0) { const w = (f.warn || []).map(x => String(x || "").trim()).filter(Boolean); if (w.length) o.warn = w; }
+    return o;
+  });
+  const party = d.party.map(p => { const m = fsMember(p); return { id: m.id, name: m.name, color: m.color, down: m.down, acted: !!d.acted[p.id], at: seen(d.pos[p.id]) ? d.pos[p.id] : "" }; });
+  return { on: true, name: d.name || "", round: +g.round || 1, cells, foes, party, clocks: (g.clocks || []).filter(c => !c.hide).map(c => ({ name: c.name || "Clock", n: +c.n || 0, size: +c.size || 4 })) };
+}
+/** Sends the players' view on: to the player screen in this browser, and online when signed in. Skips when nothing they see changed. */
+function fsPublishSoon() { if (!canOracle()) return; clearTimeout(fsTimer); fsTimer = setTimeout(fsPublish, 500); }
+async function fsPublish() {
+  if (!canOracle() || !gm?.fs) return;
+  const v = fsPublic(), json = JSON.stringify(v);
+  if (json === fsSent) return;
+  fsSent = json; store.set("bh-fight-view", v);
+  if (!cloud?.fightSave) return;
+  try { await cloud.fightSave(v); }
+  catch (e) { fsSent = null; if (v.on) setStatus("The fight didn't reach your players' own devices. The player screen still works."); }
+}
+
+/* ---------- Drawing the map ---------- */
+const fsPoly = Array.from({ length: 6 }, (_, i) => { const a = Math.PI / 180 * (60 * i - 90); return [Math.cos(a) * (FS_R - 0.8), Math.sin(a) * (FS_R - 0.8)]; });
+function fsCellSvg(k, x, edit) {
+  const p = fsXY(k), pts = fsPoly.map(([a, b]) => `${(p.x + a).toFixed(1)},${(p.y + b).toFixed(1)}`).join(" ");
+  if (!x) return `<g class="fs-cell fs-ghost" data-cell="${k}"><polygon points="${pts}"/></g>`;
+  const kind = FS_KINDS.find(y => y[0] === x.k) || FS_KINDS[0], at = (a, b) => `${(p.x + a).toFixed(1)} ${(p.y + b).toFixed(1)}`;
+  const mark = x.k === "cover" || x.k === "full" ? `<path class="fs-mark" d="M${at(0, 11)}c-5 0 -7 3 -7 3v5c0 4 4 6 7 7c3 -1 7 -3 7 -7v-5s-2 -3 -7 -3z"${x.k === "full" ? ' fill="#2a1a14"' : ""}/>`
+    : x.k === "rough" ? `<path class="fs-mark" d="M${at(-12, 17)}l4 -5l4 5l4 -5l4 5l4 -5l4 5"/>` : x.k === "danger" ? `<path class="fs-mark" d="M${at(0, 10)}l7 11h-14z M${at(0, 14)}v3"/>`
+    : x.k === "water" ? `<path class="fs-mark" d="M${at(-12, 16)}q3 -4 6 0t6 0t6 0t6 0"/>` : "";
+  return `<g class="fs-cell${x.h ? " fs-hid" : ""}" data-cell="${k}"><title>${escapeHtml([x.n, kind[1], x.h ? "hidden from players" : ""].filter(Boolean).join(", "))}</title><polygon points="${pts}" fill="${kind[2]}"/>${mark}${x.n ? `<text class="fs-place${x.k === "wall" ? " lt" : ""}" x="${p.x}" y="${p.y - 14}">${escapeHtml(fsClip(x.n, 12))}</text>` : ""}${x.h && edit ? `<path class="fs-veil" d="M${at(-16, -8)}L${at(16, 10)}M${at(-16, 2)}L${at(6, 14)}M${at(-6, -12)}L${at(16, 0)}"/>` : ""}</g>`;
+}
+function fsTokSvg(t, x, y, r, edit, named) {
+  const foe = t.kind === "foe", cls = `fs-tok${foe ? " foe" : ""}${t.down ? " down" : ""}${t.hide ? " hid" : ""}${edit && fsSel === t.id ? " sel" : ""}`;
+  const shape = foe ? `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="${r * 0.35}"/>` : `<circle cx="${x}" cy="${y}" r="${r}" style="fill:${escapeHtml(t.color || "#3d5a80")}"/>`;
+  return `<g class="${cls}" data-tok="${escapeHtml(t.id)}" data-cell="${t.at}"><title>${escapeHtml(t.name + (t.down ? ", down" : ""))}</title>${shape}<text x="${x}" y="${y}" dy=".35em" style="font-size:${(r * 0.85).toFixed(1)}px">${escapeHtml(fsShort(t.name))}</text>`
+    + (t.down ? `<path class="fs-x" d="M${x - r} ${y - r}L${x + r} ${y + r}M${x + r} ${y - r}L${x - r} ${y + r}"/>` : "")
+    + (t.n > 0 ? `<g class="fs-n"><circle cx="${x + r * 0.9}" cy="${y - r * 0.9}" r="${Math.max(5, r * 0.5)}"/><text x="${x + r * 0.9}" y="${y - r * 0.9}" dy=".35em">${t.n}</text></g>` : "")
+    + (named ? `<text class="fs-nm" x="${x}" y="${y + r + 7}">${escapeHtml(fsClip(t.name, named))}</text>` : "") + `</g>`;
+}
+/** Everyone in one hex, spread out so each can be seen and picked. */
+function fsStackSvg(list, k, edit, named) {
+  const p = fsXY(k), n = list.length; if (named) p.y += 4;
+  if (n === 1) return fsTokSvg(list[0], p.x, p.y - 1, 12, edit, 11);
+  if (n === 2) return list.map((t, i) => fsTokSvg(t, p.x + (i ? 12 : -12), p.y - 1, 10, edit, 6)).join("");
+  const ring = n <= 6 ? n : 6 * Math.ceil(n / 6), r = n <= 4 ? 8.5 : n <= 6 ? 7 : 5, far = n <= 6 ? 14 : 17;
+  return list.map((t, i) => { const inner = n > 6 && i >= 6, c = n > 6 ? 6 : ring, a = 2 * Math.PI * (i % c) / c - Math.PI / 2 + (inner ? Math.PI / 6 : 0), d = inner ? far / (1.2 + Math.floor(i / 6) * 0.8) : far; return fsTokSvg(t, p.x + Math.cos(a) * d, p.y + 1 + Math.sin(a) * d, r, edit, 0); }).join("");
+}
+function fsGrid(d) {
+  const [, C, Rw] = FS_SIZES[d.size]; let c = C, r = Rw;
+  for (const k of [...Object.keys(d.cells), ...Object.values(d.pos)]) { const p = fsXY(k); c = Math.max(c, p.c + 1); r = Math.max(r, p.r + 1); }
+  return [c, r];
+}
+/** The map. For the Oracle, every hex that could be drawn; for players, only what is there. */
+function fsMapSvg(cells, tokens, grid) {
+  const keys = grid ? Array.from({ length: grid[0] * grid[1] }, (_, i) => `${i % grid[0]},${Math.floor(i / grid[0])}`) : Object.keys(cells);
+  if (!keys.length) return "";
+  const ps = keys.map(fsXY), x0 = Math.min(...ps.map(p => p.x)) - FS_W / 2 - 2, x1 = Math.max(...ps.map(p => p.x)) + FS_W / 2 + 2, y0 = Math.min(...ps.map(p => p.y)) - FS_R - 2, y1 = Math.max(...ps.map(p => p.y)) + FS_R + 2;
+  const by = {}; tokens.filter(t => t.at && (grid || cells[t.at])).forEach(t => (by[t.at] = by[t.at] || []).push(t));
+  const w = x1 - x0, h = y1 - y0, cur = grid && fsXY(fsCur);
+  return `<svg class="fs-svg${grid && fsTool !== "move" ? " paint" : ""}" viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" ${grid ? `id="fsSvg" tabindex="0" role="application" aria-label="Fight map. Arrow keys move, Enter uses the tool." style="width:${100 * fsZoom}%;min-width:${Math.round(w * 0.62 * fsZoom)}px"` : `role="img" aria-label="Fight map" style="max-width:${Math.round(w * 3)}px"`}>
+    <g class="fs-cells">${keys.map(k => fsCellSvg(k, cells[k], !!grid)).join("")}</g><g class="fs-toks">${Object.entries(by).map(([k, l]) => fsStackSvg(l, k, !!grid, !!cells[k]?.n)).join("")}</g>${cur ? `<circle class="fs-cur" cx="${cur.x}" cy="${cur.y}" r="${FS_R - 5}"/>` : ""}</svg>`;
+}
+const fsTokBtn = t => `<button class="fs-chip${t.kind === "foe" ? " foe" : ""}${fsSel === t.id ? " on" : ""}" data-tok="${escapeHtml(t.id)}" style="--tc:${escapeHtml(t.kind === "foe" ? "#8c1c13" : t.color)}" aria-pressed="${fsSel === t.id}"><i>${escapeHtml(fsShort(t.name))}</i>${escapeHtml(t.name)}</button>`;
+function fsMapInner() {
+  const d = fsData(), toks = fsTokens(), off = toks.filter(t => !t.at), sel = toks.find(t => t.id === fsSel);
+  const tools = [["move", "Move people"], ...FS_KINDS.map(k => [k[0], k[1], k[2]]), ["name", "Name a hex"], ["hide", "Hide or show"], ["erase", "Erase"]];
+  const tip = sel ? `Tap a hex to put ${sel.name} there.` : fsTool === "move" ? "Drag people around, or tap one and then tap a hex." : fsTool === "name" ? "Tap a hex, then type its name." : fsTool === "hide" ? "Hidden hexes, and any foe in them, stay off the players' map." : fsTool === "erase" ? "Drag over hexes to take them away." : "Drag over the grid to draw.";
+  return `<div class="fs-tools" role="toolbar" aria-label="Map tools">${tools.map(([k, n, c]) => `<button class="fs-tool${fsTool === k ? " on" : ""}" data-action="fs-tool" data-k="${k}" aria-pressed="${fsTool === k}">${c ? `<i style="background:${c}"></i>` : ""}${n}</button>`).join("")}</div>
+    <div class="fs-tray" data-fs-tray="1">${off.length ? `<span class="label">Not on the map:</span>${off.map(fsTokBtn).join("")}` : ""}</div>
+    ${fsTool === "name" ? `<div class="row"><input class="write" id="fsNameIn" maxlength="24" value="${escapeHtml(d.cells[fsName]?.n || "")}" placeholder="${d.cells[fsName] ? "Name this hex, like Bridge" : "Tap a hex on the map first"}" aria-label="Name of the hex" ${d.cells[fsName] ? "" : "disabled"} style="flex:1;max-width:320px"></div>` : ""}
+    <div class="hint" id="fsTip">${escapeHtml(tip)}</div>
+    <div class="fs-scroll" id="fsScroll">${fsMapSvg(d.cells, toks, fsGrid(d))}</div>
+    <div class="row wrap" style="gap:6px"><label class="row" style="gap:6px"><span class="label">Hexes</span><select class="write" id="fsSize" aria-label="How many hexes">${Object.entries(FS_SIZES).map(([k, s]) => `<option value="${k}"${d.size === k ? " selected" : ""}>${s[0]}</option>`).join("")}</select></label>
+      <button class="btn small outline" data-action="fs-zoom" data-d="-1" aria-label="Zoom out">−</button><button class="btn small outline" data-action="fs-zoom" data-d="1" aria-label="Zoom in">＋</button>
+      <button class="btn small outline" data-action="fs-undo"${fsUndo.length ? "" : " disabled"}>Undo</button>${sel?.at ? `<button class="btn small" data-action="fs-off">Take ${escapeHtml(sel.name)} off the map</button>` : ""}<button class="btn small outline" data-action="fs-fill">Fill the grid</button><button class="btn small outline" data-action="fs-wipe">Clear the map</button></div>`;
+}
+function fsDrawMap() {
+  const m = document.getElementById("fsMap"); if (!m) return;
+  const sc = document.getElementById("fsScroll"), x = sc?.scrollLeft || 0, y = sc?.scrollTop || 0, foc = document.activeElement?.id === "fsSvg";
+  m.innerHTML = fsMapInner();
+  const n = document.getElementById("fsScroll"); n.scrollLeft = x; n.scrollTop = y;
+  if (foc) document.getElementById("fsSvg")?.focus({ preventScroll: true });
+}
+
+/* ---------- The Oracle's screen ---------- */
+const fsMore = (k, title, body) => `<details class="o-card" data-fsd="${k}"${fsOpen[k] ? " open" : ""}><summary><h3 style="display:inline">${title}</h3></summary>${body}</details>`;
+function fsPartyHtml() {
+  const d = fsData(), inIt = new Set(d.party.map(p => p.char).filter(Boolean));
+  const rest = Object.values(characters).filter(c => c.sheet && !c.disabled && !inIt.has(c.id));
+  return `${d.party.map(p => { const m = fsMember(p); return `<div class="fs-pc"><i class="fs-dot" style="background:${escapeHtml(m.color)}"></i><b>${escapeHtml(m.name)}</b>${m.hp == null ? "" : `<span class="${m.max && m.hp <= m.max / 2 ? "bad" : ""}">HP ${m.hp}/${m.max}</span><span>Strain ${m.strain}</span>`}${m.conds.map(c => `<span class="chip">${escapeHtml(c)}</span>`).join("")}
+      <button class="fchip" data-action="fs-acted" data-id="${p.id}" aria-pressed="${!!d.acted[p.id]}">${d.acted[p.id] ? "Has acted" : "Not acted yet"}</button><button class="remove" data-action="fs-pc-del" data-id="${p.id}" aria-label="Take ${escapeHtml(m.name)} out of the fight">×</button></div>`; }).join("") || '<div class="hint">Pick who is in this fight.</div>'}
+    <div class="row wrap" style="gap:6px;margin-top:8px">${rest.map(c => `<button class="fchip" data-action="fs-pc-add" data-id="${escapeHtml(c.id)}">＋ ${escapeHtml(c.sheet.name || "Unnamed")}</button>`).join("")}${rest.length > 1 ? `<button class="btn small outline" data-action="fs-pc-all">Add everyone</button>` : ""}</div>
+    <div class="row" style="gap:6px;margin-top:6px"><input class="write" id="fsAlly" maxlength="40" placeholder="Someone without a sheet" aria-label="Name of someone without a sheet" style="flex:1"><button class="btn small outline" data-action="fs-ally">Add</button></div>`;
+}
+function fsAddHtml() {
+  const g = n2Book(), d = fsData(), chip = (n, src, i) => `<button class="fchip" data-action="fs-add" data-src="${src}" data-i="${i}">＋ ${escapeHtml(n.name || "Unnamed")} <small>${escapeHtml(stripMarks((N2_RANKS[n2From1(n).rank] || N2_RANKS.foe).name).replace("#", ""))}</small></button>`;
+  const levels = d.party.map(p => fsMember(p).level).filter(Boolean), foes = g.fight2.filter(f => f.hp > 0).map(f => f.np);
+  const able = d.party.map(fsMember).filter(m => m.max), worn = able.filter(m => m.hp <= m.max / 2).length > able.length / 2;
+  let rate = null;
+  try { if (levels.length && foes.length && typeof fightRating === "function") rate = fightRating(foes, levels); } catch (e) { console.error(e); }
+  return `${rate ? `<div class="fs-rate"><b>${escapeHtml(rate.word)}</b> <span>${escapeHtml(stripMarks(rate.why || ""))}</span>${worn ? `<div class="hint">Most of the party is at half HP or lower, so this is one step harder.</div>` : ""}</div>` : ""}
+    <div class="hint">Tap one to put it in the fight. Tap again for another.</div>
+    ${g.bestiary.length ? `<div class="label">Yours</div><div class="fchips">${g.bestiary.map((n, i) => chip(n, "own", i)).join("")}</div>` : ""}
+    <div class="label">Ready to use</div><div class="fchips">${N2_EXAMPLES.map((n, i) => chip(n, "ex", i)).join("")}</div>
+    <div class="row" style="margin-top:8px"><label class="btn small outline" for="fsFile">Load foes from a file</label><input type="file" id="fsFile" accept=".json,application/json" hidden></div>`;
+}
+/** Adds the foes in a file to the Oracle's own: { brightheart: "foes", foes: [stat blocks] }. */
+async function fsLoadFoes(file) {
+  try {
+    const x = JSON.parse(await file.text()), list = x?.brightheart === "foes" && Array.isArray(x.foes) ? x.foes.filter(n => n && typeof n === "object" && String(n.name || "").trim()) : [];
+    if (!list.length) throw new Error("no foes");
+    const rows = v => Array.isArray(v) ? v.filter(y => y && typeof y === "object") : [], g = n2Book();
+    list.slice(0, 200).forEach(n => g.bestiary.push({ ...n2Blank(), ...n, v: 2, id: npId(), rank: N2_RANKS[n.rank] ? n.rank : "foe", attacks: rows(n.attacks), tricks: rows(n.tricks), esc: rows(n.esc) }));
+    fsRender(); setStatus(`${list.length} foe${list.length === 1 ? "" : "s"} added under Yours.`);
+  } catch (e) { setStatus("That file has no foes in it."); }
+}
+function fsSavedHtml() {
+  const g = n2Book(), list = g.fights = g.fights || [];
+  return `<div class="hint">Keep the foes and the map to run later. The party stays as it is.</div>${list.map((x, i) => `<div class="fs-pc"><b>${escapeHtml(x.name)}</b><span class="hint">${x.fight2.length} foe${x.fight2.length === 1 ? "" : "s"}, ${Object.keys(x.cells || {}).length} hexes</span><button class="btn small" data-action="fs-load" data-i="${i}">Open</button><button class="remove" data-action="fs-forget" data-i="${i}" aria-label="Delete ${escapeHtml(x.name)}">×</button></div>`).join("")}
+    <button class="btn small outline" data-action="fs-keep" style="margin-top:6px">${ico("save")} Save this fight</button>`;
+}
+function drawFightTab() {
+  if (!canOracle()) return drawFightPlayers();
+  const g = n2Book(), d = fsData();
+  const show = `<button class="btn${d.on ? "" : " outline"}" data-action="fs-show" aria-pressed="${!!d.on}">${d.on ? "Players can see it" : "Show it to players"}</button>`;
+  const clocks = (g.clocks || []).map((c, i) => `<button class="fchip" data-action="fs-clock" data-i="${i}" aria-pressed="${!c.hide}">${escapeHtml(c.name || "Clock " + (i + 1))}: ${c.hide ? "hidden" : "shown"}</button>`).join("");
+  return `<section class="section"><div class="section-head"><h2 style="padding-left:6px">Fight</h2></div><div class="section-body oracle-tab fs">
+    <div class="fs-bar"><input class="write" id="fsTitle" maxlength="60" value="${escapeHtml(d.name || "")}" placeholder="Name this fight" aria-label="Name of the fight"><span class="fs-round">Round <b>${+g.round || 1}</b></span><button class="btn" data-action="gm-round-end">End the round</button><button class="btn small outline" data-action="gm-round-reset">Round 1 again</button><span class="fs-gap"></span>${show}<button class="btn outline" data-action="fs-window">Open the player screen</button><button class="btn outline" data-action="fs-preview" aria-pressed="${fsPreview}">${fsPreview ? "Back to your view" : "See what they see"}</button></div>
+    ${fsPreview ? `<div class="hint">This is what your players get${d.on ? "" : " once you show it"}.</div>${fsViewHtml((() => { const was = d.on; d.on = true; const v = fsPublic(); d.on = was; return v; })())}` : `
+    <div class="fs-cols"><div class="fs-main"><div class="o-card" id="fsMap">${fsMapInner()}</div><div class="o-card"><h3>Foes</h3>${n2FightHtml()}</div></div>
+    <div class="fs-side">
+      <div class="o-card"><h3>The party</h3>${fsPartyHtml()}</div>
+      ${fsMore("add", "Add foes", fsAddHtml())}
+      ${e2OracleCards(g, "clocks")}
+      <div class="o-card"><h3>What players see</h3><label class="stack"><span class="label">Foes' health</span><select class="write" id="fsHp">${FS_HP.map(([k, n]) => `<option value="${k}"${d.hp === k ? " selected" : ""}>${n}</option>`).join("")}</select></label>
+        <label class="row" style="gap:6px;margin-top:8px"><input type="checkbox" id="fsWarns"${d.warns ? " checked" : ""}> Foes' warnings</label>${clocks ? `<div class="label" style="margin-top:8px">Clocks</div><div class="fchips">${clocks}</div>` : ""}
+        <div class="hint" style="margin-top:8px">They never see stat blocks, armor, Escalations, Tricks, your notes, or anything you hide.</div></div>
+      ${fsMore("saved", "Saved fights", fsSavedHtml())}
+      ${fsMore("steps", "How a round goes", e2OracleCards(g, "round"))}
+    </div></div>
+    ${fsMore("build", "Make a foe of your own", n2bHtml({ oracle: true }))}`}
+  </div></section>`;
+}
+
+/* ---------- What players see ---------- */
+function fsViewHtml(v) {
+  if (!v?.on) return `<div class="fs-wait">The Oracle isn't showing a fight right now.</div>`;
+  const foes = v.foes || [], party = v.party || [];
+  const toks = [...party.map(p => ({ ...p, kind: "pc" })), ...foes.map(f => ({ ...f, kind: "foe" }))], map = fsMapSvg(v.cells || {}, toks, null);
+  const foe = f => `<div class="fs-foe${f.down ? " down" : ""}"><div class="fs-pc"><i class="fs-dot sq">${escapeHtml(fsShort(f.name))}</i><b>${escapeHtml(f.name)}</b>${f.max ? `<span>HP ${+f.hp}/${+f.max}</span>` : f.looks ? `<span class="${f.looks === "Badly hurt" ? "bad" : ""}">${escapeHtml(f.looks)}</span>` : f.down ? "<span>Down</span>" : ""}${(f.conds || []).map(c => `<span class="chip">${escapeHtml(c)}</span>`).join("")}</div>${(f.warn || []).map(w => `<div class="fs-warn">${escapeHtml(w)}</div>`).join("")}</div>`;
+  return `<div class="fs-view"><div class="fs-bar"><h3>${escapeHtml(v.name || "The fight")}</h3><span class="fs-round">Round <b>${+v.round || 1}</b></span></div>
+    <div class="fs-cols${map ? "" : " nomap"}">${map ? `<div class="fs-main"><div class="fs-scroll">${map}</div>${fsLegend(v.cells)}</div>` : ""}
+    <div class="fs-side">${foes.length ? `<div class="o-card"><h3>Foes</h3>${foes.map(foe).join("")}</div>` : ""}
+      ${party.length ? `<div class="o-card"><h3>The party</h3>${party.map(p => `<div class="fs-pc"><i class="fs-dot" style="background:${escapeHtml(p.color || "")}"></i><b>${escapeHtml(p.name)}</b>${p.down ? "<span>Down</span>" : ""}<span class="hint">${p.acted ? "has acted" : "not acted yet"}</span></div>`).join("")}</div>` : ""}
+      ${(v.clocks || []).length ? `<div class="o-card"><h3>Clocks</h3>${v.clocks.map(c => `<div class="fs-pc"><b>${escapeHtml(c.name)}</b><span class="fs-segs" role="img" aria-label="${+c.n} of ${+c.size}">${Array.from({ length: Math.min(12, +c.size || 4) }, (_, i) => `<i class="${i < c.n ? "on" : ""}"></i>`).join("")}</span></div>`).join("")}</div>` : ""}</div></div></div>`;
+}
+function fsLegend(cells) {
+  const used = new Set(Object.values(cells || {}).map(x => x.k)), list = FS_KINDS.filter(k => k[0] !== "open" && used.has(k[0]));
+  return list.length ? `<div class="fs-legend">${list.map(k => `<span><i style="background:${k[2]}"></i>${k[1]}</span>`).join("")}</div>` : "";
+}
+function drawFightPlayers() {
+  return `<section class="section"><div class="section-head"><h2 style="padding-left:6px">Fight</h2></div><div class="section-body oracle-tab fs">${fsViewHtml(cloud?.fightView?.())}</div></section>`;
+}
+/** The players' view changed online: show or hide the tab, and say so when a fight starts. */
+function fsArrived(was, now) {
+  if (canOracle()) return;
+  if (tab === "fight") render(); else drawTabs();
+  document.getElementById("fsCall")?.remove();
+  if (now?.on && !was?.on && tab !== "fight") {
+    const b = document.createElement("div"); b.id = "fsCall"; b.setAttribute("role", "status");
+    b.innerHTML = `<span>The Oracle is showing the fight.</span><button class="btn small" data-action="fs-go">Open it</button><button class="remove" data-action="fs-nogo" aria-label="Dismiss">×</button>`;
+    document.body.appendChild(b);
+  }
+}
+/** The player screen: a window of its own to put on a TV or share in a call. It reads what the Oracle's tab in this browser shows. */
+function fsWindow() {
+  document.title = "The fight"; document.body.classList.add("fs-window");
+  const box = document.createElement("div"); box.id = "fsWin"; box.className = "oracle-tab fs"; document.body.appendChild(box);
+  let last = null;
+  const draw = () => { const v = store.get("bh-fight-view", null), j = JSON.stringify(v); if (j === last) return; last = j; box.innerHTML = fsViewHtml(v); };
+  draw(); addEventListener("storage", draw); setInterval(draw, 1500);
+}
+
+/* ---------- Doing things ---------- */
+const fsRemember = () => { const d = fsData(); fsUndo.push(JSON.stringify([d.cells, d.pos])); if (fsUndo.length > 40) fsUndo.shift(); };
+const fsRender = () => { gmSave(); render(); };
+function fsPlace(id, k) {
+  const d = fsData(), t = fsTokens().find(x => x.id === id); if (!t || !k) return;
+  fsRemember();
+  if (!d.cells[k]) d.cells[k] = { k: "open" };
+  if (t.kind === "pc" && d.cells[k].h) { delete d.cells[k].h; setStatus(`${t.name} walks in, so players can see that hex now.`); }
+  d.pos[id] = k; fsSel = ""; gmSave(); fsDrawMap();
+}
+function fsPaint(k) {
+  const d = fsData(), x = d.cells[k], t = fsTool;
+  if (t === "erase") { if (!x) return; delete d.cells[k]; for (const id in d.pos) if (d.pos[id] === k) delete d.pos[id]; }
+  else if (t === "hide") { if (!x) return; if (fsDrag && fsDrag.hide == null) fsDrag.hide = !x.h; if (fsDrag ? fsDrag.hide : !x.h) x.h = 1; else delete x.h; }
+  else d.cells[k] = { ...(x || {}), k: t };
+  const el = document.querySelector(`#fsSvg .fs-cell[data-cell="${k}"]`); if (el) el.outerHTML = fsCellSvg(k, d.cells[k], true);
+}
+/** One tap on a hex, by hand or by keyboard. */
+function fsTap(k) {
+  const d = fsData();
+  if (fsTool === "move") { if (fsSel) fsPlace(fsSel, k); return; }
+  if (fsTool === "name") { if (!d.cells[k]) { fsRemember(); d.cells[k] = { k: "open" }; gmSave(); } fsName = k; fsCur = k; fsDrawMap(); document.getElementById("fsNameIn")?.focus({ preventScroll: true }); return; }
+  fsRemember(); fsPaint(k); gmSave(); fsDrawMap();
+}
+const fsUnder = (x, y) => document.elementFromPoint(x, y);
+document.addEventListener("pointerdown", e => {
+  if (tab !== "fight" || e.button || !e.target.closest) return;
+  const svg = e.target.closest("#fsSvg"), tok = e.target.closest("[data-tok]");
+  if (!svg && !(tok && tok.closest("#fsMap"))) return;
+  if (tok && (fsTool === "move" || !svg)) { fsDrag = { tok: tok.dataset.tok, x: e.clientX, y: e.clientY }; if (e.pointerType !== "touch") e.preventDefault(); return; }
+  const k = e.target.closest("[data-cell]")?.dataset.cell; if (!k) return;
+  if (fsTool === "move" || fsTool === "name") { fsDrag = { tap: k, x: e.clientX, y: e.clientY }; return; }
+  e.preventDefault(); fsRemember(); fsDrag = { paint: true, x: e.clientX, y: e.clientY }; try { e.target.releasePointerCapture?.(e.pointerId); } catch (err) {}
+  fsPaint(k);
+});
+document.addEventListener("pointermove", e => {
+  if (!fsDrag) return;
+  if (fsDrag.paint) {
+    const dx = e.clientX - fsDrag.x, dy = e.clientY - fsDrag.y, n = Math.max(1, Math.ceil(Math.hypot(dx, dy) / 8));
+    for (let i = 1; i <= n; i++) { const el = fsUnder(fsDrag.x + dx * i / n, fsDrag.y + dy * i / n), k = el?.closest?.("#fsSvg [data-cell]")?.dataset.cell; if (k && k !== fsDrag.last) { fsDrag.last = k; fsPaint(k); } }
+    fsDrag.x = e.clientX; fsDrag.y = e.clientY; return;
+  }
+  if (!fsDrag.moved && Math.hypot(e.clientX - fsDrag.x, e.clientY - fsDrag.y) < 7) return;
+  fsDrag.moved = true;
+  if (!fsDrag.tok) return;
+  if (!fsDrag.el) { const t = fsTokens().find(x => x.id === fsDrag.tok); fsDrag.el = document.createElement("div"); fsDrag.el.className = "fs-fly" + (t?.kind === "foe" ? " foe" : ""); fsDrag.el.style.background = t?.kind === "foe" ? "#8c1c13" : t?.color || ""; fsDrag.el.textContent = fsShort(t?.name); document.body.appendChild(fsDrag.el); }
+  fsDrag.el.style.left = e.clientX + "px"; fsDrag.el.style.top = e.clientY + "px";
+});
+document.addEventListener("pointerup", e => {
+  const g = fsDrag; if (!g) return; fsDrag = null; g.el?.remove();
+  if (g.paint) { gmSave(); fsDrawMap(); return; }
+  if (g.tok && !g.moved) {
+    // With someone already picked, a tap on a person in a hex means that hex.
+    const at = fsData().pos[g.tok];
+    if (fsSel && fsSel !== g.tok && at && fsUnder(e.clientX, e.clientY)?.closest?.("#fsSvg")) fsPlace(fsSel, at); else { fsSel = fsSel === g.tok ? "" : g.tok; fsTool = "move"; fsDrawMap(); }
+  } else if (g.tok) {
+    const el = fsUnder(e.clientX, e.clientY), k = el?.closest?.("#fsSvg [data-cell]")?.dataset.cell;
+    if (k) fsPlace(g.tok, k); else if (el?.closest?.("[data-fs-tray]")) { fsRemember(); delete fsData().pos[g.tok]; gmSave(); fsDrawMap(); }
+  } else if (g.tap && !g.moved) fsTap(g.tap);
+});
+document.addEventListener("pointercancel", () => { const g = fsDrag; fsDrag = null; g?.el?.remove(); if (g?.paint) { gmSave(); fsDrawMap(); } });
+document.addEventListener("keydown", e => {
+  if (tab !== "fight") return;
+  if (e.target.id === "fsAlly" && e.key === "Enter") { e.preventDefault(); fsAction("fs-ally", e.target); return; }
+  if (e.target.closest?.("#fsMap .fs-chip") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); const id = e.target.dataset.tok; fsSel = fsSel === id ? "" : id; fsTool = "move"; fsDrawMap(); document.querySelector(`#fsMap .fs-chip[data-tok="${id}"]`)?.focus({ preventScroll: true }); return; }
+  if (e.target.id !== "fsSvg") return;
+  const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (step) { e.preventDefault(); const [C, Rw] = fsGrid(fsData()), p = fsXY(fsCur); fsCur = `${Math.max(0, Math.min(C - 1, p.c + step[0]))},${Math.max(0, Math.min(Rw - 1, p.r + step[1]))}`; const q = fsXY(fsCur), c = document.querySelector("#fsSvg .fs-cur"); c.setAttribute("cx", q.x); c.setAttribute("cy", q.y); return; }
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    const here = fsTokens().filter(t => t.at === fsCur);
+    if (fsTool === "move" && !fsSel && here.length) { fsSel = here[0].id; fsDrawMap(); } else fsTap(fsCur);
+  }
+  if (e.key === "Escape") { fsSel = ""; fsDrawMap(); }
+});
+document.addEventListener("toggle", e => { const k = e.target.dataset?.fsd; if (k) fsOpen[k] = e.target.open; }, true);
+document.addEventListener("input", e => {
+  const t = e.target; if (tab !== "fight" || !canOracle()) return;
+  if (t.id === "fsTitle") { fsData().name = t.value; gmSave(); }
+  else if (t.id === "fsNameIn") { const x = fsData().cells[fsName]; if (!x) return; if (t.value.trim()) x.n = t.value; else delete x.n; gmSave(); const el = document.querySelector(`#fsSvg .fs-cell[data-cell="${fsName}"]`); if (el) el.outerHTML = fsCellSvg(fsName, x, true); }
+  else if (t.id === "fsSize") { fsData().size = t.value; gmSave(); fsDrawMap(); }
+  else if (t.id === "fsHp") { fsData().hp = t.value; gmSave(); }
+  else if (t.id === "fsFile") { if (t.files?.[0]) fsLoadFoes(t.files[0]); t.value = ""; }
+  else if (t.id === "fsWarns") { fsData().warns = t.checked; gmSave(); }
+  else if (t.dataset?.fsAlias != null) { const f = n2Book().fight2.find(x => x.fid === t.dataset.fsAlias); if (f) { f.alias = t.value; gmSave(); } }
+});
+function fsAction(a, el) {
+  if (a === "fs-go") { document.getElementById("fsCall")?.remove(); tab = "fight"; render({ top: true }); return; }
+  if (a === "fs-nogo") { document.getElementById("fsCall")?.remove(); return; }
+  if (!canOracle()) return;
+  const g = n2Book(), d = fsData();
+  const join = p => { d.party.push({ id: "p" + npId(), ...p }); };
+  switch (a) {
+    case "fs-open": tab = "fight"; render({ top: true }); break;
+    case "fs-tool": fsTool = el.dataset.k; fsSel = ""; fsDrawMap(); document.querySelector(`.fs-tool[data-k="${fsTool}"]`)?.focus({ preventScroll: true }); break;
+    case "fs-off": fsRemember(); delete d.pos[fsSel]; fsSel = ""; gmSave(); fsDrawMap(); break;
+    case "fs-zoom": fsZoom = Math.max(0.6, Math.min(4, fsZoom * (+el.dataset.d > 0 ? 1.3 : 1 / 1.3))); fsDrawMap(); break;
+    case "fs-undo": { const x = fsUndo.pop(); if (!x) break; [d.cells, d.pos] = JSON.parse(x); gmSave(); fsDrawMap(); break; }
+    case "fs-fill": { fsRemember(); const [C, Rw] = fsGrid(d), k = FS_KINDS.some(x => x[0] === fsTool) ? fsTool : "open"; for (let r = 0; r < Rw; r++) for (let c = 0; c < C; c++) d.cells[`${c},${r}`] = d.cells[`${c},${r}`] || { k }; gmSave(); fsDrawMap(); break; }
+    case "fs-wipe": fsRemember(); d.cells = {}; d.pos = {}; fsName = ""; gmSave(); fsDrawMap(); setStatus("Map cleared. Undo brings it back."); break;
+    case "fs-pc-add": { const c = characters[el.dataset.id]; if (c) join({ char: c.id, name: c.sheet.name || "Unnamed" }); fsRender(); break; }
+    case "fs-pc-all": { const has = new Set(d.party.map(p => p.char)); Object.values(characters).filter(c => c.sheet && !c.disabled && !has.has(c.id)).forEach(c => join({ char: c.id, name: c.sheet.name || "Unnamed" })); fsRender(); break; }
+    case "fs-ally": { const i = document.getElementById("fsAlly"), v = i?.value.trim(); if (!v) break; i.value = ""; join({ name: v }); fsRender(); break; }
+    case "fs-pc-del": d.party = d.party.filter(p => p.id !== el.dataset.id); delete d.pos[el.dataset.id]; delete d.acted[el.dataset.id]; if (fsSel === el.dataset.id) fsSel = ""; fsRender(); break;
+    case "fs-acted": d.acted[el.dataset.id] = !d.acted[el.dataset.id]; fsRender(); break;
+    case "fs-add": { const n = (el.dataset.src === "own" ? g.bestiary : N2_EXAMPLES)[+el.dataset.i]; if (!n) break; const f = n2Join(n2From1(n)); fsRender(); setStatus(`${f.label} joins the fight.`); break; }
+    case "fs-hide": { const f = g.fight2.find(x => x.fid === el.dataset.f); if (f) { f.hide = !f.hide; fsRender(); } break; }
+    case "fs-used": { const f = g.fight2.find(x => x.fid === el.dataset.f); if (f) { f.acted = !f.acted; fsRender(); } break; }
+    case "fs-pick": fsSel = el.dataset.f; fsTool = "move"; fsDrawMap(); document.getElementById("fsMap")?.scrollIntoView({ block: "start" }); break;
+    case "fs-clock": { const c = g.clocks?.[+el.dataset.i]; if (c) { c.hide = !c.hide; fsRender(); } break; }
+    case "fs-show": d.on = !d.on; fsRender(); fsPublish(); setStatus(d.on ? (cloud ? "Your players have a Fight tab now." : "The player screen shows the fight.") : "Players can't see the fight any more."); break;
+    case "fs-window": { fsPublish(); const w = window.open(location.href.split("#")[0] + "#fight-view", "bh-fight"); setStatus(w ? (d.on ? "Put that window on the TV, or share it in your call." : "The player screen is open. Press Show it to players when you're ready.") : "Your browser blocked the new window. Allow pop-ups for this site and try again."); break; }
+    case "fs-preview": fsPreview = !fsPreview; render(); break;
+    case "fs-keep": { const foes = new Set(g.fight2.map(f => f.fid)), name = String(d.name || "").trim() || "Fight " + ((g.fights || []).length + 1), i = (g.fights = g.fights || []).findIndex(x => x.name === name);
+      if (i >= 0 && !confirm(`Replace the saved fight "${name}"?`)) break;
+      const x = JSON.parse(JSON.stringify({ name, fight2: g.fight2, size: d.size, cells: d.cells, pos: Object.fromEntries(Object.entries(d.pos).filter(([id]) => foes.has(id))) }));
+      if (i >= 0) g.fights[i] = x; else g.fights.push(x); fsOpen.saved = true; fsRender(); setStatus(`Saved "${name}".`); break; }
+    case "fs-load": { const x = g.fights?.[+el.dataset.i]; if (!x) break; if (g.fight2.length && !confirm(`Open "${x.name}"? It takes the place of the fight and map you have now.`)) break;
+      const y = JSON.parse(JSON.stringify(x)); g.fight2 = y.fight2; Object.assign(d, { name: y.name, size: y.size, cells: y.cells, pos: y.pos, acted: {} }); g.round = 1; fsUndo = []; fsSel = ""; fsName = ""; fsRender(); setStatus(`Opened "${x.name}".`); break; }
+    case "fs-forget": { const x = g.fights?.[+el.dataset.i]; if (!x || !confirm(`Delete the saved fight "${x.name}"?`)) break; g.fights.splice(+el.dataset.i, 1); fsRender(); break; }
   }
 }
 
@@ -12944,17 +13374,18 @@ function drawTabs() {
   const mine = (sheet()?.custom.tabs || []).map(t => ["ct:" + t.id, t.title || "My tab"]);
   if (tab.startsWith("ct:") && !mine.some(([k]) => k === tab)) tab = "sheet";
   if (tab === "editor" && !editingRules) tab = "sheet";
-  const all = [...FIXED_TABS, ...(cloud ? [["table", cloud.tabLabel()]] : []), ...(canOracle() ? [["oracle", "Oracle"]] : []), ...(editingRules ? [["editor", "Data editor"]] : []), ...mine];
+  const all = [...FIXED_TABS, ...(cloud ? [["table", cloud.tabLabel()]] : []), ...(canOracle() ? [["oracle", "Oracle"]] : []), ...(canOracle() || cloud?.fightView?.()?.on || tab === "fight" ? [["fight", "Fight"]] : []), ...(editingRules ? [["editor", "Data editor"]] : []), ...mine];
   const order = sheet()?.custom.tabOrder;
   if (Array.isArray(order)) all.sort((a, b) => (order.indexOf(a[0]) + 1 || 999) - (order.indexOf(b[0]) + 1 || 999));
   // Tabs fall into three groups: your character, the table, and the rules you look things up in.
-  const grp = k => ["moves", "library", "rules", "editor"].includes(k) ? "Reference" : ["group", "table", "oracle"].includes(k) ? "Table" : "Character";
+  const grp = k => ["moves", "library", "rules", "editor"].includes(k) ? "Reference" : ["group", "table", "oracle", "fight"].includes(k) ? "Table" : "Character";
   if (!Array.isArray(order)) { const rank = { Character: 0, Table: 1, Reference: 2 }; all.sort((a, b) => rank[grp(a[0])] - rank[grp(b[0])]); }
   let last = null; const seen = new Set();
   $("#tabs").innerHTML = all
     .map(([k, n]) => { const g = grp(k), sep = g !== last ? `<span class="tab-sep${last ? "" : " first"}" aria-hidden="true"></span>` : ""; last = g; seen.add(g); return sep + `<button role="tab" draggable="true" data-tab="${escapeHtml(k)}" data-grp="${g}" aria-selected="${k === tab}" title="Drag to reorder">${escapeHtml(n)}</button>`; })
     .join("")
     + `<button role="tab" class="tab-add" data-tab-add="1" title="Add a tab of your own" aria-label="Add a tab">＋</button>`;
+  if (cloud?.fightView?.()?.on || (canOracle() && gm?.fs?.on)) $('#tabs [data-tab="fight"]')?.classList.add("live");
   // On a phone the tab row scrolls: keep the open tab in view.
   if (window.innerWidth <= 700) requestAnimationFrame(() => { const on = document.querySelector('#tabs [aria-selected="true"]'); if (on) { const bar = $("#tabs"); bar.scrollLeft = Math.max(0, on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2); } });
 }
@@ -14311,6 +14742,8 @@ function render({ top = false } = {}) {
     main.innerHTML = cloud.drawTable();
   } else if (tab === "oracle" && canOracle()) {
     main.innerHTML = drawOracleTab();
+  } else if (tab === "fight") {
+    main.innerHTML = drawFightTab();
   } else if (tab === "library") {
     main.innerHTML = drawGmBar() + drawItemList(false);
   } else if (tab === "rules") {
@@ -14795,6 +15228,7 @@ document.addEventListener("click", e => {
   const s = sheet();
   if (a.startsWith("np-")) { npAction(a, el); return; }
   if (a.startsWith("n2-")) { n2Action(a, el); return; }
+  if (a.startsWith("fs-")) { fsAction(a, el); return; }
 
   if (a === "dialog-close") {
     if (el.tagName === "BUTTON") askClose();
@@ -15205,7 +15639,7 @@ document.addEventListener("click", e => {
     case "breather-apply": applyBreather(); break;
     case "clear-field": { setField(el.dataset.path, ""); changed(true); break; }
     case "drive-done": { const s = sheet(), e = e2(); if (!s.drive) break; const own = s.drive === OWN_PICK, n = own ? String(s.driveOwn?.n || "").trim() || "Your Drive" : s.drive; const about = String(s.driveDetail || "").trim(); s.drivesDone = [...(s.drivesDone || []), n + (about ? `: ${about}` : "")]; e.xp = (+e.xp || 0) + 2; s.drive = ""; s.driveDetail = ""; delete s.driveUp; if (own) delete s.driveOwn; changed(true); setStatus(`${n} fulfilled: +2 Experience. Choose a new Drive.`); break; }
-    case "gm-round-end": { const g = gmData(), full = []; g.round = (+g.round || 1) + 1; (g.clocks || []).forEach(c => { if (+c.n >= +c.size) return; c.n = (+c.n || 0) + 1; if (c.n >= +c.size) full.push(c.name || "a Clock"); }); (g.fight2 || []).forEach(f => { f.warn = []; f.said = ""; f.blocked = false; }); gmSave(); render(); setStatus(`Round ${g.round}: give your warnings.${full.length ? ` Full: ${full.join(", ")}.` : ""}`); break; }
+    case "gm-round-end": { const g = gmData(), full = []; g.round = (+g.round || 1) + 1; (g.clocks || []).forEach(c => { if (+c.n >= +c.size) return; c.n = (+c.n || 0) + 1; if (c.n >= +c.size) full.push(c.name || "a Clock"); }); (g.fight2 || []).forEach(f => { f.warn = []; f.said = ""; f.blocked = false; f.acted = false; }); if (g.fs) g.fs.acted = {}; gmSave(); render(); setStatus(`Round ${g.round}: give your warnings.${full.length ? ` Full: ${full.join(", ")}.` : ""}`); break; }
     case "gm-round-reset": { const g = gmData(); g.round = 1; gmSave(); render(); break; }
     case "gm-clock-add": { const g = gmData(); (g.clocks = g.clocks || []).push({ name: "", size: +el.dataset.n, n: 0 }); gmSave(); render(); break; }
     case "gm-clock-del": { const g = gmData(); g.clocks.splice(+el.dataset.i, 1); gmSave(); render(); break; }
@@ -17483,6 +17917,7 @@ const API = {
   resnap() { snapFor = null; snapshotNow(); },
   restoreEditing() { editingRules = false; customizing = false; },
   groupsChanged() { applySharedGroups(); },
+  fightChanged(was, now) { fsArrived(was, now); },
 };
 
 /* ---------- New versions ----------
@@ -17557,7 +17992,8 @@ function reachFailedBox() {
 
 async function start() {
   const hash = (location.hash || "").slice(1);
-  if (["sheet", "classOptions", "paths", "bondsStruggles", "inventory", "domains", "moves", "group", "library", "rules", "table", "oracle"].includes(hash)) tab = hash;
+  if (hash === "fight-view") { fsWindow(); return; }
+  if (["sheet", "classOptions", "paths", "bondsStruggles", "inventory", "domains", "moves", "group", "library", "rules", "table", "oracle", "fight"].includes(hash)) tab = hash;
 
   const cfg = window.BH_CONFIG;
   if (cfg && cfg.url && cfg.anonKey && window.BH_CLOUD_MOD) {

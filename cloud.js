@@ -67,10 +67,13 @@ MOD.boot = async function (a) {
   if (recovering && session) await newPasswordScreen();
   if (!session) session = await loginScreen();
   await loadAll();
+  await loadFight();
   mountTop();
   subscribe();
   setInterval(beat, 45000); beat();
   setInterval(refreshChars, 60000);
+  setInterval(loadFight, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadFight(); });
   addEventListener("beforeunload", e => { if (api.isDirty()) { e.preventDefault(); e.returnValue = ""; } });
   return true;
 };
@@ -270,7 +273,7 @@ function subscribe() {
     const m = M[id];
     if (m && p.new.version <= m.cv) return;
     if (api.isDirty(id)) return;      // our next save will merge
-    await pullChar(id); api.fillCharacterList(); if (api.cur === id || !api.chars[api.cur]) api.render();
+    await pullChar(id); api.fillCharacterList(); if (api.cur === id || !api.chars[api.cur] || (api.tab === "fight" && isOracle())) api.render();
   });
   on("rules", async () => {
     if (api.checkUpdate) api.checkUpdate();
@@ -293,7 +296,22 @@ function subscribe() {
   };
   on("groups", reg); on("group_members", reg);
   ch.subscribe();
+  // A channel of its own, so trouble here can't stop the sheets from updating.
+  sb.channel("bh-fight").on("postgres_changes", { event: "*", schema: "public", table: "fight_view" }, loadFight).subscribe();
 }
+/* ---------- the fight the Oracle shows (their page takes out everything hidden before it is saved here) ---------- */
+let fight = null;
+async function loadFight() {
+  try {
+    const { data, error } = await sb.from("fight_view").select("owner,data,updated_at").order("updated_at", { ascending: false }).limit(5);
+    if (error) return;
+    const was = fight, row = data.find(x => x.data && x.data.on);
+    fight = row ? row.data : null;
+    if (JSON.stringify(was) !== JSON.stringify(fight) && api.fightChanged) api.fightChanged(was, fight);
+  } catch (e) {}
+}
+MOD.fightView = () => fight;
+MOD.fightSave = async v => { if (!isOracle()) return; const { error } = await sb.from("fight_view").upsert({ owner: me.id, data: v, updated_at: new Date().toISOString() }); if (error) throw error; fight = v.on ? v : null; };
 async function beat() { try { await sb.rpc("touch_presence"); if (isOracle()) { const { data } = await sb.from("presence").select("*"); if (data) presence = data; } } catch (e) {} }
 function popup(title, html) {
   const o = overlay(`<h2>${esc(title)}</h2>${html}<button class="cl-btn" id="pgOk">OK</button>`); $("#pgOk", o).onclick = () => o.remove();
@@ -336,7 +354,7 @@ MOD.tabLabel = () => "Table" + (unreadNotes() ? ` (${unreadNotes()})` : "");
 const unreadNotes = () => notes.filter(n => n.to_user === (me && me.id) && !n.read_at).length;
 function badge() { const b = $('#tabs [data-tab="table"]'); if (b) b.textContent = MOD.tabLabel(); }
 MOD.banner = () => {
-  const w = api.chars[api.cur]; if (!w || ["table", "oracle", "rules", "moves", "library", "editor"].includes(api.tab)) return "";
+  const w = api.chars[api.cur]; if (!w || ["table", "oracle", "fight", "rules", "moves", "library", "editor"].includes(api.tab)) return "";
   if (w.disabled && !isOracle()) return `<div class="cl-banner">The Oracle paused this sheet, so it can't be changed right now.</div>`;
   if (w.ro) return `<div class="cl-banner">Viewing <b>${esc(w.ownerName)}</b>'s sheet. It's read-only. <button class="cl-btn sm o" data-cl="back">Back to my sheet</button></div>`;
   if (isOracle() && w.owner !== me.id) return `<div class="cl-banner">You're editing <b>${esc(w.ownerName)}</b>'s sheet as Oracle.</div>`;
@@ -430,7 +448,7 @@ MOD.partyTable = () => isOracle() ? vitalsTable(Object.values(api.chars).filter(
 
 /** Table > Oracle tools: every player at a glance; the fight, Clocks and notes live on the Oracle tab. */
 function oracleScreen() {
-  return `<div class="cl-card cl-oscreen"><h3>The party</h3>${MOD.partyTable()}<div class="cl-tip">Rounds, Clocks, fights and your private notes are on the Oracle tab.</div></div>`;
+  return `<div class="cl-card cl-oscreen"><h3>The party</h3>${MOD.partyTable()}<div class="cl-tip">Fights, the map and the players' screen are on the Fight tab. Your private notes are on the Oracle tab.</div></div>`;
 }
 function oraclePane() {
   const now = Date.now(), on = id => presence.some(p => p.user_id === id && now - Date.parse(p.last_seen) < 150000);
