@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798178030417">
+<meta name="bh-build" content="1798207281413">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3371,7 +3371,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798178030417"></script>
+<script src="rules.js?v=1798207281413"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4506,7 +4506,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798178030417"></script>
+<script src="cloud.js?v=1798207281413"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -4971,11 +4971,13 @@ function upgradeCharacter(s) {
   // Renamed Feats, Features, Path Moves, cards, items and tags: a saved pick follows its new name.
   {
     const RENAMED = {
-      feats: { warrior: { "Battle Cry": "Rallying Shout" }, savant: { "Borrowed Skill": "Picked It Up", "Steady Hands": "Steady Nerves", "Tools of the Trade": "Hidden Kit" }, artist: { "Captive Audience": "Hold the Room", "Unforgettable": "Lasting Impression", "Thick Skin": "Tough Crowd", "Encore": "Repeat Performance" }, gadgeteer: { "Jury-Rig": "Scrap Gadget" }, conduit: { "Unbound Voice": "Unfettered", "Fourth Aspect": "Another Way" }, weaver: { "Unbound": "Every Thread" } },
-      pathMoves: { Ascetic: { "Borrowed The Code": "Borrowed Code" }, Bruiser: { "Bully": "Menace", "Hard to Put Down": "Stubborn Frame" }, Evoker: { "Contingency": "Hair Trigger" }, Lawyer: { "Diversionary Tactics": "Cross-Examine" }, Wizard: { "Attuned Focus": "Tuned Focus" } },
+      feats: {"warrior": {"Battle Cry": "Rallying Shout"}, "savant": {"Borrowed Skill": "Picked It Up", "Steady Hands": "Steady Nerves", "Tools of the Trade": "Hidden Kit", "Mastermind": "Here's the Plan"}, "artist": {"Captive Audience": "Hold the Room", "Unforgettable": "Lasting Impression", "Thick Skin": "Tough Crowd", "Encore": "Repeat Performance"}, "gadgeteer": {"Jury-Rig": "Scrap Gadget", "Field Repairs": "Give It a Kick"}, "conduit": {"Unbound Voice": "Unfettered", "Fourth Aspect": "Another Way", "Avatar": "Become the Source"}, "weaver": {"Unbound": "Every Thread"}, "effigist": {"Spare Parts": "Something of Theirs"}, "hunter": {"Beast Tongue": "Ask the Animals", "Live off the Land": "Eat What You Catch"}, "saboteur": {"Quick Hands": "Set on the Move"}, "outlander": {"Weather Eye": "Red Sky at Night", "Sixth Sense": "Hair on End", "Unshakable": "Push Through"}, "shaman": {"Weather Eye": "Change the Weather"}, "champion": {"Stand Tall": "Planted Feet"}, "doctor": {"Specialist": "Further Study"}, "alchemist": {"Bandolier": "More Pockets", "Philosopher's Touch": "Lead into Silver"}, "guardian": {"Second Wind": "Grit My Teeth"}, "planewalker": {"Pocket Dimension": "A Room of My Own"}, "keeper": {"Read the Signs": "Tea Leaves"}, "kingpin": {"Hostile Takeover": "Under New Management"}, "atavist": {"Proud of You": "They'd Be Proud"}, "fixer": {"Two for One": "Plus One"}, "marshal": {"Inspiring Presence": "Steady Voice"}, "corsair": {"Larger Than Life": "Extra Swagger"}},
+      pathMoves: {"Ascetic": {"Borrowed The Code": "One Vow", "Borrowed Code": "One Vow", "Ascetic's Domain": "Measured Breath"}, "Bruiser": {"Bully": "Menace", "Hard to Put Down": "Stubborn Frame", "Second Wind": "Get Back Up"}, "Evoker": {"Contingency": "Hair Trigger"}, "Lawyer": {"Diversionary Tactics": "Cross-Examine"}, "Wizard": {"Attuned Focus": "Tuned Focus"}, "Animist": {"Borrowed Speak for the Land": "The Land Listens", "Animist's Domain": "Old Growth"}, "Artisan": {"Borrowed Handiwork": "Journeyman's Hands", "Artisan's Domain": "By the Anvil"}, "Beastfriend": {"Borrowed Beast Bond": "Found Family", "Beastfriend's Domain": "Muddy Boots"}, "Busker": {"Borrowed Perform Your Art": "Open Case", "Busker's Domain": "Street Style"}, "Cavalier": {"Borrowed Bonded Mount": "In the Saddle", "Cavalier's Domain": "Horse Sense"}, "Cook": {"Borrowed Feed the Party": "Something on the Fire", "Cook's Domain": "Hot Work"}, "Demolisher": {"Borrowed Wreck It All": "Bring It Down", "Demolisher's Domain": "Loud Noises"}, "Descendant": {"Borrowed Echoes of the Past": "An Old Voice", "Descendant's Domain": "Family Ghosts"}, "Dollmaker": {"Borrowed Bind Effigy": "First Doll", "Dollmaker's Domain": "Bits and Bones"}, "Entertainer": {"Borrowed Hype": "Work the Crowd", "Entertainer's Domain": "House Lights"}, "Experimenter": {"Borrowed The Scientific Method": "Test Everything", "Experimenter's Domain": "Under the Skin"}, "Folklorist": {"Borrowed Folk Wisdom": "Grandmother's Tales", "Folklorist's Domain": "Dawn Customs"}, "Hexer": {"Borrowed Hexcraft": "A Nasty Habit", "Hexer's Domain": "The Black Page"}, "Hypnotist": {"Borrowed Mesmerize": "Watch the Pendant", "Hypnotist's Domain": "Iron Stare"}, "Initiate": {"Borrowed Inner Power": "First Lesson", "Initiate's Domain": "Swift as Thought"}, "Medic": {"Borrowed Medical Training": "Field Training", "Medic's Domain": "What the Dead Teach"}, "Middleman": {"Borrowed Connections": "I Know Someone", "Middleman's Domain": "Follow the Money"}, "Mindtouched": {"Borrowed Psionics": "The Waking Mind", "Mindtouched's Domain": "Threads Between"}, "Oathsworn": {"Borrowed Sworn Oath": "Spoken Oath", "Oathsworn's Domain": "Bound by Word"}, "Officer": {"Borrowed Command": "Chain of Command", "Officer's Domain": "War Table"}, "Pactkeeper": {"Borrowed Bound Spirits": "Signed and Sealed", "Pactkeeper's Domain": "A Soul in Trust"}, "Pathfinder": {"Borrowed Survivor's Focus": "Hard-Won Focus"}, "Racketeer": {"Borrowed The Organization": "Small Business", "Racketeer's Domain": "Good Suits"}, "Riftwalker": {"Borrowed Step Between": "Door in the Air", "Riftwalker's Domain": "Folded Map"}, "Runecarver": {"Borrowed Inscribe": "First Marks", "Runecarver's Domain": "Margin Notes"}, "Sharpeye": {"Borrowed Take Aim": "Held Breath", "Sharpeye's Domain": "Range Days"}, "Shieldbearer": {"Borrowed Sworn Protector": "At Your Side", "Shieldbearer's Domain": "Behind the Shield"}, "Specialist": {"Borrowed Tricks of the Trade": "One Good Trick", "Specialist's Domain": "Quiet Practice"}, "Swashbuckler": {"Borrowed Fortune Favors the Bold": "Devil's Luck", "Swashbuckler's Domain": "Double Dare"}, "Tracker": {"Borrowed Mark Your Quarry": "On the Scent", "Tracker's Domain": "Reading the Ground"}, "Wrathborn": {"Borrowed Rage": "Short Fuse", "Wrathborn's Domain": "Old Scores"}},
       cards: { "Flair|at half HP or less Smile": "Flair|Bloodied Smile", "Sweat|Co\u006fperation": "Sweat|Shared Effort" },
       items: { "Hearty Meal": "Hearty Feast" },
-      tags: { "Attuned": "Soulbound", "Shrug Off (Hazards)": "Shrug (Hazards)", "Infused (Affliction; X)": "Infused (Hazard; X)" },
+      tags: { "Attuned": "Soulbound", "Shrug Off (Hazards)": "Shrug (Hazards)", "Infused (Affliction; X)": "Infused (Hazard; X)", "Deflecting": "Shifting", "Rebounding": "Returning" },
+      flaws: {"Avarice": "Miserly", "Compulsion": "Too Curious", "Detachment": "Distant", "Fearful": "Trigger-Happy", "Gluttony": "Gluttonous", "Greed": "Greedy", "Guilt": "Guilt-Ridden", "Nightmares": "Haunted", "Paranoia": "Paranoid", "Withdrawal": "Overcautious"},
+      talents: {"Quick Instincts": "Nimble Feet"},
       options: { mesmer: { "Fear": "Terror" } },
     };
     // These weapon tags have no number: "#Support (2; Melee)" is "#Support (Melee)", "#Serrated (8)" is "#Serrated".
@@ -4992,6 +4994,8 @@ function upgradeCharacter(s) {
       };
       for (const [o, n] of Object.entries(RENAMED.feats[s.cls] || {})) { if (e.capstone === o) e.capstone = n; ren(o, n); }
     }
+    for (const q of s.quirks || []) if (q && RENAMED.flaws[q.name]) q.name = RENAMED.flaws[q.name];
+    if (Array.isArray(s.talents)) s.talents = s.talents.map(t => RENAMED.talents[t] || t);
     for (const p of s.paths || []) {
       const m = RENAMED.pathMoves[p?.name]; if (!m || !p.moves) continue;
       for (const [o, n] of Object.entries(m)) if (p.moves[o] != null && p.moves[n] == null) { p.moves[n] = p.moves[o]; delete p.moves[o]; }
@@ -10343,7 +10347,7 @@ const SHEET_SECTIONS = {
       const info = R.quirks.find(x => x.name === q.name);
       return `<div class="fd-flaw">
         <div class="fd-row">
-          ${offTaken(dropdown(`quirks.${i}.name`, [...R.quirks.map(x => [x.name, x.name, x.desc]), OWN_PICK], "Pick a Flaw", 'aria-label="Flaw" data-redraw="1"'), new Set(s.quirks.filter((x, j) => j !== i && x.name && !x.name.includes("___")).map(x => x.name)))}
+          ${offTaken(dropdown(`quirks.${i}.name`, [...R.quirks.map(x => [x.name, x.name, x.desc]).sort((a, b) => a[0].localeCompare(b[0])), OWN_PICK], "Pick a Flaw", 'aria-label="Flaw" data-redraw="1"'), new Set(s.quirks.filter((x, j) => j !== i && x.name && !x.name.includes("___")).map(x => x.name)))}
           ${q.name ? upTick(`quirks.${i}.up`, "this Flaw shapes what you do") : ""}
           ${info ? pinBtn(`flaw:${info.name}`, info.name) : ""}
           <button class="remove" data-action="remove-row" data-list="quirks" data-i="${i}" aria-label="Remove">×</button>
