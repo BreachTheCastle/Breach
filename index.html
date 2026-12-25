@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798240304568">
+<meta name="bh-build" content="1798240507709">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2194,10 +2194,9 @@ select{background-color:#fff;color:#222}
 @media print { .rb-toc, .rb-bar, .rb-on, .rb-see, .rb-steps { display: none !important; } .rb { display: block; } }
 </style>
 <style>
-/* The Bonds & Struggles and Inventory tabs: banner, picture tiles, quick rules, tips and item pictures. */
+/* The Bonds, Struggles and Inventory tabs: quick rules, tips and item symbols. */
 .tk { display: grid; gap: 14px; min-width: 0; } .tk > * { min-width: 0; margin: 0; } .tk .move-ref, .tk-dlg .move-ref { cursor: pointer; }
 .tk [id^="tk-"], .tk [id^="iv-"] { scroll-margin-top: calc(var(--tbh, 80px) + 12px); }
-.tk-banner { min-height: 150px; } .tk-banner h2 { color: #fff !important; }
 .tk .rb-i { vertical-align: -.25em; } .tk .rb-credits { color: var(--ink); }
 .tk-refs .fchip, .iv-view .fchip { display: inline-flex; align-items: center; gap: 6px; } .tk-refs .tk-mv { border-style: dashed; }
 .tk-tip.rb-tip { max-width: none; margin: 0; align-items: center; color: var(--ink); } .tk-tip > div { flex: 1; } .tk-tip > .btn { flex: none; }
@@ -2207,12 +2206,11 @@ select{background-color:#fff;color:#222}
 /* who you're tied to: pick one, see one */
 .tie-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .ties { display: contents; } .tie { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; padding: 5px 16px 5px 5px; border: 1.5px solid var(--rule); border-radius: 99px; background: var(--paper); color: var(--ink); font: 16px var(--serif); text-align: left; cursor: pointer; }
 .tk-ico { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--bc, var(--accent)) 14%, var(--paper)); color: var(--accent); font-size: 22px; } .tk-ico .rb-i { vertical-align: 0 !important; } .tk-hd { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 12px 0; font: 700 19px/1.15 var(--caps); color: var(--accent); } .tk-hd > span:last-child { min-width: 0; } .tie span { min-width: 0; } .tie b { display: block; font-size: 17px; line-height: 1.15; overflow-wrap: anywhere; } .tie small { display: block; font-size: 14px; line-height: 1.2; color: var(--muted); } .tie[aria-pressed="true"] { border-color: var(--bc, var(--accent)); box-shadow: inset 0 0 0 1.5px var(--bc, var(--accent)); background: color-mix(in srgb, var(--bc, var(--accent)) 12%, var(--paper)); }
-.tie:hover, .kit:hover, .tk-mini:hover, .iv-row:hover { border-color: var(--accent); } .tk .off { display: none; } @media print { .tk .off { display: block; } }
+.tie:hover, .kit:hover, .tk-mini:hover, .iv-row:hover { border-color: var(--accent); } .tk-pane.off { display: none; } @media print { .tk-pane.off { display: block; } }
 .tk-folds { display: flex; flex-wrap: wrap; gap: 6px 8px; } .tk-folds .tk-fold { flex: 0 1 auto; max-width: 100%; } .tk-folds .tk-fold[open] { flex: 1 1 100%; } .tk-ties .tk-fold { background: none; } .tk-ties .tk-folds > .tk-fold > summary, .tk-fold.quiet > summary { padding: 5px 12px; font-size: 15px; } .tk-fold.quiet .tk-in { display: grid; gap: 10px; } .tk-ties > .tk-fold { background: var(--paper); color: var(--ink); } .tk-fold :is(.rb-on > .label, .rb-credits) { color: var(--ink) !important; } .tie-new.btn.outline { padding: 9px 16px; border-radius: 99px; background: var(--paper) !important; } .tk-ties > .tk-fold > .tk-in { display: grid; gap: 14px; } .tk-how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 6px 26px; } .tk-how h4 { margin: 0; font: 700 18px var(--caps); color: var(--accent); }
-/* swipe rows and the picture book */
-.tk-row { display: grid; grid-auto-flow: column; grid-auto-columns: 178px; gap: 10px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x proximity; } .tk-mini { display: flex; flex-direction: column; justify-content: flex-start; padding: 0 0 9px; overflow: hidden; scroll-snap-align: start; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); font: 15px/1.25 var(--serif); text-align: left; cursor: pointer; } .tk-mini h4 { font-size: 17px; line-height: 1.1; } .tk-mini small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: 8px 11px 0; font-size: 14.5px; color: var(--muted); }
-.tk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; } .tk-cards.one { grid-template-columns: 1fr; } .tk-card { overflow: hidden; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); } .tk-card summary { cursor: pointer; font-weight: 700; }
-.tk-strip-pic { height: 130px; overflow: hidden; border-radius: 10px; background: #2a1613; } .tk-strip-pic img { width: 100%; height: 100%; object-fit: cover; }
+/* lists of Bond types, Struggles and their Moves */
+.tk-row { display: grid; gap: 6px; } .tk-mini { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 2px 16px; align-items: center; width: 100%; padding: 6px 14px 6px 8px; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font: 15px/1.25 var(--serif); text-align: left; cursor: pointer; } .tk-mini .tk-hd { padding: 0; font-size: 17px; line-height: 1.1; } .tk-mini .tk-ico { width: 34px; height: 34px; font-size: 18px; } .tk-mini small { font-size: 15.5px; color: var(--muted); }
+.tk-cards { display: grid; gap: 10px; } .tk-card { overflow: hidden; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); } .tk-card summary { cursor: pointer; font-weight: 700; }
 .tk-m { margin: 8px 0; padding: 9px 12px; border: 1px solid var(--rule); border-left: 5px solid var(--mk, var(--accent)); border-radius: 10px; background: color-mix(in srgb, var(--mk, var(--accent)) 6%, var(--paper)); } .tk-m.good { --mk: #3f7d57; } .tk-m.bad { --mk: var(--bad); } .tk-m.both { --mk: #b8902e; } .tk-m .sub-name { font-size: 18px; font-weight: 800; } .st-side > .sub-name { font-weight: 800; }
 /* one Bond */
 .tk-ties .section-body { display: grid; gap: 16px; padding: 16px clamp(12px, 2vw, 22px) 18px; } .tk-ties .section-body > * { margin: 0; } .tk-pane { min-width: 0; }
@@ -2230,7 +2228,7 @@ select{background-color:#fff;color:#222}
 .iv-bar { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; } .iv-bar .rb-find { flex: 1 1 210px; } .iv-bar .rb-find input.write { padding-block: 7px; font-size: 16px; } #ivFound { margin: 0; } #ivFound:empty { display: none; } .iv-toadd { display: none; } .iv-miss { opacity: .22; }
 .iv-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; align-items: start; } .iv-box, .coin-box.iv-box { margin: 0; padding: 10px 12px; border: 1px solid var(--rule); border-radius: 12px; background: color-mix(in srgb, var(--accent) 4%, var(--paper)); } .iv-box .coin-row { grid-template-columns: max-content minmax(0, 1fr) max-content; } .iv-box .add-btn { width: auto; } .iv-box .coin-row > .hint { grid-column: 2; }
 .unarmed.iv-box { display: grid; grid-template-columns: 62px minmax(0, 1fr) max-content; gap: 12px; align-items: center; } .unarmed .iv-pic { height: 58px; border-radius: 8px; }
-.iv-pic { position: relative; display: grid; place-items: center; overflow: hidden; background: #cfcdc9; color: #5b5350; } .iv-pic > .rb-i { width: 24px; height: 24px; } .iv-pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.iv-pic { position: relative; display: grid; place-items: center; overflow: hidden;  background: color-mix(in srgb, var(--accent) 11%, var(--paper)); color: var(--accent); } .iv-pic > .rb-i { width: min(34px, 62%); height: min(34px, 62%); }
 .item-card.pic { padding: 0 0 3px; } .item-card.pic > :not(.iv-pic, .item-badge) { margin: 0 6px; } .item-card.pic .iv-pic { flex: 0 0 38%; margin-bottom: 2px; } .item-card.pic.lie { display: grid; grid-template-columns: 38% minmax(0, 1fr); grid-template-rows: max-content minmax(0, 1fr); padding: 0; } .item-card.pic.lie .iv-pic { grid-row: 1 / 3; margin: 0; } .item-card.pic.lie .item-name { margin-top: 5px; } .set-down .item-card.pic.lie { display: flex; } .set-down .item-card.pic.lie .iv-pic { flex: 0 0 38%; width: 100%; margin-bottom: 2px; } .item-card .item-name { hyphens: auto; flex: none; } .item-card .item-badge { z-index: 1; color: var(--ink); }
 .slot-group-name { flex-wrap: wrap; font-size: 15px; } .slot-group-name .chip { font: 600 12.5px var(--serif); letter-spacing: 0; } .tk button.chip { background: var(--paper); color: var(--ink); cursor: pointer; }
 .iv-lists { columns: 2 330px; column-gap: 16px; } .iv-group { display: grid; gap: 5px; margin-bottom: 14px; break-inside: avoid; } .iv-row { display: grid; grid-template-columns: 58px minmax(0, 1fr) max-content; gap: 10px; align-items: center; width: 100%; min-height: 58px; padding: 0 10px 0 0; overflow: hidden; border: 1px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font: 16px/1.2 var(--serif); text-align: left; cursor: pointer; } .iv-row.selected { outline: 2.5px solid var(--accent); } .iv-row .iv-pic { height: 100%; min-height: 58px; } .iv-t { display: grid; gap: 1px; padding: 6px 0; } .iv-t b { font-size: 17px; } .iv-row small { font-size: 14px; color: var(--muted); } .iv-r { display: grid; justify-items: end; gap: 3px; }
@@ -2241,11 +2239,11 @@ select{background-color:#fff;color:#222}
 @media (max-width: 1100px) { .kits { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 980px) { .inventory { grid-template-columns: minmax(0, 1fr); } .iv-main, .iv-side { display: contents; } .iv-main > .section { order: 1; } .iv-open { order: 2; } #iv-add { order: 3; } .iv-main > [data-section="startgear"] { order: 4; } .iv-side .item-library { max-height: 80vh !important; } .iv-toadd { display: inline-flex; } }
 @media (max-width: 640px) {
-  .tk-banner { min-height: 130px; } .tk-refs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tk-refs > * { flex: none; } .tie-bar { gap: 8px; } .tie { padding-right: 12px; } .tie .tk-ico { width: 36px; height: 36px; } .tie b { font-size: 16px; } .tie small { font-size: 13px; } .kits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tk-tip.rb-tip { flex-wrap: wrap; } .tk-tip > div { flex: 1 1 75%; } .tk-tip > .btn { margin-left: 34px; }
+  .tk-mini { grid-template-columns: minmax(0, 1fr); } .tk-mini small { padding-left: 44px; } .tk-refs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tk-refs > * { flex: none; } .tie-bar { gap: 8px; } .tie { padding-right: 12px; } .tie .tk-ico { width: 36px; height: 36px; } .tie b { font-size: 16px; } .tie small { font-size: 13px; } .kits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tk-tip.rb-tip { flex-wrap: wrap; } .tk-tip > div { flex: 1 1 75%; } .tk-tip > .btn { margin-left: 34px; }
   .item-card.pic .iv-pic { position: absolute; inset: 0; margin: 0; opacity: .28; } .item-card.pic > :not(.iv-pic, .item-badge) { margin: 0 3px; position: relative; } .item-card.pic { padding: 2px 0; } .item-card.pic.lie { display: flex; } .item-card.pic.lie .item-name { margin-top: 0; } .item-card .item-brief { display: none; }
   .unarmed.iv-box { grid-template-columns: 50px minmax(0, 1fr); } .unarmed .btn { grid-column: 2; justify-self: start; } .iv-row .iv-r small { display: none; }
 }
-@media print { .tk-refs, .tk-tip, .iv-bar, .tk-banner img, .tk-row { display: none !important; } }
+@media print { .tk-refs, .tk-tip, .iv-bar, .tk-row { display: none !important; } }
 </style>
 <style>
 .lib-row{display:flex;gap:6px;align-items:stretch}.lib-row .library-item{flex:1;min-width:0}.lib-add{align-self:center;white-space:nowrap}
@@ -3359,7 +3357,8 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
     <button role="tab" data-tab="sheet" aria-selected="true">Sheet</button>
     <button role="tab" data-tab="classOptions" aria-selected="false">Class Options</button>
     <button role="tab" data-tab="paths" aria-selected="false">Paths</button>
-    <button role="tab" data-tab="bondsStruggles" aria-selected="false">Bonds &amp; Struggles</button>
+    <button role="tab" data-tab="bonds" aria-selected="false">Bonds</button>
+    <button role="tab" data-tab="struggles" aria-selected="false">Struggles</button>
     <button role="tab" data-tab="inventory" aria-selected="false">Inventory</button>
     <button role="tab" data-tab="domains" aria-selected="false">Domain Cards</button>
     <button role="tab" data-tab="library" aria-selected="false">Items</button>
@@ -3371,7 +3370,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798240304568"></script>
+<script src="rules.js?v=1798240507709"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4506,7 +4505,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798240304568"></script>
+<script src="cloud.js?v=1798240507709"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6249,7 +6248,7 @@ function advFollowUp(text) {
   else if (/Talent/i.test(t)) go(null, "levels", "Advancement taken: pick your new Talent in Levels & Class Features.");
   else if (/Stress/i.test(t)) setStatus(`Advancement taken: max Stress is now ${stressMax()}.`);
   else if (/magic item|Artifact/i.test(t)) go("library", null, "Advancement taken: work out the item with the Oracle, then add it from the Library tab.");
-  else if (/Struggle/i.test(t)) tkViews[currentId] = "sc", go("bondsStruggles", null, "Advancement taken: reveal your Struggle on the Bonds & Struggles tab.");
+  else if (/Struggle/i.test(t)) tkViews.struggles[currentId] = "sc", go("struggles", null, "Advancement taken: reveal your Struggle on the Struggles tab.");
 }
 
 /* ============================================================================
@@ -9791,7 +9790,7 @@ function tkGallery(kind, ref, o) {
   const list = tkAll(kind).filter(([, r]) => !ref || r === ref);
   openDialog(ref ? list[0]?.[0] || "" : kind === "struggles" ? "Every Struggle" : "Every Bond type", `<div class="tk tk-dlg"><div class="tk-cards${ref ? " one" : ""}">${list.map(([n, r]) => tkCard(kind, n, r, { ...o, open: !!ref })).join("")}</div></div><div class="toolbar">${ref ? `<button class="btn outline" data-action="tk-gallery" data-kind="${kind}" data-bi="${o.bi}" data-sc="${escapeHtml(o.pfx)}">See them all</button>` : ""}<button class="btn outline" data-action="dialog-close">Close</button></div>`, null, { wide: true });
 }
-/** A row of small cards to swipe through. Tap one to read it. */
+/** One list, top to bottom. Tap a line to read it. */
 const tkRow = (kind, bi = -1, pfx = "sc") => `<div class="tk-row" data-keep role="group" aria-label="${kind === "struggles" ? "Struggles" : "Bond types"}">${tkAll(kind).map(([n, r, x]) => { const icon = kind === "struggles" ? strugLook(n) : bondLook(n); return `<button class="tk-mini" data-action="tk-gallery" data-kind="${kind}" data-ref="${escapeHtml(r)}" data-bi="${bi}" data-sc="${escapeHtml(pfx)}">${tkHead(icon, n)}<small>${escapeHtml(x.desc || "")}</small></button>`; }).join("")}</div>`;
 
 function drawBondCard(b, bi) {
@@ -9994,37 +9993,46 @@ function drawStruggleCard(pfx = "sc", extraIdx = null) {
 }
 
 /* One Bond or Struggle shows at a time. All of them are on the page, so search and print still find them. */
-const tkViews = {};
+const tkViews = { bonds: {}, struggles: {} };
 const tkPane = (id, at, html) => `<div class="tk-pane${id === at ? "" : " off"}" data-pane="${id}">${html}</div>`;
-const tkPanes = () => { const s = sheet(); return [...s.bonds.map((_, i) => "b" + i), "sc", ...(s.moreSc || []).map((_, i) => "sc" + i)]; };
-const tkAt = () => { const all = tkPanes(), at = tkViews[currentId]; return all.includes(at) ? at : all[0]; };
+const tkPanes = kind => kind === "bonds" ? sheet().bonds.map((_, i) => "b" + i) : ["sc", ...(sheet().moreSc || []).map((_, i) => "sc" + i)];
+const tkAt = kind => { const all = tkPanes(kind), at = tkViews[kind][currentId]; return all.includes(at) ? at : all[0]; };
 function tkShow(id) {
-  tkViews[currentId] = id;
+  tkViews[id[0] === "b" ? "bonds" : "struggles"][currentId] = id;
   document.querySelectorAll("#main .tk-ties [data-pane]").forEach(e => e.classList.toggle("off", e.dataset.pane !== id));
   document.querySelectorAll("#main .tie").forEach(e => e.setAttribute("aria-pressed", e.dataset.id === id));
-  const bonds = $("#main .tk-bonds"); if (bonds) bonds.classList.toggle("off", !!sheet().bonds.length && id[0] !== "b");
 }
-/** Everyone you're tied to and what eats at you. Pick one to see it. */
-function drawTies(at) {
-  const s = sheet(), tie = (id, icon, name, sub, hue = "") => `<button class="tie" data-action="tk-view" data-id="${id}" aria-pressed="${id === at}"${hue ? ` style="--bc:${hue}"` : ""}>${tkIco(icon)}<span><b>${escapeHtml(name)}</b><small>${escapeHtml(sub)}</small></span></button>`;
-  const strug = (p, id) => { const sc = getField(p), st = R.struggles.find(x => x.name === sc?.type), t = st?.track; return tie(id, st ? strugLook(st.name) : "flame", st ? st.name : "Your Struggle", st ? "Struggle" + (t ? ` · ${t.label} ${t.boxes ? `${+sc.track || 0}/${t.boxes}` : +sc.fame || 0}` : "") : "none chosen yet"); };
-  return `<div class="ties" data-keep role="group" aria-label="Your Bonds and Struggles">${s.bonds.map((b, bi) => { const rs = b.types.map(resolveBond).filter(Boolean); return tie("b" + bi, rs.length ? bondLook(rs[0].bond.name) : "link", b.with || "Unnamed", rs.map(r => r.bond.name).join(" + ") || "no type yet", bondHue(b, bi)); }).join("")}${strug("sc", "sc")}${(s.moreSc || []).map((_, i) => strug(`moreSc.${i}`, "sc" + i)).join("")}</div>${isRO() ? "" : `<button class="btn outline tie-new" data-action="bond-new">＋ New Bond</button>`}`;
+const tkTie = (id, at, icon, name, sub, hue = "") => `<button class="tie" data-action="tk-view" data-id="${id}" aria-pressed="${id === at}"${hue ? ` style="--bc:${hue}"` : ""}>${tkIco(icon)}<span><b>${escapeHtml(name)}</b><small>${escapeHtml(sub)}</small></span></button>`;
+const tkTies = (label, ties, more = "") => ties.length || more ? `<div class="tie-bar"><div class="ties" data-keep role="group" aria-label="${label}">${ties.join("")}</div>${more}</div>` : "";
+const tkBook = (kind, more = "") => `<div class="row" data-keep><button class="btn outline" data-action="tk-gallery" data-kind="${kind}">${rbIco("eye")} ${kind === "bonds" ? "Every Bond type" : "Every Struggle"}</button>${more}</div>`;
+const tkHelp = (key, html) => tkFold(key, `${rbIco("book")} <b>Rules and tips</b>`, html, editingRules);
+
+/** The Bonds tab: everyone you're tied to. Pick one to see it. */
+function drawBondsTab() {
+  const at = tkAt("bonds");
+  const ties = sheet().bonds.map((b, bi) => { const rs = b.types.map(resolveBond).filter(Boolean); return tkTie("b" + bi, at, rs.length ? bondLook(rs[0].bond.name) : "link", b.with || "Unnamed", rs.map(r => r.bond.name).join(" + ") || "no type yet", bondHue(b, bi)); });
+  return `<div class="tk tk-ties">
+    ${tkTies("Your Bonds", ties, isRO() ? "" : `<button class="btn outline tie-new" data-action="bond-new">＋ New Bond</button>`)}
+    ${drawBondsCard(at)}
+    ${tkHelp("bondsHelp", `${tkRefs(["rel", "depth", "bonds", "Comfort or Support", "Aid Another", "Forge a Bond"])}
+    ${tkBook("bonds", editingRules ? '<button class="btn small outline" data-action="bond-new-rules">＋ New shared Bond type</button>' : "")}
+    ${tkTip("bonds")}
+    <div class="tk-how"><div><h4>How Bonds work</h4>${ruleText("ref.bondRules.establish")}${ruleText("ref.bondRules.limit")}<p>Exclusive Bonds can't be mixed with other types.</p></div></div>
+    <div class="row"><span class="label">${withTip("Extra Bond Moves with everyone", "Some Moves and abilities raise the limit of 4 Bond Moves. Add it here for every Bond. For one person only, open Change this Bond.")}</span>${stepper("bondExtra", 0, 10, signed, "Extra Bond Moves with everyone")}</div>`)}
+  </div>`;
 }
 
-function drawBondsStruggles() {
-  const s = sheet(), at = tkAt();
-  const help = `${tkRefs(["rel", "depth", "bonds", "strug", "Comfort or Support", "Aid Another", "Forge a Bond", "Make Camp"])}
-    <div class="row" data-keep><button class="btn outline" data-action="tk-gallery" data-kind="bonds">${rbIco("eye")} Every Bond type</button><button class="btn outline" data-action="tk-gallery" data-kind="struggles">${rbIco("eye")} Every Struggle</button>${editingRules ? '<button class="btn small outline" data-action="bond-new-rules">＋ New shared Bond type</button>' : ""}</div>
-    ${tkTip("bonds")}
-    <div class="tk-how"><div><h4>How Bonds work</h4>${ruleText("ref.bondRules.establish")}${ruleText("ref.bondRules.limit")}<p>Exclusive Bonds can't be mixed with other types.</p></div>
-    <div><h4>How Struggles work</h4>${ruleText("ref.struggleRules.origins")}${ruleText("ref.struggleRules.reveal")}${ruleText("ref.struggleRules.one")}</div></div>
-    <div class="row"><span class="label">${withTip("Extra Bond Moves with everyone", "Some Moves and abilities raise the limit of 4 Bond Moves. Add it here for every Bond. For one person only, open Change this Bond.")}</span>${stepper("bondExtra", 0, 10, signed, "Extra Bond Moves with everyone")}</div>`;
+/** The Struggles tab: what eats at you. The buttons on top only show when you have more than one. */
+function drawStrugglesTab() {
+  const more = sheet().moreSc || [], at = tkAt("struggles");
+  const tie = (p, id) => { const sc = getField(p), st = R.struggles.find(x => x.name === sc?.type), t = st?.track; return tkTie(id, at, st ? strugLook(st.name) : "flame", st ? st.name : "Not chosen yet", t ? `${t.label} ${t.boxes ? `${+sc.track || 0}/${t.boxes}` : +sc.fame || 0}` : id === "sc" ? "Your Struggle" : "Another Struggle"); };
   return `<div class="tk tk-ties">
-    <div class="tie-bar">${drawTies(at)}</div>
-    <div class="tk-bonds${s.bonds.length && at[0] !== "b" ? " off" : ""}">${drawBondsCard(at)}</div>
+    ${tkTies("Your Struggles", more.length ? [tie("sc", "sc"), ...more.map((_, i) => tie(`moreSc.${i}`, "sc" + i))] : [])}
     ${tkPane("sc", at, drawStruggleCard())}
-    ${(s.moreSc || []).map((_, i) => tkPane("sc" + i, at, drawStruggleCard(`moreSc.${i}`, i))).join("")}
-    ${tkFold("tiesHelp", `${rbIco("book")} <b>Rules and tips</b>`, help, editingRules)}
+    ${more.map((_, i) => tkPane("sc" + i, at, drawStruggleCard(`moreSc.${i}`, i))).join("")}
+    ${tkHelp("strugHelp", `${tkRefs(["strug", "Make Camp"])}
+    ${tkBook("struggles")}
+    <div class="tk-how"><div><h4>How Struggles work</h4>${ruleText("ref.struggleRules.origins")}${ruleText("ref.struggleRules.reveal")}${ruleText("ref.struggleRules.one")}</div></div>`)}
   </div>`;
 }
 
@@ -12830,32 +12838,29 @@ function drawStartingGear(onBoard = false) {
 }
 
 /** Which museum piece shows an item, and its symbol. A name can say more than the kind does. */
-const ITEM_LOOK = { Swords: ["sword", "sword"], "Knives & Small Blades": ["dagger", "sword"], "Fists & Gloves": ["gauntlet", "hand"], Axes: ["axe", "hammer"], "Clubs, Hammers & Maces": ["mace", "hammer"], "Torches & Lights": ["lamp", "flame"], Shields: ["shield", "shield"], "Whips & Flails": ["flail", "swirl"], "Spears, Polearms & Staves": ["spear", "sword"], Bows: ["arrows", "bow"], Crossbows: ["crossbow", "bow"], Firearms: ["pistols", "bolt"], "Slings & Thrown": ["thrown", "spark"], "Wands, Staves & Implements": ["wand", "wand"], "Off-Hand Foci": ["orb", "gem"], "Enchanted Weapons": ["enchanted", "wand"], Mobility: ["", "gear"],
-  Carrier: ["carrier", "bag"], Tool: ["tool", "hammer"], Book: ["book", "book"], "Potions & Consumables": ["potion", "flask"], "Tools & Wonders": ["ring", "ring"], "Arms & Armor": ["magicarms", "wand"], Artifact: ["artifact", "gem"], Coin: ["@gold", "coin"], Trinket: ["ring", "ring"] };
+/** The symbol of an item: the first line its name fits, then its category. Items have no photos, by choice. */
+const ITEM_ICONS = [
+  [/^tome\b/i, "book"], [/^trident/i, "spear"], [/zweih/i, "sword"],
+  [/wheelchair/i, "wheelchair"], [/quarterstaff|(walking|infinite|segmented) staff|^staff$/i, "staff"], [/\barmor\b/i, "shirt"], [/knuckles|gloves|vambrace|gauntlet/i, "hand"], [/\bbag\b|pouch|adventuring/i, "bag"], [/morningstar/i, "club"], [/hooksword/i, "sword"], [/^barb\b/i, "dagger"], [/whip|lasso|\brope|chain\b|wire|tendril|towline|grappler|kusarigama|flail|bolas|net$/i, "whip"], [/scythe|sickle/i, "scythe"], [/crossbow|arbalest/i, "crossbow"], [/bow$|heartseeker/i, "bow"], [/\bhorn\b/i, "horn"],
+  [/cannon|launcher/i, "cannon"], [/pistol|revolver|rifle|musket|shotgun|pepperbox|gunblade|arquebus|serpentine|blunderbuss/i, "gun"], [/boomerang/i, "boomerang"], [/shuriken|chakram|star$/i, "shuriken"], [/deck/i, "cards"], [/sling|dart|blowgun/i, "dart"],
+  [/axe/i, "axe"], [/hammer|maul/i, "hammer"], [/skillet/i, "pan"], [/club|baton|\bbat$|log$|rolling|\bsap$|morningstar|shillelagh/i, "club"], [/pick$|poker|hook/i, "hook"], [/broom|mop|rake|pitchfork|fork$/i, "broom"], [/fishing/i, "fish"],
+  [/\bpike|spear|lance|polearm|glaive|halberd|boughmaker/i, "spear"], [/scissors/i, "scissors"], [/kite$|parachute|fan$/i, "fan"], [/cloak|mantle|shroud|robe|habit|vestments|coat$|duster|raiment|finery/i, "cloak"],
+  [/lantern|lighter/i, "lamp"], [/torch/i, "flame"], [/lute|instrument/i, "lute"], [/runes?\b/i, "rune"], [/\bgem\b|crystal|shard|stones?$/i, "gem"], [/pendant|phylactery|symbol|bangle|\brings?\b/i, "ring"], [/orb$/i, "orb"], [/helm|circlet/i, "crown"],
+  [/dagger|knife|knives|cleaver|scalpel|stiletto|stake|needle|gauche|razor|anlace|fang|claw|talon/i, "dagger"], [/staff|scepter|rod$|branch|wand|censer/i, "wand"], [/shield/i, "shield"], [/sword|blade|cutlass|estoc|falchion|fearmonger|edge$/i, "sword"],
+  [/vials?|bottle|jug|water|oil|ointment|solvent|tears|potion|philter|perfume|medicine|salts|glue/i, "flask"], [/provisions|feast|cook/i, "food"], [/scroll|blueprints|artist/i, "scroll"], [/bedroll/i, "tent"], [/alchem|poison/i, "flask"], [/thieves|snare|gearwright|portable/i, "gear"], [/wayfinder/i, "compass"], [/impostor/i, "mask"], [/seamster/i, "scissors"], [/anvil|\bforge\b|smith|stoneshaper|woodwright/i, "hammer"], [/purse/i, "coin"], [/dust|bead|wonder/i, "spark"], [/scabbard|harness/i, "sword"], [/quiver|ammunition|arrow/i, "bow"],
+];
+const ITEM_CATS = { Swords: "sword", "Knives & Small Blades": "dagger", "Fists & Gloves": "hand", Axes: "axe", "Clubs, Hammers & Maces": "club", "Torches & Lights": "lamp", Shields: "shield", "Whips & Flails": "whip", "Spears, Polearms & Staves": "spear", Bows: "bow", Crossbows: "crossbow", Firearms: "gun", "Slings & Thrown": "dart", "Wands, Staves & Implements": "wand", "Off-Hand Foci": "gem", "Enchanted Weapons": "spark", Mobility: "wheelchair",
+  Carrier: "bag", Tool: "hammer", Book: "book", "Potions & Consumables": "flask", "Tools & Wonders": "spark", "Arms & Armor": "sword", Artifact: "crown", Coin: "coin", Trinket: "ring", Armor: "shirt" };
+/** A type says more than a name there: a "Hawkguard's Mantle" is armor, a "Tool Roll" is a bag. */
 function itemLook(info) {
-  const n = String(info.name || ""), type = info.type || "", cat = info.cat || "";
-  if (type === "Armor") { const c = /Heavy/.test(cat) ? "heavy" : /Medium/.test(cat) ? "medium" : /Feather/.test(cat) ? "feather" : /Heavy/.test(info.details || "") ? "heavy" : /Medium/.test(info.details || "") ? "medium" : "feather"; return [c, "shirt"]; }
-  if (type !== "Weapon" && type !== "Book") {
-    if (type === "Carrier") return /Quiver/i.test(n) ? ["arrows", "bow"] : ["carrier", "bag"];
-    if (/^Ammunition|\bArrows?\b|Quiver/i.test(n)) return ["arrows", "bow"];
-    if (/Books|Blueprints|Map\b|Letter/i.test(n)) return ["book", "scroll"];
-    if (/\bHorn\b/i.test(n)) return ["horn", "speech"];
-    if (/Provisions|Feast|Ration/i.test(n)) return ["@harvest", "leaf"];
-    if (/Bedroll|Tent\b/i.test(n)) return ["@campfire", "tent"];
-    if (/Anvil/i.test(n)) return ["@smith", "hammer"];
-    if (/Fishing/i.test(n)) return ["@gulf", "wave"];
-    if (/\bOrb\b/i.test(n)) return ["orb", "gem"]; if (/Wand|Rod\b/i.test(n)) return ["wand", "wand"]; if (/Shield/i.test(n)) return ["shield", "shield"];
-    if (/Axe\b/i.test(n)) return ["axe", "hammer"]; if (/Trident|Staff/i.test(n)) return ["spear", "sword"]; if (/\bArmor\b/i.test(n)) return ["heavy", "shirt"]; if (/Helm\b/i.test(n)) return ["@helm", "crown"];
-    if (isConsumable({ name: n, details: info.details }) || /Bottle|Jug/i.test(n)) return ["potion", "flask"];
-    if (info.gadget) return ["tool", "gear"];
-  }
-  return ITEM_LOOK[cat] || ITEM_LOOK[type] || [type === "Weapon" ? "sword" : "chest", type === "Weapon" ? "sword" : "bag"];
+  const base = String(info.name || "").trim().replace(/^(Improved|Advanced|Legendary) /, ""), type = info.type || "", cat = info.cat || "", word = ITEM_ICONS.find(([re]) => re.test(base))?.[1];
+  if (type === "Book") return "book";
+  if (type === "Armor") return word === "cloak" ? "cloak" : /Medium|Heavy/.test(cat + (info.details || "")) || /mithral|vulnerability/i.test(base) ? "plate" : "shirt";
+  if (type === "Carrier") return word === "sword" || word === "bow" ? word : "bag";
+  if (/Fists/.test(cat)) return "hand";
+  return word || ITEM_CATS[cat] || ITEM_CATS[type] || (type === "Weapon" ? "sword" : info.gadget ? "gear" : "bag");
 }
-/** The picture of an item. "@" means one of the paintings. If it can't load, the symbol behind it shows. */
-function itemPic(info, cls = "iv-pic") {
-  const [k, icon] = itemLook(info), at = k[0] === "@" ? k.slice(1) : "";
-  return `<span class="${cls}" aria-hidden="true">${rbIco(icon)}${k ? `<img src="rules-art/${at ? at + "-s" : "it-" + k}.webp" alt="" loading="lazy" decoding="async" draggable="false" style="object-position:50% ${at ? rbArtY(at) : ITEM_PICS[k][1]}%" onerror="this.remove()">` : ""}</span>`;
-}
+const itemPic = info => `<span class="iv-pic" aria-hidden="true">${rbIco(itemLook(info))}</span>`;
 const GROUP_ICONS = { hands: "hand", worn: "hand", body: "shirt" };
 /** How fast you can take something out of a carrier, read from its rules. */
 const carrierRow = name => (tkGear("Carrying Items").split("\n").find(l => l.startsWith(`| **${name}** |`)) || "").split("|").slice(2, -1).join("|").trim();
@@ -12954,7 +12959,6 @@ function drawInventory() {
   setTimeout(ivShowFound, 0);
   const start = drawStartingGear();
   return `<div class="tk">
-    ${tkBanner("forge", "bag", "Inventory", "What you carry, where it sits and how fast you can reach it.")}
     ${drawKit()}
     ${tkRefs(["carry", "use", "armor", "coin", "attune", "Search Your Pack", "Ready or Stow", "Pass It Over", "Resupply", "Study a Book"])}
     ${tkTip("inv")}
@@ -12966,7 +12970,6 @@ function drawInventory() {
       </div>
       <div class="iv-side${open ? " has-open" : ""}">${open ? `<div class="iv-open">${drawItemDetail(open)}</div>` : ""}<div id="iv-add">${drawItemList(true)}</div></div>
     </div>
-    ${tkCredits(["forge", "gold", "harvest", "campfire", "smith", "gulf", "helm"], true)}
   </div>`;
 }
 
@@ -13637,7 +13640,7 @@ function rbOpenMove(name) {
 // On a rules page, pressing a Move's name opens its card.
 document.addEventListener("click", e => { const m = e.target.closest?.(".rb .move-ref, .rb-move .move-ref, .tk .move-ref"); if (m && !m.closest("[data-edit]")) { e.preventDefault(); rbOpenMove(m.textContent); } });
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.(".rb .move-ref, .tk .move-ref")) rbOpenMove(e.target.textContent); });
-/* ---------- Pictures, banner, quick rules and tips for the Bonds & Struggles and Inventory tabs ---------- */
+/* ---------- Symbols, quick rules and tips for the Bonds, Struggles and Inventory tabs ---------- */
 Object.assign(RB_ICONS, {
   shield: '<path d="M12 3c3 2 5.500 2.500 8 2.500C20 13 17.500 18 12 21 6.500 18 4 13 4 5.500 6.500 5.500 9 5 12 3Z"/><path d="M12 3v18"/>',
   flask: '<path d="M10 3h4M11 3v6L5.500 18a2 2 0 0 0 1.800 3h9.400a2 2 0 0 0 1.800-3L13 9V3M8 15h8"/>',
@@ -13646,12 +13649,36 @@ Object.assign(RB_ICONS, {
   ground: '<path d="M12 3v11M8 10l4 4 4-4M4 20h16"/>',
   shirt: '<path d="M8 4 3 7l2 5 2-1v9h10v-9l2 1 2-5-5-3c-1 2-7 2-8 0Z"/>',
   list: '<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  axe: '<path d="M7 21 15 6M12.500 4.500c4-2.500 7-1 8 1.500-2 .500-3 2.500-2.500 5.500-3 .5-6-1-7.500-3.500"/>',
+  spear: '<path d="M4 20 15 9M20.500 3.500 19 10l-4-1-1-4Z"/>',
+  dagger: '<path d="M19.500 4.500 12 9l-2 2 3 3 2-2ZM8 9l7 7M10.500 13.500 5 19M4 18l2 2"/>',
+  club: '<path d="M4 20 11 12M10 13c-1-4 3-9 7.500-9.500C20.500 3.500 21 7 20 9c-2 4-6 5.500-9 5"/>',
+  horn: '<path d="M3 8c1 7 7 11 13 9l5 2-1-9-4 3C11 14 7 12 6 7ZM3 8l3-1"/>',
+  plate: '<path d="M7 4 4 7c1 3 1 6 2 9 1 3 3 5 6 5s5-2 6-5c1-3 1-6 2-9l-3-3c-1 3-9 3-10 0ZM12 6.500V21M7 15h10"/>',
+  staff: '<path d="M5 21 18 4M16.500 3l3 2.500M8 14.500l2 1.500"/>',
+  whip: '<path d="M4 21 9 15M8 16c-3-6 3-12 8-10 4 2 3 8-1 8-3 0-4-4-1-5M8 16l2-2"/>',
+  scythe: '<path d="M7 21 14 5M14 5C9 3 5 5 3 10c4-3 8-3 10-2.500M9.500 15l3 1.500"/>',
+  crossbow: '<path d="M4 20 17 7M10 4c5-1 9 0 10 .500.500 1 1.500 5 .500 9.500M10 4l10.500 10M8 16l2 2"/>',
+  gun: '<path d="M3 8h17v3h-9l-1 3H7l-1.500 5H3l1.500-8H3ZM11 11v3H9.500"/>',
+  cannon: '<path d="m4 13 13-7 3 5-12 7ZM17 6l1.500-1 3.500 6-2 .500"/><circle cx="8" cy="17" r="3.500"/>',
+  boomerang: '<path d="M4 5c7-2 15 3 16 14l-3 1C16 12 11 8 4 8.500Z"/>',
+  shuriken: '<path d="m12 2 2.500 7.500L22 12l-7.500 2.500L12 22l-2.500-7.500L2 12l7.500-2.500Z"/><circle cx="12" cy="12" r="1.500"/>',
+  dart: '<path d="M4 20 16 8M20.500 3.500l-2 6-4-4ZM4 20l1-5M4 20l5-1"/>',
+  hook: '<path d="M5 21 15 9M15 9c-1-4 1-6 4-6-1 2 0 4 2 5-1 3-4 3-6 1Z"/>',
+  broom: '<path d="M20 3 11 12M9 10l5 5-4 6C6 20 4 18 3 14ZM6 16l2 2M9 18l1-2"/>',
+  pan: '<circle cx="9" cy="14" r="6"/><circle cx="9" cy="14" r="3.500"/><path d="m13.500 9.500 7-6"/>',
+  fish: '<path d="M4 21 17 4M17 4c3 3 3 8 2 11M19 15v2a2 2 0 0 1-4 0"/>',
+  scissors: '<circle cx="6" cy="18" r="2.500"/><circle cx="18" cy="18" r="2.500"/><path d="M7.500 16 16 3M16.500 16 8 3"/>',
+  fan: '<path d="M12 20 3 9c5-6 13-6 18 0ZM12 20 9 5M12 20l3-15"/>',
+  cloak: '<path d="M9 4h6l1 3 4 13c-5 1.500-11 1.500-16 0L8 7ZM8 7c2 2 6 2 8 0M12 9v12"/>',
+  lute: '<path d="M13 11c3 3 2 6-1 8s-7 1-8-1-1-6 1.500-8 5-1.500 7.500 1ZM12 11l7-7M17 3l4 4"/><circle cx="9" cy="15" r="1.500"/>',
+  rune: '<path d="M6 4h12l2 6-2 10H6L4 10ZM12 7v10M12 7l3.500 3L12 13"/>',
+  orb: '<circle cx="12" cy="10" r="7"/><path d="M8 9a4 4 0 0 1 3-3M7 21h10l-2-4.500H9Z"/>',
+  food: '<path d="M3 13a9 6 0 0 1 18 0ZM3 13c0 5 3 7 9 7s9-2 9-7M9 10l1-1M14 10l1-1"/>',
+  wheelchair: '<circle cx="10" cy="15" r="6"/><path d="M8 4v8h7l3 7h3M8 8h6"/><circle cx="8" cy="3" r="1"/>',
   grid: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
   mask: '<path d="M4 6c5-2 11-2 16 0 0 8-3 13-8 14C7 19 4 14 4 6ZM7.500 10.500c1-1 2.500-1 3 0M13.500 10.500c.500-1 2-1 3 0M9 15c2 1 4 1 6 0"/>',
 });
-// Real objects from the museum, one for each kind of item: the museum's number, and how far down to look.
-const ITEM_PICS = { sword: [25412, 58], dagger: [24907, 30], gauntlet: [22337, 40], axe: [24417, 45], mace: [21945, 22], lamp: [451183, 45], shield: [24902, 45], flail: [33867, 22], spear: [21949, 50], arrows: [24208, 40], crossbow: [22397, 45], pistols: [22382, 45], thrown: [32200, 40], wand: [26600, 55], orb: [249864, 50], enchanted: [31303, 38],
-  feather: [22605, 38], medium: [22848, 45], heavy: [35775, 26], carrier: [30397, 40], tool: [24926, 55], book: [27473, 50], potion: [245648, 65], ring: [465276, 55], magicarms: [24959, 50], artifact: [464825, 50], chest: [464046, 55], horn: [27365, 60] };
 const BOND_LOOK = { "Bitter Allies": "duel", "Business Partners": "coin", "Comrades in Arms": "sword", Enthusiasts: "star", Idealists: "sun", "Parent & Child": "leaf", Remembrance: "flame", Rivals: "flag", "Romantic Partners": "heart", Siblings: "people", "Student & Teacher": "book", Troublemakers: "spark", "Worshipper & Deity": "crown" };
 const STRUG_LOOK = { Amnesia: "cloud", Betrayed: "crack", Caretaker: "heart", Coward: "wave", "Dark Whisperer": "eye", Disillusioned: "drop", Doomed: "skull", Cursed: "swirl", "Emotionally Scarred": "crack", "Folk Hero": "crown", "Forbidden Romance": "ring", Hunted: "compass", Indebted: "coin", Innocent: "sun", Loner: "person", "Lost Heritage": "scroll", "Ominous Dreams": "moon", Pariah: "boot", Reformed: "flame", Renowned: "star", "Secret Identity": "mask", "Treasure Obsession": "gem", Vengeful: "sword" };
 const bondLook = name => BOND_LOOK[name] || "link", strugLook = name => STRUG_LOOK[name] || "flame";
@@ -13661,32 +13688,30 @@ const tkOpen = {};
 const tkFold = (key, sum, body, open = false, cls = "") => `<details class="tk-fold ${cls}" data-tk="${escapeHtml(key)}"${(tkOpen[key] ?? open) ? " open" : ""}><summary>${sum}</summary><div class="tk-in">${body}</div></details>`;
 document.addEventListener("toggle", e => { const k = e.target.dataset?.tk; if (k) tkOpen[k] = e.target.open; }, true);
 
-const tkBanner = (art, icon, title, line) => { const c = rbCredit(art); return `<header class="rb-banner tk-banner">${rbImg(art)}<div class="rb-title"><h2>${rbIco(icon)}<span>${title}</span></h2><p>${line}</p></div>${c ? `<small class="rb-cred">${escapeHtml(c[0])}${c[1] ? ", " + escapeHtml(c[1].replace(/ \(.*/, "")) : ""}</small>` : ""}</header>`; };
 /** The symbol of a Bond type or Struggle. These have no pictures: only symbols, by choice. */
 const tkIco = icon => `<span class="tk-ico" aria-hidden="true">${rbIco(icon)}</span>`;
 const tkHead = (icon, name) => `<h4 class="tk-hd">${tkIco(icon)}<span>${escapeHtml(name)}</span></h4>`;
-const tkCredits = (arts, items) => `<details class="rb-credits"><summary>About the pictures</summary><p>All of them are in the public domain, from The Metropolitan Museum of Art's open collection.</p><ul>${[...new Set(arts)].map(rbCredit).filter(Boolean).map(([t, a, d]) => `<li><i>${escapeHtml(t)}</i>${a ? ", " + escapeHtml(a) : ""}${d ? ", " + escapeHtml(d) : ""}</li>`).join("")}${items ? `<li>The items are objects ${Object.values(ITEM_PICS).map(x => x[0]).join(", ")} in the museum's catalogue.</li>` : ""}</ul></details>`;
 
 /** Rules one tap away. The text comes from the rules pages, so it is never written twice. */
 const tkPage = t => (E2R().pages || []).find(p => p.title === t)?.md || "", tkGear = h => { const g = (R.pages || [])[rbPgPage("Gear")]?.text || ""; return (g.split(/^(?=## )/m).find(x => x.startsWith(`## ${h}\n`)) || "").replace(/^.*\n/, "").trim(); };
 const TK_REFS = {
-  rel: ["Relationships", "people", "", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Relationships"))), "e2:Relationships and Bonds"],
-  depth: ["Depth", "heart", "", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Depth"))), "e2:Relationships and Bonds"],
-  bonds: ["Bonds", "link", "", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Bonds"))), "e2:Relationships and Bonds"],
-  strug: ["Struggles", "flame", "", () => e2md(rbText(rbPart(tkPage("Drives, Flaws and Struggles"), "Your Struggle"))), "e2:Drives, Flaws and Struggles"],
-  carry: ["Carrying and carriers", "bag", "wood", () => formatRules(tkGear("Carrying Items")), "pg:Gear"],
-  use: ["Using items", "flask", "smith", () => formatRules(tkGear("Items").split(/^\|/m)[0]), "pg:Gear"],
-  armor: ["How armor works", "shield", "armor", () => formatRules(tkGear("How Armor Works")), "pg:Gear"],
-  coin: ["Coin", "coin", "gold", () => e2md(rbText(tkPage("Coin"))), "e2:Coin"],
-  attune: ["Attunement", "ring", "ram", () => e2md(rbText(tkPage("Attunement"))), "e2:Attunement"],
+  rel: ["Relationships", "people", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Relationships"))), "e2:Relationships and Bonds"],
+  depth: ["Depth", "heart", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Depth"))), "e2:Relationships and Bonds"],
+  bonds: ["Bonds", "link", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Bonds"))), "e2:Relationships and Bonds"],
+  strug: ["Struggles", "flame", () => e2md(rbText(rbPart(tkPage("Drives, Flaws and Struggles"), "Your Struggle"))), "e2:Drives, Flaws and Struggles"],
+  carry: ["Carrying and carriers", "bag", () => formatRules(tkGear("Carrying Items")), "pg:Gear"],
+  use: ["Using items", "flask", () => formatRules(tkGear("Items").split(/^\|/m)[0]), "pg:Gear"],
+  armor: ["How armor works", "shield", () => formatRules(tkGear("How Armor Works")), "pg:Gear"],
+  coin: ["Coin", "coin", () => e2md(rbText(tkPage("Coin"))), "e2:Coin"],
+  attune: ["Attunement", "ring", () => e2md(rbText(tkPage("Attunement"))), "e2:Attunement"],
 };
 /** A Move's full name: "Resupply" is "Resupply (1 Downtime)". */
 const tkMove = k => (E2R().moves || []).find(m => m.name === k || m.name.startsWith(k + " ("))?.name;
 /** A row of buttons: a key of TK_REFS opens that rule, any other name opens that Move's card. */
 const tkRefs = keys => `<div class="rb-on tk-refs" data-keep><span class="label">Quick rules</span>${keys.map(k => TK_REFS[k] ? `<button class="fchip" data-action="tk-ref" data-k="${k}">${rbIco(TK_REFS[k][1])} ${escapeHtml(TK_REFS[k][0])}</button>` : tkMove(k) ? `<button class="fchip tk-mv" data-action="tk-move" data-n="${escapeHtml(tkMove(k))}">${rbIco("hand")} ${escapeHtml(k)}</button>` : "").join("")}</div>`;
 function tkOpenRef(k) {
-  const [n, , art, html, go] = TK_REFS[k] || []; if (!n) return;
-  openDialog(n, `<div class="tk tk-dlg">${art ? `<div class="tk-strip-pic">${rbImg(art)}</div>` : ""}<div class="rules e2-rules rb-sec">${html()}</div></div><div class="toolbar"><button class="btn" data-action="tk-go" data-k="${k}">Open in the Rules</button><button class="btn outline" data-action="dialog-close">Close</button></div>`, null, { wide: true });
+  const [n, , html] = TK_REFS[k] || []; if (!n) return;
+  openDialog(n, `<div class="tk tk-dlg"><div class="rules e2-rules rb-sec">${html()}</div></div><div class="toolbar"><button class="btn" data-action="tk-go" data-k="${k}">Open in the Rules</button><button class="btn outline" data-action="dialog-close">Close</button></div>`, null, { wide: true });
 }
 
 /** Quick tips, one at a time. A pair is a line of a rules page, found by what it says. */
@@ -13813,14 +13838,14 @@ function drawRulesTab() {
       name: x.name, search: `${x.name} ${x.desc || ""}`,
       html: card("rs-" + i, escapeHtml(x.name),
         (x.desc ? `<i class="hint">${escapeHtml(x.desc)}</i>` : "")
-        // What it looks like on the sheet: its tracker, checkboxes and Benefit / Drawback chips (fill them in on Bonds & Struggles).
+        // What it looks like on the sheet: its tracker, checkboxes and Benefit / Drawback chips (fill them in on the Struggles tab).
         + (x.track ? `<div class="row"><span class="label">${escapeHtml(x.track.label)}</span>${x.track.boxes ? `<div class="pips">${Array.from({ length: x.track.boxes }, () => `<button class="pip" disabled aria-pressed="false" tabindex="-1"></button>`).join("")}</div>` : `<select class="write" disabled aria-label="${escapeHtml(x.track.label)}"><option>${x.track.min}</option></select><span class="hint">${x.track.min} to ${x.track.max}</span>`}</div>` : "")
         + `<div class="sub-name">Questions</div>${ruleText(`ref.struggles.${i}.questions`)}`
         + x.moves.map((m, mi) =>
             `<div class="sub-move"><span></span><div class="stack"><div class="row"><span class="sub-name">${escapeHtml(m.name)}</span>${m.kind === "+" ? '<span class="chip strong">Benefit (+)</span>' : m.kind === "-" ? '<span class="chip">Drawback (−)</span>' : '<span class="chip">Benefit &amp; Drawback (+/−)</span>'}</div>${ruleText(`ref.struggles.${i}.moves.${mi}.text`)}`
             + (m.name === "Old Life" && (x.checks || []).length ? `<div class="row" style="flex-wrap:wrap;gap:6px 14px">${x.checks.map(c => `<label class="row" style="gap:4px"><input type="checkbox" disabled><span>${escapeHtml(c)}</span></label>`).join("")}</div>` : "")
             + `</div></div>`).join("")
-        + `<div class="hint">Take it and fill it in on the Bonds &amp; Struggles tab.</div>`
+        + `<div class="hint">Take it and fill it in on the Struggles tab.</div>`
         + (x.note ? ruleText(`ref.struggles.${i}.note`) : "")),
     })));
   } else if (rulesTab === "talents") {
@@ -14335,7 +14360,7 @@ function saveCopyOfFile(hideEdit) {
    15. Master Render Cycle
    ============================================================================ */
 const FIXED_TABS = [
-  ["sheet", "Sheet"], ["classOptions", "Class Options"], ["paths", "Paths"], ["bondsStruggles", "Bonds & Struggles"],
+  ["sheet", "Sheet"], ["classOptions", "Class Options"], ["paths", "Paths"], ["bonds", "Bonds"], ["struggles", "Struggles"],
   ["inventory", "Inventory"], ["domains", "Domain Cards"], ["moves", "Moves"], ["group", "Group"], ["library", "Items"], ["rules", "Rules"],
 ];
 
@@ -14387,7 +14412,8 @@ function drawTabs() {
   if (tab.startsWith("ct:") && !mine.some(([k]) => k === tab)) tab = "sheet";
   if (tab === "editor" && !editingRules) tab = "sheet";
   const all = [...FIXED_TABS, ...(cloud ? [["table", cloud.tabLabel()]] : []), ...(canOracle() ? [["oracle", "Oracle"]] : []), ...(canOracle() || cloud?.fightView?.()?.on || tab === "fight" ? [["fight", "Fight"]] : []), ...(editingRules ? [["editor", "Data editor"]] : []), ...mine];
-  const order = sheet()?.custom.tabOrder;
+  // Bonds and Struggles were one tab: an order saved back then still puts both in its place.
+  const saved = sheet()?.custom.tabOrder, order = Array.isArray(saved) ? saved.flatMap(k => k === "bondsStruggles" ? ["bonds", "struggles"] : [k]) : saved;
   if (Array.isArray(order)) all.sort((a, b) => (order.indexOf(a[0]) + 1 || 999) - (order.indexOf(b[0]) + 1 || 999));
   // Tabs fall into three groups: your character, the table, and the rules you look things up in.
   const grp = k => ["moves", "library", "rules", "editor"].includes(k) ? "Reference" : ["group", "table", "oracle", "fight"].includes(k) ? "Table" : "Character";
@@ -14454,7 +14480,7 @@ function buildSearchIndex() {
     (s.rel || []).forEach(r => mine(r.name, Object.values(r).filter(v => typeof v === "string").join(" "), "sheet"));
     (s.inv || []).forEach(p => { if (p.custom?.name || p.note || p.notes) mine(p.custom?.name || p.name, [p.custom?.brief, p.custom?.details, p.note, p.notes].filter(Boolean).join(" "), "inventory"); });
     (s.custom?.paths || []).forEach(p => mine(p.name, [p.intro, ...(p.moves || []).map(m => m.name + " " + m.text)].join(" "), "paths"));
-    (s.custom?.bonds || []).forEach(b => mine(b.name, (b.moves || []).map(m => m.name + " " + m.text).join(" "), "bondsStruggles"));
+    (s.custom?.bonds || []).forEach(b => mine(b.name, (b.moves || []).map(m => m.name + " " + m.text).join(" "), "bonds"));
     const notes = [];
     const walk = (v, key, depth) => { if (typeof v === "string") { if (/note/i.test(key) && v.trim()) notes.push(v); } else if (v && typeof v === "object" && depth < 4) Object.entries(v).forEach(([k, x]) => walk(x, /note/i.test(key) ? key : k, depth + 1)); };
     walk(s, "", 0);
@@ -15773,8 +15799,10 @@ function render({ top = false } = {}) {
     main.innerHTML = drawGmBar() + drawClassOptions();
   } else if (tab === "paths") {
     main.innerHTML = drawGmBar() + drawPaths();
-  } else if (tab === "bondsStruggles") {
-    main.innerHTML = drawGmBar() + drawBondsStruggles();
+  } else if (tab === "bonds") {
+    main.innerHTML = drawGmBar() + drawBondsTab();
+  } else if (tab === "struggles") {
+    main.innerHTML = drawGmBar() + drawStrugglesTab();
   } else if (tab === "inventory") {
     main.innerHTML = drawGmBar() + drawInventory();
   } else if (tab === "editor") {
@@ -16511,16 +16539,16 @@ document.addEventListener("click", e => {
     }
     case "bond-new":
       s.bonds.push({ with: "", types: [], fields: {}, moves: {}, name: "", notes: "" });
-      tkViews[currentId] = "b" + (s.bonds.length - 1);
+      tkViews.bonds[currentId] = "b" + (s.bonds.length - 1);
       changed(true);
       break;
-    // --- Bonds & Struggles and Inventory tabs ---
+    // --- Bonds, Struggles and Inventory tabs ---
     case "tk-view": tkShow(el.dataset.id); break;
     case "tk-ref": tkOpenRef(el.dataset.k); break;
     case "tk-move": rbOpenMove(el.dataset.n); break;
     case "tk-tip": tkTipAt[el.dataset.k] = (tkTipAt[el.dataset.k] || 0) + 1; render(); break;
     case "tk-go": {
-      const k = TK_REFS[el.dataset.k]?.[4] || ""; $("#modal").hidden = true; $("#modal").innerHTML = "";
+      const k = TK_REFS[el.dataset.k]?.[3] || ""; $("#modal").hidden = true; $("#modal").innerHTML = "";
       tab = "rules"; rulesQuery = rbQuery = ""; rbMenu = false;
       if (k.startsWith("pg:")) { rulesTab = "pages"; rulesSel.pages = rbPgPage(k.slice(3)); } else { rulesTab = "core"; rulesSel.e2 = rbE2Page(k.slice(3)); }
       render({ top: true }); break;
@@ -16531,7 +16559,7 @@ document.addEventListener("click", e => {
       else {
         let bi = +el.dataset.bi;
         if (bi < 0) bi = s.bonds.push({ with: "", types: [], fields: {}, moves: {}, name: "", notes: "" }) - 1;
-        tkViews[currentId] = "b" + bi;
+        tkViews.bonds[currentId] = "b" + bi;
         addBondType(bi, el.dataset.ref);
       }
       $("#modal").hidden = true; $("#modal").innerHTML = "";
@@ -16953,6 +16981,7 @@ document.addEventListener("click", e => {
     }
     case "struggle-add":
       (s.moreSc = s.moreSc || []).push({ type: "", q: "", track: 0, fame: 1, opts: {} });
+      tkViews.struggles[currentId] = "sc" + (s.moreSc.length - 1);
       changed(true);
       break;
     case "struggle-del":
@@ -19481,9 +19510,9 @@ function reachFailedBox() {
 }
 
 async function start() {
-  const hash = (location.hash || "").slice(1);
+  const hash = (location.hash || "").slice(1).replace(/^bondsStruggles$/, "bonds");
   if (hash === "fight-view") { fsWindow(); return; }
-  if (["sheet", "classOptions", "paths", "bondsStruggles", "inventory", "domains", "moves", "group", "library", "rules", "table", "oracle", "fight"].includes(hash)) tab = hash;
+  if (["sheet", "classOptions", "paths", "bonds", "struggles", "inventory", "domains", "moves", "group", "library", "rules", "table", "oracle", "fight"].includes(hash)) tab = hash;
 
   const cfg = window.BH_CONFIG;
   if (cfg && cfg.url && cfg.anonKey && window.BH_CLOUD_MOD) {

@@ -4,7 +4,8 @@
 (function () {
 "use strict";
 const MOD = window.BH_CLOUD_MOD = {};
-const TABS_OK = ["sheet","classOptions","paths","bondsStruggles","inventory","domains","moves","group","library","rules"];
+// "bondsStruggles" was one tab until v2.97: waypoints saved back then open Bonds.
+const TABS_OK = ["sheet","classOptions","paths","bonds","struggles","inventory","domains","moves","group","library","rules"];
 let sb, api, me = null, session = null;
 let profiles = {}, groups = [], members = [], notes = [], presence = [];
 let rulesVer = 0, sub = "sheets", flash = "";
@@ -363,7 +364,7 @@ MOD.banner = () => {
 
 /* ---------- Table tab ---------- */
 const readable = c => { const m = /^#?([0-9a-f]{6})$/i.exec(c || ""); if (!m) return { c: "#333", dk: false }; const n = parseInt(m[1], 16), l = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; return { c: "#" + m[1], dk: l > 0.6 }; };
-const wpBtn = w => (w && TABS_OK.includes(w.tab) && /^[\w:.-]{0,80}$/.test(w.id || "")) ? `<button class="cl-wp" data-cl="jump" data-w="${esc(JSON.stringify({ tab: w.tab, id: w.id || "", y: +w.y || 0, char: /^[\w-]{0,40}$/.test(w.char || "") ? w.char : "" }))}">Waypoint: ${esc(String(w.label || "Waypoint").slice(0, 60))}</button>` : "";
+const wpBtn = w => (w && (TABS_OK.includes(w.tab) || w.tab === "bondsStruggles") && /^[\w:.-]{0,80}$/.test(w.id || "")) ? `<button class="cl-wp" data-cl="jump" data-w="${esc(JSON.stringify({ tab: w.tab, id: w.id || "", y: +w.y || 0, char: /^[\w-]{0,40}$/.test(w.char || "") ? w.char : "" }))}">Waypoint: ${esc(String(w.label || "Waypoint").slice(0, 60))}</button>` : "";
 const myGroups = () => groups.filter(g => isOracle() || members.some(m => m.group_id === g.id && m.user_id === me.id));
 const mineChars = () => Object.values(api.chars).filter(c => c.owner === me.id);
 /** Sheets this view may list. "View as player" hides what a player couldn't open, though the Oracle has them all loaded. */
@@ -518,6 +519,7 @@ function newWaypoint() {
   return { tab: TABS_OK.includes(api.tab) ? api.tab : "sheet", id: api.nearestId(), y: Math.round(scrollY), char: cur ? cur.id : "", label: label.slice(0, 60) };
 }
 function jump(w) {
+  if (w.tab === "bondsStruggles") w = { ...w, tab: "bonds" };
   if (!TABS_OK.includes(w.tab)) return;
   if (w.char && w.char !== api.cur) { if (api.chars[w.char]) api.cur = w.char; else { toast("That sheet isn't shared with you, so the waypoint can't open it."); return; } }
   api.fillCharacterList(); api.setTab(w.tab); setTimeout(() => api.scrollToWaypoint(w), 200);
