@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798174356885,
-  "version": "v2.90",
-  "vname": "Ties and Pack"
+  "stamp": 1798178030417,
+  "version": "v2.92",
+  "vname": "One at a Time"
  },
  "ref": {
   "notes": {
@@ -551,7 +551,7 @@ window.BH_RULES = {
    {
     "name": "Rapid Recovery",
     "cat": "BODY & ENDURANCE",
-    "rules": "**Maneuver.** Once per Camp, take **1 Condition** (Ashamed or Exhausted) to clear 1 Debility. Missing body parts also grow back: small ones quickly, large or vital ones over several camps.",
+    "rules": "**Maneuver.** Once per Camp, mark **1 Strain** to clear 1 Debility. Missing body parts also grow back: small ones quickly, large or vital ones over several camps.",
     "fits": "Fits:  Reptilian  ·  Mushroomfolk  ·  Healer"
    },
    {
@@ -635,7 +635,7 @@ window.BH_RULES = {
    {
     "name": "Unshakable",
     "cat": "BODY & ENDURANCE",
-    "rules": "Once per Scene, when something would give you a Condition, you don't take it. This never cancels a Condition you take to pay for something, or [[Encumbered]] from what you carry.",
+    "rules": "Once per Scene, when you would take Afraid, Torn, Exhausted, Ashamed or Angry, you can choose not to.",
     "fits": "Fits:  Ox-kin  ·  Stoic veteran  ·  Temple guard"
    },
    {

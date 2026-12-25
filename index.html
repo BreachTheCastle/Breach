@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798174356885">
+<meta name="bh-build" content="1798178030417">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2202,23 +2202,28 @@ select{background-color:#fff;color:#222}
 .tk-refs .fchip, .iv-view .fchip { display: inline-flex; align-items: center; gap: 6px; } .tk-refs .tk-mv { border-style: dashed; }
 .tk-tip.rb-tip { max-width: none; margin: 0; align-items: center; color: var(--ink); } .tk-tip > div { flex: 1; } .tk-tip > .btn { flex: none; }
 .tk-fold { border: 1px solid var(--rule); border-radius: 10px; background: color-mix(in srgb, var(--accent) 4%, var(--paper)); } .tk-fold > summary { padding: 8px 12px; cursor: pointer; } .tk-fold > .tk-in { padding: 0 12px 10px; }
-.tk-pic { height: 128px; } .tk-pic h4 span { min-width: 0; text-shadow: 0 1px 4px #000c; } .tk-tools { position: absolute; z-index: 2; top: 6px; right: 6px; display: flex; gap: 5px; align-items: center; } .tk-tools .remove { width: 28px; height: 28px; border-radius: 50%; background: #120807b8; color: #fff; }
+.tk-tools { position: absolute; z-index: 2; top: 6px; right: 6px; display: flex; gap: 5px; align-items: center; } .tk-tools .remove { width: 28px; height: 28px; border-radius: 50%; background: #120807b8; color: #fff; }
 .tk-body { display: grid; gap: 8px; padding: 10px 12px 12px; } .tk-desc { margin: 0; font-style: italic; font-size: 16.5px; line-height: 1.35; } .tk-qs p { position: relative; margin: 4px 0; padding-left: 20px; } .tk-qs p::before { content: "✦"; position: absolute; left: 0; color: var(--accent); }
-/* who you're tied to */
-.ties { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; } .tie { display: flex; align-items: stretch; min-height: 88px; padding: 0; overflow: hidden; border: 1px solid var(--rule); border-left: 6px solid var(--bc, var(--accent)); border-radius: 12px; background: var(--paper); color: var(--ink); font: 16px var(--serif); text-align: left; cursor: pointer; box-shadow: var(--shadow); }
-.tie:hover, .kit:hover, .tk-mini:hover, .iv-row:hover { border-color: var(--accent); } .tie-pics { display: flex; flex: none; width: 92px; background: #2a1613; } .tie-pics img { flex: 1; min-width: 0; width: 0; height: 100%; object-fit: cover; } .tie-t { display: grid; align-content: center; gap: 2px; min-width: 0; padding: 8px 12px; } .tie-t b { font-size: 19px; line-height: 1.1; overflow-wrap: anywhere; } .tie-t small { font-size: 14.5px; color: var(--muted); } .tie-t .chip { color: var(--ink); }
+/* who you're tied to: pick one, see one */
+.tie-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .ties { display: contents; } .tie { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; padding: 5px 16px 5px 5px; border: 1.5px solid var(--rule); border-radius: 99px; background: var(--paper); color: var(--ink); font: 16px var(--serif); text-align: left; cursor: pointer; }
+.tk-ico { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 50%; background: color-mix(in srgb, var(--bc, var(--accent)) 14%, var(--paper)); color: var(--accent); font-size: 22px; } .tk-ico .rb-i { vertical-align: 0 !important; } .tk-hd { display: flex; align-items: center; gap: 10px; margin: 0; padding: 12px 12px 0; font: 700 19px/1.15 var(--caps); color: var(--accent); } .tk-hd > span:last-child { min-width: 0; } .tie span { min-width: 0; } .tie b { display: block; font-size: 17px; line-height: 1.15; overflow-wrap: anywhere; } .tie small { display: block; font-size: 14px; line-height: 1.2; color: var(--muted); } .tie[aria-pressed="true"] { border-color: var(--bc, var(--accent)); box-shadow: inset 0 0 0 1.5px var(--bc, var(--accent)); background: color-mix(in srgb, var(--bc, var(--accent)) 12%, var(--paper)); }
+.tie:hover, .kit:hover, .tk-mini:hover, .iv-row:hover { border-color: var(--accent); } .tk .off { display: none; } @media print { .tk .off { display: block; } }
+.tk-folds { display: flex; flex-wrap: wrap; gap: 6px 8px; } .tk-folds .tk-fold { flex: 0 1 auto; max-width: 100%; } .tk-folds .tk-fold[open] { flex: 1 1 100%; } .tk-ties .tk-fold { background: none; } .tk-ties .tk-folds > .tk-fold > summary, .tk-fold.quiet > summary { padding: 5px 12px; font-size: 15px; } .tk-fold.quiet .tk-in { display: grid; gap: 10px; } .tk-ties > .tk-fold { background: var(--paper); color: var(--ink); } .tk-fold :is(.rb-on > .label, .rb-credits) { color: var(--ink) !important; } .tie-new.btn.outline { padding: 9px 16px; border-radius: 99px; background: var(--paper) !important; } .tk-ties > .tk-fold > .tk-in { display: grid; gap: 14px; } .tk-how { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 6px 26px; } .tk-how h4 { margin: 0; font: 700 18px var(--caps); color: var(--accent); }
 /* swipe rows and the picture book */
-.tk-row { display: grid; grid-auto-flow: column; grid-auto-columns: 178px; gap: 10px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x proximity; } .tk-mini { display: flex; flex-direction: column; justify-content: flex-start; padding: 0 0 9px; overflow: hidden; scroll-snap-align: start; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); font: 15px/1.25 var(--serif); text-align: left; cursor: pointer; } .tk-mini .tk-pic { flex: none; width: 100%; } .tk-mini h4 { font-size: 17px; line-height: 1.1; } .tk-mini small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: 8px 11px 0; font-size: 14.5px; color: var(--muted); }
-.tk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; } .tk-cards.one { grid-template-columns: 1fr; } .tk-cards.one .tk-pic { height: 240px; } .tk-card { overflow: hidden; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); } .tk-card summary { cursor: pointer; font-weight: 700; }
+.tk-row { display: grid; grid-auto-flow: column; grid-auto-columns: 178px; gap: 10px; overflow-x: auto; padding: 2px 2px 10px; scroll-snap-type: x proximity; } .tk-mini { display: flex; flex-direction: column; justify-content: flex-start; padding: 0 0 9px; overflow: hidden; scroll-snap-align: start; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); font: 15px/1.25 var(--serif); text-align: left; cursor: pointer; } .tk-mini h4 { font-size: 17px; line-height: 1.1; } .tk-mini small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; margin: 8px 11px 0; font-size: 14.5px; color: var(--muted); }
+.tk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; align-items: start; } .tk-cards.one { grid-template-columns: 1fr; } .tk-card { overflow: hidden; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper); color: var(--ink); } .tk-card summary { cursor: pointer; font-weight: 700; }
 .tk-strip-pic { height: 130px; overflow: hidden; border-radius: 10px; background: #2a1613; } .tk-strip-pic img { width: 100%; height: 100%; object-fit: cover; }
 .tk-m { margin: 8px 0; padding: 9px 12px; border: 1px solid var(--rule); border-left: 5px solid var(--mk, var(--accent)); border-radius: 10px; background: color-mix(in srgb, var(--mk, var(--accent)) 6%, var(--paper)); } .tk-m.good { --mk: #3f7d57; } .tk-m.bad { --mk: var(--bad); } .tk-m.both { --mk: #b8902e; } .tk-m .sub-name { font-size: 18px; font-weight: 800; } .st-side > .sub-name { font-weight: 800; }
 /* one Bond */
-.bond-identity { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .tk-type { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; } .bm-head { align-items: flex-start; } .bm-main { flex: 1; min-width: 0; display: grid; gap: 4px; } .bm-depth { gap: 6px 10px; } .bm-boxes { gap: 5px; } .bm-see { color: var(--muted); }
-.bm-count { margin-top: 10px; } .bt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 12px; align-items: start; } .bt-grid .bond-type { margin: 4px 0; padding: 0; overflow: hidden; border-left-width: 1px; border-radius: 12px; } @media (min-width: 761px) { .bond-type:only-child { display: grid; grid-template-columns: minmax(220px, 34%) minmax(0, 1fr); } .bond-type:only-child > .tk-pic { height: 100%; max-height: 460px; min-height: 260px; border-radius: 0 0 12px; } .bond-type:only-child > .tk-pic h4 { font-size: 25px; } } .bond-type .sub-move { padding: 7px 8px; } .bond-type .sub-move.off { opacity: 1; } .bond-type .sub-name { font-size: 17px; }
+.tk-ties .section-body { display: grid; gap: 16px; padding: 16px clamp(12px, 2vw, 22px) 18px; } .tk-ties .section-body > * { margin: 0; } .tk-pane { min-width: 0; }
+.bondmate { display: grid; gap: 16px; margin: 0 !important; padding: 0 !important; border: 0; background: none; } .bondmate > :not(.bm-head) { margin-left: 0; margin-right: 0; } .bondmate > * { min-width: 0; }
+.bm-head { display: grid; gap: 6px; padding: 0 0 12px; border-bottom: 3px solid var(--bc); background: none; } .bm-who { width: 100%; max-width: 420px; font: 800 24px var(--serif) !important; } .bond-identity { padding: 0; font-size: 17px; } .bm-line { gap: 8px 22px; } .bm-line .bad { color: var(--bad); } .bm-depth { gap: 8px; } .bm-boxes { gap: 5px; }
+.bt-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 22px 30px; align-items: start; } .bond-type { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; background: none; } .bt-head { display: flex; align-items: center; gap: 12px; } .bt-head > div { flex: 1; min-width: 0; } .bt-head h4 { margin: 0; font: 700 21px var(--caps); color: var(--accent); } .bt-head small { display: block; font-size: 15px; font-style: italic; line-height: 1.25; color: var(--muted); }
+.bond-type .sub-move, .bond-type .sub-move.on, .bond-type .sub-move.off { padding: 0; border: 0; background: none; opacity: 1; } .bond-type .tk-in .sub-move { margin-top: 10px; } .bond-type .sub-name { font-size: 18px; font-weight: 800; }
 /* one Struggle */
-.st-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px 20px; align-items: start; } .st-side { display: grid; gap: 10px; } .st-side .tk-pic { height: 240px; border-radius: 12px; } .st-side .tk-pic h4 { font-size: 27px; } .st-moves > .tk-m:first-child { margin-top: 0; }
-.st-track { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 10px; background: color-mix(in srgb, var(--accent) 8%, var(--paper)); } .st-track .label { font-size: 17px; } .st-track .pip { width: 26px; height: 26px; } .tk-note { display: flex; gap: 10px; padding: 9px 12px; border-radius: 10px; background: color-mix(in srgb, #b8902e 14%, var(--paper)); } .tk-note > .rb-i { width: 22px; height: 22px; flex: none; margin-top: 2px; } .tk-note p { margin: 0; }
-.tk-ress { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 8px; } .tk-res { padding: 11px 13px; border: 1px solid var(--rule); border-radius: 12px; background: color-mix(in srgb, var(--accent) 4%, var(--paper)); } .tk-res.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); } .tk-res > .row > .rb-i { width: 28px; height: 28px; color: var(--accent); }
+.st-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; } .st-top .tk-ico { width: 56px; height: 56px; font-size: 30px; } .st-top h4 { margin: 0 0 2px; font: 700 26px/1.15 var(--caps); color: var(--accent); } .st-top .tk-desc { font-size: 18px; } .st-track { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 14px; font-size: 18px; } .st-track .pip { width: 26px; height: 26px; }
+.st-moves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px 26px; align-items: start; } .st-moves .tk-m { margin: 0; padding: 0 0 0 14px; border: 0; border-left: 4px solid var(--mk, var(--accent)); border-radius: 0; background: none; } .st-moves .tk-m > .btn { margin-top: 6px; } .tk-note { font-style: italic; } .tk-note p { margin: 0; }
+.tk-res { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; margin-top: 9px; } .tk-res p { margin: 0; } .tk-inf { font-size: 22px; line-height: 1; text-align: center; }
 /* what you carry, at a glance */
 .kits { display: grid; grid-template-columns: 1.7fr 1.4fr repeat(4, 1fr); gap: 10px; } .kit { display: flex; flex-direction: column; gap: 3px; min-width: 0; padding: 10px 13px; border: 1px solid var(--rule); border-top: 4px solid var(--accent); border-radius: 12px; background: var(--paper); color: var(--ink); font: 15px var(--serif); text-align: left; cursor: pointer; box-shadow: var(--shadow); } .kit b { font-size: 23px; line-height: 1.1; } .kit b.kit-n { font-size: 17px; line-height: 1.2; overflow-wrap: anywhere; } .kit.full { border-top-color: var(--bad); } .kit-bar { display: block; height: 7px; margin-top: auto; border-radius: 9px; background: color-mix(in srgb, var(--accent) 16%, transparent); overflow: hidden; } .kit-bar i { display: block; height: 100%; background: var(--accent); } .kit.full .kit-bar i { background: var(--bad); }
 .inventory { grid-template-columns: minmax(0, 1fr) minmax(280px, 390px); } .iv-main { display: grid; gap: 14px; min-width: 0; } .iv-side { display: grid; gap: 12px; min-width: 0; position: sticky; top: calc(var(--tbh, 80px) + 10px); max-height: calc(100vh - var(--tbh, 80px) - 22px); overflow: auto; scrollbar-width: thin; } .iv-side .item-library { position: static; } .iv-side:not(.has-open) .item-library { max-height: calc(100vh - var(--tbh, 80px) - 24px); } .iv-side.has-open .item-library { max-height: none; }
@@ -2235,11 +2240,10 @@ select{background-color:#fff;color:#222}
 @media (min-width: 1280px) { html:root { --cell-size: 108px; } }
 @media (max-width: 1100px) { .kits { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 980px) { .inventory { grid-template-columns: minmax(0, 1fr); } .iv-main, .iv-side { display: contents; } .iv-main > .section { order: 1; } .iv-open { order: 2; } #iv-add { order: 3; } .iv-main > [data-section="startgear"] { order: 4; } .iv-side .item-library { max-height: 80vh !important; } .iv-toadd { display: inline-flex; } }
-@media (max-width: 760px) { .st-grid { grid-template-columns: minmax(0, 1fr); } .st-side .tk-pic { height: 190px; } }
 @media (max-width: 640px) {
-  .tk-banner { min-height: 130px; } .tk-refs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tk-refs > * { flex: none; } .ties { grid-template-columns: minmax(0, 1fr); gap: 8px; } .tie { min-height: 74px; } .kits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tk-tip.rb-tip { flex-wrap: wrap; } .tk-tip > div { flex: 1 1 75%; } .tk-tip > .btn { margin-left: 34px; }
+  .tk-banner { min-height: 130px; } .tk-refs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .tk-refs > * { flex: none; } .tie-bar { gap: 8px; } .tie { padding-right: 12px; } .tie .tk-ico { width: 36px; height: 36px; } .tie b { font-size: 16px; } .tie small { font-size: 13px; } .kits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .tk-tip.rb-tip { flex-wrap: wrap; } .tk-tip > div { flex: 1 1 75%; } .tk-tip > .btn { margin-left: 34px; }
   .item-card.pic .iv-pic { position: absolute; inset: 0; margin: 0; opacity: .28; } .item-card.pic > :not(.iv-pic, .item-badge) { margin: 0 3px; position: relative; } .item-card.pic { padding: 2px 0; } .item-card.pic.lie { display: flex; } .item-card.pic.lie .item-name { margin-top: 0; } .item-card .item-brief { display: none; }
-  .bond-identity { font-size: 15px; } .unarmed.iv-box { grid-template-columns: 50px minmax(0, 1fr); } .unarmed .btn { grid-column: 2; justify-self: start; } .iv-row .iv-r small { display: none; }
+  .unarmed.iv-box { grid-template-columns: 50px minmax(0, 1fr); } .unarmed .btn { grid-column: 2; justify-self: start; } .iv-row .iv-r small { display: none; }
 }
 @media print { .tk-refs, .tk-tip, .iv-bar, .tk-banner img, .tk-row { display: none !important; } }
 </style>
@@ -3367,7 +3371,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798174356885"></script>
+<script src="rules.js?v=1798178030417"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4502,7 +4506,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798174356885"></script>
+<script src="cloud.js?v=1798178030417"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6215,7 +6219,7 @@ function advFollowUp(text) {
   else if (/Talent/i.test(t)) go(null, "levels", "Advancement taken: pick your new Talent in Levels & Class Features.");
   else if (/Stress/i.test(t)) setStatus(`Advancement taken: max Stress is now ${stressMax()}.`);
   else if (/magic item|Artifact/i.test(t)) go("library", null, "Advancement taken: work out the item with the Oracle, then add it from the Library tab.");
-  else if (/Struggle/i.test(t)) go("bondsStruggles", null, "Advancement taken: reveal your Struggle on the Bonds & Struggles tab.");
+  else if (/Struggle/i.test(t)) tkViews[currentId] = "sc", go("bondsStruggles", null, "Advancement taken: reveal your Struggle on the Bonds & Struggles tab.");
 }
 
 /* ============================================================================
@@ -9682,15 +9686,12 @@ function drawPaths() {
 }
 
 /** Struggles resolutions card (unchanged). */
-function drawStrugglesCard() {
-    const icons = ["stairs", "path", "crown"];
-    const rows = R.strug.opts.map((o, i) =>
-      `<div class="tk-res${getField("strug.s" + i) ? " on" : ""}"><div class="row">${rbIco(icons[i] || "star")}`
-      + (o[1] === 0 ? '<span class="chip">∞ Can be chosen again and again</span>' : `<label class="row hint">${tickBox("strug.s" + i, 0, "Taken")} Taken</label>`)
-      + `</div>${ruleText("ref.strug.opts." + i + ".0")}</div>`
-    ).join("");
-    return section("struggles", label("secStruggles", "Struggle Resolutions"), `<div class="hint keep">${escapeHtml(R.strug.intro)}</div><div class="tk-ress">${rows}</div>`, { notes: false, onBoard: false });
-  }
+function drawResolutions() {
+  const rows = R.strug.opts.map((o, i) =>
+    `<div class="tk-res">${o[1] === 0 ? '<b class="tk-inf" title="Can be chosen again and again">∞</b>' : tickBox("strug.s" + i, 0, "Taken")}${ruleText("ref.strug.opts." + i + ".0")}</div>`
+  ).join("");
+  return tkFold("resolve", `<b>${label("secStruggles", "Struggle Resolutions")}</b>`, `<div class="hint keep">${escapeHtml(R.strug.intro)} ∞ Can be chosen again and again.</div>${rows}`, editingRules);
+}
 
 /* ---------- Bonds ---------- */
 
@@ -9742,26 +9743,26 @@ const relHas = r => Array.from({ length: relNeed(r) }, (_, j) => !!r.depth?.[j])
 const bondCount = b => b.types.map(resolveBond).filter(Boolean).reduce((n, r) => n + r.bond.moves.filter((m, mi) => b.moves[bondMoveKey(r.ref, m, mi)]).length, 0);
 const bondHue = (b, bi) => escapeHtml(b.color || CAT_HUES[bi % CAT_HUES.length]);
 
-/** One Bond type or Struggle with its picture and every word of its Moves. */
+/** One Bond type or Struggle with its symbol and every word of its Moves. */
 function tkCard(kind, name, ref, { open = false, bi = -1, pfx = "sc" } = {}) {
   const strug = kind === "struggles", x = strug ? R.struggles.find(y => y.name === ref) : resolveBond(ref)?.bond; if (!x) return "";
-  const [art, icon] = strug ? strugLook(name) : bondLook(name), b = bi >= 0 ? sheet()?.bonds[bi] : null;
+  const icon = strug ? strugLook(name) : bondLook(name), b = bi >= 0 ? sheet()?.bonds[bi] : null;
   const has = strug ? sheet() && getField(pfx)?.type === ref : b?.types.includes(ref);
   const pick = !sheet() || isRO() ? "" : has ? `<span class="chip strong">${strug ? "Yours" : "In this Bond"}</span>`
     : `<button class="btn small" data-action="tk-pick" data-kind="${kind}" data-ref="${escapeHtml(ref)}" data-bi="${bi}" data-sc="${escapeHtml(pfx)}">${strug ? "Choose this Struggle" : b ? `Add to your Bond${b.with ? " with " + escapeHtml(b.with) : ""}` : "Start a Bond with this"}</button>`;
   const moves = x.moves.map((m, i) => `<div class="tk-m ${strug ? strugKind(m.kind) : ""}"><div class="row"><b class="sub-name">${escapeHtml(m.name)}</b>${strug ? strugChip(m.kind) : i === 0 ? '<span class="chip">Core Move</span>' : ""}</div><div class="rules">${formatRules(m.text)}</div></div>`).join("");
-  return `<article class="tk-card">${tkPic(art, icon, x.name)}<div class="tk-body">${x.desc ? `<p class="tk-desc">${escapeHtml(x.desc)}</p>` : ""}${x.exclusive ? '<div><span class="chip">Exclusive</span></div>' : ""}
+  return `<article class="tk-card">${tkHead(icon, x.name)}<div class="tk-body">${x.desc ? `<p class="tk-desc">${escapeHtml(x.desc)}</p>` : ""}${x.exclusive ? '<div><span class="chip">Exclusive</span></div>' : ""}
     ${strug && x.questions ? `<div class="rules tk-qs">${strugQs(formatRules(x.questions))}</div>` : ""}
     <details${open ? " open" : ""}><summary>${x.moves.length} Move${x.moves.length > 1 ? "s" : ""}: ${x.moves.map(m => escapeHtml(m.name)).join(", ")}</summary>${moves}${x.note ? `<div class="hint">${formatRules(x.note)}</div>` : ""}</details>${pick ? `<div class="row">${pick}</div>` : ""}</div></article>`;
 }
 const tkAll = kind => kind === "struggles" ? R.struggles.map(x => [x.name, x.name, x]) : [...R.bonds.map(x => [x.name, x.name, x]), ...(sheet()?.custom.bonds || []).map(x => [x.name, "my:" + x.id, x])];
-/** The picture book of every Bond type or every Struggle. */
+/** The book of every Bond type or every Struggle. */
 function tkGallery(kind, ref, o) {
   const list = tkAll(kind).filter(([, r]) => !ref || r === ref);
   openDialog(ref ? list[0]?.[0] || "" : kind === "struggles" ? "Every Struggle" : "Every Bond type", `<div class="tk tk-dlg"><div class="tk-cards${ref ? " one" : ""}">${list.map(([n, r]) => tkCard(kind, n, r, { ...o, open: !!ref })).join("")}</div></div><div class="toolbar">${ref ? `<button class="btn outline" data-action="tk-gallery" data-kind="${kind}" data-bi="${o.bi}" data-sc="${escapeHtml(o.pfx)}">See them all</button>` : ""}<button class="btn outline" data-action="dialog-close">Close</button></div>`, null, { wide: true });
 }
-/** A row of small pictures to swipe through. Tap one to read it. */
-const tkRow = (kind, bi = -1, pfx = "sc") => `<div class="tk-row" data-keep role="group" aria-label="${kind === "struggles" ? "Struggles" : "Bond types"}">${tkAll(kind).map(([n, r, x]) => { const [art, icon] = kind === "struggles" ? strugLook(n) : bondLook(n); return `<button class="tk-mini" data-action="tk-gallery" data-kind="${kind}" data-ref="${escapeHtml(r)}" data-bi="${bi}" data-sc="${escapeHtml(pfx)}">${tkPic(art, icon, n)}<small>${escapeHtml(x.desc || "")}</small></button>`; }).join("")}</div>`;
+/** A row of small cards to swipe through. Tap one to read it. */
+const tkRow = (kind, bi = -1, pfx = "sc") => `<div class="tk-row" data-keep role="group" aria-label="${kind === "struggles" ? "Struggles" : "Bond types"}">${tkAll(kind).map(([n, r, x]) => { const icon = kind === "struggles" ? strugLook(n) : bondLook(n); return `<button class="tk-mini" data-action="tk-gallery" data-kind="${kind}" data-ref="${escapeHtml(r)}" data-bi="${bi}" data-sc="${escapeHtml(pfx)}">${tkHead(icon, n)}<small>${escapeHtml(x.desc || "")}</small></button>`; }).join("")}</div>`;
 
 function drawBondCard(b, bi) {
   const s = sheet();
@@ -9770,33 +9771,35 @@ function drawBondCard(b, bi) {
   const count = bondCount(b), full = count >= bondLimit(b);
 
   const blocks = res.map(r => {
-    const { bond, base, own, ref } = r, [art, icon] = bondLook(bond.name);
+    const { bond, base, own, ref } = r, [art] = bondLook(bond.name);
     const editing = own ? !!editOpen["b:" + ref] : editingRules;
     const fieldsHtml = (bond.fields || []).map(f =>
       `<label class="row"><span class="label">${escapeHtml(f)}</span>${textBox(`bonds.${bi}.fields.${dotless(f)}`, 'style="flex:1"')}</label>`
     ).join("");
     const fields = bond.fieldsAt ? "" : fieldsHtml;
-    const moves = bond.moves.map((m, mi) => {
+    const move = (m, mi) => {
       const key = bondMoveKey(ref, m, mi);
       const have = !!b.moves[key];
-      const headRow = `<span class="sub-name">${escapeHtml(m.name)}</span>${mi === 0 ? '<span class="chip">Core Move</span>' : ""}${have ? pinBtn(`bond:${ref}|${m.name}`, m.name) + rollMoveBtn(m) : ""}`;
       return `<div class="sub-move ${have ? "on" : "off"}">${tickBox(`bonds.${bi}.moves.${key}`, !have && full, mi === 0 ? "Have this Core Move" : "Have this Move")}`
         + `<div class="stack">`
         + (editing ? moveControls(base, mi, bond.moves.length) : "")
-        + (have || editing
-            ? `<div class="row">${headRow}</div>${ruleText(`${base}.moves.${mi}.text`)}${bond.fieldsAt === m.name ? fieldsHtml : ""}`
-            : `<details class="bm-off" data-tk="bm:${bi}:${escapeHtml(key)}"${tkOpen[`bm:${bi}:${key}`] ? " open" : ""}><summary class="row">${headRow}<span class="hint">${full ? "click to read" : "tick to take · click to read"}</span></summary>${ruleText(`${base}.moves.${mi}.text`)}</details>`)
+        + `<div class="row"><span class="sub-name">${escapeHtml(m.name)}</span>${mi === 0 ? '<span class="chip">Core Move</span>' : ""}${have ? pinBtn(`bond:${ref}|${m.name}`, m.name) + rollMoveBtn(m) : ""}</div>`
+        + `${ruleText(`${base}.moves.${mi}.text`)}${have && bond.fieldsAt === m.name ? fieldsHtml : ""}`
         + `</div></div>`;
-    }).join("");
+    };
+    // The Moves you have are on the page. The ones you could take wait in a fold.
+    const all = bond.moves.map((m, mi) => [m, mi]), has = ([m, mi]) => !!b.moves[bondMoveKey(ref, m, mi)];
+    const mine = all.filter(x => editing || has(x)), rest = all.filter(x => !editing && !has(x));
+    const written = !!getField(`bonds.${bi}.q.${dotless(ref)}`);
     const editBtn = own ? `<button class="btn small outline" data-action="bond-edit" data-ref="${escapeHtml(ref)}">${editing ? "Done" : "✎ Edit"}</button>` : "";
     return `<div class="bond-type">
-      ${tkPic(art, icon, bond.name, `<span class="tk-tools">${bond.exclusive ? '<span class="chip">Exclusive</span>' : ""}${editBtn}<button class="remove" data-action="bond-type-del" data-bi="${bi}" data-ref="${escapeHtml(ref)}" aria-label="Remove ${escapeHtml(bond.name)} from this Bond" title="Take this Bond type out">×</button></span>`)}
-      <div class="tk-body">${bond.desc ? `<p class="tk-desc">${escapeHtml(bond.desc)}</p>` : ""}
+      <div class="bt-head">${tkIco(bondLook(bond.name))}<div><h4>${escapeHtml(bond.name)}</h4>${bond.desc ? `<small>${escapeHtml(bond.desc)}</small>` : ""}</div>${bond.exclusive ? '<span class="chip">Exclusive</span>' : ""}${editBtn}</div>
       ${editing ? bondEditor(base) : ""}
       ${fields}
-      <label class="stack"><span class="label">${withTip("Your answers", "How did this Bond form? What does each of you get from it, and what would break it? Write your answers together.")}</span>${richBox(`bonds.${bi}.q.${dotless(ref)}`, { min: 50, placeholder: "How did this Bond form? What would break it?" })}</label>
-      ${moves}
-      ${editing ? `<button class="add-btn" data-action="struct-add-move" data-base="${escapeHtml(base)}" data-kind="bond">＋ Add a Move</button>` : ""}</div>
+      ${mine.map(x => move(...x)).join("")}
+      ${editing ? `<button class="add-btn" data-action="struct-add-move" data-base="${escapeHtml(base)}" data-kind="bond">＋ Add a Move</button>` : ""}
+      <div class="tk-folds">${rest.length ? tkFold(`more:${bi}:${ref}`, `${rest.length} more Move${rest.length > 1 ? "s" : ""}${full ? "" : " to take"}`, rest.map(x => move(...x)).join(""), !mine.length) : ""}
+      ${tkFold(`ans:${bi}:${ref}`, `Your answers${written ? " ✓" : ""}`, `<div class="hint keep">How did this Bond form? What does each of you get from it, and what would break it? Write your answers together.</div>${richBox(`bonds.${bi}.q.${dotless(ref)}`, { min: 50, placeholder: "How did this Bond form? What would break it?" })}`)}</div>
     </div>`;
   }).join("");
 
@@ -9810,7 +9813,7 @@ function drawBondCard(b, bi) {
         ${avail.map(x => `<option value="${escapeHtml(x.ref)}">${escapeHtml(x.bond.name)}${x.bond.exclusive ? " (Exclusive)" : ""}${x.ref.startsWith("my:") ? " (mine)" : ""}</option>`).join("")}
       </select>`;
 
-  const identity = res.map(r => `<span class="tk-type">${rbIco(bondLook(r.bond.name)[1])}${escapeHtml(r.bond.name)}</span>`).join(" <b>+</b> ");
+  const identity = res.map(r => escapeHtml(r.bond.name)).join(" + ");
   const autoName = mix?.name || "";
   const nameRow = res.length >= 1 ? `<div class="stack">
       <label class="row"><span class="label">${withTip("Bond name", R.bondRules?.mix || "")}</span>${textBox(`bonds.${bi}.name`, `style="flex:1" placeholder="${escapeHtml(autoName || "Name your Bond")}"`)}</label>
@@ -9821,40 +9824,37 @@ function drawBondCard(b, bi) {
 
   // Depth lives in Relationships on the sheet: the same boxes, ticked from here.
   const ri = relOf(b.with), rel = s.rel?.[ri], need = rel ? relNeed(rel) : 0;
-  const depth = rel ? `<div class="row bm-depth"><span class="label">${rbIco("heart")} ${withTip("Depth", "From Relationships on your sheet. Both of you mark it.")}</span><span class="row bm-boxes">${Array.from({ length: need }, (_, j) => tickBox(`rel.${ri}.depth.${j}`, 0, `Depth ${j + 1}`)).join("")}</span>
-      ${relHas(rel) >= need ? `<button class="btn small" data-action="tk-move" data-n="Forge a Bond">Full: Forge a Bond</button><button class="btn small outline" data-action="depth-clear" data-i="${ri}">Clear the track</button>` : `<span class="hint">${relHas(rel)} of ${need}</span>`}${rel.desc ? `<i class="bm-see">“${escapeHtml(rel.desc)}”</i>` : ""}</div>`
-    : String(b.with || "").trim() ? `<div class="row bm-depth"><button class="btn small outline" data-action="depth-add" data-bi="${bi}">${rbIco("heart")} Track Depth with them</button></div>` : "";
+  const depth = rel ? `<span class="row bm-depth">${withTip("Depth", "From Relationships on your sheet. Both of you mark it.")}<span class="row bm-boxes">${Array.from({ length: need }, (_, j) => tickBox(`rel.${ri}.depth.${j}`, 0, `Depth ${j + 1}`)).join("")}</span>
+      ${relHas(rel) >= need ? `<button class="btn small" data-action="tk-move" data-n="Forge a Bond">Full: Forge a Bond</button><button class="btn small outline" data-action="depth-clear" data-i="${ri}">Clear the track</button>` : ""}</span>`
+    : String(b.with || "").trim() ? `<button class="btn small outline" data-action="depth-add" data-bi="${bi}">Track Depth with them</button>` : "";
 
-  return `<div class="entry bondmate" id="tk-bond-${bi}" style="--bc:${bondHue(b, bi)}">
-    <div class="entry-head bm-head">
-      <div class="bm-main">
-        <label class="row"><span class="label">Bond with</span>${textBox(`bonds.${bi}.with`, 'style="flex:1" maxlength="60" placeholder="Their character" list="relNames" data-redraw="1"', "write bm-who")}</label>
-        <datalist id="relNames">${(s.rel || []).filter(r => r.name).map(r => `<option value="${escapeHtml(r.name)}">`).join("")}</datalist>
-        ${identity ? `<div class="bond-identity">${identity}<span class="bn-wrap"${b.name ? "" : " hidden"}> <span class="hint">·</span> <b class="bn-live">${escapeHtml(b.name || "")}</b></span></div>` : ""}
-        ${depth}
-      </div>
-      <input type="color" data-path="bonds.${bi}.color" data-redraw="1" value="${bondHue(b, bi)}" aria-label="Bond colour" title="Pick a colour for this Bond">
-      <button class="remove" data-action="remove-row" data-list="bonds" data-i="${bi}" aria-label="Remove this Bond" title="Remove this Bond">×</button>
+  const change = `${nameRow}
+    <div class="row">${addSelect}<button class="btn small outline" data-action="tk-gallery" data-kind="bonds" data-bi="${bi}">${rbIco("eye")} See them all</button><button class="btn small outline" data-action="bond-create" data-bi="${bi}">✦ Make my own Bond type</button></div>
+    ${res.length ? `<div class="row"><span class="label">Take a type out</span>${res.map(r => `<button class="btn small outline" data-action="bond-type-del" data-bi="${bi}" data-ref="${escapeHtml(r.ref)}" aria-label="Remove ${escapeHtml(r.bond.name)} from this Bond">${escapeHtml(r.bond.name)} ×</button>`).join("")}</div>
+    <div class="row"><span class="label">Extra Bond Moves with them</span>${stepper(`bonds.${bi}.extra`, 0, 10, signed, "Extra Bond Moves with this person")}</div>` : ""}
+    <div class="row"><label class="row"><span class="label">Colour</span><input type="color" data-path="bonds.${bi}.color" data-redraw="1" value="${bondHue(b, bi)}" aria-label="Bond colour" title="Pick a colour for this Bond"></label>${b.notes ? "" : notesBox(`bonds.${bi}.notes`, "Add notes for this Bond")}<button class="btn small outline" data-action="remove-row" data-list="bonds" data-i="${bi}" aria-label="Remove this Bond">Remove this Bond</button></div>`;
+
+  return `<div class="bondmate" style="--bc:${bondHue(b, bi)}">
+    <div class="bm-head">
+      ${textBox(`bonds.${bi}.with`, 'maxlength="60" placeholder="Who is this Bond with?" aria-label="Bond with" list="relNames" data-redraw="1"', "write bm-who")}
+      <datalist id="relNames">${(s.rel || []).filter(r => r.name).map(r => `<option value="${escapeHtml(r.name)}">`).join("")}</datalist>
+      ${identity ? `<div class="bond-identity"><span class="bn-wrap"${b.name ? "" : " hidden"}><b class="bn-live">${escapeHtml(b.name || "")}</b> · </span>${identity}</div>` : ""}
+      <div class="row bm-line">${res.length ? `<span class="${count > bondLimit(b) ? "bad" : ""}" data-tip="${escapeHtml(R.bondRules?.limit || "")}"><b>${count}</b> of ${bondLimit(b)} Bond Moves</span>` : ""}${depth}</div>
     </div>
-    ${res.length ? `<div class="row bm-count"><span class="chip ${count > bondLimit(b) ? "bad" : "strong"}" data-tip="${escapeHtml(R.bondRules?.limit || "")}">${count} / ${bondLimit(b)} Bond Moves</span>
-      <span class="hint">extra with them ${stepper(`bonds.${bi}.extra`, 0, 10, signed, "Extra Bond Moves with this person")}</span></div>` : ""}
-    ${nameRow}
     ${blocks ? `<div class="bt-grid">${blocks}</div>` : `<div class="hint keep">Pick the first Bond type. It brings its Core Move with it.</div>${isRO() ? "" : tkRow("bonds", bi)}`}
-    <div class="row">${addSelect}<button class="btn small outline" data-action="tk-gallery" data-kind="bonds" data-bi="${bi}">${rbIco("eye")} See them with pictures</button><button class="btn small outline" data-action="bond-create" data-bi="${bi}">✦ Make my own Bond type</button></div>
-    <div>${notesBox(`bonds.${bi}.notes`, "Add notes for this Bond", { min: 40, placeholder: "Notes about this Bond" })}</div>
+    ${b.notes ? `<div class="bm-notes"><span class="label">Notes</span>${notesBox(`bonds.${bi}.notes`, "Add notes for this Bond", { min: 40, placeholder: "Notes about this Bond" })}</div>` : ""}
+    ${tkFold("chg:" + bi, "Change this Bond", change, false, "quiet")}
   </div>`;
 }
 
-function drawBondsCard() {
+/** The people you share a Bond with. Only the one picked at the top shows. */
+function drawBondsCard(at) {
   const s = sheet();
-  const list = s.bonds.map((b, bi) => drawBondCard(b, bi)).join("");
   return section(
     "bonds",
     label("secBonds", "Bonds"),
-    `${tkFold("bondHow", "<b>How Bonds work</b>", `${ruleText("ref.bondRules.establish")}${ruleText("ref.bondRules.limit")}<p>Exclusive Bonds can't be mixed with other types.</p>`, !s.bonds.length)}
-    <div class="row"><span class="label">${withTip("Extra Bond Moves with everyone", "Some Moves and abilities raise the limit of 4 Bond Moves. Add it here for every Bond. For one person only, use the box on their Bond.")}</span>${stepper("bondExtra", 0, 10, signed, "Extra Bond Moves with everyone")}</div>
-    ${list || `<div class="callout">${formatRules("No Bonds yet. Make one with another #Player when your story ties you together.")}</div>${tkRow("bonds")}`}
-    <div class="row"><button class="btn" data-action="bond-new">＋ New Bond with someone</button><button class="btn outline" data-keep data-action="tk-gallery" data-kind="bonds">${rbIco("eye")} Every Bond type</button>${editingRules ? '<button class="btn small outline" data-action="bond-new-rules">＋ New shared Bond type</button>' : ""}</div>`,
+    s.bonds.map((b, bi) => tkPane("b" + bi, at, drawBondCard(b, bi))).join("")
+      || `<div class="hint keep">${stripRich("No Bonds yet. Make one with another player when your story ties you together. Tap one to read what it gives you.")}</div>${tkRow("bonds")}`,
     { extra: `<b>${s.bonds.length}</b> held`, notes: false, onBoard: false }
   );
 }
@@ -9932,10 +9932,8 @@ function drawStruggleCard(pfx = "sc", extraIdx = null) {
 
   let detail = "";
   if (st) {
-    const base = `ref.struggles.${idx}`, [art, icon] = strugLook(st.name), t = st.track;
-    const tracker = !t ? "" : `<div class="st-track"><span class="label">${escapeHtml(t.label)}</span>${t.boxes
-        ? `${pips(`${pfx}.track`, t.boxes, t.label)}<span class="hint">${+getField(pfx + ".track") || 0} of ${t.boxes}</span>`
-        : `${stepper(`${pfx}.fame`, t.min, t.max, null, t.label)}<span class="hint">${t.min} to ${t.max}</span>`}</div>`;
+    const base = `ref.struggles.${idx}`, icon = strugLook(st.name), t = st.track;
+    const tracker = !t ? "" : `<div class="st-track"><b>${escapeHtml(t.label)}</b>${t.boxes ? pips(`${pfx}.track`, t.boxes, t.label) : `${stepper(`${pfx}.fame`, t.min, t.max, null, t.label)}<span class="hint">${t.min} to ${t.max}</span>`}</div>`;
     const checks = (st.checks || []).length
       ? `<div class="row" style="flex-wrap:wrap;gap:6px 14px">` + st.checks.map((c, j) =>
           `<label class="row" style="gap:4px">${tickBox(`${pfx}.opts.${j}`, 0, c)}<span>${escapeHtml(c)}</span></label>`).join("") + `</div>`
@@ -9944,55 +9942,59 @@ function drawStruggleCard(pfx = "sc", extraIdx = null) {
       `<div class="tk-m ${strugKind(m.kind)}"><div class="row"><span class="sub-name">${escapeHtml(m.name)}</span>${strugChip(m.kind)}${pinBtn(`strug:${st.name}|${m.name}`, m.name)}${extraIdx == null ? rollMoveBtn(m) : ""}</div>`
       + ruleText(`${base}.moves.${mi}.text`)
       + (t?.boxes && new RegExp("\\bmark(s)? (a|an|1|one|\\d+) " + singularLabel(t.label).replace(/^(an?|1) /, "").slice(0, 5), "i").test(m.text)
-          ? `<div class="row"><button class="btn small" data-action="step" data-path="${pfx}.track" data-d="1" data-min="0" data-max="${t.boxes}">Mark ${escapeHtml(singularLabel(t.label))}</button><span class="hint">${escapeHtml(t.label)}: ${+getField(pfx + ".track") || 0} / ${t.boxes}</span></div>` : "")
+          ? `<button class="btn small outline" data-action="step" data-path="${pfx}.track" data-d="1" data-min="0" data-max="${t.boxes}">Mark ${escapeHtml(singularLabel(t.label))}</button>` : "")
       + (m.name === "Old Life" ? checks : "")
       + `</div>`).join("");
-    detail = `<div class="st-grid"><div class="st-side">${tkPic(art, icon, st.name)}
-        ${st.desc ? `<p class="tk-desc">${escapeHtml(st.desc)}</p>` : ""}
-        ${tracker}
-        <div class="sub-name">Questions</div><div class="tk-qs">${strugQs(ruleText(`${base}.questions`))}</div>
-        <label class="stack"><span class="label">Your answers</span>${richBox(`${pfx}.q`, { min: 90, placeholder: "Write your answers here" })}</label></div>
-      <div class="st-moves">${moves}${st.note ? `<div class="tk-note">${rbIco("scroll")}${ruleText(`${base}.note`)}</div>` : ""}</div></div>`;
+    detail = `<div class="st-top">${tkIco(icon)}<div><h4>${escapeHtml(st.name)}</h4>${st.desc ? `<p class="tk-desc">${escapeHtml(st.desc)}</p>` : ""}${tracker}</div></div>
+      <div class="st-moves">${moves}</div>${st.note ? `<div class="tk-note">${ruleText(`${base}.note`)}</div>` : ""}
+      ${tkFold(`q:${pfx}:${st.name}`, `Questions and your answers${sc.q ? " ✓" : ""}`, `<div class="tk-qs">${strugQs(ruleText(`${base}.questions`))}</div>${richBox(`${pfx}.q`, { min: 90, placeholder: "Write your answers here" })}`, editingRules)}`;
   } else {
-    detail = `<div class="hint keep">No Struggle chosen yet. Tap a picture to read its questions, Benefit and Drawback.</div>${tkRow("struggles", -1, pfx)}`;
+    detail = `<div class="hint keep">No Struggle chosen yet. Tap one to read its questions, Benefit and Drawback.</div>${tkRow("struggles", -1, pfx)}`;
   }
 
+  const more = `<button class="btn small outline" data-action="struggle-add" title="Some Moves and abilities give you another Struggle">＋ Gain another Struggle</button>`;
   return section(
     extraIdx == null ? "struggleCard" : "struggleCard" + extraIdx,
     extraIdx == null ? label("secStruggle", "Your Struggle") : `Another Struggle ${extraIdx + 1}`,
-    (extraIdx == null ? tkFold("strugHow", "<b>How Struggles work</b>", ruleText("ref.struggleRules.origins") + ruleText("ref.struggleRules.reveal") + ruleText("ref.struggleRules.one"), !st) : `<div class="hint">A second Struggle, gained from a Move or ability.</div>`) + detail + picker
-      + (extraIdx != null ? `<button class="btn small outline" data-action="struggle-del" data-i="${extraIdx}">Remove this Struggle</button>` : ""),
+    detail + (extraIdx == null ? drawResolutions() : "")
+      + (st ? tkFold("chg:" + pfx, "Change this Struggle", picker + (extraIdx == null ? more : `<div class="hint keep">A second Struggle, gained from a Move or ability.</div><button class="btn small outline" data-action="struggle-del" data-i="${extraIdx}">Remove this Struggle</button>`), false, "quiet")
+        : picker + (extraIdx == null ? "" : `<button class="btn small outline" data-action="struggle-del" data-i="${extraIdx}">Remove this Struggle</button>`)),
     { extra: st ? escapeHtml(st.name) : "", notes: false, onBoard: false }
   );
 }
 
-/** Everyone you're tied to and what eats at you, as pictures that jump to their place. */
-function drawTies() {
-  const s = sheet(), jump = (id, art, body, hue = "") => `<button class="tie" data-action="jump" data-id="${id}"${hue ? ` style="--bc:${hue}"` : ""}><span class="tie-pics">${art.map(a => rbImg(a, true)).join("")}</span><span class="tie-t">${body}</span></button>`;
-  const bonds = s.bonds.map((b, bi) => {
-    const rs = b.types.map(resolveBond).filter(Boolean), n = bondCount(b), rel = s.rel?.[relOf(b.with)];
-    return jump(`tk-bond-${bi}`, (rs.length ? rs.map(r => bondLook(r.bond.name)[0]) : ["company"]).slice(0, 4), `<b>${escapeHtml(b.with || "Unnamed")}</b><small>${rs.map(r => escapeHtml(r.bond.name)).join(" + ") || "no type yet"}</small><small><span class="chip ${n > bondLimit(b) ? "bad" : "strong"}">${n} / ${bondLimit(b)} Moves</span>${rel ? ` <span class="chip">Depth ${relHas(rel)} / ${relNeed(rel)}</span>` : ""}</small>`, bondHue(b, bi));
-  });
-  const strugs = ["sc", ...(s.moreSc || []).map((_, i) => `moreSc.${i}`)].map(p => {
-    const sc = getField(p), st = R.struggles.find(x => x.name === sc?.type), t = st?.track;
-    return jump("tk-" + dotless(p), [st ? strugLook(st.name)[0] : "storm"], `<b>${st ? escapeHtml(st.name) : "Your Struggle"}</b><small>${st ? "Struggle" : "none chosen yet"}</small>${t ? `<small><span class="chip strong">${escapeHtml(t.label)} ${t.boxes ? `${+sc.track || 0} / ${t.boxes}` : +sc.fame || 0}</span></small>` : ""}`);
-  });
-  return `<div class="ties" data-keep>${bonds.join("")}${strugs.join("")}${jump("tk-resolve", ["joan"], "<b>Resolving it</b><small>Struggle Resolutions</small>")}</div>`;
+/* One Bond or Struggle shows at a time. All of them are on the page, so search and print still find them. */
+const tkViews = {};
+const tkPane = (id, at, html) => `<div class="tk-pane${id === at ? "" : " off"}" data-pane="${id}">${html}</div>`;
+const tkPanes = () => { const s = sheet(); return [...s.bonds.map((_, i) => "b" + i), "sc", ...(s.moreSc || []).map((_, i) => "sc" + i)]; };
+const tkAt = () => { const all = tkPanes(), at = tkViews[currentId]; return all.includes(at) ? at : all[0]; };
+function tkShow(id) {
+  tkViews[currentId] = id;
+  document.querySelectorAll("#main .tk-ties [data-pane]").forEach(e => e.classList.toggle("off", e.dataset.pane !== id));
+  document.querySelectorAll("#main .tie").forEach(e => e.setAttribute("aria-pressed", e.dataset.id === id));
+  const bonds = $("#main .tk-bonds"); if (bonds) bonds.classList.toggle("off", !!sheet().bonds.length && id[0] !== "b");
+}
+/** Everyone you're tied to and what eats at you. Pick one to see it. */
+function drawTies(at) {
+  const s = sheet(), tie = (id, icon, name, sub, hue = "") => `<button class="tie" data-action="tk-view" data-id="${id}" aria-pressed="${id === at}"${hue ? ` style="--bc:${hue}"` : ""}>${tkIco(icon)}<span><b>${escapeHtml(name)}</b><small>${escapeHtml(sub)}</small></span></button>`;
+  const strug = (p, id) => { const sc = getField(p), st = R.struggles.find(x => x.name === sc?.type), t = st?.track; return tie(id, st ? strugLook(st.name) : "flame", st ? st.name : "Your Struggle", st ? "Struggle" + (t ? ` · ${t.label} ${t.boxes ? `${+sc.track || 0}/${t.boxes}` : +sc.fame || 0}` : "") : "none chosen yet"); };
+  return `<div class="ties" data-keep role="group" aria-label="Your Bonds and Struggles">${s.bonds.map((b, bi) => { const rs = b.types.map(resolveBond).filter(Boolean); return tie("b" + bi, rs.length ? bondLook(rs[0].bond.name) : "link", b.with || "Unnamed", rs.map(r => r.bond.name).join(" + ") || "no type yet", bondHue(b, bi)); }).join("")}${strug("sc", "sc")}${(s.moreSc || []).map((_, i) => strug(`moreSc.${i}`, "sc" + i)).join("")}</div>${isRO() ? "" : `<button class="btn outline tie-new" data-action="bond-new">＋ New Bond</button>`}`;
 }
 
 function drawBondsStruggles() {
-  const s = sheet(), arts = [...s.bonds.flatMap(b => b.types.map(resolveBond).filter(Boolean).map(r => bondLook(r.bond.name)[0])), "company", "storm", "joan", ...Object.values(BOND_LOOK).map(x => x[0]), ...Object.values(STRUG_LOOK).map(x => x[0])];
-  return `<div class="tk tk-ties">
-    ${tkBanner("company", "link", "Bonds &amp; Struggles", "The people you're tied to, and the secret that eats at you.")}
-    ${drawTies()}
-    ${tkRefs(["rel", "depth", "bonds", "strug", "Comfort or Support", "Aid Another", "Forge a Bond", "Make Camp"])}
+  const s = sheet(), at = tkAt();
+  const help = `${tkRefs(["rel", "depth", "bonds", "strug", "Comfort or Support", "Aid Another", "Forge a Bond", "Make Camp"])}
+    <div class="row" data-keep><button class="btn outline" data-action="tk-gallery" data-kind="bonds">${rbIco("eye")} Every Bond type</button><button class="btn outline" data-action="tk-gallery" data-kind="struggles">${rbIco("eye")} Every Struggle</button>${editingRules ? '<button class="btn small outline" data-action="bond-new-rules">＋ New shared Bond type</button>' : ""}</div>
     ${tkTip("bonds")}
-    ${drawBondsCard()}
-    <div id="tk-sc">${drawStruggleCard()}</div>
-    ${(s.moreSc || []).map((_, i) => `<div id="tk-${dotless(`moreSc.${i}`)}">${drawStruggleCard(`moreSc.${i}`, i)}</div>`).join("")}
-    <div><button class="btn outline" data-action="struggle-add" title="Some Moves and abilities give you another Struggle">＋ Gain another Struggle</button></div>
-    <div id="tk-resolve">${drawStrugglesCard()}</div>
-    ${tkCredits(arts)}
+    <div class="tk-how"><div><h4>How Bonds work</h4>${ruleText("ref.bondRules.establish")}${ruleText("ref.bondRules.limit")}<p>Exclusive Bonds can't be mixed with other types.</p></div>
+    <div><h4>How Struggles work</h4>${ruleText("ref.struggleRules.origins")}${ruleText("ref.struggleRules.reveal")}${ruleText("ref.struggleRules.one")}</div></div>
+    <div class="row"><span class="label">${withTip("Extra Bond Moves with everyone", "Some Moves and abilities raise the limit of 4 Bond Moves. Add it here for every Bond. For one person only, open Change this Bond.")}</span>${stepper("bondExtra", 0, 10, signed, "Extra Bond Moves with everyone")}</div>`;
+  return `<div class="tk tk-ties">
+    <div class="tie-bar">${drawTies(at)}</div>
+    <div class="tk-bonds${s.bonds.length && at[0] !== "b" ? " off" : ""}">${drawBondsCard(at)}</div>
+    ${tkPane("sc", at, drawStruggleCard())}
+    ${(s.moreSc || []).map((_, i) => tkPane("sc" + i, at, drawStruggleCard(`moreSc.${i}`, i))).join("")}
+    ${tkFold("tiesHelp", `${rbIco("book")} <b>Rules and tips</b>`, help, editingRules)}
   </div>`;
 }
 
@@ -13511,7 +13513,7 @@ function rbNow() {
   if (rulesTab === "pages") { const at = Math.min(rulesSel.pages ?? 0, (R.pages || []).length - 1); return rbChapters().flatMap(c => c.pages).find(p => p.k.startsWith("pg:") && rbPgPage(p.k.slice(3)) === at)?.k || "pg:" + stripMarks((R.pages || [])[at]?.title || ""); }
   return rulesTab;
 }
-const rbCredit = art => (rbBook().credits || {})[art] || TAB_CREDITS[art];
+const rbCredit = art => (rbBook().credits || {})[art];
 // how far down a picture its interesting part is, in percent
 const rbArtY = art => { const c = rbCredit(art); return c && c[3] != null ? +c[3] : 32; };
 const rbImg = (art, small, cls = "") => art ? `<img class="${cls}" src="rules-art/${escapeHtml(art)}${small ? "-s" : ""}.webp" alt="" style="object-position:50% ${rbArtY(art)}%" ${small ? 'loading="lazy"' : ""} decoding="async" onerror="this.remove()">` : "";
@@ -13614,22 +13616,12 @@ Object.assign(RB_ICONS, {
   grid: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
   mask: '<path d="M4 6c5-2 11-2 16 0 0 8-3 13-8 14C7 19 4 14 4 6ZM7.500 10.500c1-1 2.500-1 3 0M13.500 10.500c.500-1 2-1 3 0M9 15c2 1 4 1 6 0"/>',
 });
-// Paintings used on these tabs: title, painter, date, and how far down the interesting part is (percent).
-const TAB_CREDITS = {
-  sulking: ["Sulking", "Edgar Degas", "ca. 1870", 40], aides: ["A General and His Aide-de-Camp", "Ernest Meissonier", "1869", 42], lute: ["A Woman Playing the Theorbo-Lute and a Cavalier", "Gerard ter Borch the Younger", "ca. 1658", 36],
-  socrates: ["The Death of Socrates", "Jacques Louis David", "1787", 46], steps: ["First Steps, after Millet", "Vincent van Gogh", "1890", 62], couple: ["Rubens, His Wife Helena Fourment, and Their Son Frans", "Peter Paul Rubens", "ca. 1635", 18],
-  brothers: ["The Metropolitan Museum of Art, object 438617", "", "", 26], dance: ["The Dance Class", "Edgar Degas", "1874", 50], revel: ["Merrymakers at Shrovetide", "Frans Hals", "ca. 1616–17", 30], choir: ["The Choir of the Capuchin Church in Rome", "François Marius Granet", "1814–15", 78],
-  mirror: ["The Metropolitan Museum of Art, object 436992", "", "", 36], sister: ["Breton Brother and Sister", "William Bouguereau", "1871", 24], tempest: ["Christ Asleep during the Tempest", "Eugène Delacroix", "ca. 1853", 48], skull: ["Still Life with a Skull and a Writing Quill", "Pieter Claesz", "1628", 40],
-  casement: ["Portrait of a Woman with a Man at a Casement", "Fra Filippo Lippi", "ca. 1440", 24], deerhunt: ["A Forest at Dawn with a Deer Hunt", "Peter Paul Rubens", "ca. 1635", 55], redboy: ["Manuel Osorio Manrique de Zuñiga", "Goya", "1787–88", 24], rome: ["Ancient Rome", "Giovanni Paolo Panini", "1757", 60],
-  toledo: ["View of Toledo", "El Greco", "ca. 1599–1600", 40], winter: ["The Metropolitan Museum of Art, object 437269", "", "", 62], magdalen: ["The Penitent Magdalen", "Georges de La Tour", "ca. 1640", 30], friedland: ["1807, Friedland", "Ernest Meissonier", "ca. 1861–75", 55],
-  masquerade: ["Gustavus Hamilton, Second Viscount Boyne, in Masquerade Costume", "Rosalba Carriera", "1730–31", 26], vanitas: ["Vanitas Still Life", "Edwaert Collier", "1662", 45],
-};
 // Real objects from the museum, one for each kind of item: the museum's number, and how far down to look.
 const ITEM_PICS = { sword: [25412, 58], dagger: [24907, 30], gauntlet: [22337, 40], axe: [24417, 45], mace: [21945, 22], lamp: [451183, 45], shield: [24902, 45], flail: [33867, 22], spear: [21949, 50], arrows: [24208, 40], crossbow: [22397, 45], pistols: [22382, 45], thrown: [32200, 40], wand: [26600, 55], orb: [249864, 50], enchanted: [31303, 38],
   feather: [22605, 38], medium: [22848, 45], heavy: [35775, 26], carrier: [30397, 40], tool: [24926, 55], book: [27473, 50], potion: [245648, 65], ring: [465276, 55], magicarms: [24959, 50], artifact: [464825, 50], chest: [464046, 55], horn: [27365, 60] };
-const BOND_LOOK = { "Bitter Allies": ["sulking", "duel"], "Business Partners": ["smith", "coin"], "Comrades in Arms": ["aides", "sword"], Enthusiasts: ["lute", "star"], Idealists: ["socrates", "sun"], "Parent & Child": ["steps", "leaf"], Remembrance: ["tomb", "flame"], Rivals: ["joust", "flag"], "Romantic Partners": ["couple", "heart"], Siblings: ["brothers", "people"], "Student & Teacher": ["dance", "book"], Troublemakers: ["revel", "spark"], "Worshipper & Deity": ["choir", "crown"] };
-const STRUG_LOOK = { Amnesia: ["mirror", "cloud"], Betrayed: ["fortune", "crack"], Caretaker: ["sister", "heart"], Coward: ["tempest", "wave"], "Dark Whisperer": ["faust", "eye"], Disillusioned: ["medea", "drop"], Doomed: ["skull", "skull"], Cursed: ["knight", "swirl"], "Emotionally Scarred": ["melancholy", "crack"], "Folk Hero": ["joan", "crown"], "Forbidden Romance": ["casement", "ring"], Hunted: ["deerhunt", "compass"], Indebted: ["gold", "coin"], Innocent: ["redboy", "sun"], Loner: ["storm", "person"], "Lost Heritage": ["rome", "scroll"], "Ominous Dreams": ["toledo", "moon"], Pariah: ["winter", "boot"], Reformed: ["magdalen", "flame"], Renowned: ["friedland", "star"], "Secret Identity": ["masquerade", "mask"], "Treasure Obsession": ["vanitas", "gem"], Vengeful: ["bellona", "sword"] };
-const bondLook = name => BOND_LOOK[name] || ["company", "link"], strugLook = name => STRUG_LOOK[name] || ["storm", "flame"];
+const BOND_LOOK = { "Bitter Allies": "duel", "Business Partners": "coin", "Comrades in Arms": "sword", Enthusiasts: "star", Idealists: "sun", "Parent & Child": "leaf", Remembrance: "flame", Rivals: "flag", "Romantic Partners": "heart", Siblings: "people", "Student & Teacher": "book", Troublemakers: "spark", "Worshipper & Deity": "crown" };
+const STRUG_LOOK = { Amnesia: "cloud", Betrayed: "crack", Caretaker: "heart", Coward: "wave", "Dark Whisperer": "eye", Disillusioned: "drop", Doomed: "skull", Cursed: "swirl", "Emotionally Scarred": "crack", "Folk Hero": "crown", "Forbidden Romance": "ring", Hunted: "compass", Indebted: "coin", Innocent: "sun", Loner: "person", "Lost Heritage": "scroll", "Ominous Dreams": "moon", Pariah: "boot", Reformed: "flame", Renowned: "star", "Secret Identity": "mask", "Treasure Obsession": "gem", Vengeful: "sword" };
+const bondLook = name => BOND_LOOK[name] || "link", strugLook = name => STRUG_LOOK[name] || "flame";
 
 /** Parts that fold, and stay as you left them when the page is drawn again. */
 const tkOpen = {};
@@ -13637,16 +13629,18 @@ const tkFold = (key, sum, body, open = false, cls = "") => `<details class="tk-f
 document.addEventListener("toggle", e => { const k = e.target.dataset?.tk; if (k) tkOpen[k] = e.target.open; }, true);
 
 const tkBanner = (art, icon, title, line) => { const c = rbCredit(art); return `<header class="rb-banner tk-banner">${rbImg(art)}<div class="rb-title"><h2>${rbIco(icon)}<span>${title}</span></h2><p>${line}</p></div>${c ? `<small class="rb-cred">${escapeHtml(c[0])}${c[1] ? ", " + escapeHtml(c[1].replace(/ \(.*/, "")) : ""}</small>` : ""}</header>`; };
-const tkPic = (art, icon, name, more = "") => `<div class="rb-pic tk-pic">${rbImg(art, true)}<h4>${rbIco(icon)}<span>${escapeHtml(name)}</span></h4>${more}</div>`;
+/** The symbol of a Bond type or Struggle. These have no pictures: only symbols, by choice. */
+const tkIco = icon => `<span class="tk-ico" aria-hidden="true">${rbIco(icon)}</span>`;
+const tkHead = (icon, name) => `<h4 class="tk-hd">${tkIco(icon)}<span>${escapeHtml(name)}</span></h4>`;
 const tkCredits = (arts, items) => `<details class="rb-credits"><summary>About the pictures</summary><p>All of them are in the public domain, from The Metropolitan Museum of Art's open collection.</p><ul>${[...new Set(arts)].map(rbCredit).filter(Boolean).map(([t, a, d]) => `<li><i>${escapeHtml(t)}</i>${a ? ", " + escapeHtml(a) : ""}${d ? ", " + escapeHtml(d) : ""}</li>`).join("")}${items ? `<li>The items are objects ${Object.values(ITEM_PICS).map(x => x[0]).join(", ")} in the museum's catalogue.</li>` : ""}</ul></details>`;
 
 /** Rules one tap away. The text comes from the rules pages, so it is never written twice. */
 const tkPage = t => (E2R().pages || []).find(p => p.title === t)?.md || "", tkGear = h => { const g = (R.pages || [])[rbPgPage("Gear")]?.text || ""; return (g.split(/^(?=## )/m).find(x => x.startsWith(`## ${h}\n`)) || "").replace(/^.*\n/, "").trim(); };
 const TK_REFS = {
-  rel: ["Relationships", "people", "moon", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Relationships"))), "e2:Relationships and Bonds"],
-  depth: ["Depth", "heart", "steps", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Depth"))), "e2:Relationships and Bonds"],
-  bonds: ["Bonds", "link", "company", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Bonds"))), "e2:Relationships and Bonds"],
-  strug: ["Struggles", "flame", "storm", () => e2md(rbText(rbPart(tkPage("Drives, Flaws and Struggles"), "Your Struggle"))), "e2:Drives, Flaws and Struggles"],
+  rel: ["Relationships", "people", "", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Relationships"))), "e2:Relationships and Bonds"],
+  depth: ["Depth", "heart", "", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Depth"))), "e2:Relationships and Bonds"],
+  bonds: ["Bonds", "link", "", () => e2md(rbText(rbPart(tkPage("Relationships and Bonds"), "Bonds"))), "e2:Relationships and Bonds"],
+  strug: ["Struggles", "flame", "", () => e2md(rbText(rbPart(tkPage("Drives, Flaws and Struggles"), "Your Struggle"))), "e2:Drives, Flaws and Struggles"],
   carry: ["Carrying and carriers", "bag", "wood", () => formatRules(tkGear("Carrying Items")), "pg:Gear"],
   use: ["Using items", "flask", "smith", () => formatRules(tkGear("Items").split(/^\|/m)[0]), "pg:Gear"],
   armor: ["How armor works", "shield", "armor", () => formatRules(tkGear("How Armor Works")), "pg:Gear"],
@@ -13659,7 +13653,7 @@ const tkMove = k => (E2R().moves || []).find(m => m.name === k || m.name.startsW
 const tkRefs = keys => `<div class="rb-on tk-refs" data-keep><span class="label">Quick rules</span>${keys.map(k => TK_REFS[k] ? `<button class="fchip" data-action="tk-ref" data-k="${k}">${rbIco(TK_REFS[k][1])} ${escapeHtml(TK_REFS[k][0])}</button>` : tkMove(k) ? `<button class="fchip tk-mv" data-action="tk-move" data-n="${escapeHtml(tkMove(k))}">${rbIco("hand")} ${escapeHtml(k)}</button>` : "").join("")}</div>`;
 function tkOpenRef(k) {
   const [n, , art, html, go] = TK_REFS[k] || []; if (!n) return;
-  openDialog(n, `<div class="tk tk-dlg"><div class="tk-strip-pic">${rbImg(art)}</div><div class="rules e2-rules rb-sec">${html()}</div></div><div class="toolbar"><button class="btn" data-action="tk-go" data-k="${k}">Open in the Rules</button><button class="btn outline" data-action="dialog-close">Close</button></div>`, null, { wide: true });
+  openDialog(n, `<div class="tk tk-dlg">${art ? `<div class="tk-strip-pic">${rbImg(art)}</div>` : ""}<div class="rules e2-rules rb-sec">${html()}</div></div><div class="toolbar"><button class="btn" data-action="tk-go" data-k="${k}">Open in the Rules</button><button class="btn outline" data-action="dialog-close">Close</button></div>`, null, { wide: true });
 }
 
 /** Quick tips, one at a time. A pair is a line of a rules page, found by what it says. */
@@ -14442,7 +14436,7 @@ function landOn(name) {
     const all = [...document.querySelectorAll("#main :is(h1,h2,h3,h4,h5,summary,b,strong,.card-name,.move-name,.n,.e2-mv-name)")];
     const el = all.find(x => x.textContent.trim().toLowerCase() === want) || all.find(x => x.textContent.trim().toLowerCase().startsWith(want));
     if (!el) return;
-    for (let p = el.parentElement; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
+    for (let p = el.parentElement; p; p = p.parentElement) { if (p.tagName === "DETAILS") p.open = true; if (p.dataset.pane) tkShow(p.dataset.pane); }
     HOLD.moved = true;   // stop the redraw holding the old place
     el.scrollIntoView({ block: "center" });
   }, 120);
@@ -16484,9 +16478,11 @@ document.addEventListener("click", e => {
     }
     case "bond-new":
       s.bonds.push({ with: "", types: [], fields: {}, moves: {}, name: "", notes: "" });
+      tkViews[currentId] = "b" + (s.bonds.length - 1);
       changed(true);
       break;
     // --- Bonds & Struggles and Inventory tabs ---
+    case "tk-view": tkShow(el.dataset.id); break;
     case "tk-ref": tkOpenRef(el.dataset.k); break;
     case "tk-move": rbOpenMove(el.dataset.n); break;
     case "tk-tip": tkTipAt[el.dataset.k] = (tkTipAt[el.dataset.k] || 0) + 1; render(); break;
@@ -16502,6 +16498,7 @@ document.addEventListener("click", e => {
       else {
         let bi = +el.dataset.bi;
         if (bi < 0) bi = s.bonds.push({ with: "", types: [], fields: {}, moves: {}, name: "", notes: "" }) - 1;
+        tkViews[currentId] = "b" + bi;
         addBondType(bi, el.dataset.ref);
       }
       $("#modal").hidden = true; $("#modal").innerHTML = "";
