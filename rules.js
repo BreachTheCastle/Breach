@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798161552249,
-  "version": "v2.85",
-  "vname": "Turned Aside"
+  "stamp": 1798168046065,
+  "version": "v2.85.1",
+  "vname": "Familiar Faces"
  },
  "ref": {
   "notes": {
@@ -26038,6 +26038,2125 @@ window.BH_RULES = {
        "Medicine"
       ]
      }
+    }
+   },
+   "examples": {
+    "adept": {
+     "name": "Mei Stillwater",
+     "pronouns": "she/her",
+     "ancestry": "Waterkin",
+     "community": "A temple on a lake, reached by stepping stones",
+     "background": "Ferry rower",
+     "look": "A calm, broad-shouldered woman with blue-green skin and wet footprints that never quite dry.",
+     "concept": "She rowed a ferry for 10 years and learned to breathe with the water. Now nothing moves her unless she lets it.",
+     "version": "Open Hand",
+     "picks": [
+      "Flowing Step",
+      "Open Palm"
+     ],
+     "traits": [
+      "Calm",
+      "Patient",
+      "Brave"
+     ],
+     "training": [
+      "Brawling",
+      "Acrobatics",
+      "Rowing"
+     ],
+     "talents": [
+      "Light Step",
+      "Unshakable"
+     ],
+     "domains": [
+      "Breath",
+      "Bone"
+     ],
+     "cards": [
+      "Inner Force Strikes",
+      "Untouchable"
+     ],
+     "drive": "Ascension",
+     "driveDetail": "To cross the lake on foot, with no stones",
+     "flaws": [
+      "Detachment",
+      "Stubborn"
+     ],
+     "weapons": [
+      "Spear",
+      "Throwing Knives"
+     ],
+     "armor": "Gambeson",
+     "carrier": "Backpack",
+     "items": [
+      "Medicine",
+      "Bedroll"
+     ],
+     "tip": "Flowing Step takes her to the fight and Open Palm throws a foe across it. Her fists are her real weapon. The Spear is for when she'd rather not touch it."
+    },
+    "alchemist": {
+     "name": "Hazel Thimblewick",
+     "pronouns": "she/her",
+     "ancestry": "Goblin",
+     "community": "A row of leaning shops under a bridge",
+     "background": "Soap-maker",
+     "look": "A goblin in huge goggles and a leather coat with a few holes burned in it.",
+     "concept": "She sold soap until one batch exploded and the crowd clapped. Now she makes the exploding kind on purpose, with a lovely lavender smell.",
+     "version": "Bomb-Thrower",
+     "picks": [
+      "Elemental Charge",
+      "Healing Mist"
+     ],
+     "traits": [
+      "Curious",
+      "Reckless",
+      "Cheerful"
+     ],
+     "training": [
+      "Brewing",
+      "Herbalism",
+      "Haggling"
+     ],
+     "talents": [
+      "Cast-Iron Gut",
+      "Quick Instincts"
+     ],
+     "domains": [
+      "Vial",
+      "Hazard"
+     ],
+     "cards": [
+      "Smoke Bomb",
+      "Keen Eye"
+     ],
+     "drive": "Artistry",
+     "driveDetail": "The perfect bang: loud, pretty and safe",
+     "flaws": [
+      "Careless",
+      "Restless"
+     ],
+     "weapons": [
+      "Hand Crossbow",
+      "Parrying Dagger"
+     ],
+     "armor": "Leather Armor",
+     "carrier": "Backpack",
+     "items": [
+      "Alchemist's Kit",
+      "Alchemical Vials"
+     ],
+     "tip": "She knows 1 Formula that hurts and 1 that heals, so there's always a reason to throw something. Smoke Bomb gets everyone out when it goes wrong."
+    },
+    "artist": {
+     "name": "Saffi Brightreed",
+     "pronouns": "she/her",
+     "ancestry": "Faerie",
+     "community": "A theater troupe that lived out of 3 wagons",
+     "background": "Street musician",
+     "look": "A tiny-winged fiddler in a coat sewn from old stage curtains.",
+     "concept": "A traveling fiddler who can turn a bar fight into a dance. She plays for coin, for friends and for anyone having a bad day.",
+     "version": "Performer",
+     "picks": [],
+     "traits": [
+      "Charming",
+      "Hopeful",
+      "Bold"
+     ],
+     "training": [
+      "Music",
+      "Performing",
+      "Persuasion"
+     ],
+     "talents": [
+      "Fearsome or Alluring",
+      "Open Doors"
+     ],
+     "domains": [
+      "Grace",
+      "Crown"
+     ],
+     "cards": [
+      "Heartsong",
+      "Inspiration"
+     ],
+     "drive": "Artistry",
+     "driveDetail": "A song people will still sing in 100 years",
+     "flaws": [
+      "Proud",
+      "Soft-Hearted"
+     ],
+     "weapons": [
+      "Rapier",
+      "Fighting Cloak"
+     ],
+     "armor": "Dueling Doublet",
+     "carrier": "Satchel",
+     "items": [
+      "Artist's Satchel",
+      "Medicine"
+     ],
+     "tip": "She makes everyone else better: Inspiration makes her a great helper, and Heartsong lifts the whole room. The Rapier rolls Presence, so she can still fence.",
+     "write": {
+      "Artistic Skill": "Music"
+     }
+    },
+    "atavist": {
+     "name": "Sefa Longwake",
+     "pronouns": "she/her",
+     "ancestry": "Reptilian",
+     "community": "An island where every family keeps a boat for its dead",
+     "background": "Net-mender",
+     "look": "A tall, scaled islander whose voice drops when someone else is speaking through her.",
+     "concept": "Her grandmother was a famous sea-raider and has not stopped giving advice since she died. Sefa just wants to mend nets. Grandmother has other plans.",
+     "version": "Heir",
+     "picks": [
+      "The Warrior",
+      "The Sailor"
+     ],
+     "traits": [
+      "Devout",
+      "Stubborn",
+      "Loyal"
+     ],
+     "training": [
+      "History",
+      "Swimming",
+      "Local Lore"
+     ],
+     "talents": [
+      "Grave Sense",
+      "Stand Tall"
+     ],
+     "domains": [
+      "Spirit",
+      "Heart"
+     ],
+     "cards": [
+      "Soul-Siphon Bolt",
+      "Enthusiastic"
+     ],
+     "drive": "Legacy",
+     "driveDetail": "My grandmother's stories, all of them, even the rude ones",
+     "flaws": [
+      "Nightmares",
+      "Hesitant"
+     ],
+     "weapons": [
+      "Longsword",
+      "Round Shield"
+     ],
+     "armor": "Breastplate",
+     "carrier": "Backpack",
+     "items": [
+      "Pious Supplies",
+      "Medicine"
+     ],
+     "tip": "Call The Warrior for a fight and The Sailor for everything wet, windy or tied with rope. Choose Ancestors who'd argue with each other. It's more fun.",
+     "write": {
+      "Your line": "A line of sea-raiders"
+     }
+    },
+    "berserker": {
+     "name": "Torva Redbraid",
+     "pronouns": "she/her",
+     "ancestry": "Orc",
+     "community": "A logging camp at the edge of the pines",
+     "background": "Logger and arm-wrestling champion",
+     "look": "A huge, laughing orc with a red braid down to her belt and an axe older than she is.",
+     "concept": "The kindest person in the camp until someone picks on a smaller one. Then the axe comes out, and nobody can stop her until it's over.",
+     "version": "Wild Heart",
+     "picks": [
+      "Unstoppable",
+      "Blood Frenzy"
+     ],
+     "traits": [
+      "Reckless",
+      "Brave",
+      "Loyal"
+     ],
+     "training": [
+      "Axes",
+      "Logging",
+      "Intimidation"
+     ],
+     "talents": [
+      "Pain Fuel",
+      "Charging Stride"
+     ],
+     "domains": [
+      "Heart",
+      "Blade"
+     ],
+     "cards": [
+      "Tenacious",
+      "Get Back Up"
+     ],
+     "drive": "Glory",
+     "driveDetail": "The day I held the bridge alone",
+     "flaws": [
+      "Short-Tempered",
+      "Rash"
+     ],
+     "weapons": [
+      "Greataxe",
+      "Bundle of Javelins"
+     ],
+     "armor": "Rawhide Cuirass",
+     "carrier": "Backpack",
+     "items": [
+      "Provisions",
+      "Bedroll"
+     ],
+     "tip": "She gets better as she gets hurt: Pain Fuel, Tenacious and Get Back Up all reward taking a hit. Blood Frenzy gives her some HP back.",
+     "write": {
+      "What sets you off": "Someone hurting the weak"
+     }
+    },
+    "binder": {
+     "name": "Corvin Ashby",
+     "pronouns": "he/him",
+     "ancestry": "Human",
+     "community": "A lighthouse with nobody else for miles",
+     "background": "Lighthouse keeper",
+     "look": "A thin young man who talks to himself, and sometimes waits for the answer.",
+     "concept": "A lonely lighthouse keeper who made friends with the voices in the storm. They're real, they're hungry, and he has never missed a payment.",
+     "version": "Pact-Maker",
+     "picks": [
+      "Spirit of the Storm",
+      "Spirit of the Hearth"
+     ],
+     "traits": [
+      "Honest",
+      "Cautious",
+      "Grim"
+     ],
+     "training": [
+      "Channeling",
+      "Rituals",
+      "Sailing"
+     ],
+     "talents": [
+      "Grave Sense",
+      "Unshakable"
+     ],
+     "domains": [
+      "Spirit",
+      "Nexus"
+     ],
+     "cards": [
+      "Chaotic Power",
+      "Aftershock"
+     ],
+     "drive": "Open Heart",
+     "driveDetail": "My spirits. We should talk about what we are",
+     "flaws": [
+      "Hesitant",
+      "Secretive"
+     ],
+     "weapons": [
+      "Wand",
+      "Focus Runes"
+     ],
+     "armor": "Mage Robes",
+     "carrier": "Satchel",
+     "items": [
+      "Pious Supplies",
+      "Medicine"
+     ],
+     "tip": "He has 1 fierce spirit and 1 kind one. Read what each of them wants before you choose, because you'll be paying for it in play."
+    },
+    "champion": {
+     "name": "Aldric Dawnmere",
+     "pronouns": "he/him",
+     "ancestry": "Human",
+     "community": "A walled town with a very old chapel",
+     "background": "Town guard",
+     "look": "A square-jawed man in dented mail, with a small sun painted on his shield by a child.",
+     "concept": "A town guard who made a promise in an empty chapel, and something answered. He's honest, a bit stiff, and always first through the door.",
+     "version": "Sworn Knight",
+     "picks": [
+      "Oath of the Shield",
+      "Lay on Hands",
+      "Shining Shield"
+     ],
+     "traits": [
+      "Honest",
+      "Loyal",
+      "Brave"
+     ],
+     "training": [
+      "Swordplay",
+      "Shields",
+      "Persuasion"
+     ],
+     "talents": [
+      "Stand Tall",
+      "Hardy Frame"
+     ],
+     "domains": [
+      "Oath",
+      "Splendor"
+     ],
+     "cards": [
+      "Oath of Protection",
+      "Reassurance"
+     ],
+     "drive": "Honor",
+     "driveDetail": "My oath: nobody weaker than me gets hurt while I can stand",
+     "flaws": [
+      "Stubborn",
+      "Guilt"
+     ],
+     "weapons": [
+      "Longsword",
+      "Round Shield"
+     ],
+     "armor": "Chainmail",
+     "carrier": "Backpack",
+     "items": [
+      "Medicine",
+      "Bedroll"
+     ],
+     "tip": "His Oath, his Graces and his cards all say the same thing: protect people. Pick 1 promise and build around it, and your choices get easy."
+    },
+    "chef": {
+     "name": "Nonna Marguerite",
+     "pronouns": "she/her",
+     "ancestry": "Mushroomfolk",
+     "community": "A valley famous for its autumn feast",
+     "background": "Innkeeper",
+     "look": "A short, wide mushroomfolk grandmother with a red cap and a rolling pin she isn't afraid to use.",
+     "concept": "She ran an inn for 40 years and closed it because she was bored. She has decided that you're too thin.",
+     "version": "Camp Cook",
+     "picks": [
+      "Hearty Stew",
+      "Sweet Courage"
+     ],
+     "traits": [
+      "Cheerful",
+      "Stubborn",
+      "Gentle"
+     ],
+     "training": [
+      "Cooking",
+      "Foraging",
+      "Haggling"
+     ],
+     "talents": [
+      "Cast-Iron Gut",
+      "Common Folk"
+     ],
+     "domains": [
+      "Bastion",
+      "Tact"
+     ],
+     "cards": [
+      "Garden Meal",
+      "Helping Hand"
+     ],
+     "drive": "Fellowship",
+     "driveDetail": "This whole group. They need feeding",
+     "flaws": [
+      "Proud",
+      "Soft-Hearted"
+     ],
+     "weapons": [
+      "Rolling Pin",
+      "Paring Knife"
+     ],
+     "armor": "Gambeson",
+     "carrier": "Backpack",
+     "items": [
+      "Cook's Kit",
+      "Provisions"
+     ],
+     "tip": "Her best work happens at camp, before the fight starts. Hearty Stew toughens everyone up, and Sweet Courage keeps them from running."
+    },
+    "conduit": {
+     "name": "Ember Vayle",
+     "pronouns": "she/her",
+     "ancestry": "Dragonborn",
+     "community": "A mountain town built around hot springs",
+     "background": "Lamplighter",
+     "look": "A lean dragonborn with soot-dark scales that glow orange at the edges when she's angry.",
+     "concept": "A lamplighter who sneezed one winter and set the whole street alight. She has a dragon in her blood, and she's still learning where to point it.",
+     "version": "Channeler",
+     "picks": [
+      "Bolt",
+      "Second Skin",
+      "Light",
+      "Empowered",
+      "Transmuted",
+      "Steady"
+     ],
+     "traits": [
+      "Bold",
+      "Curious",
+      "Reckless"
+     ],
+     "training": [
+      "Channeling",
+      "Dragon Lore",
+      "Climbing"
+     ],
+     "talents": [
+      "Elemental Kin",
+      "Stamina"
+     ],
+     "domains": [
+      "Flame",
+      "Elements"
+     ],
+     "cards": [
+      "Warmth",
+      "Control Element"
+     ],
+     "drive": "Becoming",
+     "driveDetail": "Someone who can hold the fire without fear",
+     "flaws": [
+      "Rash",
+      "Proud"
+     ],
+     "weapons": [
+      "Shortsword",
+      "Hand Runes"
+     ],
+     "armor": "Mage Robes",
+     "carrier": "Satchel",
+     "items": [
+      "Medicine",
+      "Bedroll"
+     ],
+     "tip": "Everything points at fire: a Bolt to throw it, a Second Skin to wear it and a Light to live by it. Transmuted helps when a foe doesn't mind the heat.",
+     "write": {
+      "Your Source": "A dragon in my bloodline",
+      "How It Shows": "Sparks drift out of my hair",
+      "How I Fight": "A streak of white-hot fire",
+      "How I Help and Hinder": "Dragon scales of light close over my skin",
+      "What I Do Every Day": "I hum, and every candle in the room wakes up"
+     },
+     "talentPick": {
+      "Elemental Kin": "Fire"
+     }
+    },
+    "corsair": {
+     "name": "Marisol Quickwater",
+     "pronouns": "she/her",
+     "ancestry": "Feline",
+     "community": "A harbor town full of thieves and good food",
+     "background": "Smuggler's lookout",
+     "look": "A sleek cat-eared sailor in a coat with far too many brass buttons.",
+     "concept": "A sailor who has been thrown off 3 ships and kept the hat from each one. She'd rather swing in on a rope than use the stairs.",
+     "version": "Swashbuckler",
+     "picks": [
+      "Swing on the Rigging",
+      "Dirty Trick"
+     ],
+     "traits": [
+      "Bold",
+      "Charming",
+      "Sly"
+     ],
+     "training": [
+      "Swordplay",
+      "Sailing",
+      "Gambling"
+     ],
+     "talents": [
+      "Quick Reflexes",
+      "Cheap Shot"
+     ],
+     "domains": [
+      "Dare",
+      "Flair"
+     ],
+     "cards": [
+      "Daring Stunt",
+      "Irish Whip"
+     ],
+     "drive": "Thrill",
+     "driveDetail": "The one score nobody else dares to try",
+     "flaws": [
+      "Boastful",
+      "Grasping"
+     ],
+     "weapons": [
+      "Falchion",
+      "Parrying Dagger"
+     ],
+     "armor": "Dueling Doublet",
+     "carrier": "Backpack",
+     "items": [
+      "Provisions",
+      "Adventuring Gear"
+     ],
+     "tip": "Dirty Trick leaves a foe wide open, and Cheap Shot makes that count. She hits hardest when she fights unfairly.",
+     "write": {
+      "Your ship, crew, or haunt": "The Gull's Laugh, the ship that hasn't thrown me off yet"
+     }
+    },
+    "crafter": {
+     "name": "Dagny Ironwell",
+     "pronouns": "she/her",
+     "ancestry": "Dwarf",
+     "community": "A mining hall with 1 good forge",
+     "background": "Blacksmith",
+     "look": "A stout dwarf with burn-scarred forearms and a hammer worn smooth by her grip.",
+     "concept": "A smith who can't walk past a broken hinge. She believes a thing made well is a promise kept.",
+     "version": "Smith",
+     "picks": [
+      "Honed",
+      "Plate-Backed",
+      "Built to Last"
+     ],
+     "traits": [
+      "Patient",
+      "Honest",
+      "Blunt"
+     ],
+     "training": [
+      "Smithing",
+      "Lifting",
+      "Haggling"
+     ],
+     "talents": [
+      "Forge Savvy",
+      "Maker's Eye"
+     ],
+     "domains": [
+      "Forge",
+      "Bulwark"
+     ],
+     "cards": [
+      "Blacksmith",
+      "Steel Skin"
+     ],
+     "drive": "Legacy",
+     "driveDetail": "My mother's forge, and everything she taught me at it",
+     "flaws": [
+      "Stubborn",
+      "Proud"
+     ],
+     "weapons": [
+      "Warhammer",
+      "Round Shield"
+     ],
+     "armor": "Smith's Apron",
+     "carrier": "Backpack",
+     "items": [
+      "Forge Tools",
+      "Medicine"
+     ],
+     "tip": "She has a Hallmark for weapons, 1 for armor and 1 for anything, so she can improve everyone's gear. Ask your friends what they carry before you choose.",
+     "write": {
+      "Crafting Trade": "Blacksmith"
+     }
+    },
+    "disciple": {
+     "name": "Mother Agnes",
+     "pronouns": "she/her",
+     "ancestry": "Celestial",
+     "community": "A free kitchen beside a small temple",
+     "background": "Temple cook and nurse",
+     "look": "A freckled woman with a faint gold halo that flickers when she's tired.",
+     "concept": "She runs a soup line, prays while she stirs and doesn't care who you are as long as you wipe your feet. Her god seems to like that.",
+     "version": "Priest",
+     "picks": [
+      "Life",
+      "Light",
+      "Laying on Hands"
+     ],
+     "traits": [
+      "Devout",
+      "Gentle",
+      "Stern"
+     ],
+     "training": [
+      "Religion",
+      "Medicine",
+      "Cooking"
+     ],
+     "talents": [
+      "Common Folk",
+      "Stand Tall"
+     ],
+     "domains": [
+      "Splendor",
+      "Daylight"
+     ],
+     "cards": [
+      "Bolt Beacon",
+      "Dawn Light"
+     ],
+     "drive": "Faith",
+     "driveDetail": "The Lantern-Bearer, who leaves no one in the dark",
+     "flaws": [
+      "Guilt",
+      "Stubborn"
+     ],
+     "weapons": [
+      "Mace",
+      "Round Shield"
+     ],
+     "armor": "Chainmail",
+     "carrier": "Backpack",
+     "items": [
+      "Pious Supplies",
+      "Holy Water Vials"
+     ],
+     "tip": "Life and Laying on Hands make her a strong healer, and Light gives her something to throw at the undead. Pick a god you'd enjoy arguing with.",
+     "write": {
+      "Your deity": "The Lantern-Bearer, a sun god",
+      "Worshippers": "The poor",
+      "Enemy": "The undead"
+     }
+    },
+    "doctor": {
+     "name": "Ismene Vael",
+     "pronouns": "she/her",
+     "ancestry": "Elf",
+     "community": "A quiet street of bookbinders",
+     "background": "Village doctor",
+     "look": "A silver-haired elf in a plain gray coat with too many pockets, and hands that never shake.",
+     "concept": "She has delivered babies in 6 villages and stitched up twice as many fools. She'll treat anyone, and she'll tell them off while she does it.",
+     "version": "Surgeon",
+     "picks": [
+      "Field Surgery",
+      "Anatomy Lesson"
+     ],
+     "traits": [
+      "Calm",
+      "Patient",
+      "Stern"
+     ],
+     "training": [
+      "Medicine",
+      "Knife-fighting",
+      "History"
+     ],
+     "talents": [
+      "Common Folk",
+      "Unshakable"
+     ],
+     "domains": [
+      "Survival",
+      "Splendor"
+     ],
+     "cards": [
+      "Field Dressing",
+      "Mending Touch"
+     ],
+     "drive": "Cure",
+     "driveDetail": "The shaking sickness that took my teacher",
+     "flaws": [
+      "Secretive",
+      "Guilt"
+     ],
+     "weapons": [
+      "Twisted Dagger",
+      "Rune Shield"
+     ],
+     "armor": "Leather Armor",
+     "carrier": "Satchel",
+     "items": [
+      "Medicine",
+      "Field Medic's Folio"
+     ],
+     "tip": "She can heal in a fight, after a fight and at camp. The Twisted Dagger rolls Intellect, so the same Stat does the healing and the stabbing."
+    },
+    "effigist": {
+     "name": "Obi Threadneedle",
+     "pronouns": "he/him",
+     "ancestry": "Golem",
+     "community": "A dollmaker's shop with a bell on the door",
+     "background": "Toy mender",
+     "look": "A small stitched golem with button eyes and very careful hands.",
+     "concept": "A dollmaker made him, then grew old. Obi keeps the shop's last promise: every lost soul gets a doll, and nobody is thrown away.",
+     "version": "Dollmaker",
+     "picks": [
+      "Necropath"
+     ],
+     "traits": [
+      "Patient",
+      "Gentle",
+      "Curious"
+     ],
+     "training": [
+      "Tailoring",
+      "Rituals",
+      "Carpentry"
+     ],
+     "talents": [
+      "Grave Sense",
+      "Purposeful Make"
+     ],
+     "domains": [
+      "Anima",
+      "Scourge"
+     ],
+     "cards": [
+      "The Gift of Life",
+      "Mind Pressure"
+     ],
+     "drive": "Requiem",
+     "driveDetail": "The old dollmaker who made me",
+     "flaws": [
+      "Gullible",
+      "Detachment"
+     ],
+     "weapons": [
+      "Wand",
+      "Focus Runes"
+     ],
+     "armor": "Mage Robes",
+     "carrier": "Satchel",
+     "items": [
+      "Seamster's Kit",
+      "Pious Supplies"
+     ],
+     "tip": "A Necropath can simply ask the dead what happened, which makes him a fine detective too. Decide how you feel about what goes in the dolls."
+    },
+    "esper": {
+     "name": "Juno Hale",
+     "pronouns": "she/her",
+     "ancestry": "Human",
+     "community": "An orphanage with thin walls",
+     "background": "Card player",
+     "look": "A pale girl with dark circles under her eyes and a coin that floats around her fingers.",
+     "concept": "She has heard other people's thoughts since she was 6, and most of them are boring. She got rich at cards and is trying to be better than that.",
+     "version": "Psychic",
+     "picks": [
+      "Psychokinesis",
+      "Telepathy"
+     ],
+     "traits": [
+      "Calm",
+      "Blunt",
+      "Watchful"
+     ],
+     "training": [
+      "Sensing Magic",
+      "Gambling",
+      "Lying"
+     ],
+     "talents": [
+      "Inner Compass",
+      "Unshakable"
+     ],
+     "domains": [
+      "Will",
+      "Pulse"
+     ],
+     "cards": [
+      "Mind Spike",
+      "Force Ball"
+     ],
+     "drive": "Belonging",
+     "driveDetail": "Anyone who isn't scared of me",
+     "flaws": [
+      "Withdrawal",
+      "Secretive"
+     ],
+     "weapons": [
+      "Wand",
+      "Orb"
+     ],
+     "armor": "Mage Robes",
+     "carrier": "Satchel",
+     "items": [
+      "Medicine",
+      "Smelling Salts"
+     ],
+     "tip": "Psychokinesis is for things and Telepathy is for people. Between them, she can touch almost anything without moving."
+    },
+    "fixer": {
+     "name": "Silk Tallow",
+     "pronouns": "he/him",
+     "ancestry": "Tiefling",
+     "community": "A night market that moves every week",
+     "background": "Go-between",
+     "look": "A thin, horned man in a very good suit with a very worn lining.",
+     "concept": "He doesn't own much, but he knows who does. Whatever you need, Silk knows someone, and that someone owes him.",
+     "version": "Networker",
+     "picks": [
+      "The Fence",
+      "The Informant"
+     ],
+     "traits": [
+      "Charming",
+      "Calm",
+      "Sly"
+     ],
+     "training": [
+      "Haggling",
+      "Lying",
+      "Local Lore"
+     ],
+     "talents": [
+      "Open Doors",
+      "Devil's Bargain"
+     ],
+     "domains": [
+      "Wealth",
+      "Influence"
+     ],
+     "cards": [
+      "Charity",
+      "Smooth Operator"
+     ],
+     "drive": "Freedom",
+     "driveDetail": "The debt my father signed me into",
+     "flaws": [
+      "Secretive",
+      "Avarice"
+     ],
+     "weapons": [
+      "Rapier",
+      "Fighting Cloak"
+     ],
+     "armor": "Dueling Doublet",
+     "carrier": "Satchel",
+     "items": [
+      "Impostor's Kit",
+      "Provisions"
+     ],
+     "tip": "1 Contact gets things and 1 knows things. That covers most problems before anyone draws a sword."
+    },
+    "gadgeteer": {
+     "name": "Pip Cogsworth",
+     "pronouns": "he/him",
+     "ancestry": "Gnome",
+     "community": "A clockmakers' street that ticks all night",
+     "background": "Toy-maker's apprentice",
+     "look": "A small gnome with singed eyebrows and a belt that clinks when he walks.",
+     "concept": "He started out making toys. Then he wondered what else a spring could do. Pip has a gadget for that, and it will probably work this time.",
+     "version": "Tinkerer",
+     "picks": [
+      "Grapple Glove",
+      "Spark Rod",
+      "Spring Boots"
+     ],
+     "traits": [
+      "Curious",
+      "Cheerful",
+      "Stubborn"
+     ],
+     "training": [
+      "Tinkering",
+      "Clockwork",
+      "Lockpicking"
+     ],
+     "talents": [
+      "Jury-Rig",
+      "Pocket Find"
+     ],
+     "domains": [
+      "Carbon",
+      "Hazard"
+     ],
+     "cards": [
+      "Stim Pack",
+      "Keen Eye"
+     ],
+     "drive": "Glory",
+     "driveDetail": "The first flying machine that lands in 1 piece",
+     "flaws": [
+      "Careless",
+      "Restless"
+     ],
+     "weapons": [
+      "Runelock Pistol",
+      "Hand Runes"
+     ],
+     "armor": "Leather Armor",
+     "carrier": "Backpack",
+     "items": [
+      "Gearwright's Kit",
+      "Medicine"
+     ],
+     "tip": "He has 1 Gadget for fighting and 2 for getting around. When you make your own, cover different jobs like this, so you always have an answer."
+    },
+    "guardian": {
+     "name": "Bern Oakhand",
+     "pronouns": "he/him",
+     "ancestry": "Turtle-kin",
+     "community": "A fishing village behind a sea wall",
+     "background": "Door guard at a children's home",
+     "look": "A wide, slow-moving turtle-kin whose shell is covered in chalk drawings.",
+     "concept": "He watched the door of a children's home for 20 years and never let anything bad through it. He speaks softly and doesn't move for anyone.",
+     "version": "Bodyguard",
+     "picks": [
+      "Intercept",
+      "Unbending"
+     ],
+     "traits": [
+      "Loyal",
+      "Calm",
+      "Gentle"
+     ],
+     "training": [
+      "Shields",
+      "Lifting",
+      "Cooking"
+     ],
+     "talents": [
+      "Shell",
+      "Hardy Frame"
+     ],
+     "domains": [
+      "Aegis",
+      "Bastion"
+     ],
+     "cards": [
+      "Interpose",
+      "Iron Skin"
+     ],
+     "drive": "Guardianship",
+     "driveDetail": "The children who used to draw on my shell",
+     "flaws": [
+      "Soft-Hearted",
+      "Guilt"
+     ],
+     "weapons": [
+      "Longsword",
+      "Kite Shield"
+     ],
+     "armor": "Breastplate",
+     "carrier": "Backpack",
+     "items": [
+      "Medicine",
+      "Provisions"
+     ],
+     "tip": "Intercept lets him take a hit for anyone nearby, and Unbending makes that hit smaller. His whole plan is to be the one who gets hit."
+    },
+    "hunter": {
+     "name": "Fenna Greywatch",
+     "pronouns": "she/her",
+     "ancestry": "Bird-kin",
+     "community": "A cliffside village with more nests than houses",
+     "background": "Trapper",
+     "look": "An owl-faced hunter with gray feathers and a cloak that's the color of whatever is behind her.",
+     "concept": "A quiet trapper who has never lost a trail. She talks to her prey as she tracks it, and says sorry when she catches it.",
+     "version": "Stalker",
+     "picks": [
+      "Deadeye",
+      "Never Lose the Trail"
+     ],
+     "traits": [
+      "Patient",
+      "Watchful",
+      "Quiet"
+     ],
+     "training": [
+      "Archery",
+      "Tracking",
+      "Climbing"
+     ],
+     "talents": [
+      "Hawk's Eye",
+      "Lie in Wait"
+     ],
+     "domains": [
+      "Sharpshooter",
+      "Survival"
+     ],
+     "cards": [
+      "Steady Aim",
+      "Predator's Instinct"
+     ],
+     "drive": "Hunt",
+     "driveDetail": "The white stag that no one has ever caught",
+     "flaws": [
+      "Withdrawal",
+      "Suspicious"
+     ],
+     "weapons": [
+      "Longbow",
+      "Hatchet"
+     ],
+     "armor": "Leather Armor",
+     "carrier": "Backpack",
+     "items": [
+      "Snaremaker's Kit",
+      "Provisions"
+     ],
+     "tip": "She finds a high place, stays still and waits: Hawk's Eye, Lie in Wait and Steady Aim all reward that. Deadeye makes the shot count.",
+     "write": {
+      "Favored hunting ground": "Mountains"
+     }
+    },
+    "keeper": {
+     "name": "Cobb Hallowell",
+     "pronouns": "he/him",
+     "ancestry": "Human",
+     "community": "A foggy village with salt on every windowsill",
+     "background": "Gravedigger",
+     "look": "An old man in a long coat hung with iron nails, dried herbs and small bells.",
+     "concept": "The village gravedigger, who knows which graves need a second look. He's been laughed at all his life, and he's been right every time.",
+     "version": "Hedge Keeper",
+     "picks": [
+      "Salt and Iron",
+      "Threshold"
+     ],
+     "traits": [
+      "Cautious",
+      "Watchful",
+      "Stubborn"
+     ],
+     "training": [
+      "Local Lore",
+      "Religion",
+      "Digging"
+     ],
+     "talents": [
+      "Grave Sense",
+      "Unshakable"
+     ],
+     "domains": [
+      "Mystery",
+      "Daylight"
+     ],
+     "cards": [
+      "Read the Heart",
+      "Dawn Light"
+     ],
+     "drive": "Secret",
+     "driveDetail": "What I buried under the old oak",
+     "flaws": [
+      "Suspicious",
+      "Jumpy"
+     ],
+     "weapons": [
+      "Wand",
+      "Wooden Stake"
+     ],
+     "armor": "Gambeson",
+     "carrier": "Backpack",
+     "items": [
+      "Holy Water Vials",
+      "Medicine"
+     ],
+     "tip": "Salt and Iron is for fighting monsters, and Threshold keeps them out while you sleep. He's at his best when he knows what's coming."
+    },
+    "kingpin": {
+     "name": "Lady Vesper Crane",
+     "pronouns": "she/her",
+     "ancestry": "Ghostborn",
+     "community": "A drafty manor with unpaid bills",
+     "background": "Theater owner",
+     "look": "A pale woman in black lace, faintly see-through, who never raises her voice.",
+     "concept": "She died owing money, came back and collected instead. Her people run the theater district, and everyone there is a little better off for it.",
+     "version": "Boss",
+     "picks": [
+      "Street Eyes",
+      "Front Business"
+     ],
+     "traits": [
+      "Ambitious",
+      "Calm",
+      "Proud"
+     ],
+     "training": [
+      "Intimidation",
+      "Persuasion",
+      "Etiquette"
+     ],
+     "talents": [
+      "Dread Visage",
+      "Stand Tall"
+     ],
+     "domains": [
+      "Dominance",
+      "Wealth"
+     ],
+     "cards": [
+      "Weight of Authority",
+      "Coin Toss"
+     ],
+     "drive": "Sovereignty",
+     "driveDetail": "The theater district, every street and stage of it",
+     "flaws": [
+      "Proud",
+      "Grudge-Holder"
+     ],
+     "weapons": [
+      "Scepter",
+      "Fighting Cloak"
+     ],
+     "armor": "Dueling Doublet",
+     "carrier": "Satchel",
+     "items": [
+      "Impostor's Kit",
+      "Provisions"
+     ],
+     "tip": "She lets her people do the work. Street Eyes finds anyone, and Front Business keeps her out of prison. Decide early what your Organization won't do.",
+     "write": {
+      "The Organization": "The Velvet Curtain, who run the theater district"
+     }
+    },
+    "marksman": {
+     "name": "Tansy Loudwell",
+     "pronouns": "she/her",
+     "ancestry": "Rabbit-kin",
+     "community": "A market town where everyone knew her voice",
+     "background": "Town crier and bell-ringer",
+     "look": "A long-eared rabbit woman in a crier's red coat, with a hand bell on her belt and its clapper wrapped in cloth.",
+     "concept": "A town crier with the best ears and the best aim in the county. She can hear a lie from across the street, and hit the liar's hat.",
+     "version": "Sharpshooter",
+     "picks": [
+      "Precise Shot",
+      "Trick Shot"
+     ],
+     "traits": [
+      "Watchful",
+      "Blunt",
+      "Proud"
+     ],
+     "training": [
+      "Archery",
+      "Listening",
+      "Climbing"
+     ],
+     "talents": [
+      "Spring Heel",
+      "Quick Reflexes"
+     ],
+     "domains": [
+      "Sharpshooter",
+      "Chance"
+     ],
+     "cards": [
+      "Steady Aim",
+      "Double Take"
+     ],
+     "drive": "Vindication",
+     "driveDetail": "They say I rang the false alarm. I didn't",
+     "flaws": [
+      "Suspicious",
+      "Proud"
+     ],
+     "weapons": [
+      "Longbow",
+      "Small Dagger"
+     ],
+     "armor": "Leather Armor",
+     "carrier": "Backpack",
+     "items": [
+      "Provisions",
+      "Adventuring Gear"
+     ],
+     "tip": "Precise Shot and Trick Shot do more than hurt: she can knock a sword away or cut a rope. Double Take is there for the shot that has to land."
+    },
+    "marshal": {
+     "name": "Captain Rhea Holt",
+     "pronouns": "she/her",
+     "ancestry": "Human",
+     "community": "A border fort where the wind never stops",
+     "background": "Sergeant of the watch",
+     "look": "A gray-haired woman with a straight back, a loud voice and a very old map case.",
+     "concept": "A retired sergeant who can't stop giving orders, mostly because they're good ones. She knows everyone's name by the second day.",
+     "version": "Captain",
+     "picks": [
+      "Focus Fire!",
+      "Hold!"
+     ],
+     "traits": [
+      "Stern",
+      "Loyal",
+      "Calm"
+     ],
+     "training": [
+      "Leading",
+      "Swordplay",
+      "Navigation"
+     ],
+     "talents": [
+      "Stand Tall",
+      "Unshakable"
+     ],
+     "domains": [
+      "Strategy",
+      "Crown"
+     ],
+     "cards": [
+      "Sure Plan",
+      "Inspiration"
+     ],
+     "drive": "Service",
+     "driveDetail": "The people who follow me, all of them home by winter",
+     "flaws": [
+      "Stubborn",
+      "Secretive"
+     ],
+     "weapons": [
+      "Rapier",
+      "Round Shield"
+     ],
+     "armor": "Breastplate",
+     "carrier": "Backpack",
+     "items": [
+      "Wayfinder's Kit",
+      "Medicine"
+     ],
+     "tip": "She has 1 Order to attack with and 1 to defend with, so she's useful every round. Sure Plan rewards you for saying the plan out loud."
+    },
+    "mesmer": {
+     "name": "Lucien Vey",
+     "pronouns": "he/him",
+     "ancestry": "Elf",
+     "community": "A seaside town for the rich and tired",
+     "background": "Sleep doctor",
+     "look": "A soft-spoken elf in lilac gloves, with a silver pendant that's always moving.",
+     "concept": "He helped rich people fall asleep, and heard a lot of secrets while they did. His voice is kind. You'll notice later that you did what it said.",
+     "version": "Hypnotist",
+     "picks": [
+      "Sleep",
+      "Confess"
+     ],
+     "traits": [
+      "Charming",
+      "Calm",
+      "Patient"
+     ],
+     "training": [
+      "Persuasion",
+      "Spellshaping",
+      "Medicine"
+     ],
+     "talents": [
+      "Fearsome or Alluring",
+      "Mimic"
+     ],
+     "domains": [
+      "Will",
+      "Grace"
+     ],
+     "cards": [
+      "Book of Slumber",
+      "Heartsong"
+     ],
+     "drive": "Atonement",
+     "driveDetail": "The secret I sold, and the family it ruined",
+     "flaws": [
+      "Guilt",
+      "Secretive"
+     ],
+     "weapons": [
+      "Bladed Fan",
+      "Perfume Bottle"
+     ],
+     "armor": "Dueling Doublet",
+     "carrier": "Satchel",
+     "items": [
+      "Impostor's Kit",
+      "Medicine"
+     ],
+     "tip": "Sleep ends a problem and Confess explains it. He looks for quiet moments, because Mesmerizing someone works best before the fight.",
+     "write": {
+      "Your focus": "A silver pendant"
+     }
+    },
+    "metamorph": {
+     "name": "Tassan Wildcoat",
+     "pronouns": "they/them",
+     "ancestry": "Human",
+     "community": "A traveling fair",
+     "background": "Animal-act performer",
+     "look": "A restless person whose eyes are never the same color twice.",
+     "concept": "They could never decide what to be, so they stopped trying. Claws on Monday, wings on Tuesday. Tassan still answers to the same whistle.",
+     "version": "Shapeshifter",
+     "picks": [],
+     "traits": [
+      "Curious",
+      "Cheerful",
+      "Reckless"
+     ],
+     "training": [
+      "Spellshaping",
+      "Climbing",
+      "Animal Handling"
+     ],
+     "talents": [
+      "Sinking Claws",
+      "Spring Heel"
+     ],
+     "domains": [
+      "Wilds",
+      "Primordial"
+     ],
+     "cards": [
+      "Nature's Claws",
+      "Primordial Burst"
+     ],
+     "drive": "Awakening",
+     "driveDetail": "A person is what they do, not what they look like",
+     "flaws": [
+      "Restless",
+      "Rash"
+     ],
+     "weapons": [
+      "Club",
+      "Bundle of Javelins"
+     ],
+     "armor": "Quilted Clothing",
+     "carrier": "Backpack",
+     "items": [
+      "Provisions",
+      "Medicine"
+     ],
+     "tip": "Start with simple changes: claws to fight, gills to swim, long legs to jump. Sinking Claws makes their bare hands a real weapon at any time."
+    },
+    "monk": {
+     "name": "Brother Oswin",
+     "pronouns": "he/him",
+     "ancestry": "Goat-kin",
+     "community": "A mountain monastery that makes very good cheese",
+     "background": "Monastery cook",
+     "look": "A round, bearded goat-kin in a patched brown robe, usually smiling.",
+     "concept": "He left the monastery to see if its rules still work in the real world. So far they do. He won't lie, he won't kill, and he always makes enough soup.",
+     "version": "Teacher",
+     "picks": [
+      "Vow of Mercy",
+      "Vow of Truth"
+     ],
+     "traits": [
+      "Gentle",
+      "Honest",
+      "Patient"
+     ],
+     "training": [
+      "Brawling",
+      "Cooking",
+      "Medicine"
+     ],
+     "talents": [
+      "Unshakable",
+      "Common Folk"
+     ],
+     "domains": [
+      "Breath",
+      "Primordial"
+     ],
+     "cards": [
+      "Inner Force Strikes",
+      "Aura Shift"
+     ],
+     "drive": "Peace",
+     "driveDetail": "Two villages that have feuded over a well for 60 years",
+     "flaws": [
+      "Gullible",
+      "Soft-Hearted"
+     ],
+     "weapons": [
+      "Shortspear",
+      "Bundle of Javelins"
+     ],
+     "armor": "Gambeson",
+     "carrier": "Backpack",
+     "items": [
+      "Provisions",
+      "Medicine"
+     ],
+     "tip": "Choose Vows you'll enjoy keeping, because they come up all the time. His make him a peacemaker who can still fight."
+    },
+    "outlander": {
+     "name": "Kestrel Marsh",
+     "pronouns": "they/them",
+     "ancestry": "Frog-kin",
+     "community": "A stilt-house village in the deep swamp",
+     "background": "Swamp guide",
+     "look": "A wiry, mud-green frog-kin with a wide straw hat and no shoes.",
+     "concept": "They grew up where the map runs out. Kestrel can eat anything, sleep anywhere and find the way home in the dark.",
+     "version": "Drifter",
+     "picks": [
+      "Sand in the Eyes",
+      "Skirmisher"
+     ],
+     "traits": [
+      "Stubborn",
+      "Watchful",
+      "Blunt"
+     ],
+     "training": [
+      "Foraging",
+      "Swimming",
+      "Hunting"
+     ],
+     "talents": [
+      "Cast-Iron Gut",
+      "Never Lost"
+     ],
+     "domains": [
+      "Survival",
+      "Sweat"
+     ],
+     "cards": [
+      "Read the Trail",
+      "Nice Footwork!"
+     ],
+     "drive": "Exploration",
+     "driveDetail": "The city that's said to sleep under the swamp",
+     "flaws": [
+      "Savage",
+      "Withdrawal"
+     ],
+     "weapons": [
+      "Machete",
+      "Bundle of Javelins"
+     ],
+     "armor": "Gambeson",
+     "carrier": "Backpack",
+     "items": [
+      "Wayfinder's Kit",
+      "Bedroll"
+     ],
+     "tip": "They blind a foe with Sand in the Eyes, hit it and dance away with Skirmisher. Out of a fight, they keep the whole group fed and on the path."
+    },
+    "planewalker": {
+     "name": "Vesper Lumen",
+     "pronouns": "she/her",
+     "ancestry": "Windkin",
+     "community": "A town where 1 door sometimes opens on somewhere else",
+     "background": "Mapmaker",
+     "look": "A light-footed woman whose scarf moves in a wind nobody else feels.",
+     "concept": "A mapmaker who opened the wrong door and drew what she saw. Nobody believed the map, so she's going back to check it.",
+     "version": "Traveler",
+     "picks": [
+      "The Astral Sea",
+      "The Mirror World"
+     ],
+     "traits": [
+      "Curious",
+      "Calm",
+      "Bold"
+     ],
+     "training": [
+      "Navigation",
+      "Arcana",
+      "Drawing"
+     ],
+     "talents": [
+      "Mist Step",
+      "Never Lost"
+     ],
+     "domains": [
+      "Aether",
+      "Journey"
+     ],
+     "cards": [
+      "Aether Chaos Bolt",
+      "Step Between Moments"
+     ],
+     "drive": "Exploration",
+     "driveDetail": "The 7th door, which I've only seen from the outside",
+     "flaws": [
+      "Restless",
+      "Careless"
+     ],
+     "weapons": [
+      "Wand",
+      "Boomerang"
+     ],
+     "armor": "Mage Robes",
+     "carrier": "Backpack",
+     "items": [
+      "Wayfinder's Kit",
+      "Provisions"
+     ],
+     "tip": "Both of her Planes are for looking where she shouldn't, so she's the group's scout. Mist Step gets her out again when somebody looks back."
+    },
+    "rider": {
+     "name": "Dunya Windmere",
+     "pronouns": "she/her",
+     "ancestry": "Human",
+     "community": "Horse-herders on the open plains",
+     "background": "Message rider",
+     "look": "A bow-legged young woman with windburned cheeks and horsehair on everything she owns.",
+     "concept": "A message rider who trusts her horse more than most people. If Bramble doesn't like you, neither does she.",
+     "version": "Knight",
+     "picks": [
+      "Warhorse",
+      "Sure-Footed"
+     ],
+     "traits": [
+      "Bold",
+      "Loyal",
+      "Cheerful"
+     ],
+     "training": [
+      "Riding",
+      "Spears",
+      "Animal Handling"
+     ],
+     "talents": [
+      "Charging Stride",
+      "Wild Kinship"
+     ],
+     "domains": [
+      "Velocity",
+      "Valor"
+     ],
+     "cards": [
+      "Reflexive Blur",
+      "I Am Your Shield"
+     ],
+     "drive": "Love",
+     "driveDetail": "My sister, who runs the farm without me",
+     "flaws": [
+      "Rash",
+      "Restless"
+     ],
+     "weapons": [
+      "Spear",
+      "Lasso"
+     ],
+     "armor": "Breastplate",
+     "carrier": "Backpack",
+     "items": [
+      "Provisions",
+      "Bedroll"
+     ],
+     "tip": "She charges, hits hard with Warhorse and Charging Stride, and rides on. Sure-Footed means bad ground never stops her.",
+     "write": {
+      "Mount": "Bramble, a gray warhorse who bites"
+     }
+    },
+    "runescribe": {
+     "name": "Sten Hallvard",
+     "pronouns": "he/him",
+     "ancestry": "Earthkin",
+     "community": "A village at the foot of standing stones",
+     "background": "Stonecutter",
+     "look": "A gray-skinned, square-shouldered man with a chisel behind his ear.",
+     "concept": "A stonecutter who copied an old mark and watched the stone light up. He's slow, careful and never in a hurry to finish a sentence.",
+     "version": "Scribe",
+     "picks": [
+      "Rune of Warding",
+      "Rune of Binding"
+     ],
+     "traits": [
+      "Patient",
+      "Calm",
+      "Stubborn"
+     ],
+     "training": [
+      "Stonecutting",
+      "Spellcraft",
+      "History"
+     ],
+     "talents": [
+      "Maker's Eye",
+      "Stamina"
+     ],
+     "domains": [
+      "Arcana",
+      "Marvel"
+     ],
+     "cards": [
+      "Rune Ward",
+      "Runic Shot"
+     ],
+     "drive": "Understanding",
+     "driveDetail": "Who carved the first stones, and why they stopped",
+     "flaws": [
+      "Sluggish",
+      "Proud"
+     ],
+     "weapons": [
+      "Wand",
+      "Rune Shield"
+     ],
+     "armor": "Mage Robes",
+     "carrier": "Backpack",
+     "items": [
+      "Stoneshaper's Kit",
+      "Medicine"
+     ],
+     "tip": "Warding goes on a friend and Binding goes on the floor. If he has a moment before a fight, he has already half won it."
+    },
+    "saboteur": {
+     "name": "Jinx Marrowby",
+     "pronouns": "they/them",
+     "ancestry": "Goblin",
+     "community": "A town of canals and rusty bridges",
+     "background": "Demolition crew",
+     "look": "A soot-smudged goblin with 9 fingers and a grin.",
+     "concept": "They used to knock down old buildings for the city. Jinx loves the quiet second before the boom, and always checks that everyone is out first.",
+     "version": "Bomber",
+     "picks": [
+      "Breaching Charge",
+      "Tripwire"
+     ],
+     "traits": [
+      "Sly",
+      "Patient",
+      "Cheerful"
+     ],
+     "training": [
+      "Sneaking",
+      "Spotting Traps",
+      "Carpentry"
+     ],
+     "talents": [
+      "Trap Savvy",
+      "Squeeze Through"
+     ],
+     "domains": [
+      "Hazard",
+      "Midnight"
+     ],
+     "cards": [
+      "Keen Eye",
+      "Pick and Pull"
+     ],
+     "drive": "Liberation",
+     "driveDetail": "My old crew, locked up for a job we didn't do",
+     "flaws": [
+      "Gambler",
+      "Careless"
+     ],
+     "weapons": [
+      "Hunting Bow",
+      "Bullseye Lantern"
+     ],
+     "armor": "Leather Armor",
+     "carrier": "Backpack",
+     "items": [
+      "Thieves' Supplies",
+      "Snaremaker's Kit"
+     ],
+     "tip": "Breaching Charge makes a door where there isn't one, and Tripwire guards the way out. They win fights by getting there first."
+    },
+    "savant": {
+     "name": "Tobbin Fairwager",
+     "pronouns": "he/him",
+     "ancestry": "Halfling",
+     "community": "A crowded house with 11 cousins in it",
+     "background": "Contract-checker and wager judge",
+     "look": "A curly-haired halfling in a waistcoat, with a pencil behind each ear and 1 lucky button that doesn't match.",
+     "concept": "He reads the small print other people skip. Tobbin can spot a crooked deal, a loaded die or an unlocked window from across the room.",
+     "version": "Expert",
+     "picks": [
+      "notice hidden details",
+      "read people and social dynamics",
+      "create or exploit a distraction"
+     ],
+     "traits": [
+      "Sly",
+      "Curious",
+      "Cheerful"
+     ],
+     "training": [
+      "Haggling",
+      "Sneaking",
+      "Lockpicking"
+     ],
+     "talents": [
+      "Pocket Find",
+      "Open Doors"
+     ],
+     "domains": [
+      "Tact",
+      "Midnight"
+     ],
+     "cards": [
+      "Where It Is Needed",
+      "Pick and Pull"
+     ],
+     "drive": "Fortune",
+     "driveDetail": "Enough Coin to buy back the family house",
+     "flaws": [
+      "Gambler",
+      "Boastful"
+     ],
+     "weapons": [
+      "Hunting Bow",
+      "Bullseye Lantern"
+     ],
+     "armor": "Leather Armor",
+     "carrier": "Backpack",
+     "items": [
+      "Thieves' Supplies",
+      "Medicine"
+     ],
+     "tip": "His 3 Cunning Skills cover looking, talking and slipping away, so one of them nearly always fits. The Hunting Bow rolls Cunning, his best Stat."
+    },
+    "scientist": {
+     "name": "Professor Elian Fizz",
+     "pronouns": "he/him",
+     "ancestry": "Gnome",
+     "community": "A university town that smells of old paper",
+     "background": "Lecturer nobody listened to",
+     "look": "A wild-haired gnome with 3 pairs of spectacles and chalk on his sleeves.",
+     "concept": "He was laughed out of the lecture hall, so he went to find proof. Everything is an experiment, including you. Please hold this.",
+     "version": "Researcher",
+     "picks": [
+      "Chemistry",
+      "Biology"
+     ],
+     "traits": [
+      "Curious",
+      "Blunt",
+      "Honest"
+     ],
+     "training": [
+      "Medicine",
+      "Arcana",
+      "Brewing"
+     ],
+     "talents": [
+      "Maker's Eye",
+      "Inner Compass"
+     ],
+     "domains": [
+      "Marvel",
+      "Carbon"
+     ],
+     "cards": [
+      "Runic Shot",
+      "Slime Generator"
+     ],
+     "drive": "Revelation",
+     "driveDetail": "Why some ruins hum at night",
+     "flaws": [
+      "Arrogant",
+      "Careless"
+     ],
+     "weapons": [
+      "Runelock Pistol",
+      "Parrying Dagger"
+     ],
+     "armor": "Leather Armor",
+     "carrier": "Backpack",
+     "items": [
+      "Gearwright's Kit",
+      "Bag of Books"
+     ],
+     "tip": "Biology tells him what a creature is, and Chemistry gives him something to do about it. Guess out loud and often. Being right makes him strong."
+    },
+    "shaman": {
+     "name": "Tallis Reed",
+     "pronouns": "they/them",
+     "ancestry": "Earthkin",
+     "community": "A river village that moves with the floods",
+     "background": "Weather-watcher",
+     "look": "A mossy-haired, barefoot person with a voice like slow water.",
+     "concept": "They tell the village when the river will rise, because the river tells them first. Tallis is polite to rain, rocks and most people.",
+     "version": "Speaker",
+     "picks": [
+      "Spirit of Water",
+      "Spirit of Green Things"
+     ],
+     "traits": [
+      "Gentle",
+      "Patient",
+      "Devout"
+     ],
+     "training": [
+      "Channeling",
+      "Herbalism",
+      "Foraging"
+     ],
+     "talents": [
+      "Wild Kinship",
+      "Trance"
+     ],
+     "domains": [
+      "Wilds",
+      "Elements"
+     ],
+     "cards": [
+      "Nature's Focus",
+      "Control Element"
+     ],
+     "drive": "Advocacy",
+     "driveDetail": "The river. Somebody has to speak for it",
+     "flaws": [
+      "Hesitant",
+      "Soft-Hearted"
+     ],
+     "weapons": [
+      "Shortspear",
+      "Torch"
+     ],
+     "armor": "Gambeson",
+     "carrier": "Backpack",
+     "items": [
+      "Pious Supplies",
+      "Provisions"
+     ],
+     "tip": "Water heals and Green Things grab hold, so they can help a friend or stop a foe. Talk to the land out loud, and let the Oracle answer.",
+     "write": {
+      "Your land": "A river delta"
+     }
+    },
+    "showman": {
+     "name": "Maximilian Dazzle",
+     "pronouns": "he/him",
+     "ancestry": "Ape-kin",
+     "community": "A circus that never stopped moving",
+     "background": "Trapeze artist",
+     "look": "A long-armed ape-kin in a gold waistcoat, with a voice that fills a field.",
+     "concept": "The loudest man in any town, and the first to clap for someone else. Every fight needs an announcer, and he has volunteered.",
+     "version": "Ringmaster",
+     "picks": [
+      "Crowd Pleaser",
+      "Big Finish"
+     ],
+     "traits": [
+      "Bold",
+      "Charming",
+      "Cheerful"
+     ],
+     "training": [
+      "Performing",
+      "Acrobatics",
+      "Persuasion"
+     ],
+     "talents": [
+      "Quick Instincts",
+      "Rooftop Runner"
+     ],
+     "domains": [
+      "Flair",
+      "Influence"
+     ],
+     "cards": [
+      "Bloodied Smile",
+      "Smooth Operator"
+     ],
+     "drive": "Glory",
+     "driveDetail": "A show so good that kings buy tickets",
+     "flaws": [
+      "Boastful",
+      "Proud"
+     ],
+     "weapons": [
+      "Whip",
+      "Fighting Cloak"
+     ],
+     "armor": "Dueling Doublet",
+     "carrier": "Backpack",
+     "items": [
+      "Artist's Satchel",
+      "Medicine"
+     ],
+     "tip": "Crowd Pleaser earns Hype from your friends' best moments, and Big Finish spends it on 1 huge hit. Describe everything. That's the job."
+    },
+    "tamer": {
+     "name": "Juniper Moss",
+     "pronouns": "she/her",
+     "ancestry": "Giantkin",
+     "community": "A ranger's lodge deep in the hills",
+     "background": "Stable hand",
+     "look": "A very tall, very quiet girl with leaves in her hair and a bear asleep on her feet.",
+     "concept": "She found a bear cub in a snowstorm and they've shared a blanket ever since. She's shy with people. Biscuit isn't.",
+     "version": "Beastmaster",
+     "picks": [
+      "Huge",
+      "Good Boy"
+     ],
+     "traits": [
+      "Gentle",
+      "Loyal",
+      "Patient"
+     ],
+     "training": [
+      "Animal Handling",
+      "Tracking",
+      "Foraging"
+     ],
+     "talents": [
+      "Wild Kinship",
+      "Scent Tracker"
+     ],
+     "domains": [
+      "Sage",
+      "Crest"
+     ],
+     "cards": [
+      "Nature's Tongue",
+      "Heroic Strike"
+     ],
+     "drive": "Belonging",
+     "driveDetail": "A place with room for a bear",
+     "flaws": [
+      "Soft-Hearted",
+      "Withdrawal"
+     ],
+     "weapons": [
+      "Shortspear",
+      "Lasso"
+     ],
+     "armor": "Gambeson",
+     "carrier": "Backpack",
+     "items": [
+      "Provisions",
+      "Medicine"
+     ],
+     "tip": "Biscuit can carry friends and break down doors, and petting him helps everyone feel better. Give your Beast a personality as well as Traits.",
+     "write": {
+      "Beast": "Biscuit, a brown bear"
+     }
+    },
+    "warrior": {
+     "name": "Hapu Goldrow",
+     "pronouns": "he/him",
+     "ancestry": "Ox-kin",
+     "community": "A farming village on a river bend",
+     "background": "Fence-builder and harvest guard",
+     "look": "A towering ox-headed farmer in an embroidered harvest coat, with bright thread wound around both horns.",
+     "concept": "A gentle farmer who builds fences for a living and stands in front of them when trouble comes. He hits like a falling tree and cries at weddings.",
+     "version": "Weapon Master",
+     "picks": [
+      "Heavyhitter"
+     ],
+     "traits": [
+      "Warm",
+      "Stubborn",
+      "Brave"
+     ],
+     "training": [
+      "Hammers",
+      "Farm Work",
+      "Brawling"
+     ],
+     "talents": [
+      "Hardy Frame",
+      "Break the Line"
+     ],
+     "domains": [
+      "Blade",
+      "Valor"
+     ],
+     "cards": [
+      "Not Good Enough",
+      "I Am Your Shield"
+     ],
+     "drive": "Guardianship",
+     "driveDetail": "My home village and everyone in it",
+     "flaws": [
+      "Soft-Hearted",
+      "Stubborn"
+     ],
+     "weapons": [
+      "Maul",
+      "Bundle of Javelins"
+     ],
+     "armor": "Breastplate",
+     "carrier": "Backpack",
+     "items": [
+      "Provisions",
+      "Bedroll"
+     ],
+     "tip": "Heavyhitter wants a two-handed weapon, so he swings a Maul. The Javelins are for anything he can't walk up to."
+    },
+    "weaver": {
+     "name": "Radka Threepines",
+     "pronouns": "they/them",
+     "ancestry": "Plantfolk",
+     "community": "A forest hamlet of 4 households",
+     "background": "Hedge scholar, taught half by books and half by weather",
+     "look": "A tall, bark-skinned scholar with pine needles for hair and ink on every finger.",
+     "concept": "A shy scholar who grew up in the woods and read every book that passed through them. They take notes on everything, even mid-fight.",
+     "version": "Scholar",
+     "picks": [
+      "Amplified",
+      "Divination",
+      "Evocation"
+     ],
+     "traits": [
+      "Curious",
+      "Cautious",
+      "Patient"
+     ],
+     "training": [
+      "Arcana",
+      "Spellcraft",
+      "Foraging"
+     ],
+     "talents": [
+      "Unshakable",
+      "Stamina"
+     ],
+     "domains": [
+      "Weave",
+      "Arcana"
+     ],
+     "cards": [
+      "Tome of Bolts",
+      "Rune Ward"
+     ],
+     "drive": "Understanding",
+     "driveDetail": "Why magic is stronger in some places than others",
+     "flaws": [
+      "Restless",
+      "Nightmares"
+     ],
+     "weapons": [
+      "Greatstaff",
+      "Hand Runes"
+     ],
+     "armor": "Mage Robes",
+     "carrier": "Satchel",
+     "items": [
+      "Bag of Books",
+      "Medicine"
+     ],
+     "tip": "Evocation is for fighting and Divination is for finding things out, and they can swap either one at camp. Amplified makes every Spell hurt more."
+    },
+    "witch": {
+     "name": "Hester Blackthorn",
+     "pronouns": "she/her",
+     "ancestry": "Human",
+     "community": "A cottage people only visit after dark",
+     "background": "Midwife",
+     "look": "A sharp-eyed old woman with a crooked hat and spotless boots.",
+     "concept": "The village comes to her for babies, warts and revenge. She's fair about all 3. Be polite and take your hat off.",
+     "version": "Hex-Witch",
+     "picks": [
+      "Fester",
+      "Baleful Gaze"
+     ],
+     "traits": [
+      "Blunt",
+      "Sly",
+      "Patient"
+     ],
+     "training": [
+      "Herbalism",
+      "Spellcraft",
+      "Medicine"
+     ],
+     "talents": [
+      "Dread Visage",
+      "Devil's Bargain"
+     ],
+     "domains": [
+      "Dread",
+      "Fate"
+     ],
+     "cards": [
+      "Blighting Strike",
+      "Stroke of Unluck"
+     ],
+     "drive": "Justice",
+     "driveDetail": "The landlord who let the bridge fall",
+     "flaws": [
+      "Grudge-Holder",
+      "Secretive"
+     ],
+     "weapons": [
+      "Casting Dagger",
+      "Focus Runes"
+     ],
+     "armor": "Mage Robes",
+     "carrier": "Satchel",
+     "items": [
+      "Alchemical Vials",
+      "Medicine"
+     ],
+     "tip": "Baleful Gaze starts the Suffering and Fester makes it worse. Curse first, then wait. That's the whole trick."
     }
    }
   }

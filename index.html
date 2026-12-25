@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798161552249">
+<meta name="bh-build" content="1798168046065">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1634,6 +1634,23 @@ body.compact .cguide{display:none}
   .cw-edge { display: none; }
 }
 
+/* ---------- Example characters ---------- */
+.dialog.example-box { max-width: min(980px, 97vw); max-height: min(92vh, 92dvh); }
+.ex { display: grid; gap: 12px; padding: 2px 4px 0; }
+.ex-nav { display: flex; gap: 8px; } .ex-nav select { flex: 1; min-width: 0; min-height: 42px; } .ex-nav .btn { min-width: 44px; font-size: 20px; line-height: 1; }
+.ex-head { display: flex; gap: 14px; align-items: center; } .ex-head .cm-glyph { width: 58px; height: 58px; } .ex-head > div { min-width: 0; }
+.ex-head h2 { margin: 0; font: 700 clamp(23px, 4.5vw, 32px)/1.15 Cinzel, var(--caps); color: var(--ink); overflow-wrap: anywhere; } .ex-head h2:focus { outline: none !important; box-shadow: none; }
+.ex-sub { font-size: 15px; } .ex-concept { margin: 0; font-size: 18px; line-height: 1.45; } .ex-why { margin: 0; padding: 10px 14px; border-left: 4px solid var(--gold); background: color-mix(in srgb, var(--gold) 12%, transparent); font-size: 15.5px; line-height: 1.45; }
+.ex-stats { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; } .ex-stats > div { display: grid; justify-items: center; padding: 8px 2px; border: 1.5px solid var(--rule); border-radius: 10px; } .ex-stats b { font-size: 25px; line-height: 1.1; } .ex-stats span { font-size: 13px; } .ex-stats .key { border-color: var(--gold); background: color-mix(in srgb, var(--gold) 16%, transparent); }
+.ex-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; align-items: start; } .ex-grid > div { display: grid; gap: 12px; }
+.ex-box { padding: 11px 14px 13px; border: 1.5px solid var(--rule); border-radius: 10px; overflow-wrap: anywhere; } .ex-box h3 { margin: 0 0 5px; font: 700 18px/1.2 Cinzel, var(--caps); color: var(--ink); } .ex-box h4 { margin: 10px 0 4px; font-size: 14px; opacity: .8; } .ex-box h3 + h4 { margin-top: 2px; } .ex-box p { margin: 0 0 8px; line-height: 1.45; }
+.ex-box .ex-hint { margin: -2px 0 8px; font-size: 14px; opacity: .8; } .ex-said { font-style: italic; } .ex-box .ex-said { margin: 5px 0 0; } .ex-small { font-size: 13.5px; opacity: .8; }
+.ex .ex-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; } .ex .ex-list > li { margin: 0; padding: 0; } .ex .ex-list > li::before { content: none; } .ex .mv-rest { display: none; }
+.ex-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; } .ex-dl dt { font-weight: 700; } .ex-dl dd { margin: 0; }
+.ex-chips { display: flex; flex-wrap: wrap; gap: 7px; } .ex-chips span { padding: 4px 12px; border: 1.5px solid var(--rule); border-radius: 16px; font-weight: 600; }
+@media (max-width: 700px) { .ex-grid { grid-template-columns: minmax(0, 1fr); } .ex-stats { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .overlay:has(.example-box) { padding: 0; } .dialog.example-box { max-width: 100vw; width: 100vw; height: 100dvh; max-height: 100dvh; border-radius: 0; } }
+
 /* ---------- The character maker: one question at a time ---------- */
 .dialog.maker-box { max-width: min(760px, 97vw); max-height: min(92vh, 92dvh); }
 .cm-wrap { display: grid; gap: 10px; padding: 2px 4px 0; }
@@ -3232,7 +3249,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798161552249"></script>
+<script src="rules.js?v=1798168046065"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4367,7 +4384,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798161552249"></script>
+<script src="cloud.js?v=1798168046065"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -10859,7 +10876,7 @@ function creationGuideE2(s) {
   const done = steps.filter(x => x[1]).length;
   if (done === steps.length && !(s.guide && s.guide.keep)) return "";
   return `<div class="cguide"><div class="row" style="gap:8px"><b>Making your character</b><span class="chip ${done === steps.length ? "strong" : ""}">${done} / ${steps.length}</span>
-      <button class="btn small" data-action="cm-resume" style="margin-left:auto">One question at a time</button><button class="btn small outline" data-action="guide-hide">Hide guide</button></div>
+      <button class="btn small" data-action="cm-resume" style="margin-left:auto">One question at a time</button>${exampleOf(s.cls) ? `<button class="btn small outline" data-action="ex-open" data-cls="${escapeHtml(s.cls)}">See an example</button>` : ""}<button class="btn small outline" data-action="guide-hide">Hide guide</button></div>
     <div class="cguide-steps">${steps.map(([name, ok, t, sec, tp], i) => `<div class="cg-step ${ok ? "ok" : ""}">
       <span class="cg-n">${ok ? "✓" : i + 1}</span>${withTip(escapeHtml(name), tp || name)}
       <button class="btn small" data-action="guide-go" data-t="${t}" data-sec="${sec}">Go</button></div>`).join("")}</div></div>`;
@@ -15269,6 +15286,7 @@ document.addEventListener("click", e => {
   if (a.startsWith("n2-")) { n2Action(a, el); return; }
   if (a.startsWith("fs-")) { fsAction(a, el); return; }
   if (a.startsWith("cm-")) { makerAction(a, el); return; }
+  if (a.startsWith("ex-")) { exampleAction(a, el); return; }
 
   if (a === "dialog-close") {
     if (el.tagName === "BUTTON") askClose();
@@ -16319,6 +16337,7 @@ function cwPanel() {
       ${hope ? `<div class="cw-hope"><b>Level 3.</b> ${hope}</div>` : ""}
       <button type="button" class="btn cw-create" data-action="pick-class" data-cls="${escapeHtml(k.id)}">Create ${/^[aeiou]/i.test(k.name) ? "an" : "a"} ${escapeHtml(k.name)}</button>
       <button type="button" class="cw-guided" data-action="cm-class" data-cls="${escapeHtml(k.id)}">Or one question at a time</button>
+      ${exampleOf(k.id) ? `<button type="button" class="cw-guided" data-action="ex-open" data-cls="${escapeHtml(k.id)}">See ${escapeHtml(exampleAn("example " + k.name))}</button>` : ""}
     </div>
   </div>`;
 }
@@ -16341,7 +16360,7 @@ function classWheel() {
         <div class="cw-hub">${sel ? `<span class="cw-the">The</span><span class="cw-hubname">${escapeHtml(sel.name)}</span>` : `<span class="cw-hubname">Choose<br>a class</span>`}</div>
       </div>
       ${wip.length ? `<details class="cw-wip"${window.innerWidth > 700 || (sel && sel.done === false) ? " open" : ""}><summary class="cw-kicker small"><span>Unfinished classes</span></summary><div class="cw-strip">${wip.map(k => cwMed(k)).join("")}</div><div class="hint">You can still pick these and fill in the rest yourself.</div></details>` : ""}
-      <div class="cw-new"><span>New to Brightheart?</span><button type="button" class="cw-guided" data-action="cm-open">Help me make a character</button></div>
+      <div class="cw-new"><span>New to Brightheart?</span><button type="button" class="cw-guided" data-action="cm-open">Help me make a character</button>${Object.keys(EXAMPLES()).length ? `<button type="button" class="cw-guided" data-action="ex-open" data-cls="${escapeHtml(cwSel)}">See example characters</button>` : ""}</div>
     </div>
     <div class="cw-right" style="--panel-c:${escapeHtml(sel?.color || "#0b1d4f")}">${CW_EDGE}${cwPanel()}</div>
   </div>`;
@@ -16667,6 +16686,114 @@ document.addEventListener("input", e => {
   }
 });
 document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches?.("#maker .cm-field input[data-path]")) { e.preventDefault(); makerMove(1); } });
+
+/* ---------- Example characters: a finished Level 1 character for every class, to read or to copy ----------
+   They live in rules.js under ref.e2.examples as plain names. Each one is made with the maker's own questions, so an example
+   is always a legal character, and its rules text is always today's. */
+const EXAMPLES = () => E2R().examples || FILE_RULES?.ref?.e2?.examples || {};   // online rules saved before the examples existed don't hide them
+const exampleOf = cls => classById[cls] && EXAMPLES()[cls];
+const exampleAn = n => (/^[aeiou]/i.test(n) ? "an " : "a ") + n;
+/** Answers the maker's questions on the open sheet with an example's picks. Returns the names it couldn't use. */
+function exampleFill(x) {
+  const s = sheet(), e = e2(), missing = [], was = maker;
+  Object.assign(s, { name: x.name, pronouns: x.pronouns, ancestry: x.ancestry, look: x.look, notes: x.concept, driveDetail: x.driveDetail || "" });
+  s.exps = [{ type: "Community", text: x.community }, { type: "Background", text: x.background }];
+  e.pers = [...x.traits];
+  s.guide = { ...(s.guide || {}), maker: 1 };
+  maker = { fresh: false, style: "", at: "", all: false };
+  try {
+    const exact = { version: [x.version], traits: x.traits, training: x.training, talents: x.talents, domains: x.domains, drive: [x.drive], flaws: x.flaws, armor: [x.armor], weapons: x.weapons, carrier: [x.carrier], items: x.items, cards: x.cards };
+    const left = new Set(x.picks || []);
+    // One answer can open the next question, so the steps are read again after each.
+    for (let i = 0; i < makerSteps().length; i++) {
+      const st = makerSteps()[i], say = [...(st.fields || []), ...(st.more || [])];
+      if (["style", "class", "end"].includes(st.id)) continue;
+      if (st.set && st.id !== "ancestry") {
+        const want = exact[st.id] || [...left], ids = want.map(n => st.own ? n : st.opts.find(o => o.id === n || o.name === n)?.id);
+        if (exact[st.id]) want.forEach((n, j) => { if (!ids[j]) missing.push(n); });
+        const have = ids.filter(Boolean).slice(0, st.n);
+        if (!exact[st.id]) have.forEach(id => left.delete(st.opts.find(o => o.id === id)?.name));
+        if (have.length) st.set(have);
+      }
+      for (const f of say) { const v = (x.write || {})[f.label] ?? (st.id.startsWith("way") ? (x.write || {})[st.name] : ""); if (v) setField(f.path, v); }
+      const now = makerSteps()[i];
+      if (!makerDone(now)) { if (now.id !== "stats") missing.push(now.name); makerFill(now); }
+    }
+    missing.push(...left);
+    s.talentPick = s.talentPick || {};
+    s.talents.forEach((t, i) => { const v = (x.talentPick || {})[t]; if (v) setField(`talentPick.${i}`, v); });
+    s.quirks.forEach(q => { q.desc = R.quirks.find(y => y.name === q.name)?.desc || q.desc || ""; });
+    e.statsDone = true;
+  } finally { maker = was; }
+  return missing;
+}
+/** Makes an example out of sight, hands it to fn, and puts everything back as it was. */
+function exampleWith(cls, fn) {
+  const cur = currentId, id = "example";
+  characters[id] = { id, updated: 0, sheet: blankCharacter(cls) }; currentId = id;
+  try { e2(); const missing = exampleFill(exampleOf(cls)); return fn(sheet(), missing); }
+  finally { delete characters[id]; currentId = cur; }
+}
+function exampleHtml(cls) {
+  const x = exampleOf(cls), c = classById[cls];
+  return exampleWith(cls, (s, missing) => {
+    const e = e2(), was = maker; let steps;
+    maker = { fresh: false, style: "", at: "", all: false };
+    try { steps = makerSteps().map(st => ({ ...st, got: st.get ? st.get() : [], show: st.end ? "" : makerShow(st), said: [...(st.fields || []), ...(st.more || [])].map(f => [f.label, String(getField(f.path) ?? "").trim()]).filter(y => y[1]) })); }
+    finally { maker = was; }
+    const step = id => steps.find(y => y.id === id), text = t => t ? `<div class="cm-text rules">${e2fmt(makerText(t))}</div>` : "";
+    const item = (name, t, small = "") => `<li><b>${escapeHtml(name)}</b>${small ? ` <span class="ex-small">${escapeHtml(small)}</span>` : ""}${text(t)}</li>`;
+    const list = (id, small) => { const st = step(id); return (st?.got || []).map(g => { const o = st.opts.find(y => y.id === g) || { name: g }; return item(o.name, o.text, small ? small(o) : ""); }).join(""); };
+    const box = (title, html, hint = "") => html ? `<section class="ex-box"><h3>${escapeHtml(title)}</h3>${hint ? `<p class="ex-hint">${escapeHtml(hint)}</p>` : ""}${html}</section>` : "";
+    const ul = html => html ? `<ul class="ex-list">${html}</ul>` : "", chips = a => `<div class="ex-chips">${a.map(y => `<span>${escapeHtml(y)}</span>`).join("")}</div>`;
+    const common = new Set(["style", "class", "stats", "ancestry", "traits", "training", "talents", "domains", "cards", "drive", "flaws", "weapons", "armor", "carrier", "items", "name", "end"]);
+    const own = steps.filter(y => !common.has(y.id)).map(y => {
+      const said = y.said.map(([l, v]) => y.fields ? `<li><b>${escapeHtml(l)}:</b> ${escapeHtml(v)}</li>` : "").join(""), looks = !y.fields && y.said[0] ? `<p class="ex-said">${escapeHtml(y.said[0][1])}</p>` : "";
+      return `<h4>${escapeHtml(y.fields ? "In their own words" : y.name)}</h4>${ul(said || list(y.id))}${looks}`;
+    }).join("");
+    const drive = R.drives.find(d => d.name === s.drive), gear = [list("weapons"), list("armor"), item(step("carrier")?.show || "", ""), (step("items")?.got || []).map(n => item(n, String(step("items").opts.find(o => o.id === n)?.text || "").replace(/[^.]*:\s*$/, ""))).join("")].join("");
+    return `<p class="ex-concept"${missing.length ? ` data-missing="${escapeHtml(missing.join(", "))}"` : ""}>${escapeHtml(x.concept)}</p>
+      <p class="ex-why"><b>Why it works:</b> ${escapeHtml(x.tip)}</p>
+      <div class="ex-stats">${E2_STATS.map(st => `<div class="${e.key === st ? "key" : ""}"><b>${+e.stats[st] || 0}</b><span>${st}</span></div>`).join("")}</div>
+      <div class="ex-grid"><div>
+        ${box("Who they are", `<p>${escapeHtml(x.look)}</p><dl class="ex-dl"><dt>People</dt><dd>${escapeHtml(x.ancestry)}</dd><dt>Home</dt><dd>${escapeHtml(x.community)}</dd><dt>Before this</dt><dd>${escapeHtml(x.background)}</dd></dl>`)}
+        ${box("Traits", chips(x.traits), "How they act. When one fits, it adds a die.")}
+        ${box("Training", chips(e.train.filter(t => t.w).map(t => `${t.w} ${t.r}`)), "What they've learned. The number is the rank.")}
+        ${box("Drive", `<ul class="ex-list"><li><b>${escapeHtml(s.drive)}:</b> ${escapeHtml(x.driveDetail)}${text(drive?.pursue)}</li></ul>`)}
+        ${box("Flaws", ul(list("flaws")))}
+        ${box("Gear", ul(gear))}
+      </div><div>
+        ${box(`${c.name} picks`, own)}
+        ${box("Talents", ul(list("talents")))}
+        ${box("Domain cards", ul(list("cards", o => o.g)), "2 Domains, and 2 cards from them ready to use.")}
+      </div></div>`;
+  });
+}
+/** The dialog: one example at a time, with the other classes a tap away. */
+function exampleOpen(cls) {
+  const all = R.classes.filter(k => exampleOf(k.id)).sort((a, b) => a.name.localeCompare(b.name)); if (!all.length) return;
+  const c = all.find(k => k.id === cls) || all[0], x = exampleOf(c.id), i = all.indexOf(c), hp = Math.max(1, +c.hpBase || 8);
+  const go = (k, label, arrow) => `<button type="button" class="btn small outline" data-action="ex-open" data-cls="${escapeHtml(k.id)}" aria-label="${label}: ${escapeHtml(k.name)}">${arrow}</button>`;
+  const html = `<div class="ex" id="example" data-cls="${escapeHtml(c.id)}" style="--c:${escapeHtml(c.color || "#333")}">
+    <div class="ex-nav">${go(all.at(i - 1), "Previous class", "‹")}<select class="write" id="exPick" aria-label="Class">${all.map(k => `<option value="${escapeHtml(k.id)}"${k === c ? " selected" : ""}>${escapeHtml(k.name)}: ${escapeHtml(exampleOf(k.id).name)}</option>`).join("")}</select>${go(all[(i + 1) % all.length], "Next class", "›")}</div>
+    <header class="ex-head"><span class="cm-glyph">${cwGlyph(c)}</span><div><h2 tabindex="-1">${escapeHtml(x.name)}</h2><div class="ex-sub">${escapeHtml([x.pronouns, x.ancestry, `Level 1 ${c.name}`, x.version, hp + " HP"].filter(Boolean).join(" · "))}</div></div></header>
+    ${exampleHtml(c.id)}
+    <div class="cm-foot"><button type="button" class="btn outline" data-action="ex-own" data-cls="${escapeHtml(c.id)}">Make my own ${escapeHtml(c.name)}</button><span class="cm-right"><button type="button" class="btn" data-action="ex-copy" data-cls="${escapeHtml(c.id)}">Play ${escapeHtml(x.name)}</button></span></div></div>`;
+  const open = document.getElementById("example");
+  if (open) { open.outerHTML = html; document.getElementById("example").closest(".dialog").scrollTop = 0; }
+  else { closeDialog(); openDialog("Example characters", html, null, { wide: true, cls: "example-box" }); }
+  document.querySelector("#example h2")?.focus({ preventScroll: true });
+}
+function exampleAction(a, el) {
+  const cls = el.dataset.cls;
+  if (a === "ex-open") exampleOpen(cls);
+  else if (a === "ex-own") makerOpen({ cls });
+  else if (a === "ex-copy" && exampleOf(cls)) {
+    closeDialog(); newCharacter(cls); e2(); exampleFill(exampleOf(cls)); giveStartingGear();
+    setStatus(`${sheet().name} is yours now. Change anything you like`);
+  }
+}
+document.addEventListener("change", e => { if (e.target.id === "exPick") { exampleOpen(e.target.value); document.getElementById("exPick")?.focus({ preventScroll: true }); } });
 
 function insertFormatting(spec) {
   const box = $("#modal textarea");
