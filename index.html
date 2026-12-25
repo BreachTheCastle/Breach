@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798207281413">
+<meta name="bh-build" content="1798207415274">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3371,7 +3371,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798207281413"></script>
+<script src="rules.js?v=1798207415274"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4506,7 +4506,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798207281413"></script>
+<script src="cloud.js?v=1798207415274"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -5016,6 +5016,32 @@ function upgradeCharacter(s) {
     }
     const opt = RENAMED.options[s.cls];
     if (opt && s.move) { const fx = o => { for (const k in o) { const v = o[k]; if (typeof v === "string" && opt[v]) o[k] = opt[v]; else if (v && typeof v === "object") fx(v); } }; fx(s.move); }
+    // Aegis is part of Valor: its cards move to the matching Valor card with their marks and notes.
+    const JOINED = { from: "Aegis", to: "Valor", cards: {
+      "Bare Metal": "Bare Bones", "Interpose": "I Am Your Shield", "Kinetic Push": "Forceful Shove", "Commanding Bulk": "Bold Presence", "Impact Frame": "Body Basher",
+      "Tactical Rally": "Critical Inspiration", "Shield Ally": "Support Tank", "Armor Tech": "Armorer", "Rally Strike": "Rousing Strike", "Back on Your Feet": "Rise Up",
+      "Unstoppable Rhythm": "Inevitable", "Aegis-Touched": "Valor-Touched", "Walk It Off": "Shrug It Off", "Full System Surge": "Full Surge", "Shockwave Slam": "Ground Pound",
+      "Hold Fast": "Stand Your Ground", "Lead from the Front": "First Into the Fray", "Stubborn Plating": "Unyielding Armor", "Unshattered": "Unbreakable" } };
+    if (domainByName[JOINED.to] && !domainByName[JOINED.from]) {
+      const { from, to, cards } = JOINED, pre = from + "|", nameOf = n => cards[n] || n;
+      for (const k of Object.keys(s.cards || {})) if (k.startsWith(pre)) {
+        const n = to + "|" + nameOf(k.slice(pre.length));
+        // In the loadout beats in the vault, if both twins were taken.
+        if (s.cards[n] == null || s.cards[k] === "L") s.cards[n] = s.cards[k];
+        delete s.cards[k];
+      }
+      for (const box of ["cardUsed", "cardBoxes", "cardCount", "cardNotes"]) for (const k of Object.keys(s[box] || {})) if (k.startsWith(pre)) {
+        const n = to + "|" + nameOf(k.slice(pre.length)), v = s[box][k];
+        if (s[box][n] == null || s[box][n] === "") s[box][n] = v;
+        else if (box === "cardNotes" && v) s[box][n] += "\n" + v;
+        delete s[box][k];
+      }
+      if (s.cardOrder?.[from]) delete s.cardOrder[from];
+      // Someone who had both gets a free Domain to choose.
+      if (Array.isArray(s.domains) && s.domains.includes(from)) s.domains = s.domains.includes(to) ? s.domains.map(d => d === from ? "" : d) : s.domains.map(d => d === from ? to : d);
+      // (A Marshal's pin on "Lead from the Front" is their own Feat.)
+      if (Array.isArray(s.pinMoves)) s.pinMoves = [...new Set(s.pinMoves.map(k => s.cls === "marshal" && k === "Lead from the Front" ? k : cards[k] || k))];
+    }
     // Pinned Path Moves and cards keep their pin under the new name.
     const cardPin = Object.fromEntries(Object.entries(RENAMED.cards).map(([o, n]) => [o.split("|")[1], n.split("|")[1]]));
     if (Array.isArray(s.pinMoves)) s.pinMoves = s.pinMoves.map(k => {

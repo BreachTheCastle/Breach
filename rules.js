@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798207281413,
-  "version": "v2.93",
-  "vname": "Many Paths"
+  "stamp": 1798207415274,
+  "version": "v2.94",
+  "vname": "No Two Alike"
  },
  "ref": {
   "notes": {
@@ -8959,10 +8959,10 @@ window.BH_RULES = {
       "name": "Warded Studies",
       "used": false,
       "adv": 1,
-      "text": "Learn 1 **Aegis** Domain card you meet the Level for, even if Aegis isn't one of your Domains. If it is, learn 2, and swapping in Aegis cards never costs you Strain.",
-      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Aegis card you chose for another you meet the Level for.",
+      "text": "Learn 1 **Valor** Domain card you meet the Level for, even if Valor isn't one of your Domains. If it is, learn 2, and swapping in Valor cards never costs you Strain.",
+      "advText": "Advance this Move:\n**Relearn.** When you Level Up, you can swap the Valor card you chose for another you meet the Level for.",
       "fields": [
-       "Aegis card||The Aegis card (or cards) this Move gives you."
+       "Valor card||The Valor card (or cards) this Move gives you."
       ]
      }
     ],
@@ -24955,7 +24955,6 @@ window.BH_RULES = {
      }
     ],
     "cards": {
-     "Aegis": "Interpose",
      "Aether": "Aether Chaos Bolt",
      "Agony": "Agonizing Grasp",
      "Anima": "The Gift of Life",
@@ -25578,9 +25577,9 @@ window.BH_RULES = {
        "Stand Tall"
       ],
       "domains": [
-       "Aegis",
        "Valor",
        "Bastion",
+       "Crest",
        "Oath"
       ],
       "drives": [
@@ -27712,11 +27711,11 @@ window.BH_RULES = {
       "Hardy Frame"
      ],
      "domains": [
-      "Aegis",
+      "Valor",
       "Bastion"
      ],
      "cards": [
-      "Interpose",
+      "I Am Your Shield",
       "Iron Skin"
      ],
      "drive": "Guardianship",
@@ -51588,160 +51587,6 @@ window.BH_RULES = {
  ],
  "domains": [
   {
-   "name": "Aegis",
-   "desc": "Be the wall. Armor, bulk, and discipline: take the hit for your team, shove the line back, and hold when everything else breaks.",
-   "cards": [
-    {
-     "name": "Bare Metal",
-     "lv": 0,
-     "type": "Ability",
-     "recall": "0",
-     "text": "While you wear no armor, your body is your armor. You have #Block (1 Physical) and Uses of armor equal to 2 + your Key Stat."
-    },
-    {
-     "name": "Interpose",
-     "lv": 0,
-     "type": "Ability",
-     "recall": "1",
-     "text": "**Reaction.** When a #Companion within #Very-Close would take ᴅᴍɢ, take **1 Condition** (Exhausted or Angry) to take the hit for them. You can mark any number of Uses of armor against it."
-    },
-    {
-     "name": "Kinetic Push",
-     "lv": 0,
-     "type": "Ability",
-     "recall": "0",
-     "text": "**Action.** *Trade Blows* against a #Foe within #Melee.\n✷ **Success:** deal +1 ᴅᴍɢ and knock it back 6 hexes.\n✷ **Success with Threat:** the same, but without the extra ᴅᴍɢ.\n\nOn either result, spend **2 Advantage** to make it [[Vulnerable]] until the Scene ends or the Oracle spends a Move."
-    },
-    {
-     "name": "Commanding Bulk",
-     "lv": 2,
-     "type": "Ability",
-     "recall": "0",
-     "text": "✦ When you *Pull Strings*, spend **2 Advantage** to add 1 Boost die\n✦ Once per Scene, when you would take a Condition, say how your armor or bearing helps you endure it, and don't take it"
-    },
-    {
-     "name": "Impact Frame",
-     "lv": 2,
-     "type": "Ability",
-     "recall": "1",
-     "text": "Your hits with melee weapons deal +1 ᴅᴍɢ."
-    },
-    {
-     "name": "Lockdown Hold",
-     "lv": 4,
-     "type": "Ability",
-     "recall": "1",
-     "text": "Once per Scene, when you get behind a #Foe about your size, take **1 Condition** (Ashamed or Exhausted) to lock it in a hold. It's [[Vulnerable]] until the Scene ends or the Oracle spends a Move.\n\nWhile it's held this way, hits against it deal +1 ᴅᴍɢ."
-    },
-    {
-     "name": "Tactical Rally",
-     "lv": 4,
-     "type": "Ability",
-     "recall": "1",
-     "text": "Once per Scene, when you roll a Triumph on an attack, every #Player within #Very-Close clears 1 Condition or adds 1 Boost die to their next Move."
-    },
-    {
-     "name": "Repulsion Pulse",
-     "lv": 6,
-     "type": "Ability",
-     "recall": "2",
-     "text": "**Action.** *Trade Blows* against every #Foe within #Melee.\n✷ **Success:** each takes 1 physical ᴅᴍɢ and is forced back 12 hexes.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
-    },
-    {
-     "name": "Shield Ally",
-     "lv": 6,
-     "type": "Ability",
-     "recall": "2",
-     "text": "**Reaction.** Once per Scene, when another #Player within #Close rolls a Failure, say how you cover them. They reroll 1 of their dice. A Despair can't be rerolled."
-    },
-    {
-     "name": "Armor Tech",
-     "lv": 8,
-     "type": "Ability",
-     "recall": "1",
-     "text": "✦ Your armor has 1 more Use\n✦ When you repair your armor during Downtime, your #Companions also restore 1 Use of theirs"
-    },
-    {
-     "name": "Rally Strike",
-     "lv": 8,
-     "type": "Ability",
-     "recall": "1",
-     "text": "Once per Scene, when you roll a Triumph on an attack, you and every #Companion who can see or hear you regain 1 HP or clear 1 Condition."
-    },
-    {
-     "name": "Back on Your Feet",
-     "lv": 10,
-     "type": "Ability",
-     "recall": "2",
-     "text": "✦ You have #Block (1 Physical)\n✦ When an attack costs you HP, clear 1 Condition"
-    },
-    {
-     "name": "Unstoppable Rhythm",
-     "lv": 10,
-     "type": "Ability",
-     "recall": "1",
-     "text": "When you roll a Failure, add 1 Boost die to your next Move."
-    },
-    {
-     "name": "Aegis-Touched",
-     "lv": 12,
-     "type": "Ability",
-     "recall": "1",
-     "text": "While 4 or more of your Domain cards are from Aegis:\n✦ Your armor has 1 more Use\n✦ When you lose HP without marking a Use of armor, restore 1 Use"
-    },
-    {
-     "name": "Walk It Off",
-     "lv": 12,
-     "type": "Ability",
-     "recall": "1",
-     "text": "**Reaction.** When you would take ᴅᴍɢ, take **1 Condition** (Exhausted or Angry) to halve it. Then roll 1d6. On a 3 or lower, place this card in your vault."
-    },
-    {
-     "name": "Full System Surge",
-     "lv": 14,
-     "type": "Ability",
-     "recall": "1",
-     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) to push your body and gear past their limits. Until the Scene ends, add 1 Boost die to every Move you make."
-    },
-    {
-     "name": "Shockwave Slam",
-     "lv": 14,
-     "type": "Ability",
-     "recall": "2",
-     "text": "Spend **3 Advantage** to strike the ground, and *Trade Blows* against every #Foe within #Very-Close with your Key Stat.\n✷ **Success:** each takes 5 physical ᴅᴍɢ and is thrown back 12 hexes.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
-    },
-    {
-     "name": "Hold Fast",
-     "lv": 16,
-     "type": "Ability",
-     "recall": "1",
-     "text": "Spend **2 Advantage** and say what stance you take. Any #Foe that moves within #Very-Close of you is pulled to #Melee and [[Restrained]].\n\nIt lasts until you move, you roll a Failure, or the Oracle spends 3 Threat."
-    },
-    {
-     "name": "Lead from the Front",
-     "lv": 16,
-     "type": "Ability",
-     "recall": "3",
-     "text": "When you deal ᴅᴍɢ to a #Foe, take **1 Condition** (Ashamed or Torn) and say how you urge your #Companions on. The next #Player to attack that #Foe clears 1 Condition or adds 1 Boost die to their next Move."
-    },
-    {
-     "name": "Stubborn Plating",
-     "lv": 18,
-     "type": "Ability",
-     "recall": "1",
-     "text": "When you would mark a Use of armor, roll 1d6 per point of your Key Stat. If any show a 6, halve the ᴅᴍɢ without marking the Use."
-    },
-    {
-     "name": "Unshattered",
-     "lv": 18,
-     "type": "Ability",
-     "recall": "4",
-     "text": "When you lose your last HP, regain HP equal to your Key Stat instead of having to *Face Death*. Then place this card in your vault."
-    }
-   ],
-   "color": "#0D47A1"
-  },
-  {
    "name": "Aether",
    "desc": "Reach into the Aether. Bend fate, warp space, and turn raw magic into answers, blasts, and second chances.",
    "cards": [
@@ -53115,7 +52960,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "**Reaction.** When an attack from beyond #Melee targets you, take **1 Condition** (Exhausted or Angry) to add 1 Boost die to your Battle Move against it."
+     "text": "Once per Scene, ask the Oracle what a #Foe you can see is about to do. When it does it, add 2 Boost dice to your Battle Move against it."
     },
     {
      "name": "Untouchable",
@@ -53206,7 +53051,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "Your weapon hits deal +1 ᴅᴍɢ. Once per Scene, add your Key Stat instead."
+     "text": "When you roll a Success on an attack with a weapon, spend **2 Advantage** to hit where it hurts. Choose 1, until the Scene ends or the Oracle spends a Move:\n✦ *Leg:* the #Foe's Speed is 1\n✦ *Arm:* its attacks deal 1 less ᴅᴍɢ\n✦ *Eyes:* attacks against it add 1 Boost die"
     },
     {
      "name": "Breaking Blow",
@@ -53829,7 +53674,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Scene, after any #Player rolls, spend **4 Advantage** from your own roll to turn 1 of their dice to any face. It can't remove a Despair."
+     "text": "When the Oracle spends Threat, check a box on this card (up to 4). After any #Player rolls, uncheck any number to add 1 Boost die to the roll for each."
     },
     {
      "name": "All or Nothing",
@@ -54494,7 +54339,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "2",
-     "text": "**Reaction.** When an attack targets you, spend **2 Advantage** to add 1 Boost die to your Battle Move against it."
+     "text": "**Reaction.** When an attack targets you, wait until the very last moment. Become [[Reckless]] until your next Move to add 2 Boost dice to your Battle Move against it."
     },
     {
      "name": "Daring Stunt",
@@ -55033,7 +54878,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "2",
-     "text": "Once per Scene, spend any amount of Advantage to choose that many #Foes within #Close. Each takes 2 magical ᴅᴍɢ and [[Suffering]] (burning)."
+     "text": "Once per Scene, spend **3 Advantage** to set a #Foe within #Close alight with dark flame. It takes 2 magical ᴅᴍɢ and [[Suffering]] (burning). Each time the flame costs a #Foe HP, you can have it spread to 1 more #Foe within #Very-Close of it."
     },
     {
      "name": "Jump Scare",
@@ -55117,7 +54962,7 @@ window.BH_RULES = {
      "lv": 2,
      "type": "Ability",
      "recall": "2",
-     "text": "When you *Face the Odds* against an attack from within #Melee and roll a Success, take **1 Condition** (Exhausted or Angry) to attack back for free."
+     "text": "When a #Foe moves out of #Melee with you, or you move away from it, take **1 Condition** (Exhausted or Angry) to attack it at once for free."
     },
     {
      "name": "Reaping Arc",
@@ -55565,7 +55410,7 @@ window.BH_RULES = {
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "When you *Face the Odds* against an attack from within #Melee and roll a Success, take **1 Condition** (Exhausted or Angry) to add 1 Boost die to your next attack."
+     "text": "When you roll a Failure, your bad luck is good luck for someone else. Another #Player within #Far adds 1 Boost die to their next Move."
     },
     {
      "name": "Threading the Needle",
@@ -56384,7 +56229,7 @@ window.BH_RULES = {
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When an attack costs you HP, take **1 Condition** (Exhausted or Angry) to set this card's counter to the HP you lost (max 6). Your next hit deals +1 ᴅᴍɢ for each point. Then set it to 0."
+     "text": "**Reaction.** Once per Scene, right after a #Foe acts, take **1 Condition** (Exhausted or Angry) to steal the moment. You make a Move at once, and add 1 Boost die if it's to charm, calm or sway someone."
     },
     {
      "name": "Share the Burden",
@@ -56461,7 +56306,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "✦ Spell · ᴍᴀɢ 1",
      "recall": "1",
-     "text": "Take **1 Condition** (Exhausted or Torn) and *Unleash a Spell* at a #Foe within #Far.\n✷ **Success:** deal 2 magical ᴅᴍɢ.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "Once per Scene, when you hit a #Foe with an attack, take **1 Condition** (Exhausted or Torn) to fire again at once. That #Foe or another within #Far takes 2 magical ᴅᴍɢ, without a roll."
     },
     {
      "name": "Piercing Shot",
@@ -56517,7 +56362,7 @@ window.BH_RULES = {
      "lv": 8,
      "type": "✦ Spell · ᴍᴀɢ 3",
      "recall": "1",
-     "text": "*Unleash a Spell* at a #Foe within #Far.\n✷ **Success:** deal 4 magical ᴅᴍɢ and [[Suffering]] (burning).\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or only [[Suffering]] (burning)."
+     "text": "*Unleash a Spell* at a #Foe within #Far.\n✷ **Success:** deal 4 magical ᴅᴍɢ, and the line between you burns until the Scene ends. Any #Foe that crosses it takes 1 magical ᴅᴍɢ.\n✷ **Success with Threat:** choose 1: half ᴅᴍɢ, or nothing burns."
     },
     {
      "name": "Scatter Blast",
@@ -56783,7 +56628,7 @@ window.BH_RULES = {
      "lv": 2,
      "type": "Ability",
      "recall": "1",
-     "text": "Your hits with melee weapons deal +1 ᴅᴍɢ."
+     "text": "When a #Foe costs you HP, you can make it the one you hate. Your hits against it deal +1 ᴅᴍɢ until it's defeated or you hate another."
     },
     {
      "name": "Expose",
@@ -56797,7 +56642,7 @@ window.BH_RULES = {
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when you roll a Triumph on an attack, you and every #Player within #Very-Close clear 1 Condition or add 1 Boost die to your next Move."
+     "text": "Once per Scene, when an attack costs you HP and you're still standing, say what keeps you going. You and every #Player within #Very-Close add 1 Boost die to your next Move."
     },
     {
      "name": "Persistent",
@@ -56811,7 +56656,7 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Say how you taunt a #Foe within #Very-Close, and roll your Key Stat against it.\n✷ **Success:** it marks 1 [[Escalation]]. The Oracle's next soft Move with it must be an attack on you.\n✷ **Success with Threat:** the same, but it doesn't mark the Escalation."
+     "text": "Once per Scene, say how you taunt a #Foe within #Very-Close, and roll your Key Stat against it.\n✷ **Success:** until the Scene ends or the Oracle spends a Move, it can only attack you, and it marks 1 [[Escalation]] the first time it costs you HP.\n✷ **Success with Threat:** the same, but it ends after its next attack."
     },
     {
      "name": "Bottle It Up",
@@ -56825,21 +56670,21 @@ window.BH_RULES = {
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when you roll a Triumph on an attack, you and every #Companion who can see or hear you regain 1 HP or clear 2 Conditions."
+     "text": "Once per Scene, when you take a #Foe out, make it a sight nobody forgets. Every other #Foe within #Close marks 1 [[Escalation]], and you regain 1 HP or clear 1 Condition."
     },
     {
      "name": "For the Cause",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "✦ You have #Block (1 Physical)\n✦ When an attack costs you HP, add 1 Boost die to your next Move"
+     "text": "When you *Make Camp*, name a cause you would bleed for. While you fight for it:\n✦ When an attack costs you HP, add 1 Boost die to your next Move\n✦ When you would take a Condition, you can lose 1 HP instead"
     },
     {
      "name": "Relentless",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When you roll a Failure, add 1 Boost die to your next Move."
+     "text": "When you roll a Failure, check a box on this card (up to 3). When you next hit with an attack, uncheck them all to deal +1 ᴅᴍɢ for each."
     },
     {
      "name": "Heart-Touched",
@@ -56867,7 +56712,7 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) to push your body to its limits. Until the Scene ends, add 2 Boost dice to every Move you make."
+     "text": "Once per Scene, lose up to 3 HP to push your body past its limits. Until the Scene ends, add 1 Boost die to your Battle Moves for each HP you lost."
     },
     {
      "name": "Spite Fuel",
@@ -57091,21 +56936,21 @@ window.BH_RULES = {
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, *Pull Strings* on every #Foe within #Close with lights, noise and false shapes.\n✷ **Success:** each is [[Stunned]] and marks 1 [[Escalation]].\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
+     "text": "Once per Scene, fill everything within #Close with noise, lights and chatter until the Scene ends or you stop it. #Foes inside can't hear each other, warn each other or call for help, and #Players there add 1 Boost die when they *Sneak Past* or *Pull Strings*."
     },
     {
      "name": "Voice of Authority",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "✦ Add 1 Boost die to Moves to calm a violent situation or get someone to follow you\n✦ While you have 3 or more Conditions, your hits deal +1 ᴅᴍɢ"
+     "text": "✦ Add 1 Boost die to Moves to get someone to follow you or do as you say\n✦ Once per Scene, give a short order to a #Nonplayer who isn't hostile. If it isn't dangerous or against what they believe in, they do it without a roll"
     },
     {
      "name": "Bait the Mark",
      "lv": 6,
      "type": "Ability",
      "recall": "1",
-     "text": "Say how you bait a #Foe within #Close, and *Pull Strings* on it.\n✷ **Success:** it marks 1 [[Escalation]]. The Oracle's next soft Move with it must be an attack on you.\n✷ **Success with Threat:** the same, but it doesn't mark the Escalation."
+     "text": "Show a #Foe within #Far something it wants, and *Pull Strings* on it.\n✷ **Success:** it comes for it, to any place you choose within #Far. The next attack against it there adds 2 Boost dice.\n✷ **Success with Threat:** the same, but the attack only adds 1 Boost die."
     },
     {
      "name": "Crisis Counseling",
@@ -57126,21 +56971,21 @@ window.BH_RULES = {
      "lv": 8,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend **2 Advantage** to read what's on the mind of a #Foe within #Far from its face, voice and hands. To dig deeper, *Pull Strings* on it.\n✷ **Success:** you find its hidden thoughts.\n✷ **Success with Threat:** the same, but the Oracle can let it notice."
+     "text": "Once per Scene, study a #Foe's face, habits and words, and *Pull Strings* on it.\n✷ **Success:** the Oracle tells you what it wants and what it's about to do next. Until the Scene ends, #Players who act on that add 1 Boost die to Moves against it.\n✷ **Success with Threat:** you only learn what it's about to do next."
     },
     {
      "name": "Never Off Camera",
      "lv": 10,
      "type": "Ability",
      "recall": "2",
-     "text": "When an attack costs you HP, take **1 Condition** (Exhausted or Angry) to check that many boxes on this card (max 3). Your next hit deals +1 ᴅᴍɢ for each. Then uncheck them all."
+     "text": "When a #Foe costs you HP while others are watching, turn it into a good story and check a box on this card (up to 3). When you *Pull Strings*, uncheck any number to add 1 Boost die for each."
     },
     {
      "name": "Talk To Me",
      "lv": 10,
      "type": "Ability",
      "recall": "0",
-     "text": "Once per Scene, take on any of the Conditions of a willing creature within #Touch. It says what private fear or memory it lets slip. Add 1 Boost die to your next Move for each Condition (max 3)."
+     "text": "Once per Session, talk with a #Nonplayer for a few minutes. Without a roll, they tell you 1 secret about someone with more power than they have. The Oracle decides who finds out that they talked."
     },
     {
      "name": "Boundless Charm",
@@ -57154,7 +56999,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "2",
-     "text": "While 4 or more of your Domain cards are from Influence:\n✦ When you would take Exhausted or Torn, you can mark a Use of armor instead\n✦ When you would make a #Foe lose HP, you can make it mark 1 [[Escalation]] instead, or 2 if it would lose 3 HP or more"
+     "text": "While 4 or more of your Domain cards are from Influence:\n✦ Add 1 Boost die when you *Pull Strings*\n✦ Once per Scene, when you make a #Foe mark an [[Escalation]], it marks 1 more"
     },
     {
      "name": "Mass Captivation",
@@ -57168,21 +57013,21 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "0",
-     "text": "Once per Camp, take **1 Condition** (Exhausted or Torn) to send a copy, a borrowed body or a voice anywhere you've been before. You see, hear and act through it as if you were there. Anyone who looks closely can tell it isn't you. It lasts until you next *Make Camp* or it takes ᴅᴍɢ."
+     "text": "When you *Make Camp*, send a fan, an actor or a lookalike to play you somewhere you've been. When you next *Make Camp*, choose 1 thing they did in your name:\n✦ They spread a story, and people there believe it\n✦ They set up a meeting with someone there\n✦ They found out 1 thing you asked about"
     },
     {
      "name": "Adaptive Persona",
      "lv": 16,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Camp, this card copies a Domain card of Level 14 or lower in another #Player's loadout. Spend Advantage equal to half its Level to use it. It lasts until you next *Make Camp* or they put it in their vault."
+     "text": "Once per Camp, take on a role that fits where you are, like a guard, a guest or a famous critic. Until you next *Make Camp*, everyone who doesn't know you believes you belong there, and you add 2 Boost dice to Moves that lean on the role. It ends early if you act far out of character."
     },
     {
      "name": "Master of Sway",
      "lv": 16,
      "type": "Ability",
      "recall": "0",
-     "text": "Gain 2 new Traits. Then place this card in your vault for good."
+     "text": "When you *Enjoy Downtime*, choose a group, like a guild, a crew or a neighborhood. Until you choose another, its people start out friendly, and you add 2 Boost dice when you *Pull Strings* on them."
     },
     {
      "name": "Infamous",
@@ -57623,7 +57468,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "When another #Player within #Far rolls a Failure, spend **2 Advantage** to let them reroll 1 of their dice."
+     "text": "When another #Player within #Far rolls a Failure, spend **2 Advantage** to hand them a wild new idea. They say how they try it instead, and roll again with a different Stat."
     },
     {
      "name": "Rule of Six",
@@ -58246,7 +58091,7 @@ window.BH_RULES = {
      "lv": 16,
      "type": "Ability",
      "recall": "2",
-     "text": "Once per Camp, when another #Player has used something with limited uses, spend **3 Advantage** to let them use it again."
+     "text": "Once per Camp, when another #Player rolls a Triumph, call out their deed for all to hear. They clear all their Conditions, and every other #Player within #Far adds 2 Boost dice to their next Move."
     },
     {
      "name": "Oath of Honor",
@@ -59954,7 +59799,7 @@ window.BH_RULES = {
      "lv": 0,
      "type": "Ability",
      "recall": "1",
-     "text": "Add 1 Boost die when you roll your Key Stat."
+     "text": "When you track, hunt or *Unearth Secrets* about a creature that was here, add 2 Boost dice. When you find it, your first attack against it adds 1 Boost die."
     },
     {
      "name": "Eyes Like a Hawk",
@@ -60010,7 +59855,7 @@ window.BH_RULES = {
      "lv": 8,
      "type": "Ability",
      "recall": "0",
-     "text": "When you take this card, gain 2 of these for good:\n✦ Any armor you wear has 1 more Use\n✦ When you *Make Camp*, clear 1 more Condition\n✦ Add 1 Boost die when you roll your Key Stat\n\nThen this card leaves your loadout for good and no longer takes up a loadout slot."
+     "text": "When you take this card, gain 2 of these for good:\n✦ Heat, cold, hunger and thirst never give you a Condition\n✦ You're Resilient to ordinary poison and disease\n✦ You ignore difficult terrain outdoors\n✦ When you *Make Camp*, regain 1 more HP\n\nThen this card leaves your loadout for good and no longer takes up a loadout slot."
     },
     {
      "name": "Kindred of the Wild",
@@ -60066,7 +59911,7 @@ window.BH_RULES = {
      "lv": 18,
      "type": "Ability",
      "recall": "3",
-     "text": "Once per Camp, spend **4 Advantage** to call on nature itself. Every #Player within #Far regains 2 HP, clears 1 Condition, and adds 1 Boost die to their next Move."
+     "text": "Once per Camp, spend **4 Advantage** to call on nature itself. Until the Scene ends, everything within #Far of you fights on your side:\n✦ It's difficult terrain for #Foes, and never for #Players\n✦ #Players there add 1 Boost die to Battle Moves"
     }
    ],
    "color": "#936758"
@@ -60381,21 +60226,21 @@ window.BH_RULES = {
   },
   {
    "name": "Valor",
-   "desc": "Courage and defense. Stand in the way, lift up your #Companions, and refuse to fall.",
+   "desc": "Courage and defense. Be the wall: stand in the way, shove the line back, lift up your #Companions, and hold when everything else breaks.",
    "cards": [
     {
      "name": "Bare Bones",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "While you wear no armor, you have #Block (1 Physical/Magical) with Uses equal to your Key Stat. They come back when you *Make Camp*."
+     "text": "While you wear no armor, you have #Block (1 Physical/Magical) with Uses equal to 2 + your Key Stat. They come back when you *Make Camp*."
     },
     {
      "name": "Forceful Shove",
      "lv": 0,
      "type": "Ability",
      "recall": "0",
-     "text": "**Action.** *Trade Blows* against a #Foe within #Melee with your Primary weapon.\n✷ **Success:** deal your ᴅᴍɢ, and it's [[Prone]] and [[Harried]].\n✷ **Success with Threat:** the same, but it isn't [[Harried]]."
+     "text": "**Action.** *Trade Blows* against a #Foe within #Melee with your Primary weapon.\n✷ **Success:** deal your ᴅᴍɢ, then choose 1: it's [[Prone]] and [[Harried]], or it's knocked back 6 hexes.\n✷ **Success with Threat:** the same, but it isn't [[Harried]], or it only goes back 3 hexes."
     },
     {
      "name": "I Am Your Shield",
@@ -60416,14 +60261,14 @@ window.BH_RULES = {
      "lv": 2,
      "type": "Ability",
      "recall": "0",
-     "text": "When you *Pull Strings* by standing your ground or showing courage, you can roll your Key Stat instead of Presence."
+     "text": "✦ When you *Pull Strings* by standing your ground or showing courage, you can roll your Key Stat instead of Presence\n✦ Once per Scene, when you would take a Condition, say how your courage carries you through it, and don't take it"
     },
     {
      "name": "Critical Inspiration",
      "lv": 4,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when you take a #Foe out, every #Player within #Very-Close adds 1 Boost die to their next Move."
+     "text": "Once per Scene, when you roll a Triumph on an attack or take a #Foe out, every #Player within #Very-Close clears 1 Condition or adds 1 Boost die to their next Move."
     },
     {
      "name": "Stand With Me",
@@ -60431,6 +60276,13 @@ window.BH_RULES = {
      "type": "Ability",
      "recall": "1",
      "text": "Once per Scene, when another #Player within #Very-Close rolls a Failure, take **1 Condition** (Exhausted or Torn) to stand with them. They reroll 1 die."
+    },
+    {
+     "name": "Lockdown Hold",
+     "lv": 4,
+     "type": "Ability",
+     "recall": "1",
+     "text": "**Reaction.** Once per Scene, when a #Foe about your size attacks you within #Melee and costs you no HP, take **1 Condition** (Ashamed or Exhausted) to lock it in a hold. It's [[Restrained]] until the Scene ends or the Oracle spends a Move.\n\nWhile you hold it, it can only attack you."
     },
     {
      "name": "Combat Recovery",
@@ -60451,21 +60303,28 @@ window.BH_RULES = {
      "lv": 6,
      "type": "Ability",
      "recall": "2",
-     "text": "When another #Player within #Close rolls a Failure, spend **3 Advantage** to let them reroll 1 of their dice."
+     "text": "**Reaction.** Once per Scene, when another #Player within #Close rolls a Failure, say how you cover them. They reroll 1 of their dice, but not a Despair. After that, spend **3 Advantage** each time you want to do it again."
+    },
+    {
+     "name": "Repulsion Pulse",
+     "lv": 6,
+     "type": "Ability",
+     "recall": "2",
+     "text": "**Action.** *Trade Blows* against every #Foe within #Melee.\n✷ **Success:** each takes 1 physical ᴅᴍɢ and is forced back 12 hexes.\n✷ **Success with Threat:** the same, but take **1 Condition** (Exhausted or Angry)."
     },
     {
      "name": "Armorer",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "✦ While you wear armor, you have #Block (1 Physical)\n✦ When you *Make Camp*, each #Companion's armor has 1 more Use until you next do"
+     "text": "✦ While you wear armor, you have #Block (1 Physical)\n✦ When you *Make Camp*, your armor and each #Companion's have 1 more Use until you next do"
     },
     {
      "name": "Rousing Strike",
      "lv": 8,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, when you hit a #Boss or a #Foe bigger than you, every #Companion who sees it regains 1 HP."
+     "text": "Once per Scene, when you roll a Triumph on an attack, or hit a #Boss or a #Foe bigger than you, you and every #Companion who sees it regain 1 HP or clear 1 Condition."
     },
     {
      "name": "Inevitable",
@@ -60486,7 +60345,7 @@ window.BH_RULES = {
      "lv": 12,
      "type": "Ability",
      "recall": "1",
-     "text": "When you would lose HP, take **1 Condition** (Exhausted or Angry) to lose 1 less. Then roll a d6. On 1 to 3, this card goes to your vault."
+     "text": "**Reaction.** When you would take ᴅᴍɢ, take **1 Condition** (Exhausted or Angry) to halve it, rounded down. Then roll 1d6. On a 3 or lower, this card goes to your vault."
     },
     {
      "name": "Valor-Touched",
@@ -60500,21 +60359,21 @@ window.BH_RULES = {
      "lv": 14,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Camp, take **1 Condition** (Exhausted or Angry) to give the fight all you have. Until the Scene ends, your attacks add 1 Boost die, and you can't be [[Prone]], [[Restrained]] or [[Pinned]]."
+     "text": "Once per Scene, take **1 Condition** (Exhausted or Angry) to give the fight all you have. Until the Scene ends, add 1 Boost die to every Move you make, and you can't be [[Prone]], [[Restrained]] or [[Pinned]]."
     },
     {
      "name": "Ground Pound",
      "lv": 14,
      "type": "Ability",
      "recall": "2",
-     "text": "Spend **3 Advantage** to strike the ground, and *Trade Blows* against every #Foe within #Very-Close.\n✷ **Success:** each takes 3 physical ᴅᴍɢ and is thrown back 12 hexes.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
+     "text": "Spend **3 Advantage** to strike the ground, and *Trade Blows* against every #Foe within #Very-Close.\n✷ **Success:** each takes 5 physical ᴅᴍɢ and is thrown back 12 hexes.\n✷ **Success with Threat:** the same, but half ᴅᴍɢ."
     },
     {
      "name": "Stand Your Ground",
      "lv": 16,
      "type": "Ability",
      "recall": "1",
-     "text": "Say what stance you take, and spend **2 Advantage**. No #Foe can reach a #Companion behind you without getting past you first. One that tries is pulled to #Melee of you and marks 1 [[Escalation]].\n\nThis lasts until you move, you roll a Failure, or the Oracle spends 3 Threat."
+     "text": "Say what stance you take, and spend **2 Advantage**. No #Foe can reach a #Companion behind you without getting past you first. One that moves within #Very-Close of you is pulled to #Melee and [[Restrained]], and marks 1 [[Escalation]] the first time.\n\nThis lasts until you move, you roll a Failure, or the Oracle spends 3 Threat."
     },
     {
      "name": "First Into the Fray",
@@ -60528,14 +60387,14 @@ window.BH_RULES = {
      "lv": 18,
      "type": "Ability",
      "recall": "4",
-     "text": "When you would have to *Face Death*, regain 3 HP instead. Then this card goes to your vault."
+     "text": "When you would have to *Face Death*, regain HP equal to your Key Stat instead (min 3). Then this card goes to your vault."
     },
     {
      "name": "Unyielding Armor",
      "lv": 18,
      "type": "Ability",
      "recall": "1",
-     "text": "Once per Scene, lower a hit with your armor without marking a Use."
+     "text": "✦ Once per Scene, lower a hit with your armor without marking a Use\n✦ Any other time you would mark a Use, roll 1d6. On a 5 or 6, you don't mark it"
     }
    ],
    "color": "#B96860"
