@@ -303,12 +303,18 @@ function subscribe() {
 }
 /* ---------- the fight the Oracle shows (their page takes out everything hidden before it is saved here) ---------- */
 let fight = null;
+/* A big map is sent squeezed, about a tenth of its size: { on, z: gzip in base64 }. */
+MOD.fightPack = async v => {
+  if (!window.CompressionStream || !v?.on) return v;
+  const b = new Uint8Array(await new Response(new Blob([JSON.stringify(v)]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()); let s = ""; for (let i = 0; i < b.length; i += 32768) s += String.fromCharCode(...b.subarray(i, i + 32768)); return { on: true, z: btoa(s) };
+};
+const fightOpen = async d => d?.z ? JSON.parse(await new Response(new Blob([Uint8Array.from(atob(d.z), c => c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream("gzip"))).text()) : d;
 async function loadFight() {
   try {
     const { data, error } = await sb.from("fight_view").select("owner,data,updated_at").order("updated_at", { ascending: false }).limit(5);
     if (error) return;
     const was = fight, row = data.find(x => x.data && x.data.on);
-    fight = row ? row.data : null;
+    fight = row ? await fightOpen(row.data) : null;
     if (JSON.stringify(was) !== JSON.stringify(fight) && api.fightChanged) api.fightChanged(was, fight);
   } catch (e) {}
 }
@@ -318,7 +324,7 @@ async function loadActs() {
 }
 MOD.fightAct = async data => { const { error } = await sb.from("fight_acts").upsert({ owner: me.id, data, updated_at: new Date().toISOString() }); if (error) throw error; };
 MOD.fightView = () => fight;
-MOD.fightSave = async v => { if (!isOracle()) return; const { error } = await sb.from("fight_view").upsert({ owner: me.id, data: v, updated_at: new Date().toISOString() }); if (error) throw error; fight = v.on ? v : null; };
+MOD.fightSave = async (p, v = p) => { if (!isOracle()) return; const { error } = await sb.from("fight_view").upsert({ owner: me.id, data: p, updated_at: new Date().toISOString() }); if (error) throw error; fight = v.on ? v : null; };
 async function beat() { try { await sb.rpc("touch_presence"); if (isOracle()) { const { data } = await sb.from("presence").select("*"); if (data) presence = data; } } catch (e) {} }
 function popup(title, html) {
   const o = overlay(`<h2>${esc(title)}</h2>${html}<button class="cl-btn" id="pgOk">OK</button>`); $("#pgOk", o).onclick = () => o.remove();
