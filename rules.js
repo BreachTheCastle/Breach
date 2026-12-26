@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798260913697,
-  "version": "v3.10",
-  "vname": "Smooth Scroll"
+  "stamp": 1798262492301,
+  "version": "v3.11",
+  "vname": "Your Team's Turn"
  },
  "ref": {
   "notes": {
