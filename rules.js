@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798269969469,
-  "version": "v3.16",
-  "vname": "One Piece at a Time"
+  "stamp": 1798271458933,
+  "version": "v3.17",
+  "vname": "Any Shape"
  },
  "ref": {
   "notes": {

@@ -322,7 +322,7 @@ async function takeFight(row, asked) {
   const at = row?.updated_at || ""; if (at && row.owner === fightOwner && Date.parse(at) < Date.parse(fightAt)) return; fightAt = at; fightOwner = row?.owner || "";
   try {
     const was = fight, now = row ? await fightOpen(row.data) : null; if (fightAt !== at) return;   // something newer came while this was unpacked
-    if (now && was) { for (const k of ["foes", "party", "things"]) for (const x of now[k] || []) if (x.pic === "~") x.pic = (was[k] || []).find(y => y.id === x.id)?.pic || ""; if (now.bg?.src === "~") now.bg.src = was.bg?.src || "~"; }   // "~" is the picture sent before
+    if (now && was) { for (const k of ["foes", "party", "things"]) for (const x of now[k] || []) { const y = (was[k] || []).find(z => z.id === x.id); if (x.pic === "~") x.pic = y?.pic || ""; if (x.cut === "~") x.cut = y?.cut || ""; } if (now.bg?.src === "~") now.bg.src = was.bg?.src || "~"; }   // "~" is the picture sent before
     fight = now; if (JSON.stringify(was) !== JSON.stringify(now) && api.fightChanged) api.fightChanged(was, now);
   } catch (e) {}
 }
