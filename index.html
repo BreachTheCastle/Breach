@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798268022862">
+<meta name="bh-build" content="1798268844995">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2726,6 +2726,8 @@ body .vt.eyes .fs-view > .vt-top { display: none; }
 @media (max-width: 760px) { .vt-side:has(.fs-mysheet) { flex-basis: 66%; } }
 @media (max-height: 520px) { .vt-turn { padding: 4px 12px; min-height: 0; } .vt-say span { display: none; } }
 @media (max-width: 760px) { .vt-turn { padding: 7px 11px; min-height: 0; flex-wrap: wrap; gap: 5px 8px; } .vt-say { flex: 1 1 60%; } .vt-say b { font-size: 21px; } .vt-say span { font-size: 14.5px; } .vt-turn .vt-gap { display: none; } .vt-next { flex: 1; justify-content: center; } .vt-side { flex-basis: 48%; } .fs-toast > :not(:last-child) { display: none; } }
+.fs-nearby { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: max-content; max-width: calc(100% - 330px); z-index: 3; } .fs-nearby .btn { font-size: 16px; padding: 10px 15px; box-shadow: 0 3px 12px rgba(0, 0, 0, .35); } .fs-nearby .btn.outline { background: #fffdf6; } .fs-nearby kbd { margin-left: 9px; padding: 2px 6px; border: 1px solid currentColor; border-radius: 5px; font: 700 12px/1 system-ui, sans-serif; opacity: .75; } @media (hover: none) { .fs-nearby kbd { display: none; } } @media (max-width: 760px) { .fs-nearby { bottom: 56px; max-width: calc(100% - 20px); } }
+.fs-bag { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 8px 11px; margin-bottom: 10px; border: 1px solid var(--rule); border-radius: 10px; } .fs-bag span { display: inline-flex; gap: 7px; align-items: center; } .fs-badge.held circle { fill: #f0c46a; stroke: #2a1a14; } .fs-badge.held path { stroke: #2a1a14; stroke-width: 2.4; }
 .fs-toast > :nth-last-child(n+3) { display: none; } .vt-map:has(.fs-mind) .fs-toast { display: none; }
 @media (max-width: 760px) { .vt-main { flex-direction: column; } .vt-rail { width: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--rule); padding: 4px 8px; } .vt-t { flex: none; min-width: 58px; padding: 5px 3px; } .vt-gap { display: none; } .vt-side { width: auto; flex: 0 0 36%; border-left: 0; border-top: 2px solid var(--rule); } .vt-map { min-height: 0; } .vt-top { flex-wrap: nowrap; overflow-x: auto; padding: 5px 10px; scrollbar-width: none; } .vt-top > * { flex: none; } .vt-top > input { width: 130px; } .fs-opts { left: 6px; right: 6px; top: auto; bottom: 52px; width: auto; max-height: 52%; padding: 8px 10px; } .fs-kinds { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .fs-kinds > * { flex: none; } .fs-legend { display: none; } .vt:has(.fs-opts) .vt-side { display: none; } }
 .fs-round { font-size: 17px; } .fs-round b { font-size: 26px; line-height: 1; }
@@ -3422,7 +3424,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798268022862"></script>
+<script src="rules.js?v=1798268844995"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4557,7 +4559,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798268022862"></script>
+<script src="cloud.js?v=1798268844995"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -8283,6 +8285,7 @@ function fsData() {
   for (const k of ["party", "areas", "things", "texts", "shapes", "pen", "scenes", "talk"]) d[k] = d[k] || [];
   d.fog.mark = d.fog.mark || {}; d.fog.seen = d.fog.seen || {}; d.fog.memo = d.fog.memo || {}; d.fog.sight = Math.max(1, Math.min(60, +d.fog.sight || 24)); d.fog.share = d.fog.share || "own";
   d.hp = d.hp || "words"; if (!d.team) { d.team = 1; d.warns = true; if (!d.auto) d.auto = { on: 1, q: [], plan: null }; if (d.turn && d.turn !== "foes") d.turn = ""; }   // players always know what each foe is about to do, unless the Oracle turns it off
+  { const k = d.tr["t-key"]; if (d.name === "The Cold Forge" && k?.on === "use" && !k.done) d.tr["t-key"] = { on: "take", once: 1, doors: k.doors, say: "You take the iron key. The keyhole in the big iron door is shaped like a hammer, too." }; }   // the key used to work like a lever
   d.grid = d.grid || "hex"; d.light = d.light || "bright"; d.free = d.free || "turn";
   fsUse(d); return d;
 }
@@ -8347,7 +8350,8 @@ function fsLine(a, b) {
 /** What stands in the way, as lines. hard stops sight and shots; low is partial cover. k: the space a line belongs to, so nobody is blocked by their own. f: its floor. h: how high it reaches, for hills and ledges. */
 function fsLines(d) {
   const hard = [], low = [], C = d.cells, put = (to, s, k, f, h) => { const dx = s[2] - s[0], dy = s[3] - s[1], L = Math.hypot(dx, dy) || 1, u = dx / L * 0.6, v = dy / L * 0.6; to.push({ x: s[0] - u, y: s[1] - v, u: s[2] + u, v: s[3] + v, k, f, h }); };
-  for (const e in d.edges) { const x = fsE(d.edges[e]), s = fsSide(e); if (!s) continue; const a = e.split("|"), f = fsFl(a[0]); if (x.k === "wall" || (x.k === "door" && !x.open)) put(hard, s, "", f, Infinity); else if (x.k === "low") put(low, s, "", f, Math.max(fsHt(C, a[0]), fsHt(C, a[1])) + 1); }
+  for (const e in d.edges) { const x = fsE(d.edges[e]), s = fsSide(e); if (!s) continue; const a = e.split("|"), f = fsFl(a[0]); if (x.k === "door" && x.ajar && !x.open) { const at = t => [s[0] + (s[2] - s[0]) * t, s[1] + (s[3] - s[1]) * t]; put(hard, [...at(0), ...at(0.32)], "", f, Infinity); put(hard, [...at(0.68), ...at(1)], "", f, Infinity); }   // a crack to peek through
+    else if (x.k === "wall" || (x.k === "door" && !x.open)) put(hard, s, "", f, Infinity); else if (x.k === "low") put(low, s, "", f, Math.max(fsHt(C, a[0]), fsHt(C, a[1])) + 1); }
   for (const k in C) {
     const g = fsKind(C[k].k), e = +C[k].e || 0; if (!g.see && !g.cover && e <= 0 && !e) continue;
     const p = fsXY(k), P = fsPt(), solid = g.see || g.cover === 2;
@@ -8482,6 +8486,8 @@ function fsPhoto(s, bg) {
   if (!fsPics.has(key)) { fsPics.set(key, fsPics.get(last) || ""); fsSquare(s.portrait, s.photoFit, bg, s.tokenFit).then(p => { fsPics.set(key, p); fsPics.set(last, p); if (tab === "fight") { if (canOracle()) fsDrawMap(); else fsPlayerRedraw(); } fsPublishSoon(); }).catch(() => {}); }
   return fsPics.get(key);
 }
+/** What someone carries on the map, such as a key: things with "by" are in a hand, not on the floor. */
+const fsHeld = (id, d = fsData()) => d.things.filter(t => t.by === id && !t.hide).map(t => ({ id: t.id, name: t.name || (FS_ICONS[t.icon] || FS_ICONS.star)[0], icon: t.icon, ...(d.tr[t.id]?.on === "take" && d.tr[t.id].doors?.length ? { fits: d.tr[t.id].doors } : {}) }));
 /** How many steps one Reposition covers. */
 const fsPace = s => e2Speed(s);
 /** A party member: read live from their sheet, or just a name for someone without one. */
@@ -8502,14 +8508,14 @@ function fsTokens() {
   const g = n2Book(), d = fsData(), more = id => { const t = d.tk[id] || {}; return { at: d.pos[id] || "", s: d.big[id] || 1, sneak: !!t.sneak, glow: t.glow, turn: d.turn === id, col: t.col }; };
   return [...d.things.map(t => ({ id: t.id, kind: "thing", name: t.name || "", icon: t.icon, color: t.col, hide: !!t.hide, pic: d.pics[t.id] || "", ...more(t.id) })),
     ...g.fight2.map(f => { const c = n2Calc(f.np); return { id: f.fid, kind: "foe", name: f.label, down: f.hp <= 0, n: c.mob ? f.hp : 0, hide: !!f.hide, pic: d.pics[f.fid] || "", speed: d.speed[f.fid] ?? c.speed, ...(d.teams?.length > 1 ? { color: fsTeams(d).find(t => t.id === fsTeamOf(f.fid, d))?.col } : {}), ...more(f.fid), ...(d.live?.on && f.hp > 0 && d.pos[f.fid] ? { walk: fsTrack(f.fid, d), eye: fsEyeOf(d.tk[f.fid]), pal: fsRel(fsTeamOf(f.fid, d), "party", d) !== "hostile" } : {}) }; }),
-    ...d.party.map(p => ({ ...fsMember(p), ...more(p.id) }))];
+    ...d.party.map(p => ({ ...fsMember(p), ...more(p.id), has: fsHeld(p.id, d) }))];
 }
 /** Everything the players may see, and nothing else. Each player's page then narrows it to their own character (fsNarrow). */
 function fsPublic() {
   const g = n2Book(), d = fsData();
   if (!d.on) return { on: false };
   const sight = fsSight(), lit = sight.all, fog = !!d.fog.on, cells = {}, know = k => !!cells[k], memo = k => fog && !(d.fog.mark[k] < 0) && (d.fog.seen[k] || d.party.some(p => d.fog.memo[p.id]?.[k]));
-  const tok = (id, o) => { const t = d.tk[id] || {}; if (d.tr[id]?.on === "use" && !d.tr[id].done) o.use = 1; if (d.big[id] > 1) o.s = d.big[id]; if (d.pics[id]) o.pic = d.pics[id]; if (t.col) o.col = t.col; if (String(t.desc || "").trim()) o.desc = t.desc; if (t.glow && !t.glow.off) o.glow = t.glow; return o; };
+  const tok = (id, o) => { const t = d.tk[id] || {}; if (d.tr[id]?.on === "use" && !d.tr[id].done) o.use = 1; if (d.tr[id]?.on === "take") o.take = 1; if (d.big[id] > 1) o.s = d.big[id]; if (d.pics[id]) o.pic = d.pics[id]; if (t.col) o.col = t.col; if (String(t.desc || "").trim()) o.desc = t.desc; if (t.glow && !t.glow.off) o.glow = t.glow; return o; };
   for (const [k, x] of Object.entries(d.cells)) {
     if (x.h || !(lit.has(k) || memo(k))) continue;
     const o = cells[k] = { k: x.k }; if (!lit.has(k)) o.d = 1;
@@ -8536,7 +8542,7 @@ function fsPublic() {
   // A warning they already heard this round stays known when the foe slips out of sight, without saying where it is.
   const told = d.told?.r === g.round ? d.told : d.told = { r: g.round, f: {} }; foes.forEach(o => { if (o.warn) told.f[o.id] = 1; });
   const heard = d.live?.on || !d.warns ? [] : g.fight2.filter(f => f.hp > 0 && !f.hide && told.f[f.fid] && !foes.some(o => o.id === f.fid) && (f.warn || []).some(w => String(w || "").trim())).map(f => ({ id: f.fid, name: String(f.alias || "").trim() || f.label, gone: 1, warn: f.warn.map(w => String(w || "").trim()).filter(Boolean), aim: (f.plots || []).filter(x => x?.at).map(({ at, dmg, type }) => ({ at, ...(dmg ? { dmg, type: type || "" } : {}) })) }));
-  const party = d.party.map(p => { const m = fsMember(p), o = tok(p.id, { id: m.id, char: m.char, name: m.name, color: m.color, down: m.down, acted: !!d.acted[p.id], speed: m.speed, moved: +d.moved[p.id] || 0, at: know(d.pos[p.id]) ? d.pos[p.id] : "" }); if (m.pic) o.pic = m.pic; if (d.tk[p.id]?.sneak) o.sneak = 1; if (d.tk[p.id]?.fly) o.fly = 1; if (d.tk[p.id]?.dark) o.dark = +d.tk[p.id].dark; return o; });
+  const party = d.party.map(p => { const m = fsMember(p), o = tok(p.id, { id: m.id, char: m.char, name: m.name, color: m.color, down: m.down, acted: !!d.acted[p.id], speed: m.speed, moved: +d.moved[p.id] || 0, at: know(d.pos[p.id]) ? d.pos[p.id] : "" }); if (m.pic) o.pic = m.pic; if (d.tk[p.id]?.sneak) o.sneak = 1; if (d.tk[p.id]?.fly) o.fly = 1; if (d.tk[p.id]?.dark) o.dark = +d.tk[p.id].dark; const has = fsHeld(p.id, d).map(({ fits, ...h }) => { const f = (fits || []).filter(e => e.split("|").some(know)); return f.length ? { ...h, fits: f } : h; }); if (has.length) o.has = has; return o; });
   const things = d.things.filter(t => !t.hide && know(d.pos[t.id])).map(t => tok(t.id, { id: t.id, name: t.name || "", icon: t.icon, color: t.col, at: d.pos[t.id] }));
   const v = { on: true, name: d.name || "", round: +g.round || 1, grid: d.grid, light: d.light, cells, foes, party, things, clocks: (g.clocks || []).filter(c => !c.hide).map(c => ({ name: c.name || "Clock", n: +c.n || 0, size: +c.size || 4 })) };
   if (d.turn) v.turn = d.turn; if (heard.length) v.heard = heard;
@@ -8544,7 +8550,7 @@ function fsPublic() {
   const used = new Set(Object.values(cells).map(x => x.k)); v.kinds = Object.fromEntries(Object.entries(d.kinds).filter(([id]) => used.has(id)));
   for (const k of ["sky", "mood"]) if (d[k]) v[k] = d[k];
   if (d.live?.on) { const L = d.live; v.live = { on: 1, ...(L.routes === 0 ? { routes: 0 } : {}), ...(L.hold ? { hold: L.hold } : {}), ...(L.shift ? { shift: L.shift } : {}) }; if (L.ask) v.ask = { id: L.ask.id, pid: L.ask.pid, foe: L.ask.foes.map(fsFoeName).join(" and "), ...(L.ask.roll ? { roll: 1 } : {}) }; } if (d.boom) v.boom = d.boom;
-  v.free = d.free; if (d.back) v.back = d.back;
+  v.free = d.free; if (d.back) v.back = d.back; if (d.ack) v.ack = d.ack; if (d.fog.on) v.far = d.fog.sight;
   const plans = Object.entries(d.plans).filter(([id, x]) => !x.hide && d.party.some(p => p.id === id)); if (plans.length) v.plans = Object.fromEntries(plans.map(([id, { t, pick, what, at, ready, res, held, roll }]) => [id, { t, pick, what, at: know(at) ? at : "", ...(roll ? { roll } : {}), ...(ready ? { ready: 1 } : {}), ...(res ? { res } : {}), ...(held ? { held } : {}) }]));
   if (d.snd) v.snd = d.snd;
   // A hidden or unseen speaker is only a voice.
@@ -8552,7 +8558,7 @@ function fsPublic() {
   const w = d.show, sc = w?.scene && d.scenes.find(x => x.id === w.scene);
   if (sc) { const p = sc.slides[w.i] || {}; v.show = { id: w.id + ":" + w.i, scene: 1, t: p.t || "", who: p.who || "", pic: p.pic || "" }; } else if (w && !w.scene) v.show = { id: w.id, t: w.t, ...(w.freeze ? { freeze: 1 } : {}) };
   if (d.bg?.src && !(sc && v.show.pic)) v.bg = d.bg;   // a cutscene covers the map, so its picture isn't sent then
-  v.edges = Object.fromEntries(Object.entries(d.edges).filter(([e]) => e.split("|").some(know)).map(([e, x]) => { x = fsE(x); const o = x.sec && !x.open ? { k: "wall" } : { k: x.k }; if (x.open) o.open = 1; if (x.desc && !(x.sec && !x.open)) o.desc = x.desc; return [e, o]; }));
+  v.edges = Object.fromEntries(Object.entries(d.edges).filter(([e]) => e.split("|").some(know)).map(([e, x]) => { x = fsE(x); const o = x.sec && !x.open ? { k: "wall" } : { k: x.k }; if (x.open) o.open = 1; if (x.sec && !x.open) return [e, o]; if (x.ajar && !x.open) o.ajar = 1; if (x.desc) o.desc = x.desc; if (x.lock && !x.open && e.split("|").some(k => d.party.some(p => d.pos[p.id] && fsDist(d.pos[p.id], k) <= 1))) o.lock = 1; return [e, o]; }));
   v.areas = d.areas.filter(a => !a.hide || a.sky || a.mood || a.light || a.amb || a.step).map(a => ({ name: a.hide ? "" : a.name || "", col: a.col, desc: a.hide ? "" : a.desc || "", ...(a.hide ? { hide: 1 } : {}), ...Object.fromEntries(["sky", "mood", "light", "amb", "step"].filter(f => a[f]).map(f => [f, a[f]])), cells: Object.fromEntries(Object.keys(a.cells).filter(know).map(k => [k, 1])) })).filter(a => Object.keys(a.cells).length);
   v.texts = d.texts.filter(t => !t.hide && t.t && (know(fsAt(t.x, t.y, t.f)) || (!fog && !d.cells[fsAt(t.x, t.y, t.f)]))).map(({ t, x, y, s, col, f }) => ({ t, x, y, s, col, ...(f ? { f } : {}) }));
   v.shapes = d.shapes.filter(s => !s.hide && Object.keys(cells).some(k => lit.has(k) && fsInShape(s, k))).map(({ id, type, x, y, a, n, col, f }) => ({ id, type, x, y, a, n, col, ...(f ? { f } : {}) }));
@@ -8578,17 +8584,27 @@ function fsNarrow(v, ids) {
 /** Which of the party the person at this screen plays. Nobody in particular on the player screen or for the Oracle. */
 const fsOwn = v => canOracle() || tab === "fight-view" ? [] : (v?.party || []).filter(p => p.char && characters[p.char] && (cloud ? window.BH_CLOUD_MOD?.isMine?.(characters[p.char]) : !characters[p.char].ro)).map(p => p.id);
 /** Sends the players' view on: to the player screen in this browser, and online when signed in. Skips when nothing they see changed. */
-function fsPublishSoon() { if (!canOracle()) return; clearTimeout(fsTimer); fsTimer = setTimeout(fsPublish, 500); }
+let fsPubAt = 0, fsPubOn = false, fsPubMore = false, fsPubFull = 0, fsBare = "";
+function fsPublishSoon() { if (!canOracle()) return; clearTimeout(fsTimer); const wait = fsPubAt + 200 - Date.now(); if (wait <= 0) { fsPubAt = Date.now(); fsTimer = setTimeout(fsPublish); } else fsTimer = setTimeout(fsPublish, wait); }
+/** The same view with "~" for every picture, which says it's the one sent last: while people walk, only what moved goes out. */
+const fsNoPics = v => ({ ...v, ...Object.fromEntries(["foes", "party", "things"].map(k => [k, v[k].map(x => x.pic ? { ...x, pic: "~" } : x)])), ...(v.bg ? { bg: { ...v.bg, src: "~" } } : {}) });
 async function fsPublish() {
   if (!canOracle() || !gm?.fs) return;
-  fsLook();
+  if (fsPubOn) { fsPubMore = true; return; }   // one at a time, so an older picture never lands on a newer one
+  fsPubAt = Date.now(); fsLook();
   const v = fsPublic(); let json = JSON.stringify(v);
   if (json.length > (window.CompressionStream ? 3e6 : 380000)) { [...v.foes, ...v.party, ...v.things].forEach(x => { delete x.pic; }); json = JSON.stringify(v); }   // too much for one save: names instead of pictures
   if (json === fsSent) return;
   fsSent = json; v.sent = Date.now(); store.set("bh-fight-view", v);
   if (!cloud?.fightSave) return;
-  try { let p = cloud.fightPack ? await cloud.fightPack(v) : v; if (p !== v && p.z.length > 380000) { [...v.foes, ...v.party, ...v.things].forEach(x => { delete x.pic; }); p = await cloud.fightPack(v); } await cloud.fightSave(p, v); }
-  catch (e) { fsSent = null; if (v.on) setStatus("The fight didn't reach your players' own devices. The player screen still works."); }
+  fsPubOn = true;
+  try {
+    const pics = v.on ? JSON.stringify([v.bg?.src, ...[...v.foes, ...v.party, ...v.things].map(x => x.pic ? x.id + x.pic : "")]) : "", light = v.on && pics.length > 200 && pics === fsBare; fsBare = pics;
+    const pack = x => cloud.fightPack ? cloud.fightPack(x) : x; let p = await pack(light ? fsNoPics(v) : v);
+    if (p.z?.length > 380000) { [...v.foes, ...v.party, ...v.things].forEach(x => { delete x.pic; }); p = await pack(v); }
+    await cloud.fightSave(p, v); clearTimeout(fsPubFull); if (light) fsPubFull = setTimeout(() => { fsSent = null; fsBare = ""; fsPublish(); }, 1500);   // whoever opens the page later needs the pictures too
+  } catch (e) { fsSent = null; fsBare = ""; if (v.on) setStatus("The fight didn't reach your players' own devices. The player screen still works."); }
+  fsPubOn = false; if (fsPubMore) { fsPubMore = false; fsPublishSoon(); }
 }
 
 /* ---------- Shapes: cones, squares, circles and lines ---------- */
@@ -8644,10 +8660,10 @@ function fsHeightsSvg(m, keys) {
 }
 function fsEdgeSvg(e, v, edit) {
   const s = fsSide(e); if (!s) return ""; const z = fsE(v), [x, y, u, w] = s, at = t => `${(x + (u - x) * t).toFixed(1)} ${(y + (w - y) * t).toFixed(1)}`, all = `M${at(0)}L${at(1)}`, mx = (x + u) / 2, my = (y + w) / 2;
-  const body = z.k === "door" && z.open ? `<path d="M${at(0)}L${at(0.16)}M${at(0.84)}L${at(1)}" stroke="#2a1a14" stroke-width="7"/><path d="M${at(0.16)}l${((w - y) * 0.62).toFixed(1)} ${(-(u - x) * 0.62).toFixed(1)}" stroke="#b9772f" stroke-width="5"/>`
-    : z.k === "door" ? `<path d="${all}" stroke="#2a1a14" stroke-width="8"/><path d="M${at(0.14)}L${at(0.86)}" stroke="#c98a3c" stroke-width="5.500" stroke-linecap="butt"/>`
+  const L = Math.hypot(u - x, w - y), turn = z.open ? 88 : z.ajar ? 26 : 0;
+  const body = z.k === "door" ? `<path d="${turn ? `M${at(0)}L${at(0.13)}M${at(0.87)}L${at(1)}` : all}" stroke="#2a1a14" stroke-width="${turn ? 7 : 8}"/><g transform="translate(${at(0.14)}) rotate(${(Math.atan2(w - y, u - x) * 180 / Math.PI).toFixed(1)})"><path class="fs-leaf" data-turn="${turn}" style="transform:rotate(${-turn}deg)" d="M0 0H${(L * 0.72).toFixed(1)}" stroke="${z.open ? "#b9772f" : "#c98a3c"}" stroke-width="5.500" stroke-linecap="butt"/></g>`
     : z.k === "window" ? `<path d="${all}" stroke="#2a1a14" stroke-width="6.500"/><path d="M${at(0.12)}L${at(0.88)}" stroke="#bfe6f5" stroke-width="3"/>` : z.k === "low" ? `<path d="${all}" stroke="#2a1a14" stroke-width="7"/><path d="M${at(0.06)}L${at(0.94)}" stroke="#a89a86" stroke-width="4"/>` : `<path d="${all}" stroke="#2a1a14" stroke-width="7"/>`;
-  return `<g class="fs-edge${fsSel === "e:" + e ? " sel" : ""}" data-edge="${escapeHtml(e)}">${body}${z.lock && edit ? `<g class="fs-lock" transform="translate(${mx.toFixed(1)} ${my.toFixed(1)})"><circle r="6.500"/><path d="M-2.600-.5h5.200v3.600h-5.200zM-1.600-.5v-1.200a1.600 1.600 0 0 1 3.200 0v1.200"/></g>` : ""}${z.sec && edit ? `<text class="fs-sec" x="${mx.toFixed(1)}" y="${(my + 3).toFixed(1)}">?</text>` : ""}<path class="grab" d="${all}"/></g>`;
+  return `<g class="fs-edge${fsSel === "e:" + e ? " sel" : ""}" data-edge="${escapeHtml(e)}">${body}${z.lock ? `<g class="fs-lock" transform="translate(${mx.toFixed(1)} ${my.toFixed(1)})"><circle r="6.500"/><path d="M-2.600-.5h5.200v3.600h-5.200zM-1.600-.5v-1.200a1.600 1.600 0 0 1 3.200 0v1.200"/></g>` : ""}${z.sec && edit ? `<text class="fs-sec" x="${mx.toFixed(1)}" y="${(my + 3).toFixed(1)}">?</text>` : ""}<path class="grab" d="${all}"/></g>`;
 }
 function fsAreaSvg(a, fl = 0) {
   const keys = Object.keys(a.cells).filter(k => fsFl(k) === fl); if (!keys.length || a.hide === 1) return ["", ""];
@@ -8665,9 +8681,10 @@ function fsTokSvg(t, x, y, r, named, sel) {
   const face = pic ? `<image href="${pic}" x="${X(x - r)}" y="${X(y - r)}" width="${X(2 * r)}" height="${X(2 * r)}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${foe ? "fsBox" : "fsRound"})"/>${ring("fr over", 0)} style="stroke:${col}"/>`
     : `${ring("fr", 0)} style="fill:${thing ? lamp ? "#3a2c1c" : "#fff8ea" : col}"/>` + (thing ? `<path class="ic" transform="translate(${X(x - r * 0.68)} ${X(y - r * 0.68)}) scale(${(r * 1.36 / 24).toFixed(3)})" d="${icon[1]}" style="stroke:${lamp ? fsCol(t.glow?.col, "#ffc46b") : col}"/>`
       : `<text class="in" x="${X(x)}" y="${X(y)}" dy=".35em" style="font-size:${(r * 0.85).toFixed(1)}px">${escapeHtml(fsShort(t.name))}</text>`);
-  return `<g class="${cls}" data-mv="${escapeHtml(t.id)}"><title>${escapeHtml(t.name || icon[0])}</title>${t.turn ? `${ring("fs-turn", 4)}/>` : ""}${face}`
+  return `<g class="${cls}" data-mv="${escapeHtml(t.id)}" data-at="${X(x)} ${X(y)}"><title>${escapeHtml(t.name || icon[0])}</title>${t.turn ? `${ring("fs-turn", 4)}/>` : ""}${face}`
     + (t.down ? `<path class="fs-x" d="M${X(x - r)} ${X(y - r)}L${X(x + r)} ${X(y + r)}M${X(x + r)} ${X(y - r)}L${X(x - r)} ${X(y + r)}"/>` : "")
     + (t.sneak ? `<g transform="translate(${X(x - r * 0.75)} ${X(y - r * 0.75)})" class="fs-badge"><circle r="6"/><path d="M-3.500 1.500q3.500-7 7 0M-2 1.500a.8.8 0 1 0 .1 0M2 1.500a.8.8 0 1 0 .1 0"/></g>` : "")
+    + (t.has?.length ? `<g transform="translate(${X(x + r * 0.8)} ${X(y + r * 0.7)})" class="fs-badge held"><circle r="7"/><path transform="translate(-4.6 -4.6) scale(.383)" d="${(FS_ICONS[t.has[0].icon] || FS_ICONS.star)[1]}"/></g>` : "")
     + (t.over ? `<g transform="translate(${X(x + r * 0.8)} ${X(y + r * 0.7)})" class="fs-badge"><circle r="5.5"/><path d="${t.over > 0 ? "M-2.8 1L0-2L2.8 1" : "M-2.8-1L0 2L2.8-1"}"/></g>` : "")
     + (canOracle() && !fsEyes && tab === "fight" && fsData().tr[t.id] ? `<g class="fs-tr${fsData().tr[t.id].done ? " done" : ""}" transform="translate(${X(x - r * 0.8)} ${X(y - r * 0.8)})"><circle r="5"/><path d="M1-4L-2 .5H0L-1 4L2-.5H0z"/></g>` : "")
     + (t.n > 0 ? `<g class="fs-n"><circle cx="${X(x + r * 0.85)}" cy="${X(y - r * 0.85)}" r="${X(Math.max(5.5, r * 0.36))}"/><text x="${X(x + r * 0.85)}" y="${X(y - r * 0.85)}" dy=".35em">${+t.n}</text></g>` : "")
@@ -8766,8 +8783,28 @@ const fsWrap = l => l.map(x => `<g>${x}</g>`).join("");
 const fsSvgs = {}, fsWant2 = {};
 /** Draws only the layers that differ from what is on screen. */
 function fsPaint(svg, layers) {
-  if (!svg._l || svg.children.length !== layers.length) { svg.innerHTML = fsWrap(layers); svg._l = layers; return; }
-  layers.forEach((x, i) => { if (svg._l[i] !== x) svg.children[i].innerHTML = x; }); svg._l = layers;
+  if (!svg._l || svg.children.length !== layers.length) svg.innerHTML = fsWrap(layers); else layers.forEach((x, i) => { if (svg._l[i] !== x) svg.children[i].innerHTML = x; });
+  svg._l = layers; try { fsMotion(svg); } catch (e) { console.error(e); }
+}
+let fsSnapTo = false;
+/** Everything that changed place since the last drawing moves there: people glide, doors swing, and newly seen spaces fade in. */
+function fsMotion(svg) {
+  const m = fsModels[svg.dataset.fsmap], now = performance.now(), was = svg._mo, calm = matchMedia("(prefers-reduced-motion: reduce)").matches || !svg.animate; if (!m) return;
+  const F = m.floor || 0, fresh = !was || was.F !== F || was.grid !== m.grid || was.calm !== calm, o = svg._mo = { F, grid: m.grid, calm, tok: {}, door: {}, lit: null, lift: (!fresh && was.lift || []).filter(x => now - x.t < 420) }, part = x => Math.min(1, (now - x.t) / x.ms);
+  svg.querySelectorAll(".fs-toks [data-mv][data-at]").forEach(g => {
+    const [x, y] = g.dataset.at.split(" ").map(Number), id = g.dataset.mv, w = fresh ? null : was.tok[id]; let n = { x, y, dx: 0, dy: 0, t: 0, ms: 1 };
+    if (w) { const k = 1 - part(w), px = w.x + w.dx * k, py = w.y + w.dy * k, far = Math.hypot(px - x, py - y); n = w.x === x && w.y === y ? w : far < 1 || far > FS_W * 9 || fsSnapTo ? n : { x, y, dx: px - x, dy: py - y, t: now, ms: Math.min(520, 190 * Math.max(1, Math.sqrt(far / FS_W))) }; }
+    o.tok[id] = n; if (!calm && part(n) < 1 && (n.dx || n.dy) && g._mo !== n) { g._mo = n; g.animate([{ transform: `translate(${n.dx.toFixed(1)}px, ${n.dy.toFixed(1)}px)` }, { transform: "translate(0px, 0px)" }], { duration: n.ms, easing: "linear" }).currentTime = now - n.t; }
+  });
+  svg.querySelectorAll(".fs-leaf").forEach(g => {
+    const e = g.closest("[data-edge]")?.dataset.edge, to = +g.dataset.turn, w = fresh ? null : was.door[e]; let n = { to, from: to, t: 0, ms: 1 };
+    if (w) n = w.to === to ? w : { to, from: w.from + (w.to - w.from) * part(w), t: now, ms: Math.abs(w.to - to) < 30 ? 650 : to ? 330 : 240 };
+    o.door[e] = n; if (!calm && part(n) < 1 && g._mo !== n) { g._mo = n; g.animate([{ transform: `rotate(${-n.from}deg)` }, { transform: `rotate(${-to}deg)` }], { duration: n.ms, easing: "cubic-bezier(.3,.1,.3,1)" }).currentTime = now - n.t; }
+  });
+  if (m.edit || !m.fog) return;
+  const seen = o.seen = {}; for (const k in m.cells) if (fsFl(k) === F) seen[k] = m.cells[k].d ? 1 : 2;
+  if (!fresh && was.seen && !calm) { const a = [], b = []; for (const k in seen) if (!was.seen[k]) a.push(k); else if (seen[k] > was.seen[k]) b.push(k); if (a.length) o.lift.push({ t: now, d: fsMany(a, 1.04), c: "#14100f", o: 1 }); if (b.length) o.lift.push({ t: now, d: fsMany(b, 1), c: "#0c0908", o: 0.55 }); }
+  const box = svg.querySelector(".fs-dimmed"); for (const x of o.lift) { if (!box || x.el?.isConnected) continue; const n = x.el = document.createElementNS("http://www.w3.org/2000/svg", "path"); n.setAttribute("d", x.d); n.style.cssText = `fill:${x.c};opacity:0`; box.appendChild(n); n.animate([{ opacity: x.o }, { opacity: 0 }], { duration: 400, easing: "ease-out" }).currentTime = now - x.t; }
 }
 /** Puts the map that was on screen back into a freshly drawn page, so the browser doesn't have to build it again. */
 function fsMount() {
@@ -8908,7 +8945,7 @@ function fsPeopleHtml() {
   return `${d.guide?.length ? fsMore("guide", "How to play this map", `<ol class="fs-guide">${d.guide.map(x => `<li>${escapeHtml(x)}</li>`).join("")}</ol>`) : ""}<h3>The party</h3>${d.party.map(p => { const m = fsMember(p), x = d.plans[p.id], at = fsPhase(d); return line(p.id, fsFace({ ...m, col: d.tk[p.id]?.col }), m.name, `${m.hp == null ? "" : `HP ${m.hp}/${m.max} · Strain ${m.strain}`}${m.conds.length ? " · " + escapeHtml(m.conds.join(", ")) : ""}${off(p.id)}`, at === "act" ? `<button class="fchip" data-action="fs-acted" data-id="${p.id}" aria-pressed="${!!d.acted[p.id]}">${d.acted[p.id] ? "Done" : "Settle"}</button>` : at === "party" && x?.ready ? `<span class="fs-ok">${fsSvgIcon(FS_UI.check)} Ready</span>` : "") + (x && at !== "free" ? `<div class="fs-under">${fsPlanHtml(x, d.pos[p.id])}</div>` : ""); }).join("") || '<div class="hint">Nobody yet. Add your players below.</div>'}
     <h3>Foes</h3>${g.fight2.map(f => { const c = n2Calc(f.np), w = (f.warn || []).filter(Boolean); return line(f.fid, fsFace({ name: f.label, pic: d.pics[f.fid], col: d.tk[f.fid]?.col }, true), f.label, `${f.hp <= 0 ? "Down" : c.mob ? `${f.hp} left` : `HP ${f.hp}/${c.hp}`}${d.teams?.length > 1 ? ` · ${escapeHtml(fsTeams(d).find(t => t.id === fsTeamOf(f.fid, d))?.name || "")}` : ""}${f.hide ? " · hidden" : ""}${d.tk[f.fid]?.calm && !d.live?.on ? " · hasn't noticed" : ""}${off(f.fid)}`) + (w.length ? `<div class="fs-under">${w.map((x, i) => `<div class="fs-warn">${escapeHtml(x)}${f.plots?.[i]?.dmg ? ` <b>${+f.plots[i].dmg} ${escapeHtml(f.plots[i].type || "")} ᴅᴍɢ</b>` : ""}</div>`).join("")}</div>` : ""); }).join("") || '<div class="hint">No foes yet.</div>'}
     ${fsMore("join", "Add players", fsJoinHtml(), !d.party.length)}${fsMore("add", "Add foes", fsAddHtml(), !g.fight2.length)}
-    ${g.fight2.length ? `${fsMore("auto", "How foes choose", `<label class="fs-tick"><input type="checkbox" data-action="fs-auto"${d.auto?.on ? " checked" : ""}> Each foe tells you what it wants to do</label>${d.auto?.on && fsPhase(d) === "warn" ? fsAct("fs-plan-ask", "Ask them all again") : ""}`)}${fsMore("teams", "Sides", fsTeamsHtml())}` : ""}${d.things.length ? fsMore("things", "Things and lights", d.things.map(t => line(t.id, `<i class="fs-dot sq round" style="background:#5a4632">${fsSvgIcon((FS_ICONS[t.icon] || FS_ICONS.star)[1])}</i>`, t.name || (FS_ICONS[t.icon] || FS_ICONS.star)[0], t.hide ? "hidden" : "")).join("")) : ""}
+    ${g.fight2.length ? `${fsMore("auto", "How foes choose", `<label class="fs-tick"><input type="checkbox" data-action="fs-auto"${d.auto?.on ? " checked" : ""}> Each foe tells you what it wants to do</label>${d.auto?.on && fsPhase(d) === "warn" ? fsAct("fs-plan-ask", "Ask them all again") : ""}`)}${fsMore("teams", "Sides", fsTeamsHtml())}` : ""}${d.things.length ? fsMore("things", "Things and lights", d.things.map(t => line(t.id, `<i class="fs-dot sq round" style="background:#5a4632">${fsSvgIcon((FS_ICONS[t.icon] || FS_ICONS.star)[1])}</i>`, t.name || (FS_ICONS[t.icon] || FS_ICONS.star)[0], t.hide ? "hidden" : t.by ? "carried" : "")).join("")) : ""}
     ${fsMore("clocks", "Clocks", e2OracleCards(g, "clocks"))}${fsMore("steps", "How a round goes", e2OracleCards(g, "round"))}${g.fight2.length ? fsMore("end", "End or clear the fight", n2FightHtml("bar")) : ""}`;
 }
 const fsMore = (k, title, body, open) => `<details class="vt-more" data-fsd="${k}"${fsOpen[k] ?? open ? " open" : ""}${fsOpen[k] == null && open ? ' data-first="1"' : ""}><summary>${title}</summary>${body}</details>`;
@@ -8960,7 +8997,7 @@ function fsDetailsHtml() {
     const light = fsMore("glow", q ? q.off ? "Light (out)" : "Light (lit)" : "Carry a light", `<div class="fs-kinds">${FS_LAMPS.map(l => `<button class="fs-tool${q && q.r1 === l[2] && q.r2 === l[3] && q.col === l[4] ? " on" : ""}" data-action="fs-lamp" data-k="${l[0]}">${fsSw(l[4])}${l[1]}</button>`).join("")}</div>${q ? `<div class="fs-form">${fsRow("Bright within", fsIn("glow", "r1", q.r1, "steps", 'type="number" min="0" max="40" style="width:66px"') + " steps")}${fsRow("Dim within", fsIn("glow", "r2", q.r2, "steps", 'type="number" min="1" max="40" style="width:66px"') + " steps")}${fsRow("Color", `<input type="color" data-fsin="glow" data-f="col" value="${fsCol(q.col, "#ffb14a").slice(0, 7)}" aria-label="Color">`)}${fsTick("glow", "fl", q.fl, "Flickers")}${fsAct("fs-lamp-off", q.off ? "Light it" : "Put it out")}${fsAct("fs-lamp-del", "Take it away")}</div>` : ""}`, t.icon === "lamp");
     return `<div class="fs-head">${fsFace(t, !!f)}<div>${moves ? `<b class="fs-title">${escapeHtml(t.name)}</b>` : fsIn("thing", "name", t.name, "Name it, like Old Well", 'id="fsThingNm" maxlength="40"')}${t.at ? "" : '<div class="hint">Not on the map. Drag them there from the People list, or tap Place on the map.</div>'}</div></div>
       ${moves && t.at && d.live?.on ? `<div class="hint">${pc ? "Tap a space to send them there, or walk with W, A, S and D." : "Drag them, or give them a route below."}</div>` : moves && t.at ? `<div class="fs-stride"><span>${withTip("Stride", "How far one Reposition takes them. The dark blue spaces are in reach now. The light blue ones cost 1 Strain more.")}</span><b>${fsSteps(left)} left</b><span class="hint">of ${t.speed}</span>${d.moved[id] ? fsAct("fs-moved0", "Reset") : ""}</div><div class="hint">Tap a blue space to go there, drag them, or walk with W, A, S and D.</div>` : ""}
-      <div class="fs-kinds">${t.at ? fsAct("fs-off", "Take off the map") + fsAct("fs-look", "See this space", `data-id="${escapeHtml(t.at)}"`) : fsAct("fs-drop", "Place on the map", "", "")}${pc ? fsAct("fs-turn", "Give them the turn", `data-id="${escapeHtml(id)}"`) : `<button class="btn small${t.hide ? "" : " outline"}" data-action="fs-sel-hide" aria-pressed="${t.hide}">${t.hide ? "Hidden from players" : "Hide from players"}</button>`}${moves ? `<button class="btn small${k.sneak ? "" : " outline"}" data-action="fs-sneak" aria-pressed="${!!k.sneak}">${k.sneak ? "Sneaking" : "Start sneaking"}</button>` : ""}${chr ? fsAct("fs-sheet", "Open their sheet") : ""}</div>
+      ${t.kind === "thing" && d.things.find(x => x.id === id)?.by ? `<div class="fs-kinds"><span class="fs-say">${escapeHtml(fsMember(d.party.find(p => p.id === d.things.find(x => x.id === id).by) || {}).name)} carries it.</span>${fsAct("fs-thing-drop", "Put it down")}</div>` : ""}<div class="fs-kinds">${t.at ? fsAct("fs-off", "Take off the map") + fsAct("fs-look", "See this space", `data-id="${escapeHtml(t.at)}"`) : fsAct("fs-drop", "Place on the map", "", "")}${pc ? fsAct("fs-turn", "Give them the turn", `data-id="${escapeHtml(id)}"`) : `<button class="btn small${t.hide ? "" : " outline"}" data-action="fs-sel-hide" aria-pressed="${t.hide}">${t.hide ? "Hidden from players" : "Hide from players"}</button>`}${moves ? `<button class="btn small${k.sneak ? "" : " outline"}" data-action="fs-sneak" aria-pressed="${!!k.sneak}">${k.sneak ? "Sneaking" : "Start sneaking"}</button>` : ""}${chr ? fsAct("fs-sheet", "Open their sheet") : ""}</div>
       ${k.sneak && f ? fsRow("Noticed within", fsIn("tk", "near", k.near ?? 1, "steps", 'type="number" min="0" max="40" style="width:66px"') + " steps", "Players only see it when their character is this close and has a clear view.") : ""}
       ${t.at && (d.cells[fsOn(t.at, fsFl(t.at) + 1)] || d.cells[fsOn(t.at, fsFl(t.at) - 1)]) ? `<div class="fs-kinds"><span class="fs-say">${fsFlName(fsFl(t.at))}.</span> ${d.cells[fsOn(t.at, fsFl(t.at) + 1)] ? fsAct("fs-climb", "Go up", 'data-n="1"') : ""}${d.cells[fsOn(t.at, fsFl(t.at) - 1)] ? fsAct("fs-climb", "Go down", 'data-n="-1"') : ""}</div>` : ""}
       ${f && d.teams?.length > 1 ? fsRow("Side", fsPickList("tk", "team", fsTeams(d).map(x => [x.id, x.name || "Unnamed"]), fsTeamOf(id, d), "Side")) : ""}${f && k.calm && !d.live?.on ? `<div class="fs-kinds"><span class="fs-say">Hasn't noticed the fight.</span>${fsAct("fs-calm", "Joins the fight", "", "")}</div>` : ""}
@@ -8979,7 +9016,7 @@ function fsDetailsHtml() {
   if (id.startsWith("e:")) {
     const e = id.slice(2), x = fsE(d.edges[e]); if (!d.edges[e]) return fsDetailsNone();
     const door = x.k === "door", K = FS_EDGES.find(k => k[0] === x.k) || FS_EDGES[0];
-    return `<b class="fs-title">${door ? x.open ? "Open door" : x.lock ? "Locked door" : "Shut door" : K[1]}</b>${door ? `<div class="fs-kinds"><button class="btn" data-action="fs-door">${x.open ? "Shut it" : x.lock ? "Unlock and open" : "Open it"}</button>${x.open ? "" : fsAct("fs-lock", x.lock ? "Unlock" : "Lock")}</div>${fsTick("edge", "sec", x.sec, "Secret door", "Players see a plain wall until you open it.")}` : `<div class="fs-say">${escapeHtml(K[2])}</div>`}
+    return `<b class="fs-title">${door ? x.open ? "Open door" : x.lock ? "Locked door" : x.ajar ? "Door open a crack" : "Shut door" : K[1]}</b>${door ? `<div class="fs-kinds"><button class="btn" data-action="fs-door">${x.open ? "Shut it" : x.lock ? "Unlock and open" : "Open it"}</button>${x.ajar && !x.open ? fsAct("fs-door", "Shut it", 'data-h="shut"') : x.open || x.lock ? "" : fsAct("fs-door", "Creak it open", 'data-h="ajar"')}${x.open ? "" : fsAct("fs-lock", x.lock ? "Unlock" : "Lock")}</div>${fsTick("edge", "sec", x.sec, "Secret door", "Players see a plain wall until you open it.")}` : `<div class="fs-say">${escapeHtml(K[2])}</div>`}
       ${fsRow("Players read this when they tap it", fsTa("edge", "desc", x.desc, door ? "Heavy oak, iron bands, a keyhole" : "What it looks like"))}${fsRow("Your own notes", fsTa("edge", "note", x.note, "Only you see this, like what opens it"))}${door ? fsTrHtml(id) : ""}${del}`;
   }
   const c = d.cells[id]; if (!c) return fsDetailsNone();
@@ -9112,7 +9149,7 @@ function fsFire(id, who = "") {
   const d = fsData(), t = d.tr[id]; if (!t || t.done) return;
   if (t.once) { t.done = 1; if (t.scene) for (const x of Object.values(d.tr)) if (x.once && x.scene === t.scene) x.done = 1; }   // a scene that plays once plays once, whichever way they came in
   const g = n2Book(), way = (on, how) => how === "on" ? true : how === "off" ? false : !on;
-  for (const e of t.doors || []) if (d.edges[e]) { const x = d.edges[e] = fsE(d.edges[e]); if (way(x.open, t.doorDo)) { x.open = 1; delete x.lock; } else delete x.open; }
+  if (t.on !== "take") for (const e of t.doors || []) if (d.edges[e]) { const x = d.edges[e] = fsE(d.edges[e]); delete x.ajar; if (way(x.open, t.doorDo)) { x.open = 1; delete x.lock; } else delete x.open; }
   for (const k of t.show || []) { const x = g.fight2.find(f => f.fid === k) || d.things.find(x => x.id === k); if (x) x.hide = !way(!x.hide, t.showDo || "on"); else if (d.cells[k]) { if (way(!d.cells[k].h, t.showDo || "on")) delete d.cells[k].h; else d.cells[k].h = 1; } }
   for (const k of t.lamps || []) { const q = d.tk[k]?.glow; if (q) { if (way(!q.off, t.lampDo)) delete q.off; else q.off = 1; } }
   if (t.go && who && d.cells[t.go]) { d.pos[who] = t.go; if (who === fsSel) fsT.lvl = fsFl(t.go); }
@@ -9155,15 +9192,15 @@ const fsPickList = (of, f, list, v, label) => `<select class="write" data-fsin="
 /** The fold where the Oracle says what happens when someone steps on, uses or opens something. */
 function fsTrHtml(id) {
   const d = fsData(), t = d.tr[id], door = id.startsWith("e:"), thing = d.things.some(x => x.id === id);
-  if (!t) return fsMore("tr", "Make something happen here", `<div class="fs-say">A trap, a lever, a pressure plate, a portal, a secret. You choose what sets it off and what happens.</div><div class="fs-kinds">${door ? fsAct("fs-tr-new", "When it opens", 'data-on="use"') : fsAct("fs-tr-new", "When someone steps here", 'data-on="step"') + fsAct("fs-tr-new", thing ? "When someone uses it" : "Only when I say so", 'data-on="use"')}</div>`);
+  if (!t) return fsMore("tr", "Make something happen here", `<div class="fs-say">A trap, a lever, a pressure plate, a portal, a secret. You choose what sets it off and what happens.</div><div class="fs-kinds">${door ? fsAct("fs-tr-new", "When it opens", 'data-on="use"') : fsAct("fs-tr-new", "When someone steps here", 'data-on="step"') + fsAct("fs-tr-new", thing ? "When someone uses it" : "Only when I say so", 'data-on="use"') + (thing ? fsAct("fs-tr-new", "Players can pick it up", 'data-on="take"') : "")}</div>`);
   const pick = (what, name, n) => `<button class="btn small${fsT.link?.what === what ? "" : " outline"}" data-action="fs-tr-pick" data-k="${what}" aria-pressed="${fsT.link?.what === what}">${fsT.link?.what === what ? "Done picking" : n ? `${name} (${n})` : name}</button>`, ways = (f, a, b) => fsPickList("tr", f, [["", "Switch"], ["on", a], ["off", b]], t[f], "What happens to it");
   return fsMore("tr", `Something happens here${t.done ? " (already set off)" : ""}`, `<div class="fs-form">
-    ${door ? "<div class=\"fs-say\"><b>When this door opens:</b></div>" : fsRow("When", fsPickList("tr", "on", [["step", "Someone steps here"], ["use", thing ? "Someone uses it" : "I say so"]], t.on, "What sets it off"))}
+    ${door ? "<div class=\"fs-say\"><b>When this door opens:</b></div>" : fsRow("When", fsPickList("tr", "on", [["step", "Someone steps here"], ["use", thing ? "Someone uses it" : "I say so"], ...(thing ? [["take", "Someone picks it up"]] : [])], t.on, "What sets it off"))}
     ${t.on === "step" ? fsRow("Who", fsPickList("tr", "who", [["", "Only the party"], ["any", "Anyone"]], t.who, "Who sets it off")) : ""}
     ${fsRow("Everyone reads", fsTa("tr", "say", t.say, "The stone sinks under your boot. Something behind the wall starts to turn."))}
     ${fsTick("tr", "freeze", t.freeze, "Everyone freezes", "They wait until you let them go, so you can talk.")}
     ${fsRow("Sound", fsPickList("tr", "snd", [["", "None"], ...FS_SOUNDS], t.snd, "Sound"))}
-    ${fsRow("Doors", pick("doors", "Pick doors", t.doors?.length) + (t.doors?.length ? ways("doorDo", "Open", "Shut") : ""))}
+    ${fsRow(t.on === "take" ? "Unlocks" : "Doors", pick("doors", "Pick doors", t.doors?.length) + (t.doors?.length && t.on !== "take" ? ways("doorDo", "Open", "Shut") : ""))}
     ${fsRow("Show or hide", pick("show", "Pick foes, things or spaces", t.show?.length) + (t.show?.length ? fsPickList("tr", "showDo", [["", "Show"], ["off", "Hide"], ["flip", "Switch"]], t.showDo, "What happens to it") : ""))}
     ${fsRow("Lights", pick("lamps", "Pick lights", t.lamps?.length) + (t.lamps?.length ? ways("lampDo", "Light", "Put out") : ""))}
     ${fsRow("Send them to", pick("go", t.go ? "Pick another space" : "Pick a space") + (t.go ? fsAct("fs-tr-go0", "Don't send them") : ""), "A portal, a pit, a trapdoor.")}
@@ -9241,7 +9278,7 @@ function fsShowHtml(v) {
   return `<div class="fs-told${w.freeze ? " freeze" : ""}${fresh ? " new" : ""}" role="dialog" aria-label="What happens"><div>${words}${w.freeze ? '<small>Hold still. The Oracle has the floor.</small>' : `<button class="btn" data-action="fs-gone" data-id="${escapeHtml(w.id)}">Go on</button>`}</div></div>`;
 }
 /** Plays a sound the Oracle sent, once. Sounds sent before this screen opened stay silent. */
-function fsHearSnd(v) { const s = v?.snd; if (fsHeardSnd === null) { fsHeardSnd = s?.id || ""; return; } if (s && s.id !== fsHeardSnd) { fsHeardSnd = s.id; fsPlay(s.k); } }
+function fsHearSnd(v) { const s = v?.snd; if (fsHeardSnd === null) { fsHeardSnd = s?.id || ""; return; } if (s && s.id !== fsHeardSnd) { fsHeardSnd = s.id; if (s.id !== fsOwnSnd) fsPlay(s.k); } }
 /** A picture made small enough to send. */
 async function fsSmall(file, max, limit) {
   const u = URL.createObjectURL(file);
@@ -9349,18 +9386,48 @@ const fsMayMove = (v, p) => !!p && !fsEyes && !!cloud?.fightAct && !v.show?.free
 const fsMayPlan = (v, p) => !!p && !fsEyes && !!cloud?.fightAct && !v.show?.freeze && v.free !== "no" && ["warn", "party"].includes(fsPhase(v)) && !fsMayMove(v, p);
 /** A player's view, shaped like the Oracle's map, so the same walking rules work on it. */
 const fsShim = v => ({ live: v.live, cells: v.cells || {}, edges: v.edges || {}, areas: v.areas || [], pos: Object.fromEntries((v.things || []).map(t => [t.id, t.at])), things: v.things || [], tk: Object.fromEntries(v.party.map(p => [p.id, { fly: p.fly }])), moved: Object.fromEntries(v.party.map(p => [p.id, +p.moved || 0])) });
-async function fsAsk(act) {
-  if (!cloud?.fightAct) return false;
-  fsQueue = [...fsQueue.filter(x => Date.now() - x.ts < 120000), { id: npId(), ts: Date.now(), ...act }].slice(-8);
-  try { await cloud.fightAct({ q: fsQueue }); return true; } catch (e) { setStatus("That didn't reach the Oracle. Check your connection and try again."); return false; }
+let fsSending = null, fsUnsent = false;
+/** Sends what this player does. One save at a time: what comes in meanwhile goes with the next one, so nothing is lost or out of order. */
+function fsAsk(act) {
+  if (!cloud?.fightAct) return Promise.resolve(false);
+  fsQueue = [...fsQueue.filter(x => Date.now() - x.ts < 120000), { id: npId(), ...act, ts: Math.max(Date.now(), (fsQueue[fsQueue.length - 1]?.ts || 0) + 1) }].slice(-20); while (fsQueue.length > 1 && JSON.stringify(fsQueue).length > 15000) fsQueue.shift();
+  fsUnsent = true; return fsSending = fsSending || (async () => { let ok = true; while (fsUnsent) { fsUnsent = false; try { await cloud.fightAct({ q: fsQueue }); } catch (e) { ok = false; fsUnsent = false; setStatus("That didn't reach the Oracle. Check your connection and try again."); } } fsSending = null; return ok; })();
+}
+/* What this player just did shows on their own screen at once. The Oracle's page confirms it a moment later, or puts it back. */
+let fsDoorsAhead = {}, fsOwnSnd = "";
+/** Opens, shuts or creaks a door for a player, on their screen first. */
+function fsMyDoor(v, me, e, how) {
+  const x = v.edges[e]; if (!x) return; const key = me.has?.find(h => h.fits?.includes(e)), to = how === "open" ? { open: 1 } : how === "ajar" ? { ajar: 1 } : {};
+  fsAsk({ do: "door", pid: me.id, e, how }); if (x.lock && !key) { fsPlay("f_lock"); setStatus("It's locked. You need its key."); return; }
+  const a = fsQueue[fsQueue.length - 1]; fsDoorsAhead[e] = { to, ts: a.ts }; fsOwnSnd = a.id; fsPlay(how === "shut" ? "shut" : "f_door"); setTimeout(() => { if (fsDoorsAhead[e]?.ts === a.ts) { delete fsDoorsAhead[e]; if (tab === "fight") render(); } }, 5000);
+}
+/** What a player can do right where they stand: the doors at their space, and what lies within a step. */
+function fsNearby(v, me) {
+  if (!me?.at || fsEyes || !cloud?.fightAct || v.show?.freeze || (v.live && fsFrozen({ ...v.live, ask: v.ask }))) return []; const out = [], add = (say, a, data, soft) => out.push({ say, a, data, soft });
+  for (const t of v.things || []) if (t.at && fsDist(me.at, t.at) <= Math.ceil((t.s || 1) / 2)) { const n = t.name || (FS_ICONS[t.icon] || FS_ICONS.star)[0]; if (t.take) add(`Pick up: ${n}`, "fs-mytake", { id: t.id }); else if (t.use) add(`Use: ${n}`, "fs-myuse", { id: t.id }); }
+  for (const [e, x] of Object.entries(v.edges || {})) if (x.k === "door" && e.split("|").includes(me.at)) {
+    const key = me.has?.find(h => h.fits?.includes(e)); if (x.lock) { add(key ? `Unlock with: ${key.name}` : "Try the locked door", "fs-mydoor", { e, h: "open" }); continue; }
+    if (x.open) add("Shut the door", "fs-mydoor", { e, h: "shut" }); else { add("Open the door", "fs-mydoor", { e, h: "open" }); if (x.ajar) add("Shut it", "fs-mydoor", { e, h: "shut" }, 1); else add("Creak it open and peek", "fs-mydoor", { e, h: "ajar" }, 1); }
+  }
+  return out.slice(0, 4);
+}
+const fsNearbyHtml = l => l.length ? `<div class="fs-nearby">${l.map(x => `<button class="btn${x.soft ? " outline" : ""}" data-action="${x.a}" ${Object.entries(x.data).map(([k, y]) => `data-${k}="${escapeHtml(y)}"`).join(" ")}>${escapeHtml(x.say)}${x === l.find(y => !y.soft) ? "<kbd>E</kbd>" : x === l.find(y => y.soft) ? "<kbd>Q</kbd>" : ""}</button>`).join("")}</div>` : "";
+const fsBagHtml = me => me.has?.length ? `<div class="fs-bag"><b>You carry</b>${me.has.map(h => `<span>${fsSvgIcon((FS_ICONS[h.icon] || FS_ICONS.star)[1])}${escapeHtml(h.name)}${fsAct("fs-mydrop", "Put it down", `data-id="${escapeHtml(h.id)}"`)}</span>`).join("")}</div>` : "";
+/** On the Oracle's page: opens, shuts or creaks a door. Whoever has the key unlocks it. Says why when it can't. */
+function fsDoorDo(e, how, who = "", snd = "") {
+  const d = fsData(), x = fsE(d.edges[e]), key = x.lock && who && d.things.find(t => t.by === who && d.tr[t.id]?.on === "take" && d.tr[t.id].doors?.includes(e));
+  if (x.lock && who && !key) { fsSound("f_lock"); return "It's locked."; }
+  fsRemember(); const was = x.open; delete x.open; delete x.ajar; if (how !== "shut") { delete x.lock; x[how === "ajar" ? "ajar" : "open"] = 1; } d.edges[e] = x; fsSound(how === "shut" ? "shut" : "f_door"); if (snd) d.snd.id = snd;
+  if (key) setStatus(`${fsMember(d.party.find(p => p.id === who)).name} unlocks the door with the ${key.name || "key"}.`); if (x.open && !was) fsFire("e:" + e, who); return "";
 }
 /** On the Oracle's page: does what players asked for, once each, and only what the map allows. */
 function fsActs(rows) {
   if (!canOracle() || !gm?.fs) return; const d = fsData(); if (!d.on) return; d.did = d.did || []; let any = false;
-  const todo = rows.flatMap(r => (Array.isArray(r.data?.q) ? r.data.q : []).slice(-8).map(a => ({ ...a, by: r.owner }))).filter(a => a && typeof a.id === "string" && !d.did.includes(a.by + a.id) && Date.now() - a.ts < 600000).sort((a, b) => a.ts - b.ts);
+  const todo = rows.flatMap(r => (Array.isArray(r.data?.q) ? r.data.q : []).slice(-20).map(a => ({ ...a, by: r.owner }))).filter(a => a && typeof a.id === "string" && !d.did.includes(a.by + a.id) && Date.now() - a.ts < 600000).sort((a, b) => a.ts - b.ts);
   for (const a of todo) {
     d.did.push(a.by + a.id); if (d.did.length > 200) d.did.splice(0, d.did.length - 200); any = true;
     const p = d.party.find(x => x.id === a.pid), ch = p && characters[p.char]; if (!ch || ch.owner !== a.by) continue;
+    d.ack = d.ack || {}; d.ack[a.pid] = a.ts;
     const t = fsTokens().find(x => x.id === a.pid), back = m => { d.back = { id: npId(), pid: a.pid, t: m }; }, held = d.show?.freeze, live = d.live?.on, near = k => t.at && k && fsDist(t.at, k) <= 1;
     if (a.do === "say") fsSpeak(a.pid, a.t, String(a.how));
     else if (a.do === "plan") { if (["act", "foes"].includes(d.turn)) { back("This turn is already happening. Plan again next round."); continue; } const x = d.plans[a.pid] = { t: String(a.t || "").slice(0, 600), pick: String(a.pick || "").slice(0, 60), what: String(a.what || "").slice(0, 700), at: d.cells[a.at] ? a.at : "", ready: a.ready ? 1 : 0, roll: String(a.roll || "").slice(0, 60), ts: a.ts }; if (!x.t && !x.pick && !x.at && !x.ready) delete d.plans[a.pid]; }
@@ -9375,20 +9442,23 @@ function fsActs(rows) {
     }
     else if (a.do === "walk") {
       if (d.free === "no" || (!live && d.free === "turn" && d.turn !== "act")) back("You move when the Oracle ends your team's turn.");
-      else for (const k of (Array.isArray(a.path) ? a.path : []).slice(0, 40).map(String)) {
+      else { if (d.plans[a.pid]) d.plans[a.pid].at = ""; for (const k of (Array.isArray(a.path) ? a.path : []).slice(0, 40).map(String)) {
         const now = fsTokens().find(x => x.id === a.pid), to = now?.at && fsNear(now.at).includes(k) && fsReach(now)[k];
         if (!to || to.far) { back("You can't get through there."); break; }
         const held2 = d.show; fsPlace(a.pid, k); if (d.pos[a.pid] !== k || d.show !== held2 || (live && fsWatchCheck(true))) break;   // something stopped them on the way
-      }
+      } }
     }
     else if (a.do === "door") {
       const e = String(a.e), x = d.edges[e] && fsE(d.edges[e]); if (!x || x.k !== "door" || (x.sec && !x.open) || !e.split("|").some(near)) back("You can't reach that.");
-      else if (x.lock) { back("It's locked."); fsSound("f_lock"); } else { fsRemember(); if (x.open) delete x.open; else x.open = 1; d.edges[e] = x; fsSound(x.open ? "f_door" : "shut"); if (x.open) fsFire("e:" + e, ""); }
+      else { const no = fsDoorDo(e, ["open", "shut", "ajar"].includes(a.how) ? a.how : x.open ? "shut" : "open", a.pid, a.id); if (no) back(no); }
     }
+    else if (a.do === "take") { const x = d.things.find(y => y.id === a.k); if (x && !x.hide && !x.by && d.tr[a.k]?.on === "take" && near(d.pos[x.id])) { fsRemember(); x.by = a.pid; delete d.pos[x.id]; fsFire(a.k, a.pid); setStatus(`${t.name} picks up: ${x.name || "something"}.`); } else back("You can't reach that."); }
+    else if (a.do === "drop") { const x = d.things.find(y => y.id === a.k && y.by === a.pid); if (x && t.at) { fsRemember(); fsDropThing(x, t.at); } }
     else if (a.do === "use") { const x = d.things.find(y => y.id === a.k), r = d.tr[a.k]; if (x && !x.hide && r?.on === "use" && !r.done && t.at && fsDist(t.at, d.pos[x.id]) <= Math.ceil((d.big[x.id] || 1) / 2)) { fsRemember(); fsFire(a.k, a.pid); } else back("You can't use that from here."); }
   }
-  if (!any) return; gmSave(); if (tab === "fight" && !fsEyes) { if (!!d.live?.on !== !!document.querySelector('[data-action="fs-live"][data-on="1"][aria-pressed="true"]')) render(); else fsDrawMap(); } fsPublishSoon();
+  if (!any) return; fsPublishSoon(); gmSave(); if (tab === "fight" && !fsEyes) { if (!!d.live?.on !== !!document.querySelector('[data-action="fs-live"][data-on="1"][aria-pressed="true"]')) render(); else fsDrawMap(); }
 }
+function fsDropThing(x, at) { delete x.by; if (at) fsData().pos[x.id] = at; }
 /** What someone means to do, in words. */
 const fsPlanHtml = (x, at) => `${x.pick ? `<b class="fs-pickd">${escapeHtml(x.pick)}</b>` : ""}${x.t ? `<div>${escapeHtml(x.t)}</div>` : ""}${x.what ? `<details class="fs-what"><summary>What it does</summary>${escapeHtml(x.what)}</details>` : ""}${x.at && x.at !== at && !x.held ? `<div class="hint">${fsSvgIcon(FS_UI.walk)} Moves${at ? ` ${fsSteps(fsDist(at, x.at))}` : ""}</div>` : ""}${x.held ? `<div class="hint">${escapeHtml(x.held)}</div>` : ""}${x.res ? `<div class="fs-res">${fsSvgIcon(FS_UI.check)} ${escapeHtml(x.res)}</div>` : ""}`;
 /** Whom each foe is about to hit: a red line from one to the other. */
@@ -9426,7 +9496,7 @@ function fsTurnPanel(v, me) {
   const own = characters[currentId] && me.char === currentId, at = fsPhase(v), P = v.plans?.[me.id];
   if (P && fsMy.had !== v.round) { fsMy.had = v.round; if (!fsMy.plan && !fsMy.pick && !fsMy.at) Object.assign(fsMy, { plan: P.t || "", pick: P.pick || "", at: P.at || "" }); }   // back after a reload
   const face = characters[me.char]?.sheet?.portrait ? fsAct("fs-token", "Place my photo in my token", `data-id="${escapeHtml(me.char)}"`) : "", extra = `<div class="fs-kinds"><button class="btn small${me.sneak ? "" : " outline"}" data-action="fs-mysneak" aria-pressed="${!!me.sneak}">${fsSvgIcon(FS_UI.sneak)} ${me.sneak ? "You're sneaking" : "Start sneaking"}</button>${face}</div>`;
-  if (at === "free") return `<div class="hint keep">Walk with W, A, S and D, or tap a space. ${me.sneak ? "You move slower. If someone looks your way, you roll Sneak Past." : "If an enemy sees you, the fight starts."}</div>${extra}`;
+  if (at === "free") return `<div class="hint keep">Walk with W, A, S and D, or tap a space. Doors, keys and levers show at the bottom of the map when you reach them. ${me.sneak ? "You move slower. If someone looks your way, you roll Sneak Past." : "If an enemy sees you, the fight starts."}</div>${extra}`;
   if (fsMy.finding && own && at !== "act" && at !== "foes") return fsFindHtml();
   const foes = fsFoePlans(v, me), team = fsTeamPlans(v, me);
   if (at === "act" || at === "foes") {
@@ -9462,8 +9532,8 @@ function fsTeamPlans(v, me) {
 function fsCardHtml(v) {
   const id = fsSel, me = (v.mine || []).map(i => v.party.find(p => p.id === i)).find(p => p?.at), t = [...v.party, ...v.foes, ...(v.things || [])].find(x => x.id === id), L = me ? fsLines(v) : null, mayAct = !!me && !fsEyes && !!cloud?.fightAct && !v.show?.freeze, near = (k, big = 1) => me?.at && k && fsDist(me.at, k) <= Math.ceil((big || 1) / 2);
   const away = at => me && at && at !== me.at ? `<div class="fs-say"><b>${fsFar(fsDist(me.at, at))}</b> from you${fsCover(L, me.at, at) ? `, ${FS_COVER[fsCover(L, me.at, at)]}` : ""}</div>` : "", box = (title, body) => `<div class="fs-card"><button class="remove" data-action="fs-unpick" aria-label="Close">×</button><b class="fs-title">${escapeHtml(title)}</b>${body}</div>`, txt = s => s ? `<p class="fs-desc">${escapeHtml(s)}</p>` : "";
-  if (t) return box(t.name || (FS_ICONS[t.icon] || FS_ICONS.star)[0], `${txt(t.desc)}${t.looks ? `<div class="fs-say">${escapeHtml(t.looks)}</div>` : ""}${(t.conds || []).map(c => `<span class="chip">${escapeHtml(c)}</span>`).join("")}${(t.warn || []).map(w => `<div class="fs-warn">${escapeHtml(w)}</div>`).join("")}${t.glow ? `<div class="fs-say">Gives light: bright within ${fsSteps(t.glow.r1)}, dim within ${t.glow.r2}.</div>` : ""}${t.speed != null && t.at ? `<div class="fs-say">Stride: ${fsSteps(+t.speed)}${t.moved ? `, ${+t.moved} used` : ""}</div>` : ""}${t.use && mayAct && near(t.at, t.s) ? fsAct("fs-myuse", "Use it", `data-id="${escapeHtml(t.id)}"`, "") : ""}${away(t.at)}`);
-  if (id.startsWith("e:") && v.edges?.[id.slice(2)]) { const x = v.edges[id.slice(2)], K = FS_EDGES.find(k => k[0] === x.k) || FS_EDGES[0]; return box(x.k === "door" ? x.open ? "Open door" : "Shut door" : K[1], `${txt(x.desc)}${x.k === "door" ? "" : `<div class="fs-say">${escapeHtml(K[2])}</div>`}${x.k === "door" && mayAct && id.slice(2).split("|").some(near) ? fsAct("fs-mydoor", x.open ? "Shut it" : "Open it", `data-e="${escapeHtml(id.slice(2))}"`, "") : ""}`); }
+  if (t) return box(t.name || (FS_ICONS[t.icon] || FS_ICONS.star)[0], `${txt(t.desc)}${t.looks ? `<div class="fs-say">${escapeHtml(t.looks)}</div>` : ""}${(t.conds || []).map(c => `<span class="chip">${escapeHtml(c)}</span>`).join("")}${(t.warn || []).map(w => `<div class="fs-warn">${escapeHtml(w)}</div>`).join("")}${t.glow ? `<div class="fs-say">Gives light: bright within ${fsSteps(t.glow.r1)}, dim within ${t.glow.r2}.</div>` : ""}${t.speed != null && t.at ? `<div class="fs-say">Stride: ${fsSteps(+t.speed)}${t.moved ? `, ${+t.moved} used` : ""}</div>` : ""}${t.use && mayAct && near(t.at, t.s) ? fsAct("fs-myuse", "Use it", `data-id="${escapeHtml(t.id)}"`, "") : ""}${t.take && mayAct && near(t.at) ? fsAct("fs-mytake", "Pick it up", `data-id="${escapeHtml(t.id)}"`, "") : ""}${away(t.at)}`);
+  if (id.startsWith("e:") && v.edges?.[id.slice(2)]) { const x = v.edges[id.slice(2)], K = FS_EDGES.find(k => k[0] === x.k) || FS_EDGES[0]; return box(x.k === "door" ? x.open ? "Open door" : x.lock ? "Locked door" : x.ajar ? "Door open a crack" : "Shut door" : K[1], `${txt(x.desc)}${x.k === "door" ? "" : `<div class="fs-say">${escapeHtml(K[2])}</div>`}${x.k === "door" && mayAct && id.slice(2).split("|").some(near) ? `<div class="fs-kinds">${fsAct("fs-mydoor", x.open ? "Shut it" : x.lock ? me.has?.some(h => h.fits?.includes(id.slice(2))) ? "Unlock it" : "Try it" : "Open it", `data-e="${escapeHtml(id.slice(2))}" data-h="${x.open ? "shut" : "open"}"`, "")}${x.open || x.lock ? "" : fsAct("fs-mydoor", x.ajar ? "Shut it" : "Creak it open and peek", `data-e="${escapeHtml(id.slice(2))}" data-h="${x.ajar ? "shut" : "ajar"}"`)}</div>` : ""}`); }
   const c = v.cells?.[id]; if (!c) return "";
   const go = me && mayAct && v.free !== "no" && id !== me.at ? fsReach({ ...me, kind: "pc" }, fsShim(v))[id] : null, walk = go ? `<div class="fs-kinds">${fsMayMove(v, me) ? fsAct("fs-mygo", `Go here, ${fsSteps(go.n)}${go.far ? " (1 Strain)" : ""}`, `data-k="${id}"`, "") : ""}${fsMayPlan(v, me) ? fsAct("fs-myat", "Go here", `data-k="${id}"`, "") : ""}</div>` : "";
   const G = fsKind(c.k), a = (v.areas || []).filter(x => x.cells[id] && !x.hide), high = +c.e || 0;
@@ -9477,8 +9547,8 @@ function fsViewHtml(v) {
   const shown = map ? fsShowHtml(v) : "", told = shown.includes('class="fs-told') ? shown : "";   // words cover the map only, so the sheet stays usable
   const T = [["turn", v.live?.on ? "Explore" : "The fight"], ["chat", "Chat"], ["sheet", "My sheet"]], on = T.some(t => t[0] === fsMy.tab) ? fsMy.tab : "turn", clocks = (v.clocks || []).length ? `<h3>Clocks</h3>${v.clocks.map(c => `<div class="fs-pc"><b>${escapeHtml(c.name)}</b><span class="fs-segs" role="img" aria-label="${+c.n} of ${+c.size}">${Array.from({ length: Math.min(12, +c.size || 4) }, (_, i) => `<i class="${i < c.n ? "on" : ""}"></i>`).join("")}</span></div>`).join("")}` : "";
   return `<div class="fs-view">${fsTurnHtml(v)}
-    <div class="vt-main${map ? "" : " nomap"}">${map ? `<div class="vt-map fs-pmap">${map}${fsToastHtml(v.talk)}${fsBoomHtml(v.boom)}${fsSneakHtml(v)}<div id="fsCard">${fsCardHtml(v)}</div>${told}</div>` : ""}
-    <div class="vt-side">${mine ? `<div class="vt-tabs" role="tablist">${T.map(([k, n]) => `<button role="tab" data-action="fs-mytab" data-k="${k}" aria-selected="${on === k}">${n}</button>`).join("")}</div>` : ""}<div class="vt-body${mine && on === "sheet" ? " fs-mysheet" : ""}" id="fsPanel">${mine && on === "turn" ? fsTurnPanel(v, mine) + (fsMy.finding ? "" : clocks) : mine && on === "chat" ? `<div class="fs-chatlog">${fsTalkList(v.talk, 40)}</div>${fsMySayHtml(mine)}` : mine && on === "sheet" ? mine.char === currentId ? drawPlay() : fsAct("fs-mychar", `Open ${escapeHtml(mine.name)}'s sheet`, "", "") : `${fsFoePlans(v)}${fsTeamPlans(v)}${v.talk?.length ? `<h3>What was said</h3>${fsTalkList(v.talk, 8)}` : ""}${clocks}`}</div></div></div>${told ? "" : fsShowHtml(v)}</div>`;
+    <div class="vt-main${map ? "" : " nomap"}">${map ? `<div class="vt-map fs-pmap">${map}${fsToastHtml(v.talk)}${fsBoomHtml(v.boom)}${fsSneakHtml(v)}<div id="fsCard">${fsCardHtml(v)}</div>${mine && !fsSel ? fsNearbyHtml(fsNearby(v, mine)) : ""}${told}</div>` : ""}
+    <div class="vt-side">${mine ? `<div class="vt-tabs" role="tablist">${T.map(([k, n]) => `<button role="tab" data-action="fs-mytab" data-k="${k}" aria-selected="${on === k}">${n}</button>`).join("")}</div>` : ""}<div class="vt-body${mine && on === "sheet" ? " fs-mysheet" : ""}" id="fsPanel">${mine && on === "turn" ? fsBagHtml(mine) + fsTurnPanel(v, mine) + (fsMy.finding ? "" : clocks) : mine && on === "chat" ? `<div class="fs-chatlog">${fsTalkList(v.talk, 40)}</div>${fsMySayHtml(mine)}` : mine && on === "sheet" ? mine.char === currentId ? drawPlay() : fsAct("fs-mychar", `Open ${escapeHtml(mine.name)}'s sheet`, "", "") : `${fsFoePlans(v)}${fsTeamPlans(v)}${v.talk?.length ? `<h3>What was said</h3>${fsTalkList(v.talk, 8)}` : ""}${clocks}`}</div></div></div>${told ? "" : fsShowHtml(v)}</div>`;
 }
 /** What this screen's own player gets: their character's sight, unless the Oracle shares the party's. */
 const fsForMe = v => { const own = fsOwn(v); v = fsAheadOf(v);
@@ -9493,6 +9563,7 @@ function fsArrived(was, now) {
   if (was?.sent && now?.sent && now.sent !== was.sent) { const off = Date.now() - now.sent; fsSkew = Math.abs(off) < 2500 ? 0 : fsSkew ? Math.min(fsSkew, off) : off; }
   if (now?.back && now.back.id !== was?.back?.id && fsMine(fsForMe(now))?.id === now.back.pid) setStatus(now.back.t);
   if (tab === "fight" && was?.on && now?.on && document.querySelector("#main .fs-view")) fsSwap(document.getElementById("main"), drawFightPlayers()); else if (tab === "fight") render(); else drawTabs();
+  { const me = tab === "fight" && was?.on && now?.on && fsMine(fsForMe(now)), old = me && was.party.find(p => p.id === me.id); if (me?.at && old?.at !== me.at && !fsAhead && document.querySelector('[data-fsmap="p"]')) fsFollow("p", me.at); }   // moved by someone else: the map comes along
   document.getElementById("fsCall")?.remove();
   if (now?.on && !was?.on && tab !== "fight") {
     const b = document.createElement("div"); b.id = "fsCall"; b.setAttribute("role", "status");
@@ -9693,7 +9764,7 @@ document.addEventListener("pointerup", e => {
     delete fsRule.o; const d = fsData();
     if (!g.moved) { if (!g.chip) { fsPick(fsSel === g.id ? "" : g.id); fsDrawMap(); } return; }
     const el = document.elementFromPoint(e.clientX, e.clientY), svg = el?.closest?.("#fsSvg");
-    fsPick(g.id); if (svg) fsPlace(g.id, fsPoint(svg, e).k); else if (el?.closest?.("#fsSide") && d.pos[g.id] && !g.chip) { fsRemember(); delete d.pos[g.id]; fsDone(); } else fsDrawMap();
+    fsPick(g.id); if (svg) { fsSnapTo = true; fsPlace(g.id, fsPoint(svg, e).k); fsSnapTo = false; } else if (el?.closest?.("#fsSide") && d.pos[g.id] && !g.chip) { fsRemember(); delete d.pos[g.id]; fsDone(); } else fsDrawMap();
     if (g.chip) { const stop = x => { x.stopPropagation(); x.preventDefault(); }; document.addEventListener("click", stop, { capture: true, once: true }); setTimeout(() => document.removeEventListener("click", stop, true)); }
     return;
   }
@@ -9708,6 +9779,7 @@ document.addEventListener("keydown", e => {
   const typing = e.target.closest?.("input, textarea, select");
   if (e.key === "Escape" && fsBig && !typing) { fsBig = false; fsFit(); if (tab === "fight") render(); return; }
   if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && FS_WASD[e.code] && fsKeyDown(e)) return;
+  if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && (e.code === "KeyE" || e.code === "KeyQ") && tab === "fight" && !document.querySelector("dialog[open]") && fsUseKey(e.code === "KeyQ")) { e.preventDefault(); return; }
   if (tab !== "fight" || !canOracle()) return;
   if (e.target.id === "fsAlly" && e.key === "Enter") { e.preventDefault(); fsAction("fs-ally", e.target); return; }
   if (e.key === "Enter" && e.target.matches?.("input[data-fsin]")) { e.target.blur(); return; }
@@ -10146,7 +10218,7 @@ function fsPlanDo() {
   const d = fsData(), P = fsPlanNow(); if (!P) return false; const f = P.foe, s = fsPlanSay(P), from = d.pos[f.fid];
   if (P.to !== from) {
     const prev = {}, open = { ...d, edges: Object.fromEntries(Object.entries(d.edges).map(([e, x]) => { const y = fsE(x); return [e, y.k === "door" && !y.lock && !y.sec ? { ...y, open: 1 } : x]; })) }; fsWalk(open, from, 40, f.fid, prev);
-    for (let q = P.to; prev[q] != null && q !== from; q = prev[q]) { const e = fsEdge(prev[q], q), x = d.edges[e] && fsE(d.edges[e]); if (x?.k === "door" && !x.open) { d.edges[e] = { ...x, open: 1 }; fsSound("f_door"); } }
+    for (let q = P.to; prev[q] != null && q !== from; q = prev[q]) { const e = fsEdge(prev[q], q), x = d.edges[e] && fsE(d.edges[e]); if (x?.k === "door" && !x.open) { d.edges[e] = { ...x, open: 1, ajar: 0 }; fsSound("f_door"); } }
     d.moved[f.fid] = 0; fsPlace(f.fid, P.to); if (f.hp <= 0) return true;
   }
   if (P.use) {
@@ -10182,9 +10254,28 @@ function fsToward(k, keys) {
 const fsWalkerNow = () => { const d = fsData(), l = fsTokens().filter(t => t.at && t.kind !== "thing"); return l.find(t => t.id === fsSel) || l.find(t => t.id === d.turn) || (l.filter(t => t.kind === "pc").length === 1 ? l.find(t => t.kind === "pc") : null); };
 /** Where a player's character stands on their own screen: a little ahead of what the Oracle's page has confirmed. */
 function fsAheadOf(v) {
-  if (!fsAhead || !v?.on) return v; const p = v.party.find(x => x.id === fsAhead.id);
-  if (!p || p.at === fsAhead.at || Date.now() - fsAhead.ts > 5000 || (v.back && v.back.id !== fsAhead.back)) { fsAhead = null; return v; }
-  return { ...v, party: v.party.map(x => x === p ? { ...p, at: fsAhead.at, moved: fsAhead.moved } : x) };
+  if (!v?.on || canOracle()) return v; const own = fsOwn(v), at = own.length && Math.max(0, ...own.map(i => +v.ack?.[i] || 0));
+  for (const e in fsDoorsAhead) if (at >= fsDoorsAhead[e].ts || !v.edges?.[e]) delete fsDoorsAhead[e];
+  let out = v; const doors = Object.entries(fsDoorsAhead); if (doors.length) out = { ...v, edges: { ...v.edges, ...Object.fromEntries(doors.map(([e, x]) => { const { open, ajar, lock, ...o } = v.edges[e]; return [e, { ...o, ...x.to }]; })) } };
+  const p = fsAhead && v.party.find(x => x.id === fsAhead.id); if (fsAhead && (!p || !p.at || (fsAhead.act && (+v.ack?.[p.id] || 0) >= fsAhead.act) || Date.now() - fsAhead.ts > 5000)) fsAhead = null;
+  if (fsAhead) out = { ...out, party: v.party.map(x => x === p ? { ...p, at: fsAhead.at, moved: fsAhead.moved } : x) };
+  return out === v ? v : fsRelight(out, fsAhead?.id || own[0]);
+}
+/** What they already know of the map lights up as they walk or open a door, before the Oracle's page adds what's new. */
+function fsRelight(v, id) {
+  const p = v.party.find(x => x.id === id); if (!v.eyes || !p?.at || !v.cells[p.at] || v.light !== "bright" || v.areas.some(a => a.light && a.light !== "bright")) return v;
+  const lit = fsKeep("ahead", v.sent + p.at + JSON.stringify(v.edges), () => { fsUse(v); const hard = fsLines(v).hard, l = Object.keys(v.cells).filter(k => fsDist(p.at, k) <= (v.far || 24) && (k === p.at || fsSees(hard, p.at, k))); return l.join(" "); });
+  return { ...v, eyes: { ...v.eyes, [id]: lit } };
+}
+let fsStepTimer = 0, fsGoTimer = 0, fsGoing = [];
+/** Sends the steps taken since the last time: the first at once, then a few times a second while they keep walking. */
+function fsSendSteps() { fsStepTimer = 0; if (!fsSteps2.length || !fsAhead) { fsSteps2 = []; return; } const path = fsSteps2; fsSteps2 = []; fsAsk({ do: "walk", pid: fsAhead.id, path }); fsAhead.act = fsQueue[fsQueue.length - 1].ts; fsStepTimer = setTimeout(fsSendSteps, 220); }
+/** One step of a player's own character, on their screen first. */
+function fsTakeStep(v, me, k, n) { fsAhead = { id: me.id, at: k, moved: (+me.moved || 0) + n, ts: Date.now(), act: 0 }; fsSteps2.push(k); fsStepSound(k, me.id, v, me.sneak); fsFollow("p", k); render(); if (!fsStepTimer) fsSendSteps(); }
+/** Walks a player's character to a space they tapped, step by step. */
+function fsWalkTo(v, me, to) {
+  const d = fsShim(v), go = fsReach({ ...me, kind: "pc" }, d)[to], prev = {}; if (!go || go.far) return false; fsWalk(d, me.at, go.n, me.id, prev); const path = []; for (let q = to; prev[q] != null && q !== me.at; q = prev[q]) path.unshift(q); if (!path.length || fsFl(to) !== fsFl(me.at)) return false;
+  fsGoing = path; clearTimeout(fsGoTimer); const next = () => { const k = fsGoing.shift(); if (!k) return; const v = fsForMe(cloud?.fightView?.()), me = fsMine(v); if (!me?.at || !fsMayMove(v, me) || v.show || (v.live && fsFrozen({ ...v.live, ask: v.ask }))) { fsGoing = []; return; } fsUse(v); const g = fsNear(me.at).includes(k) && fsReach({ ...me, kind: "pc" }, fsShim(v))[k]; if (!g || g.far) { fsGoing = []; return; } fsTakeStep(v, me, k, g.n); fsGoTimer = setTimeout(next, fsSlow() ? 400 : 190); }; setTimeout(next); return true;
 }
 function fsStep() {
   if (tab !== "fight" || !fsKeys.size) return;
@@ -10198,8 +10289,13 @@ function fsStep() {
   if (!fsMayMove(v, me)) { setStatus(v.free === "no" ? "The Oracle moves everyone." : v.show?.freeze ? "Hold still. The Oracle has the floor." : "You can move when your team's turn comes."); return; }
   const go = fsReach({ ...me, kind: "pc" }, fsShim(v)), k = fsToward(me.at, fsKeys).find(x => go[x] && fsNear(me.at).includes(x)); if (!k) return;
   if (go[k].far) { setStatus("That's all your steps for now. Tap a light blue space to go further for 1 Strain."); return; }
-  fsAhead = { id: me.id, at: k, moved: (+me.moved || 0) + go[k].n, ts: Date.now(), back: v.back?.id }; fsSteps2.push(k); fsStepSound(k, me.id, v, me.sneak); fsFollow("p", k); render();
-  clearTimeout(fsSendTimer); fsSendTimer = setTimeout(() => { const path = fsSteps2; fsSteps2 = []; fsAsk({ do: "walk", pid: me.id, path }); }, 320);
+  fsTakeStep(v, me, k, go[k].n);
+}
+/** E does the first thing in reach: a door, a key, a lever. Q creaks a door open. The Oracle does it for whoever is picked. */
+function fsUseKey(soft) {
+  if (!canOracle()) { const b = [...document.querySelectorAll("#main .fs-nearby button")].find(x => x.classList.contains("outline") === soft); if (b) b.click(); return !!b; }
+  const t = !fsEyes && document.querySelector("#fsSvg") && fsWalkerNow(), d = fsData(), e = t && Object.keys(d.edges).find(e => fsE(d.edges[e]).k === "door" && e.split("|").includes(t.at)); if (!e) return false;
+  const x = fsE(d.edges[e]), no = fsDoorDo(e, soft ? x.ajar ? "shut" : "ajar" : x.open ? "shut" : "open", t.kind === "pc" ? t.id : ""); if (no) setStatus(no); fsDone(); return true;
 }
 /** Keeps whoever walks in view, without jumping the map at every step. */
 function fsFollow(who, at) { const v = fsViews[who], p = fsXY(at), mx = v.w * 0.22, my = v.h * 0.22; let on = false; if (p.x < v.x + mx) { v.x = p.x - mx; on = true; } if (p.x > v.x + v.w - mx) { v.x = p.x - v.w + mx; on = true; } if (p.y < v.y + my) { v.y = p.y - my; on = true; } if (p.y > v.y + v.h - my) { v.y = p.y - v.h + my; on = true; } if (on) { v.mine = true; fsSetView(who); } }
@@ -10207,7 +10303,7 @@ function fsFollow(who, at) { const v = fsViews[who], p = fsXY(at), mx = v.w * 0.
 const fsSlow = () => { try { if (canOracle()) return !!fsWalkerNow()?.sneak && fsExploring(); const v = cloud?.fightView?.(); return !!v?.live?.on && !!fsMine(fsForMe(v))?.sneak; } catch (e) { return false; } };
 function fsKeyDown(e) {
   if (tab !== "fight" || !document.querySelector("#main .vt")) return false; e.preventDefault(); if (e.repeat) return true;
-  fsKeys.add(FS_WASD[e.code]); if (!fsWalkTimer) { const go = () => { fsWalkTimer = 0; if (!fsKeys.size) return; fsStep(); fsWalkTimer = setTimeout(go, fsSlow() ? 420 : 200); }; fsWalkTimer = setTimeout(go, 45); } return true;
+  fsGoing = []; fsKeys.add(FS_WASD[e.code]); if (!fsWalkTimer) { const go = () => { fsWalkTimer = 0; if (!fsKeys.size) return; fsStep(); fsWalkTimer = setTimeout(go, fsSlow() ? 400 : 180); }; fsWalkTimer = setTimeout(go, 45); } return true;
 }
 document.addEventListener("keyup", e => { const k = FS_WASD[e.code]; if (!k || !fsKeys.has(k)) return; const quick = fsWalkTimer && fsKeys.size; setTimeout(() => fsKeys.delete(k), quick ? 50 : 0); });
 addEventListener("blur", () => fsKeys.clear());
@@ -10314,7 +10410,7 @@ function fsAction(a, el) {
     if (a === "fs-mytab") fsMy.tab = el.dataset.k;
     if (a === "fs-mychar") { const c = document.getElementById("charSel"); if (c && [...c.options].some(o => o.value === me.char)) { c.value = me.char; c.dispatchEvent(new Event("change", { bubbles: true })); tab = "fight"; } }
     if (a === "fs-mysay") { if (!fsMy.say.trim()) { document.getElementById("fsMySay")?.focus(); return; } fsAsk({ do: "say", pid: me.id, t: fsMy.say, how: el.dataset.k }); fsMy.say = ""; const i = document.getElementById("fsMySay"); if (i) i.value = ""; return; }
-    if (a === "fs-mygo") { fsAsk({ do: "go", pid: me.id, to: el.dataset.k }); fsMy.at = ""; fsSel = ""; }
+    if (a === "fs-mygo") { if (!fsWalkTo(v, me, el.dataset.k)) fsAsk({ do: "go", pid: me.id, to: el.dataset.k }); fsMy.at = ""; fsSel = ""; }
     if (a === "fs-myat") { fsMy.at = el.dataset.k; fsMy.tab = "turn"; fsSel = ""; plan(false); }
     if (a === "fs-myat0") { fsMy.at = ""; plan(false); }
     if (a === "fs-myplan") plan(true);
@@ -10322,7 +10418,9 @@ function fsAction(a, el) {
     if (a === "fs-myclear") { Object.assign(fsMy, { plan: "", pick: "", at: "", had: v.round }); plan(false); }
     if (a === "fs-mysneak") fsAsk({ do: "sneak", pid: me.id, on: me.sneak ? 0 : 1 });
     if (a === "fs-mypast" && v.ask) { fsMy.askDone = v.ask.id; fsAsk({ do: "past", pid: me.id, ask: v.ask.id, ok: el.dataset.ok ? 1 : 0 }); }
-    if (a === "fs-mydoor") { fsAsk({ do: "door", pid: me.id, e: el.dataset.e }); fsSel = ""; }
+    if (a === "fs-mydoor") { fsMyDoor(v, me, el.dataset.e, el.dataset.h); fsSel = ""; }
+    if (a === "fs-mytake") { fsAsk({ do: "take", pid: me.id, k: el.dataset.id }); fsSel = ""; }
+    if (a === "fs-mydrop") fsAsk({ do: "drop", pid: me.id, k: el.dataset.id });
     if (a === "fs-myuse") { fsAsk({ do: "use", pid: me.id, k: el.dataset.id }); fsSel = ""; }
     render(); return;
   }
@@ -10402,7 +10500,8 @@ function fsAction(a, el) {
     case "fs-lamp": fsRemember(); fsTk(fsSel).glow = fsLampOf(el.dataset.k); fsOpen.glow = true; fsDone(); break;
     case "fs-lamp-off": { fsRemember(); const q = fsTk(fsSel).glow; if (q) { if (q.off) delete q.off; else q.off = 1; } fsDone(); break; }
     case "fs-lamp-del": fsRemember(); delete fsTk(fsSel).glow; fsDone(); break;
-    case "fs-door": case "fs-lock": { if (!d.edges[edge]) break; fsRemember(); const x = d.edges[edge] = fsE(d.edges[edge]); if (a === "fs-lock") { if (x.lock) delete x.lock; else x.lock = 1; } else if (x.open) delete x.open; else { x.open = 1; delete x.lock; } if (a === "fs-lock") fsSound("f_lock"); else { fsSound(x.open ? "f_door" : "shut"); if (x.open) fsFire("e:" + edge); } fsDone(); break; }
+    case "fs-door": case "fs-lock": { if (!d.edges[edge]) break; const x = d.edges[edge] = fsE(d.edges[edge]); if (a === "fs-door") fsDoorDo(edge, el.dataset.h || (x.open ? "shut" : "open")); else { fsRemember(); if (x.lock) delete x.lock; else { x.lock = 1; delete x.ajar; } fsSound("f_lock"); } fsDone(); break; }
+    case "fs-thing-drop": if (thing?.by) { fsRemember(); fsDropThing(thing, d.pos[thing.by] || Object.keys(d.cells)[0]); fsDone(); } break;
     case "fs-cell-col": fsRemember(); delete d.cells[fsSel]?.col; fsDone(); break;
     case "fs-sel-del": fsRemember(); if (edge) delete d.edges[edge]; d.texts = d.texts.filter(x => x.id !== fsSel); d.shapes = d.shapes.filter(x => x.id !== fsSel); if (thing) { d.things = d.things.filter(x => x !== thing); delete d.pos[fsSel]; delete d.tk[fsSel]; delete d.tr[fsSel]; } delete d.tr[fsSel]; fsSel = ""; fsDone(); break;
     case "fs-shape": if (!free) break; fsRemember(); if (el.dataset.a) free.a = ((free.a || 0) + Math.PI / 6) % (2 * Math.PI); else free.n = Math.max(1, Math.min(60, (+free.n || 1) + +el.dataset.n)); fsDone(); break;
@@ -10421,7 +10520,7 @@ function fsAction(a, el) {
     case "fs-pc-add": { const c = characters[el.dataset.id]; if (c) join({ char: c.id, name: c.sheet.name || "Unnamed" }); fsDone(); break; }
     case "fs-pc-all": { const has = new Set(d.party.map(p => p.char)); Object.values(characters).filter(c => c.sheet && !c.disabled && !has.has(c.id)).forEach(c => join({ char: c.id, name: c.sheet.name || "Unnamed" })); fsDone(); break; }
     case "fs-ally": { const i = document.getElementById("fsAlly"), v = i?.value.trim(); if (!v) break; i.value = ""; join({ name: v }); fsDone(); break; }
-    case "fs-pc-del": { const id = el.dataset.id; d.party = d.party.filter(p => p.id !== id); for (const k of ["pos", "acted", "speed", "moved", "pics", "big", "tk", "plans"]) delete d[k][id]; delete d.fog.memo[id]; if (d.turn === id) d.turn = ""; if (fsSel === id) fsSel = ""; fsT.side = "people"; fsDone(); break; }
+    case "fs-pc-del": { const id = el.dataset.id; d.things.filter(t => t.by === id).forEach(t => fsDropThing(t, d.pos[id] || Object.keys(d.cells)[0])); d.party = d.party.filter(p => p.id !== id); for (const k of ["pos", "acted", "speed", "moved", "pics", "big", "tk", "plans"]) delete d[k][id]; delete d.fog.memo[id]; if (d.turn === id) d.turn = ""; if (fsSel === id) fsSel = ""; fsT.side = "people"; fsDone(); break; }
     case "fs-acted": d.acted[el.dataset.id] = !d.acted[el.dataset.id]; fsDone(); break;
     case "fs-turn": d.turn = el.dataset.id; if (d.turn === "") fsPlanAll(); fsDone(); break;
     case "fs-plan-ask": fsPlanAll(); fsDone(); break;

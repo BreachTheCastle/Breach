@@ -298,8 +298,8 @@ function subscribe() {
   on("groups", reg); on("group_members", reg);
   ch.subscribe();
   // A channel of its own, so trouble here can't stop the sheets from updating.
-  sb.channel("bh-fight").on("postgres_changes", { event: "*", schema: "public", table: "fight_view" }, loadFight).subscribe();
-  if (isOracle()) { sb.channel("bh-acts").on("postgres_changes", { event: "*", schema: "public", table: "fight_acts" }, loadActs).subscribe(); setTimeout(loadActs, 2500); setInterval(loadActs, 20000); }
+  sb.channel("bh-fight").on("postgres_changes", { event: "*", schema: "public", table: "fight_view" }, m => m?.new?.data ? takeFight(m.new) : loadFight()).subscribe();
+  if (isOracle()) { sb.channel("bh-acts").on("postgres_changes", { event: "*", schema: "public", table: "fight_acts" }, m => m?.new?.data && api.fightActs ? api.fightActs([m.new]) : loadActs()).subscribe(); setTimeout(loadActs, 2500); setInterval(loadActs, 20000); }
 }
 /* ---------- the fight the Oracle shows (their page takes out everything hidden before it is saved here) ---------- */
 let fight = null;
@@ -312,10 +312,18 @@ const fightOpen = async d => d?.z ? JSON.parse(await new Response(new Blob([Uint
 async function loadFight() {
   try {
     const { data, error } = await sb.from("fight_view").select("owner,data,updated_at").order("updated_at", { ascending: false }).limit(5);
-    if (error) return;
-    const was = fight, row = data.find(x => x.data && x.data.on);
-    fight = row ? await fightOpen(row.data) : null;
-    if (JSON.stringify(was) !== JSON.stringify(fight) && api.fightChanged) api.fightChanged(was, fight);
+    if (!error) await takeFight(data.find(x => x.data && x.data.on), true);
+  } catch (e) {}
+}
+/* The news itself carries the whole row, so it's used as it comes, without asking for it again. */
+let fightAt = "", fightOwner = "";
+async function takeFight(row, asked) {
+  if (!asked && (!row.data.on || (fightOwner && row.owner !== fightOwner))) return loadFight();
+  const at = row?.updated_at || ""; if (at && row.owner === fightOwner && Date.parse(at) < Date.parse(fightAt)) return; fightAt = at; fightOwner = row?.owner || "";
+  try {
+    const was = fight, now = row ? await fightOpen(row.data) : null; if (fightAt !== at) return;   // something newer came while this was unpacked
+    if (now && was) { for (const k of ["foes", "party", "things"]) for (const x of now[k] || []) if (x.pic === "~") x.pic = (was[k] || []).find(y => y.id === x.id)?.pic || ""; if (now.bg?.src === "~") now.bg.src = was.bg?.src || "~"; }   // "~" is the picture sent before
+    fight = now; if (JSON.stringify(was) !== JSON.stringify(now) && api.fightChanged) api.fightChanged(was, now);
   } catch (e) {}
 }
 /* ---------- what players do in the fight: each writes one row of their own, and the Oracle's page carries it out ---------- */
