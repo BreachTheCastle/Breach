@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798269667990,
-  "version": "v3.15",
-  "vname": "True Measure"
+  "stamp": 1798269969469,
+  "version": "v3.16",
+  "vname": "One Piece at a Time"
  },
  "ref": {
   "notes": {
@@ -30034,7 +30034,428 @@ window.BH_RULES = {
      "mundane": "an avalanche that buries a village; an earthquake; a volcano; an army on the march",
      "scale": "an army, or a force of nature"
     }
-   ]
+   ],
+   "spell": {
+    "dmg": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ],
+    "extra": 1,
+    "extraAt": 3,
+    "most": 2,
+    "crit": 2,
+    "critAt": 3,
+    "arts": {
+     "Cascading": {
+      "need": "one",
+      "also": "half"
+     },
+     "Delayed": {},
+     "Draining": {
+      "need": "dmg",
+      "heal": 0
+     },
+     "Transmuted": {
+      "need": "dmg"
+     },
+     "Empowered": {
+      "need": "dmg"
+     },
+     "Entrusted": {},
+     "Extended": {
+      "reach": 1
+     },
+     "Forceful": {},
+     "Invigorating": {},
+     "Lasting": {
+      "need": "lasts"
+     },
+     "Sculpted": {
+      "need": "area"
+     },
+     "Steady": {
+      "unset": 2
+     },
+     "Sure": {
+      "reroll": 1,
+      "mine": 1
+     },
+     "Umbral": {
+      "need": "area"
+     },
+     "Warding": {},
+     "Bloodfed": {
+      "need": "dmg",
+      "clash": [
+       "Draining"
+      ]
+     },
+     "Heralding": {
+      "need": "hit",
+      "boost": 0
+     },
+     "Merciful": {
+      "need": "dmg"
+     },
+     "Smoldering": {
+      "need": "area",
+      "dmg": 0,
+      "later": 1
+     },
+     "Weighted": {
+      "need": "hit"
+     },
+     "Annihilating": {
+      "need": "dmg",
+      "times": 2
+     },
+     "Eternal": {
+      "need": "lasts",
+      "noCard": 1
+     },
+     "Perfected": {
+      "raise": 1
+     },
+     "Relentless": {
+      "miss": "half"
+     },
+     "Transcendent": {
+      "limit": 1
+     },
+     "Twinned": {
+      "need": "one",
+      "also": "full"
+     },
+     "Unbound": {
+      "free": 1
+     },
+     "Choral": {
+      "strain": 0,
+      "boost": 0,
+      "count": "voices",
+      "upTo": 3
+     },
+     "Dreadful": {
+      "need": "hit"
+     },
+     "Resounding": {
+      "later": "half"
+     },
+     "Shattering": {
+      "need": "hit"
+     },
+     "Stifling": {
+      "need": "hit"
+     }
+    },
+    "mods": {
+     "Raw Power": {
+      "only": "attack"
+     },
+     "Overflow": {
+      "skip": 1
+     },
+     "Quickened": {
+      "maxMag": 1,
+      "act": "Maneuver"
+     },
+     "Unfettered": {
+      "skip": 1
+     },
+     "Resonance": {
+      "skip": 1
+     },
+     "Your Price": {
+      "skip": 1
+     },
+     "Spell Shield": {
+      "skip": 1
+     },
+     "Another Way": {
+      "skip": 1
+     },
+     "Greater Art": {
+      "skip": 1
+     },
+     "Grander Art": {
+      "skip": 1
+     },
+     "Wellspring": {
+      "skip": 1
+     },
+     "Overchannel": {
+      "at": "after",
+      "reroll": 2,
+      "strain": 1
+     },
+     "Arcane Mastery": {
+      "skip": 1
+     },
+     "Deep Well": {
+      "at": "room",
+      "room": 1,
+      "auto": 1
+     },
+     "Second Source": {
+      "skip": 1
+     },
+     "Counterspell": {
+      "skip": 1
+     },
+     "Borrowed Art": {
+      "skip": 1
+     },
+     "Become the Source": {
+      "at": "size",
+      "limit": 1,
+      "boost": 1,
+      "keep": 1
+     },
+     "Limitless": {
+      "at": "size",
+      "over": 2
+     },
+     "Master of Arts": {
+      "at": "room",
+      "freeMajor": 1
+     },
+     "Quick Study": {
+      "skip": 1
+     },
+     "Ward Sense": {
+      "skip": 1
+     },
+     "Steady Casting": {
+      "skip": 1
+     },
+     "Overweave": {},
+     "Every Thread": {
+      "at": "size",
+      "over": 9
+     },
+     "Two Voices": {},
+     "Nosebleed": {
+      "skip": 1
+     },
+     "Split Focus": {},
+     "Vent": {
+      "at": "after",
+      "only": "attack"
+     },
+     "Many Hands": {
+      "skip": 1
+     },
+     "True Shape": {
+      "skip": 1
+     },
+     "Great Offering": {
+      "skip": 1
+     },
+     "Great Spirit": {},
+     "Call the Storm": {
+      "at": "size",
+      "limit": 1,
+      "raise": 1
+     },
+     "Circle of Three": {},
+     "Grand Flourish": {
+      "at": "room",
+      "room": 1,
+      "boost": 0,
+      "uses": "flourish"
+     },
+     "Signature Trick": {
+      "at": "room",
+      "trick": 1,
+      "boost": 0,
+      "strain": 0
+     },
+     "For My Next Trick": {
+      "auto": 1,
+      "fresh": 1
+     },
+     "A Volunteer, Please": {
+      "at": "room",
+      "room": 1
+     },
+     "Prestidigitation": {
+      "auto": 1,
+      "maxMag": 0
+     },
+     "Dress Rehearsal": {
+      "skip": 1
+     },
+     "Arcane Artistry": {
+      "skip": 1
+     },
+     "Trade Secrets": {
+      "skip": 1
+     },
+     "Sleight of Spell": {
+      "at": "after",
+      "boost": 0
+     },
+     "Birthright": {
+      "at": "after",
+      "raise": 1
+     },
+     "In the Blood": {},
+     "Mixed Blood": {
+      "skip": 1
+     },
+     "Innate Power": {
+      "skip": 1
+     },
+     "Signature Spell": {},
+     "Emotional Contagion": {
+      "at": "more"
+     },
+     "Elemental Surge": {
+      "at": "after",
+      "only": "attack"
+     },
+     "Lifeforce Is a Resource": {
+      "skip": 1
+     },
+     "Rise and Serve": {
+      "skip": 1
+     },
+     "Hair Trigger": {
+      "skip": 1
+     },
+     "The Mirror Stares Back": {
+      "skip": 1
+     },
+     "Final Command": {
+      "skip": 1
+     },
+     "A Ghost at the Feast": {
+      "skip": 1
+     },
+     "Swords & Wizardry": {
+      "skip": 1
+     },
+     "Anti-Magic Training": {
+      "skip": 1
+     },
+     "Chaos Unbound": {
+      "skip": 1
+     },
+     "Wild Within": {
+      "skip": 1
+     },
+     "Tempt Chaos": {
+      "skip": 1
+     },
+     "Snatch": {
+      "skip": 1
+     },
+     "Arcane Larceny": {
+      "skip": 1
+     },
+     "Sticky Fingers": {
+      "skip": 1
+     },
+     "Personal Touch": {
+      "at": "more"
+     },
+     "Deep Imitation": {
+      "skip": 1
+     },
+     "Echoes": {
+      "skip": 1
+     },
+     "Amplified": {
+      "auto": 1
+     },
+     "Assured": {},
+     "Expansive": {},
+     "Manifold": {
+      "auto": 1
+     },
+     "Renewing": {
+      "at": "after"
+     }
+    },
+    "own": {
+     "esper": [
+      {
+       "name": "Push your mind",
+       "text": "Mark 1 Overload to add 1 {boost} die.",
+       "boost": 1,
+       "pip": "Overload"
+      }
+     ],
+     "planewalker": [
+      {
+       "name": "Call on a Plane you know",
+       "text": "Once per Scene, a Spell that calls on one of your Planes adds 1 {boost} die.",
+       "boost": 1,
+       "once": 0
+      }
+     ],
+     "binder": [
+      {
+       "name": "You served its Want",
+       "text": "Your next 3 Spells with that spirit each add 1 {boost} die.",
+       "boost": 1
+      }
+     ],
+     "shaman": [
+      {
+       "name": "You left an offering",
+       "text": "Your next 3 Spells each add 1 {boost} die.",
+       "boost": 1
+      },
+      {
+       "name": "You let the wild be harmed",
+       "text": "Your Spells add 1 {setback} die until you make amends.",
+       "setback": 1
+      }
+     ],
+     "effigist": [
+      {
+       "name": "You hold a piece of them, or their secret",
+       "text": "Binding an effigy adds 1 {boost} die.",
+       "boost": 1
+      }
+     ]
+    },
+    "lists": {
+     "binder": [
+      "Bound Spirit",
+      1
+     ],
+     "disciple": [
+      "Sphere",
+      1
+     ],
+     "esper": [
+      "Discipline",
+      1
+     ],
+     "mesmer": [
+      "Suggestion",
+      0
+     ],
+     "planewalker": [
+      "Plane",
+      0
+     ],
+     "runescribe": [
+      "Rune",
+      0
+     ],
+     "shaman": [
+      "Spirit",
+      1
+     ]
+    }
+   }
   },
   "ranges": [
    {
