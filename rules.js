@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798259545280,
-  "version": "v3.08",
-  "vname": "Behind the Statue"
+  "stamp": 1798259913975,
+  "version": "v3.09",
+  "vname": "Birthright"
  },
  "ref": {
   "notes": {
@@ -11599,9 +11599,9 @@ window.BH_RULES = {
      },
      {
       "name": "Birthright",
-      "text": "**Free.** Once per Scene, when you *Cast a Spell* through your bloodline and roll a Failure, take **1 Condition** (Ashamed or Torn) to make it a Success with Threat. The Oracle chooses the cost.",
+      "text": "**Free.** Once per Scene, when you *Cast a Spell* through your bloodline and roll a Failure, make it a Success with Threat.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Mine by Right.** You choose the cost, not the Oracle.",
+      "advText": "Advance this Move:\n**Mine by Right.** Make it a Success instead.",
       "used": false
      },
      {
