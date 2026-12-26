@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798271458933,
-  "version": "v3.17",
-  "vname": "Any Shape"
+  "stamp": 1798323954285,
+  "version": "v3.18",
+  "vname": "A New Angle"
  },
  "ref": {
   "notes": {

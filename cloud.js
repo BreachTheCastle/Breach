@@ -332,6 +332,9 @@ async function loadActs() {
 }
 MOD.fightAct = async data => { const { error } = await sb.from("fight_acts").upsert({ owner: me.id, data, updated_at: new Date().toISOString() }); if (error) throw error; };
 MOD.fightView = () => fight;
+/* Figures for the 3D map, shared by everyone signed in. A figure is kept once under an id made from its own bytes. */
+MOD.miniPut = async (id, data) => { if (!me || !/^[0-9a-f]{32}$/.test(id) || typeof data !== "string" || data.length >= 600000) return; const { error } = await sb.from("fight_minis").upsert({ id, owner: me.id, data }, { onConflict: "id", ignoreDuplicates: true }); if (error) throw error; };
+MOD.miniGet = async id => { if (!me || !/^[0-9a-f]{32}$/.test(id)) return ""; const { data, error } = await sb.from("fight_minis").select("data").eq("id", id).maybeSingle(); if (error) throw error; return data?.data || ""; };
 MOD.fightSave = async (p, v = p) => { if (!isOracle()) return; const { error } = await sb.from("fight_view").upsert({ owner: me.id, data: p, updated_at: new Date().toISOString() }); if (error) throw error; fight = v.on ? v : null; };
 async function beat() { try { await sb.rpc("touch_presence"); if (isOracle()) { const { data } = await sb.from("presence").select("*"); if (data) presence = data; } } catch (e) {} }
 function popup(title, html) {
