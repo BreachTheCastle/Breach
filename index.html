@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798251330983">
+<meta name="bh-build" content="1798251599878">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3302,7 +3302,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 @media (max-width: 700px) { [data-gen] .sheet-divider .sd-name { font-size: 18px !important; } [data-look="arcade"] .sheet-divider .sd-name { font-size: 10px !important; } [data-look="stars"] .lk-pic { width: 152px; } .lk-photo { font-size: 11px; padding: 3px 8px; } }
 
 /* Room for the Looks button on smaller computer screens */
-@media (min-width: 901px) { .topbar-row > .top-controls { flex: none; } } @media (min-width: 901px) and (max-width: 1260px) { .topbar .ver-tag { display: none; } }
+@media (min-width: 901px) { .topbar-row > .top-controls { flex: none; } } @media (min-width: 901px) and (max-width: 1260px) { .topbar .ver-tag { display: none; } } .topbar .ver-tag { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 /* Inventory slots, Domain cards and the Rules menu in each look */
 [data-look="stars"] .cell { border: 1px solid #cfae6288; background: radial-gradient(circle, #f3d98a66 0 1.5px, #0000 2px), #0c1236; } [data-look="stars"] .domain-card { border: 1.5px solid #cfae62; border-radius: 12px; box-shadow: inset 0 0 0 3px #0c1236, inset 0 0 0 4px #cfae6266; padding: 13px; } [data-look="stars"] .domain-card .card-name { font: 700 19px/1.2 var(--lk-disp); text-align: center; }
 [data-look="tide"] .cell { border: 2px solid #4d8c96; border-radius: 45%; background: radial-gradient(circle at 32% 26%, #ffffff66 0 9%, #0000 11%), radial-gradient(#0a3c49, #11606f); } [data-look="tide"] .domain-card { border-radius: 18px; border-width: 2px; }
@@ -3397,7 +3397,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798251330983"></script>
+<script src="rules.js?v=1798251599878"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4532,7 +4532,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798251330983"></script>
+<script src="cloud.js?v=1798251599878"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -11463,7 +11463,7 @@ const e2Lv = () => Math.max(1, +sheet().level || 1);
 /** Dice pool for a Stat, with the sheet's Conditions and Debilities added in. */
 function e2Pool(st, o = {}) {
   const e = e2(), why = [];
-  const S = +e.stats?.[st] || 0;
+  const S = o.count ?? (+e.stats?.[st] || 0);
   let T = o.train >= 0 && o.train !== "" ? (+e.train[+o.train]?.r || 0) : 0;
   if (T && e.conds.Afraid) { T = 0; why.push("Afraid: training counts as 0"); }
   let prof = Math.min(S, T), abil = Math.max(S, T) - prof;
@@ -17173,7 +17173,7 @@ document.addEventListener("click", e => {
     }
     case "roll-move": {
       const m = rolledMoves().find(x => x.name === el.dataset.n); if (!m) break;
-      Object.assign(rollerState, { open: true, e2move: m.name, e2stat: moveStat(m.md) || rollerState.e2stat });
+      Object.assign(rollerState, { open: true, e2move: m.name, e2yes: 0, e2stat: (E2R().moves || []).find(x => x.name === m.name)?.yes ? "none" : moveStat(m.md) || rollerState.e2stat });
       drawRoller();
       break;
     }
@@ -19683,11 +19683,15 @@ function rollerWeapons() {
     return { name: p.custom?.name || info.name, dmg: m ? m[1].replace(/\s+/g, "") : "", stat: best, stats };
   });
 }
+/** A Move that uses no Stat (Recall Lore) counts 1 + the "Yes" answers in its place. Gives the most "Yes" answers it has, or 0. */
+const rlYesMax = () => +(E2R().moves || []).find(m => m.name === rollerState.e2move)?.yes || 0;
+const rlNoStat = () => rollerState.e2stat === "none" && rlYesMax() > 0;
+const rlStat = () => rlNoStat() ? "none" : E2_STATS.includes(rollerState.e2stat) ? rollerState.e2stat : e2().key || "Brawn";
 /** The pool the roller will roll: the Stat's pool with every die the player added or took away. */
 function e2RollerPool() {
-  const R_ = rollerState, e = e2(), st = R_.e2stat || e.key || "Brawn";
+  const R_ = rollerState, e = e2(), st = rlStat();
   const up = (+R_.e2upm || 0) + (+R_.e2skill || 0) + (R_.e2called ? 1 : 0);
-  const P = e2Pool(st, { train: R_.e2train ?? "", diff: R_.e2diff ?? 2, upMine: up, upTheirs: R_.e2upt, pers: R_.e2pers });
+  const P = e2Pool(st, { count: rlNoStat() ? 1 + Math.min(rlYesMax(), +R_.e2yes || 0) : undefined, train: R_.e2train ?? "", diff: R_.e2diff ?? 2, upMine: up, upTheirs: R_.e2upt, pers: R_.e2pers });
   for (const [k, d] of Object.entries(R_.e2adj || {})) P.pool[k] = Math.max(0, (P.pool[k] || 0) + (+d || 0));
   // A roll has at most 3 Boost dice, whatever adds them.
   if (P.pool.boost > 3) { P.why.push(`At most 3 Boost: ${P.pool.boost - 3} lost`); P.pool.boost = 3; }
@@ -19706,22 +19710,23 @@ function drawRoller() {
   box.innerHTML = `<div class="rl-head"><b>${ico("die")} Dice</b><button class="remove" data-rl="close" aria-label="Close">×</button></div>
   <div class="rl-body">
    ${s ? (() => {
-     const e = e2(), st = R_.e2stat || e.key || "Brawn", tr = R_.e2train ?? "";
+     const e = e2(), st = rlStat(), tr = R_.e2train ?? "";
      const P = e2RollerPool();
      const stepBtn = (k, lab) => `<span class="rl-step">${lab} <button class="btn small outline" data-rl="e2step" data-k="${k}" data-d="-1" aria-label="Fewer">−</button><b>${+R_[k] || 0}</b><button class="btn small outline" data-rl="e2step" data-k="${k}" data-d="1" aria-label="More">+</button></span>`;
      const dieBtn = k => `<span class="rl-die">${e2Die(k)}<button class="btn small outline" data-rl="e2adj" data-k="${k}" data-d="-1" aria-label="One less ${k} die">−</button><b>${P.pool[k] || 0}</b><button class="btn small outline" data-rl="e2adj" data-k="${k}" data-d="1" aria-label="One more ${k} die">+</button></span>`;
      const diffs = E2R().difficulties || [];
      return `<div class="rl-sec"><div class="rl-t">Move roll</div>
     ${R_.e2move ? `<div class="hint keep rl-move">Move: <b>${escapeHtml(R_.e2move)}</b> <button class="btn small outline" data-rl="e2nomove">Any Move</button></div>` : ""}
-    <div class="rl-line"><label>Stat <select class="write" data-rl="e2stat">${E2_STATS.map(x => `<option value="${x}" ${st === x ? "selected" : ""}>${E2_SHORT[x]} ${x} ${+e.stats[x] || 0}</option>`).join("")}</select></label>
+    <div class="rl-line"><label>Stat <select class="write" data-rl="e2stat">${rlYesMax() ? `<option value="none" ${st === "none" ? "selected" : ""}>No Stat</option>` : ""}${E2_STATS.map(x => `<option value="${x}" ${st === x ? "selected" : ""}>${E2_SHORT[x]} ${x} ${+e.stats[x] || 0}</option>`).join("")}</select></label>
      <label>Training <select class="write" data-rl="e2train"><option value="">none</option>${e.train.map((t, i) => t.w ? `<option value="${i}" ${String(tr) === String(i) ? "selected" : ""}>${escapeHtml(t.w)} ${+t.r || 0}</option>` : "").join("")}</select></label></div>
+    ${st === "none" ? `<div class="rl-line"><span class="rl-step">"Yes" answers <button class="btn small outline" data-rl="e2yes" data-d="-1" aria-label="Fewer Yes answers">−</button><b>${+R_.e2yes || 0}</b><button class="btn small outline" data-rl="e2yes" data-d="1" aria-label="More Yes answers">+</button></span></div>` : ""}
     <div class="rl-line"><label>Difficulty <select class="write" data-rl="e2diff">${diffs.map((d, i) => `<option value="${i}" ${+(R_.e2diff ?? 2) === i ? "selected" : ""}>${d} (${i})</option>`).join("")}</select></label>
      <label class="row"><input type="checkbox" data-rl="e2pers" ${R_.e2pers ? "checked" : ""}> your Ancestry or a Trait fits</label></div>
     <div class="rl-line">${stepBtn("e2upm", "Upgrade mine")}${stepBtn("e2upt", "Upgrade theirs")}</div>
     ${s.cls === "savant" ? `<div class="rl-line"><span class="rl-step" data-tip="Each Cunning Skill that applies upgrades 1 die (at most 2).">Cunning Skills <button class="btn small outline" data-rl="e2skillstep" data-d="-1" aria-label="Fewer">−</button><b>${+R_.e2skill || 0}</b><button class="btn small outline" data-rl="e2skillstep" data-d="1" aria-label="More">+</button></span>${e2Lv() >= 3 ? `<label class="row"><input type="checkbox" data-rl="e2called" ${R_.e2called ? "checked" : ""} ${+e.sigUsed && !R_.e2called ? "disabled" : ""}> Called It${+e.sigUsed ? " (used this Scene)" : ""}</label>` : ""}</div>` : ""}
-    ${s.cls === "warrior" && st !== e.key ? `<div class="rl-line"><button class="btn small outline" data-rl="e2mastery" data-tip="Weapon Mastery: your attacks with any weapon can roll your Key Stat.">Weapon Mastery: roll ${escapeHtml(e.key)}</button></div>` : ""}
+    ${s.cls === "warrior" && st !== e.key && st !== "none" ? `<div class="rl-line"><button class="btn small outline" data-rl="e2mastery" data-tip="Weapon Mastery: your attacks with any weapon can roll your Key Stat.">Weapon Mastery: roll ${escapeHtml(e.key)}</button></div>` : ""}
     <div class="rl-dice">${["ability", "proficiency", "boost", "difficulty", "challenge", "setback"].map(dieBtn).join("")}</div>
-    <div class="rl-line">${e2PoolHtml(P.pool)}<button class="btn rl-go" data-rl="e2roll"${Object.values(P.pool).some(n => n > 0) ? "" : ' disabled title="Add a die first"'}>Roll ${E2_SHORT[st] || st}</button>${Object.keys(R_.e2adj || {}).some(k => R_.e2adj[k]) || R_.e2upm || R_.e2upt ? `<button class="btn small outline" data-rl="e2reset">Reset dice</button>` : ""}</div>
+    <div class="rl-line">${e2PoolHtml(P.pool)}<button class="btn rl-go" data-rl="e2roll"${Object.values(P.pool).some(n => n > 0) ? "" : ' disabled title="Add a die first"'}>Roll ${E2_SHORT[st] || (st === "none" ? escapeHtml(R_.e2move) : st)}</button>${Object.keys(R_.e2adj || {}).some(k => R_.e2adj[k]) || R_.e2upm || R_.e2upt ? `<button class="btn small outline" data-rl="e2reset">Reset dice</button>` : ""}</div>
     ${P.why.length ? `<div class="hint">${P.why.map(escapeHtml).join(" · ")}</div>` : ""}
     <div class="hint"><button class="btn small outline" data-rl="e2guide">How the dice work</button> Add or take away any die with − and + before you roll. After you roll, × takes a die away and ＋ rolls one more. Need at least 1 Success left after cancelling. Threat on your roll is the Oracle's to spend; Advantage is yours.</div></div>
     <div class="rl-sec"><div class="rl-t">Ask the Oracle</div>
@@ -19780,6 +19785,7 @@ document.addEventListener("click", e => {
   }
   else if (k === "e2reset") { Object.assign(rollerState, { e2adj: {}, e2upm: 0, e2upt: 0, e2skill: 0, e2called: false }); drawRoller(); }
   else if (k === "e2skillstep") { rollerState.e2skill = Math.max(0, Math.min(2, (+rollerState.e2skill || 0) + (+b.dataset.d))); drawRoller(); }
+  else if (k === "e2yes") { rollerState.e2yes = Math.max(0, Math.min(rlYesMax(), (+rollerState.e2yes || 0) + (+b.dataset.d))); drawRoller(); }
   else if (k === "e2mastery") { rollerState.e2stat = e2().key; drawRoller(); }
   else if (k === "e2drop" || k === "e2addafter") {
     const l = rollerState.log[+b.dataset.log]; if (!l?.e2dice) return;
@@ -19800,10 +19806,10 @@ document.addEventListener("click", e => {
     drawRoller();
   }
   else if (k === "e2roll") {
-    const R_ = rollerState, e = e2(), st = R_.e2stat || e.key || "Brawn";
+    const R_ = rollerState, e = e2(), st = rlStat();
     const P = e2RollerPool();
     const r = e2RollPool(P.pool), tr = e.train[+R_.e2train];
-    R_.log.unshift(e2LogEntry(r, `${E2_SHORT[st] || st}${R_.e2train !== "" && R_.e2train != null && tr ? " + " + escapeHtml(tr.w) : ""}`));
+    R_.log.unshift(e2LogEntry(r, `${E2_SHORT[st] || (st === "none" ? "No Stat" : st)}${R_.e2train !== "" && R_.e2train != null && tr ? " + " + escapeHtml(tr.w) : ""}`));
     if (R_.e2called) { e.sigUsed = 1; changed(); }
     Object.assign(R_, { e2adj: {}, e2upm: 0, e2upt: 0, e2pers: false, e2skill: 0, e2called: false });
     drawRoller();
