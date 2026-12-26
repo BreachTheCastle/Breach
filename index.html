@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798251599878">
+<meta name="bh-build" content="1798252348961">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3397,7 +3397,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798251599878"></script>
+<script src="rules.js?v=1798252348961"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4532,7 +4532,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798251599878"></script>
+<script src="cloud.js?v=1798252348961"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -4581,7 +4581,8 @@ function costChips(text) {
   if ((m = /(?<!would |[Ww]hen you )(?:[Mm]ark|[Tt]ake) (\d+|a|one) Conditions?\b(?! before)/.exec(t))) add("c-cond", (/\d/.test(m[1]) ? m[1] : "1") + (m[1] > 1 ? " Conditions" : " Condition"), "Costs a Condition to use.");
   if ((m = /[Ss]pend (\d+) Advantage/.exec(t))) add("c-adv", m[1] + " Advantage", "Spend Advantage from a roll to use it.");
   if ((m = /[Bb]urn (\d+|a|one) Seals?/.exec(t))) add("c-seal", (/\d/.test(m[1]) ? m[1] : "1") + " Seal", "Costs a Seal to use.");
-  if ((m = /[Mm]ark (\d+|a|one) Strain/.exec(t))) add("c-strain", (/\d/.test(m[1]) ? m[1] : "1") + " Strain", "Costs Strain to use.");
+  if (/[Mm]ark any amount of Strain/.test(t)) add("c-strain", "Any Strain", "Costs as much Strain as you choose.");
+  else if ((m = /[Mm]ark (?:up to |at least )?(\d+|a|one) Strain/.exec(t))) add("c-strain", (/\d/.test(m[1]) ? m[1] : "1") + " Strain", "Costs Strain to use.");
   if (/Unleash a Spell/.test(t)) add("c-roll", "Attack roll", "You roll Unleash a Spell to use it.");
   if (/Cast a Spell/.test(t)) add("c-roll", "Spell roll", "You roll Cast a Spell to use it.");
   if ((m = /[Oo]nce (?:per|a) (Scene|Camp|Session|Round|Move|session|scene|camp|day|roll|round|fight)/.exec(t))) add("c-limit", "Once per " + m[1][0].toUpperCase() + m[1].slice(1).toLowerCase(), "How often you can use it.");
@@ -4996,6 +4997,23 @@ function upgradeCharacter(s) {
   for (const p of s.paths) if (p.name === "Mastermind") {
     const A = p.moves["Plans Within Plans"]?.trk, B = p.moves["Ready for Anything"] = p.moves["Ready for Anything"] || {};
     if (A?.groundwork != null && B.trk?.groundwork == null) { B.trk = B.trk || {}; B.trk.groundwork = A.groundwork; delete A.groundwork; }
+  }
+  // Unbound is a Major Art: a Conduit who had it as a Minor Art keeps it there, and the Arts listed after it keep their ticks.
+  {
+    const con = R.classes.findIndex(c => c.id === "conduit"), blocks = si => R.classes[con]?.extras?.[si]?.blocks || [], at = blocks(1).findIndex(b => b.label === "Unbound");
+    if (at > 0 && !s.unboundMajor) {
+      const OLD_AT = 18, OLD_LAST = 20;
+      const shift = x => {
+        const m = x?.[0]; if (!m) return;
+        if (+m[OLD_AT]) (x[1] = x[1] || {})[at] = 1;
+        for (let i = OLD_AT; i < OLD_LAST; i++) m[i] = m[i + 1] || 0;
+        delete m[OLD_LAST];
+      };
+      if (s.cls === "conduit") shift(s.extra);
+      shift(s.xextra?.conduit);
+      if (Array.isArray(s.pinMoves)) s.pinMoves = s.pinMoves.map(k => k === `cls:conduit|0|${OLD_AT}` ? `cls:conduit|1|${at}` : k.replace(/^cls:conduit\|0\|(19|20)$/, (_, n) => `cls:conduit|0|${n - 1}`));
+      s.unboundMajor = 1;
+    }
   }
   // Saved Grace Domain cards keep their place in your loadout or vault under their current names.
   const GRACE_RENAMED = { "Deft Deceiver": "Silver Tongue", "Inspirational Words": "Heartsong", "Tell No Lies": "Heart's Question", "Troublemaker": "Beguiling Presence", "Soothing Speech": "Calm Emotions", "Words of Discord": "Turn Hearts", "Endless Charisma": "Unforgettable", "Encore": "Heartbreak", "Notorious": "Beloved" };
