@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798240507709">
+<meta name="bh-build" content="1798241225602">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -904,7 +904,7 @@ table.table th {
 /* ---------- 11. Popovers, Modals & Slot Reminders ---------- */
 .popover {
   position: fixed;
-  z-index: 300;
+  z-index: 9700;   /* over open windows, which sit at 9500 */
   max-width: min(390px, 92vw);
   background: var(--paper);
   color: var(--ink);
@@ -3370,7 +3370,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798240507709"></script>
+<script src="rules.js?v=1798241225602"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4505,7 +4505,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798240507709"></script>
+<script src="cloud.js?v=1798241225602"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -16194,13 +16194,19 @@ document.addEventListener("pointerout", e => {
   if (e.target.closest("[data-tip]")) hideTip();
 });
 
+// In the character maker, a finger's first tap on a word with a tip explains it, and a second tap picks the option it's in.
+let tipTapped = null;
 document.addEventListener("click", e => {
-  const t = e.target.closest(".tip");
-  if (t && !t.closest("button,select,input,[data-edit]")) {
+  const t = e.target.closest(".tip"), again = tipTapped === t;
+  tipTapped = null;
+  if (t && !again && t.closest("#maker .cm-opt") && (e.pointerType ? e.pointerType === "touch" : e.detail && matchMedia("(pointer: coarse)").matches)) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    tipTapped = t; showTip(t.dataset.tip, e.clientX, e.clientY, t.textContent, t);
+  } else if (t && !t.closest("button,select,input,[data-edit]")) {
     e.preventDefault();
     if (tipBox) hideTip();
     else showTip(t.dataset.tip, e.clientX, e.clientY, t.textContent, t);
-  } else if (!e.target.closest(".popover")) {
+  } else if (!e.target.closest(".popover") || document.getElementById("maker")) {   // over the maker a tip can cover its buttons, so a tap on it closes it too
     hideTip();
   }
 }, true);
