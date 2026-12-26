@@ -299,6 +299,7 @@ function subscribe() {
   ch.subscribe();
   // A channel of its own, so trouble here can't stop the sheets from updating.
   sb.channel("bh-fight").on("postgres_changes", { event: "*", schema: "public", table: "fight_view" }, loadFight).subscribe();
+  if (isOracle()) { sb.channel("bh-acts").on("postgres_changes", { event: "*", schema: "public", table: "fight_acts" }, loadActs).subscribe(); setTimeout(loadActs, 2500); setInterval(loadActs, 20000); }
 }
 /* ---------- the fight the Oracle shows (their page takes out everything hidden before it is saved here) ---------- */
 let fight = null;
@@ -311,6 +312,11 @@ async function loadFight() {
     if (JSON.stringify(was) !== JSON.stringify(fight) && api.fightChanged) api.fightChanged(was, fight);
   } catch (e) {}
 }
+/* ---------- what players do in the fight: each writes one row of their own, and the Oracle's page carries it out ---------- */
+async function loadActs() {
+  try { const { data, error } = await sb.from("fight_acts").select("owner,data,updated_at").order("updated_at", { ascending: false }).limit(30); if (!error && data && api.fightActs) api.fightActs(data); } catch (e) {}
+}
+MOD.fightAct = async data => { const { error } = await sb.from("fight_acts").upsert({ owner: me.id, data, updated_at: new Date().toISOString() }); if (error) throw error; };
 MOD.fightView = () => fight;
 MOD.fightSave = async v => { if (!isOracle()) return; const { error } = await sb.from("fight_view").upsert({ owner: me.id, data: v, updated_at: new Date().toISOString() }); if (error) throw error; fight = v.on ? v : null; };
 async function beat() { try { await sb.rpc("touch_presence"); if (isOracle()) { const { data } = await sb.from("presence").select("*"); if (data) presence = data; } } catch (e) {} }
