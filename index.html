@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798252348961">
+<meta name="bh-build" content="1798252491029">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3397,7 +3397,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798252348961"></script>
+<script src="rules.js?v=1798252491029"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4532,7 +4532,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798252348961"></script>
+<script src="cloud.js?v=1798252491029"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -7832,6 +7832,10 @@ const N2_KINDS = [["always", "Always on"], ["threat", "Costs Threat"], ["once", 
    A mix is saved as the type itself: "1 Acid, 1 Psychic", with the total beside it. A Block's types are "Acid, Psychic". */
 const dmgMix = t => { const l = String(t || "").split(/, ?/).map(x => /^(\d+) ([A-Z][a-z]+)$/.exec(x)); return l.length > 1 && l.every(Boolean) ? l.map(m => ({ n: +m[1], t: m[2] })) : null; };
 const dmgSay = (n, t) => dmgMix(t) ? `${n} ᴅᴍɢ (${t})` : `${n} ${t || "Cutting"} ᴅᴍɢ`;
+/** Shares a weapon's fixed ᴅᴍɢ out over its types: 1 for each added type, the rest for the first. No more types than ᴅᴍɢ. */
+const mixSplit = (total, types) => { const l = [...new Set(types.filter(Boolean))].slice(0, Math.max(1, +total || 1)); return l.length < 2 ? l[0] || "" : l.map((t, i) => `${i ? 1 : total - l.length + 1} ${t}`).join(", "); };
+/** The boxes for the added types, with an "and…" while there's ᴅᴍɢ left to share. */
+const mixMore = (path, total, first, more) => { const l = more.filter(Boolean), max = Math.min(MIX_MAX, +total || 1) - 1, box = (i, v) => `<select class="write" data-path="${path}.${i}" data-redraw="1" aria-label="Another ᴅᴍɢ type"><option value="">${v ? "(take out)" : "and…"}</option>${mixTypes().filter(t => t === v || (t !== first && !l.includes(t))).map(t => `<option${t === v ? " selected" : ""}>${t}</option>`).join("")}</select>`, free = [0, 1, 2].find(i => !more[i]); return first ? more.slice(0, 3).map((v, i) => v ? box(i, v) : "").join("") + (l.length < max && free != null ? box(free, "") : "") : ""; };
 const mixTypes = () => Object.values(E2R().dmgTypes?.families || {}).flat();
 const blkTypes = () => ["All", "Physical", "Magical", ...Object.keys(E2R().dmgTypes?.families || {}), ...mixTypes()];
 const blkTag = b => `#Block (${b.n} ${b.t})`;
@@ -9926,8 +9930,8 @@ function swCalc(w, ups) {
   const needsAmmo = reach.mode !== "Melee" && !picks.some(t => /^(Thrown|Hurled|Stockpiled)/.test(t));
   const ammoType = (w.ammo || "").trim() || "your choice";
   const ammo = needsAmmo ? ` · Ammo: ${ammoType}` : "";
-  const type = w.type || "Physical";
-  const details = `${grade[0]} · ${dmg} ᴅᴍɢ — Primary, ${type} · ${rangeFact(reach.mode, reach.range)} · ${two ? "Two-Handed" : "One-Handed"} · Stat: ${swStat(w.stat)} · ${mat}${ammo} — ${tags.join(" ")}`;
+  const type = w.type || "Physical", split = mixSplit(dmg, w.dt ? [w.dt, ...swArr(w.mix)] : []);
+  const details = `${grade[0]} · ${dmg} ᴅᴍɢ — Primary, ${type}${split ? ` (${split})` : ""} · ${rangeFact(reach.mode, reach.range)} · ${two ? "Two-Handed" : "One-Handed"} · Stat: ${swStat(w.stat)} · ${mat}${ammo} — ${tags.join(" ")}`;
   const brief = `Signature Weapon\n${dmg} ${type === "Magical" ? "Mag" : "Phys"} · ${rangeFact(reach.mode, reach.range).replace(/[()]/g, "")} · ${swStat(w.stat)}`;
   return { dmg, tags, details, brief, two, reach, picks, heavier, needsAmmo, ext, aegis };
 }
@@ -9980,7 +9984,8 @@ function sigWeaponBuilder(path, st, pre) {
       ${field("Grip", sel("grip", [["One-Handed", "One-Handed (2 ᴅᴍɢ)"], ["Two-Handed", "Two-Handed (3 ᴅᴍɢ)"]], "Grip", w.grip || "One-Handed"))}
       ${field("Reach", sel("reach", [["Touch", "Step (Melee), 1 step: full ᴅᴍɢ"], ["Step", "Leap (Melee), 3 steps: 1 less ᴅᴍɢ"], ["Room", "Room (Ranged), 6 steps: 1 less ᴅᴍɢ"], ["Field", "Field (Ranged), 12 steps: 1 less ᴅᴍɢ, 2 for Two-Handed"]], "Reach", w.reach || "Touch"), "Farther reach means less ᴅᴍɢ. Ranged weapons need Ammunition (or a #Thrown Feature) and add 1 Setback die in Melee.")}
       ${field("Stat", sel("stat", SW_STATS, "Stat", swStat(w.stat)))}
-      ${field("ᴅᴍɢ type", sel("type", ["Physical", "Magical"], "ᴅᴍɢ type", w.type || "Physical"))}
+      ${field("Kind", sel("type", ["Physical", "Magical"], "Physical or Magical", w.type || "Physical"))}
+      ${field("ᴅᴍɢ type", `<span class="mix">${sel("dt", [["", "No type"], ...mixTypes()], "ᴅᴍɢ type", w.dt || "")}${mixMore(`${P}.mix`, c.dmg, w.dt, swArr(w.mix))}</span>`, "What the hit is like. It can deal more than one type: its ᴅᴍɢ is shared between them, 1 for each type you add.")}
       ${field("Material", matRow("mat", "matType", w.mat || "Metal", "Iron, Yew, Obsidian…", false), "Free: it never uses a Feature. See Rules → Weapons → Materials for what each one suits.")}
       ${field("Second Material <span class=\"hint\">(optional, free)</span>", matRow("mat2", "matType2", w.mat2 || "", "Silver, Bone, Glass…", true), "A second Material, like a silver edge on an oak haft. Free. #Versatile (Material) lets you switch which one strikes.")}
       ${field("Grade", sel("grade", SW_GRADES.map(g => [g[0], g[1] ? `${g[0]} (+${g[1]} ᴅᴍɢ)` : g[0]]), "Grade", w.grade || "Common"))}
@@ -10043,11 +10048,11 @@ function gadCalc(g, cfg, tier, gi) {
   const grade = SW_GRADES.some(x => x[0] === g.grade) ? g.grade : "Common", bonus = (SW_GRADES.find(x => x[0] === grade) || [0, 0])[1];
   const dmg = E2G ? String(1 + bonus) : "1d8" + (bonus ? "+" + bonus : "");
   const mode = GAD_BANDS.indexOf(reach) >= 2 ? "Ranged" : "Melee";
-  const dtype = E2G ? (gadTypes().includes(g.type) ? g.type : "Crushing") : ["Physical", "Magical", "Direct"].includes(g.type) ? g.type : "Physical";
+  const dtype = E2G ? mixSplit(dmg, [gadTypes().includes(g.type) ? g.type : "Crushing", ...swArr(g.mix)]) : ["Physical", "Magical", "Direct"].includes(g.type) ? g.type : "Physical";
   const ward = count("Warding"), big = count("Bigger Build");
   const selfDriven = count("Self-Driven") > 0, sentient = selfDriven && count("Sentient") > 0;
   const lines = [];
-  if (weapon) lines.push(`**Weapon:** ${grade} · ${dmg} ᴅᴍɢ, ${dtype} · ${rangeFact(mode, reach === "Self" ? "Step" : rangeName(reach))} · Key Stat${wTags.length || infused.length ? " · " + [...wTags, ...infused].join(" ") : ""}`);
+  if (weapon) lines.push(`**Weapon:** ${grade} · ${dmg} ᴅᴍɢ, ${dmgMix(dtype) ? `(${dtype})` : dtype} · ${rangeFact(mode, reach === "Self" ? "Step" : rangeName(reach))} · Key Stat${wTags.length || infused.length ? " · " + [...wTags, ...infused].join(" ") : ""}`);
   else if (infused.length) lines.push(`**Element:** ${infused.join(" ")}`);
   if (elements.length) lines.push(`**Element:** its ᴅᴍɢ or effect can be ${elements.join(" or ")}, your choice each time`);
   if (ward) lines.push(`**Warding:** ${ward > 1 ? "Medium" : "Featherweight"} Armor if worn${aTags.length ? " · " + aTags.join(" ") : ""}${big ? " · covers everyone it carries" : ""}`);
@@ -10134,7 +10139,7 @@ function gadgetBuilder(move) {
           ${field("Want", `<input class="write" data-path="${gp}.np.want" value="${escapeHtml(np.want || "")}" placeholder="${c.sentient ? "What it wants for itself" : "Carry out your command"}">`, "What it chases. A plain Self-Driven Gadget only wants to carry out your command; a Sentient one has a Want of its own.")}
           ${c.sentient ? field("Personality", `<input class="write" data-path="${gp}.np.persona" value="${escapeHtml(np.persona || "")}" placeholder="Fussy, loyal, sarcastic, curious…">`) : ""}
         </div>
-        <div class="row wrap" style="gap:8px 14px;align-items:center"><span><b>HP</b> none: if it would be hurt, the Oracle Breaks it</span><span><b>Attack</b> ${c.weapon ? `${escapeHtml(c.dmg)} ᴅᴍɢ, ${escapeHtml(c.dtype)}, ${escapeHtml(rangeFact(c.mode, c.reach === "Self" ? "Step" : rangeName(c.reach)))}` : "none (no Weapon Feature)"}</span>
+        <div class="row wrap" style="gap:8px 14px;align-items:center"><span><b>HP</b> none: if it would be hurt, the Oracle Breaks it</span><span><b>Attack</b> ${c.weapon ? `${escapeHtml(c.dmg)} ᴅᴍɢ, ${escapeHtml(dmgMix(c.dtype) ? `(${c.dtype})` : c.dtype)}, ${escapeHtml(rangeFact(c.mode, c.reach === "Self" ? "Step" : rangeName(c.reach)))}` : "none (no Weapon Feature)"}</span>
           ${gadE2() ? "" : `<span class="row" style="gap:5px"><span class="label" data-tip="Your Tier + 2. It marks Stress on a real setback (Oracle's call), and you can mark 1 to push it. When it fills, the Gadget shuts down: tick Broken.">Stress</span>${pips(`${gp}.np.st`, c.stressMax, "Stress")}</span>`}</div>
         ${gadE2() ? `<div class="gad-grid">${field("Resilient to", `<input class="write" data-path="${gp}.np.resText" value="${escapeHtml(np.resText || "")}" placeholder="${c.ward ? `Up to ${1 + c.ward} damage types` : "1 damage type, like Fire"}">`, "Hits of these types are upgraded once against it, like an enemy's Resists. 1 type, +1 for each Warding Feature on it.")}</div>` : `<div class="label">${withTip("Resist tokens", "Spend 1 to ignore every stack of that Affliction from one hit or Move. Tick a token when you spend it; they come back when the Scene ends.")} <span class="hint ${resSum > c.resMax ? "bad" : ""}">${resSum}/${c.resMax} split (2, +2 per Warding)${resSum > c.resMax ? ": too many" : ""}</span></div>
         <div class="cre-wards">${AFFLICTIONS.map(a => `<span class="cre-ward${+np.res?.[a] ? " on" : ""}" style="--hue:${AFFLICTION_COLOUR[a] || "var(--accent)"}">${withTip(a, R.aff?.[a] || "", "cre-ward-name")}${stepper(`${gp}.np.res.${a}`, 0, c.resMax, v => String(v), a + " Resist tokens")}${+np.res?.[a] ? pips(`${gp}.np.used.${a}`, +np.res[a], a + " tokens spent") : ""}</span>`).join("")}</div>`}
@@ -10153,9 +10158,9 @@ function gadgetBuilder(move) {
         ${field("Name", textBox(`${gp}.name`, 'placeholder="Old Faithful, the Sparkfist…"'))}
         ${field("Form", sel(`${gp}.form`, (cfg.forms || []).map(f => f.name).concat([["Other", "Other (invent one)"]]), "Form", g.form || "", "Choose a Form…"), (cfg.forms || []).map(f => `**${f.name}:** ${f.text}`).join("\n"))}
         ${g.form === "Other" ? field("Your Form", textBox(`${gp}.formOwn`, 'placeholder="A mechanical tail, a hat, a lute…"')) : ""}
-        ${field("Reach", sel(`${gp}.reach`, GAD_REACH.map(([r, n]) => [r, `${rangeName(r)} · ${n} choice${n > 1 ? "s" : ""} each`]), "Reach", c.baseReach), "**Reach** is how far it works, and how much each Feature does.\n✦ **Self** (it only affects you or whoever wears or rides it) or **Step** (1 step): 3 choices per Feature.\n✦ **Very Close** (3 steps): 2 choices.\n✦ **Close** (6 steps): 1 choice.\nLong Reach pushes it 1 range farther and keeps its choices.")}
+        ${field("Reach", sel(`${gp}.reach`, GAD_REACH.map(([r, n]) => [r, `${rangeName(r)} · ${n} choice${n > 1 ? "s" : ""} each`]), "Reach", c.baseReach), "**Reach** is how far it works, and how much each Feature does.\n✦ **Self** (it only affects you or whoever wears or rides it) or **Step** (1 step): 3 choices per Feature.\n✦ **Leap** (3 steps): 2 choices.\n✦ **Room** (6 steps): 1 choice.\nLong Reach pushes it 1 range farther and keeps its choices.")}
         ${c.weapon ? field("Grade", sel(`${gp}.grade`, SW_GRADES.map(([n, b]) => [n, b ? `${n} (+${b} ᴅᴍɢ)` : n]), "Grade", c.grade), "It starts Common. Raise its Grade like any weapon: pay the upgrade cost (Rules → Weapons → Weapon Grades) or Craft & Repair it.") : ""}
-        ${c.weapon ? field("ᴅᴍɢ type", sel(`${gp}.type`, gadE2() ? gadTypes() : ["Physical", "Magical", "Direct"], "ᴅᴍɢ type", c.dtype)) : ""}
+        ${c.weapon ? field("ᴅᴍɢ type", gadE2() ? `<span class="mix">${sel(`${gp}.type`, gadTypes(), "ᴅᴍɢ type", gadTypes().includes(g.type) ? g.type : "Crushing")}${mixMore(`${gp}.mix`, c.dmg, gadTypes().includes(g.type) ? g.type : "Crushing", swArr(g.mix))}</span>` : sel(`${gp}.type`, ["Physical", "Magical", "Direct"], "ᴅᴍɢ type", c.dtype), "It can deal more than one type: its ᴅᴍɢ is shared between them, 1 for each type you add. That takes at least 2 ᴅᴍɢ.") : ""}
       </div>
       ${form ? `<div class="hint">${escapeHtml(form.text)}</div>` : ""}
       ${field("What it looks like", textBox(`${gp}.look`, 'placeholder="A brass gauntlet with a coiled grapple line…"'))}
@@ -10194,9 +10199,9 @@ function gadAddToInventory(gi, quiet = false) {
   const tags = c.kind === "Weapon" ? ["#Gadget", ...worn, ...c.wTags, ...c.infused, ...c.aTags] : c.kind === "Armor" ? ["#Gadget", ...c.aTags, ...c.infused] : ["#Gadget", ...worn, ...c.aTags, ...c.infused];
   const base = { name, blankinfo: false, details, tags, slots: 1, fw: 1, fh: 1, shape: null, gadget: true, gadWhere: c.where, gadForm: g.form || "" };
   const armorKind = c.ward > 1 ? "Medium" : "Featherweight";
-  const GAD_DT = { Physical: "Phys", Magical: "Mag", Direct: "Direct" }, gReach = c.reach === "Self" ? "Touch" : c.reach;
+  const GAD_DT = { Physical: "Phys", Magical: "Mag", Direct: "Direct" }, gReach = rangeName(c.reach === "Self" ? "Touch" : c.reach), gType = dmgMix(c.dtype) ? `(${c.dtype})` : GAD_DT[c.dtype] || c.dtype;
   const custom = c.kind === "Weapon"
-    ? { ...base, type: "Weapon", role: "Either", dmg: `${c.dmg} ${GAD_DT[c.dtype] || c.dtype}`, range: `${c.mode} ${gReach}`, stat: s.keyStat || "", tier: c.grade, brief: `Gadget\n${c.dmg} ${GAD_DT[c.dtype] || c.dtype} · ${c.mode} ${gReach} · Key Stat` }
+    ? { ...base, type: "Weapon", role: "Either", dmg: `${c.dmg} ${gType}`, range: `${c.mode} ${gReach}`, stat: s.keyStat || "", tier: c.grade, brief: `Gadget\n${c.dmg} ${gType} · ${c.mode} ${gReach} · Key Stat` }
     : c.kind === "Armor" ? { ...base, type: "Armor", armorKind, cat: armorKind, brief: `Gadget\n${armorKind} Armor` }
     : { ...base, type: "Item", cat: "Gadget", brief: `Gadget\n${formName || "Contraption"} · ${rangeName(c.reach)}` };
   if (p) {
