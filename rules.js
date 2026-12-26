@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798258819348,
-  "version": "v3.07",
-  "vname": "The Cold Forge"
+  "stamp": 1798259545280,
+  "version": "v3.08",
+  "vname": "Behind the Statue"
  },
  "ref": {
   "notes": {
