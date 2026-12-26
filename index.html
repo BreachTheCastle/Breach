@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798253683068">
+<meta name="bh-build" content="1798254717709">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2702,10 +2702,11 @@ body .vt.eyes .fs-view > .vt-top { display: none; }
 .fs-roof { pointer-events: none; opacity: .3; } .fs-roof.on { opacity: 1; } .fs-roof :is(polygon, circle) { stroke: #2a1a14; stroke-opacity: .35; } .fs-roof > path { fill: none; stroke: #2a1a14; stroke-width: 4; stroke-dasharray: 9 5; } .fs-roof.on > path { stroke-dasharray: none; }
 .fs-tr circle { fill: #7a3fb0; stroke: #fff; } .fs-tr path { fill: #ffe08a; } .fs-tr.done { opacity: .45; } .fs-tr { pointer-events: none; } .fs-tie { fill: none; stroke: #7a3fb0; stroke-width: 3; stroke-dasharray: 7 5; pointer-events: none; }
 .fs-bubs { pointer-events: none; } .fs-bub { opacity: 0; animation: fsBub 14s linear forwards; } @keyframes fsBub { 0% { opacity: 0; } 2%, 88% { opacity: 1; } 100% { opacity: 0; } } .fs-bub rect, .fs-bub path { fill: #fffdf6; stroke: #2a1a14; stroke-width: 1.3; } .fs-bub text { font: 700 10px/1 var(--serif); text-anchor: middle; fill: #1b100c; } .fs-bub.whisper rect, .fs-bub.whisper path { stroke-dasharray: 3 3; fill: #eef1f7; } .fs-bub.whisper text { font-style: italic; font-weight: 500; } .fs-bub.yell rect, .fs-bub.yell path { stroke: #b3261e; stroke-width: 2.6; } .fs-bub.yell text { font-size: 11.5px; font-weight: 800; }
+.fs-chatlog { display: grid; gap: 6px; font-size: 15.5px; max-height: 46vh; overflow-y: auto; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 10px; } .fs-toast { position: absolute; left: 10px; bottom: 58px; max-width: min(420px, 60%); display: grid; gap: 4px; justify-items: start; pointer-events: none; } .fs-toast div { padding: 5px 11px; border-radius: 10px; background: rgba(20, 14, 12, .82); color: #fff; font-size: 15px; } .fs-toast .yell { font-weight: 800; } .fs-toast .whisper { font-style: italic; }
 .fs-log { display: grid; gap: 5px; font-size: 15px; } .fs-log .yell { font-weight: 700; } .fs-log .whisper { opacity: .85; } .fs-speak { display: grid; gap: 6px; } .fs-slidepic { width: 100%; max-height: 190px; object-fit: cover; border-radius: 9px; } .fs-sceneed { border-left: 3px solid #7a1f1f; padding-left: 11px; }
 .fs-told, .fs-scene { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; } .fs-told { background: rgba(10, 7, 6, .55); padding: 18px; } .fs-told > div { max-width: 620px; max-height: 80%; overflow-y: auto; padding: 26px 32px; text-align: center; background: var(--paper); border: 2px solid #c9851f; border-radius: 16px; box-shadow: 0 14px 50px rgba(0, 0, 0, .6); } .fs-told p { margin: 0 0 14px; font-size: 21px; line-height: 1.5; white-space: pre-wrap; } .fs-told small { font-size: 15px; font-style: italic; } .fs-told.freeze { background: rgba(14, 24, 44, .72); } .fs-told.new > div { animation: fsRise .6s ease-out; } @keyframes fsRise { from { opacity: 0; transform: translateY(18px); } }
 .fs-scene { background: #000; color: #fff; overflow: hidden; } .fs-scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: fsPan 26s ease-out forwards; } @keyframes fsPan { from { transform: scale(1.02); } to { transform: scale(1.13); } } .fs-scene::before, .fs-scene::after { content: ""; position: absolute; left: 0; right: 0; height: 8%; background: #000; z-index: 1; } .fs-scene::before { top: 0; } .fs-scene::after { bottom: 0; } .fs-scene .words { position: absolute; left: 0; right: 0; bottom: 8%; z-index: 2; padding: 70px 9% 26px; text-align: center; background: linear-gradient(transparent, rgba(0, 0, 0, .82)); } .fs-scene .words.mid { top: 8%; display: grid; align-content: center; background: none; padding-top: 0; } .fs-scene p { margin: 0 auto; max-width: 900px; font-size: clamp(19px, 2.5vw, 30px); line-height: 1.5; white-space: pre-wrap; text-shadow: 0 2px 8px #000; } .fs-scene .who { display: block; margin-bottom: 6px; color: #ffcf7a; font-size: 20px; } .fs-scene.new img { animation: fsPan 26s ease-out forwards, fsIn 1.4s ease-out; } .fs-scene.new .words { animation: fsIn 1.6s .5s ease-out backwards; } @keyframes fsIn { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .fs-flick, .fs-turn, .fs-scene img, .fs-scene .words, .fs-told > div { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .fs-flick, .fs-turn, .fs-scene img, .fs-scene .words, .fs-told > div { animation: none !important; } .fs-bub { opacity: 1; } }
 .fs-wait { padding: 60px 16px; text-align: center; font-size: 18px; } .vt .np-builder .np-cols { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 1100px) { .vt-side { width: 310px; } }
 @media (max-width: 760px) { .vt-main { flex-direction: column; } .vt-rail { width: auto; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--rule); padding: 4px 8px; } .vt-t { flex: none; min-width: 58px; padding: 5px 3px; } .vt-gap { display: none; } .vt-side { width: auto; flex: 0 0 36%; border-left: 0; border-top: 2px solid var(--rule); } .vt-map { min-height: 0; } .vt-top { flex-wrap: nowrap; overflow-x: auto; padding: 5px 10px; scrollbar-width: none; } .vt-top > * { flex: none; } .vt-top > input { width: 130px; } .fs-opts { left: 6px; right: 6px; top: auto; bottom: 52px; width: auto; max-height: 52%; padding: 8px 10px; } .fs-kinds { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .fs-kinds > * { flex: none; } .fs-legend { display: none; } .vt:has(.fs-opts) .vt-side { display: none; } }
@@ -3403,7 +3404,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798253683068"></script>
+<script src="rules.js?v=1798254717709"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4538,7 +4539,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798253683068"></script>
+<script src="cloud.js?v=1798254717709"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -4623,8 +4624,8 @@ const PRED_TIPS = {
   Restrained: "It can't move but can still act where it stands. Ends: it spends its Move to break free, or the Scene ends.",
   Slowed: "Its Stride is 1 step and its attacks deal 1 less ᴅᴍɢ. Ends: the Scene ends.",
   Unraveling: "The next time the Oracle makes a Move with it, it first takes 1 magical ᴅᴍɢ.",
-  Escalation: "A #Nonplayer's version of a Condition. When it marks one, its next hit deals 1 less ᴅᴍɢ. When every box is marked, it Breaks: it flees, surrenders or makes one last desperate play. Boxes: Mob 2, Foe 3, Elite 5, #Boss 6 each phase.",
-  Escalations: "A #Nonplayer's version of a Condition. When it marks one, its next hit deals 1 less ᴅᴍɢ. When every box is marked, it Breaks: it flees, surrenders or makes one last desperate play. Boxes: Mob 2, Foe 3, Elite 5, #Boss 6 each phase.",
+  Escalation: "A #Nonplayer's version of a Condition. Some boxes set off a reaction. When every box is marked, it Breaks: it flees, surrenders or makes one last desperate play. Boxes: Mob 2, Foe 3, Elite 5, #Boss 6 each phase.",
+  Escalations: "A #Nonplayer's version of a Condition. Some boxes set off a reaction. When every box is marked, it Breaks: it flees, surrenders or makes one last desperate play. Boxes: Mob 2, Foe 3, Elite 5, #Boss 6 each phase.",
   Vulnerable: "Attacks against it add 1 Boost die. Only #Nonplayers can be Vulnerable.",
   "Encumbered": "Hauling or wearing too much: your Stride is 1 step, you can't Sneak Past, and you add 1 Challenge die to every roll. Drop the load to clear it.",
   "Unprepared": "Missing the right gear for this. Moves that need it add 1 Setback die. Clears when you get the gear.",
@@ -7937,7 +7938,7 @@ function n2Text(n) {
   if (n.weak) L.push(`**Weak to:** ${n.weak}`);
   if (n.resists) L.push(`**Resilient to:** ${n.resists}`);
   if (c.boss) L.push(`**Phase two:** ${n.phase2 || "when its HP reaches 0 the first time, it changes: a new form, a new weapon, or its lair turns on you. Restore its HP."}`);
-  L.push(`**Morale:** ${n.morale || "flees or surrenders when half its side is down"}.`);
+  L.push(`**When it Breaks:** ${n.morale || "it flees, surrenders, or makes one last desperate play"}.`);
   return L.join("\n");
 }
 /** A first-edition stat block read as a second-edition one (the original stays in .e1). */
@@ -8036,14 +8037,13 @@ const n2Effects = () => { const md = String((E2R().pages || []).find(p => p.titl
 function n2EscSet(f, to) {
   const c = n2Calc(f.np), was = Math.min(c.esc, +f.esc || 0), now = Math.max(0, Math.min(c.esc, to)), out = [];
   f.esc = now;
-  if (now <= was) { f.shaken = now ? Math.max(0, (+f.shaken || 0) - (was - now)) : 0; return `${f.label}: ${now} of ${c.esc} Escalations.`; }
-  f.shaken = (+f.shaken || 0) + (now - was);
+  if (now <= was) return `${f.label}: ${now} of ${c.esc} Escalations.`;
   n2Esc(f.np).filter(x => x.at > was && x.at <= now).forEach(x => out.push(`${x.name || "Reaction"}: ${stripMarks(x.text || "")}`));
   if (now >= c.esc) {
-    if (c.boss && (f.phase || 1) === 1) { f.phase = 2; f.hp = c.hp; f.esc = 0; f.shaken = false; out.push(`It Breaks into phase two: ${stripMarks(f.np.phase2 || "it changes, and its HP is restored")}`); }
+    if (c.boss && (f.phase || 1) === 1) { f.phase = 2; f.hp = c.hp; f.esc = 0; out.push(`It Breaks into phase two: ${stripMarks(f.np.phase2 || "it changes, and its HP is restored")}`); }
     else out.push(`It Breaks: ${stripMarks(f.np.morale || "it flees, surrenders, or makes one last desperate play")}`);
   }
-  return `${f.label} marks an Escalation (${now} of ${c.esc}). ${out.join(" ") || `Its next hit deals ${Math.max(1, c.dmg - (+f.shaken || 0))} ᴅᴍɢ.`}`;
+  return `${f.label} marks an Escalation (${now} of ${c.esc}). ${out.join(" ")}`.trim();
 }
 /** The stat block card. In a fight it also tracks HP (or members left), armor Uses, Escalations and the #Boss phase. */
 function n2Card(n, { fight = null } = {}) {
@@ -8059,11 +8059,11 @@ function n2Card(n, { fight = null } = {}) {
   const more = f ? n2Effects() : [];
   const conds = f ? `<div class="n2-conds">${N2_BODY.map(x => chip(x)).join("")}${more.filter(([x]) => f.conds?.[x]).map(([x, t]) => chip(x, t)).join("")}</div>${more.length ? `<details class="n2-more"><summary>More effects</summary><div class="n2-conds">${more.filter(([x]) => !f.conds?.[x]).map(([x, t]) => chip(x, t)).join("")}</div></details>` : ""}` : "";
   const reacts = n2Esc(n), marked = f ? Math.min(c.esc, +f.esc || 0) : 0;
-  const escBoxes = `<div class="np-track n2-esc"><span class="np-tl">${withTip("Escalations", "Its feelings, instead of Conditions. Each mark makes its next hit deal 1 less ᴅᴍɢ. A box with a dot has a reaction. When the track is full, it Breaks.")}</span>${Array.from({ length: c.esc }, (_, i) => { const at = reacts.filter(x => x.at === i + 1), t = at.map(x => x.name || "Reaction").join(", "); return `<span class="n2-escb${i < marked ? " on" : ""}${at.length ? " react" : ""}"${f ? ` data-action="n2-f-esc" data-f="${f.fid}" data-n="${i < marked ? i : i + 1}" role="button" tabindex="0" aria-pressed="${i < marked}"` : ""} title="${escapeHtml(`Escalation ${i + 1}${t ? ": " + t : ""}`)}"></span>`; }).join("")}${f && marked >= c.esc ? ' <b class="bad">Breaks</b>' : ""}</div>`;
+  const escBoxes = `<div class="np-track n2-esc"><span class="np-tl">${withTip("Escalations", "Its feelings, instead of Conditions. Tap a box to mark it when a player's Move says so, or when something truly shakes it: an ally goes down, its plan fails, a hard truth. A box with a dot has a reaction: it happens as soon as you mark that box. When every box is marked, it Breaks: it flees, surrenders or makes one last desperate play.")}</span>${Array.from({ length: c.esc }, (_, i) => { const at = reacts.filter(x => x.at === i + 1), t = at.map(x => x.name || "Reaction").join(", "); return `<span class="n2-escb${i < marked ? " on" : ""}${at.length ? " react" : ""}"${f ? ` data-action="n2-f-esc" data-f="${f.fid}" data-n="${i < marked ? i : i + 1}" role="button" tabindex="0" aria-pressed="${i < marked}"` : ""} title="${escapeHtml(`Escalation ${i + 1}${t ? ": " + t : ""}`)}"></span>`; }).join("")}${f && marked >= c.esc ? ' <b class="bad">Breaks</b>' : ""}</div>`;
   return `<div class="np-card n2-card">
     ${f ? "" : `<div class="np-head"><div><b class="np-name">${escapeHtml(n.name || "Unnamed")}</b>${n.pronouns ? ` <span class="hint">(${escapeHtml(n.pronouns)})</span>` : ""}<div class="np-tags">${formatRules(n.tags + (c.mob && !/#Minion/.test(n.tags) ? " #Minion" : "")).replace(/^<p>|<\/p>$/g, "")}</div></div>
     <span class="np-rank" title="${escapeHtml(stripMarks(n2Up(c)).replace(/\{difficulty\}/g, "Difficulty"))}">${escapeHtml(stripMarks(c.R.name))}${c.R.up ? ` · ▲${c.R.up}` : ""}</span></div>`}
-    <div class="np-stats">${f ? "" : c.mob ? `<span><b>Left</b> ${c.group}</span>` : `<span><b>HP</b> ${c.hp}</span>`}<span><b>Armor</b> ${c.uses ? `${f ? `${usesLeft}/` : ""}${c.uses} Uses · #Block ${c.blocks.map(b => escapeHtml(`${b.n} ${b.t.replace(/, /g, " and ")}`)).join(" or ")}` : "none"}</span><span><b>Stride</b> ${c.speed} step${c.speed === 1 ? "" : "s"}</span><span><b>ᴅᴍɢ</b> ${c.dmg}${f && f.shaken ? ` <b class="bad">(next hit ${Math.max(1, c.dmg - (+f.shaken || 0))})</b> <button class="btn small outline" data-action="n2-f-landed" data-f="${f.fid}" title="Its hit landed: back to full ᴅᴍɢ">Hit landed</button>` : ""}</span><span><b>Warnings</b> ${escapeHtml(c.R.warn)}</span></div>
+    <div class="np-stats">${f ? "" : c.mob ? `<span><b>Left</b> ${c.group}</span>` : `<span><b>HP</b> ${c.hp}</span>`}<span><b>Armor</b> ${c.uses ? `${f ? `${usesLeft}/` : ""}${c.uses} Uses · #Block ${c.blocks.map(b => escapeHtml(`${b.n} ${b.t.replace(/, /g, " and ")}`)).join(" or ")}` : "none"}</span><span><b>Stride</b> ${c.speed} step${c.speed === 1 ? "" : "s"}</span><span><b>ᴅᴍɢ</b> ${c.dmg}${f && f.shaken ? ` <b class="bad">(next hit ${Math.max(1, c.dmg - (+f.shaken || 0))})</b> <button class="btn small outline" data-action="n2-f-landed" data-f="${f.fid}" title="Its hit landed: back to full ᴅᴍɢ">Hit landed</button>` : f ? ` <button class="btn small outline" data-action="n2-f-weaken" data-f="${f.fid}" title="For a Move like Weaken it: its next hit deals 1 less ᴅᴍɢ">Weaken its next hit</button>` : ""}</span><span><b>Warnings</b> ${escapeHtml(c.R.warn)}</span></div>
     ${f && useBoxes ? `<div class="np-track"><span class="np-tl">Armor</span>${useBoxes}</div>` : ""}${escBoxes}${conds}
     ${f ? `<details class="n2-more" data-fsd="sb-${f.fid}"${fsOpen["sb-" + f.fid] ? " open" : ""}><summary>Full stat block</summary><div class="rules np-body">${body}</div></details>` : `<div class="rules np-body">${body}</div>`}</div>`;
 }
@@ -8095,8 +8095,8 @@ function n2bHtml({ oracle = false } = {}) {
       <h4>4. Escalations</h4>
       <div class="hint">Its feelings: it never takes Conditions like Angry or Afraid. ${escapeHtml(stripMarks(c.R.name))}: ${c.esc} boxes. Write what it does when a box is reached: a new target, a plea, a call for help. When the track is full, it Breaks.</div>
       ${n2List("esc", [["at", "Box", 0.5, "num"], ["name", "Feeling, like Insulted", 2], ["text", "What it does about it", 3, "area"]], "Add a reaction")}
-      <h4>5. Weak spots and morale</h4>
-      <div class="np-grid">${n2In("weak", "Weak to", "Fire, holy light, a bribe…")}${n2In("resists", "Resilient to", "Venom, Dread…")}${n2In("morale", "Morale: what it does when it Breaks", "flees or surrenders when half its side is down", { w: 2 })}${c.boss ? n2In("phase2", "Phase two", "What changes when its HP first reaches 0", { area: true, w: 2 }) : ""}${n2In("notes", "Oracle notes", "Tactics, lair, what they know, how to run them", { area: true, w: 2 })}</div>
+      <h4>5. Weak spots, and when it Breaks</h4>
+      <div class="np-grid">${n2In("weak", "Weak to", "Fire, holy light, a bribe…")}${n2In("resists", "Resilient to", "Venom, Dread…")}${n2In("morale", "When it Breaks (every Escalation box marked)", "it flees, surrenders, or makes one last desperate play", { w: 2 })}${c.boss ? n2In("phase2", "Phase two", "What changes when its HP first reaches 0", { area: true, w: 2 }) : ""}${n2In("notes", "Oracle notes", "Tactics, lair, what they know, how to run them", { area: true, w: 2 })}</div>
     </div>
     <div class="np-side"><div id="n2Card">${n2Card(NP2)}</div>
       <div class="row wrap" style="gap:6px;margin-top:8px">
@@ -8135,6 +8135,7 @@ function n2FightHtml(only = "") {
       <button class="remove" data-action="n2-f-del" data-f="${f.fid}" aria-label="Remove from fight" style="margin-left:auto">×</button></div>
       <div class="fs-foerow">${down ? "" : `<button class="fchip" data-action="fs-used" data-f="${f.fid}" aria-pressed="${!!f.acted}">${f.acted ? "Attack used" : "Attack ready"}</button>`}<input class="write" data-fs-alias="${f.fid}" maxlength="60" value="${escapeHtml(f.alias || "")}" placeholder="Name players see: ${escapeHtml(f.label)}" aria-label="Name players see for ${escapeHtml(f.label)}"></div>
       ${f.said ? `<div class="n2-said" role="status"><span>${escapeHtml(f.said)}</span><button class="remove" data-action="n2-f-hush" data-f="${f.fid}" aria-label="Dismiss">×</button></div>` : ""}
+      ${f.nudge && !down && (+f.esc || 0) < c.esc ? `<div class="n2-said"><span>${escapeHtml(f.nudge)}. Does it shake them?</span><button class="btn small" data-action="n2-f-esc" data-f="${f.fid}" data-n="${(+f.esc || 0) + 1}">Mark 1 Escalation</button><button class="remove" data-action="n2-f-nudge" data-f="${f.fid}" aria-label="No">×</button></div>` : ""}
       ${c.mob && !down ? '<div class="hint">A hit drops 1, +1 for each Success beyond the first.</div>' : ""}
       ${warnRows}
       ${n2Card(n, { fight: f })}
@@ -8154,6 +8155,12 @@ function n2Join(np) {
   let label = name; for (let i = 2; taken.has(label); i++) label = `${name} ${i}`;
   const f = { fid: npId(), label, np: JSON.parse(JSON.stringify(np)), hp: c.mob ? c.group : c.hp, used: 0, conds: {}, esc: 0, once: {}, phase: 1 };
   g.fight2.push(f); return f;
+}
+/** Someone went down: whoever is still standing beside them is shaken, so the Oracle is asked about an Escalation for each. */
+function n2Fell(f) {
+  const g = n2Book(), side = g.fight2.filter(x => x !== f && (typeof fsFriends !== "function" || fsFriends(x.fid, f.fid))), up = side.filter(x => x.hp > 0), was = side.length - up.length;
+  up.forEach(x => { x.nudge = `${f.label} went down`; });
+  return up.length && was + 1 >= (side.length + 1) / 2 && was < (side.length + 1) / 2 ? " Half their side is down: most foes flee or surrender now." : "";
 }
 function n2Action(a, el) {
   const g = typeof gmData === "function" ? n2Book() : null;
@@ -8179,13 +8186,15 @@ function n2Action(a, el) {
     case "n2-f-del": g.fight2 = g.fight2.filter(x => x.fid !== el.dataset.f); delete fsData().pos[el.dataset.f]; save(); redraw(); break;
     case "n2-f-clear": if (!confirm("Take everyone out of the fight?")) break; g.fight2.forEach(f => { delete fsData().pos[f.fid]; }); g.fight2 = []; save(); redraw(); break;
     case "n2-f-end": g.fight2.forEach(f => { f.used = 0; f.once = {}; f.conds = {}; f.shaken = 0; f.said = ""; f.warn = []; f.blocked = false; f.acted = false; }); fsData().acted = {}; fsData().moved = {}; save(); redraw(); setStatus("Fight over: armor Uses, once-per-fight Tricks and effects reset. Escalations stay until the group Makes Camp."); break;
-    case "n2-f-camp": g.fight2.forEach(f => { f.esc = 0; f.shaken = 0; }); save(); redraw(); setStatus("Every Escalation track is clear."); break;
-    case "n2-f-hp": { const f = fight(); if (!f) break; const c = n2Calc(f.np); f.hp = Math.max(0, Math.min(c.mob ? c.group : c.hp, f.hp + +el.dataset.d)); const m = down(f); if (m) tell(f, m); else { save(); redraw(); } break; }
+    case "n2-f-camp": g.fight2.forEach(f => { f.esc = 0; }); save(); redraw(); setStatus("Every Escalation track is clear."); break;
+    case "n2-f-hp": { const f = fight(); if (!f) break; const c = n2Calc(f.np); f.hp = Math.max(0, Math.min(c.mob ? c.group : c.hp, f.hp + +el.dataset.d)); const m = down(f); if (m) tell(f, m + (f.hp <= 0 ? n2Fell(f) : "")); else { save(); redraw(); } break; }
     case "n2-f-block": { const f = fight(); if (!f) break; const c = n2Calc(f.np); if (c.uses - (+f.used || 0) <= 0) break; if (f.blocked) break; const less = (c.blocks[+el.dataset.i || 0] || c.blocks[0]).n; f.used = (+f.used || 0) + 1; f.blocked = true; const inp = document.getElementById("n2hit-" + f.fid), v = Math.max(0, Math.floor(+inp?.value || 0)); tell(f, `${f.label} marks an armor Use (${c.uses - f.used} left)${v ? `: the hit drops from ${v} to ${Math.max(1, v - less)} ᴅᴍɢ` : ""}.`); const i2 = document.getElementById("n2hit-" + f.fid); if (i2 && v) i2.value = Math.max(1, v - less); break; }
-    case "n2-f-hit": { const f = fight(); if (!f) break; const inp = document.getElementById("n2hit-" + f.fid), v = Math.max(0, Math.floor(+inp?.value || 0)); if (!v) { setStatus("Type the ᴅᴍɢ first."); break; } f.hp = Math.max(0, f.hp - v); f.blocked = false; if (inp) inp.value = ""; const m = `${f.label} takes ${v} ᴅᴍɢ (${f.hp} HP left).`; tell(f, down(f) || m); break; }
+    case "n2-f-hit": { const f = fight(); if (!f) break; const inp = document.getElementById("n2hit-" + f.fid), v = Math.max(0, Math.floor(+inp?.value || 0)); if (!v) { setStatus("Type the ᴅᴍɢ first."); break; } f.hp = Math.max(0, f.hp - v); f.blocked = false; if (inp) inp.value = ""; const m = `${f.label} takes ${v} ᴅᴍɢ (${f.hp} HP left).`; const fell = down(f); tell(f, fell ? fell + (f.hp <= 0 ? n2Fell(f) : "") : m); break; }
     case "n2-f-use": { const f = fight(); if (!f) break; const c = n2Calc(f.np); f.used = Math.max(0, Math.min(c.uses, +el.dataset.n)); save(); redraw(); break; }
+    case "n2-f-weaken": { const f = fight(); if (!f) break; f.shaken = (+f.shaken || 0) + 1; tell(f, `${f.label}'s next hit deals ${Math.max(1, n2Calc(f.np).dmg - f.shaken)} ᴅᴍɢ.`); break; }
     case "n2-f-landed": { const f = fight(); if (!f) break; const d = Math.max(1, n2Calc(f.np).dmg - (+f.shaken || 0)); f.shaken = 0; tell(f, `${f.label}'s hit lands for ${d} ᴅᴍɢ.`); break; }
-    case "n2-f-esc": { const f = fight(); if (!f) break; tell(f, n2EscSet(f, +el.dataset.n)); break; }
+    case "n2-f-nudge": { const f = fight(); if (!f) break; delete f.nudge; save(); redraw(); break; }
+    case "n2-f-esc": { const f = fight(); if (!f) break; delete f.nudge; tell(f, n2EscSet(f, +el.dataset.n)); break; }
     case "n2-f-cond": { const f = fight(); if (!f) break; f.conds = f.conds || {}; f.conds[el.dataset.c] = !f.conds[el.dataset.c]; save(); redraw(); break; }
     case "n2-f-trick": { const f = fight(); if (!f) break; const t = f.np.tricks[+el.dataset.i]; if (!t) break; if (t.kind === "once") { f.once = f.once || {}; f.once[+el.dataset.i] = true; } tell(f, `${f.label}: ${t.name}${t.kind === "threat" ? ` (${Math.max(1, +t.cost || 2)} Threat)` : ""}. ${stripMarks(t.text || "")}`); break; }
   }
@@ -8464,7 +8473,7 @@ function fsPublic() {
   const plans = Object.entries(d.plans).filter(([id, x]) => !x.hide && d.party.some(p => p.id === id)); if (plans.length) v.plans = Object.fromEntries(plans.map(([id, { t, pick, what, at }]) => [id, { t, pick, what, at: know(at) ? at : "" }]));
   if (d.snd) v.snd = d.snd;
   // A hidden or unseen speaker is only a voice.
-  if (d.talk.length) v.talk = d.talk.slice(-20).filter(m => !m.ears || m.ears.length).map(m => { const f = foes.find(x => x.id === m.who), seen = f || party.some(x => x.id === m.who) || things.some(x => x.id === m.who); return { id: m.id, t: m.t, how: m.how, name: f ? f.name : seen ? m.name : "A voice", who: seen ? m.who : "", ...(m.ears ? { ears: m.ears } : {}), ...(m.echo ? { echo: 1 } : {}) }; });
+  if (d.talk.length) v.talk = d.talk.slice(-20).filter(m => !m.ears || m.ears.length).map(m => { if (!m.who) return m; const f = foes.find(x => x.id === m.who), seen = f || party.some(x => x.id === m.who) || things.some(x => x.id === m.who); return { id: m.id, t: m.t, how: m.how, name: f ? f.name : seen ? m.name : "A voice", who: seen ? m.who : "", ...(m.ears ? { ears: m.ears } : {}), ...(m.echo ? { echo: 1 } : {}) }; });
   const w = d.show, sc = w?.scene && d.scenes.find(x => x.id === w.scene);
   if (sc) { const p = sc.slides[w.i] || {}; v.show = { id: w.id + ":" + w.i, scene: 1, t: p.t || "", who: p.who || "", pic: p.pic || "" }; } else if (w && !w.scene) v.show = { id: w.id, t: w.t, ...(w.freeze ? { freeze: 1 } : {}) };
   if (d.bg?.src && !(sc && v.show.pic)) v.bg = d.bg;   // a cutscene covers the map, so its picture isn't sent then
@@ -8663,7 +8672,7 @@ function fsMapHtml(m, who) {
   if (!fsViews[who] || (who === "p" && !fsViews.p.mine)) fsViews[who] = fsStart(m);
   const v = fsViews[who], b = (a, l, t, more = "") => `<button data-action="${a}" data-m="${who}" ${more} aria-label="${l}" title="${l}">${t}</button>`;
   return `<div class="fs-map${who === "p" && m.fog ? " fogged" : ""}${who === "o" ? " m-" + fsT.mode : ""}${who === "p" && fsRule.on ? " m-rule" : ""}"><svg class="fs-svg" data-fsmap="${who}"${who === "o" ? ' id="fsSvg"' : ""} viewBox="${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}" tabindex="0" role="application" aria-label="Fight map.${who === "o" ? " Arrow keys move, Enter uses the tool." : ""}">${fsInner(m, who)}</svg>${fsSkyHtml(m)}
-    <div class="fs-corner">${b("fs-zoom", "Zoom in", "＋", 'data-d="1"')}${b("fs-zoom", "Zoom out", "−", 'data-d="-1"')}${b("fs-fit", "Show the whole map", "All")}${b("fs-home", "Go to the party", "Party")}${who === "p" ? b("fs-prule", "Measure", "Measure", `aria-pressed="${!!fsRule.on}"`) : ""}${b("fs-big", fsBig ? "Show the top bar again" : "Hide the top bar", fsBig ? "Smaller" : "Full")}</div></div>`;
+    <div class="fs-corner">${b("fs-zoom", "Zoom in", "＋", 'data-d="1"')}${b("fs-zoom", "Zoom out", "−", 'data-d="-1"')}${b("fs-fit", "Show the whole map", "All")}${b("fs-home", "Go to the party", "Party")}${who === "p" ? b("fs-prule", "Measure", "Measure", `aria-pressed="${!!fsRule.on}"`) : ""}${b("fs-quiet", fsQuiet() ? "Turn the map's sound on" : "Turn the map's sound off", fsQuiet() ? "Sound off" : "Sound on", `aria-pressed="${!fsQuiet()}"`)}${m.sky ? b("fs-skypace", "How the weather moves on this device", { move: "Weather moves", gentle: "Weather is gentle", still: "Weather is still" }[fsSkyPace()]) : ""}${b("fs-big", fsBig ? "Show the top bar again" : "Hide the top bar", fsBig ? "Smaller" : "Full")}</div></div>`;
 }
 const fsSetView = who => { const s = document.querySelector(`[data-fsmap="${who}"]`), v = fsViews[who]; if (s) s.setAttribute("viewBox", `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`); };
 function fsZoom(who, by, x, y) {
@@ -8792,7 +8801,7 @@ function fsDetailsHtml() {
     const k = d.tk[id] || {}, moves = t.kind !== "thing", f = t.kind === "foe" && g.fight2.find(x => x.fid === id), pc = t.kind === "pc", chr = pc && characters[d.party.find(p => p.id === id)?.char], q = k.glow, left = Math.max(0, t.speed - (+d.moved[id] || 0));
     const light = fsMore("glow", q ? q.off ? "Light (out)" : "Light (lit)" : "Carry a light", `<div class="fs-kinds">${FS_LAMPS.map(l => `<button class="fs-tool${q && q.r1 === l[2] && q.r2 === l[3] && q.col === l[4] ? " on" : ""}" data-action="fs-lamp" data-k="${l[0]}">${fsSw(l[4])}${l[1]}</button>`).join("")}</div>${q ? `<div class="fs-form">${fsRow("Bright within", fsIn("glow", "r1", q.r1, "steps", 'type="number" min="0" max="40" style="width:66px"') + " steps")}${fsRow("Dim within", fsIn("glow", "r2", q.r2, "steps", 'type="number" min="1" max="40" style="width:66px"') + " steps")}${fsRow("Color", `<input type="color" data-fsin="glow" data-f="col" value="${fsCol(q.col, "#ffb14a").slice(0, 7)}" aria-label="Color">`)}${fsTick("glow", "fl", q.fl, "Flickers")}${fsAct("fs-lamp-off", q.off ? "Light it" : "Put it out")}${fsAct("fs-lamp-del", "Take it away")}</div>` : ""}`, t.icon === "lamp");
     return `<div class="fs-head">${fsFace(t, !!f)}<div>${moves ? `<b class="fs-title">${escapeHtml(t.name)}</b>` : fsIn("thing", "name", t.name, "Name it, like Old Well", 'id="fsThingNm" maxlength="40"')}${t.at ? "" : '<div class="hint">Not on the map. Drag them there from the People list, or tap Place on the map.</div>'}</div></div>
-      ${moves && t.at ? `<div class="fs-stride"><span>${withTip("Stride", "How far one Reposition takes them. The dark blue spaces are in reach now. The light blue ones cost 1 Strain more.")}</span><b>${fsSteps(left)} left</b><span class="hint">of ${t.speed}</span>${d.moved[id] ? fsAct("fs-moved0", "Reset") : ""}</div><div class="hint">Tap a blue space to go there, or drag them.</div>` : ""}
+      ${moves && t.at ? `<div class="fs-stride"><span>${withTip("Stride", "How far one Reposition takes them. The dark blue spaces are in reach now. The light blue ones cost 1 Strain more.")}</span><b>${fsSteps(left)} left</b><span class="hint">of ${t.speed}</span>${d.moved[id] ? fsAct("fs-moved0", "Reset") : ""}</div><div class="hint">Tap a blue space to go there, drag them, or walk with W, A, S and D.</div>` : ""}
       <div class="fs-kinds">${t.at ? fsAct("fs-off", "Take off the map") + fsAct("fs-look", "See this space", `data-id="${escapeHtml(t.at)}"`) : fsAct("fs-drop", "Place on the map", "", "")}${pc ? fsAct("fs-turn", "Give them the turn", `data-id="${escapeHtml(id)}"`) : `<button class="btn small${t.hide ? "" : " outline"}" data-action="fs-sel-hide" aria-pressed="${t.hide}">${t.hide ? "Hidden from players" : "Hide from players"}</button>`}${moves ? `<button class="btn small${k.sneak ? "" : " outline"}" data-action="fs-sneak" aria-pressed="${!!k.sneak}">${k.sneak ? "Sneaking" : "Start sneaking"}</button>` : ""}${chr ? fsAct("fs-sheet", "Open their sheet") : ""}</div>
       ${k.sneak && f ? fsRow("Noticed within", fsIn("tk", "near", k.near ?? 1, "steps", 'type="number" min="0" max="40" style="width:66px"') + " steps", "Players only see it when their character is this close and has a clear view.") : ""}
       ${t.at && (d.up[t.at] || k.up) ? `<div class="fs-kinds"><span class="fs-say">${k.up ? "On the floor above." : "Under the floor above."}</span> ${fsAct("fs-climb", k.up ? "Go down" : "Go up")}</div>` : ""}
@@ -8833,10 +8842,10 @@ function fsSettingsHtml() {
     <h3>Saved fights</h3>${fsSavedHtml()}${fsMore("build", "Make a foe of your own", n2bHtml({ oracle: true }))}`;
 }
 function fsSideHtml() {
-  const s = fsT.side, body = s === "details" ? fsDetailsHtml() : s === "map" ? fsSettingsHtml() : s === "story" ? fsStoryHtml() : fsPeopleHtml();
-  return `<div class="vt-tabs" role="tablist">${[["people", "People"], ["details", "Details"], ["story", "Story"], ["map", "Settings"]].map(([k, n]) => `<button role="tab" data-action="fs-side" data-k="${k}" aria-selected="${s === k}">${n}</button>`).join("")}</div><div class="vt-body" id="fsPanel">${body}</div>`;
+  const s = fsT.side, body = s === "details" ? fsDetailsHtml() : s === "map" ? fsSettingsHtml() : s === "story" ? fsStoryHtml() : s === "chat" ? fsChatHtml() : fsPeopleHtml();
+  return `<div class="vt-tabs" role="tablist">${[["people", "People"], ["details", "Details"], ["chat", "Chat"], ["story", "Story"], ["map", "Settings"]].map(([k, n]) => `<button role="tab" data-action="fs-side" data-k="${k}" aria-selected="${s === k}">${n}</button>`).join("")}</div><div class="vt-body" id="fsPanel">${body}</div>`;
 }
-const fsMapInner = () => `${fsMapHtml(fsModel(), "o")}${fsNowHtml()}${fsT.mode === "move" ? "" : fsOptionsHtml()}${Object.keys(fsData().cells).length || fsT.build ? "" : `<div class="fs-first"><b>Your map is empty.</b><p>Draw your own rooms, or use a battlemap picture you already have.</p>${fsAct("fs-start", "Draw a map", 'data-k="ground"', "")} ${fsAct("fs-start", "Use a picture", 'data-k="pic"')}</div>`}`;
+const fsMapInner = () => `${fsMapHtml(fsModel(), "o")}${fsToastHtml(fsData().talk)}${fsNowHtml()}${fsT.mode === "move" ? "" : fsOptionsHtml()}${Object.keys(fsData().cells).length || fsT.build ? "" : `<div class="fs-first"><b>Your map is empty.</b><p>Draw your own rooms, or use a battlemap picture you already have.</p>${fsAct("fs-start", "Draw a map", 'data-k="ground"', "")} ${fsAct("fs-start", "Use a picture", 'data-k="pic"')}</div>`}`;
 /** Puts new insides in a box without losing the place someone was typing or had scrolled to. */
 function fsSwap(el, html) {
   const a = document.activeElement, sel = a && el.contains(a) && (a.id ? "#" + a.id : a.dataset.fsin ? `[data-fsin="${a.dataset.fsin}"][data-f="${a.dataset.f}"]` : ""), caret = sel ? a.selectionStart : null, body = el.querySelector(".vt-body, .fs-opts"), top = body?.scrollTop || 0;
@@ -8871,11 +8880,45 @@ function drawFightTab() {
 }
 
 /* ---------- A living map: triggers, sounds, cutscenes, talk, weather, and floors above ---------- */
-const FS_SOUNDS = [["f_door", "Door creaks"], ["f_lock", "Lock clicks"], ["f_stone", "Stone grinds"], ["rumble", "The ground shakes"], ["f_boom", "Explosion"], ["glass", "Glass breaks"], ["f_splash", "Splash"], ["f_bell", "Bell"], ["f_horn", "War horn"], ["f_roar", "Roar"], ["f_steps", "Footsteps"], ["f_heart", "Heartbeat"], ["thunder", "Thunder"], ["f_wind", "Cold wind"], ["mystic", "Magic"], ["holy", "Something holy"]];
+/* What the Oracle picks, the recording it plays, and what the browser makes up when the recording can't load. */
+const FS_SOUNDS = [["f_door", "Door creaks"], ["shut", "Door slams"], ["f_lock", "Lock clicks"], ["knock", "Knocking"], ["f_steps", "Footsteps"], ["f_stone", "Stone grinds"], ["rumble", "The ground shakes"], ["f_boom", "Explosion"], ["glass", "Glass breaks"], ["f_splash", "Splash"], ["sword", "Blade drawn"], ["f_bell", "Bell"], ["f_horn", "War horn"], ["f_roar", "Roar"], ["growl", "Growl"], ["howl", "Wolf howls"], ["moan", "The dead moan"], ["bones", "Bones rattle"], ["laugh", "Evil laugh"], ["horse", "Horse"], ["owl", "Owl"], ["f_heart", "Heartbeat"], ["thunder", "Thunder"], ["f_wind", "Cold wind"], ["mystic", "Magic"], ["holy", "Something holy"]];
+const FS_FILES = { f_door: "door", f_lock: "lock", f_steps: "steps", f_stone: "stone", rumble: "quake", f_boom: "boom", f_splash: "splash", f_bell: "bell", f_horn: "horn", f_roar: "roar", f_heart: "heart", f_wind: "wind", mystic: "magic" }, FS_MADE = new Set(["f_door", "f_lock", "f_stone", "rumble", "f_boom", "glass", "f_splash", "f_bell", "f_horn", "f_roar", "f_steps", "f_heart", "thunder", "f_wind", "mystic", "holy"]);
 const FS_SKY = [["", "Clear"], ["rain", "Rain"], ["storm", "Storm"], ["snow", "Snow"], ["mist", "Mist"], ["ember", "Embers"], ["ash", "Ash"], ["leaf", "Falling leaves"], ["sand", "Sandstorm"], ["bubble", "Underwater"], ["spark", "Fireflies"]];
 const FS_MOOD = [["", "None"], ["dusk", "Sunset"], ["cold", "Cold night"], ["blood", "Blood red"], ["sick", "Sickly green"], ["deep", "Deep water"], ["dream", "Dream"], ["old", "Old memory"]];
 const FS_SAY = [["say", "Say", 12], ["whisper", "Whisper", 1], ["yell", "Yell", 999]];
-const fsPlay = k => { if (k && FS_SOUNDS.some(s => s[0] === k)) try { BHBook.play(k); } catch (e) {} };
+/* Recordings load the first time they're needed, then stay. */
+const fsBufs = new Map();
+function fsBuf(ac, name) {
+  if (!fsBufs.has(name)) fsBufs.set(name, fetch(`sounds/${name}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => ac.decodeAudioData(b)).catch(() => null));
+  return fsBufs.get(name);
+}
+const fsQuiet = () => !!store.get("bh-fs-quiet", false);
+/** Plays one of the map's sounds. vol: 0 to 1. muffled: how much stands in between, 0 to 1. */
+async function fsPlay(k, { vol = 1, muffled = 0 } = {}) {
+  if (!k || !/^[a-z_]+$/.test(k) || fsQuiet()) return;
+  try {
+    const b = BHBook.bus(); if (!b) return;
+    const buf = await fsBuf(b.ac, FS_FILES[k] || k); if (!buf) { if (FS_MADE.has(k)) BHBook.play(k); return; }
+    const n = b.ac.createBufferSource(), g = b.ac.createGain(); n.buffer = buf; g.gain.value = Math.min(1.5, vol * 1.3);
+    if (muffled) { const f = b.ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 3200 * Math.pow(0.12, muffled); n.connect(f); f.connect(g); } else n.connect(g);
+    g.connect(b.out); n.start();
+  } catch (e) {}
+}
+/* Weather and places you can hear all the time, each fading in and out. */
+const fsLoops = new Map(); let fsWant = {};
+async function fsAmbience(want = fsWant) {
+  fsWant = want; const b = Object.keys(want).length || fsLoops.size ? BHBook.bus() : null, on = b && !fsQuiet() && !document.hidden ? want : {};
+  if (!b && fsLoops.size) { fsLoops.forEach(x => { try { x.src?.stop(); } catch (e) {} }); fsLoops.clear(); return; }
+  if (!b) return;
+  for (const [k, x] of fsLoops) if (!on[k] && !x.ending) { x.ending = true; x.g.gain.setTargetAtTime(0, b.ac.currentTime, 0.6); setTimeout(() => { if (fsLoops.get(k) === x && x.ending) { try { x.src?.stop(); } catch (e) {} fsLoops.delete(k); } }, 3000); }
+  for (const k in on) {
+    let x = fsLoops.get(k); if (!x) { x = { g: b.ac.createGain() }; x.g.gain.value = 0; x.g.connect(b.out); fsLoops.set(k, x); const buf = await fsBuf(b.ac, "amb_" + k); if (buf && fsLoops.get(k) === x) { x.src = b.ac.createBufferSource(); x.src.buffer = buf; x.src.loop = true; x.src.connect(x.g); x.src.start(0, Math.random() * buf.duration); } }
+    x.ending = false; x.g.gain.setTargetAtTime(Math.min(1.4, on[k] * 1.3), b.ac.currentTime, 0.7);
+  }
+}
+/* A browser only allows sound after a tap or a key, so the weather's sound may have to wait for one. */
+for (const ev of ["pointerup", "keyup"]) document.addEventListener(ev, () => { if (Object.keys(fsWant).length && !fsLoops.size) fsAmbience(); });
+document.addEventListener("visibilitychange", () => { if (Object.keys(fsWant).length || fsLoops.size) fsAmbience(); });
 const fsSound = k => { const d = fsData(); if (!k) return; d.snd = { id: npId(), k }; fsPlay(k); };
 /** Can a not see b because a floor is between them? up: 1 when they stand on the floor above. */
 const fsRoofed = (up, aAt, aUp, bAt, bUp) => { const c = k => !!up?.[k] && !up[k].gap; return !!aUp === !!bUp ? false : aUp ? c(bAt) : c(aAt) && c(bAt); };
@@ -8944,7 +8987,8 @@ function fsTrHtml(id) {
 /* ---------- Talk ---------- */
 /** Someone on the map says something. Who hears it is settled now, by how far away they stand. */
 function fsSpeak(id, t, how) {
-  const d = fsData(), who = fsTokens().find(x => x.id === id); t = String(t || "").trim().slice(0, 400); if (!t || !who) return;
+  const d = fsData(), who = fsTokens().find(x => x.id === id); t = String(t || "").trim().slice(0, 400); if (!t) return;
+  if (!who) { d.talk.push({ id: npId(), who: "", name: "The Oracle", t, how: "say", at: "", round: +n2Book().round || 1 }); return; }
   const far = (FS_SAY.find(s => s[0] === how) || FS_SAY[0])[2] + (d.echo && how !== "whisper" ? 999 : 0), ears = d.party.filter(p => p.id === id || !who.at || !d.pos[p.id] || fsDist(d.pos[p.id], who.at) <= far).map(p => p.id);
   d.talk.push({ id: npId(), who: id, name: who.name || FS_ICONS[who.icon]?.[0] || "A voice", t, how, at: who.at || "", round: +n2Book().round || 1, ...(ears.length < d.party.length ? { ears } : {}), ...(d.echo && how !== "whisper" ? { echo: 1 } : {}) });
   if (d.talk.length > 60) d.talk.splice(0, d.talk.length - 60);
@@ -8961,6 +9005,20 @@ function fsTalkSvg(talk, tokens) {
     return (m.echo ? [2, 1].map(i => `<g transform="translate(${i * 13} ${-i * 9})" opacity="${0.45 - i * 0.13}">${box(i * 0.5, " echo")}</g>`).join("") : "") + box(0, "");
   }).join("");
 }
+/** The last few things said, over the corner of the map, so nobody misses them wherever the speaker stands. */
+function fsToastHtml(talk) {
+  const now = Date.now(), l = (talk || []).slice(-4).filter(m => now - (fsHeard.get(m.id) ?? now) < 14000); if (l.length) { clearTimeout(fsToastHtml.t); fsToastHtml.t = setTimeout(() => { document.querySelectorAll(".fs-toast").forEach(x => { x.innerHTML = ""; }); }, 14500); }
+  return `<div class="fs-toast" aria-live="polite">${l.map(m => `<div class="${m.how}"><b>${escapeHtml(m.name)}</b>${m.how === "whisper" ? " whispers" : m.how === "yell" ? " yells" : ""}: ${escapeHtml(m.t)}</div>`).join("")}</div>`;
+}
+/** The Chat tab: everything said, and a box to speak as anyone. */
+function fsChatHtml() {
+  const d = fsData(), all = fsTokens().filter(t => t.kind !== "thing" || t.name), id = all.some(t => t.id === fsT.voice) ? fsT.voice : all.some(t => t.id === fsSel) ? fsSel : "", t = all.find(x => x.id === id);
+  setTimeout(() => { const l = document.querySelector(".fs-chatlog"); if (l) l.scrollTop = l.scrollHeight; });
+  return `<h3>What was said</h3><div class="fs-chatlog">${fsTalkList(d.talk, 60)}</div>
+    ${fsRow("Speak as", `<select class="write" id="fsVoice" data-keep aria-label="Speak as"><option value="">The story</option>${all.map(x => `<option value="${escapeHtml(x.id)}"${x.id === id ? " selected" : ""}>${escapeHtml(x.name || "Someone")}</option>`).join("")}</select>`, "The story is the Oracle's own voice. Everyone reads it.")}
+    ${fsSayHtml(id, t ? t.name : "the story")}${t && t.kind !== "thing" && !t.at ? '<div class="hint">They aren\'t on the map, so everyone hears them.</div>' : ""}${d.on ? "" : '<div class="hint">Players read this once you press Show it to players.</div>'}
+    <label class="fs-tick"><input type="checkbox" id="fsEcho"${d.echo ? " checked" : ""}> ${withTip("This place echoes", "Anything said out loud reaches everyone, and rings on.")}</label>${d.talk.length ? fsAct("fs-talk0", "Clear it") : ""}`;
+}
 const fsTalkList = (talk, n = 14) => `<div class="fs-log">${(talk || []).slice(-n).map(m => `<div class="${m.how}"><b>${escapeHtml(m.name)}</b>${m.how === "whisper" ? " <i>whispers</i>" : m.how === "yell" ? " <i>yells</i>" : ""}: ${escapeHtml(m.t)}${m.echo ? ' <i class="hint">(it echoes)</i>' : ""}${m.ears && canOracle() && !fsEyes ? ` <i class="hint">heard by ${escapeHtml(m.ears.map(i => fsData().party.find(p => p.id === i)).filter(Boolean).map(p => fsMember(p).name).join(", ") || "nobody")}</i>` : ""}</div>`).join("") || '<div class="hint">Nobody has said anything yet.</div>'}</div>`;
 /** The box for speaking as someone. */
 const fsSayHtml = (id, name) => `<div class="fs-speak"><textarea class="write" id="fsSayIn" data-id="${escapeHtml(id)}" rows="2" maxlength="400" placeholder="What ${escapeHtml(name)} says" aria-label="What ${escapeHtml(name)} says"></textarea><div class="fs-kinds">${FS_SAY.map(s => `<button class="btn small${s[0] === "say" ? "" : " outline"}" data-action="fs-say" data-k="${s[0]}" data-tip="${s[0] === "say" ? "Heard within 12 steps." : s[0] === "whisper" ? "Heard only within 1 step." : "Everyone on the map hears it."}">${s[1]}</button>`).join("")}</div></div>`;
@@ -8975,8 +9033,7 @@ function fsStoryHtml() {
       ${fsPicOk(sl.pic) ? `<img class="fs-slidepic" src="${fsPicOk(sl.pic)}" alt="">` : ""}<div class="fs-kinds"><label class="btn small outline" for="fsSlidePic">${sl.pic ? "Change picture" : "Add a picture"}</label><input type="file" id="fsSlidePic" accept="image/*" hidden>${sl.pic ? fsAct("fs-slide-pic0", "Remove picture") : ""}</div>
       ${fsRow("Who speaks", fsIn("slide", "who", sl.who, "Nobody, just a narrator", 'maxlength="60"'))}${fsRow("Words", fsTa("slide", "t", sl.t, "Years ago, before the flood..."))}${fsRow("Sound", fsPickList("slide", "snd", [["", "None"], ...FS_SOUNDS], sl.snd, "Sound"))}
       <div class="fs-kinds">${s.slides.length > 1 ? fsAct("fs-slide-del", "Delete this page") : ""}${fsAct("fs-scene-del", "Delete cutscene")}</div></div>` : ""}
-    <h3>Weather</h3><div class="fs-kinds">${FS_SKY.map(x => fsBtn("sky", x[0], x[1], (d.sky || "") === x[0])).join("")}</div>${fsRow("Mood", FS_MOOD.map(x => fsBtn("mood", x[0], x[1], (d.mood || "") === x[0])).join(""), "A color over the whole map.")}
-    <h3>What was said</h3><label class="fs-tick"><input type="checkbox" id="fsEcho"${d.echo ? " checked" : ""}> ${withTip("This place echoes", "Anything said out loud reaches everyone, and rings on.")}</label><div class="fs-say">To speak as someone, tap them.</div>${fsTalkList(d.talk)}${d.talk.length ? fsAct("fs-talk0", "Clear it") : ""}`;
+    <h3>Weather</h3><div class="fs-kinds">${FS_SKY.map(x => fsBtn("sky", x[0], x[1], (d.sky || "") === x[0])).join("")}</div>${fsRow("Mood", FS_MOOD.map(x => fsBtn("mood", x[0], x[1], (d.mood || "") === x[0])).join(""), "A color over the whole map.")}`;
 }
 /** What the players have on screen now, with the way to end it. */
 function fsNowHtml() {
@@ -9005,38 +9062,56 @@ async function fsSmall(file, max, limit) {
 }
 /* ---------- Weather ---------- */
 const fsRnd = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
-let fsSkyRaf = 0;
-/** Draws the weather over every map on screen. Each drop's place comes from the clock, so a redraw never restarts it. */
+let fsSkyRaf = 0, fsClap = 0;
+/* What each weather sounds like, and the color it lays over the map so it can be seen on pale ground. */
+const FS_SKYLOOK = { rain: ["rain", "rgba(38,58,92,.24)"], storm: ["storm", "rgba(18,26,52,.42)"], snow: ["snow", "rgba(96,128,176,.34)"], mist: ["", "rgba(120,130,142,.22)"], ember: ["fire", "rgba(70,18,8,.36)"], ash: ["wind", "rgba(62,56,54,.36)"], leaf: ["leaf", "rgba(120,72,20,.12)"], sand: ["sand", "rgba(150,102,40,.28)"], bubble: ["deep", "rgba(10,70,120,.38)"], spark: ["night", "rgba(14,22,52,.46)"] };
+/** How weather moves on this device: "move", "gentle" or "still". Gentle has no lightning flashes, and is the start when the device asks for less motion. */
+const fsSkyPace = () => { const v = store.get("bh-fs-sky", ""); return ["move", "gentle", "still"].includes(v) ? v : matchMedia("(prefers-reduced-motion: reduce)").matches ? "gentle" : "move"; };
+/** Draws one kind of weather over a canvas. Each drop's place comes from the clock, so a redraw never restarts it. */
+function fsSkyDraw(x, k, w, h, t, flash) {
+  const area = Math.min(1.6, w * h / 900000), each = (n, f) => { n = Math.round(n * area); for (let i = 0; i < n; i++) f(fsRnd(i), fsRnd(i + 500), fsRnd(i + 1000), i); }, wrap = (v, m) => ((v % m) + m) % m;
+  if (FS_SKYLOOK[k]) { x.fillStyle = FS_SKYLOOK[k][1]; x.fillRect(0, 0, w, h); }
+  if (k === "rain" || k === "storm") {
+    const hard = k === "storm", lean = hard ? 0.35 : 0.12;
+    for (const [col, wide, off] of [["rgba(20,38,70,.55)", 2.6, 1], ["rgba(214,234,255,.95)", 1.4, 0]]) {
+      x.strokeStyle = col; x.lineWidth = wide; x.beginPath();
+      each(hard ? 420 : 260, (a, b, z) => { const L = 14 + z * 18, s = 700 + z * 500, X = wrap(a * (w + 200) - t * s * lean, w + 200) - 100 + off, Y = wrap(b * (h + 60) + t * s, h + 60) - 40; x.moveTo(X, Y); x.lineTo(X - L * lean, Y + L); }); x.stroke();
+    }
+    x.strokeStyle = "rgba(225,240,255,.8)"; x.lineWidth = 1.2; each(hard ? 90 : 60, (a, b, z, i) => { const p = (t * (1.6 + z) + a * 7) % 1, n = Math.floor(t * (1.6 + z) + a * 7), X = fsRnd(i * 3 + n) * w, Y = fsRnd(i * 5 + n + 77) * h; x.globalAlpha = 1 - p; x.beginPath(); x.ellipse(X, Y, 2 + p * 8, 1 + p * 4, 0, 0, 7); x.stroke(); }); x.globalAlpha = 1;
+    if (hard && flash) { const p = t % 9, f = p < 0.12 ? 0.5 : p > 0.2 && p < 0.42 ? 0.55 * (1 - (p - 0.2) / 0.22) : 0; if (f) { x.fillStyle = `rgba(225,235,255,${f})`; x.fillRect(0, 0, w, h); } }
+  } else if (k === "snow" || k === "ash") {
+    const snow = k === "snow"; each(240, (a, b, z) => { const s = 26 + z * 40, X = wrap(a * w + Math.sin(t * 0.7 + a * 9) * 26 + t * (snow ? 9 : -14), w), Y = wrap(b * h + t * s, h + 10) - 5, r = 1.4 + z * 2.8; if (snow) { x.fillStyle = "rgba(60,90,140,.35)"; x.beginPath(); x.arc(X + 0.8, Y + 1, r + 0.7, 0, 7); x.fill(); } x.fillStyle = snow ? "#fff" : z > 0.5 ? "rgba(60,54,52,.9)" : "rgba(196,188,182,.9)"; x.beginPath(); x.arc(X, Y, snow ? r : r * 0.8, 0, 7); x.fill(); });
+  } else if (k === "ember" || k === "spark") {
+    const up = k === "ember"; each(up ? 110 : 60, (a, b, z) => { const X = wrap(a * w + Math.sin(t * (0.5 + z) + a * 20) * 40, w), Y = up ? h + 10 - wrap(b * h + t * (30 + z * 60), h + 20) : wrap(b * h + Math.cos(t * (0.3 + z * 0.4) + b * 20) * 34, h), o = up ? 0.45 + 0.55 * Math.abs(Math.sin(t * 3 + a * 30)) : Math.max(0, Math.sin(t * (0.8 + z) + a * 30)), r = up ? 1.4 + z * 2 : 2.8, g = x.createRadialGradient(X, Y, 0, X, Y, r * 4); g.addColorStop(0, up ? `rgba(255,214,120,${o})` : `rgba(240,255,150,${o})`); g.addColorStop(0.3, up ? `rgba(255,140,40,${o * 0.8})` : `rgba(200,255,90,${o * 0.6})`); g.addColorStop(1, "rgba(255,120,30,0)"); x.fillStyle = g; x.fillRect(X - r * 4, Y - r * 4, r * 8, r * 8); });
+  } else if (k === "mist" || k === "sand") {
+    const sand = k === "sand"; each(sand ? 16 : 15, (a, b, z) => { const r = (0.22 + z * 0.25) * Math.max(w, h), X = wrap(a * (w + 2 * r) + t * (sand ? 170 + z * 120 : 14 + z * 18), w + 2 * r) - r, Y = b * h + Math.sin(t * 0.2 + a * 9) * 20, g = x.createRadialGradient(X, Y, 0, X, Y, r), c2 = sand ? "206,154,84" : "238,242,247"; g.addColorStop(0, `rgba(${c2},${sand ? 0.36 : 0.42})`); g.addColorStop(1, `rgba(${c2},0)`); x.fillStyle = g; x.fillRect(X - r, Y - r, 2 * r, 2 * r); });
+    if (sand) for (const [col, o] of [["rgba(110,70,20,.6)", 1.5], ["rgba(255,226,166,.95)", 0]]) { x.fillStyle = col; each(280, (a, b, z) => x.fillRect(wrap(a * w + t * (420 + z * 500), w), wrap(b * h + Math.sin(t + a * 9) * 14, h) + o, 6 + z * 10, 1.4)); }
+  } else if (k === "leaf") {
+    each(56, (a, b, z, i) => { x.save(); x.translate(wrap(a * w + t * 22 + Math.sin(t + a * 20) * 40, w + 20) - 10, wrap(b * h + t * (28 + z * 30), h + 20) - 10); x.rotate(t * (0.6 + z) + a * 6); x.scale(1, Math.abs(Math.sin(t * 1.4 + b * 9)) * 0.8 + 0.2); x.fillStyle = ["#c9772b", "#a8441f", "#d9a441", "#7d8a3a"][i % 4]; x.strokeStyle = "rgba(60,26,8,.7)"; x.lineWidth = 0.8; x.beginPath(); x.ellipse(0, 0, 8 + z * 4, 4.4, 0, 0, 7); x.fill(); x.stroke(); x.restore(); });
+  } else if (k === "bubble") {
+    x.lineWidth = 1.6; each(80, (a, b, z) => { x.strokeStyle = `rgba(226,248,255,${0.55 + z * 0.4})`; x.beginPath(); x.arc(wrap(a * w + Math.sin(t * 1.3 + a * 20) * 10, w), h + 10 - wrap(b * h + t * (24 + z * 40), h + 20), 2 + z * 5.5, 0, 7); x.stroke(); });
+    x.fillStyle = "rgba(190,240,255,.1)"; for (let i = 0; i < 6; i++) { const X = w * (i + 0.5) / 6 + Math.sin(t * 0.3 + i * 2) * 60; x.beginPath(); x.moveTo(X, 0); x.lineTo(X + 70, 0); x.lineTo(X + 160, h); x.lineTo(X - 30, h); x.fill(); }
+  }
+}
+/** Draws the weather over every map on screen. */
 function fsSkyRun() {
-  if (fsSkyRaf || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (fsSkyRaf) return;
   const tick = ms => {
-    fsSkyRaf = 0; const list = document.querySelectorAll("canvas.fs-sky"); if (!list.length) return;
+    fsSkyRaf = 0; const list = document.querySelectorAll("canvas.fs-sky"), pace = fsSkyPace(), t = pace === "still" ? 3 : pace === "gentle" ? ms / 2600 : ms / 1000; if (!list.length) return;
     list.forEach(c => {
-      const w = c.clientWidth, h = c.clientHeight; if (!w || !h) return; if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
-      const x = c.getContext("2d"), t = ms / 1000, k = c.dataset.k, area = Math.min(1.6, w * h / 900000), each = (n, f) => { n = Math.round(n * area); for (let i = 0; i < n; i++) f(fsRnd(i), fsRnd(i + 500), fsRnd(i + 1000), i); }, wrap = (v, m) => ((v % m) + m) % m; x.clearRect(0, 0, w, h);
-      if (k === "rain" || k === "storm") {
-        const hard = k === "storm"; x.strokeStyle = "rgba(190,215,240,.5)"; x.lineWidth = 1.3; x.beginPath();
-        each(hard ? 420 : 240, (a, b, z) => { const L = 12 + z * 16, s = 700 + z * 500, X = wrap(a * (w + 200) - t * s * (hard ? 0.35 : 0.12), w + 200) - 100, Y = wrap(b * (h + 60) + t * s, h + 60) - 40; x.moveTo(X, Y); x.lineTo(X - L * (hard ? 0.35 : 0.12), Y + L); }); x.stroke();
-        if (hard) { const p = t % 9, f = p < 0.12 ? 0.5 : p > 0.2 && p < 0.42 ? 0.55 * (1 - (p - 0.2) / 0.22) : 0; if (f) { x.fillStyle = `rgba(225,235,255,${f})`; x.fillRect(0, 0, w, h); } }
-      } else if (k === "snow" || k === "ash") {
-        x.fillStyle = k === "snow" ? "rgba(255,255,255,.9)" : "rgba(120,112,108,.8)"; each(190, (a, b, z) => { const s = 26 + z * 40; x.beginPath(); x.arc(wrap(a * w + Math.sin(t * 0.7 + a * 9) * 26 + t * (k === "snow" ? 9 : -14), w), wrap(b * h + t * s, h + 10) - 5, 1 + z * 2.3, 0, 7); x.fill(); });
-      } else if (k === "ember" || k === "spark") {
-        each(k === "ember" ? 90 : 46, (a, b, z) => { const up = k === "ember", X = wrap(a * w + Math.sin(t * (0.5 + z) + a * 20) * 40, w), Y = up ? h + 10 - wrap(b * h + t * (30 + z * 60), h + 20) : wrap(b * h + Math.cos(t * (0.3 + z * 0.4) + b * 20) * 34, h), o = up ? 0.35 + 0.6 * Math.abs(Math.sin(t * 3 + a * 30)) : Math.max(0, Math.sin(t * (0.8 + z) + a * 30)), r = up ? 1 + z * 1.6 : 2.2, g = x.createRadialGradient(X, Y, 0, X, Y, r * 4); g.addColorStop(0, up ? `rgba(255,190,90,${o})` : `rgba(230,255,140,${o})`); g.addColorStop(1, "rgba(255,120,30,0)"); x.fillStyle = g; x.fillRect(X - r * 4, Y - r * 4, r * 8, r * 8); });
-      } else if (k === "mist" || k === "sand") {
-        const sand = k === "sand"; each(sand ? 16 : 13, (a, b, z) => { const r = (0.22 + z * 0.25) * Math.max(w, h), X = wrap(a * (w + 2 * r) + t * (sand ? 170 + z * 120 : 9 + z * 12), w + 2 * r) - r, Y = b * h + Math.sin(t * 0.2 + a * 9) * 20, g = x.createRadialGradient(X, Y, 0, X, Y, r), c2 = sand ? "214,170,104" : "226,230,236"; g.addColorStop(0, `rgba(${c2},${sand ? 0.3 : 0.26})`); g.addColorStop(1, `rgba(${c2},0)`); x.fillStyle = g; x.fillRect(X - r, Y - r, 2 * r, 2 * r); });
-        if (sand) { x.fillStyle = "rgba(240,205,140,.75)"; each(260, (a, b, z) => x.fillRect(wrap(a * w + t * (420 + z * 500), w), wrap(b * h + Math.sin(t + a * 9) * 14, h), 5 + z * 9, 1)); }
-      } else if (k === "leaf") {
-        each(48, (a, b, z, i) => { x.save(); x.translate(wrap(a * w + t * 22 + Math.sin(t + a * 20) * 40, w + 20) - 10, wrap(b * h + t * (28 + z * 30), h + 20) - 10); x.rotate(t * (0.6 + z) + a * 6); x.scale(1, Math.abs(Math.sin(t * 1.4 + b * 9)) * 0.8 + 0.2); x.fillStyle = ["#c9772b", "#a8441f", "#d9a441", "#7d8a3a"][i % 4]; x.beginPath(); x.ellipse(0, 0, 6 + z * 3, 3.4, 0, 0, 7); x.fill(); x.restore(); });
-      } else if (k === "bubble") {
-        x.lineWidth = 1.2; each(60, (a, b, z) => { x.strokeStyle = `rgba(210,240,255,${0.3 + z * 0.4})`; x.beginPath(); x.arc(wrap(a * w + Math.sin(t * 1.3 + a * 20) * 10, w), h + 10 - wrap(b * h + t * (24 + z * 40), h + 20), 1.5 + z * 4.5, 0, 7); x.stroke(); });
-        x.fillStyle = "rgba(170,230,255,.05)"; for (let i = 0; i < 6; i++) { const X = w * (i + 0.5) / 6 + Math.sin(t * 0.3 + i * 2) * 60; x.beginPath(); x.moveTo(X, 0); x.lineTo(X + 70, 0); x.lineTo(X + 160, h); x.lineTo(X - 30, h); x.fill(); }
-      }
+      const w = c.clientWidth, h = c.clientHeight; if (!w || !h) return; const fit = c.width === w && c.height === h; if (!fit) { c.width = w; c.height = h; } else if (pace === "still" && c.dataset.done === c.dataset.k) return;
+      const x = c.getContext("2d"); x.clearRect(0, 0, w, h); fsSkyDraw(x, c.dataset.k, w, h, t, pace === "move"); c.dataset.done = c.dataset.k;
+      if (c.dataset.k === "storm") { const n = Math.floor(ms / 9000); if (n !== fsClap && ms % 9000 > 700) { if (fsClap && fsLoops.has("storm")) fsPlay("thunder", { vol: 0.8 }); fsClap = n; } }
     });
     fsSkyRaf = requestAnimationFrame(tick);
   };
   fsSkyRaf = requestAnimationFrame(tick);
 }
-const fsSkyHtml = m => { if (m.sky) setTimeout(fsSkyRun); return `${m.mood && FS_MOOD.some(x => x[0] === m.mood) ? `<div class="fs-mood ${m.mood}"></div>` : ""}${m.sky && FS_SKY.some(x => x[0] === m.sky) ? `<canvas class="fs-sky" data-k="${m.sky}" aria-hidden="true"></canvas>` : ""}`; };
+const fsSkyHtml = m => { if (m.sky) setTimeout(fsSkyRun); setTimeout(fsAmbNow); fsSkyOn = m.sky || ""; return `${m.mood && FS_MOOD.some(x => x[0] === m.mood) ? `<div class="fs-mood ${m.mood}"></div>` : ""}${m.sky && FS_SKY.some(x => x[0] === m.sky) ? `<canvas class="fs-sky" data-k="${m.sky}" aria-hidden="true"></canvas>` : ""}`; };
+let fsSkyOn = "";
+/** Lets you hear the weather while a map is on screen, and stops it when you leave. */
+function fsAmbNow() { const k = document.querySelector(".fs-map") && FS_SKYLOOK[fsSkyOn]?.[0]; const want = k ? { [k]: 0.8 } : {}; if (JSON.stringify(want) !== JSON.stringify(fsWant)) fsAmbience(want); }
+setInterval(() => { if (Object.keys(fsWant).length && !document.querySelector(".fs-map")) fsAmbNow(); }, 1000);
 
 /* ---------- Players act: they move, talk, plan and open doors from their own device ---------- */
 /* A player's page saves what they want to do in a row of their own (table fight_acts). The Oracle's page checks it against the rules of the map, does it, and shows everyone. */
@@ -9068,9 +9143,17 @@ function fsActs(rows) {
       else if (!t.at || !fsReach(t)[a.to]) back("You can't reach that space.");
       else { const x = d.plans[a.pid]; if (x) x.at = ""; fsPlace(a.pid, a.to); }
     }
+    else if (a.do === "walk") {
+      if (d.free === "no" || (d.free === "turn" && d.turn && d.turn !== a.pid)) back("It isn't your turn to move.");
+      else for (const k of (Array.isArray(a.path) ? a.path : []).slice(0, 40).map(String)) {
+        const now = fsTokens().find(x => x.id === a.pid), to = now?.at && fsNear(now.at).includes(k) && fsReach(now)[k];
+        if (!to || to.far) { back("You can't get through there."); break; }
+        const held2 = d.show; fsPlace(a.pid, k); if (d.pos[a.pid] !== k || d.show !== held2) break;   // something stopped them on the way
+      }
+    }
     else if (a.do === "door") {
       const e = String(a.e), x = d.edges[e] && fsE(d.edges[e]); if (!x || x.k !== "door" || (x.sec && !x.open) || !e.split("|").some(near)) back("You can't reach that.");
-      else if (x.lock) { back("It's locked."); fsSound("f_lock"); } else { fsRemember(); if (x.open) delete x.open; else x.open = 1; d.edges[e] = x; fsSound("f_door"); if (x.open) fsFire("e:" + e, ""); }
+      else if (x.lock) { back("It's locked."); fsSound("f_lock"); } else { fsRemember(); if (x.open) delete x.open; else x.open = 1; d.edges[e] = x; fsSound(x.open ? "f_door" : "shut"); if (x.open) fsFire("e:" + e, ""); }
     }
     else if (a.do === "use") { const x = d.things.find(y => y.id === a.k), r = d.tr[a.k]; if (x && !x.hide && r?.on === "use" && !r.done && near(d.pos[x.id])) { fsRemember(); fsFire(a.k, a.pid); } else back("You can't use that from here."); }
   }
@@ -9087,11 +9170,11 @@ function fsPlansSvg(m) {
 function fsMyMoves() {
   try { const b = document.createElement("template"); b.innerHTML = playOwnRows(() => ""); return [...b.content.querySelectorAll(".ah-row")].map(r => ({ n: r.querySelector(".rc-name")?.textContent.trim() || "", t: (r.querySelector(".rules")?.textContent || "").replace(/\s+/g, " ").trim() })).filter(x => x.n); } catch (e) { return []; }
 }
+const fsMySayHtml = me => `<h3>Say something</h3><textarea class="write" id="fsMySay" rows="2" maxlength="400" placeholder="What ${escapeHtml(me.name)} says" aria-label="What ${escapeHtml(me.name)} says">${escapeHtml(fsMy.say)}</textarea><div class="fs-kinds">${FS_SAY.map(s => `<button class="btn small${s[0] === "say" ? "" : " outline"}" data-action="fs-mysay" data-k="${s[0]}">${s[1]}</button>`).join("")}</div>`;
 function fsTurnPanel(v, me) {
   if (v.round !== fsMy.round) { if (fsMy.round) Object.assign(fsMy, { plan: "", pick: "" }); fsMy.round = v.round; }
   const own = characters[currentId] && me.char === currentId, moves = own ? fsMyMoves() : [], at = v.plans?.[me.id]?.at || fsMy.at;
-  return `<div class="fs-stride"><span>Stride</span><b>${fsSteps(Math.max(0, +me.speed - (+me.moved || 0)))} left</b><span class="hint">of ${+me.speed}</span></div>${me.at ? `<div class="hint">${fsMayMove(v, me) ? "Tap a blue space to go there." : v.free === "no" ? "The Oracle moves everyone." : "You can move on your turn. Tap a blue space to plan it."}</div>` : ""}
-    <h3>Say something</h3><textarea class="write" id="fsMySay" rows="2" maxlength="400" placeholder="What ${escapeHtml(me.name)} says" aria-label="What ${escapeHtml(me.name)} says">${escapeHtml(fsMy.say)}</textarea><div class="fs-kinds">${FS_SAY.map(s => `<button class="btn small${s[0] === "say" ? "" : " outline"}" data-action="fs-mysay" data-k="${s[0]}">${s[1]}</button>`).join("")}</div>
+  return `<div class="fs-stride"><span>Stride</span><b>${fsSteps(Math.max(0, +me.speed - (+me.moved || 0)))} left</b><span class="hint">of ${+me.speed}</span></div>${me.at ? `<div class="hint">${fsMayMove(v, me) ? "Tap a blue space to go there, or walk with W, A, S and D." : v.free === "no" ? "The Oracle moves everyone." : "You can move on your turn. Tap a blue space to plan it."}</div>` : ""}
     <h3>What you'll do next</h3>${moves.length ? `<select class="write" id="fsMyPick" data-keep aria-label="Use one of your Moves"><option value="">Pick a Move or card, if you use one</option>${moves.map(m => `<option${m.n === fsMy.pick ? " selected" : ""}>${escapeHtml(m.n)}</option>`).join("")}</select>` : own ? "" : fsAct("fs-mychar", `Switch to ${escapeHtml(me.name)}'s sheet`)}
     <textarea class="write" id="fsMyPlan" rows="3" maxlength="600" placeholder="I slide under the table and cut the rope." aria-label="What you'll do next">${escapeHtml(fsMy.plan)}</textarea>${at ? `<div class="fs-say">You'll move ${v.cells[at]?.n ? `to ${escapeHtml(v.cells[at].n)}` : "to the marked space"}. ${fsAct("fs-myat0", "Stay here")}</div>` : ""}
     <label class="fs-tick"><input type="checkbox" id="fsMyHide"${fsMy.hide ? " checked" : ""}> Only the Oracle sees it</label><div class="fs-kinds">${fsAct("fs-myplan", v.plans?.[me.id] ? "Update my plan" : "Share my plan", "", "")}${v.plans?.[me.id] || fsMy.sent ? fsAct("fs-myplan0", "Take it back") : ""}</div>`;
@@ -9117,12 +9200,12 @@ function fsViewHtml(v) {
   const foe = f => `<div class="fs-foe${f.down ? " down" : ""}"><button class="vt-pick" data-action="fs-look" data-id="${escapeHtml(f.id)}">${fsFace(f, true)}<span><b>${escapeHtml(f.name)}</b><small>${f.max ? `HP ${+f.hp}/${+f.max}` : f.looks ? escapeHtml(f.looks) : f.down ? "Down" : ""}</small></span></button>${(f.conds || []).map(c => `<span class="chip">${escapeHtml(c)}</span>`).join("")}${(f.warn || []).map(w => `<div class="fs-warn">${escapeHtml(w)}</div>`).join("")}</div>`;
   const ally = p => `<button class="vt-pick" data-action="fs-look" data-id="${escapeHtml(p.id)}">${fsFace(p)}<span><b>${escapeHtml(p.name)}${me.includes(p.id) ? " (you)" : ""}</b><small>${p.down ? "Down" : p.acted ? "Has acted" : "Not acted yet"}${p.sneak ? " · sneaking" : ""}${p.speed != null && p.at ? ` · ${fsSteps(Math.max(0, +p.speed - (+p.moved || 0)))} left` : ""}</small></span></button>`;
   return `<div class="fs-view"><div class="vt-top"><b class="vt-name">${escapeHtml(v.name || "The fight")}</b><span class="fs-round">Round <b>${+v.round || 1}</b></span></div>${fsTurnHtml(v)}
-    <div class="vt-main${map ? "" : " nomap"}">${map ? `<div class="vt-map fs-pmap">${map}${fsLegend(v)}<div id="fsCard">${fsCardHtml(v)}</div></div>` : ""}
-    <div class="vt-side">${mine ? `<div class="vt-tabs" role="tablist">${[["turn", "My turn"], ["fight", "The fight"], ["sheet", "My sheet"]].map(([k, n]) => `<button role="tab" data-action="fs-mytab" data-k="${k}" aria-selected="${fsMy.tab === k}">${n}</button>`).join("")}</div>` : ""}<div class="vt-body${mine && fsMy.tab === "sheet" ? " fs-mysheet" : ""}" id="fsPanel">${mine && fsMy.tab === "turn" ? fsTurnPanel(v, mine) + fsPlansHtml(v) + (v.talk?.length ? `<h3>What was said</h3>${fsTalkList(v.talk, 8)}` : "") : mine && fsMy.tab === "sheet" ? mine.char === currentId ? drawPlay() : fsAct("fs-mychar", `Open ${escapeHtml(mine.name)}'s sheet`, "", "") : `${fsPlansHtml(v)}${v.talk?.length ? `<h3>What was said</h3>${fsTalkList(v.talk, 8)}` : ""}${foes.length ? `<h3>Foes</h3>${foes.map(foe).join("")}` : ""}${party.length ? `<h3>The party</h3>${party.map(ally).join("")}` : ""}
+    <div class="vt-main${map ? "" : " nomap"}">${map ? `<div class="vt-map fs-pmap">${map}${fsToastHtml(v.talk)}${fsLegend(v)}<div id="fsCard">${fsCardHtml(v)}</div></div>` : ""}
+    <div class="vt-side">${mine ? `<div class="vt-tabs" role="tablist">${[["turn", "My turn"], ["chat", "Chat"], ["fight", "The fight"], ["sheet", "My sheet"]].map(([k, n]) => `<button role="tab" data-action="fs-mytab" data-k="${k}" aria-selected="${fsMy.tab === k}">${n}</button>`).join("")}</div>` : ""}<div class="vt-body${mine && fsMy.tab === "sheet" ? " fs-mysheet" : ""}" id="fsPanel">${mine && fsMy.tab === "turn" ? fsTurnPanel(v, mine) + fsPlansHtml(v) : mine && fsMy.tab === "chat" ? `<h3>What was said</h3><div class="fs-chatlog">${fsTalkList(v.talk, 40)}</div>${fsMySayHtml(mine)}` : mine && fsMy.tab === "sheet" ? mine.char === currentId ? drawPlay() : fsAct("fs-mychar", `Open ${escapeHtml(mine.name)}'s sheet`, "", "") : `${fsPlansHtml(v)}${v.talk?.length ? `<h3>What was said</h3>${fsTalkList(v.talk, 8)}` : ""}${foes.length ? `<h3>Foes</h3>${foes.map(foe).join("")}` : ""}${party.length ? `<h3>The party</h3>${party.map(ally).join("")}` : ""}
       ${(v.clocks || []).length ? `<h3>Clocks</h3>${v.clocks.map(c => `<div class="fs-pc"><b>${escapeHtml(c.name)}</b><span class="fs-segs" role="img" aria-label="${+c.n} of ${+c.size}">${Array.from({ length: Math.min(12, +c.size || 4) }, (_, i) => `<i class="${i < c.n ? "on" : ""}"></i>`).join("")}</span></div>`).join("")}` : ""}`}</div></div></div>${fsShowHtml(v)}</div>`;
 }
 /** What this screen's own player gets: their character's sight, unless the Oracle shares the party's. */
-const fsForMe = v => { const own = fsOwn(v); return v?.on && own.length ? v.share === "party" ? { ...v, mine: own } : fsNarrow(v, own) : v; };
+const fsForMe = v => { const own = fsOwn(v); v = fsAheadOf(v); return v?.on && own.length ? v.share === "party" ? { ...v, mine: own } : fsNarrow(v, own) : v; };
 function fsLegend(v) {
   const used = new Set(Object.values(v.cells || {}).filter(x => !x.col).map(x => x.k)); used.delete("open"); const list = [...FSK.values()].filter(k => used.has(k.id));
   return list.length ? `<div class="fs-legend">${list.map(k => `<span data-tip="${escapeHtml(k.tip || "")}"><i style="background:${fsCol(k.col, "#ccc")}"></i>${escapeHtml(k.name)}</span>`).join("")}</div>` : "";
@@ -9347,6 +9430,7 @@ document.addEventListener("wheel", e => { const svg = e.target.closest?.("[data-
 document.addEventListener("keydown", e => {
   const typing = e.target.closest?.("input, textarea, select");
   if (e.key === "Escape" && fsBig && !typing) { fsBig = false; fsFit(); if (tab === "fight") render(); return; }
+  if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && FS_WASD[e.code] && fsKeyDown(e)) return;
   if (tab !== "fight" || !canOracle()) return;
   if (e.target.id === "fsAlly" && e.key === "Enter") { e.preventDefault(); fsAction("fs-ally", e.target); return; }
   if (e.key === "Enter" && e.target.matches?.("input[data-fsin]")) { e.target.blur(); return; }
@@ -9361,6 +9445,45 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape") { fsT.drop = ""; fsSel = ""; fsDrawMap(); }
 }, true);
 document.addEventListener("toggle", e => { const k = e.target.dataset?.fsd; if (k) fsOpen[k] = e.target.open; }, true);
+/* ---------- Walking with W, A, S and D ---------- */
+const FS_WASD = { KeyW: "w", KeyA: "a", KeyS: "s", KeyD: "d" }, fsKeys = new Set(); let fsWalkTimer = 0, fsAhead = null, fsSteps2 = [], fsSendTimer = 0;
+/** The spaces a held key can mean, best first. Straight up on hexes slides to whichever side is open. */
+function fsToward(k, keys) {
+  const [c, r] = fsRC(k), o = r & 1, x = (keys.has("d") ? 1 : 0) - (keys.has("a") ? 1 : 0), y = (keys.has("s") ? 1 : 0) - (keys.has("w") ? 1 : 0); if (!x && !y) return [];
+  const p = (a, b) => (a + "," + b) + (k.includes("@") ? k.slice(k.indexOf("@")) : "");
+  if (FSG === "square") return x && y ? [p(c + x, r + y), p(c + x, r), p(c, r + y)] : [p(c + x, r + y)];
+  if (!y) return [p(c + x, r)];
+  const west = p(c - 1 + o, r + y), east = p(c + o, r + y); return x < 0 ? [west] : x > 0 ? [east] : o ? [west, east] : [east, west];
+}
+const fsWalkerNow = () => { const d = fsData(), l = fsTokens().filter(t => t.at && t.kind !== "thing"); return l.find(t => t.id === fsSel) || l.find(t => t.id === d.turn) || (l.filter(t => t.kind === "pc").length === 1 ? l.find(t => t.kind === "pc") : null); };
+/** Where a player's character stands on their own screen: a little ahead of what the Oracle's page has confirmed. */
+function fsAheadOf(v) {
+  if (!fsAhead || !v?.on) return v; const p = v.party.find(x => x.id === fsAhead.id);
+  if (!p || p.at === fsAhead.at || Date.now() - fsAhead.ts > 5000 || (v.back && v.back.id !== fsAhead.back)) { fsAhead = null; return v; }
+  return { ...v, party: v.party.map(x => x === p ? { ...p, at: fsAhead.at, moved: fsAhead.moved } : x) };
+}
+function fsStep() {
+  if (tab !== "fight" || !fsKeys.size) return;
+  if (canOracle()) {
+    if (fsEyes || !document.querySelector("#fsSvg")) return; const t = fsWalkerNow(); if (!t) { setStatus("Tap someone first, then walk them with W, A, S and D."); return; }
+    const can = fsWalk(fsData(), t.at, 9, t.id), k = fsToward(t.at, fsKeys).find(x => can[x] != null && fsNear(t.at).includes(x)); if (!k) return;
+    if (fsSel !== t.id) fsPick(t.id); fsPlace(t.id, k); fsFollow("o", k); return;
+  }
+  const v = fsForMe(cloud?.fightView?.()), me = fsMine(v); if (!me?.at) return; fsUse(v);
+  if (!fsMayMove(v, me)) { setStatus(v.free === "no" ? "The Oracle moves everyone." : v.show?.freeze ? "Hold still. The Oracle has the floor." : "You can move on your turn."); return; }
+  const go = fsReach({ ...me, kind: "pc" }, fsShim(v)), k = fsToward(me.at, fsKeys).find(x => go[x] && fsNear(me.at).includes(x)); if (!k) return;
+  if (go[k].far) { setStatus("That's all your steps for now. Tap a light blue space to go further for 1 Strain."); return; }
+  fsAhead = { id: me.id, at: k, moved: (+me.moved || 0) + go[k].n, ts: Date.now(), back: v.back?.id }; fsSteps2.push(k); fsFollow("p", k); render();
+  clearTimeout(fsSendTimer); fsSendTimer = setTimeout(() => { const path = fsSteps2; fsSteps2 = []; fsAsk({ do: "walk", pid: me.id, path }); }, 320);
+}
+/** Keeps whoever walks in view, without jumping the map at every step. */
+function fsFollow(who, at) { const v = fsViews[who], p = fsXY(at), mx = v.w * 0.22, my = v.h * 0.22; let on = false; if (p.x < v.x + mx) { v.x = p.x - mx; on = true; } if (p.x > v.x + v.w - mx) { v.x = p.x - v.w + mx; on = true; } if (p.y < v.y + my) { v.y = p.y - my; on = true; } if (p.y > v.y + v.h - my) { v.y = p.y - v.h + my; on = true; } if (on) { v.mine = true; fsSetView(who); } }
+function fsKeyDown(e) {
+  if (tab !== "fight" || !document.querySelector("#main .vt")) return false; e.preventDefault(); if (e.repeat) return true;
+  fsKeys.add(FS_WASD[e.code]); if (!fsWalkTimer) { const go = () => { fsWalkTimer = 0; if (!fsKeys.size) return; fsStep(); fsWalkTimer = setTimeout(go, 190); }; fsWalkTimer = setTimeout(go, 45); } return true;
+}
+document.addEventListener("keyup", e => { const k = FS_WASD[e.code]; if (!k || !fsKeys.has(k)) return; const quick = fsWalkTimer && fsKeys.size; setTimeout(() => fsKeys.delete(k), quick ? 50 : 0); });
+addEventListener("blur", () => fsKeys.clear());
 /** The record a box in the panel writes to. */
 function fsRecord(of) {
   const d = fsData(), id = fsSel;
@@ -9399,6 +9522,7 @@ document.addEventListener("input", e => {
     case "fsBgW": if (d.bg && +t.value >= 1) { d.bg.w = +t.value * FS_W; keep(); } break;
     case "fsBgIn": { const f = t.files?.[0]; t.value = ""; if (f) fsAddBg(f); break; }
     case "fsPicIn": { const f = t.files?.[0], id = fsSel; t.value = ""; if (!f) break; const u = URL.createObjectURL(f); fsSquare(u).then(p => { d.pics[id] = p; fsDone(); }).catch(() => setStatus("That picture couldn't be read. Try a JPG or PNG.")).finally(() => URL.revokeObjectURL(u)); break; }
+    case "fsVoice": fsT.voice = t.value; fsDrawMap(); break;
     case "fsEyes": fsEyes = t.value; fsViews.p = null; fsSel = ""; render(); break;
     case "fsHp": d.hp = t.value; gmSave(); break;
     case "fsFile": if (t.files?.[0]) fsLoadFoes(t.files[0]); t.value = ""; break;
@@ -9453,6 +9577,8 @@ function fsAction(a, el) {
     if (a === "fs-myuse") { fsAsk({ do: "use", pid: me.id, k: el.dataset.id }); fsSel = ""; }
     render(); return;
   }
+  if (a === "fs-quiet") { store.set("bh-fs-quiet", !fsQuiet()); fsAmbience(); fsPlayerRedraw(); return; }
+  if (a === "fs-skypace") { store.set("bh-fs-sky", { move: "gentle", gentle: "still", still: "move" }[fsSkyPace()]); fsPlayerRedraw(); return; }
   if (a === "fs-gone") { fsGone.add(el.dataset.id); fsPlayerRedraw(); return; }
   if (a === "fs-prule") { fsRule.on = !fsRule.on; delete fsRule.p; fsPlayerRedraw(); return; }
   if ((a === "fs-fit" || a === "fs-home") && el.dataset.m === "p") { const v = tab === "fight-view" ? store.get("bh-fight-view", null) : canOracle() ? fsPublic() : fsForMe(cloud?.fightView?.()); if (v?.on) fsViews.p = { ...(a === "fs-fit" ? fsBounds : fsStart)(fsPlayerModel(v)), mine: true }; fsPlayerRedraw(); return; }
@@ -9470,7 +9596,7 @@ function fsAction(a, el) {
     case "fs-tr-go0": fsRemember(); delete d.tr[fsSel]?.go; fsDone(); break;
     case "fs-tr-pick": fsT.link = fsT.link?.what === el.dataset.k ? null : { id: fsSel, what: el.dataset.k }; if (fsT.link) { fsT.mode = "move"; setStatus(`Tap ${fsLinkName[fsT.link.what]} on the map.`); } fsDrawMap(); break;
     case "fs-tr-fire": { fsRemember(); const at = d.pos[fsSel] || fsSel, who = fsTokens().find(x => x.at === at && x.kind !== "thing"); if (d.tr[fsSel]) delete d.tr[fsSel].done; fsFire(fsSel, who?.id || ""); fsDone(); break; }
-    case "fs-say": { const i = document.getElementById("fsSayIn"); if (!i?.value.trim()) { i?.focus(); break; } fsSpeak(i.dataset.id, i.value, el.dataset.k); i.value = ""; fsDone(); break; }
+    case "fs-say": { const i = document.getElementById("fsSayIn"); if (!i?.value.trim()) { i?.focus(); break; } fsSpeak(i.dataset.id, i.value, el.dataset.k); i.value = ""; fsDone(); document.getElementById("fsSayIn")?.focus({ preventScroll: true }); if (!d.on) setStatus("Said. Players read it once you press Show it to players."); break; }
     case "fs-talk0": d.talk = []; fsDone(); break;
     case "fs-tell": { const x = String(fsT.tell || "").trim(); if (!x && !fsT.tellFreeze) { document.getElementById("fsTell")?.focus(); break; } d.show = { id: npId(), t: x, freeze: fsT.tellFreeze ? 1 : 0 }; fsT.tell = ""; const i = document.getElementById("fsTell"); if (i) i.value = ""; fsDone(); if (!d.on) setStatus("Players will see it once you press Show it to players."); break; }
     case "fs-sound": fsSound(el.dataset.k); gmSave(); break;
@@ -9506,7 +9632,7 @@ function fsAction(a, el) {
     case "fs-lamp": fsRemember(); fsTk(fsSel).glow = fsLampOf(el.dataset.k); fsOpen.glow = true; fsDone(); break;
     case "fs-lamp-off": { fsRemember(); const q = fsTk(fsSel).glow; if (q) { if (q.off) delete q.off; else q.off = 1; } fsDone(); break; }
     case "fs-lamp-del": fsRemember(); delete fsTk(fsSel).glow; fsDone(); break;
-    case "fs-door": case "fs-lock": { if (!d.edges[edge]) break; fsRemember(); const x = d.edges[edge] = fsE(d.edges[edge]); if (a === "fs-lock") { if (x.lock) delete x.lock; else x.lock = 1; } else if (x.open) delete x.open; else { x.open = 1; delete x.lock; fsFire("e:" + edge); } fsDone(); break; }
+    case "fs-door": case "fs-lock": { if (!d.edges[edge]) break; fsRemember(); const x = d.edges[edge] = fsE(d.edges[edge]); if (a === "fs-lock") { if (x.lock) delete x.lock; else x.lock = 1; } else if (x.open) delete x.open; else { x.open = 1; delete x.lock; } if (a === "fs-lock") fsSound("f_lock"); else { fsSound(x.open ? "f_door" : "shut"); if (x.open) fsFire("e:" + edge); } fsDone(); break; }
     case "fs-cell-col": fsRemember(); delete d.cells[fsSel]?.col; fsDone(); break;
     case "fs-sel-del": fsRemember(); if (edge) delete d.edges[edge]; d.texts = d.texts.filter(x => x.id !== fsSel); d.shapes = d.shapes.filter(x => x.id !== fsSel); if (thing) { d.things = d.things.filter(x => x !== thing); delete d.pos[fsSel]; delete d.tk[fsSel]; delete d.tr[fsSel]; } delete d.tr[fsSel]; fsSel = ""; fsDone(); break;
     case "fs-shape": if (!free) break; fsRemember(); if (el.dataset.a) free.a = ((free.a || 0) + Math.PI / 6) % (2 * Math.PI); else free.n = Math.max(1, Math.min(60, (+free.n || 1) + +el.dataset.n)); fsDone(); break;
@@ -15327,8 +15453,9 @@ function drawVersion() {
 
 /* ============================================================================
    19b. Book feel: page changes, marking effects, sound effects and music
-   Every sound and every note of music is made here in the browser, so there
-   are no sound files and nothing to license. Settings stay on this device.
+   Page sounds and music are made here in the browser. The map's sounds are
+   recordings in sounds/ (all public domain, see sounds/LICENSE.txt).
+   Settings stay on this device.
    ============================================================================ */
 const BOOK_DEF = { look: "", mine: {}, lookFx: true, big: false, turn: "fade", bg: "none", bgAmt: 1, bgPos: "back", mark: "ink", markOn: "marks", box: "unfold", dd: "drop", sfx: true, sfxVol: 0.6, music: true, musicVol: 0.35, musicStyle: "calm" };
 const BHBook = (() => {
@@ -16502,6 +16629,8 @@ const BHBook = (() => {
       save(); bgApply();
     },
     before, after, play, fold, markFx,
+    /** The sound effects' own output, once the browser allows sound. */
+    bus: () => cfg.sfx && audio() ? { ac, out: sfxBus } : null,
     preview(k) { if (k === "mark") { const was = cfg.mark; markFx(innerWidth / 2, innerHeight / 2, true); return; } const key = lastKey; lastKey = "__old"; before("__preview", () => 1); lastKey = key; snap && after(); },
   };
 })();
