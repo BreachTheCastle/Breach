@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798257262892,
-  "version": "v3.06",
-  "vname": "The Drowned Bell"
+  "stamp": 1798258819348,
+  "version": "v3.07",
+  "vname": "The Cold Forge"
  },
  "ref": {
   "notes": {
