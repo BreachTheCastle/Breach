@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798268844995">
+<meta name="bh-build" content="1798269130211">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3424,7 +3424,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798268844995"></script>
+<script src="rules.js?v=1798269130211"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4559,7 +4559,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798268844995"></script>
+<script src="cloud.js?v=1798269130211"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -8244,7 +8244,7 @@ const FS_DEEP = ["", "Ankle-deep", "Waist-deep", "Over your head"];
 const FS_EDGES = [["wall", "Wall", "Blocks walking, sight and shots."], ["low", "Low wall", "2 steps to climb. Partial cover from the other side."], ["door", "Door", "Tap it with Select to open, shut or lock it."], ["window", "Window or railing", "You can see and shoot through it. 2 steps to climb."]];
 const FS_HOW = [["brush", "Brush"], ["line", "Line"], ["box", "Box"], ["fill", "Fill"]];
 const FS_SHAPES = [["cone", "Cone"], ["square", "Square"], ["circle", "Circle"], ["line", "Line"]];
-const FS_GRIDS = [["hex", "Hexes"], ["square", "Squares"], ["circle", "Circles"]];
+const FS_GRIDS = [["square", "Squares"], ["hex", "Hexes"], ["circle", "Circles"]];
 const FS_LIGHT = [["bright", "Bright", "Everyone sees normally."], ["dim", "Dim", "Moonlight or fog. You still see, but not well."], ["dark", "Dark", "You only see near a light, or with night vision."]];
 /* Lights with the reach the rules give them. */
 const FS_LAMPS = [["torch", "Torch or lantern", 6, 12, "#ffb14a", 1], ["candle", "Candle", 1, 3, "#ffc46b", 1], ["fire", "Bonfire", 8, 16, "#ff8a3c", 1], ["magic", "Magic light", 6, 12, "#7fb4ff", 0], ["glow", "Faint glow", 2, 4, "#8affc1", 0]];
@@ -8276,7 +8276,7 @@ const FS_TOOLS = {
 };
 let fsT = { mode: "move", build: false, kind: "open", how: "brush", size: 1, col: "#b59ad6", edge: "wall", pen: "pen", icon: "chest", lamp: "torch", shape: "cone", fog: "open", ink: "#7a1f1f", area: "", side: "people", lvl: 0, ht: 2, gap: false, link: null };
 let fsSel = "", fsCur = "0,0", fsEyes = "", fsBig = false, fsDrag = null, fsHover = null, fsUndo = [], fsSent = null, fsTimer = null, fsRule = {}, fsRaf = 0;
-let FSG = "hex", FSK = new Map(FS_BASE.map(k => [k.id, k]));
+let FSG = "square", FSK = new Map(FS_BASE.map(k => [k.id, k]));
 const fsViews = { o: null, p: null }, fsTouches = new Map(), fsOpen = {};
 function fsData() {
   const g = n2Book(), d = g.fs = g.fs || {};
@@ -8286,6 +8286,7 @@ function fsData() {
   d.fog.mark = d.fog.mark || {}; d.fog.seen = d.fog.seen || {}; d.fog.memo = d.fog.memo || {}; d.fog.sight = Math.max(1, Math.min(60, +d.fog.sight || 24)); d.fog.share = d.fog.share || "own";
   d.hp = d.hp || "words"; if (!d.team) { d.team = 1; d.warns = true; if (!d.auto) d.auto = { on: 1, q: [], plan: null }; if (d.turn && d.turn !== "foes") d.turn = ""; }   // players always know what each foe is about to do, unless the Oracle turns it off
   { const k = d.tr["t-key"]; if (d.name === "The Cold Forge" && k?.on === "use" && !k.done) d.tr["t-key"] = { on: "take", once: 1, doors: k.doors, say: "You take the iron key. The keyhole in the big iron door is shaped like a hammer, too." }; }   // the key used to work like a lever
+  if (!d.sq) { d.sq = 1; if (!Object.keys(d.cells).length || d.name === "The Cold Forge") { d.grid = "square"; if (d.fog) d.fog.memo = {}; } }   // squares are the normal grid; maps drawn on hexes keep them until the Oracle switches
   d.grid = d.grid || "hex"; d.light = d.light || "bright"; d.free = d.free || "turn";
   fsUse(d); return d;
 }
@@ -8297,7 +8298,7 @@ function fsRaise(d) {
   delete d.up;
 }
 /** Everything that measures the map reads its grid and kinds of ground from here. */
-function fsUse(m) { FSG = m.grid || "hex"; const own = m.kinds || {}; FSK = new Map(FS_BASE.map(k => [k.id, own[k.id] ? { ...k, ...own[k.id] } : k])); for (const id in own) if (!FSK.has(id)) FSK.set(id, { id, cost: 1, ...own[id] }); }
+function fsUse(m) { FSG = m.grid || "square"; const own = m.kinds || {}; FSK = new Map(FS_BASE.map(k => [k.id, own[k.id] ? { ...k, ...own[k.id] } : k])); for (const id in own) if (!FSK.has(id)) FSK.set(id, { id, cost: 1, ...own[id] }); }
 const fsKind = id => FSK.get(id) || FS_BASE[0];
 const fsE = v => typeof v === "string" ? v === "odoor" ? { k: "door", open: 1 } : { k: v } : v || {};
 
@@ -8641,7 +8642,7 @@ function fsGroundSvg(m, keys, bg) {
   for (const k of keys) {
     const x = m.cells[k], g = fsKind(x.k), plain = bg && !x.col && x.k === "open", id = `${fsCol(x.col, fsCol(g.col, "#f3e3c3"))}|${x.h ? 1 : 0}|${plain ? 0 : bg ? 0.45 : 1}`; if (!by.has(id)) by.set(id, []); by.get(id).push(k);
     const p = fsXY(k), at = `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`;
-    if (FS_MARK[x.k] && !(bg && plain)) marks += `<path class="fs-mark" transform="${at}" d="${FS_MARK[x.k]}"/>`;
+    if (FS_MARK[x.k] && !(bg && plain)) marks += `<path class="fs-mark" transform="${at}" d="${x.k === "full" && FSG === "square" ? "M-17-17H17V17H-17zM-17-17L-26-26M17-17L26-26M17 17L26 26M-17 17L-26 26" : FS_MARK[x.k]}"/>`;
     if (x.h && edit) marks += `<path class="fs-veil" transform="${at}" d="M-16-8L16 10M-16 2L6 14M-6-12L16 0"/>`;
     if (x.gap) marks += `<path class="fs-grate" transform="${at}" d="M-17-9V9M-9-14V14M0-17V17M9-14V14M17-9V9"/>`;
     if (x.one) more += `<circle class="fs-one" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="23"/>`;
@@ -10090,7 +10091,7 @@ function fsOpenMap(M) {
   const g = n2Book(), d = fsData(), hero = M.solo && Object.values(characters).find(c => String(c.sheet?.name || "").toLowerCase().startsWith(M.solo.toLowerCase()));
   if (hero) d.party = [d.party.find(p => p.char === hero.id) || { id: "p" + npId(), char: hero.id, name: hero.sheet.name }];   // a map made for one: only they are on it
   const n = d.party.length || 1, lv = +hero?.sheet.level || 1, un = l => { const o = {}; for (const [x, keys] of l) for (const k of keys.split(" ")) o[k] = typeof x === "string" ? x : { ...x }; return o; }, copy = x => JSON.parse(JSON.stringify(x)), mine = o => Object.fromEntries(Object.entries(o || {}).filter(([id]) => d.party.some(p => p.id === id)));
-  Object.assign(d, copy({ name: M.name, grid: M.grid || "hex", light: M.light || "bright", areas: M.areas.map(a => ({ ...a, cells: Object.fromEntries(a.cells.split(" ").map(k => [k, 1])) })), things: M.things, texts: M.texts, pen: M.pen, shapes: M.shapes, scenes: M.scenes, teams: M.teams, rel: M.rel, kinds: M.kinds || {}, tr: M.tr, guide: M.guide, start: M.start, fog: { ...M.fog, mark: {}, seen: {}, memo: {} } }), { cells: un(M.cells), edges: un(M.edges), bg: null, sky: "", mood: "", echo: false, pics: mine(d.pics), speed: mine(d.speed), big: mine(d.big), tk: { ...mine(d.tk), ...copy(M.tk) }, pos: { ...M.pos }, acted: {}, moved: {}, plans: {}, turn: "", show: null, talk: [], boom: null, back: null, auto: { on: 1, q: [] } });
+  Object.assign(d, copy({ name: M.name, grid: M.grid || "square", light: M.light || "bright", areas: M.areas.map(a => ({ ...a, cells: Object.fromEntries(a.cells.split(" ").map(k => [k, 1])) })), things: M.things, texts: M.texts, pen: M.pen, shapes: M.shapes, scenes: M.scenes, teams: M.teams, rel: M.rel, kinds: M.kinds || {}, tr: M.tr, guide: M.guide, start: M.start, fog: { ...M.fog, mark: {}, seen: {}, memo: {} } }), { cells: un(M.cells), edges: un(M.edges), bg: null, sky: "", mood: "", echo: false, pics: mine(d.pics), speed: mine(d.speed), big: mine(d.big), tk: { ...mine(d.tk), ...copy(M.tk) }, pos: { ...M.pos }, acted: {}, moved: {}, plans: {}, turn: "", show: null, talk: [], boom: null, back: null, auto: { on: 1, q: [] } });
   g.fight2 = []; g.round = 1; g.clocks = [...(g.clocks || []).filter(c => !c.map), ...copy(M.clocks || []).map(c => ({ ...c, map: 1 }))];
   for (const f of M.foes) {
     if ((f.min || 1) > n) { delete d.tk[f.id]; continue; } const np = copy(f.np || N2_EXAMPLES.find(x => x.name === f.ex)); np.party = n; np.lv = lv; if (np.rank === "mob") np.group = Math.max(2, Math.min(np.group || 12, 2 * n)); if (np.rank === "boss" && n < 3) np.rank = "elite"; const c = n2Calc(np); if (np.rank === "elite" && n < 3) np.hp = Math.round(c.hp * (n === 1 ? 0.6 : 0.8));
