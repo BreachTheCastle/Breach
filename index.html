@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798252491029">
+<meta name="bh-build" content="1798253683068">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2020,6 +2020,12 @@ body.playing .topbar { padding-bottom: 7px; }
 .tv-list { columns: 2 300px; column-gap: 20px; } .tv-list > .ah-row { break-inside: avoid; margin: 0 0 3px; } .tv-list > .ah-row[open] { column-span: all; }
 .tv-list .ah-row > summary { min-height: 40px; } .tv-list .ah-side { display: inline-flex; align-items: center; gap: 8px; } .tv-list summary > label { flex: 1 1 100%; padding-left: 16px; }
 .tv-core { width: 100%; }
+.tv-hrow { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.tv-edit { margin: 6px 0; } .tv-edit > select, .tv-edit > .bh-dd { flex: 1 1 170px; min-width: 0; }
+.tv-pickrow { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; margin: 0 0 3px; padding: 4px 6px; border: 0; border-bottom: 1px dotted var(--rule); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; break-inside: avoid; }
+.tv-pickrow > i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 5px; font: 700 14px/1 var(--serif); }
+.tv-pickrow > b { min-width: 0; overflow-wrap: anywhere; } .tv-pickrow > span { margin-left: auto; font-size: 12.5px; color: var(--muted); text-align: right; }
+.tv-pickrow[aria-checked="true"] > i { background: var(--accent); color: var(--paper); } .tv-pickrow[aria-checked="false"] > b { opacity: .6; } .tv-pickrow:hover { background: var(--tint); }
 .play-dock { display: none; }
 @media (max-width: 900px) { .tv-grid { grid-template-columns: minmax(0, 1fr); } .tv-side, .tv-mainc { display: contents; } .tv-late { order: 1; } }
 @media (max-width: 700px) {
@@ -3397,7 +3403,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798252491029"></script>
+<script src="rules.js?v=1798253683068"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4532,7 +4538,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798252491029"></script>
+<script src="cloud.js?v=1798253683068"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -4815,6 +4821,8 @@ let characters = {};                      // Map<id, { id, updated, sheet }>
 let currentId = store.get("bh-cur", null);
 let tab = "sheet";                        // Active top-level tab
 let editingRules = false;                 // Oracle "Edit Rules" mode toggle
+/** A character's lists of pinned Moves: on the sheet, only in Play mode, and the names kept out of Play mode. */
+const PIN_LISTS = ["pinMoves", "playPins", "playHide"];
 let customizing = false;                  // Player "Customize" mode: change any text for this character only
 let arranging = false;                    // Shows extra layout presets, Hide & Reset buttons
 let prefs = store.get("bh-ui", { closed: {} });
@@ -5011,7 +5019,7 @@ function upgradeCharacter(s) {
       };
       if (s.cls === "conduit") shift(s.extra);
       shift(s.xextra?.conduit);
-      if (Array.isArray(s.pinMoves)) s.pinMoves = s.pinMoves.map(k => k === `cls:conduit|0|${OLD_AT}` ? `cls:conduit|1|${at}` : k.replace(/^cls:conduit\|0\|(19|20)$/, (_, n) => `cls:conduit|0|${n - 1}`));
+      for (const f of PIN_LISTS) if (Array.isArray(s[f])) s[f] = s[f].map(k => k === `cls:conduit|0|${OLD_AT}` ? `cls:conduit|1|${at}` : k.replace(/^cls:conduit\|0\|(19|20)$/, (_, n) => `cls:conduit|0|${n - 1}`));
       s.unboundMajor = 1;
     }
   }
@@ -5090,11 +5098,11 @@ function upgradeCharacter(s) {
       // Someone who had both gets a free Domain to choose.
       if (Array.isArray(s.domains) && s.domains.includes(from)) s.domains = s.domains.includes(to) ? s.domains.map(d => d === from ? "" : d) : s.domains.map(d => d === from ? to : d);
       // (A Marshal's pin on "Lead from the Front" is their own Feat.)
-      if (Array.isArray(s.pinMoves)) s.pinMoves = [...new Set(s.pinMoves.map(k => s.cls === "marshal" && k === "Lead from the Front" ? k : cards[k] || k))];
+      for (const f of PIN_LISTS) if (Array.isArray(s[f])) s[f] = [...new Set(s[f].map(k => s.cls === "marshal" && k === "Lead from the Front" ? k : cards[k] || k))];
     }
     // Pinned Path Moves and cards keep their pin under the new name.
     const cardPin = Object.fromEntries(Object.entries(RENAMED.cards).map(([o, n]) => [o.split("|")[1], n.split("|")[1]]));
-    if (Array.isArray(s.pinMoves)) s.pinMoves = s.pinMoves.map(k => {
+    for (const f of PIN_LISTS) if (Array.isArray(s[f])) s[f] = s[f].map(k => {
       const m = /^path:([^|]+)\|(.+)$/.exec(k), pm = m && RENAMED.pathMoves[m[1]];
       return pm && pm[m[2]] ? `path:${m[1]}|${pm[m[2]]}` : cardPin[k] || k;
     });
@@ -6473,13 +6481,13 @@ const pinMoveOpen = {};
 /** One line that opens: the way Moves, cards and items show in At Hand and Play mode. */
 const ahRow = (key, color, name, side, body, { cls = "", under = "" } = {}) => `<details class="ah-row ${cls}" style="--cc:${escapeHtml(color)};--dc:${escapeHtml(color)}"${pinMoveOpen[key] ? " open" : ""} data-move="${escapeHtml(key)}"><summary><b class="rc-name">${name}</b><span class="ah-side">${side}</span>${under}</summary><div class="ah-body">${body}</div></details>`;
 /** What you have at hand: pinned Moves, loadout cards and pinned items, each as a line. Play mode adds Roll buttons and shows worn armor beside HP. */
-function atHandRows({ roll = () => "", skip = null } = {}) {
+function atHandRows({ roll = () => "", skip = null, unpin = m => `<button class="btn small outline" data-action="move-pin" data-n="${escapeHtml(m.key)}" aria-label="Unpin ${escapeHtml(m.name)}">Unpin</button>`, keep = () => true, more = [] } = {}) {
   const s = sheet();
-  const moves = (s.pinMoves || []).map(findMove).filter(Boolean);
+  const moves = [...new Set([...(s.pinMoves || []), ...more])].map(findMove).filter(m => m && keep(m.name));
   const moveRows = moves.map(m => ahRow(m.key, m.hue, escapeHtml(m.name), escapeHtml(m.cat.split(" · ")[0]) + roll(m.name),
-    `<div class="rules e2-rules">${m.html || formatRules(m.body)}</div><button class="btn small outline" data-action="move-pin" data-n="${escapeHtml(m.key)}" aria-label="Unpin ${escapeHtml(m.name)}">Unpin</button>`, { cls: "pm-card" })).join("");
+    `<div class="rules e2-rules">${m.html || formatRules(m.body)}</div>${unpin(m)}`, { cls: "pm-card" })).join("");
   const cards = [];
-  for (const n of s.domains.filter(Boolean)) domainByName[n]?.cards.forEach(c => { if (s.cards[n + "|" + c.name] === "L") cards.push({ n, d: domainByName[n], c }); });
+  for (const n of s.domains.filter(Boolean)) domainByName[n]?.cards.forEach(c => { if (s.cards[n + "|" + c.name] === "L" && keep(c.name)) cards.push({ n, d: domainByName[n], c }); });
   const cardRows = cards.map(({ n, d, c }) => ahRow(`card:${n}|${c.name}`, d.color || "#666", escapeHtml(c.name), `${escapeHtml(n)} ${escapeHtml(c.lv)}${roll(c.name)}`,
     `<div class="row ah-chips"><span class="chip">${escapeHtml(c.type)}</span><span class="chip">Recall ${escapeHtml(c.recall)}</span>${costChips(c.text)}</div><div class="rules">${formatRules(c.text)}</div>${cardTracker(c, n + "|" + c.name)}${usedTick(c, n + "|" + c.name)}`)).join("");
 
@@ -12276,7 +12284,7 @@ const playing = () => !!prefs.play && tab === "sheet" && !!sheet()?.e2;
 let playPick = "", playQ = "";   // which Moves are listed ("" is your own), and the search
 function togglePlay() {
   const on = playing();
-  prefs.play = !on; store.set("bh-ui", prefs);
+  prefs.play = !on; playEdit = false; store.set("bh-ui", prefs);
   if (!on) { tab = "sheet"; try { history.replaceState(null, "", "#sheet"); } catch (e) {} }
   render({ top: true });
 }
@@ -12305,12 +12313,29 @@ function playDiceHtml() {
 }
 /** Keeps the dice in step with the roller without redrawing the page. */
 function playDice() { const d = $("#playDice"); if (d && playing()) { const h = playDiceHtml(); if (d.dataset.h !== h) { const f = document.activeElement?.closest?.("#playDice button"), i = f ? [...d.querySelectorAll("button")].indexOf(f) : -1; d.innerHTML = h; d.dataset.h = h; if (i >= 0) d.querySelectorAll("button")[i]?.focus({ preventScroll: true }); } } }
-/** Everything this character can do, a line each: the core Move, Feats and features, Styles, Arts, Talents, then the loadout. */
-function playOwnRows(roll) {
+/* Play mode has its own choice of Moves. Everything of yours, the sheet's pins included, shows there until you take it out
+   (s.playHide, by name), and a Move can be pinned to Play mode alone (s.playPins). Neither changes the sheet. */
+const inPlay = name => !(sheet().playHide || []).includes(name);
+const PLAY_COMMON = () => ["Face the Odds", "Trade Blows", ...(charClass().casting !== "Cannot Cast" ? ["Unleash a Spell", "Cast a Spell"] : [])];
+let playEdit = false;   // choosing which Moves show
+/** Shows a Move in Play mode or takes it out. A rules Move that nothing else lists is pinned to Play mode. */
+function playSet(key, name, on) {
+  const s = sheet(), sheetPin = (s.pinMoves || []).includes(key);
+  const own = playOwn(() => "", true).some(x => x.name === name && !x.common);
+  s.playHide = (s.playHide || []).filter(x => x !== name);
+  s.playPins = (s.playPins || []).filter(x => x !== key || on);
+  if (on) { if (!sheetPin && !own && !s.playPins.includes(key)) s.playPins.push(key); }
+  else if (sheetPin || own || playOwn(() => "", true).some(x => x.name === name)) s.playHide.push(name);
+}
+const playOut = (key, name) => `<button class="btn small outline" data-action="play-pin" data-n="${escapeHtml(key)}" data-name="${escapeHtml(name)}" aria-label="Take ${escapeHtml(name)} out of Play">Take out of Play</button>`;
+/** Everything this character can do, one entry each: pinned Moves, the core Move, Feats and features, Styles, Arts, Talents, then the loadout. */
+function playOwn(roll, all = false) {
   const s = sheet(), e = e2(), k = e2Class(s), lv = e2Lv(), hue = "var(--accent)", out = [], seen = new Set();
-  const { moves, moveRows, cardRows } = atHandRows({ roll });
-  moves.forEach(m => seen.add(m.name));
-  const add = (kind, name, body, under = "") => { name = String(name || "").trim(); if (name && !seen.has(name)) out.push(ahRow("own:" + kind + ":" + name, hue, escapeHtml(name), kind + roll(name), body, { under })); };
+  const keep = n => all || inPlay(n), more = s.playPins || [], pinned = [...new Set([...(s.pinMoves || []), ...more])];
+  const { moves, moveRows, cards, cardRows } = atHandRows({ roll, keep, more, unpin: m => playOut(m.key, m.name) });
+  // A Move pinned on the sheet but kept out of Play stays out, whatever else would list it.
+  pinned.map(findMove).filter(Boolean).forEach(m => seen.add(m.name));
+  const add = (kind, name, body, under = "") => { name = String(name || "").trim(); if (!name || seen.has(name)) return; seen.add(name); if (keep(name)) out.push({ key: "own:" + name, name, kind, html: ahRow("own:" + kind + ":" + name, hue, escapeHtml(name), kind + roll(name), body + playOut("own:" + name, name), { under }) }); };
   const text = t => `<div class="rules">${e2fmt(String(t || ""))}</div>`;
   sectionsOffBoard = "body";
   const core = SHEET_SECTIONS.startingMove();
@@ -12335,13 +12360,33 @@ function playOwnRows(roll) {
   (s.talents || []).forEach((n, i) => { const ti = R.talents.findIndex(x => x.name === n), t = R.talents[ti]; if (t) add("Talent", n, `<div class="rules">${ruleText(`ref.talents.${ti}.rules`)}</div>${talExtras(i, t)}`, talTicks(i, t)); });
   ownList("talents").forEach((x, i) => add("Talent", x.n, text(x.t), oncePer(x.t) ? `<label class="row hint">${tickBox(`e2.own.talents.${i}.used`, false, `${x.n} used`)} used this ${SCOPE_WORD[usedScope(x.t)]}</label>` : ""));
   // Nothing pinned yet: the Moves everyone uses most stand in for them.
-  const common = moves.length ? "" : ["Face the Odds", "Trade Blows", ...(charClass().casting !== "Cannot Cast" ? ["Unleash a Spell", "Cast a Spell"] : [])].map(n => playMoveRow(n, roll)).join("");
-  return moveRows + common + out.join("") + cardRows;
+  const common = pinned.length ? [] : PLAY_COMMON().filter(keep).map(n => ({ key: n, name: n, kind: "Common", common: true, html: playMoveRow(n, roll) }));
+  return [
+    ...moves.map((m, i) => ({ key: m.key, name: m.name, kind: more.includes(m.key) ? "Pinned to Play" : "Pinned on your sheet", html: i ? "" : moveRows })),
+    ...common, ...out,
+    ...cards.map(({ n, c }, i) => ({ key: "card:" + n + "|" + c.name, name: c.name, kind: n + " card", html: i ? "" : cardRows })),
+  ];
+}
+/** Puts a rules Move in Play mode's own list, or takes it out. The sheet's pins stay as they are. */
+function playPinBtn(name) {
+  const s = sheet(), on = inPlay(name) && ([...(s.pinMoves || []), ...(s.playPins || [])].includes(name) || (!(s.pinMoves || []).length && !(s.playPins || []).length && PLAY_COMMON().includes(name)));
+  return on ? playOut(name, name) : `<button class="btn small outline" data-action="play-pin" data-n="${escapeHtml(name)}" data-name="${escapeHtml(name)}" data-on="1" aria-label="Pin ${escapeHtml(name)} to Play">${ico("pin")} Pin to Play</button>`;
+}
+/** Choosing: every Move you could show, with a tick for the ones that do. */
+function playChooseHtml() {
+  const s = sheet(), own = playOwn(() => "", true), have = new Set(own.map(x => x.name)), D = E2R();
+  const paths = (s.paths || []).flatMap(p => ((p.pid ? s.custom?.paths?.find(x => x.id === p.pid) : R.paths.find(x => x.name === p.name))?.moves || []).filter(m => p.moves?.[dotless(moveKey(m))]?.have && !have.has(m.name)).map(m => [`path:${p.name}|${m.name}`, m.name])).filter(([k]) => findMove(k));
+  const opt = ([k, n]) => `<option value="${escapeHtml(k)}">${escapeHtml(n)}</option>`;
+  const groups = [["Your Paths", paths], ...(D.groups || []).map(g => [g.name, (D.moves || []).filter(m => m.group === g.id && !have.has(m.name)).map(m => [m.name, m.name])])].filter(g => g[1].length);
+  return `<div class="hint keep">Tick what shows in Play. Your sheet stays as it is.</div>
+    <div class="row tv-edit"><select class="write" id="playAdd" aria-label="Add a Move to Play"><option value="">＋ Add a Move…</option>${groups.map(([g, l]) => `<optgroup label="${escapeHtml(g)}">${l.map(opt).join("")}</optgroup>`).join("")}</select>
+      <button class="btn small outline" data-action="play-all" data-on="1">Tick all</button><button class="btn small outline" data-action="play-all">Untick all</button></div>
+    <div class="tv-list tv-choose">${own.map(x => { const on = inPlay(x.name); return `<button class="tv-pickrow" role="checkbox" aria-checked="${on}" data-action="play-pin" data-n="${escapeHtml(x.key)}" data-name="${escapeHtml(x.name)}"${on ? "" : ` data-on="1"`}><i aria-hidden="true">${on ? "✓" : ""}</i><b>${escapeHtml(x.name)}</b><span>${x.kind}</span></button>`; }).join("")}</div>`;
 }
 /** Any Move from the rules as a line, with its Roll and pin buttons. */
 function playMoveRow(name, roll, side) {
   const f = findMove(name); if (!f) return "";
-  return ahRow(name, f.hue, escapeHtml(name), escapeHtml(side || f.cat) + roll(name), `<div class="rules e2-rules">${f.html}</div>${pinBtn(name, name)}`, { cls: "pm-card" });
+  return ahRow(name, f.hue, escapeHtml(name), escapeHtml(side || f.cat) + roll(name), `<div class="rules e2-rules">${f.html}</div>${playPinBtn(name)}`, { cls: "pm-card" });
 }
 const PLAY_LISTS = [["", "Yours"], ["Action", "Actions"], ["Maneuver", "Maneuvers"], ["Reaction", "Reactions"], ["Free", "Free"], ["Not in a fight", "Out of a fight"], ["reference", "Reminders"]];
 function playMovesHtml() {
@@ -12350,10 +12395,11 @@ function playMovesHtml() {
   const listed = m => q ? (m.name + " " + m.md).toLowerCase().includes(q) : playPick === "reference" ? m.group === "reference" : m.turn === playPick && m.group !== "reference";
   // A search puts Moves with the word in their name first.
   const found = q || playPick ? (D.moves || []).filter(listed).sort((a, b) => q ? b.name.toLowerCase().includes(q) - a.name.toLowerCase().includes(q) : 0) : [];
-  const rows = q || playPick ? found.map(m => playMoveRow(m.name, roll, q ? m.turn : "")).join("") : playOwnRows(roll);
+  const rows = q || playPick ? found.map(m => playMoveRow(m.name, roll, q ? m.turn : "")).join("") : playEdit ? "" : playOwn(roll).map(x => x.html).join("");
+  const editing = playEdit && !q && !playPick && !isRO();
   return `<div class="tv-pick" data-keep="1"><div class="fchips">${PLAY_LISTS.filter(([g]) => !g || g === "reference" || (D.moves || []).some(m => m.turn === g)).map(([g, n]) => `<button class="fchip" data-action="play-pick" data-g="${g}" aria-pressed="${!q && playPick === g}">${n}</button>`).join("")}</div>
     <input class="write" id="playSearch" type="search" placeholder="Search every Move" aria-label="Search every Move" value="${escapeHtml(playQ)}"></div>
-    <div class="tv-list">${rows || `<div class="hint keep">${q ? "No Move has that word." : "Nothing here yet."}</div>`}</div>`;
+    ${editing ? playChooseHtml() : `<div class="tv-list">${rows || `<div class="hint keep">${q ? "No Move has that word." : isRO() ? "Nothing here yet." : "Nothing shows here. Press Choose Moves to pick some."}</div>`}</div>`}`;
 }
 function drawPlay() {
   const s = sheet(), e = e2(), cur = +s.hp.cur || 0, m = e2HpMax();
@@ -12373,7 +12419,7 @@ function drawPlay() {
   const auto = !+e.conds.Encumbered && (isHauling() || armorTooHeavy()) ? `<div class="hint keep">You're <b>Encumbered</b> by what you ${isHauling() ? "carry" : "wear"}.</div>` : "";
   const condHtml = `<div class="tv-chips">${conds.map(c => chip(c.path, c.n, c.on, `**${c.n}.** ${c.t}`)).join("")}</div>`
     + conds.filter(c => c.on).map(c => `<div class="tv-cond"><b>${escapeHtml(c.n)}.</b> ${e2fmt(c.t)}${c.again ? ` <button class="btn small outline" data-action="cond-again" data-c="${escapeHtml(c.n)}" title="A rule gives you ${escapeHtml(c.n)} again">Take again</button>` : ""}</div>`).join("") + auto;
-  const card = (title, body, cls = "") => `<section class="tv-card ${cls}"><h2 class="tv-h">${title}</h2>${body}</section>`;
+  const card = (title, body, cls = "", side = "") => `<section class="tv-card ${cls}"><div class="tv-hrow"><h2 class="tv-h">${title}</h2>${side}</div>${body}</section>`;
   const items = atHandRows({ skip: a }).itemRows;
   sectionsOffBoard = "body";
   const trackers = (s.custom.trackers || []).length ? SHEET_SECTIONS.trackers() : "";
@@ -12382,7 +12428,7 @@ function drawPlay() {
       <div class="row tv-xp"><span class="label">Experience</span>${pips("e2.xp", 5, "Experience")}${withTip('<span class="label">Failures</span>', "**Experience from Failures.** Tick one when a Failure marks Experience: it marks the track too. Two a Session at most.")}${pips("e2.failXp", 2, "Experience from Failures")}</div>
       <div class="row tv-session"><button class="btn small" data-action="new-scene">${ico("scene")} New Scene</button><button class="btn small" data-action="breather">${ico("wind")} Breather…</button><button class="btn small" data-action="make-camp">${ico("camp")} Camp…</button><button class="btn small" data-action="end-session">${ico("moon")} End Session…</button><button class="btn small outline" data-action="play-toggle" data-keep="1">✕ Full sheet</button></div></div>
     <div class="tv-grid"><div class="tv-side">${card("HP &amp; Strain", hp, e2DebOn().length ? "wounded" : "")}${card("Conditions", condHtml)}${items ? card("Items", `<div class="tv-list">${items}</div>`, "tv-late") : ""}${trackers ? card("Trackers", trackers, "tv-late") : ""}</div>
-    <div class="tv-mainc">${card("Dice", `<div id="playDice">${playDiceHtml()}</div>`)}${card("Moves", playMovesHtml(), "tv-moves")}</div></div>`;
+    <div class="tv-mainc">${card("Dice", `<div id="playDice">${playDiceHtml()}</div>`)}${card("Moves", playMovesHtml(), "tv-moves", isRO() ? "" : `<button class="btn small${playEdit ? "" : " outline"}" data-action="play-edit" aria-pressed="${playEdit}">${playEdit ? "Done" : "Choose Moves"}</button>`)}</div></div>`;
 }
 
 function drawSheet() {
@@ -17526,7 +17572,10 @@ document.addEventListener("click", e => {
     case "moves-full": { prefs.movesFull = !prefs.movesFull; window.bhMovesFull = prefs.movesFull; store.set("bh-ui", prefs); render(); break; }
     case "cond-view": { prefs.condView = el.dataset.to; store.set("bh-ui", prefs); packBoard(); break; }
     case "play-toggle": togglePlay(); break;
-    case "play-pick": playPick = el.dataset.g; playQ = ""; render(); break;
+    case "play-edit": playEdit = !playEdit; playPick = ""; playQ = ""; render(); break;
+    case "play-pin": playSet(el.dataset.n, el.dataset.name, !!el.dataset.on); changed(true); setStatus(el.dataset.on ? `${el.dataset.name} shows in Play` : `${el.dataset.name} is out of Play`); break;
+    case "play-all": { const all = playOwn(() => "", true).map(x => x.name); s.playHide = (s.playHide || []).filter(n => !all.includes(n)); if (!el.dataset.on) s.playHide.push(...all); changed(true); break; }
+    case "play-pick": playEdit = false; playPick = el.dataset.g; playQ = ""; render(); break;
     case "play-train": { const i = el.dataset.i, on = String(rollerState.e2train ?? "") === i; rollerState.e2train = on ? "" : i; playDice(); redrawRollerIfOpen(); break; }
     case "play-trait": { const i = +el.dataset.i, on = rollerState.e2pers && rollerState.e2persI === i; Object.assign(rollerState, { e2pers: !on, e2persI: i }); playDice(); redrawRollerIfOpen(); break; }
     case "glance-toggle": { prefs.hideGlance = !prefs.hideGlance; store.set("bh-ui", prefs); render(); break; }
@@ -18814,7 +18863,7 @@ function gmAction(a, el) {
 document.addEventListener("input", e => {
   const t = e.target;
   if (t.matches?.("textarea.grow")) autoGrow(t);
-  if (t.id === "playSearch") { playQ = t.value; redrawKeepingCaret(t); return; }
+  if (t.id === "playSearch") { playQ = t.value; playEdit = false; redrawKeepingCaret(t); return; }
   if (t.dataset?.e2Search) { listSearch.e2moves = t.value; redrawKeepingCaret(t); return; }
   if (t.id === "editValue" && t.tagName === "TEXTAREA") {
     const pv = $("#editPreview");
@@ -19017,6 +19066,7 @@ document.addEventListener("change", e => {
     return;
   }
 
+  if (t.id === "playAdd" && t.value) { playSet(t.value, findMove(t.value)?.name || t.value, true); changed(true); return; }
   if (t.id === "pinMoveSel" && t.value) {
     s.pinMoves = s.pinMoves || [];
     if (!s.pinMoves.includes(t.value)) s.pinMoves.push(t.value);
