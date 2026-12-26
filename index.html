@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798254717709">
+<meta name="bh-build" content="1798254921812">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -771,6 +771,7 @@ table.table th {
 .move-tier { display: flex; gap: 6px; align-items: center; }
 .move-tier .pip { border-color: #fff; }
 .move-tier .pip[aria-pressed="true"] { background: #fff; }
+.move-row > .once-row { grid-column: -2 / -1; }
 .move-row {
   display: grid;
   grid-template-columns: 24px minmax(120px, 185px) 1fr;
@@ -3404,7 +3405,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798254717709"></script>
+<script src="rules.js?v=1798254921812"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4539,7 +4540,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798254717709"></script>
+<script src="cloud.js?v=1798254921812"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -7191,13 +7192,13 @@ function drawStartingMoveSection() {
   // The Artist's version and Level change who listens and how many options you choose, so say what applies now.
   if (s.cls === "artist") { const L = +s.level || 1, ver = e2Version(), n = 2 + (L >= 5) + (L >= 9) + (ver === "Confidant") + !!has("Virtuoso");
     body += `<div class="hint keep art-now"><b>Right now:</b> choose <b>${n}</b> options on a Success. Your audience is ${ver === "Confidant" ? "1 person next to you, and you" : has("Standing Ovation") ? "everyone within Field (12 steps)" : "everyone within Room (6 steps)"}.</div>`; }
-  /** A Way's option: a list in groups, your own, and every option with its text to read before choosing. */
+  /** A Way's Method: a list in groups, your own, and every Method with its text to read before choosing. */
   const way = (path, opts, name, readAll = true) => {
     const cur = getField(path) || "", o = opts.find(x => x.name === cur), groups = [...new Set(opts.map(x => x.g || ""))], txt = x => formatRules(x.text).replace(/^<p>|<\/p>$/g, "");
     const list = g => opts.filter(x => (x.g || "") === g).map(x => `<option${x.name === cur ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("");
-    return `<select class="write pick-sel" data-path="${path}" data-redraw="1" aria-label="${escapeHtml(name)}"><option value="">Choose what it does…</option>${groups.map(g => g ? `<optgroup label="${escapeHtml(g)}">${list(g)}</optgroup>` : list(g)).join("")}${ownOpt(cur)}</select>`
+    return `<select class="write pick-sel" data-path="${path}" data-redraw="1" aria-label="${escapeHtml(name)}"><option value="">Choose a Method…</option>${groups.map(g => g ? `<optgroup label="${escapeHtml(g)}">${list(g)}</optgroup>` : list(g)).join("")}${ownOpt(cur)}</select>`
       + (o ? `<div class="pick-text"><b>${escapeHtml(o.name)}.</b> ${txt(o)}</div>${onceTick(o.name, o.text)}` : ownBox(cur, path.replace("move.fields.", "move.ownpick."), "Write what it does, and agree it with the Oracle"))
-      + (!readAll ? "" : `<details class="way-all"><summary>Read all ${opts.length} options</summary>${groups.map(g => `${g ? `<div class="label">${escapeHtml(g)}</div>` : ""}${opts.filter(x => (x.g || "") === g).map(x => `<p><b>${escapeHtml(x.name)}.</b> ${txt(x)}</p>`).join("")}`).join("")}</details>`);
+      + (!readAll ? "" : `<details class="way-all"><summary>Read all ${opts.length} Methods</summary>${groups.map(g => `${g ? `<div class="label">${escapeHtml(g)}</div>` : ""}${opts.filter(x => (x.g || "") === g).map(x => `<p><b>${escapeHtml(x.name)}.</b> ${txt(x)}</p>`).join("")}`).join("")}</details>`);
   };
   move.blocks.forEach((b, i) => {
     // A block with its own key keeps its answers when the blocks around it change.
@@ -7295,8 +7296,8 @@ function drawStartingMoveSection() {
 
     if (b.ctl === "way") {
       pickHtml = field(b.ph || "What it looks like") + way(`move.fields.${fk}p`, (b.opts || []).filter(o => !noClassArts() || o.name !== state.fields?.[fk + "q"]), stripMarks(b.label))
-        // An Untaught Conduit has a second option on each Way.
-        + (noClassArts() ? `<div class="label">Second option</div>` + way(`move.fields.${fk}q`, (b.opts || []).filter(o => o.name !== state.fields?.[fk + "p"]), stripMarks(b.label) + ", second option", false) : "")
+        // An Untaught Conduit has a second Method on each Way.
+        + (noClassArts() ? `<div class="label">Second Method</div>` + way(`move.fields.${fk}q`, (b.opts || []).filter(o => o.name !== state.fields?.[fk + "p"]), stripMarks(b.label) + ", second Method", false) : "")
         // Text saved for an Aspects box shows once, on the first Way, until it's cleared.
         + (fk === "w1" && String(state.fields?.[2] ?? "").trim() ? `<div class="hint keep">Your note: ${escapeHtml(String(state.fields[2]).trim())} <button class="btn small outline" data-action="clear-field" data-path="move.fields.2">Clear</button></div>` : "")
         + (editingRules ? `<details class="gm-bar" style="display:block"><summary>Edit the options</summary>${(b.opts || []).map((x, j) => `<div><b>${escapeHtml(x.name)}</b>${ruleText(`${base}.blocks.${i}.opts.${j}.text`)}</div>`).join("")}</details>` : "");
@@ -7310,10 +7311,10 @@ function drawStartingMoveSection() {
 
   if (k.id === "conduit") {
     const ways = move.blocks.filter(b => b.ctl === "way"), all = ways.flatMap(b => b.opts || []), F = state.fields || {}, keys = ways.map(b => b.k + "p");
-    // Options beyond the first three: one from the Single-Minded version, one from the Another Way Feat.
+    // Methods beyond the first three: one from the Single-Minded version, one from the Another Way Feat.
     const extra = (title, key, other) => {
       const taken = [...keys, other, ...(noClassArts() ? ways.map(b => b.k + "q") : [])].map(x => F[x]);
-      return `<div class="move-heading">${title}</div><div class="move-row has-write no-ctl"><span></span><span class="row-label">Your extra option</span><div class="stack">${textBox(`move.fields.${key}`, 'placeholder="What it looks like"')}${way(`move.fields.${key}p`, all.filter(o => !taken.includes(o.name)), title)}</div></div>`;
+      return `<div class="move-heading">${title}</div><div class="move-row has-write no-ctl"><span></span><span class="row-label">Your extra Method</span><div class="stack">${textBox(`move.fields.${key}`, 'placeholder="What it looks like"')}${way(`move.fields.${key}p`, all.filter(o => !taken.includes(o.name)), title)}</div></div>`;
     };
     if (ver === "Arcanist" && keys.every(x => F[x])) body += `<div class="hint bad">An Arcanist casts in 2 Ways. Clear 1 of the 3.</div>`;
     if (ver === "Single-Minded") body += extra("Single-Minded", "w5", "w4p");
@@ -7408,6 +7409,7 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
       + `<span>${tick}</span>`
       + `<span class="row-label-pin">${ruleText(`ref.classes.${ki}.extras.${si}.blocks.${bi}.label`, { line: true, tag: "span", cls: "row-label" })}${b.label && !sec.ref ? pinBtn(`cls:${k.id}|${si}|${bi}`, stripMarks(b.label)) : ""}</span>`
       + `${ruleText(`ref.classes.${ki}.extras.${si}.blocks.${bi}.md`)}`
+      + (k.id === "conduit" && b.ctl === "check" && getField(tp(bi)) ? onceTick(stripMarks(b.label), b.md) : "")
       + `</div>`;
   }).join("");
 
@@ -12021,7 +12023,7 @@ function e2PickList(name) {
 function e2PickNote(x) {
   if (x.name === "Another Way" && sheet().cls === "conduit") {
     const f = sheet().move?.fields || {}, way = f.w4p === OWN_PICK ? "My own" : f.w4p, look = String(f.w4 || "").trim();
-    return `<div class="row pick-note"><span class="label">Your choice</span>${way || look ? `<b>${escapeHtml(way || "No option yet")}</b>${look ? `<span>${escapeHtml(look)}</span>` : ""}` : `<span>none yet</span>`}<button class="btn small outline" data-action="guide-go" data-t="sheet" data-sec="startingMove">${way || look ? "Change" : "Choose"} it in Living Power</button></div>`;
+    return `<div class="row pick-note"><span class="label">Your choice</span>${way || look ? `<b>${escapeHtml(way || "No Method yet")}</b>${look ? `<span>${escapeHtml(look)}</span>` : ""}` : `<span>none yet</span>`}<button class="btn small outline" data-action="guide-go" data-t="sheet" data-sec="startingMove">${way || look ? "Change" : "Choose"} it in Living Power</button></div>`;
   }
   if (x.name === "Your Price" && sheet().cls === "conduit") {
     const f = sheet().move?.fields || {}, own = String(f[5] || "").trim(), price = f[4] === OWN_PICK || !f[4] ? own : f[4];
@@ -18396,12 +18398,12 @@ function makerSteps() {
       // An Arcanist casts in 2 Ways, so the third isn't asked once 2 are set.
       if (ver === "Arcanist" && !wayDone(b) && ways.filter(wayDone).length >= 2) return;
       const sl = slots(noClassArts() ? [`move.fields.${b.k}p`, `move.fields.${b.k}q`] : [`move.fields.${b.k}p`]), opts = asOpts(b.opts || []);
-      add({ id: "way" + b.k, q: `${b.label}: what does your magic do?`, help: `Choose ${sl.n}${ver === "Arcanist" ? ". An Arcanist has only 2 of the 3 Ways, so you can skip this one" : ""}. Then say what it looks like.`, name: b.label, ...sl, opts, sugg: best(opts, sl.n), more: [{ path: `move.fields.${b.k}`, label: "What it looks like", ph: b.ph || "" }] });
+      add({ id: "way" + b.k, q: `${b.label}: what does your magic do?`, help: `Choose ${sl.n} ${makerMany("Method", sl.n)}${ver === "Arcanist" ? ". An Arcanist has only 2 of the 3 Ways, so you can skip this one" : ""}. Then say what it looks like.`, name: b.label, ...sl, opts, sugg: best(opts, sl.n), more: [{ path: `move.fields.${b.k}`, label: "What it looks like", ph: b.ph || "" }] });
     }
   });
   if (ver === "Single-Minded" && ways.length) {
     const opts = asOpts(ways.flatMap(b => b.opts || []).filter(o => !ways.some(b => F[b.k + "p"] === o.name))), sl = slots(["move.fields.w5p"]);
-    add({ id: "way5", q: "Choose 1 more thing your magic does", help: "A Single-Minded Conduit has a second option for 1 Way.", name: "Extra option", ...sl, opts, sugg: best(opts, 1) });
+    add({ id: "way5", q: "Choose 1 more Method", help: "A Single-Minded Conduit has a second Method for 1 Way.", name: "Extra Method", ...sl, opts, sugg: best(opts, 1) });
   }
   const schools = s.cls === "weaver" ? (mv.blocks || []).map((b, i) => b.t === "row" && b.ctl === "check" ? [i, stripMarks(b.label), b.md] : 0).filter(Boolean) : [];
   if (schools.length) {
