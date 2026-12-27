@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798330203438">
+<meta name="bh-build" content="1798341716726">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3492,7 +3492,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798330203438"></script>
+<script src="rules.js?v=1798341716726"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4627,7 +4627,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798330203438"></script>
+<script src="cloud.js?v=1798341716726"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -13548,7 +13548,7 @@ function e2Speed(s = sheet()) {
 }
 function e2SpeedHtml() {
   const n = e2Speed(), rider = sheet().cls === "rider";
-  return `<div class="row e2-speed"><span class="sp-ico">${rbIco("boot")}</span>${withTip('<span class="label">Stride</span>', `**Stride.** How far you move with 1 *Reposition*: ${n} step${n === 1 ? "" : "s"}. A step is the next space on the map. Mark 1 Strain to move that far again. Rough ground counts as 2 steps for each 1. Being Prone or Encumbered makes your Stride 1 step.`)}<b class="sp-n">${n} step${n === 1 ? "" : "s"}</b><span class="sp-say">each <i>Reposition</i>, or ${2 * n} with 1 Strain</span>${rider ? `<label class="row sp-ride">${tickBox("e2.riding", false, "Riding your Mount")}<span>Riding</span></label>` : ""}${plusStep("speed", "Stride change", "**Stride change.** If something makes you faster or slower, change it here.")}</div>`;
+  return `<div class="row e2-speed"><span class="sp-ico">${rbIco("boot")}</span>${withTip('<span class="label">Stride</span>', `**Stride.** How far you move with 1 *Reposition*: ${n} step${n === 1 ? "" : "s"}. A step is the next space on the map. Mark 1 Strain to move that far again. Rough ground counts as 2 steps for each 1. You can jump a gap up to 2 steps wide, or up 1 step, for free. Being Prone or Encumbered makes your Stride 1 step.`)}<b class="sp-n">${n} step${n === 1 ? "" : "s"}</b><span class="sp-say">each <i>Reposition</i>, or ${2 * n} with 1 Strain</span>${rider ? `<label class="row sp-ride">${tickBox("e2.riding", false, "Riding your Mount")}<span>Riding</span></label>` : ""}${plusStep("speed", "Stride change", "**Stride change.** If something makes you faster or slower, change it here.")}</div>`;
 }
 /** Strain: 3 boxes that some rules spend instead of a Condition. The Stamina Talent adds a fourth. */
 const e2StrainMax = () => Math.max(0, 3 + ((sheet()?.talents || []).includes("Stamina") ? 1 : 0) + plusOf("strain"));
