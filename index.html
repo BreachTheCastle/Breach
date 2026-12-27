@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798355101455">
+<meta name="bh-build" content="1798355781239">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3492,7 +3492,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798355101455"></script>
+<script src="rules.js?v=1798355781239"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4627,7 +4627,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798355101455"></script>
+<script src="cloud.js?v=1798355781239"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -7991,7 +7991,8 @@ function n2Calc(n) {
 }
 /** How hard a fight is, by the points on the Enemies page. foes: stat blocks (a Mob is one). party: the #Players' Levels. */
 const FIGHT_COST = { mob: 2, foe: 2, elite: 3, boss: 10 };
-const FIGHT_PER = [3, 4, 5];   // points for each #Player: Easy, Hard, Deadly
+/** The most points n #Players can take in an Easy, a Hard and a Deadly fight: the table on the Enemies page. */
+const fightMax = n => [3 * n, Math.max(3 * n + 1, 4 * n - Math.ceil(n / 4)), 5 * n - Math.floor(n / 2.5)];
 function fightRating(foes, party) {
   if (!foes || !foes.length || !party || !party.length) return null;
   const lv = Math.round(party.reduce((a, b) => a + (+b || 1), 0) / party.length), n = party.length;
@@ -8002,7 +8003,7 @@ function fightRating(foes, party) {
     const more = Math.max(0, Math.floor(c.hp / usual.hp) - 1) + Math.max(0, dmg - usual.dmg);
     return sum + FIGHT_COST[rank] + more * (c.boss ? 3 : 1);
   }, 0);
-  const [easy, hard, deadly] = FIGHT_PER.map(x => (x + (lv >= 10 ? 1 : 0)) * n), over = points > deadly;
+  const [easy, hard, deadly] = fightMax(n).map(x => x + (lv >= 10 ? n : 0)), over = points > deadly;
   const word = points <= easy ? "Easy" : points <= hard ? "Hard" : "Deadly", who = `${n} player${n === 1 ? "" : "s"}`;
   const why = over ? `${points} points, and ${who} can take ${deadly} at most. Leave them a way out.`
     : `${points} points. For ${who}, Easy is up to ${easy}, Hard up to ${hard} and Deadly up to ${deadly}.`;
