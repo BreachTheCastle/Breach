@@ -272,7 +272,7 @@ function flush() {
 
 /* ---------- Where things are ---------- */
 const topOf = k => A.fl(k) * FLOOR + (+model.cells[k]?.e || 0) * STEP - (model.cells[k]?.k === "water" ? 0.12 : 0);
-const at3 = k => { const p = A.xy(k); return { x: p.x * U, z: p.y * U, y: topOf(k) }; };
+const at3 = k => { if (typeof k === "object") return k; const p = A.xy(k); return { x: p.x * U, z: p.y * U, y: topOf(k) }; };
 const PAPER = /^#?(f3e3c3)$/i, STONE = "#a3988a";
 /** What the ground is made of, guessed from its color: grass, earth, or paving stones. */
 function groundOf(x, g) {
@@ -407,9 +407,10 @@ function people(m, fresh) {
   for (const t of list) {
     keep.add(t.id); const look = JSON.stringify([t.kind, t.name, t.pic ? t.pic.length + t.pic.slice(-24) : "", t.cut ? t.cut.length + t.cut.slice(-24) : "", t.col, t.color, t.hide, t.sneak, t.icon, t.mini, t.miniLook]); let x = minis.get(t.id);
     if (!x || x.look !== look) { const was = x; if (x) { movers.remove(x.g); x.own.forEach(o => o.dispose()); } x = { ...(was || { p: null, path: [], at: "", yaw: seed(t.id) % 6, lift: 0, lean: 0 }), ...makeMini(t), look }; movers.add(x.g); minis.set(t.id, x); }
-    const mates = by[t.at].filter(o => !(o.s > 1)), n = mates.length, i = mates.indexOf(t), a = i / n * TAU - Math.PI / 2; x.t = t; x.off = n > 1 && i >= 0 ? { x: Math.cos(a) * Math.min(0.34, 0.2 + n * 0.02), z: Math.sin(a) * Math.min(0.34, 0.2 + n * 0.02) } : { x: 0, z: 0 }; x.size = (t.s > 1 ? t.s * (t.kind === "thing" ? 1 : 1.05) : 1) * (n > 1 && i >= 0 ? n > 4 ? 0.5 : n > 2 ? 0.6 : 0.72 : 1);
+    const mates = by[t.at].filter(o => !(o.s > 1) && !o.xy), n = mates.length, i = mates.indexOf(t), a = i / n * TAU - Math.PI / 2, mid = t.xy && A.xy(t.at); x.t = t; x.off = mid ? { x: (t.xy[0] - mid.x) * U, z: (t.xy[1] - mid.y) * U } : n > 1 && i >= 0 ? { x: Math.cos(a) * Math.min(0.34, 0.2 + n * 0.02), z: Math.sin(a) * Math.min(0.34, 0.2 + n * 0.02) } : { x: 0, z: 0 }; x.size = (t.s > 1 ? t.s * (t.kind === "thing" ? 1 : 1.05) : 1) * (n > 1 && i >= 0 ? n > 4 ? 0.5 : n > 2 ? 0.6 : 0.72 : 1);
     if (t.walk && m.live?.on) continue;   // the clock moves this one
-    if (x.at !== t.at) { if (!x.p || fresh || !x.at) { const q = at3(t.at); x.p = { x: q.x + x.off.x, y: q.y, z: q.z + x.off.z }; x.path = []; } else { x.path = drag?.dropped === t.id ? [t.at] : wayTo(m, x.path[x.path.length - 1] || x.at, t.at).reduce((l, k) => (l.push(k), l), [...x.path]); if (x.path.length > 40) x.path = x.path.slice(-1); } x.at = t.at; }
+    const newWay = t.xy && t.way && t.way.id !== x.way && t.way.p?.length > 2; x.way = t.way?.id;   /* a way walked freely, corner by corner */
+    if (x.at !== t.at) { if (!x.p || fresh || !x.at) { const q = at3(t.at); x.p = { x: q.x + x.off.x, y: q.y, z: q.z + x.off.z }; x.path = []; } else { x.path = drag?.dropped === t.id || (t.xy && A.dist(x.at, t.at) <= 2 && !newWay) ? [t.at] : newWay ? [...t.way.p.slice(1, -1).map(p => onGround(p[0], p[1], p[2] || 0, 0)), t.at] : wayTo(m, x.path[x.path.length - 1] || x.at, t.at).reduce((l, k) => (l.push(k), l), [...x.path]); if (x.path.length > 40) x.path = x.path.slice(-1); } x.at = t.at; }
   }
   for (const id of [...minis.keys()]) if (!keep.has(id)) drop(id); if (drag) drag.dropped = ""; flamesFor(m); wake(400);
 }
@@ -444,7 +445,7 @@ function walkStep(dt, t) {
 /* ---------- Marks on the ground: reach, picks, plans, shapes, the ruler ---------- */
 const flatMat = (col, o, add) => new T.MeshBasicMaterial({ color: col, transparent: true, opacity: o, depthWrite: false, side: T.DoubleSide, ...(add ? { blending: T.AdditiveBlending } : {}) });
 function clear(g) { for (const o of [...g.children]) { g.remove(o); if (o.geometry && !o.userData.keep) o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); if (o.material) o.material.dispose(); } }
-function marks(to, keys, col, o, kind = "flat", s = 0.9, up = 0.02) { keys = keys.filter(k => model.cells[k] || kind === "rim"); if (!keys.length) return; const m = new T.InstancedMesh(kit[kind], flatMat(col, o), keys.length); m.userData.keep = true; keys.forEach((k, i) => { const p = at3(k); m.setMatrixAt(i, tmpM.makeScale(s, 1, s).setPosition(p.x, p.y + up, p.z)); }); m.frustumCulled = false; m.renderOrder = 2; to.add(m); return m; }
+function marks(to, keys, col, o, kind = "flat", s = 0.9, up = 0.02) { keys = keys.filter(k => typeof k === "object" || model.cells[k] || kind === "rim"); if (!keys.length) return; const m = new T.InstancedMesh(kit[kind], flatMat(col, o), keys.length); m.userData.keep = true; keys.forEach((k, i) => { const p = at3(k); m.setMatrixAt(i, tmpM.makeScale(s, 1, s).setPosition(p.x, p.y + up, p.z)); }); m.frustumCulled = false; m.renderOrder = 2; to.add(m); return m; }
 /** A flat ribbon along points, whole or in dashes. */
 function ribbon(to, pts, w, col, o = 0.9, dash = 0) {
   const p = [], put4 = (a, b) => { const dx = b.x - a.x, dz = b.z - a.z, L = Math.hypot(dx, dz) || 1, nx = -dz / L * w / 2, nz = dx / L * w / 2; p.push(a.x + nx, a.y, a.z + nz, b.x + nx, b.y, b.z + nz, b.x - nx, b.y, b.z - nz, a.x + nx, a.y, a.z + nz, b.x - nx, b.y, b.z - nz, a.x - nx, a.y, a.z - nz); };
@@ -452,19 +453,22 @@ function ribbon(to, pts, w, col, o = 0.9, dash = 0) {
   const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(p, 3)); const m = new T.Mesh(g, flatMat(col, o)); m.renderOrder = 4; m.frustumCulled = false; to.add(m); return m;
 }
 const onGround = (x, y, f = 0, up = 0.035) => { const k = A.at(x, y, f), c = model.cells[k]; return { x: x * U, z: y * U, y: (c ? topOf(k) : f * FLOOR) + up }; };
+/** Where someone really stands, which is seldom the middle of a space. */
+const spotOf = t => t.xy ? onGround(t.xy[0], t.xy[1], A.fl(t.at), 0) : at3(t.at);
 /** An arrow through the air, from one figure to another. */
 function arrow(to, a, b, col) { const n = 14, pts = [], h = 0.45 + Math.hypot(b.x - a.x, b.z - a.z) * 0.12; for (let i = 0; i <= n; i++) { const t = 0.06 + 0.86 * i / n; pts.push({ x: mix(a.x, b.x, t), z: mix(a.z, b.z, t), y: mix(a.y, b.y, t) + 0.6 + Math.sin(t * Math.PI) * h }); } ribbon(to, pts, 0.09, col, 0.92); const e = pts[n], q = pts[n - 1], tip = new T.Mesh(cone(0.11, 0.26, 10), flatMat(col, 0.95)); tip.position.set(e.x, e.y, e.z); tip.quaternion.setFromUnitVectors(UP, new V3(e.x - q.x, e.y - q.y, e.z - q.z).normalize()); tip.renderOrder = 4; to.add(tip); }
 function overlays(m) {
-  const X = A.extra(m, who), F = m.floor || 0, id = sig + JSON.stringify([X, m.shapes, m.pen.length, m.pen.at(-1)?.p.length, m.texts, m.areas.map(a => [a.name, a.hide]), m.tokens.map(t => [t.id, t.at, t.turn])]); if (id === overSig) return; overSig = id; clear(over); const here = [...shownSet].filter(k => A.fl(k) === F), by = i => m.tokens.find(t => t.id === i);
+  const X = A.extra(m, who), F = m.floor || 0, id = sig + JSON.stringify([X, m.shapes, m.pen.length, m.pen.at(-1)?.p.length, m.texts, m.areas.map(a => [a.name, a.hide]), m.tokens.map(t => [t.id, t.at, t.xy, t.turn])]); if (id === overSig) return; overSig = id; clear(over); const here = [...shownSet].filter(k => A.fl(k) === F), by = i => m.tokens.find(t => t.id === i);
   const near = Object.keys(X.reach || {}).filter(k => A.fl(k) === F); marks(over, near.filter(k => !X.reach[k].far), "#3aa8ff", 0.22); marks(over, near.filter(k => !X.reach[k].far), "#9bd6ff", 0.7, "rim", 0.97, 0.022); marks(over, near.filter(k => X.reach[k].far), "#7cc4ff", 0.13);
+  for (const [l, c, o, w] of [[X.area?.far, "#ffd766", 0.75, 0.05], [X.area?.near, "#8fd2ff", 0.95, 0.075]]) for (const p of l || []) ribbon(over, [...p, p[0]].map(q => onGround(q[0], q[1], F, 0.05)), w, c, o);   /* where they can walk */
   if (m.cells[X.sel]) marks(over, [X.sel], "#ffb52e", 0.95, "rim", 1, 0.028);
   spots = []; for (const a of m.areas) { if (a.hide || !a.name) continue; const l = Object.keys(a.cells).filter(k => A.fl(k) === F && m.cells[k] && m.cells[k].k !== "wall").map(at3); if (!l.length) continue; const cx = l.reduce((s, p) => s + p.x, 0) / l.length, cz = l.reduce((s, p) => s + p.z, 0) / l.length, at = l.reduce((b, p) => Math.hypot(p.x - cx, p.z - cz) < Math.hypot(b.x - cx, b.z - cz) ? p : b); spots.push({ t: a.name, c: "fs-3a", x: at.x, y: at.y + 0.05, z: at.z, far: 70 }); }
   for (const k of here) if (m.cells[k].n) { const p = at3(k); spots.push({ t: m.cells[k].n.slice(0, 24), c: "fs-3p", x: p.x, y: p.y + 0.05, z: p.z + 0.3, far: 24 }); }
   for (const t of m.texts) if ((+t.f || 0) === F && t.t) { const p = onGround(+t.x, +t.y, F, 0.04), w = wordPlane(t.t, [0.24, 0.36, 0.58, 0.95][clamp(+t.s || 2, 1, 4) - 1], A.col(t.col, "#fff4dc")); w.position.set(p.x, p.y, p.z); if (t.hide) w.material.opacity = 0.5; over.add(w); }
   for (const s of m.shapes) if ((+s.f || 0) === F) { const c = A.col(s.col, "#e0402e"), l = here.filter(k => A.inShape(s, k)); marks(over, l, c, s.hide ? 0.16 : 0.34, "flat", 0.98, 0.024); marks(over, l, c, s.hide ? 0.3 : 0.75, "rim", 0.99, 0.026); }
   for (const s of m.pen) if ((+s.f || 0) === F && s.p?.length > 3) { const l = []; for (let i = 0; i < s.p.length; i += 2) l.push(onGround(s.p[i], s.p[i + 1], F)); ribbon(over, l, 0.075, A.col(s.col, "#c0392b")); }
-  for (const [i, p] of Object.entries(m.plans || {})) { const t = by(i); if (!t?.at || !p.at || p.at === t.at || !m.cells[p.at]) continue; const c = A.col(t.col, A.col(t.color, "#3d5a80")), l = [t.at, ...wayTo(m, t.at, p.at)].map(k => { const q = at3(k); return { x: q.x, y: q.y + 0.045, z: q.z }; }); ribbon(over, l, 0.1, "#ffffff", 0.85, 0.32); ribbon(over, l.map(q => ({ ...q, y: q.y + 0.004 })), 0.06, c, 1, 0.32); marks(over, [p.at], c, 0.55, "flat", 0.8, 0.03); marks(over, [p.at], "#ffffff", 0.95, "rim", 0.86, 0.034); }
-  for (const [f, t] of X.aims || []) { const a = by(f), b = by(t); if (a?.at && b?.at && A.fl(a.at) === F && a.at !== b.at) arrow(over, at3(a.at), at3(b.at), "#ff3b26"); }
+  for (const [i, p] of Object.entries(m.plans || {})) { const t = by(i); if (!t?.at || !p.at || p.at === t.at || !m.cells[p.at]) continue; const c = A.col(t.col, A.col(t.color, "#3d5a80")), l = [t.at, ...wayTo(m, t.at, p.at)].map(k => { const q = at3(k); return { x: q.x, y: q.y + 0.045, z: q.z }; }), end = p.to ? onGround(p.to[0], p.to[1], A.fl(p.at), 0) : p.at; if (t.xy) l[0] = onGround(t.xy[0], t.xy[1], A.fl(t.at), 0.045); if (p.to) l[l.length - 1] = { ...end, y: end.y + 0.045 }; ribbon(over, l, 0.1, "#ffffff", 0.85, 0.32); ribbon(over, l.map(q => ({ ...q, y: q.y + 0.004 })), 0.06, c, 1, 0.32); const s = p.to ? 0.55 : 0.8; marks(over, [end], c, 0.55, "flat", s, 0.03); marks(over, [end], "#ffffff", 0.95, "rim", s + 0.06, 0.034); }
+  for (const [f, t] of X.aims || []) { const a = by(f), b = by(t); if (a?.at && b?.at && A.fl(a.at) === F && a.at !== b.at) arrow(over, spotOf(a), spotOf(b), "#ff3b26"); }
   if (X.mind) { const a = X.mind, p = at3(a.from), q = at3(a.to); if (a.to !== a.from) { ribbon(over, [a.from, ...wayTo(m, a.from, a.to)].map(k => { const z = at3(k); return { x: z.x, y: z.y + 0.05, z: z.z }; }), 0.09, "#e0301e", 0.95, 0.32); marks(over, [a.to], "#e0301e", 0.5); } if (a.aim) arrow(over, a.to === a.from ? p : q, at3(a.aim), "#ff3b26"); }
   const turn = m.tokens.find(t => t.turn && t.at); over.userData.turn = turn?.id || ""; wake();
 }
@@ -473,6 +477,7 @@ let ruleSig = "", spots = [], spotEls = [];
 function pointerMarks() {
   if (!model) return; const X = A.hand(who, hover), id = JSON.stringify(X); if (id === ruleSig) return; ruleSig = id; clear(live2); rule.textContent = ""; rule.hidden = true;
   if (X.keys?.length) { marks(live2, X.keys.filter(k => model.cells[k]), X.col, 0.45, "flat", 0.95, 0.03); marks(live2, X.keys, X.col, 0.95, "rim", 1, 0.034); }
+  if (X.path?.p.length > 1) { const c = ["#ffffff", "#ffd766", "#ff7a5c"][X.path.far] || "#ffffff", l = X.path.p.map(q => onGround(q[0], q[1], q[2] || 0, 0.06)), e = l[l.length - 1]; ribbon(live2, l, 0.08, c, 0.95, 0.22); marks(live2, [{ ...e, y: e.y - 0.03 }], c, 0.9, "rim", 0.6, 0.034); rule.hidden = false; rule.textContent = X.path.say; rule._p = new V3(e.x, e.y + 0.45, e.z); }
   if (X.side) { const s = A.side(X.side); if (s) ribbon(live2, [onGround(s[0], s[1], model.floor || 0, 0.06), onGround(s[2], s[3], model.floor || 0, 0.06)], 0.16, "#ffb52e"); }
   if (X.rule) { const a = at3(X.rule.a), b = at3(X.rule.b); ribbon(live2, [{ ...a, y: a.y + 0.06 }, { ...b, y: b.y + 0.06 }], 0.09, "#58b8ff", 0.95, 0.3); rule.hidden = false; rule.textContent = X.rule.say; rule._p = new V3(b.x, b.y + 0.5, b.z); }
   wake();
@@ -595,7 +600,7 @@ function listen() {
   });
   const up = e => {
     fingers.delete(e.pointerId); const g = drag; if (!g) return; e.stopPropagation(); if (g.do === "two") { if (!fingers.size) drag = null; return; } drag = null; if (g.id) A.ruler(who, "", ""); if (e.type === "pointercancel") { wake(); return; }
-    if (g.id && g.moved) { const el = document.elementFromPoint(e.clientX, e.clientY), over2 = host.contains(el); drag = { dropped: g.id }; const x = minis.get(g.id); if (x) x.path = []; A.drop(g.id, over2 ? g.k : "", over2 ? "" : el); drag = null; pointerMarks(); wake(); return; }
+    if (g.id && g.moved) { const el = document.elementFromPoint(e.clientX, e.clientY), over2 = host.contains(el); drag = { dropped: g.id }; const x = minis.get(g.id); if (x) x.path = []; A.drop(g.id, over2 ? g.k : "", over2 ? "" : el, { x: g.x / U, y: g.z / U }); drag = null; pointerMarks(); wake(); return; }
     if (g.do === "orbit" && !g.moved && g.p) { A.menu?.(who, { x: g.p.x, y: g.p.y, k: g.p.k }, g.hit, e.clientX, e.clientY); return; }
     if (g.tap && !g.moved) A.tap(who, { x: g.p.x, y: g.p.y, k: g.p.k }, g.hit);
   };
