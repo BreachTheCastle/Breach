@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+ <defs>
+  <radialGradient id="bg" cx=".5" cy=".46" r=".72"><stop offset="0" stop-color="#2a3f8f"/><stop offset=".55" stop-color="#101d4c"/><stop offset="1" stop-color="#070b1f"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset=".45" stop-color="#e2b650"/><stop offset="1" stop-color="#8e6420"/></linearGradient>
+  <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3231c"/><stop offset="1" stop-color="#4e1010"/></linearGradient>
+  <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff9a2e"/><stop offset=".6" stop-color="#ffd86b"/><stop offset="1" stop-color="#fff6d6"/></linearGradient>
+ </defs>
+ <rect width="512" height="512" fill="url(#bg)"/>
+ <circle cx="256" cy="256" r="240" fill="url(#glow)" opacity=".55"/>
+ <path d="M256 416C150 336 96 274 96 204c0-52 38-88 84-88 32 0 60 17 76 46 16-29 44-46 76-46 46 0 84 36 84 88 0 70-54 132-160 212z" fill="url(#red)" stroke="url(#gold)" stroke-width="20" stroke-linejoin="round"/>
+ <path d="M262 176c8 42 58 62 58 114 0 40-28 66-64 66s-64-26-64-64c0-30 18-46 26-70 10 10 14 20 16 32 18-20 30-44 28-78z" fill="url(#fl)"/>
+ <path d="M258 262c4 20 26 30 26 54 0 18-12 30-28 30s-28-12-28-29c0-22 24-32 30-55z" fill="#fffbe9"/>
+</svg>

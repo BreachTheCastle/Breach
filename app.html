@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1026">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brightheart">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>Get Brightheart</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="app/icon-192.png">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700&display=swap">
+<style>
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: #0b1026; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; color: #f4ead3; font: 18px/1.5 Alegreya, Georgia, serif; background: radial-gradient(90% 60% at 50% 0, #22336f, #0b1026 75%) no-repeat; padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom)); display: grid; place-items: center; }
+main { width: min(560px, 100%); text-align: center; }
+main > img { width: 116px; height: 116px; display: block; margin: 0 auto 14px; }
+h1 { font: 700 38px/1.15 Cinzel, Georgia, serif; margin: 0 0 8px; color: #f0d58a; }
+h2 { font: 700 20px/1.3 Cinzel, Georgia, serif; margin: 0 0 6px; color: #f0d58a; }
+p { margin: 0 0 12px; }
+.box { text-align: left; background: #131b3d; border: 1px solid #3a4680; border-radius: 12px; padding: 18px 20px; margin-top: 18px; }
+.btn { display: block; width: 100%; font: 700 20px/1.2 Alegreya, Georgia, serif; text-align: center; text-decoration: none; color: #1f1504; background: #e2b650; border: 0; border-radius: 10px; padding: 15px 20px; margin: 4px 0 12px; cursor: pointer; }
+.btn:hover { background: #f0d58a; }
+.btn.plain { background: none; color: #f0d58a; border: 1px solid #c9a24a; font-size: 17px; padding: 11px 16px; }
+.btn:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+ol { margin: 0 0 12px; padding-left: 24px; } li { margin: 4px 0; }
+.small { font-size: 16px; color: #cdc6b4; } .small:last-child { margin-bottom: 0; }
+a { color: #f0d58a; }
+summary { cursor: pointer; color: #f0d58a; margin-top: 18px; }
+.share { width: 19px; height: 19px; vertical-align: -3px; }
+.bar { height: 10px; border-radius: 6px; background: #1d2750; overflow: hidden; margin: 18px 0 10px; } .bar i { display: block; height: 100%; width: 0; background: #e2b650; transition: width .2s; }
+</style>
+</head>
+<body>
+<main id="load" hidden>
+  <img src="app/icon-512.png" alt="">
+  <h1>Brightheart</h1>
+  <div id="first" hidden>
+    <p id="say" role="status">Getting Brightheart onto this device…</p>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="small">This only happens once. After this, only what changed is fetched.</p>
+    <button class="btn plain" id="now">Open it now and finish in the background</button>
+  </div>
+</main>
+
+<main id="get" hidden>
+  <img src="app/icon-512.png" alt="">
+  <h1>Get Brightheart</h1>
+  <p>The same characters, rules and fights, in an app of its own. It keeps itself up to date.</p>
+
+  <section class="box" data-for="windows">
+    <h2>Windows</h2>
+    <a class="btn" href="https://github.com/BreachTheCastle/Breach/releases/latest/download/Brightheart-Setup.exe">Download for Windows</a>
+    <ol><li>Open the downloaded file.</li><li>If Windows says it protected your PC, press <b>More info</b>, then <b>Run anyway</b>. It says that about any app without a paid certificate.</li><li>Brightheart opens by itself and puts an icon on your desktop.</li></ol>
+    <p class="small">If Windows won't let it run at all, use this instead:</p>
+    <button class="btn plain" data-install>Install from this browser</button>
+  </section>
+
+  <section class="box" data-for="android">
+    <h2>Android</h2>
+    <button class="btn" data-install>Install Brightheart</button>
+    <p class="small">If nothing happens, open this page in Chrome, press the ⋮ menu, then <b>Add to Home screen</b> and <b>Install</b>.</p>
+  </section>
+
+  <section class="box" data-for="iphone">
+    <h2>iPhone and iPad</h2>
+    <ol><li>Open this page in Safari.</li><li>Press Share <svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>. You may have to press <b>⋯</b> first.</li><li>Choose <b>Add to Home Screen</b>. If you see <b>Open as Web App</b>, leave it on.</li><li>Press <b>Add</b>, then open Brightheart from your Home Screen.</li></ol>
+  </section>
+
+  <section class="box" data-for="other">
+    <h2>Mac and Linux</h2>
+    <button class="btn" data-install>Install Brightheart</button>
+    <p class="small">Works in Chrome and Edge. In Safari on a Mac, use <b>File</b>, then <b>Add to Dock</b>.</p>
+  </section>
+
+  <p class="small" id="how" role="status" style="margin-top:14px" hidden></p>
+  <p class="small" style="margin-top:18px">Sign in once inside the app and your characters are there. <a href="./">Stay in the browser</a></p>
+</main>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s), ua = navigator.userAgent;
+const inApp = !!window.BrightheartApp || navigator.standalone === true || matchMedia("(display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui), (display-mode: window-controls-overlay)").matches;
+const ready = "serviceWorker" in navigator ? navigator.serviceWorker.register("sw.js").then(() => navigator.serviceWorker.ready).catch(() => null) : Promise.resolve(null);
+const enter = () => location.replace("./" + location.hash);
+
+async function open() {
+  $("#load").hidden = false; document.title = "Brightheart";
+  const w = (await ready)?.active; if (!w) return enter();
+  const have = await new Promise(ok => { navigator.serviceWorker.addEventListener("message", e => { if (e.data?.bh === "have") ok(e.data.build); }); w.postMessage({ bh: "have" }); setTimeout(() => ok(1), 3000); });
+  if (have) return enter();
+  // First time on this device: fetch the whole copy, and show how far it is.
+  navigator.storage?.persist?.().catch(() => {});
+  $("#first").hidden = false; $("#now").onclick = enter;
+  let tries = 0;
+  navigator.serviceWorker.addEventListener("message", e => {
+    const m = e.data || {};
+    if (m.bh === "progress" && m.total) { $("#bar").style.width = Math.round(m.done / m.total * 100) + "%"; $("#say").textContent = `Getting Brightheart onto this device… ${Math.round(m.done / 1e6)} of ${Math.max(1, Math.round(m.total / 1e6))} MB`; }
+    if (m.bh === "copy") { if (m.ok || ++tries > 2) enter(); else setTimeout(() => w.postMessage({ bh: "sync" }), 2000); }
+  });
+  w.postMessage({ bh: "sync" });
+}
+
+function page() {
+  $("#get").hidden = false;
+  const kind = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1) ? "iphone" : /windows/i.test(ua) ? "windows" : "other";
+  const boxes = [...document.querySelectorAll("[data-for]")], mine = boxes.find(b => b.dataset.for === kind);
+  const more = document.createElement("details"); more.innerHTML = "<summary>Other phones and computers</summary>";
+  boxes[0].before(mine, more); more.append(...boxes.filter(b => b !== mine));
+  let ask = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); ask = e; });
+  const how = t => { $("#how").hidden = false; $("#how").textContent = t; };
+  addEventListener("appinstalled", () => how("Installed. Open Brightheart from your apps."));
+  document.querySelectorAll("[data-install]").forEach(b => b.onclick = async () => {
+    if (ask) { ask.prompt(); await ask.userChoice; ask = null; return; }
+    how(kind === "android" ? "Press the ⋮ menu in Chrome, then Add to Home screen, then Install." : "Open this page in Chrome or Edge and press the install icon at the right end of the address bar. If Brightheart is already installed, open it from your apps.");
+  });
+}
+inApp ? open() : page();
+</script>
+</body>
+</html>
