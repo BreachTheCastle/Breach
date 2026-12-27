@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798343967883">
+<meta name="bh-build" content="1798355101455">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3492,7 +3492,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798343967883"></script>
+<script src="rules.js?v=1798355101455"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4627,7 +4627,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798343967883"></script>
+<script src="cloud.js?v=1798355101455"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -20555,7 +20555,7 @@ const SB_HTML = {
   aim(c) {
     const d = c.d, fam = E2R().dmgTypes?.families || {};
     return (c.card ? `<div class="sb-card rules">${sbLine(c.card.text.split(/\n✷/)[0])}</div>` : "")
-      + `<div class="cm-group"><div class="label">Targets</div><div class="cm-chips">${sbChip("area", "", !c.area, "1 target")}${sbChip("area", "1", c.area, "An area")}</div>${c.area && c.amount ? `<div class="hint keep">Roll once for everyone in it. Extra Successes add nothing.</div>` : ""}</div>`
+      + `<div class="cm-group"><div class="label">Targets</div><div class="cm-chips">${sbChip("area", "", !c.area, "1 target")}${sbChip("area", "1", c.area, "An area")}</div>${c.area && c.amount ? `<div class="hint keep">Roll once for everyone in it.</div>` : ""}</div>`
       + `<div class="cm-group"><div class="label">How far away</div><div class="cm-chips">${R.ranges.map(x => sbChip("range", x.name, d.range === x.name, x.name, `${x.hexes == null ? "As far as you can see" : x.hexes === 0 ? "Close enough to touch" : `Up to ${x.hexes} step${x.hexes === 1 ? "" : "s"}`}.`)).join("")}</div></div>`
       + (c.hit && !c.card ? `<div class="cm-group"><div class="label">What does it do?</div><div class="cm-chips">${sbChip("soft", "", !d.soft, "Deals ᴅᴍɢ")}${sbChip("soft", "1", d.soft, "Binds, blinds or puts to sleep instead")}</div></div>` : "")
       + (c.hit && c.amount ? `<div class="cm-group"><div class="label">Damage type</div><div class="cm-chips">${Object.values(fam).flat().map(x => sbChip("type", x, c.type === x, x)).join("")}</div></div>` : "")
@@ -20595,10 +20595,10 @@ const SB_HTML = {
 };
 /** Before the roll: what each result would do, with this Spell's own numbers. */
 function sbResultsHtml(c) {
-  const D = SB_D(), u = sbUnit(c), rows = [], also = c.useA.find(a => a.fx.also), miss = c.useA.find(a => a.fx.miss), later = c.useA.find(a => a.fx.later), per = c.area || !c.amount || !c.hit || c.dmg >= c.most ? 0 : +D.extra || 0;
+  const D = SB_D(), u = sbUnit(c), rows = [], also = c.useA.find(a => a.fx.also), miss = c.useA.find(a => a.fx.miss), later = c.useA.find(a => a.fx.later);
   if (c.noRoll) return `<div class="callout"><b>It just works.</b> No roll.</div>`;
   if (c.amount) {
-    rows.push(["success", "Success", `<b>${c.dmg} ${u}</b>${per ? `, or <b>${c.dmg + per}</b> with ${D.extraAt} or more Successes` : ""}${c.hit ? ". Choose 1 from the Move's list" : ""}`]);
+    rows.push(["success", "Success", `<b>${c.dmg} ${u}</b>${c.hit ? ". Choose 1 from the Move's list" : ""}`]);
     if (c.hit) rows.push(["triumph", "Critical", `<b>+${+D.crit || 0} ${u}</b> with a Triumph or ${D.critAt || 3} Advantage`]);
     if (!c.card) rows.push(["threat", "Success with Threat", c.hit ? "the same, but a foe within #Step hits you back, or you pay a cost".replace("#", "") : "it works, but you pay a cost"]);
     else if (/half/i.test(moveBlock(c.md, "threat") || "half")) rows.push(["threat", "Success with Threat", `<b>${Math.max(1, Math.floor(c.dmg / 2))} ${u}</b>`]);
@@ -20624,10 +20624,10 @@ const sbList1 = (md, key) => [...(moveBlock(md, key).matchAll(/^- (?:\*([^*\n]+?
 function sbOutcome(c) {
   const D = SB_D(), r = sb.res, n = r.net, ok = r.success, P = sb.picks || [], adv = Math.max(0, n.adv), spends = P.filter(x => x.startsWith("adv:")).length, crit = ok && c.hit && c.amount && (n.triumph > 0 || adv >= (+D.critAt || 3));
   const list = c.hit ? sbList1((E2R().moves || []).find(m => m.name === "Unleash a Spell")?.md || "", "despair") : [], may = (ok && c.hit ? 1 + (adv && !spends ? 1 : 0) : 0) + (+sb.extraPick || 0);
-  const extra = !c.area && c.amount && c.hit && n.succ >= (+D.extraAt || 99) ? +D.extra || 0 : 0, more = list.filter(o => P.includes("one:" + o.name)).reduce((t, o) => t + (/^\+\d+ ᴅᴍɢ/.test(o.text) ? +/\d+/.exec(o.text)[0] : 0), 0), miss = c.useA.find(a => a.fx.miss);
-  const sumUp = c.full + extra + more, capped = c.hit && sumUp > c.most; let total = ok ? Math.min(c.most, sumUp) + (crit ? +D.crit || 0 : 0) : miss && c.amount ? Math.max(1, Math.floor(c.own / 2)) : 0;
+  const more = list.filter(o => P.includes("one:" + o.name)).reduce((t, o) => t + (/^\+\d+ ᴅᴍɢ/.test(o.text) ? +/\d+/.exec(o.text)[0] : 0), 0), miss = c.useA.find(a => a.fx.miss);
+  const sumUp = c.full + more, capped = c.hit && sumUp > c.most; let total = ok ? Math.min(c.most, sumUp) + (crit ? +D.crit || 0 : 0) : miss && c.amount ? Math.max(1, Math.floor(c.own / 2)) : 0;
   const half = ok && c.card && c.amount && n.adv < 0 && /half/i.test(moveBlock(c.md, "threat") || "half"); if (half) total = Math.max(1, Math.floor(total / 2));
-  const sum = !c.amount ? "" : ok ? [capped ? `${c.most}, the most this Spell deals one foe` : `${c.full} from the Spell`, extra && !capped ? `${extra} for ${n.succ} Successes` : "", more && !capped ? `${more} from your choice` : "", crit ? `${D.crit} for the Critical` : "", half ? "halved for the Threat" : ""].filter(Boolean).join(" + ").replace(" + halved", ", halved") : miss ? `half the Spell's own (${miss.name})` : "";
+  const sum = !c.amount ? "" : ok ? [capped ? `${c.most}, the most this Spell deals one foe` : `${c.full} from the Spell`, more && !capped ? `${more} from your choice` : "", crit ? `${D.crit} for the Critical` : "", half ? "halved for the Threat" : ""].filter(Boolean).join(" + ").replace(" + halved", ", halved") : miss ? `half the Spell's own (${miss.name})` : "";
   return { n, ok, adv, crit, list, may, total, sum, spends };
 }
 function sbRollHtml(c) {
