@@ -4,18 +4,20 @@
    How it stays current, with nothing to do at release time:
    - The page itself always comes from the website when there is internet, so a new version shows at once.
    - Every time the page opens or checks version.json, sync() compares the list of published files with the copy and
-     fetches only the ones that changed. The new copy takes over only when every file has arrived and been checked. */
+     fetches only the ones that changed. The new copy takes over only when every file has arrived and been checked.
+   - The 3D map's folder, three/, is big. A device gets it only after it has used the 3D map or the character maker once. */
 const HOME = new URL("./", self.location.href), LOCAL = HOME.hostname === "localhost";
 const LIST = LOCAL ? HOME.href + "__tree.json" : `https://api.github.com/repos/${HOME.hostname.split(".")[0]}/${HOME.pathname.split("/")[1]}/git/trees/main?recursive=1`;
 const FILES = "bh-files", SEEN = "bh-seen", STATE = HOME.href + "__copy";
 const SKIP = p => p.startsWith("second-edition/") || p.endsWith(".md") || p.split("/").some(x => x.startsWith("."));
+const BIG = p => p.startsWith("three/");
 const blobUrl = sha => HOME.href + "__blob/" + sha;
 const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", mjs: "text/javascript; charset=utf-8", json: "application/json", css: "text/css; charset=utf-8", wasm: "application/wasm", webmanifest: "application/manifest+json", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", webp: "image/webp", mp3: "audio/mpeg", glb: "model/gltf-binary" };
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 
-/* ---------- the copy: { build, page, map: { path: sha }, checked } ; page = build of the page last opened ---------- */
+/* ---------- the copy: { build, page, map: { path: sha }, checked, big, bigIn } ; page = build of the page last opened, big = this device uses three/, bigIn = the copy has it ---------- */
 let state = null;
 async function getState() { if (!state) { const r = await (await caches.open(FILES)).match(STATE); state = r ? await r.json() : { build: 0, page: 0, map: null, checked: 0 }; } return state; }
 async function setState(change) { state = { ...await getState(), ...change }; await (await caches.open(FILES)).put(STATE, new Response(JSON.stringify(state))); }
@@ -33,12 +35,12 @@ async function fingerprint(buf) {
 let running = null;
 const sync = force => running = running || doSync(force).catch(e => ({ ok: false, why: String(e?.message || e) })).then(async r => { running = null; await tell({ bh: "copy", ...r }); return r; });
 async function doSync(force) {
-  const s = await getState(), live = +(await (await fetch(HOME.href + "version.json?t=" + Date.now(), { cache: "no-store" })).json()).build;
-  if (s.map && s.build === live && !force && Date.now() - s.checked < 3600e3) return { ok: true, build: s.build };
+  const s = await getState(), big = !!s.big, live = +(await (await fetch(HOME.href + "version.json?t=" + Date.now(), { cache: "no-store" })).json()).build;
+  if (s.map && s.build === live && big === !!s.bigIn && !force && Date.now() - s.checked < 3600e3) return { ok: true, build: s.build };
   const list = await fetch(LIST, { cache: "no-store" });
   if (!list.ok) throw new Error("list " + list.status);
   const map = {}, size = {};
-  for (const f of (await list.json()).tree) if (f.type === "blob" && !SKIP(f.path)) { map[f.path] = f.sha; size[f.sha] = f.size || 0; }
+  for (const f of (await list.json()).tree) if (f.type === "blob" && !SKIP(f.path) && (big || !BIG(f.path))) { map[f.path] = f.sha; size[f.sha] = f.size || 0; }
   const cache = await caches.open(FILES), need = {};
   for (const [path, sha] of Object.entries(map)) if (!need[sha] && !await cache.match(blobUrl(sha))) need[sha] = path;
   const todo = Object.entries(need), total = todo.reduce((n, [sha]) => n + size[sha], 0); let done = 0;
@@ -55,7 +57,7 @@ async function doSync(force) {
   };
   await Promise.all(Array.from({ length: 6 }, worker));
   const build = +(await (await cache.match(blobUrl(map["version.json"]))).json()).build;
-  await setState({ build, map, checked: Date.now() });
+  await setState({ build, map, checked: Date.now(), bigIn: big });
   const keep = new Set([STATE, ...Object.values(map).map(blobUrl)]);
   for (const k of await cache.keys()) if (!keep.has(k.url)) await cache.delete(k);
   return { ok: true, build };
@@ -84,6 +86,7 @@ async function page(path, request) {
   }
 }
 async function file(path, url, request) {
+  if (BIG(path) && !(await getState()).big) await setState({ big: true });   // the next check for a new version fetches the rest
   const s = await getState(), v = +url.searchParams.get("v") || s.page, copy = await fromCopy(path);
   // The copy belongs to one version. A page from another version gets its files from the website.
   if (copy && v === s.build) return part(copy, request);
@@ -98,7 +101,7 @@ async function part(r, request) {
   return new Response(b.slice(from, to + 1), { status: 206, headers: { "Content-Type": r.headers.get("Content-Type"), "Content-Range": `bytes ${from}-${to}/${b.size}`, "Content-Length": to - from + 1, "Accept-Ranges": "bytes" } });
 }
 async function version(e) {
-  try { const r = await fetch(e.request); const { build } = await r.clone().json(); if (+build !== (await getState()).build) e.waitUntil(sync()); return r; }
+  try { const r = await fetch(e.request); const { build } = await r.clone().json(); const s = await getState(); if (+build !== s.build || !!s.big !== !!s.bigIn) e.waitUntil(sync()); return r; }
   catch (x) { const copy = await fromCopy("version.json"); if (copy) return copy; throw x; }
 }
 async function font(e) {
