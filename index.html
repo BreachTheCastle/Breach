@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798421011388">
+<meta name="bh-build" content="1798431024541">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3500,7 +3500,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798421011388"></script>
+<script src="rules.js?v=1798431024541"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4635,7 +4635,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798421011388"></script>
+<script src="cloud.js?v=1798431024541"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -9354,7 +9354,7 @@ function fsMotion(svg) {
   if (!fresh && was.seen && !calm) { const a = [], b = []; for (const k in seen) if (!was.seen[k]) a.push(k); else if (seen[k] > was.seen[k]) b.push(k); if (a.length) o.lift.push({ t: now, d: fsMany(a, 1.04), c: "#14100f", o: 1 }); if (b.length) o.lift.push({ t: now, d: fsMany(b, 1), c: "#0c0908", o: 0.55 }); }
   const box = svg.querySelector(".fs-dimmed"); for (const x of o.lift) { if (!box || x.el?.isConnected) continue; const n = x.el = document.createElementNS("http://www.w3.org/2000/svg", "path"); n.setAttribute("d", x.d); n.style.cssText = `fill:${x.c};opacity:0`; box.appendChild(n); n.animate([{ opacity: x.o }, { opacity: 0 }], { duration: 400, easing: "ease-out" }).currentTime = now - x.t; }
 }
-/* ---------- The new map is 3D: map3d.js draws it from the same map. It is a trial. Everyone gets the flat map until the Oracle switches a device over with "Try the new map" (More, in the map's corner); the choice is kept on that device, and anyone on it can go back. The flat map is also what shows when a device cannot run 3D at all. ---------- */
+/* ---------- The new map is 3D: map3d.js draws it from the same map. It is a trial. Everyone gets the flat map until someone, the Oracle or a player, switches their own device over with "Try the new map" (More, in the map's corner); the choice is kept on that device, and anyone on it can go back. The flat map is also what shows when a device cannot run 3D at all. ---------- */
 const fs3dHere = !!document.querySelector('script[src^="cloud.js"]');   /* a downloaded single-file copy has no 3D code beside it, so the trial is never offered there */
 let fs3d = fs3dHere && store.get("bh-fs-3d", 0) === 1, fs3dReady = false, fs3dWait = null; const fsWant3 = {};
 addEventListener("storage", e => { if (e.key !== "bh-fs-3d") return; const on = fs3dHere && store.get("bh-fs-3d", 0) === 1; if (on !== fs3d) { fs3d = on; fsPlayerRedraw(); } });   /* the player screen in another window follows */
@@ -9580,7 +9580,7 @@ function fsMapHtml(m, who) {
   if (fs3d && !fs3dReady) fs3dLoad(); if (fs3d) { fsUse(m); fsModels[who] = fsWant3[who] = m; } else fsWant2[who] = fsLayers(m, who); if (who === "p") { fsWant2.pf = m.floor || 0; fsWant2.pc = m.cells; } queueMicrotask(fsMount);
   const v = fsViews[who], b = (a, l, t, more = "") => `<button data-action="${a}" data-m="${who}" ${more} aria-label="${l}" title="${l}">${t}</button>`;
   return `<div class="fs-map${who === "p" && m.fog ? " fogged" : ""}${who === "o" ? " m-" + fsT.mode : ""}${who === "p" && fsRule.on ? " m-rule" : ""}">${fs3d ? `<div class="fs-svg fs-3d" data-fsmap="${who}" data-ph3 aria-label="Fight map in 3D. Drag to move, right-drag or Z and C to turn, scroll to zoom."></div>` : `<svg class="fs-svg" data-fsmap="${who}"${who === "o" ? ' id="fsSvg"' : ""} viewBox="${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}" tabindex="0" role="application" data-ph aria-label="Fight map.${who === "o" ? " Arrow keys move, Enter uses the tool." : ""}"></svg>`}${fsSkyHtml(m, who)}${fsFloorsHtml(m, who)}
-    <div class="fs-corner${fsMoreOn ? " open" : ""}"><div class="fs-extra">${b("fs-home", "Go to the party", I("party") + "Party")}${who === "p" ? b("fs-prule", "Measure", I("rule") + "Measure", `aria-pressed="${!!fsRule.on}"`) : ""}${b("fs-quiet", "How loud the map is on this device", I(fsLoud()) + { low: "Sound: low", full: "Sound: full", off: "Sound: off" }[fsLoud()])}${fsSkies(m).length ? b("fs-skypace", "How much weather this device shows", I("sky") + { light: "Weather: light", full: "Weather: full", off: "Weather: off" }[fsSkyPace()]) : ""}${fs3d ? b("fs-mini", "Choose a 3D figure for someone", I("user") + "3D figure") + (fsFigMay() ? (fsFigBtns(fsSel, "", (a, l, t, more) => b(a, l, I(a === "fs-fig" ? "cube" : "minus") + t, more)) || b("fs-fig", "Make a 3D figure for someone", I("cube") + "Make a 3D figure")) + b("fs-figs", "Give a 3D figure to everyone on the map who has none", I("party") + "Figures for everyone") : "") + (fs3dOld() ? b("fs-old3d", "Draw the map with figures that move", I("walk") + "Moving figures") : b("fs-old3d", "Draw the map with simple figures, which asks less of this device", I("user") + "Simple figures, for a slow device")) + (canOracle() && tab !== "fight-view" && !fs3dOld() ? b("fs-newlook", fsLookOn() ? "Draw the map the plain way again on this device. The page loads again." : "Try the new look on this device: light, shadows, haze and a ground without squares. It is not finished, and the page loads again.", I("lamp") + (fsLookOn() ? "Plain look" : "Try the new look")) + (fsLookOn() ? b("fs-newlookfine", "How finely the new look is drawn on this device. Auto picks for the device, low asks the least of it. The page loads again.", I("lamp") + "Look: " + (fsLookFine() || "auto")) : "") : "") + b("fs-try3d", "Go back to the old flat map on this device", I("flat") + "Old map") : fs3dHere && canOracle() && tab !== "fight-view" ? b("fs-try3d", "Try the new 3D map on this device. It is not finished, and everyone else keeps the old map.", I("cube") + "Try the new map") : ""}${fsPicCan() ? b("fs-pic", "Hide everything but the map. Esc or P brings it back.", I("eye") + "Picture view (P)") : ""}${b("fs-big", fsBig ? "Show the top bar again" : "Hide the top bar", I(fsBig ? "small" : "big") + (fsBig ? "Smaller" : "Full screen"))}</div>${b("fs-zoom", "Zoom out", I("minus"), 'data-d="-1"')}${b("fs-zoom", "Zoom in", I("plus"), 'data-d="1"')}${b("fs-fit", "Show the whole map", I("all"))}${b("fs-more", "More", I("more"), `aria-expanded="${fsMoreOn}"`)}</div></div>`;
+    <div class="fs-corner${fsMoreOn ? " open" : ""}"><div class="fs-extra">${b("fs-home", "Go to the party", I("party") + "Party")}${who === "p" ? b("fs-prule", "Measure", I("rule") + "Measure", `aria-pressed="${!!fsRule.on}"`) : ""}${b("fs-quiet", "How loud the map is on this device", I(fsLoud()) + { low: "Sound: low", full: "Sound: full", off: "Sound: off" }[fsLoud()])}${fsSkies(m).length ? b("fs-skypace", "How much weather this device shows", I("sky") + { light: "Weather: light", full: "Weather: full", off: "Weather: off" }[fsSkyPace()]) : ""}${fs3d ? b("fs-mini", "Choose a 3D figure for someone", I("user") + "3D figure") + (fsFigMay() ? (fsFigBtns(fsSel, "", (a, l, t, more) => b(a, l, I(a === "fs-fig" ? "cube" : "minus") + t, more)) || b("fs-fig", "Make a 3D figure for someone", I("cube") + "Make a 3D figure")) + b("fs-figs", "Give a 3D figure to everyone on the map who has none", I("party") + "Figures for everyone") : "") + (fs3dOld() ? b("fs-old3d", "Draw the map with figures that move", I("walk") + "Moving figures") : b("fs-old3d", "Draw the map with simple figures, which asks less of this device", I("user") + "Simple figures, for a slow device")) + (tab !== "fight-view" && !fs3dOld() ? b("fs-newlook", fsLookOn() ? "Draw the map the plain way again on this device. The page loads again." : "Try the new look on this device: light, shadows, haze and a ground without squares. It is not finished, and the page loads again.", I("lamp") + (fsLookOn() ? "Plain look" : "Try the new look")) + (fsLookOn() ? b("fs-newlookfine", "How finely the new look is drawn on this device. Auto picks for the device, low asks the least of it. The page loads again.", I("lamp") + "Look: " + (fsLookFine() || "auto")) : "") : "") + b("fs-try3d", "Go back to the old flat map on this device", I("flat") + "Old map") : fs3dHere && tab !== "fight-view" ? b("fs-try3d", "Try the new 3D map on this device. It is not finished, and everyone else keeps the old map.", I("cube") + "Try the new map") : ""}${fsPicCan() ? b("fs-pic", "Hide everything but the map. Esc or P brings it back.", I("eye") + "Picture view (P)") : ""}${b("fs-big", fsBig ? "Show the top bar again" : "Hide the top bar", I(fsBig ? "small" : "big") + (fsBig ? "Smaller" : "Full screen"))}</div>${b("fs-zoom", "Zoom out", I("minus"), 'data-d="-1"')}${b("fs-zoom", "Zoom in", I("plus"), 'data-d="1"')}${b("fs-fit", "Show the whole map", I("all"))}${b("fs-more", "More", I("more"), `aria-expanded="${fsMoreOn}"`)}</div></div>`;
 }
 /* ---------- Picture view: nothing but the map, over the whole window ---------- */
 /* Only while the map draws the new way with its new look. P starts and ends it, Esc ends it, N hides and shows the names, R the rings under people. On a touch screen a tap brings the buttons of the hint back. */
@@ -11374,7 +11374,8 @@ function fsRunStop() { if (fsRunHeld) { fsRunHeld = 0; if (canOracle()) gmSave()
 /** Shows the walk: only the map while they walk inside one space, the whole screen when they enter another. */
 function fsRunShow(all) {
   if (all) { fsSnapTo = false; if (canOracle() && !fsSeated()) { fsDrawMap(); } else render(); return; } if (canOracle() && !fsSeated()) { fsRedraw(); return; }
-  if (canOracle()) { fsPublishSoon(); return; } const v = fsMyView(), s = document.querySelector('[data-fsmap="p"]'); if (!v || !s) return; if (s.dataset.ph3 != null) { fsShow3?.(v); return; } fsPaint(s, fsWant2.p = fsLayers(fsPlayerModel(v), "p"));
+  if (canOracle()) { fsPublishSoon(); return; } const v = fsMyView(), s = document.querySelector('[data-fsmap="p"]'); if (!v || !s) return; if (!s.getScreenCTM) { fsShow3(v); return; }   /* the box of the 3D map, not the flat drawing */
+  fsPaint(s, fsWant2.p = fsLayers(fsPlayerModel(v), "p"));
 }
 let fsShow3 = v => { if (fs3dOn()) BH3D.show(fsModels.p = fsWant3.p = fsPlayerModel(v), "p"); };
 function fsRunTick() {
@@ -11514,6 +11515,7 @@ function fsTeamGo() {
 function fsCenter(who, at) { const v = fsViews[who], p = at && fsXY(at); if (!v || !p) return; if (p.x < v.x + FS_W || p.x > v.x + v.w - FS_W || p.y < v.y + FS_W || p.y > v.y + v.h - FS_W) { v.x = p.x - v.w / 2; v.y = p.y - v.h / 2; } }
 /** Writes everything that still waits: what the players see, the sheets, the fight and the Oracle's notes. Says what went wrong, or nothing when all of it is safe. */
 async function fsSaveAll() {
+  if (!canOracle()) { await API.flush(); return API.isDirty() ? "Your character could not be saved, so nothing was changed. Check the connection and try again." : ""; }   /* the fight is the Oracle's to save */
   const rest = ms => new Promise(ok => setTimeout(ok, ms)); for (let i = 0; i < 50 && fsPubOn; i++) await rest(100);
   clearTimeout(fsTimer); clearTimeout(fsPubFull); fsSent = null; fsBare = ""; await fsPublish();   /* with every picture, for whoever opens the page later */
   await API.flush(); if (API.isDirty()) return "A character could not be saved, so nothing was changed. Check the connection and try again.";
@@ -11526,34 +11528,34 @@ function fsLookAsk(plain) {
   if (document.querySelector(".fs-lookask")) return; fsMenuShut(); const on = fsLookOn(), now = fsLookFine(), box = document.createElement("dialog"), who = fsEyes && fsTokens().find(t => t.id === fsEyes)?.name;
   const steps = plain ? [["plain", "Plain look"]] : [["", "Auto"], ["low", "Low"], ["medium", "Medium"], ["high", "High"]], lost = [fsUndo.length ? "your undo steps" : "", who ? `your place as ${who}` : "", "anything you typed and did not send"].filter(Boolean);
   box.className = "fs-minibox fs-lookask"; box.setAttribute("aria-label", plain ? "Plain look" : "New look"); box.style.cssText = "width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;box-sizing:border-box";
-  box.innerHTML = `<div><h3>${plain ? "Back to the plain look?" : on ? "How finely should the new look be drawn?" : "Try the new look?"}</h3>${plain ? "" : "<p>Auto picks for this device. Low asks the least of it, high the most.</p>"}<p>The page saves everything and loads again. A player screen that is open on this device does the same. You lose ${escapeHtml(lost.length > 1 ? lost.slice(0, -1).join(", ") + " and " + lost.at(-1) : lost[0])}, and the camera turns back to its usual angle.</p><p class="say" role="status"></p><div class="row">${steps.map(([k, l]) => `<button class="fs-tool${plain || (on && k === now) ? " on" : ""}" data-k="${k}"${on && k === now ? ' aria-pressed="true"' : ""}>${l}</button>`).join("")}<button class="fs-tool" data-x>Cancel</button></div></div>`;
+  box.innerHTML = `<div><h3>${plain ? "Back to the plain look?" : on ? "How finely should the new look be drawn?" : "Try the new look?"}</h3>${plain ? "" : "<p>Auto picks for this device. Low asks the least of it, high the most.</p>"}<p>The page saves everything and loads again.${canOracle() ? " A player screen that is open on this device does the same." : ""} You lose ${escapeHtml(lost.length > 1 ? lost.slice(0, -1).join(", ") + " and " + lost.at(-1) : lost[0])}, and the camera turns back to its usual angle.</p><p class="say" role="status"></p><div class="row">${steps.map(([k, l]) => `<button class="fs-tool${plain || (on && k === now) ? " on" : ""}" data-k="${k}"${on && k === now ? ' aria-pressed="true"' : ""}>${l}</button>`).join("")}<button class="fs-tool" data-x>Cancel</button></div></div>`;
   const say = t => { box.querySelector(".say").textContent = t; }, keys = e => e.stopImmediatePropagation(); let busy = false;   /* no key reaches the fight behind it */
   box.addEventListener("cancel", e => { if (busy) e.preventDefault(); }); box.addEventListener("close", () => { removeEventListener("keydown", keys, true); box.remove(); });
   box.addEventListener("click", async e => {
     const b = e.target.closest("button"); if (busy || (!b && e.target !== box)) return; if (!b || "x" in b.dataset || (on && !plain && b.dataset.k === now)) { box.close(); return; }
     const wait = v => { busy = v; box.querySelectorAll("button").forEach(x => { x.disabled = v; }); }; wait(true); say("Saving."); let bad;
     try { bad = await Promise.race([fsSaveAll(), new Promise(ok => setTimeout(ok, 20000, "Saving takes too long, so nothing was changed. Check the connection and try again."))]); } catch (x) { console.warn(x); bad = "The fight could not be saved to your account, so nothing was changed. Check the connection and try again."; }
-    if (bad) { gmSave(); wait(false); say(bad); return; }
+    if (bad) { if (canOracle()) gmSave(); wait(false); say(bad); return; }
     try { if (plain) localStorage.removeItem("bh-fs-look"); else { if (b.dataset.k) localStorage.setItem("bh-fs-look-q", b.dataset.k); else localStorage.removeItem("bh-fs-look-q"); localStorage.setItem("bh-fs-look", "1"); } } catch (x) { wait(false); say("This device does not let the page remember that."); return; }
-    try { sessionStorage.setItem("bh-fs-back", JSON.stringify({ v: fsViews.o, sel: fsSel, lvl: fsT.lvl, side: fsT.side, open: fsT.open })); } catch (x) {}
+    try { sessionStorage.setItem("bh-fs-back", JSON.stringify({ v: fsViews[canOracle() ? "o" : "p"], sel: fsSel, lvl: fsT.lvl, side: fsT.side, open: fsT.open })); } catch (x) {}
     try { history.replaceState(null, "", "#fight"); } catch (x) {}   /* the tab may have been opened from another one, and the address still names that */
     say("Loading the page again."); fsReload();
   });
   document.body.appendChild(box); addEventListener("keydown", keys, true); box.showModal();
 }
 /** After that: the same place on the map, and the same one picked. */
-function fsLookBack() { try { const b = JSON.parse(sessionStorage.getItem("bh-fs-back")); sessionStorage.removeItem("bh-fs-back"); if (!b || tab !== "fight") return; if (b.v && ["x", "y", "w", "h"].every(k => isFinite(b.v[k])) && b.v.w > 0) fsViews.o = b.v; fsSel = String(b.sel || ""); Object.assign(fsT, { lvl: +b.lvl || 0, side: b.side || "people", open: b.open ?? null }); } catch (e) {} }
+function fsLookBack() { try { const b = JSON.parse(sessionStorage.getItem("bh-fs-back")); sessionStorage.removeItem("bh-fs-back"); if (!b || tab !== "fight") return; if (b.v && ["x", "y", "w", "h"].every(k => isFinite(b.v[k])) && b.v.w > 0) fsViews[canOracle() ? "o" : "p"] = b.v; fsSel = String(b.sel || ""); Object.assign(fsT, { lvl: +b.lvl || 0, side: b.side || "people", open: b.open ?? null }); } catch (e) {} }
 function fsAction(a, el) {
   if (a === "fs-go") { document.getElementById("fsCall")?.remove(); tab = "fight"; render({ top: true }); return; }
   if (a === "fs-nogo") { document.getElementById("fsCall")?.remove(); return; }
   if (a === "fs-more") { fsMoreOn = !fsMoreOn; document.querySelectorAll(".fs-corner").forEach(x => x.classList.toggle("open", fsMoreOn)); el.setAttribute("aria-expanded", fsMoreOn); return; }
-  if (a === "fs-try3d") { if (!fs3d && (!fs3dHere || !canOracle() || tab === "fight-view")) return; fs3d = !fs3d; store.set("bh-fs-3d", fs3d ? 1 : 0); fsMenuShut(); setStatus(fs3d ? "The new 3D map is on. Old map is under More." : "Back on the old map."); fsPlayerRedraw(); return; }
+  if (a === "fs-try3d") { if (!fs3d && (!fs3dHere || tab === "fight-view")) return; fs3d = !fs3d; store.set("bh-fs-3d", fs3d ? 1 : 0); fsMenuShut(); setStatus(fs3d ? "The new 3D map is on. Old map is under More." : "Back on the old map."); fsPlayerRedraw(); return; }
   if (a === "fs-mini") { if (!fs3d) return; const t = canOracle() ? fsTokens().find(x => x.id === fsSel && x.kind !== "thing") : fsMine(fsForMe(cloud?.fightView?.())); if (!t) { setStatus(canOracle() ? "Tap someone on the map first, then choose their 3D figure." : "Your character is not in this fight yet."); return; } fsMiniAsk(t.id, t.name, t); return; }
   if (a === "fs-fig" || a === "fs-fig0") { if (!fsFigMay()) return; const { id = fsSel, char = "" } = el.dataset; fsMenuShut(); if (a === "fs-fig0") fsFigGone(id, char); else if (fsFigWho(id, char)) fsForgeOpen(id, char); else setStatus("Tap someone on the map first, then make their 3D figure."); return; }
   if (a === "fs-figs") { fsFigAll(); return; }
   if (a === "fs-old3d") { if (!fs3d) return; const old = !fs3dOld(); fs3dPlain = false; store.set("bh-fs-3d-old", old ? 1 : 0); setStatus(old ? "The map shows simple figures on this device now." : "The map shows moving figures on this device now."); fs3dAgain(); return; }
   /* Not "fs-look": that name is the press on a figure in a list, which looks at it. */
-  if (a === "fs-newlook" || a === "fs-newlookfine") { if (canOracle()) fsLookAsk(a === "fs-newlook" && fsLookOn()); return; }
+  if (a === "fs-newlook" || a === "fs-newlookfine") { if (tab !== "fight-view") fsLookAsk(a === "fs-newlook" && fsLookOn()); return; }
   if (a === "fs-forge0") { fsForgeShut(); return; }
   if (a === "fs-zoom") { fsZoom(el.dataset.m, +el.dataset.d > 0 ? 0.75 : 1 / 0.75); return; }
   if (a === "fs-pic") { fsPicSet(!fsPic); return; }
