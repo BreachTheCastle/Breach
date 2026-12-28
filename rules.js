@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798450802702,
-  "version": "v3.25",
-  "vname": "The Proving Grounds"
+  "stamp": 1798452132974,
+  "version": "v3.26",
+  "vname": "Eyes Open"
  },
  "ref": {
   "notes": {

@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798450802702">
+<meta name="bh-build" content="1798452132974">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3546,7 +3546,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798450802702"></script>
+<script src="rules.js?v=1798452132974"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4681,7 +4681,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798450802702"></script>
+<script src="cloud.js?v=1798452132974"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -11046,6 +11046,7 @@ function fsWatchDraw() {
     const svg = document.querySelector(`svg[data-fsmap="${who}"]`), m = fsModels[who];
     if (!svg && m?.live?.on && fs3dOn() && document.querySelector(`.fs-3d[data-fsmap="${who}"]`)) {   // the 3D map draws the patrols itself, so only their footsteps are left to do here
       fsUse(m); const now = fsClock(m.live), mine = who === "p" && m.mine?.length ? m.tokens.filter(t => m.mine.includes(t.id) && t.at) : null, ear = mine?.[0] || m.tokens.find(t => t.id === fsSel && t.at) || m.tokens.find(t => t.kind === "pc" && t.at);
+      if (who === "p" && m.tokens.some(t => { const at = t.walk && fsWhen(t, now).at; return t.walk && (!at !== !t.at || (at && fsFl(at) !== fsFl(t.at))); })) { const v = fsMyView(); if (v?.on) fsShow3(v); }   // a patrol came onto ground they know, or left it, with no news from the Oracle's page to say so
       for (const t of m.tokens) { if (t.kind !== "foe" || t.down || !t.walk || !ear) continue; const at = fsWhen(t, now).at; if (!at || !m.cells[at] || (mine && !mine.some(x => fsLinked(m.cells, x.at, at))) || fsStepWas[who + t.id] === at) continue; if (fsStepWas[who + t.id] && Date.now() - fsStepT > 130) { const n = fsDist(ear.at, at); if (n < 8) { fsStepT = Date.now(); fsPlay("step_" + fsStepKind(m, at), { vol: 0.5 * (1 - n / 9), muffled: fsFl(at) !== fsFl(ear.at) ? 0.6 : 0 }); } } fsStepWas[who + t.id] = at; }
       continue;
     }
@@ -11496,7 +11497,7 @@ function fsPlanAll() {
 }
 /** The Oracle says yes: they go there, and give their warning. */
 function fsPlanDo() {
-  const d = fsData(), P = fsPlanNow(); if (!P) return false; const f = P.foe, s = fsPlanSay(P), from = d.pos[f.fid];
+  const d = fsData(), P = fsPlanNow(); if (!P) return false; const f = P.foe, s = fsPlanSay(P), from = d.pos[f.fid]; const g = n2Book(), seen = fsPubIds.has(f.fid);
   if (P.to !== from) {
     const prev = {}, open = { ...d, edges: Object.fromEntries(Object.entries(d.edges).map(([e, x]) => { const y = fsE(x); return [e, y.k === "door" && !y.lock && !y.sec ? { ...y, open: 1 } : x]; })) }; fsWalk(open, from, 40, f.fid, prev);
     for (let q = P.to; prev[q] != null && q !== from; q = prev[q]) { const p1 = fsXY(prev[q]), p2 = fsXY(q), e = [fsEdge(prev[q], q), ...Object.keys(d.edges).filter(e => { const w = fsFree1(e); return w && fsCut({ x: w[0], y: w[1], u: w[2], v: w[3] }, p1.x, p1.y, p2.x, p2.y); })].find(e => fsE(d.edges[e]).k === "door"), x = e && fsE(d.edges[e]); if (x?.k === "door" && !x.open) { d.edges[e] = { ...x, open: 1, ajar: 0 }; fsSound("f_door"); } }
@@ -11504,6 +11505,7 @@ function fsPlanDo() {
   }
   if (P.use) {
     const i = P.n || 0; f.warn = f.warn || []; f.plots = f.plots || []; f.warn[i] = s.warn; f.lastUse = P.use;
+    if (seen && s.warn) { if (d.told?.r !== g.round) d.told = { r: g.round, f: {} }; d.told.f[f.fid] = 1; }   // they saw it a moment ago, so they hear what it is up to even when it slips out of sight to do it
     if (P.use[0] === "a") { const a = f.np.attacks[+P.use.slice(1)]; f.plots[i] = { at: P.target, use: P.use, r: fsReachIn(a.reach), dmg: P.dmg, type: a.type || "" }; }
     else { const x = f.np.tricks[+P.use.slice(1)]; if (x.kind === "once") (f.once = f.once || {})[+P.use.slice(1)] = true; f.plots[i] = { at: P.target, use: P.use, trick: 1 }; const what = fsTrickIs(x), more = +(/(\d+) more/i.exec(x.text || "") || [])[1]; if (what.is === "summon" && more && n2Calc(f.np).mob) f.hp += more; if (what.is === "heal" && /back up/i.test(x.text)) n2Book().fight2.forEach(o => { const c = n2Calc(o.np); if (c.mob && fsFriends(o.fid, f.fid) && d.pos[o.fid] && fsDist(d.pos[o.fid], d.pos[f.fid]) <= 6) o.hp = Math.max(o.hp, c.group); }); if (x.kind === "threat") { f.said = `${x.name} (${Math.max(1, +x.cost || 2)} Threat): ${stripMarks(x.text || "")}`; } else f.said = stripMarks(x.text || ""); }
     f.plot = f.plots[i];
