@@ -226,7 +226,8 @@ function setup() {
   R.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); A.broke("The 3D map stopped, so this is the old flat one. Reload the page to get it back.", true); });
   new ResizeObserver(() => { size(); wake(); }).observe(host); listen();
 }
-function size() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; R.setPixelRatio(ratio); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+/** Setting the size empties the picture and builds its buffers again, even at the same size, and mount() asks on every step someone takes. So it only happens when something really changed. */
+function size() { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; const now = [w, h, ratio, window.devicePixelRatio].join(); if (R.sized === now) return; R.sized = now; R.setPixelRatio(ratio); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
 function lightImage(w, h) {
   if (L2.w === w && L2.h === h) return false; for (const t of [L2.ta, L2.tb]) t?.dispose(); Object.assign(L2, { w, h, a: new Float32Array(w * h * 4), b: new Float32Array(w * h * 4), fa: new Float32Array(w * h * 4), fb: new Float32Array(w * h * 4) });
   const tx = () => { const t = new T.DataTexture(new Uint8Array(w * h * 4), w, h, T.RGBAFormat, T.UnsignedByteType); t.magFilter = t.minFilter = T.LinearFilter; t.colorSpace = T.NoColorSpace; return t; }; L2.ta = tx(); L2.tb = tx(); uni.uL.value = L2.ta; uni.uA.value = L2.tb; return true;

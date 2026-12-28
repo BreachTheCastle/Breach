@@ -347,10 +347,13 @@ function subscribe() {
   ch.subscribe();
   // A channel of its own, so trouble here can't stop the sheets from updating.
   sb.channel("bh-fight").on("postgres_changes", { event: "*", schema: "public", table: "fight_view" }, m => m?.new?.data ? takeFight(m.new) : loadFight()).subscribe();
+  live = sb.channel("bh-fight-live", { config: { broadcast: { self: false } } }); live.on("broadcast", { event: "pos" }, m => api.fightPos?.(m?.payload)).subscribe();
   if (isOracle()) { sb.channel("bh-acts").on("postgres_changes", { event: "*", schema: "public", table: "fight_acts" }, m => m?.new?.data && api.fightActs ? api.fightActs([m.new]) : loadActs()).subscribe(); setTimeout(loadActs, 2500); setInterval(loadActs, 20000); }
 }
 /* ---------- the fight the Oracle shows (their page takes out everything hidden before it is saved here) ---------- */
-let fight = null;
+let fight = null, live = null;
+/** Calls out where someone stands while they walk. Never saved, and dropped when the line isn't open. */
+MOD.fightPos = payload => { if (live?.state === "joined") live.send({ type: "broadcast", event: "pos", payload }); };
 /* A big map is sent squeezed, about a tenth of its size: { on, z: gzip in base64 }. */
 MOD.fightPack = async v => {
   if (!window.CompressionStream || !v?.on) return v;

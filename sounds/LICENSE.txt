@@ -1,13 +1,17 @@
-The recordings in this folder are free to use anywhere.
+Where the recordings in this folder come from.
 
-They are made from sounds their authors gave to the public domain (Creative Commons Zero, CC0 1.0,
-https://creativecommons.org/publicdomain/zero/1.0/), cut, mixed and leveled for this site. Nothing has to be credited, but thank you to:
+1. "Oculus Audio Pack 01" by Oculus VR, LLC
+   https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/
+   Licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/).
+   Changes: cut, mixed, filtered, turned down and saved as MP3. Files:
+   door, shut, lock, knock, stone, glass, sword, stow, clash, growl, roar, moan, laugh, horse, bones, spotted, holy, magic,
+   turn, steps, chains, lever, take, keydrop, gear, fall, crash, bow, wind, land*, swing*, hit*, step_stone*, step_dirt*,
+   step_grass*, step_snow*, step_wood*, amb_leaf, amb_wind, amb_snow, amb_sand, amb_night, amb_deep, amb_rain, amb_storm,
+   amb_river, amb_forest
 
-- Kenney (kenney.nl): doors, latches, footsteps, blades, glass and bells
-- SFX Kit by Wyzowl: splashes, drips, rumbles, shimmers and hits
-- Freesound (freesound.org): klangfabrik, TRP (rain); bajko (thunder); 16FThumaF (fire); GB01 (crickets); Anthousai (owl); killyourpepe (wolf);
-  felix.blume (lion); J0ck0 (gorilla); schots (tiger); foxen10 (horse); Patrick Hunt (knocking); FlashTrauma, unfa (explosions); DSOADigital (leaves)
-- OpenGameArt (opengameart.org): AntumDeluge (stone, bones, moans, laughter)
-- The U.S. Fish & Wildlife Service: bear
+2. Public domain (Creative Commons Zero, https://creativecommons.org/publicdomain/zero/1.0/), cut and turned down.
+   Nothing has to be credited, but thank you to Kenney (kenney.nl), SFX Kit by Wyzowl, and on Freesound: bajko (thunder),
+   16FThumaF (fire), Anthousai (owl), killyourpepe (wolf), FlashTrauma and unfa (explosions). Files:
+   amb_cave, amb_fire, thunder, thunderfar, owl, howl, splash, step_water, quake, boom, bell
 
-The war horn, the choir, the heartbeat, the wind, the sandstorm and the underwater sound were made for this site.
+3. Made for this site: horn, heart
