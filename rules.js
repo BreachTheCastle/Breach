@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798355781239,
-  "version": "v3.21.2",
-  "vname": "Fair Fights"
+  "stamp": 1798421011388,
+  "version": "v3.22",
+  "vname": "Figures & Firelight"
  },
  "ref": {
   "notes": {

@@ -1,0 +1,1907 @@
+{
+ "version": 1,
+ "models": {
+  "human_m": {
+   "kind": "figure",
+   "files": [
+    {
+     "path": "figures/human_m.glb",
+     "bytes": 4876212,
+     "hash": "81365a52ba719c01"
+    },
+    {
+     "path": "figures/human_m.lod1.glb",
+     "bytes": 1766172,
+     "hash": "0aad5622b07861cf"
+    },
+    {
+     "path": "figures/human_m.lod2.glb",
+     "bytes": 684508,
+     "hash": "05bce0873d198073"
+    }
+   ],
+   "parts": [
+    "brows",
+    "eyes",
+    "hair_parted",
+    "head",
+    "ranger_arms",
+    "ranger_belts",
+    "ranger_body",
+    "ranger_boots",
+    "ranger_bracers",
+    "ranger_hood",
+    "ranger_kneepads",
+    "ranger_legs",
+    "ranger_pauldron"
+   ],
+   "triangles": [
+    31943,
+    16908,
+    10035
+   ]
+  },
+  "humanoid": {
+   "kind": "clips",
+   "files": [
+    {
+     "path": "anim/humanoid.glb",
+     "bytes": 1278268,
+     "hash": "254d93479bfd50eb"
+    }
+   ],
+   "clips": [
+    "A_TPose",
+    "Chest_Open",
+    "ClimbUp_1m_RM",
+    "Consume",
+    "Crouch_Fwd_Loop",
+    "Crouch_Idle_Loop",
+    "Dance_Loop",
+    "Death01",
+    "Driving_Loop",
+    "Farm_Harvest",
+    "Farm_PlantSeed",
+    "Farm_Watering",
+    "Fixing_Kneeling",
+    "Hit_Chest",
+    "Hit_Head",
+    "Hit_Knockback",
+    "Hit_Knockback_RM",
+    "Idle_FoldArms_Loop",
+    "Idle_Lantern_Loop",
+    "Idle_Loop",
+    "Idle_No_Loop",
+    "Idle_Rail_Call",
+    "Idle_Rail_Loop",
+    "Idle_Shield_Break",
+    "Idle_Shield_Loop",
+    "Idle_TalkingPhone_Loop",
+    "Idle_Talking_Loop",
+    "Idle_Torch_Loop",
+    "Interact",
+    "Jog_Fwd_Loop",
+    "Jump_Land",
+    "Jump_Loop",
+    "Jump_Start",
+    "LayToIdle",
+    "Melee_Hook",
+    "Melee_Hook_Rec",
+    "NinjaJump_Idle_Loop",
+    "NinjaJump_Land",
+    "NinjaJump_Start",
+    "OverhandThrow",
+    "PickUp_Table",
+    "Pistol_Aim_Down",
+    "Pistol_Aim_Neutral",
+    "Pistol_Aim_Up",
+    "Pistol_Idle_Loop",
+    "Pistol_Reload",
+    "Pistol_Shoot",
+    "Punch_Cross",
+    "Punch_Enter",
+    "Punch_Jab",
+    "Push_Loop",
+    "Roll",
+    "Roll_RM",
+    "Shield_Dash_RM",
+    "Shield_OneShot",
+    "Sitting_Enter",
+    "Sitting_Exit",
+    "Sitting_Idle_Loop",
+    "Sitting_Talking_Loop",
+    "Slide_Exit",
+    "Slide_Loop",
+    "Slide_Start",
+    "Spell_Simple_Enter",
+    "Spell_Simple_Exit",
+    "Spell_Simple_Idle_Loop",
+    "Spell_Simple_Shoot",
+    "Sprint_Loop",
+    "Swim_Fwd_Loop",
+    "Swim_Idle_Loop",
+    "Sword_Attack",
+    "Sword_Attack_RM",
+    "Sword_Block",
+    "Sword_Dash_RM",
+    "Sword_Idle",
+    "Sword_Regular_A",
+    "Sword_Regular_A_Rec",
+    "Sword_Regular_B",
+    "Sword_Regular_B_Rec",
+    "Sword_Regular_C",
+    "Sword_Regular_Combo",
+    "TreeChopping_Loop",
+    "Walk_Carry_Loop",
+    "Walk_Formal_Loop",
+    "Walk_Loop",
+    "Yes",
+    "Zombie_Idle_Loop",
+    "Zombie_Scratch",
+    "Zombie_Walk_Fwd_Loop"
+   ]
+  },
+  "sword_bronze": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/sword_bronze.glb",
+     "bytes": 1388040,
+     "hash": "c35b375e74498e26"
+    },
+    {
+     "path": "props/sword_bronze.lod1.glb",
+     "bytes": 520224,
+     "hash": "83c9dd7e275ddb93"
+    },
+    {
+     "path": "props/sword_bronze.lod2.glb",
+     "bytes": 170540,
+     "hash": "66ca3021f3d3150b"
+    }
+   ],
+   "parts": [
+    "sword_bronze"
+   ],
+   "triangles": [
+    1540,
+    770,
+    346
+   ]
+  },
+  "torch_wall": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/torch_wall.glb",
+     "bytes": 1142516,
+     "hash": "e66bd0b4129084cb"
+    },
+    {
+     "path": "props/torch_wall.lod1.glb",
+     "bytes": 409188,
+     "hash": "f23defd2a17fb78f"
+    },
+    {
+     "path": "props/torch_wall.lod2.glb",
+     "bytes": 141680,
+     "hash": "7b00c9dc09f19a47"
+    }
+   ],
+   "parts": [
+    "torch_wall"
+   ],
+   "triangles": [
+    970,
+    485,
+    423
+   ]
+  },
+  "base_round": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/base_round.glb",
+     "bytes": 201740,
+     "hash": "ca076f15eaeb0b04"
+    },
+    {
+     "path": "props/base_round.lod1.glb",
+     "bytes": 108392,
+     "hash": "1532fe166320f5c5"
+    },
+    {
+     "path": "props/base_round.lod2.glb",
+     "bytes": 46564,
+     "hash": "5bb81997202e264b"
+    }
+   ],
+   "parts": [
+    "base_round"
+   ],
+   "triangles": [
+    37800,
+    18900,
+    7560
+   ]
+  },
+  "post_stone": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/post_stone.glb",
+     "bytes": 81304,
+     "hash": "f71e4bc286d89717"
+    },
+    {
+     "path": "props/post_stone.lod1.glb",
+     "bytes": 43884,
+     "hash": "9fe3c5410b8cc6c1"
+    },
+    {
+     "path": "props/post_stone.lod2.glb",
+     "bytes": 19792,
+     "hash": "45181ad414672a20"
+    }
+   ],
+   "parts": [
+    "post_stone"
+   ],
+   "triangles": [
+    15552,
+    7776,
+    3110
+   ]
+  },
+  "m_base": {
+   "kind": "kit",
+   "files": [
+    {
+     "path": "figures/m_base.glb",
+     "bytes": 2544488,
+     "hash": "4b14da76c07b4488"
+    },
+    {
+     "path": "figures/m_base.lod1.glb",
+     "bytes": 901956,
+     "hash": "a8139f213dc2fb04"
+    },
+    {
+     "path": "figures/m_base.lod2.glb",
+     "bytes": 362568,
+     "hash": "4692bf41e4090b16"
+    }
+   ],
+   "parts": [
+    "beard",
+    "brows",
+    "eyes",
+    "hair_buns",
+    "hair_buzzed",
+    "hair_long",
+    "hair_parted",
+    "head",
+    "skin_fingers",
+    "skin_forearms",
+    "skin_nape",
+    "skin_neck"
+   ],
+   "triangles": [
+    21127,
+    10557,
+    5027
+   ]
+  },
+  "f_base": {
+   "kind": "kit",
+   "files": [
+    {
+     "path": "figures/f_base.glb",
+     "bytes": 2399784,
+     "hash": "564de785e2616810"
+    },
+    {
+     "path": "figures/f_base.lod1.glb",
+     "bytes": 838732,
+     "hash": "d65f8dd2591b50d3"
+    },
+    {
+     "path": "figures/f_base.lod2.glb",
+     "bytes": 341800,
+     "hash": "fabd6dec57551c6b"
+    }
+   ],
+   "parts": [
+    "brows",
+    "eyes",
+    "hair_buns",
+    "hair_buzzed",
+    "hair_long",
+    "hair_parted",
+    "head",
+    "skin_fingers",
+    "skin_nape",
+    "skin_neck"
+   ],
+   "triangles": [
+    16917,
+    8451,
+    4413
+   ]
+  },
+  "m_ranger": {
+   "kind": "kit",
+   "files": [
+    {
+     "path": "figures/m_ranger.glb",
+     "bytes": 1991324,
+     "hash": "0c4ab5f9330f7bc3"
+    },
+    {
+     "path": "figures/m_ranger.lod1.glb",
+     "bytes": 810920,
+     "hash": "186322593033f135"
+    },
+    {
+     "path": "figures/m_ranger.lod2.glb",
+     "bytes": 427644,
+     "hash": "72f837ad7f7251d0"
+    }
+   ],
+   "parts": [
+    "ranger_arms",
+    "ranger_belts",
+    "ranger_body",
+    "ranger_bracers",
+    "ranger_feet",
+    "ranger_hood",
+    "ranger_kneepads",
+    "ranger_legs",
+    "ranger_pauldron"
+   ],
+   "triangles": [
+    26082,
+    16420,
+    15210
+   ]
+  },
+  "m_peasant": {
+   "kind": "kit",
+   "files": [
+    {
+     "path": "figures/m_peasant.glb",
+     "bytes": 1578712,
+     "hash": "df7c32b2a04dbbd0"
+    },
+    {
+     "path": "figures/m_peasant.lod1.glb",
+     "bytes": 583360,
+     "hash": "f6045adbade27010"
+    },
+    {
+     "path": "figures/m_peasant.lod2.glb",
+     "bytes": 262800,
+     "hash": "29b72701af778546"
+    }
+   ],
+   "parts": [
+    "peasant_arms",
+    "peasant_body",
+    "peasant_feet",
+    "peasant_legs"
+   ],
+   "triangles": [
+    8520,
+    6764,
+    6764
+   ]
+  },
+  "f_ranger": {
+   "kind": "kit",
+   "files": [
+    {
+     "path": "figures/f_ranger.glb",
+     "bytes": 1984492,
+     "hash": "a125c120682d82e4"
+    },
+    {
+     "path": "figures/f_ranger.lod1.glb",
+     "bytes": 797268,
+     "hash": "fc99bc6e89650282"
+    },
+    {
+     "path": "figures/f_ranger.lod2.glb",
+     "bytes": 414600,
+     "hash": "1c32b46335ca72d0"
+    }
+   ],
+   "parts": [
+    "ranger_arms",
+    "ranger_belts",
+    "ranger_body",
+    "ranger_bracers",
+    "ranger_feet",
+    "ranger_hood",
+    "ranger_kneepads",
+    "ranger_legs",
+    "ranger_pauldron"
+   ],
+   "triangles": [
+    22712,
+    12758,
+    11700
+   ]
+  },
+  "f_peasant": {
+   "kind": "kit",
+   "files": [
+    {
+     "path": "figures/f_peasant.glb",
+     "bytes": 1669952,
+     "hash": "9ac5578fd2efcca6"
+    },
+    {
+     "path": "figures/f_peasant.lod1.glb",
+     "bytes": 614472,
+     "hash": "277651cacf7f3ec3"
+    },
+    {
+     "path": "figures/f_peasant.lod2.glb",
+     "bytes": 269108,
+     "hash": "05fe07caad522164"
+    }
+   ],
+   "parts": [
+    "peasant_arms",
+    "peasant_body",
+    "peasant_feet",
+    "peasant_legs"
+   ],
+   "triangles": [
+    13072,
+    6668,
+    5302
+   ]
+  },
+  "w_sword": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_sword.glb",
+     "bytes": 527704,
+     "hash": "86d7901b17d90591"
+    },
+    {
+     "path": "props/w_sword.lod1.glb",
+     "bytes": 177276,
+     "hash": "5d218363fa430f0c"
+    },
+    {
+     "path": "props/w_sword.lod2.glb",
+     "bytes": 60196,
+     "hash": "e271ead6939d906b"
+    }
+   ],
+   "parts": [
+    "w_sword"
+   ],
+   "triangles": [
+    1540,
+    923,
+    461
+   ]
+  },
+  "w_greatsword": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_greatsword.glb",
+     "bytes": 14540,
+     "hash": "2eabb45ff4d87797"
+    },
+    {
+     "path": "props/w_greatsword.lod1.glb",
+     "bytes": 10684,
+     "hash": "94fef5c29e5b96a3"
+    },
+    {
+     "path": "props/w_greatsword.lod2.glb",
+     "bytes": 7712,
+     "hash": "5dd5f0c912136f57"
+    }
+   ],
+   "parts": [
+    "w_greatsword"
+   ],
+   "triangles": [
+    2040,
+    1222,
+    642
+   ]
+  },
+  "w_dagger": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_dagger.glb",
+     "bytes": 10320,
+     "hash": "a894561c90c6c3e4"
+    },
+    {
+     "path": "props/w_dagger.lod1.glb",
+     "bytes": 7900,
+     "hash": "578090c43911a19e"
+    },
+    {
+     "path": "props/w_dagger.lod2.glb",
+     "bytes": 6748,
+     "hash": "a990dd56c5ee4c5e"
+    }
+   ],
+   "parts": [
+    "w_dagger"
+   ],
+   "triangles": [
+    1212,
+    724,
+    502
+   ]
+  },
+  "w_axe": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_axe.glb",
+     "bytes": 13492,
+     "hash": "18a6bfbb71bac006"
+    },
+    {
+     "path": "props/w_axe.lod1.glb",
+     "bytes": 10492,
+     "hash": "18cd11c8702a7ffe"
+    },
+    {
+     "path": "props/w_axe.lod2.glb",
+     "bytes": 8452,
+     "hash": "4ac3b0585d32f58d"
+    }
+   ],
+   "parts": [
+    "w_axe"
+   ],
+   "triangles": [
+    1548,
+    932,
+    512
+   ]
+  },
+  "w_greataxe": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_greataxe.glb",
+     "bytes": 17624,
+     "hash": "2620144192815b5a"
+    },
+    {
+     "path": "props/w_greataxe.lod1.glb",
+     "bytes": 13176,
+     "hash": "0f389401857eff5b"
+    },
+    {
+     "path": "props/w_greataxe.lod2.glb",
+     "bytes": 9972,
+     "hash": "4d895abf7b530c1d"
+    }
+   ],
+   "parts": [
+    "w_greataxe"
+   ],
+   "triangles": [
+    2336,
+    1394,
+    754
+   ]
+  },
+  "w_mace": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_mace.glb",
+     "bytes": 15656,
+     "hash": "30ce7a1d3ab11710"
+    },
+    {
+     "path": "props/w_mace.lod1.glb",
+     "bytes": 12388,
+     "hash": "2fc111209a256692"
+    },
+    {
+     "path": "props/w_mace.lod2.glb",
+     "bytes": 10220,
+     "hash": "430e6403a0f59694"
+    }
+   ],
+   "parts": [
+    "w_mace"
+   ],
+   "triangles": [
+    1772,
+    1118,
+    666
+   ]
+  },
+  "w_hammer": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_hammer.glb",
+     "bytes": 15728,
+     "hash": "83d3c7cba608514e"
+    },
+    {
+     "path": "props/w_hammer.lod1.glb",
+     "bytes": 11832,
+     "hash": "ce43c0d92420d852"
+    },
+    {
+     "path": "props/w_hammer.lod2.glb",
+     "bytes": 9064,
+     "hash": "575dc3f435dd0f01"
+    }
+   ],
+   "parts": [
+    "w_hammer"
+   ],
+   "triangles": [
+    2080,
+    1244,
+    672
+   ]
+  },
+  "w_spear": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_spear.glb",
+     "bytes": 17476,
+     "hash": "2768680a555f45fe"
+    },
+    {
+     "path": "props/w_spear.lod1.glb",
+     "bytes": 13152,
+     "hash": "9c3e045943622d11"
+    },
+    {
+     "path": "props/w_spear.lod2.glb",
+     "bytes": 9752,
+     "hash": "ac75047877e53738"
+    }
+   ],
+   "parts": [
+    "w_spear"
+   ],
+   "triangles": [
+    2148,
+    1282,
+    638
+   ]
+  },
+  "w_staff": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_staff.glb",
+     "bytes": 14680,
+     "hash": "28b2ec8e576cbcd4"
+    },
+    {
+     "path": "props/w_staff.lod1.glb",
+     "bytes": 11280,
+     "hash": "3a68048f305f8c06"
+    },
+    {
+     "path": "props/w_staff.lod2.glb",
+     "bytes": 8352,
+     "hash": "a934b93f4341a3a0"
+    }
+   ],
+   "parts": [
+    "w_staff"
+   ],
+   "triangles": [
+    1848,
+    1122,
+    578
+   ]
+  },
+  "w_whip": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_whip.glb",
+     "bytes": 14748,
+     "hash": "683373ac117fd67a"
+    },
+    {
+     "path": "props/w_whip.lod1.glb",
+     "bytes": 10884,
+     "hash": "11d1cd1940d30cf1"
+    },
+    {
+     "path": "props/w_whip.lod2.glb",
+     "bytes": 9988,
+     "hash": "175ff87796c268d2"
+    }
+   ],
+   "parts": [
+    "w_whip"
+   ],
+   "triangles": [
+    1968,
+    1178,
+    1010
+   ]
+  },
+  "w_scythe": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_scythe.glb",
+     "bytes": 16164,
+     "hash": "384026c5f0992524"
+    },
+    {
+     "path": "props/w_scythe.lod1.glb",
+     "bytes": 11996,
+     "hash": "9d7b52c8d2cad678"
+    },
+    {
+     "path": "props/w_scythe.lod2.glb",
+     "bytes": 8864,
+     "hash": "5511376205dd6fca"
+    }
+   ],
+   "parts": [
+    "w_scythe"
+   ],
+   "triangles": [
+    2112,
+    1264,
+    642
+   ]
+  },
+  "w_claw": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_claw.glb",
+     "bytes": 13148,
+     "hash": "1b342a98efdc7fb4"
+    },
+    {
+     "path": "props/w_claw.lod1.glb",
+     "bytes": 10324,
+     "hash": "b45a1fedb3f6b174"
+    },
+    {
+     "path": "props/w_claw.lod2.glb",
+     "bytes": 9512,
+     "hash": "7061d8143f9f58db"
+    }
+   ],
+   "parts": [
+    "w_claw"
+   ],
+   "triangles": [
+    1336,
+    838,
+    716
+   ]
+  },
+  "w_bow": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_bow.glb",
+     "bytes": 14212,
+     "hash": "230c9d0feac3efb0"
+    },
+    {
+     "path": "props/w_bow.lod1.glb",
+     "bytes": 11124,
+     "hash": "73b4693b199072e1"
+    },
+    {
+     "path": "props/w_bow.lod2.glb",
+     "bytes": 8760,
+     "hash": "2a8bcb0ec7054f3c"
+    }
+   ],
+   "parts": [
+    "w_bow"
+   ],
+   "triangles": [
+    1548,
+    940,
+    520
+   ]
+  },
+  "w_crossbow": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_crossbow.glb",
+     "bytes": 16348,
+     "hash": "7d92292670c7b9ae"
+    },
+    {
+     "path": "props/w_crossbow.lod1.glb",
+     "bytes": 12780,
+     "hash": "e906c226ab742a23"
+    },
+    {
+     "path": "props/w_crossbow.lod2.glb",
+     "bytes": 10788,
+     "hash": "e2ffecbeb5653ebc"
+    }
+   ],
+   "parts": [
+    "w_crossbow"
+   ],
+   "triangles": [
+    1524,
+    912,
+    582
+   ]
+  },
+  "w_pistol": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_pistol.glb",
+     "bytes": 16572,
+     "hash": "fb08e304c79c3071"
+    },
+    {
+     "path": "props/w_pistol.lod1.glb",
+     "bytes": 12540,
+     "hash": "3dc526010de6c72c"
+    },
+    {
+     "path": "props/w_pistol.lod2.glb",
+     "bytes": 9808,
+     "hash": "a3bf352c4513d3ea"
+    }
+   ],
+   "parts": [
+    "w_pistol"
+   ],
+   "triangles": [
+    1780,
+    1064,
+    604
+   ]
+  },
+  "w_rifle": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_rifle.glb",
+     "bytes": 19224,
+     "hash": "e7691e10fad6b25b"
+    },
+    {
+     "path": "props/w_rifle.lod1.glb",
+     "bytes": 14388,
+     "hash": "1612b7808288cbb9"
+    },
+    {
+     "path": "props/w_rifle.lod2.glb",
+     "bytes": 10476,
+     "hash": "bf70392c2d5e8f7e"
+    }
+   ],
+   "parts": [
+    "w_rifle"
+   ],
+   "triangles": [
+    2212,
+    1322,
+    656
+   ]
+  },
+  "w_thrown": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_thrown.glb",
+     "bytes": 9056,
+     "hash": "4a506fb21ea241c0"
+    },
+    {
+     "path": "props/w_thrown.lod1.glb",
+     "bytes": 7396,
+     "hash": "63075c051f71892a"
+    },
+    {
+     "path": "props/w_thrown.lod2.glb",
+     "bytes": 6932,
+     "hash": "869d2ba3e2ab44cc"
+    }
+   ],
+   "parts": [
+    "w_thrown"
+   ],
+   "triangles": [
+    664,
+    400,
+    330
+   ]
+  },
+  "w_wand": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/w_wand.glb",
+     "bytes": 12192,
+     "hash": "8c7f2f16da06f832"
+    },
+    {
+     "path": "props/w_wand.lod1.glb",
+     "bytes": 9572,
+     "hash": "2ea9a8534c0d8359"
+    },
+    {
+     "path": "props/w_wand.lod2.glb",
+     "bytes": 7476,
+     "hash": "324454d184b8c1bb"
+    }
+   ],
+   "parts": [
+    "w_wand"
+   ],
+   "triangles": [
+    1204,
+    734,
+    398
+   ]
+  },
+  "shield_round": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/shield_round.glb",
+     "bytes": 24088,
+     "hash": "ae1a782e532b92a8"
+    },
+    {
+     "path": "props/shield_round.lod1.glb",
+     "bytes": 17380,
+     "hash": "dd05cbd6d68e023a"
+    },
+    {
+     "path": "props/shield_round.lod2.glb",
+     "bytes": 14880,
+     "hash": "b9cfd87cc37fc52f"
+    }
+   ],
+   "parts": [
+    "shield_round"
+   ],
+   "triangles": [
+    2458,
+    1482,
+    1048
+   ]
+  },
+  "shield_kite": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/shield_kite.glb",
+     "bytes": 22476,
+     "hash": "452063a27368b174"
+    },
+    {
+     "path": "props/shield_kite.lod1.glb",
+     "bytes": 16988,
+     "hash": "775b7eacd1786d10"
+    },
+    {
+     "path": "props/shield_kite.lod2.glb",
+     "bytes": 13504,
+     "hash": "e8ee242641850efc"
+    }
+   ],
+   "parts": [
+    "shield_kite"
+   ],
+   "triangles": [
+    2470,
+    1488,
+    922
+   ]
+  },
+  "shield_wood": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/shield_wood.glb",
+     "bytes": 1316332,
+     "hash": "1ed0567c073777d7"
+    },
+    {
+     "path": "props/shield_wood.lod1.glb",
+     "bytes": 438780,
+     "hash": "f4ec3eec05ce6ffa"
+    },
+    {
+     "path": "props/shield_wood.lod2.glb",
+     "bytes": 149584,
+     "hash": "2f598bc5cc0e7811"
+    }
+   ],
+   "parts": [
+    "shield_wood"
+   ],
+   "triangles": [
+    1404,
+    842,
+    725
+   ]
+  },
+  "item_torch": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/item_torch.glb",
+     "bytes": 13576,
+     "hash": "f337ab29197e6699"
+    },
+    {
+     "path": "props/item_torch.lod1.glb",
+     "bytes": 10312,
+     "hash": "19dc0b8c9282ae88"
+    },
+    {
+     "path": "props/item_torch.lod2.glb",
+     "bytes": 9080,
+     "hash": "0d51579efcf8a5ec"
+    }
+   ],
+   "parts": [
+    "item_torch"
+   ],
+   "triangles": [
+    1380,
+    824,
+    608
+   ]
+  },
+  "item_book": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/item_book.glb",
+     "bytes": 13632,
+     "hash": "1fc1c75b64ee8e14"
+    },
+    {
+     "path": "props/item_book.lod1.glb",
+     "bytes": 11224,
+     "hash": "7c045273e115885e"
+    },
+    {
+     "path": "props/item_book.lod2.glb",
+     "bytes": 11132,
+     "hash": "7c55004d7ce30cee"
+    }
+   ],
+   "parts": [
+    "item_book"
+   ],
+   "triangles": [
+    1364,
+    886,
+    870
+   ]
+  },
+  "item_potion": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/item_potion.glb",
+     "bytes": 14964,
+     "hash": "bec3a60c5337f30a"
+    },
+    {
+     "path": "props/item_potion.lod1.glb",
+     "bytes": 13616,
+     "hash": "e4eb7542aacc6c38"
+    },
+    {
+     "path": "props/item_potion.lod2.glb",
+     "bytes": 13580,
+     "hash": "af29db21e4869ac6"
+    }
+   ],
+   "parts": [
+    "item_potion"
+   ],
+   "triangles": [
+    1304,
+    1094,
+    1088
+   ]
+  },
+  "hat_wizard": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/hat_wizard.glb",
+     "bytes": 10656,
+     "hash": "6e92f53d2460be80"
+    },
+    {
+     "path": "props/hat_wizard.lod1.glb",
+     "bytes": 8140,
+     "hash": "2c1f1468770272d9"
+    },
+    {
+     "path": "props/hat_wizard.lod2.glb",
+     "bytes": 7312,
+     "hash": "2ce9461ce9285528"
+    }
+   ],
+   "parts": [
+    "hat_wizard"
+   ],
+   "triangles": [
+    1240,
+    746,
+    598
+   ]
+  },
+  "hat_wide": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/hat_wide.glb",
+     "bytes": 14084,
+     "hash": "3e2f53ed7b3e782f"
+    },
+    {
+     "path": "props/hat_wide.lod1.glb",
+     "bytes": 10860,
+     "hash": "8d3218e77067771b"
+    },
+    {
+     "path": "props/hat_wide.lod2.glb",
+     "bytes": 10096,
+     "hash": "cece9e5cc2fd91a9"
+    }
+   ],
+   "parts": [
+    "hat_wide"
+   ],
+   "triangles": [
+    1450,
+    870,
+    734
+   ]
+  },
+  "helm_round": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/helm_round.glb",
+     "bytes": 17184,
+     "hash": "18c4cab5d66ae002"
+    },
+    {
+     "path": "props/helm_round.lod1.glb",
+     "bytes": 13028,
+     "hash": "3e16371b3896b578"
+    },
+    {
+     "path": "props/helm_round.lod2.glb",
+     "bytes": 12504,
+     "hash": "4183510ac2209aa3"
+    }
+   ],
+   "parts": [
+    "helm_round"
+   ],
+   "triangles": [
+    1920,
+    1245,
+    1171
+   ]
+  },
+  "helm_great": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/helm_great.glb",
+     "bytes": 16448,
+     "hash": "18fb96c95a451935"
+    },
+    {
+     "path": "props/helm_great.lod1.glb",
+     "bytes": 11576,
+     "hash": "b2eea67afcca2150"
+    },
+    {
+     "path": "props/helm_great.lod2.glb",
+     "bytes": 10924,
+     "hash": "404b567417894e76"
+    }
+   ],
+   "parts": [
+    "helm_great"
+   ],
+   "triangles": [
+    1646,
+    983,
+    905
+   ]
+  },
+  "circlet": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/circlet.glb",
+     "bytes": 8092,
+     "hash": "949d753570912cad"
+    },
+    {
+     "path": "props/circlet.lod1.glb",
+     "bytes": 6760,
+     "hash": "5871163add2837b7"
+    },
+    {
+     "path": "props/circlet.lod2.glb",
+     "bytes": 6744,
+     "hash": "1e806a56979002d4"
+    }
+   ],
+   "parts": [
+    "circlet"
+   ],
+   "triangles": [
+    556,
+    346,
+    340
+   ]
+  },
+  "back_quiver": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/back_quiver.glb",
+     "bytes": 15344,
+     "hash": "67db8ba92947686f"
+    },
+    {
+     "path": "props/back_quiver.lod1.glb",
+     "bytes": 13744,
+     "hash": "d8e79b683f5f2aaf"
+    },
+    {
+     "path": "props/back_quiver.lod2.glb",
+     "bytes": 13292,
+     "hash": "0e7b0a50a0ef76db"
+    }
+   ],
+   "parts": [
+    "back_quiver"
+   ],
+   "triangles": [
+    944,
+    694,
+    620
+   ]
+  },
+  "back_pack": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/back_pack.glb",
+     "bytes": 19416,
+     "hash": "bb49d1d07aa0fe09"
+    },
+    {
+     "path": "props/back_pack.lod1.glb",
+     "bytes": 15232,
+     "hash": "9975065a741e033b"
+    },
+    {
+     "path": "props/back_pack.lod2.glb",
+     "bytes": 14868,
+     "hash": "d6699bf19079dcba"
+    }
+   ],
+   "parts": [
+    "back_pack"
+   ],
+   "triangles": [
+    1822,
+    1228,
+    1170
+   ]
+  },
+  "seat_stool": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/seat_stool.glb",
+     "bytes": 9652,
+     "hash": "1ac2a0add2e3f822"
+    },
+    {
+     "path": "props/seat_stool.lod1.glb",
+     "bytes": 7952,
+     "hash": "e6cafe762f551a81"
+    },
+    {
+     "path": "props/seat_stool.lod2.glb",
+     "bytes": 7952,
+     "hash": "e6cafe762f551a81"
+    }
+   ],
+   "parts": [
+    "seat_stool"
+   ],
+   "triangles": [
+    1010,
+    684,
+    684
+   ]
+  },
+  "seat_crate": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/seat_crate.glb",
+     "bytes": 11980,
+     "hash": "7759b5e00006d1ac"
+    },
+    {
+     "path": "props/seat_crate.lod1.glb",
+     "bytes": 11832,
+     "hash": "fae42f25b6532bb0"
+    },
+    {
+     "path": "props/seat_crate.lod2.glb",
+     "bytes": 11832,
+     "hash": "fae42f25b6532bb0"
+    }
+   ],
+   "parts": [
+    "seat_crate"
+   ],
+   "triangles": [
+    1640,
+    1608,
+    1608
+   ]
+  },
+  "rig_carriage": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/rig_carriage.glb",
+     "bytes": 75812,
+     "hash": "04c61a97df72d4a3"
+    },
+    {
+     "path": "props/rig_carriage.lod1.glb",
+     "bytes": 59872,
+     "hash": "35a9b4e47a69b4af"
+    },
+    {
+     "path": "props/rig_carriage.lod2.glb",
+     "bytes": 56988,
+     "hash": "597f854b9fe12f92"
+    }
+   ],
+   "parts": [
+    "body",
+    "pole",
+    "wheel_bl",
+    "wheel_br",
+    "wheel_fl",
+    "wheel_fr"
+   ],
+   "triangles": [
+    6654,
+    4427,
+    4097
+   ]
+  },
+  "rig_wagon": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/rig_wagon.glb",
+     "bytes": 65940,
+     "hash": "7928465629aa8faf"
+    },
+    {
+     "path": "props/rig_wagon.lod1.glb",
+     "bytes": 52084,
+     "hash": "022db4753fbef31e"
+    },
+    {
+     "path": "props/rig_wagon.lod2.glb",
+     "bytes": 49220,
+     "hash": "0debd5da59125355"
+    }
+   ],
+   "parts": [
+    "body",
+    "canvas",
+    "pole",
+    "wheel_bl",
+    "wheel_br",
+    "wheel_fl",
+    "wheel_fr"
+   ],
+   "triangles": [
+    6576,
+    4294,
+    3946
+   ]
+  },
+  "rig_cart": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/rig_cart.glb",
+     "bytes": 34504,
+     "hash": "37a7fbadb4a1cddc"
+    },
+    {
+     "path": "props/rig_cart.lod1.glb",
+     "bytes": 27420,
+     "hash": "ef0a99e9cdabb9b6"
+    },
+    {
+     "path": "props/rig_cart.lod2.glb",
+     "bytes": 24472,
+     "hash": "32bd3e7bba9be3a4"
+    }
+   ],
+   "parts": [
+    "body",
+    "pole",
+    "wheel_l",
+    "wheel_r"
+   ],
+   "triangles": [
+    3424,
+    2224,
+    1936
+   ]
+  },
+  "tack_collar": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/tack_collar.glb",
+     "bytes": 15248,
+     "hash": "ebe9c5e49cc24017"
+    },
+    {
+     "path": "props/tack_collar.lod1.glb",
+     "bytes": 13212,
+     "hash": "da6a061cf9710735"
+    },
+    {
+     "path": "props/tack_collar.lod2.glb",
+     "bytes": 12708,
+     "hash": "b92257899eeef4f1"
+    }
+   ],
+   "parts": [
+    "tack_collar"
+   ],
+   "triangles": [
+    1288,
+    972,
+    870
+   ]
+  },
+  "tack_saddle": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/tack_saddle.glb",
+     "bytes": 19856,
+     "hash": "75318c71cb1e57b5"
+    },
+    {
+     "path": "props/tack_saddle.lod1.glb",
+     "bytes": 16976,
+     "hash": "c8d3ca781e3cfe39"
+    },
+    {
+     "path": "props/tack_saddle.lod2.glb",
+     "bytes": 16956,
+     "hash": "1de4c9cb9e14e5e1"
+    }
+   ],
+   "parts": [
+    "tack_saddle"
+   ],
+   "triangles": [
+    1668,
+    1240,
+    1236
+   ]
+  },
+  "tack_barding": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/tack_barding.glb",
+     "bytes": 40376,
+     "hash": "6185615976a3136d"
+    },
+    {
+     "path": "props/tack_barding.lod1.glb",
+     "bytes": 33156,
+     "hash": "716f5f08efd1d944"
+    },
+    {
+     "path": "props/tack_barding.lod2.glb",
+     "bytes": 32596,
+     "hash": "0715606d79a52172"
+    }
+   ],
+   "parts": [
+    "chest",
+    "head",
+    "rump"
+   ],
+   "triangles": [
+    3464,
+    2458,
+    2398
+   ]
+  },
+  "plate_chest": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/plate_chest.glb",
+     "bytes": 33748,
+     "hash": "954264e0985c8df9"
+    },
+    {
+     "path": "props/plate_chest.lod1.glb",
+     "bytes": 24700,
+     "hash": "fa95bd119888da3f"
+    },
+    {
+     "path": "props/plate_chest.lod2.glb",
+     "bytes": 21292,
+     "hash": "71d9c1e8030ef53a"
+    }
+   ],
+   "parts": [
+    "plate_chest"
+   ],
+   "triangles": [
+    3470,
+    2170,
+    1674
+   ]
+  },
+  "plate_gorget": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/plate_gorget.glb",
+     "bytes": 13852,
+     "hash": "ad18dbdc16340f9e"
+    },
+    {
+     "path": "props/plate_gorget.lod1.glb",
+     "bytes": 12380,
+     "hash": "bbfecb7a8ed3a9b5"
+    },
+    {
+     "path": "props/plate_gorget.lod2.glb",
+     "bytes": 12380,
+     "hash": "bbfecb7a8ed3a9b5"
+    }
+   ],
+   "parts": [
+    "plate_gorget"
+   ],
+   "triangles": [
+    1264,
+    1066,
+    1066
+   ]
+  },
+  "plate_pauldron": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/plate_pauldron.glb",
+     "bytes": 20864,
+     "hash": "117151557b20685d"
+    },
+    {
+     "path": "props/plate_pauldron.lod1.glb",
+     "bytes": 17304,
+     "hash": "9545172f9c698aff"
+    },
+    {
+     "path": "props/plate_pauldron.lod2.glb",
+     "bytes": 17300,
+     "hash": "90e78de0cdf01d03"
+    }
+   ],
+   "parts": [
+    "plate_pauldron"
+   ],
+   "triangles": [
+    1804,
+    1362,
+    1362
+   ]
+  },
+  "plate_bracer": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/plate_bracer.glb",
+     "bytes": 17048,
+     "hash": "aff528443a938468"
+    },
+    {
+     "path": "props/plate_bracer.lod1.glb",
+     "bytes": 14996,
+     "hash": "6d95111110476b96"
+    },
+    {
+     "path": "props/plate_bracer.lod2.glb",
+     "bytes": 14996,
+     "hash": "6d95111110476b96"
+    }
+   ],
+   "parts": [
+    "plate_bracer"
+   ],
+   "triangles": [
+    1424,
+    1146,
+    1146
+   ]
+  },
+  "plate_greave": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/plate_greave.glb",
+     "bytes": 21348,
+     "hash": "b1f490f3341f0b38"
+    },
+    {
+     "path": "props/plate_greave.lod1.glb",
+     "bytes": 16092,
+     "hash": "a0ba5d5f46a1eeef"
+    },
+    {
+     "path": "props/plate_greave.lod2.glb",
+     "bytes": 13740,
+     "hash": "a5c0c18c892e49eb"
+    }
+   ],
+   "parts": [
+    "plate_greave"
+   ],
+   "triangles": [
+    1982,
+    1246,
+    936
+   ]
+  },
+  "plate_tasset": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/plate_tasset.glb",
+     "bytes": 49960,
+     "hash": "9ba26c1e8241e5c2"
+    },
+    {
+     "path": "props/plate_tasset.lod1.glb",
+     "bytes": 35204,
+     "hash": "ea3990b7cb18b0f4"
+    },
+    {
+     "path": "props/plate_tasset.lod2.glb",
+     "bytes": 30576,
+     "hash": "af37c92cd8d468d9"
+    }
+   ],
+   "parts": [
+    "plate_tasset"
+   ],
+   "triangles": [
+    4972,
+    3050,
+    2362
+   ]
+  },
+  "beast_horse": {
+   "kind": "beast",
+   "files": [
+    {
+     "path": "beasts/beast_horse.glb",
+     "bytes": 417188,
+     "hash": "37f3ac25cd7d352b"
+    },
+    {
+     "path": "beasts/beast_horse.lod1.glb",
+     "bytes": 262276,
+     "hash": "f989545e9b22cad8"
+    },
+    {
+     "path": "beasts/beast_horse.lod2.glb",
+     "bytes": 189360,
+     "hash": "cd51528919b21383"
+    }
+   ],
+   "clips": [
+    "Death",
+    "Eat",
+    "Hurt",
+    "Idle",
+    "Jump",
+    "Rear",
+    "Run",
+    "Trot",
+    "Walk"
+   ],
+   "parts": [
+    "eyes",
+    "horse"
+   ],
+   "triangles": [
+    6982,
+    3488,
+    1744
+   ]
+  },
+  "beast_ox": {
+   "kind": "beast",
+   "files": [
+    {
+     "path": "beasts/beast_ox.glb",
+     "bytes": 434056,
+     "hash": "c1b06dc41ccc5b0f"
+    },
+    {
+     "path": "beasts/beast_ox.lod1.glb",
+     "bytes": 270276,
+     "hash": "51a115e49097d97b"
+    },
+    {
+     "path": "beasts/beast_ox.lod2.glb",
+     "bytes": 192272,
+     "hash": "4ce67687026d66a2"
+    }
+   ],
+   "clips": [
+    "Death",
+    "Eat",
+    "Hurt",
+    "Idle",
+    "Jump",
+    "Rear",
+    "Run",
+    "Trot",
+    "Walk"
+   ],
+   "parts": [
+    "eyes",
+    "ox"
+   ],
+   "triangles": [
+    6978,
+    3488,
+    1744
+   ]
+  },
+  "base_plain": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/base_plain.glb",
+     "bytes": 14736,
+     "hash": "c6d7aedfe2a9fe16"
+    },
+    {
+     "path": "props/base_plain.lod1.glb",
+     "bytes": 10448,
+     "hash": "f3a930f2c4aff357"
+    },
+    {
+     "path": "props/base_plain.lod2.glb",
+     "bytes": 6748,
+     "hash": "65d1ee0bd14071e9"
+    }
+   ],
+   "parts": [
+    "base_plain"
+   ],
+   "triangles": [
+    1680,
+    1008,
+    504
+   ]
+  },
+  "base_wood": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/base_wood.glb",
+     "bytes": 21384,
+     "hash": "beeefebe5f42b76c"
+    },
+    {
+     "path": "props/base_wood.lod1.glb",
+     "bytes": 14020,
+     "hash": "0ab1767c3de7ed6d"
+    },
+    {
+     "path": "props/base_wood.lod2.glb",
+     "bytes": 9352,
+     "hash": "dd7ebfdf5d599058"
+    }
+   ],
+   "parts": [
+    "base_wood"
+   ],
+   "triangles": [
+    2708,
+    1623,
+    835
+   ]
+  },
+  "base_grass": {
+   "kind": "prop",
+   "files": [
+    {
+     "path": "props/base_grass.glb",
+     "bytes": 51336,
+     "hash": "73fde4a899796715"
+    },
+    {
+     "path": "props/base_grass.lod1.glb",
+     "bytes": 38152,
+     "hash": "89a72593a2985c36"
+    },
+    {
+     "path": "props/base_grass.lod2.glb",
+     "bytes": 25772,
+     "hash": "99838d1dea060d7f"
+    }
+   ],
+   "parts": [
+    "base_grass"
+   ],
+   "triangles": [
+    4704,
+    2820,
+    1622
+   ]
+  }
+ }
+}

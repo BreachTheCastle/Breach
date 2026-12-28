@@ -207,7 +207,7 @@ function figure(t) {
 /* ---------- The scene ---------- */
 let R, scene, cam, sun, sky, host, labels, W = null, glow, still, movers, over, live2, raf = 0, last = 0, wakeTill = 0, bad = "", lamps = [], flames = [];
 const batches = {}, doors = new Map(), minis = new Map(), born = new Map(), tags = new Map(), bubs = new Map(), geoOf = new Map();
-const view = { x: 0, z: 0, y: 0, d: 14, yaw: 0, pitch: 0.95, tx: 0, tz: 0, ty: 0, td: 14, tyaw: 0, tpitch: 0.95 };
+const view = { x: 0, z: 0, y: 0, d: 14, yaw: 0, pitch: 0.95, base: 0, over: 0, tx: 0, tz: 0, ty: 0, td: 14, tyaw: 0, tpitch: 0.95 };
 let model = null, who = "", sig = "", lightSig = "", seenView = null, hover = null, ptr = { x: 0, y: 0 }, drag = null, slow = 0, ratio = 1, coneSig = "", overSig = "";
 const fingers = new Map(), ray = new T.Raycaster(), tmpM = new T.Matrix4(), tmpQ = new T.Quaternion(), tmpV = new V3(), tmpS = new V3(), UP = new V3(0, 1, 0);
 const L2 = { w: 0, h: 0, a: null, b: null, fa: null, fb: null, ta: null, tb: null, busy: false };
@@ -221,7 +221,7 @@ function setup() {
   cam = new T.PerspectiveCamera(36, 1, 0.3, 260);
   uni.uGrain.value = grainTexture(); uni.uBox.value = { x: 0, y: 0, z: 1, w: 1, isVector4: true }; uni.uPicBox.value = { x: 0, y: 0, z: 1, w: 1, isVector4: true }; glow = glowTexture(); uni.uPic.value = glow; uni.uSee.value = glow; materials(); lightImage(2, 2);
   sky = new T.HemisphereLight("#bccdf5", "#4a3526", 0.92); sun = new T.DirectionalLight("#ffd9a3", 3.15); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.025; scene.add(sky, sun, sun.target);
-  for (let i = 0; i < 3; i++) { const p = new T.PointLight("#ffb14a", 0, 9, 1.6); lamps.push(p); scene.add(p); }
+  for (let i = 0; i < 3; i++) { const p = new T.PointLight("#ffb14a", 0, 9, 1.6); lamps.push(p); scene.add(p); } if (window.BHLOOK) BHLOOK.setup({ T, R, scene, sky, sun, lamps, uni });   /* the look: real lights and the finishing (three/map/look.js) */
   still = new T.Group(); movers = new T.Group(); over = new T.Group(); live2 = new T.Group(); scene.add(still, movers, over, live2);
   R.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); A.broke("The 3D map stopped, so this is the old flat one. Reload the page to get it back.", true); });
   new ResizeObserver(() => { size(); wake(); }).observe(host); listen();
@@ -320,6 +320,7 @@ function build(m, fresh) {
   }
   posts.forEach(p => put("post", "wall", p.x, p.y, p.z, rnd(p.x * 9 + p.z * 7), wallC, 1, p.h / WALL, p.b, 0.95));
   for (const [e, d] of doors) if (!seenDoors.has(e)) { still.remove(d.g); doors.delete(e); }
+  if (window.BHLOOK) { if (window.BHGROUND) BHGROUND.build({ A, U, m, keys, set, batches, still, doors, kit, topOf, groundOf, cutFloors, WALL, pic }); else if (window.BHGROUND !== 0) { window.BHGROUND = 0; import("./three/map/ground.js").then(g => { window.BHGROUND = g; sig = ""; if (model) show(model, who); }, e => console.warn("The new ground could not start.", e)); } }   /* the look: one ground and real walls (three/map/ground.js) */
   flush(); shadowSoon();
 }
 function doorAt(e, z, x, y, zz, rot, edit) {
@@ -367,7 +368,7 @@ function light(m) {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = 4 * (y * w + x); if (b[o + 3]) continue; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const q = 4 * ((y + dy) * w + x + dx); if (x + dx < 0 || x + dx >= w || y + dy < 0 || y + dy >= h || b[q + 3] !== 1) continue; for (let j = 0; j < 3; j++) { b[o + j] = Math.max(b[o + j], b[q + j]); a[o + j] = Math.max(a[o + j], a[q + j] * 0.8); } } }
   if (big) { L2.fa.set(a); L2.fb.set(b); } L2.busy = true;
   // The strongest three lights also shade the walls and figures near them.
-  lamps.forEach((p, i) => { const x = gl[i]; p.userData.on = !!x; if (!x) { p.intensity = 0; return; } const q = at3(x.t.at); p.position.set(q.x, q.y + 0.85, q.z); p.color.set(A.col(x.g.col, "#ffb14a")); p.distance = Math.max(4, +x.g.r2 || 4); p.userData.v = m.light === "bright" ? 2.2 : 5; p.intensity = p.userData.v; });
+  lamps.forEach((p, i) => { const x = gl[i]; p.userData.on = !!x; if (!x) { p.intensity = 0; return; } const q = at3(x.t.at); p.position.set(q.x, q.y + 0.85, q.z); p.color.set(A.col(x.g.col, "#ffb14a")); p.distance = Math.max(4, +x.g.r2 || 4); p.userData.v = m.light === "bright" ? 2.2 : 5; p.intensity = p.userData.v; }); if (window.BHLOOK) BHLOOK.lamps({ m, gl, A, at3, x0, y0 });
   wake(900);
 }
 
@@ -446,7 +447,7 @@ function people(m, fresh) {
     const newWay = t.xy && t.way && t.way.id !== x.way && t.way.p?.length > 2; x.way = t.way?.id;   /* a way walked freely, corner by corner */
     if (x.at !== t.at) { if (!x.p || fresh || !x.at) { const q = at3(t.at); x.p = { x: q.x + x.off.x, y: q.y, z: q.z + x.off.z }; x.path = []; } else { x.path = drag?.dropped === t.id || (t.xy && A.dist(x.at, t.at) <= 2 && !newWay) ? [t.at] : newWay ? [...t.way.p.slice(1, -1).map(p => onGround(p[0], p[1], p[2] || 0, 0)), t.at] : wayTo(m, x.path[x.path.length - 1] || x.at, t.at).reduce((l, k) => (l.push(k), l), [...x.path]); if (x.path.length > 40) x.path = x.path.slice(-1); } x.at = t.at; }
   }
-  for (const id of [...minis.keys()]) if (!keep.has(id)) drop(id); if (drag) drag.dropped = ""; flamesFor(m); wake(400);
+  for (const id of [...minis.keys()]) if (!keep.has(id)) drop(id); if (drag) drag.dropped = ""; if (window.BHFIG) BHFIG.people({ m, who, fresh, minis, doors, A, at3, onGround }); flamesFor(m); wake(400);
 }
 let shownSet = new Set();
 function flamesFor(m) {
@@ -457,7 +458,7 @@ function flamesFor(m) {
 function walkStep(dt, t) {
   let busy = false; const m = model, live = m.live?.on ? A.clock(m.live) : 0;
   for (const [id, x] of minis) {
-    const tk = x.t; let goal = null, speed = 5.2;
+    const tk = x.t; let goal = null, speed = x.pace || 5.2;   /* x.pace: a figure walks at its own pace (three/map/figs.js) */
     if (tk.walk && m.live?.on) { const w = A.when(tk, live); if (w.at && m.cells[w.at]) { if (x.at !== w.at) { const far = x.at && A.dist(x.at, w.at) > 2; x.from = far || !x.p ? null : { ...x.p }; x.at = w.at; x.since = t; } const q = at3(w.at); if (!x.from) x.p = { x: q.x, y: q.y, z: q.z }; else { const k = clamp((t - x.since) * 1000 / tk.walk.ms, 0, 1); x.p = { x: mix(x.from.x, q.x, k), y: mix(x.from.y, q.y, k), z: mix(x.from.z, q.z, k) }; } x.yawTo = Math.PI / 2 - w.face * Math.PI / 180; x.g.visible = A.fl(w.at) === (m.floor || 0); } else x.g.visible = false; busy = true; }
     else {
       x.g.visible = true; if (!x.p) continue; if (drag?.id === id && drag.on) { x.p.x = mix(x.p.x, drag.x, Math.min(1, dt * 18)); x.p.z = mix(x.p.z, drag.z, Math.min(1, dt * 18)); x.p.y = mix(x.p.y, drag.y, Math.min(1, dt * 14)); x.lift = mix(x.lift, 0.42, Math.min(1, dt * 12)); busy = true; }
@@ -466,7 +467,7 @@ function walkStep(dt, t) {
         x.p = { x: mix(a.x, b.x, w), y: air > 0 ? mix(R0.p[R0.p.length - 2].y, R0.p[R0.p.length - 1].y, air) : mix(a.y, b.y, w), z: mix(a.z, b.z, w) }; x.lift = air > 0 ? Math.sin(air * Math.PI) * clamp(all * 0.22, 0.35, 0.9) : 0; if (Math.hypot(b.x - a.x, b.z - a.z) > 0.02 && !tk.rig?.on && k < 0.97 && !tk.ride) x.yawTo = Math.atan2(b.x - a.x, b.z - a.z); if (k >= 1) { x.run = null; if ((tk.rig || tk.ride) && tk.face != null) x.yawTo = Math.PI / 2 - tk.face * Math.PI / 180; } busy = true;
       }
       else {
-        const k = x.path[0] || x.at, q = at3(k), last = x.path.length < 2; goal = { x: q.x + (last ? x.off.x : 0), y: q.y, z: q.z + (last ? x.off.z : 0) }; if (x.path.length > 5) speed = 5.2 * x.path.length / 5;
+        const k = x.path[0] || x.at, q = at3(k), last = x.path.length < 2; goal = { x: q.x + (last ? x.off.x : 0), y: q.y, z: q.z + (last ? x.off.z : 0) }; if (x.path.length > 5 && !x.pace) speed = 5.2 * x.path.length / 5;
         const dx = goal.x - x.p.x, dz = goal.z - x.p.z, d = Math.hypot(dx, dz), dy = goal.y - x.p.y; if (d > 0.004 || Math.abs(dy) > 0.004) { busy = true; const st = Math.min(1, speed * dt / Math.max(d, Math.abs(dy) * 0.7, 0.0001)); x.p.x += dx * st; x.p.z += dz * st; x.p.y += dy * Math.min(1, st * 1.3); if (d > 0.05 && tk.kind !== "thing") x.yawTo = Math.atan2(dx, dz); if (tk.rig || tk.ride) x.yawTo = Math.PI / 2 - (tk.face || 0) * Math.PI / 180; x.hop = (x.hop || 0) + dt * speed; if (st >= 1) x.path.shift(); } else { if (x.path.length) { x.path.shift(); busy = true; } x.hop = 0; }
         x.lift = mix(x.lift, d > 0.02 && tk.kind !== "thing" && !tk.ride ? Math.abs(Math.sin((x.hop || 0) * Math.PI)) * 0.1 : 0, Math.min(1, dt * 20)); if (x.lift > 0.003) busy = true;
       }
@@ -514,6 +515,7 @@ let ruleSig = "", spots = [], spotEls = [];
 /** What changes with the pointer: the tool in hand, the ruler. */
 function pointerMarks() {
   if (!model) return; const X = A.hand(who, hover), id = JSON.stringify(X); if (id === ruleSig) return; ruleSig = id; clear(live2); rule.textContent = ""; rule.hidden = true;
+  if (window.BHLOOK) BHLOOK.pointer((X.keys || []).filter(k => model.cells[k]).map(k => at3(k)), X.col);   /* a soft round light instead of the square */ else
   if (X.keys?.length) { marks(live2, X.keys.filter(k => model.cells[k]), X.col, 0.45, "flat", 0.95, 0.03); marks(live2, X.keys, X.col, 0.95, "rim", 1, 0.034); }
   if (X.path?.p.length > 1) { const c = ["#ffffff", "#ffd766", "#ff7a5c"][X.path.far] || "#ffffff", l = X.path.p.map(q => onGround(q[0], q[1], q[2] || 0, 0.06)), e = l[l.length - 1]; ribbon(live2, l, 0.08, c, 0.95, 0.22); marks(live2, [{ ...e, y: e.y - 0.03 }], c, 0.9, "rim", 0.6, 0.034); rule.hidden = false; rule.textContent = X.path.say; rule._p = new V3(e.x, e.y + 0.45, e.z); }
   if (X.side) { const s = A.side(X.side); if (s) ribbon(live2, [onGround(s[0], s[1], model.floor || 0, 0.06), onGround(s[2], s[3], model.floor || 0, 0.06)], 0.16, "#ffb52e"); }
@@ -528,7 +530,7 @@ function watch() {
     if (t.kind !== "foe" || t.down || (!t.walk && !t.eye)) continue; const w = A.when(t, now); if (!w.at || !m.cells[w.at] || A.fl(w.at) !== F || (who === "p" && !A.canSee(m, w.at))) continue; const x = minis.get(t.id);
     if (t.walk && m.live.routes !== 0) { const id = "r" + t.id, key = sig.length + t.walk.p.join(); seen.add(id); let c = cones.get(id); if (!c || c.key !== key) { if (c) { scene.remove(c.g); clear(c.g); } const g = new T.Group(), ks = [...new Set(t.walk.p.filter(k => k && m.cells[k] && A.fl(k) === F))]; marks(g, ks, A.col(t.col, A.col(t.color, "#ff6a4a")), 0.8, "flat", 0.13, 0.026); scene.add(g); cones.set(id, { g, key }); } }
     if (t.eye && !t.pal) { const id = "c" + t.id, face = Math.round(w.face / 3), key = [w.at, face, t.eye.far, t.eye.wide, sig.length].join(); seen.add(id); let c = cones.get(id); if (!c) { const g = new T.Group(); for (const [col, o] of [["#ffd24a", 0.24], ["#ff5a2a", 0.24]]) { const q = new T.Mesh(new T.BufferGeometry(), flatMat(col, o)); q.renderOrder = 2; q.frustumCulled = false; g.add(q); } scene.add(g); cones.set(id, c = { g, key: "" }); }
-      if (c.key !== key) { c.key = key; [1, 0.5].forEach((s, i) => { const l = (A.cone(w.at, face * 3, t.eye.far * s, t.eye.wide, A.linesOf(m).hard, m.cells).match(/-?[\d.]+ -?[\d.]+/g) || []).map(q => q.split(" ").map(Number)); if (t.eye.wide >= 360) l.unshift([0, 0], l[0]); else if (l[0][0] || l[0][1]) l.unshift([0, 0]); const p = []; for (let j = 1; j + 1 < l.length; j++) p.push(0, 0, 0, l[j][0] * U, 0, l[j][1] * U, l[j + 1][0] * U, 0, l[j + 1][1] * U); c.g.children[i].geometry.setAttribute("position", new T.Float32BufferAttribute(p, 3)); }); }
+      if (c.key !== key) { c.key = key; [1, 0.5].forEach((s, i) => { const l = (A.cone(w.at, face * 3, t.eye.far * s, t.eye.wide, A.linesOf(m).hard, m.cells).match(/-?[\d.]+ -?[\d.]+/g) || []).map(q => q.split(" ").map(Number)); if (t.eye.wide >= 360) l.unshift([0, 0], l[0]); else if (l[0][0] || l[0][1]) l.unshift([0, 0]); const p = []; for (let j = 1; j + 1 < l.length; j++) p.push(0, 0, 0, l[j][0] * U, 0, l[j][1] * U, l[j + 1][0] * U, 0, l[j + 1][1] * U); c.g.children[i].geometry.setAttribute("position", new T.Float32BufferAttribute(p, 3)); if (window.BHLOOK) BHLOOK.cone(c.g.children[i]);   /* the look: a soft wash in place of a flat fill */ }); }
       const p = x?.p || at3(w.at); c.g.position.set(p.x, topOf(w.at) + 0.03, p.z); const faint = who === "p" && m.cells[w.at].d ? 0.5 : 1; c.g.children[0].material.opacity = c.g.children[1].material.opacity = 0.24 * faint; }
   }
   for (const [id, c] of cones) if (!seen.has(id)) { scene.remove(c.g); clear(c.g); cones.delete(id); } return on;
@@ -562,23 +564,28 @@ function dustStep(t) {
 
 /* ---------- Every frame ---------- */
 function wake(ms = 250) { wakeTill = Math.max(wakeTill, performance.now() + ms); if (!raf && host?.isConnected) { last = performance.now(); raf = requestAnimationFrame(tick); } }
+/* With the new engine some of the work for a picture is done by other files.  An error there must not end the map: it is told, the
+   picture is drawn without that part, and when it happens again and again the new look makes way for the plain drawing. */
+const hurt = {};
+function safely(name, f) { try { const r = f(); hurt[name] = 0; return r; } catch (e) { const n = hurt[name] = (hurt[name] || 0) + 1; if (n <= 3) console.error("The map goes on without this part of a picture: " + name + ".", e); if (n === 5 && window.BHLOOK?.stop) BHLOOK.stop("The new look stopped, so the map is drawn plainly until the page is loaded again."); } }
 function tick(ms) {
-  raf = 0; if (!host.isConnected || !model) return; const gap = ms - last, dt = Math.min(0.25, gap / 1000); last = ms; uni.uT.value += dt; const t = uni.uT.value;
+  const began = performance.now(); raf = 0; if (!host.isConnected || !model) return; const gap = ms - last, dt = Math.min(0.25, gap / 1000); last = ms; uni.uT.value += dt; const t = uni.uT.value;
   let busy = ms < wakeTill, calm = false; A.use(model);
-  const k = 1 - Math.exp(-dt * 13); for (const a of ["x", "y", "z", "d", "yaw", "pitch"]) { const d = view["t" + a] - view[a]; if (Math.abs(d) > (a === "d" ? 0.004 : 0.0006)) { view[a] += d * k; busy = true; } else view[a] = view["t" + a]; }
-  const cp = Math.cos(view.pitch), sp = Math.sin(view.pitch); cam.position.set(view.x + Math.sin(view.yaw) * cp * view.d, view.y + sp * view.d, view.z + Math.cos(view.yaw) * cp * view.d); cam.lookAt(view.x, view.y, view.z);
+  const k = 1 - Math.exp(-dt * 13); if (view.tpitch < lowest(view.td)) view.tpitch = lowest(view.td); for (const a of ["x", "y", "z", "d", "yaw", "pitch"]) { const d = view["t" + a] - view[a]; if (Math.abs(d) > (a === "d" ? 0.004 : 0.0006)) { view[a] += d * k; busy = true; } else view[a] = view["t" + a]; }
+  if (stand(k)) busy = true; if (window.BHLOOK && safely("ground", () => window.BHGROUND?.tick?.({ dt, view, cam }))) busy = true;   /* the look's walls rise behind what a low camera looks at */
   if (walkStep(dt, t)) { busy = true; shadowT = Math.max(shadowT, ms + 40); }
   for (const d of doors.values()) { if (Math.abs(d.to - d.a) > 0.002 || Math.abs(d.v) > 0.01) { for (let n = Math.ceil(dt / 0.012), h = dt / n, i = 0; i < n; i++) { d.v += ((d.to - d.a) * 95 - d.v * 13.5) * h; d.a += d.v * h; if (!d.to && d.a < 0) { d.a = -d.a * 0.3; d.v = -d.v * 0.25; } } d.piv.rotation.y = -d.a; busy = true; shadowT = Math.max(shadowT, ms + 60); } else if (d.a !== d.to) { d.a = d.to; d.v = 0; d.piv.rotation.y = -d.a; } }
   if (L2.busy) { lightStep(1 - Math.exp(-dt * 9)); busy = true; }
   if (watch()) busy = true;
   uni.uFl.value = flames.some(f => f.userData.fl) ? 0.93 + 0.05 * Math.sin(t * 9.1) + 0.035 * Math.sin(t * 23.7) : 1; lamps.forEach((p, i) => { if (p.userData.on) p.intensity = p.userData.v * (uni.uFl.value + 0.05 * Math.sin(t * 17 + i * 3)); });
   for (const f of flames) { const x = minis.get(f.userData.id); f.visible = !!x?.g.visible; if (!f.visible) continue; calm = true; const u = f.userData, s = x.size, fl = u.fl ? 1 : 0; f.position.set(x.g.position.x + Math.cos(x.yaw) * u.side * s, x.g.position.y + u.up * s, x.g.position.z - Math.sin(x.yaw) * u.side * s); f.children.forEach((q, i) => { const w = u.big * s * [0.52, 0.2, 1.5][i] * (1 + fl * 0.13 * Math.sin(t * (11 + i * 5) + i)); q.scale.set(w * (i === 2 ? 1 : 0.72), w * (i === 2 ? 1 : 1.35), 1); q.position.y = (i === 2 ? 0 : 0.06) + fl * 0.02 * Math.sin(t * 13 + i * 2); q.material.opacity = [0.75, 0.9, 0.22][i]; }); }
+  if (window.BHFIG) { const f = safely("figures", () => BHFIG.step({ dt, minis, flames, drag, cam })) || { busy: true }; if (f.busy) busy = true; if (f.calm) calm = true; if (f.shadow) shadowT = Math.max(shadowT, ms + 1); }   /* the new figures, when the new engine draws */
   if (dustStep(t)) calm = true; if (batches["flat|water"]?.m?.visible) calm = true; if (turnRing(t)) calm = true; if (bubs.size) calm = true;
   // The shadow follows the camera, and is drawn again only while something moves.
   const reach = clamp(view.d * 0.95, 9, 34), sx = Math.round(view.x), sz = Math.round(view.z); if (sun.userData.r !== Math.round(reach) || sun.userData.x !== sx || sun.userData.z !== sz) { Object.assign(sun.userData, { r: Math.round(reach), x: sx, z: sz }); const c = sun.shadow.camera; c.left = c.bottom = -reach; c.right = c.top = reach; c.near = 1; c.far = 90; c.updateProjectionMatrix(); sun.position.set(sx - 16, view.y + 30, sz + 13); sun.target.position.set(sx, view.y, sz); shadowT = Math.max(shadowT, ms + 40); } if (ms < shadowT) R.shadowMap.needsUpdate = true;
-  R.render(scene, cam); placeLabels();
+  if (window.BHLOOK && safely("lights", () => BHLOOK.tick({ dt, t, ms, began, flames, minis, view, cam, sun, model, turn: over.userData.turn, sel: A.sel(), rings: [turnMesh, selMesh] }))) calm = true;   /* the look's lights follow their lamps */ if (window.BHLOOK) safely("drawing", () => R.render(scene, cam)); else R.render(scene, cam); placeLabels();
   // Slow machines get fewer dots, then smaller shadows.
-  if (busy && gap < 400) { slow = slow * 0.94 + gap * 0.06; frames++; if (frames > 50 && slow > 27 && ratio > 0.62) { ratio = Math.max(0.6, ratio * 0.8); frames = 0; size(); } else if (frames > 160 && slow > 30 && sun.castShadow) { sun.castShadow = false; frames = 0; } }
+  if (busy && gap < (window.BHLOOK ? 70 : 400)) { slow = slow * 0.94 + gap * 0.06;   /* with the look on, single long stops (new paints being made) don't count as a slow machine */ frames++; if (frames > 50 && slow > 27 && ratio > 0.62) { ratio = Math.max(0.6, ratio * 0.8); frames = 0; size(); } else if (frames > 160 && slow > 30 && sun.castShadow && !window.BHLOOK) { sun.castShadow = false; frames = 0; } }
   if (busy) raf = requestAnimationFrame(tick); else if (calm && !document.hidden) setTimeout(() => { if (!raf) raf = requestAnimationFrame(tick); }, 24);
 }
 let frames = 0, turnMesh = null, selMesh = null;
@@ -589,10 +596,26 @@ function turnRing(t) {
 
 /* ---------- The camera and the pointer ---------- */
 const tanV = () => Math.tan(cam.fov * Math.PI / 360);
+/* Close views, only with the look on: near the ground of a small part of the map the camera may go very low, and then it looks at people's chests instead of at the floor, so they are seen from the side with the place behind them. From tabletop distance nothing differs. */
+const closeUp = () => !!(window.BHLOOK && window.BH3D_BOOT), fade = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, CHEST = 0.75, OVER = 0.22;
+/** The lowest the camera may stand at a distance (an angle above the floor), and the nearest it may come. */
+const lowest = d => closeUp() ? mix(0.052, 0.24, fade(6, 11, d)) : 0.24, nearest = () => closeUp() ? 1.4 : 2.6;
+/** The ground under a spot, never lower than the floor that is shown. rock: how much to add where solid rock stands. */
+function groundAt(x, z, rock = 0) { const F = model?.floor || 0, k = model && A.at(x / U, z / U, F), c = k && model.cells[k]; return c ? Math.max(F * FLOOR, topOf(k)) + (c.k === "wall" ? rock : 0) : Math.max(F * FLOOR, window.BHGROUND?.last?.()?.heightAt?.(x, z) || 0); }   /* off the map the look's rock can stand higher */
+/** Puts the camera where the view says. True while it still moves. k: how far it eases in this picture. */
+function stand(k) {
+  const cp = Math.cos(view.pitch), sp = Math.sin(view.pitch), x = view.x + Math.sin(view.yaw) * cp * view.d, z = view.z + Math.cos(view.yaw) * cp * view.d;
+  if (!closeUp()) { cam.position.set(x, view.y + sp * view.d, z); cam.lookAt(view.x, view.y, view.z); return false; }
+  const near = (1 - fade(5, 10, view.d)) * (1 - fade(0.45, 0.9, view.pitch)), base = near && near * (groundAt(view.x, view.z) - view.y), foot = view.y + sp * view.d;   /* near: 1 close and low, 0 from the tabletop */
+  let moves = false; const ease = (key, to) => { const d = to - view[key]; if (Math.abs(d) > 0.002) { view[key] += d * k; moves = true; } else view[key] = to; }; ease("base", base); ease("over", Math.max(0, groundAt(x, z, WALL) + OVER - foot - view.base));
+  cam.position.set(x, Math.max(foot + view.base + view.over, groundAt(x, z) + OVER * 0.6), z); cam.lookAt(view.x, view.y + view.base + near * CHEST, view.z); return moves;
+}
+/** What a spot on the screen means for zooming: a place on the floor, or, looking along the ground, a place beside what the camera looks at. */
+function zoomSpot(x, y) { if (!closeUp() || view.tpitch > 0.45 || view.td > 10) return onPlane(aim(x, y), view.ty); const n = new V3(Math.sin(view.yaw), 0, Math.cos(view.yaw)); return aim(x, y).intersectPlane(new T.Plane(n, -(n.x * view.x + n.z * view.z)), new V3()); }
 /** Takes the flat map's view as an order to look there, unless the camera itself wrote it. */
 function readView(jump) {
   const v = A.views[who]; if (!v) return; const id = [v.x, v.y, v.w].map(n => n.toFixed(1)).join(); if (id === seenView && !jump) return; seenView = id;
-  view.tx = (v.x + v.w / 2) * U; view.tz = (v.y + v.h / 2) * U; view.ty = (model?.floor || 0) * FLOOR; view.td = clamp(v.w * U / (2 * tanV() * Math.max(0.6, cam.aspect)) * 0.96, 3.2, 90); if (jump) for (const a of ["x", "y", "z", "d", "yaw", "pitch"]) view[a] = view["t" + a]; wake();
+  view.tx = (v.x + v.w / 2) * U; view.tz = (v.y + v.h / 2) * U; view.ty = (model?.floor || 0) * FLOOR; view.td = clamp(v.w * U / (2 * tanV() * Math.max(0.6, cam.aspect)) * 0.96, closeUp() ? nearest() : 3.2, 90); if (closeUp() && view.td === nearest()) writeView(); if (jump) for (const a of ["x", "y", "z", "d", "yaw", "pitch"]) view[a] = view["t" + a]; wake();
 }
 function writeView() { const v = A.views[who]; if (!v) return; const w = view.td / 0.96 * 2 * tanV() * Math.max(0.6, cam.aspect) / U, h = w * host.clientHeight / Math.max(1, host.clientWidth); Object.assign(v, { x: view.tx / U - w / 2, y: view.tz / U - h / 2, w, h, mine: true }); seenView = [v.x, v.y, v.w].map(n => n.toFixed(1)).join(); }
 function aim(x, y) { const r = R.domElement.getBoundingClientRect(); ray.setFromCamera(new T.Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), cam); return ray.ray; }
@@ -614,8 +637,8 @@ function thingAt(x, y) {
   return best;
 }
 function pan(dx, dy) { const s = 2 * tanV() * view.td / Math.max(1, host.clientHeight), c = Math.cos(view.tyaw), n = Math.sin(view.tyaw), u = -dx * s, v = -dy * s / Math.max(0.35, Math.sin(view.tpitch)); view.tx += u * c + v * n; view.tz += -u * n + v * c; writeView(); wake(); }
-function orbit(dx, dy) { view.tyaw -= dx * 0.0062; view.tpitch = clamp(view.tpitch + dy * 0.005, 0.24, 1.53); wake(); }
-function zoom(by, x, y) { const p = x == null ? null : onPlane(aim(x, y), view.ty), was = view.td; view.td = clamp(view.td * by, 2.6, 90); if (p && Math.hypot(p.x - view.tx, p.z - view.tz) < was * 2.5) { const k = 1 - view.td / was; view.tx += (p.x - view.tx) * k; view.tz += (p.z - view.tz) * k; } writeView(); wake(); }
+function orbit(dx, dy) { view.tyaw -= dx * 0.0062; view.tpitch = clamp(view.tpitch + dy * 0.005, lowest(view.td), 1.53); wake(); }
+function zoom(by, x, y) { const p = x == null ? null : zoomSpot(x, y), was = view.td; view.td = clamp(view.td * by, nearest(), 90); if (p && Math.hypot(p.x - view.tx, p.z - view.tz) < was * 2.5) { const k = 1 - view.td / was; view.tx += (p.x - view.tx) * k; view.tz += (p.z - view.tz) * k; } writeView(); wake(); }
 function snap() { view.x = view.tx; view.z = view.tz; view.yaw = view.tyaw; view.pitch = view.tpitch; }
 function listen() {
   host.addEventListener("contextmenu", e => e.preventDefault());
@@ -631,7 +654,7 @@ function listen() {
   host.addEventListener("pointermove", e => {
     ptr = { x: e.clientX, y: e.clientY }; if (!model) return; if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]); const g = drag;
     if (!g) { if (e.pointerType !== "touch" && !e.buttons) { A.use(model); const h = thingAt(e.clientX, e.clientY), p = spaceAt(e.clientX, e.clientY); hover = p; host.style.cursor = A.press(who) === "tool" ? "crosshair" : h ? "pointer" : "grab"; pointerMarks(); } return; }
-    e.stopPropagation(); if (g.do === "two") { if (fingers.size < 2) return; const l = [...fingers.values()], d = Math.hypot(l[0][0] - l[1][0], l[0][1] - l[1][1]), a = Math.atan2(l[1][1] - l[0][1], l[1][0] - l[0][0]), mx = (l[0][0] + l[1][0]) / 2, my = (l[0][1] + l[1][1]) / 2; let da = a - g.a; if (da > Math.PI) da -= TAU; if (da < -Math.PI) da += TAU; view.tyaw += da; pan(mx - g.mx, 0); view.tpitch = clamp(view.tpitch + (my - g.my) * 0.005, 0.24, 1.53); zoom(g.d / Math.max(12, d)); Object.assign(g, { d, a, mx, my }); snap(); return; }
+    e.stopPropagation(); if (g.do === "two") { if (fingers.size < 2) return; const l = [...fingers.values()], d = Math.hypot(l[0][0] - l[1][0], l[0][1] - l[1][1]), a = Math.atan2(l[1][1] - l[0][1], l[1][0] - l[0][0]), mx = (l[0][0] + l[1][0]) / 2, my = (l[0][1] + l[1][1]) / 2; let da = a - g.a; if (da > Math.PI) da -= TAU; if (da < -Math.PI) da += TAU; view.tyaw += da; pan(mx - g.mx, 0); view.tpitch = clamp(view.tpitch + (my - g.my) * 0.005, lowest(view.td), 1.53); zoom(g.d / Math.max(12, d)); Object.assign(g, { d, a, mx, my }); snap(); return; }
     if (!g.moved && Math.hypot(e.clientX - g.sx, e.clientY - g.sy) < 6) return; g.moved = true; const dx = e.clientX - g.px, dy = e.clientY - g.py; g.px = e.clientX; g.py = e.clientY;
     if (g.do === "orbit") { orbit(dx, dy); return; }
     if (g.id) { A.use(model); const p = spaceAt(e.clientX, e.clientY), k = model.cells[p.k] ? topOf(p.k) : (model.floor || 0) * FLOOR; Object.assign(g, { on: true, x: p.x * U, z: p.y * U, y: k, k: p.k }); A.ruler(who, g.id, p.k); pointerMarks(); wake(); return; }
@@ -644,7 +667,7 @@ function listen() {
     if (g.tap && !g.moved) A.tap(who, { x: g.p.x, y: g.p.y, k: g.p.k }, g.hit);
   };
   host.addEventListener("pointerup", up); host.addEventListener("pointercancel", up); host.addEventListener("pointerleave", () => { if (!drag) { hover = null; pointerMarks(); } });
-  const held = new Set(); let turning = 0; const go = () => { turning = 0; if (!held.size || !host.isConnected) return; const s = view.td * 0.02; if (held.has("KeyZ")) view.tyaw -= 0.045; if (held.has("KeyC")) view.tyaw += 0.045; if (held.has("ArrowLeft") || held.has("KeyA")) pan(14, 0); if (held.has("ArrowRight") || held.has("KeyD")) pan(-14, 0); if (held.has("ArrowUp") || held.has("KeyW")) pan(0, 14); if (held.has("ArrowDown") || held.has("KeyS")) pan(0, -14); if (held.has("PageUp")) view.tpitch = clamp(view.tpitch + 0.03, 0.24, 1.53); if (held.has("PageDown")) view.tpitch = clamp(view.tpitch - 0.03, 0.24, 1.53); wake(); turning = requestAnimationFrame(go); };
+  const held = new Set(); let turning = 0; const go = () => { turning = 0; if (!held.size || !host.isConnected) return; const s = view.td * 0.02; if (held.has("KeyZ")) view.tyaw -= 0.045; if (held.has("KeyC")) view.tyaw += 0.045; if (held.has("ArrowLeft") || held.has("KeyA")) pan(14, 0); if (held.has("ArrowRight") || held.has("KeyD")) pan(-14, 0); if (held.has("ArrowUp") || held.has("KeyW")) pan(0, 14); if (held.has("ArrowDown") || held.has("KeyS")) pan(0, -14); if (held.has("PageUp")) view.tpitch = clamp(view.tpitch + 0.03, lowest(view.td), 1.53); if (held.has("PageDown")) view.tpitch = clamp(view.tpitch - 0.03, lowest(view.td), 1.53); wake(); turning = requestAnimationFrame(go); };
   document.addEventListener("keydown", e => { if (!host.isConnected || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, select, [contenteditable]")) return; const spin = e.code === "KeyZ" || e.code === "KeyC"; if (!spin && !(e.target === host && /^(Arrow|Page)/.test(e.code))) return; e.preventDefault(); e.stopPropagation(); held.add(e.code); if (!turning) go(); }, true);
   camKey = code => { held.add(code); if (!turning) go(); return true; };
   document.addEventListener("keyup", e => held.delete(e.code)); addEventListener("blur", () => held.clear()); document.addEventListener("visibilitychange", () => { if (!document.hidden) wake(); });

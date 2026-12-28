@@ -46,6 +46,7 @@ st.textContent = `
 .cl-wp{font:inherit;cursor:pointer;border:1px dashed #1a5fa0;color:#1a5fa0;background:#e8f1fb;border-radius:6px;padding:1px 7px}
 .cl-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#aaa;margin-right:5px}.cl-dot.on{background:#2eb04a}
 .cl-banner{background:#fff1b8;border:2px solid #c99700;border-radius:9px;padding:7px 11px;margin-bottom:8px;display:block}
+body.cl-off #newChar{display:none}
 body.ro #main input,body.ro #main textarea,body.ro #main select{opacity:.85}
 .cl-acct{font-size:13px;color:var(--ink,#222);font-weight:700;padding:0 6px;overflow-wrap:anywhere;max-width:220px}
 .cl-pill{position:fixed;left:12px;bottom:78px;z-index:900;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.35)}
@@ -63,11 +64,16 @@ MOD.boot = async function (a) {
     if (ev === "PASSWORD_RECOVERY") recovering = true;
     if (ev === "SIGNED_OUT" && me) location.reload();
   });
-  let { data } = await sb.auth.getSession();
-  session = data.session;
+  const kept = await keptCopy();
+  if (kept && navigator.onLine === false) return openKept(kept);
+  let got;
+  try { got = await soon(sb.auth.getSession(), kept && 10000); } catch (e) { if (kept && noNet(e)) return openKept(kept); throw e; }
+  session = got.data.session;
+  if (!session && kept && noNet(got.error)) return openKept(kept);
   if (recovering && session) await newPasswordScreen();
   if (!session) session = await loginScreen();
-  await loadAll();
+  try { await soon(loadAll(), kept?.me.id === session.user.id && 25000); } catch (e) { if (kept?.me.id === session.user.id && noNet(e)) return openKept(kept); throw e; }
+  keepCopy(true);
   await loadFight();
   mountTop();
   subscribe();
@@ -78,6 +84,46 @@ MOD.boot = async function (a) {
   addEventListener("beforeunload", e => { if (api.isDirty()) { e.preventDefault(); e.returnValue = ""; } });
   return true;
 };
+
+/* ---------- without internet: the characters as this device last saw them, to look at but not change ----------
+   Nothing is saved from this view, so an old copy can never replace something newer online. */
+let offline = 0;
+const slow = new Error("slow");
+const soon = (p, ms) => ms ? Promise.race([p, new Promise((_, no) => setTimeout(() => no(slow), ms))]) : p;
+const noNet = e => !!e && (e === slow || navigator.onLine === false || e.name === "AuthRetryableFetchError" || /failed to fetch|networkerror|load failed|network request failed/i.test(e.message || ""));
+const keptDb = () => new Promise((ok, no) => { const q = indexedDB.open("bh-offline", 1); q.onupgradeneeded = () => q.result.createObjectStore("kept"); q.onsuccess = () => ok(q.result); q.onerror = () => no(q.error); });
+async function kept(mode, work) {
+  try {
+    const d = await keptDb();
+    return await new Promise((ok, no) => { const t = d.transaction("kept", mode), q = work(t.objectStore("kept")); t.oncomplete = () => { d.close(); ok(q?.result); }; t.onerror = t.onabort = () => { d.close(); no(t.error); }; });
+  } catch (e) { return undefined; }   // a browser that keeps nothing just has no copy
+}
+const keptCopy = async () => { const k = await kept("readonly", o => o.get("me")); return k?.me && k.chars?.length ? k : null; };
+let keepT = 0, keptRules = -1;
+function keepCopy(now) {
+  if (offline || !me) return; clearTimeout(keepT);
+  keepT = setTimeout(async () => {
+    if (offline || !me) return;
+    const chars = Object.values(api.chars).filter(c => c.owner && M[c.id]).map(c => ({ id: c.id, owner: c.owner, visibility: c.vis, disabled: c.disabled, version: M[c.id].cv, updated_at: new Date(c.updated || 0).toISOString(), data: M[c.id].base }));
+    const copy = JSON.parse(JSON.stringify({ at: Date.now(), me, profiles, groups, members, chars })), rules = keptRules !== rulesVer && api.getRules(), ver = rulesVer;
+    await kept("readwrite", o => { if (rules) o.put(JSON.parse(JSON.stringify(rules)), "rules"); return o.put(copy, "me"); }); keptRules = ver;
+  }, now ? 0 : 3000);
+}
+async function openKept(k) {
+  offline = k.at; me = { ...k.me, role: "player" }; profiles = k.profiles; groups = k.groups; members = k.members; notes = []; window.BH_CLOUD = { role: "player" };
+  const rules = await kept("readonly", o => o.get("rules")), stamp = r => Math.max(num(r?.meta?.stamp), num(r?.meta?.edited));
+  api.setRules(rules?.ref && stamp(rules) >= num(api.FILE_RULES?.meta?.stamp) ? rules : api.copy(api.FILE_RULES));
+  const map = {}; for (const row of k.chars) { const w = wrap(row); if (w) map[row.id] = { ...w, ro: true }; }
+  const cur = localStorage.getItem("bh-cur"); api.chars = map;
+  api.cur = map[cur] ? cur : (Object.values(map).find(x => x.owner === me.id) || Object.values(map)[0] || {}).id || null;
+  document.body.classList.add("cl-off");
+  const back = () => { if (document.hidden) document.addEventListener("visibilitychange", back, { once: true }); else location.reload(); };
+  addEventListener("online", back);
+  document.addEventListener("click", e => { if (e.target.closest?.("[data-cl-retry]")) location.reload(); });
+  setTimeout(() => say("No internet · view only"), 60);
+  return true;
+}
+const offCard = () => `<div class="cl-banner" data-keep><b>No internet.</b> This is your copy from ${esc(when(offline))}. You can read everything, and changing it works again once you're connected. <button class="cl-chip" data-cl-retry data-keep>Try again</button></div>`;
 
 /* ---------- login ---------- */
 function overlay(html) {
@@ -163,6 +209,7 @@ async function loadAll() {
     sb.from("oracle_notes").select("*").order("created_at", { ascending: false }).limit(100),
   ]);
   for (const x of [p, c, g, gm, n]) if (x.error) throw x.error;
+  if (offline) return;   // came too late: the copy is already open
   profiles = {}; p.data.forEach(x => profiles[x.id] = x);
   me = { id: uid, email: session.user.email, name: nameOf(uid), role: (profiles[uid] || {}).role || "player" };
   window.BH_CLOUD = { role: me.role };
@@ -211,19 +258,19 @@ function merge(base, mine, theirs) {
   return res;
 }
 function replaceIn(target, src) { for (const k of Object.keys(target)) delete target[k]; Object.assign(target, JSON.parse(JSON.stringify(src))); }
-MOD.save = ch => { if (!ch.owner) { ch.owner = me.id; ch.ownerName = me.name; ch.vis = "private"; } const m = M[ch.id] || (M[ch.id] = { cv: 0, base: {} }); m.q = (m.q || Promise.resolve()).catch(() => {}).then(() => doSave(ch)); return m.q; };
+MOD.save = ch => { if (offline) { delete api.chars[ch.id]; toast("New characters need the internet."); return Promise.resolve(); } if (!ch.owner) { ch.owner = me.id; ch.ownerName = me.name; ch.vis = "private"; } const m = M[ch.id] || (M[ch.id] = { cv: 0, base: {} }); m.q = (m.q || Promise.resolve()).catch(() => {}).then(() => doSave(ch)); return m.q; };
 async function doSave(ch) {
   const m = M[ch.id]; let changedRemote = false;
   for (let i = 0; i < 4; i++) {
     const s = ch.sheet;
     const { data, error } = await sb.rpc("save_character", { p_id: ch.id, p_base: m.cv, p_data: s, p_name: s.name || "Unnamed", p_class: api.className(s), p_pronouns: s.pronouns || "", p_color: api.charColour(s) });
     if (error) throw error;
-    if (data.ok) { m.cv = data.version; m.base = api.copy(s); ch.updated = Date.now(); if (changedRemote && api.cur === ch.id) api.render(); return; }
+    if (data.ok) { m.cv = data.version; m.base = api.copy(s); ch.updated = Date.now(); keepCopy(); if (changedRemote && api.cur === ch.id) api.render(); return; }
     replaceIn(s, merge(m.base, s, data.data)); m.cv = data.version; m.base = api.copy(data.data); changedRemote = true;
   }
   throw new Error("Could not merge changes");
 }
-MOD.del = async id => { const { error } = await sb.from("characters").delete().eq("id", id); if (error) throw error; delete M[id]; };
+MOD.del = async id => { const { error } = await sb.from("characters").delete().eq("id", id); if (error) throw error; delete M[id]; keepCopy(); };
 let rulesTimer;
 MOD.saveRulesNow = () => { if (!isOracle()) return; clearTimeout(rulesTimer); return pushRules(); };
 MOD.saveRulesSoon = () => { if (!isOracle()) return; clearTimeout(rulesTimer); say("Rule changes…"); rulesTimer = setTimeout(pushRules, 1500); };
@@ -261,6 +308,7 @@ async function pullChar(id) {
   const w = wrap(data), old = api.chars[id];
   if (w) { if (old && old.sheet) { replaceIn(old.sheet, w.sheet); Object.assign(old, { ...w, sheet: old.sheet }); } else api.chars[id] = w; }
   if (id === api.cur && api.resnap) api.resnap();
+  keepCopy();
 }
 
 
@@ -330,7 +378,7 @@ async function takeFight(row, asked) {
 async function loadActs() {
   try { const { data, error } = await sb.from("fight_acts").select("owner,data,updated_at").order("updated_at", { ascending: false }).limit(30); if (!error && data && api.fightActs) api.fightActs(data); } catch (e) {}
 }
-MOD.fightAct = async data => { const { error } = await sb.from("fight_acts").upsert({ owner: me.id, data, updated_at: new Date().toISOString() }); if (error) throw error; };
+MOD.fightAct = async data => { if (offline) throw new Error("No internet"); const { error } = await sb.from("fight_acts").upsert({ owner: me.id, data, updated_at: new Date().toISOString() }); if (error) throw error; };
 MOD.fightView = () => fight;
 /* Figures for the 3D map, shared by everyone signed in. A figure is kept once under an id made from its own bytes. */
 MOD.miniPut = async (id, data) => { if (!me || !/^[0-9a-f]{32}$/.test(id) || typeof data !== "string" || data.length >= 600000) return; const { error } = await sb.from("fight_minis").upsert({ id, owner: me.id, data }, { onConflict: "id", ignoreDuplicates: true }); if (error) throw error; };
@@ -366,6 +414,7 @@ MOD.canMakeGroup = () => isOracle();
 MOD.makeGroup = async name => { const { data, error } = await sb.from("groups").insert({ name, created_by: me.id }).select().single(); if (error) throw error; groups.push(data); return data.id; };
 MOD.setGroupSheetLocal = (id, sheet) => { const g = groups.find(x => x.id === id); if (g) g.sheet = sheet; };
 MOD.saveGroupSheet = async (id, sheet) => {
+  if (offline) throw new Error("No internet");
   const { data, error } = await sb.rpc("save_group_sheet", { p_id: id, p_sheet: sheet });
   if (error) throw error;
   const g = groups.find(x => x.id === id); if (g) { g.sheet = sheet; g.sheet_version = data; }
@@ -378,6 +427,7 @@ MOD.tabLabel = () => "Table" + (unreadNotes() ? ` (${unreadNotes()})` : "");
 const unreadNotes = () => notes.filter(n => n.to_user === (me && me.id) && !n.read_at).length;
 function badge() { const b = $('#tabs [data-tab="table"]'); if (b) b.textContent = MOD.tabLabel(); }
 MOD.banner = () => {
+  if (offline) return offCard();
   const w = api.chars[api.cur]; if (!w || ["table", "oracle", "fight", "rules", "moves", "library", "editor"].includes(api.tab)) return "";
   if (w.disabled && !isOracle()) return `<div class="cl-banner">The Oracle paused this sheet, so it can't be changed right now.</div>`;
   if (w.ro) return `<div class="cl-banner">Viewing <b>${esc(w.ownerName)}</b>'s sheet. It's read-only. <button class="cl-btn sm o" data-cl="back">Back to my sheet</button></div>`;
@@ -499,6 +549,7 @@ function oraclePane() {
   <small>Sheets are backed up automatically (every ≥10 minutes while changing, last 80 kept, plus a copy when deleted). Rules keep their last 60 versions.</small></div>`;
 }
 MOD.drawTable = function () {
+  if (offline) return offCard();
   const tabs = [["sheets", "Sheets"], ["notes", "Notes" + (unreadNotes() ? ` (${unreadNotes()})` : "")], ["account", "Account"]];
   if (isOracle()) tabs.push(["oracle", "Oracle tools"]);
   if (!tabs.some(t => t[0] === sub)) sub = "sheets";
@@ -562,7 +613,7 @@ document.addEventListener("click", async e => {
     switch (k) {
       case "sub": sub = b.dataset.k; redraw(); break;
       case "help": popup("Help & tips", HELP); break;
-      case "out": await sb.auth.signOut(); location.reload(); break;
+      case "out": clearTimeout(keepT); await kept("readwrite", o => o.clear()); await sb.auth.signOut(); location.reload(); break;
       case "back": { const mine = mineChars()[0]; if (mine) { api.cur = mine.id; api.fillCharacterList(); api.render(); } break; }
       case "open": if (api.chars[id]) { api.cur = id; api.fillCharacterList(); api.setTab("sheet"); } break;
       case "jump": jump(JSON.parse(b.dataset.w)); break;

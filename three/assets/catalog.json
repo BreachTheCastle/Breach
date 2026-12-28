@@ -1,0 +1,1221 @@
+{
+ "v": 1,
+ "bodies": {
+  "m": {
+   "label": "Broad",
+   "base": "m_base"
+  },
+  "f": {
+   "label": "Slight",
+   "base": "f_base"
+  }
+ },
+ "slots": [
+  {
+   "id": "torso",
+   "label": "Top",
+   "need": 1
+  },
+  {
+   "id": "arms",
+   "label": "Arms and hands",
+   "need": 1
+  },
+  {
+   "id": "legs",
+   "label": "Legs",
+   "need": 1
+  },
+  {
+   "id": "feet",
+   "label": "Feet",
+   "need": 1
+  },
+  {
+   "id": "hood",
+   "label": "Hood"
+  },
+  {
+   "id": "shoulder",
+   "label": "Shoulders"
+  },
+  {
+   "id": "wrist",
+   "label": "Wrists"
+  },
+  {
+   "id": "belt",
+   "label": "Belts"
+  },
+  {
+   "id": "knee",
+   "label": "Knees"
+  }
+ ],
+ "parts": {
+  "ranger_body": {
+   "slot": "torso",
+   "set": "ranger",
+   "label": "Ranger's coat",
+   "skin": {
+    "m": [
+     "skin_nape"
+    ],
+    "f": [
+     "skin_nape"
+    ]
+   },
+   "lum": {
+    "m": [
+     0.065,
+     0.0115
+    ],
+    "f": [
+     0.0652,
+     0.0113
+    ]
+   }
+  },
+  "peasant_body": {
+   "slot": "torso",
+   "set": "peasant",
+   "label": "Peasant's top",
+   "skin": {
+    "m": [
+     "skin_neck"
+    ],
+    "f": [
+     "skin_neck"
+    ]
+   },
+   "lum": {
+    "m": [
+     0.2415,
+     0.0115
+    ],
+    "f": [
+     0.053,
+     0.0455
+    ]
+   }
+  },
+  "ranger_arms": {
+   "slot": "arms",
+   "set": "ranger",
+   "label": "Ranger's sleeves and fingerless gloves",
+   "skin": {
+    "m": [
+     "skin_fingers"
+    ],
+    "f": [
+     "skin_fingers"
+    ]
+   },
+   "lum": {
+    "m": [
+     0.065,
+     0.0115
+    ],
+    "f": [
+     0.0652,
+     0.0113
+    ]
+   }
+  },
+  "peasant_arms": {
+   "slot": "arms",
+   "set": "peasant",
+   "label": "Peasant's sleeves",
+   "skin": {
+    "m": [
+     "skin_forearms"
+    ]
+   },
+   "lum": {
+    "m": [
+     0.2415,
+     0.0115
+    ],
+    "f": [
+     0.053,
+     0.0455
+    ]
+   }
+  },
+  "ranger_legs": {
+   "slot": "legs",
+   "set": "ranger",
+   "label": "Ranger's trousers",
+   "lum": {
+    "m": [
+     0.065,
+     0.0115
+    ],
+    "f": [
+     0.0652,
+     0.0113
+    ]
+   }
+  },
+  "peasant_legs": {
+   "slot": "legs",
+   "set": "peasant",
+   "label": "Peasant's trousers",
+   "lum": {
+    "m": [
+     0.2415,
+     0.0115
+    ],
+    "f": [
+     0.053,
+     0.0455
+    ]
+   }
+  },
+  "ranger_feet": {
+   "slot": "feet",
+   "set": "ranger",
+   "label": "Ranger's tall boots",
+   "lum": {
+    "m": [
+     0.065,
+     0.0115
+    ],
+    "f": [
+     0.0652,
+     0.0113
+    ]
+   }
+  },
+  "peasant_feet": {
+   "slot": "feet",
+   "set": "peasant",
+   "label": "Peasant's cuffed boots",
+   "lum": {
+    "m": [
+     0.2415,
+     0.0115
+    ],
+    "f": [
+     0.053,
+     0.0455
+    ]
+   }
+  },
+  "ranger_hood": {
+   "slot": "hood",
+   "set": "ranger",
+   "label": "Ranger's hood",
+   "lum": {
+    "m": [
+     0.065,
+     0.0115
+    ],
+    "f": [
+     0.0652,
+     0.0113
+    ]
+   }
+  },
+  "ranger_pauldron": {
+   "slot": "shoulder",
+   "set": "ranger",
+   "label": "Steel shoulder plate",
+   "lum": {
+    "m": [
+     0.065,
+     0.0115
+    ],
+    "f": [
+     0.0652,
+     0.0113
+    ]
+   }
+  },
+  "ranger_bracers": {
+   "slot": "wrist",
+   "set": "ranger",
+   "label": "Buckled bracers",
+   "lum": {
+    "m": [
+     0.065,
+     0.0115
+    ],
+    "f": [
+     0.0652,
+     0.0113
+    ]
+   }
+  },
+  "ranger_belts": {
+   "slot": "belt",
+   "set": "ranger",
+   "label": "Two buckled belts",
+   "lum": {
+    "m": [
+     0.065,
+     0.0115
+    ],
+    "f": [
+     0.0652,
+     0.0113
+    ]
+   }
+  },
+  "ranger_kneepads": {
+   "slot": "knee",
+   "set": "ranger",
+   "label": "Leather knee guards",
+   "lum": {
+    "m": [
+     0.065,
+     0.0115
+    ],
+    "f": [
+     0.0652,
+     0.0113
+    ]
+   }
+  }
+ },
+ "hair": {
+  "parted": {
+   "label": "Parted",
+   "bodies": [
+    "m",
+    "f"
+   ]
+  },
+  "buzzed": {
+   "label": "Cropped short",
+   "bodies": [
+    "m",
+    "f"
+   ]
+  },
+  "long": {
+   "label": "Long and loose",
+   "bodies": [
+    "m",
+    "f"
+   ]
+  },
+  "buns": {
+   "label": "Two buns",
+   "bodies": [
+    "m",
+    "f"
+   ]
+  }
+ },
+ "beards": {
+  "full": {
+   "label": "Full beard",
+   "part": "beard",
+   "bodies": [
+    "m"
+   ]
+  }
+ },
+ "hats": {
+  "hat_wizard": {
+   "label": "Wizard's hat",
+   "hair": "hide",
+   "fit": {
+    "f": {
+     "pos": [
+      0.0,
+      0.0041,
+      -0.0115
+     ],
+     "scale": 1.0154
+    }
+   }
+  },
+  "hat_wide": {
+   "label": "Wide-brimmed hat",
+   "hair": "hide",
+   "fit": {
+    "f": {
+     "pos": [
+      0.0,
+      0.0041,
+      -0.0115
+     ],
+     "scale": 1.0154
+    }
+   }
+  },
+  "helm_round": {
+   "label": "Round helm with a nose guard",
+   "hair": "hide",
+   "fit": {
+    "f": {
+     "pos": [
+      0.0,
+      0.0041,
+      -0.0115
+     ],
+     "scale": 1.0154
+    }
+   }
+  },
+  "helm_great": {
+   "label": "Great helm",
+   "hair": "hide",
+   "fit": {
+    "f": {
+     "pos": [
+      0.0,
+      0.0041,
+      -0.0115
+     ],
+     "scale": 1.0154
+    }
+   }
+  },
+  "circlet": {
+   "label": "Circlet",
+   "hair": "keep",
+   "fit": {
+    "f": {
+     "pos": [
+      0.0,
+      0.0041,
+      -0.0115
+     ],
+     "scale": 1.0154
+    }
+   }
+  }
+ },
+ "items": {
+  "w_sword": {
+   "label": "Arming sword",
+   "kind": "sword",
+   "hands": 1,
+   "len": 0.84
+  },
+  "w_greatsword": {
+   "label": "Greatsword",
+   "kind": "greatsword",
+   "hands": 2,
+   "len": 1.165,
+   "grip2": -0.18
+  },
+  "w_dagger": {
+   "label": "Dagger",
+   "kind": "dagger",
+   "hands": 1,
+   "len": 0.262
+  },
+  "w_axe": {
+   "label": "Hand axe",
+   "kind": "axe",
+   "hands": 1,
+   "len": 0.45
+  },
+  "w_greataxe": {
+   "label": "Greataxe",
+   "kind": "greataxe",
+   "hands": 2,
+   "len": 0.82,
+   "grip2": -0.4
+  },
+  "w_mace": {
+   "label": "Flanged mace",
+   "kind": "mace",
+   "hands": 1,
+   "len": 0.535
+  },
+  "w_hammer": {
+   "label": "War hammer",
+   "kind": "hammer",
+   "hands": 1,
+   "len": 0.565
+  },
+  "w_spear": {
+   "label": "Spear",
+   "kind": "spear",
+   "hands": 2,
+   "len": 1.215,
+   "grip2": -0.45
+  },
+  "w_staff": {
+   "label": "Wizard's staff",
+   "kind": "staff",
+   "hands": 2,
+   "len": 0.8,
+   "grip2": -0.38
+  },
+  "w_whip": {
+   "label": "Coiled whip",
+   "kind": "whip",
+   "hands": 1,
+   "len": 0.15
+  },
+  "w_scythe": {
+   "label": "Scythe",
+   "kind": "scythe",
+   "hands": 2,
+   "len": 0.8,
+   "grip2": -0.34
+  },
+  "w_claw": {
+   "label": "Claw",
+   "kind": "claw",
+   "hands": 1,
+   "len": 0.315
+  },
+  "w_bow": {
+   "label": "Longbow",
+   "kind": "bow",
+   "hands": 2,
+   "len": 0.665
+  },
+  "w_crossbow": {
+   "label": "Crossbow",
+   "kind": "crossbow",
+   "hands": 2,
+   "len": 0.52,
+   "grip2": 0.27
+  },
+  "w_pistol": {
+   "label": "Flintlock pistol",
+   "kind": "pistol",
+   "hands": 1,
+   "len": 0.325
+  },
+  "w_rifle": {
+   "label": "Musket",
+   "kind": "rifle",
+   "hands": 2,
+   "len": 0.945,
+   "grip2": 0.34
+  },
+  "w_thrown": {
+   "label": "Throwing knife",
+   "kind": "thrown",
+   "hands": 1,
+   "len": 0.165
+  },
+  "w_wand": {
+   "label": "Wand",
+   "kind": "wand",
+   "hands": 1,
+   "len": 0.316
+  },
+  "shield_round": {
+   "label": "Round shield",
+   "kind": "shield",
+   "hands": 1
+  },
+  "shield_kite": {
+   "label": "Kite shield",
+   "kind": "shield",
+   "hands": 1
+  },
+  "shield_wood": {
+   "label": "Wooden shield",
+   "kind": "shield",
+   "hands": 1
+  },
+  "item_torch": {
+   "label": "Torch",
+   "kind": "other",
+   "hands": 1,
+   "len": 0.395
+  },
+  "item_book": {
+   "label": "Spell book",
+   "kind": "other",
+   "hands": 1,
+   "len": 0.125
+  },
+  "item_potion": {
+   "label": "Potion",
+   "kind": "other",
+   "hands": 1,
+   "len": 0.127
+  },
+  "back_quiver": {
+   "label": "Quiver of arrows",
+   "kind": "back",
+   "hands": 0
+  },
+  "back_pack": {
+   "label": "Travel pack",
+   "kind": "back",
+   "hands": 0
+  }
+ },
+ "kinds": {
+  "sword": "w_sword",
+  "greatsword": "w_greatsword",
+  "dagger": "w_dagger",
+  "axe": "w_axe",
+  "greataxe": "w_greataxe",
+  "mace": "w_mace",
+  "hammer": "w_hammer",
+  "spear": "w_spear",
+  "staff": "w_staff",
+  "whip": "w_whip",
+  "scythe": "w_scythe",
+  "claw": "w_claw",
+  "bow": "w_bow",
+  "crossbow": "w_crossbow",
+  "pistol": "w_pistol",
+  "rifle": "w_rifle",
+  "thrown": "w_thrown",
+  "wand": "w_wand",
+  "shield": "shield_round"
+ },
+ "seats": {
+  "seat_stool": {
+   "label": "Three-legged stool",
+   "height": 0.46
+  },
+  "seat_crate": {
+   "label": "Wooden crate",
+   "height": 0.46
+  }
+ },
+ "bases": {
+  "base_round": {
+   "id": "base_round",
+   "label": "Flagstones"
+  },
+  "base_plain": {
+   "id": "base_plain",
+   "label": "Plain stone"
+  },
+  "base_wood": {
+   "id": "base_wood",
+   "label": "Planks and iron"
+  },
+  "base_grass": {
+   "id": "base_grass",
+   "label": "Grass"
+  }
+ },
+ "rigs": {
+  "rig_carriage": {
+   "id": "rig_carriage",
+   "label": "Coach",
+   "kind": "carriage",
+   "length": 3.3,
+   "width": 1.95,
+   "wheel": 0.6,
+   "wheel_front": 0.48,
+   "seat": 1.45,
+   "top": 2.32,
+   "ahead": 3.45,
+   "pair": 1.05,
+   "colors": {
+    "cloth1": "#6a2320",
+    "cloth2": "#22315c"
+   }
+  },
+  "rig_wagon": {
+   "id": "rig_wagon",
+   "label": "Covered wagon",
+   "kind": "wagon",
+   "length": 3.9,
+   "width": 2.1,
+   "wheel": 0.6,
+   "wheel_front": 0.5,
+   "seat": 1.42,
+   "top": 0.88,
+   "ahead": 3.75,
+   "pair": 1.05,
+   "colors": {
+    "cloth1": "#6a2320",
+    "cloth2": "#c9b993"
+   }
+  },
+  "rig_cart": {
+   "id": "rig_cart",
+   "label": "Two-wheeled cart",
+   "kind": "cart",
+   "length": 2.25,
+   "width": 1.65,
+   "wheel": 0.62,
+   "seat": 1.14,
+   "top": 0.76,
+   "ahead": 2.55,
+   "pair": 0,
+   "colors": {
+    "cloth1": "#7a4a2a",
+    "cloth2": "#c9b993"
+   }
+  }
+ },
+ "tack": {
+  "tack_collar": {
+   "id": "tack_collar",
+   "label": "Draft collar",
+   "kind": "collar"
+  },
+  "tack_saddle": {
+   "id": "tack_saddle",
+   "label": "Saddle with stirrups",
+   "kind": "saddle"
+  },
+  "tack_barding": {
+   "id": "tack_barding",
+   "label": "Plate armour for an animal",
+   "kind": "barding"
+  }
+ },
+ "plates": {
+  "plate_chest": {
+   "id": "plate_chest",
+   "label": "Breastplate",
+   "slot": "chest",
+   "bone": "spine_03",
+   "mirror": false,
+   "hides": [],
+   "fit": {
+    "m": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "turn": [
+      0.08069,
+      0.0,
+      -0.0,
+      0.99674
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "f": {
+     "pos": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "turn": [
+      0.1739,
+      0.0,
+      -0.0,
+      0.98476
+     ],
+     "scale": [
+      0.9052,
+      0.86,
+      0.9052
+     ]
+    }
+   }
+  },
+  "plate_gorget": {
+   "id": "plate_gorget",
+   "label": "Neck guard",
+   "slot": "neck",
+   "bone": "neck_01",
+   "mirror": false,
+   "hides": [
+    "ranger_hood"
+   ],
+   "fit": {
+    "m": {
+     "pos": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "turn": [
+      -0.14641,
+      -0.0,
+      0.0,
+      0.98922
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "f": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "turn": [
+      -0.09378,
+      -0.0,
+      -0.0,
+      0.99559
+     ],
+     "scale": [
+      0.8628,
+      1.0,
+      0.8628
+     ]
+    }
+   }
+  },
+  "plate_pauldron": {
+   "id": "plate_pauldron",
+   "label": "Shoulder plates",
+   "slot": "shoulders",
+   "bone": "upperarm_r",
+   "mirror": true,
+   "hides": [
+    "ranger_pauldron"
+   ],
+   "fit": {
+    "m": {
+     "pos": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "turn": [
+      0.0,
+      -0.0,
+      1.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "f": {
+     "pos": [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     "turn": [
+      -0.0,
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "scale": [
+      0.8112,
+      0.8112,
+      0.8112
+     ]
+    }
+   },
+   "left": {
+    "m": {
+     "pos": [
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     "turn": [
+      -0.0,
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "f": {
+     "pos": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "turn": [
+      0.0,
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "scale": [
+      -0.8112,
+      0.8112,
+      0.8112
+     ]
+    }
+   }
+  },
+  "plate_bracer": {
+   "id": "plate_bracer",
+   "label": "Steel bracers",
+   "slot": "wrists",
+   "bone": "lowerarm_r",
+   "mirror": true,
+   "hides": [
+    "ranger_bracers"
+   ],
+   "fit": {
+    "m": {
+     "pos": [
+      -0.0,
+      0.0,
+      -0.0
+     ],
+     "turn": [
+      -0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "f": {
+     "pos": [
+      -0.0,
+      0.0,
+      -0.0
+     ],
+     "turn": [
+      -0.0,
+      -0.0,
+      -1.0,
+      0.0
+     ],
+     "scale": [
+      0.8116,
+      0.7861,
+      0.8116
+     ]
+    }
+   },
+   "left": {
+    "m": {
+     "pos": [
+      -0.0,
+      0.0,
+      -0.0
+     ],
+     "turn": [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "f": {
+     "pos": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "turn": [
+      -0.0,
+      0.0,
+      -1.0,
+      0.0
+     ],
+     "scale": [
+      -0.8116,
+      0.7861,
+      0.8116
+     ]
+    }
+   }
+  },
+  "plate_greave": {
+   "id": "plate_greave",
+   "label": "Greaves with knee guards",
+   "slot": "shins",
+   "bone": "calf_r",
+   "mirror": true,
+   "hides": [
+    "ranger_kneepads"
+   ],
+   "fit": {
+    "m": {
+     "pos": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "turn": [
+      1.0,
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "f": {
+     "pos": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "turn": [
+      1.0,
+      -0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      1.1207,
+      1.1625,
+      1.1207
+     ]
+    }
+   },
+   "left": {
+    "m": {
+     "pos": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "turn": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "scale": [
+      -1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "f": {
+     "pos": [
+      -0.0,
+      0.0,
+      -0.0
+     ],
+     "turn": [
+      1.0,
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "scale": [
+      -1.1207,
+      1.1625,
+      1.1207
+     ]
+    }
+   }
+  },
+  "plate_tasset": {
+   "id": "plate_tasset",
+   "label": "Hip plates",
+   "slot": "hips",
+   "bone": "pelvis",
+   "mirror": false,
+   "hides": [],
+   "fit": {
+    "m": {
+     "pos": [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     "turn": [
+      -0.0531,
+      -0.0,
+      -0.0,
+      0.99859
+     ],
+     "scale": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    },
+    "f": {
+     "pos": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "turn": [
+      -0.11847,
+      -0.0,
+      -0.0,
+      0.99296
+     ],
+     "scale": [
+      0.9938,
+      1.0,
+      0.9938
+     ]
+    }
+   }
+  }
+ },
+ "beasts": {
+  "beast_horse": {
+   "id": "beast_horse",
+   "label": "Horse",
+   "look": "horse",
+   "length": 2.91,
+   "width": 0.84,
+   "height": 2.2,
+   "shoulder": 1.596,
+   "withers": [
+    0,
+    1.596,
+    0.42
+   ],
+   "saddle": [
+    0,
+    1.513,
+    -0.02
+   ],
+   "bit": [
+    0,
+    1.607,
+    1.625
+   ],
+   "clips": {
+    "idle": "Idle",
+    "walk": "Walk",
+    "trot": "Trot",
+    "gallop": "Run",
+    "jump": "Jump",
+    "rear": "Rear",
+    "hurt": "Hurt",
+    "fall": "Death",
+    "eat": "Eat"
+   },
+   "colors": {
+    "cloth1": "#6f3a21",
+    "cloth2": "#1f1917",
+    "eyes": "#5a3620"
+   },
+   "tack": {
+    "tack_collar": [
+     {
+      "bone": "Shoulders",
+      "at": [
+       0,
+       1.696,
+       0.59
+      ],
+      "scale": 1
+     }
+    ],
+    "tack_saddle": [
+     {
+      "bone": "Torso",
+      "at": [
+       0,
+       1.596,
+       0.42
+      ],
+      "scale": 1
+     }
+    ],
+    "tack_barding": [
+     {
+      "node": "chest",
+      "bone": "Shoulders",
+      "at": [
+       0,
+       1.596,
+       0.47
+      ],
+      "scale": 1
+     },
+     {
+      "node": "rump",
+      "bone": "Hips",
+      "at": [
+       0,
+       1.596,
+       -0.63
+      ],
+      "scale": 1
+     },
+     {
+      "node": "head",
+      "bone": "Head",
+      "at": [
+       0,
+       2.115,
+       1.356
+      ],
+      "scale": 1
+     }
+    ]
+   }
+  },
+  "beast_ox": {
+   "id": "beast_ox",
+   "label": "Ox",
+   "look": "ox",
+   "length": 2.89,
+   "width": 0.77,
+   "height": 1.87,
+   "shoulder": 1.486,
+   "withers": [
+    0,
+    1.486,
+    0.42
+   ],
+   "saddle": [
+    0,
+    1.477,
+    -0.02
+   ],
+   "bit": [
+    0,
+    1.118,
+    1.701
+   ],
+   "clips": {
+    "idle": "Idle",
+    "walk": "Walk",
+    "trot": "Trot",
+    "gallop": "Run",
+    "jump": "Jump",
+    "rear": "Rear",
+    "hurt": "Hurt",
+    "fall": "Death",
+    "eat": "Eat"
+   },
+   "colors": {
+    "cloth1": "#7d4627",
+    "cloth2": "#2c1d17",
+    "eyes": "#4a2c1c"
+   },
+   "tack": {
+    "tack_collar": [
+     {
+      "bone": "Shoulders",
+      "at": [
+       0,
+       1.536,
+       0.67
+      ],
+      "scale": 1
+     }
+    ]
+   }
+  }
+ }
+}

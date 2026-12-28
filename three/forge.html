@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>The Forge</title>
+<!-- This page links no outside file, so Cinzel and Alegreya show only where they
+     are installed. To load them as index.html does, copy its stylesheet link
+     for the fonts to this spot; the security header above already allows it. -->
+<link rel="stylesheet" href="forge/forge.css">
+</head>
+<body>
+<div id="forge">
+  <header id="bar">
+    <div class="who"><span class="kicker">The Forge</span><h1 id="name">New figure</h1></div>
+    <div class="tools" role="toolbar" aria-label="The whole figure">
+      <button type="button" id="undo" data-icon="undo" disabled><span>Undo</span></button>
+      <button type="button" id="redo" data-icon="redo" disabled><span>Redo</span></button>
+      <button type="button" id="surprise" data-icon="dice"><span>Surprise me</span></button>
+      <button type="button" id="over" data-icon="back"><span>Start over</span></button>
+    </div>
+    <button type="button" id="done">Done</button>
+  </header>
+  <main id="stage" aria-label="The stage">
+    <canvas id="view" tabindex="0" role="img" aria-label="Your figure on its base. Arrow keys turn it, plus and minus move closer and further away."></canvas>
+    <canvas id="cover" aria-hidden="true"></canvas>
+    <div id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p id="tip">Drag to turn. Scroll or pinch to come closer.</p>
+    <p id="busy" role="status"><span></span>Fetching it from the store room</p>
+    <div id="hand" role="group" aria-label="View">
+      <button type="button" id="left" data-icon="left" aria-label="Turn left" title="Turn left"></button>
+      <button type="button" id="right" data-icon="right" aria-label="Turn right" title="Turn right"></button>
+      <button type="button" id="closer" data-icon="plus" aria-label="Come closer" title="Come closer"></button>
+      <button type="button" id="further" data-icon="minus" aria-label="Move further away" title="Move further away"></button>
+      <button type="button" id="home" data-icon="home" aria-label="Show the whole figure" title="Show the whole figure"></button>
+    </div>
+    <p id="toast" role="status"></p>
+  </main>
+  <aside id="side" aria-label="What to change">
+    <div id="tabs" role="tablist" aria-label="Parts of the figure"></div>
+    <div id="panel" role="tabpanel"></div>
+  </aside>
+</div>
+<script type="module" src="forge/main.js"></script>
+</body>
+</html>
