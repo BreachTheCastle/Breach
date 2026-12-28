@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798452132974,
-  "version": "v3.26",
-  "vname": "Eyes Open"
+  "stamp": 1798464900045,
+  "version": "v3.27",
+  "vname": "Lighter Shadows"
  },
  "ref": {
   "notes": {
