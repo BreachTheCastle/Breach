@@ -239,15 +239,19 @@ export function createLook(boot) {
   L.setMood = setMood;
   /* Seen from above there is no sky to look at, only the ground around the map.  Near black it made the map a lit box in
      nothing.  So the more the camera looks down, the more the backdrop (which the rock and the land fade into) becomes a
-     deep blue haze, and the more light falls on what no lamp reaches (lift in MOODS).  k: how far down it looks, 0 to 1. */
-  let over = 0;
-  function overhead(k) {
-    if (k >= 0) over = k;
-    const M = L.mood;
+     deep blue haze, and the more light falls on what no lamp reaches (lift in MOODS).  k: how far down it looks, 0 to 1.
+     Under a roof that haze lies around the place at every tilt: MIST of it with a level camera and all of it once the camera
+     is tilted (t, 0 to 1), because a tilted camera that is pulled back sees little but what lies around the rooms.  Only the
+     added light waits for the steep look down, so a lit room keeps its deep shadows at the tilt it is mostly seen from. */
+  const MIST = 0.6;
+  let over = 0, tilt = 0;
+  function overhead(k, t) {
+    if (k >= 0) { over = k; tilt = t == null ? k : t; }
+    const M = L.mood, open = M.sky3 === "open", mist = open ? over : MIST + (1 - MIST) * tilt;
     /* the mist keeps its brightness when the eye opens in a dark place, and is darker for a player, to whom it is all that nobody has seen */
-    const hold = Math.min(1.2, Math.max(0.4, 1.25 * M.exposure / (u.expo.value || 1))) * (M.sky3 === "open" || !lampCtx || lampCtx.m.edit ? 1 : 0.6);
-    u.back.value.copy(backNow).lerp(backTmp.copy(backOver).multiplyScalar(M.sky3 === "open" ? 1 : hold), over * 0.85);
-    u.under.value = M.lift ? 0.5 * over : 0;      /* how much of it the floor of an unlit room takes */
+    const hold = Math.min(1.2, Math.max(0.4, 1.25 * M.exposure / (u.expo.value || 1))) * (open || !lampCtx || lampCtx.m.edit ? 1 : 0.6);
+    u.back.value.copy(backNow).lerp(backTmp.copy(backOver).multiplyScalar(open ? 1 : hold), mist * 0.85);
+    u.under.value = M.lift ? 0.5 * (open ? over : tilt) : 0;      /* how much of it the floor of an unlit room takes */
     ctx.sky.intensity = M.fill * (1 + over * (M.lift || 0));
   }
 
@@ -810,7 +814,7 @@ export function createLook(boot) {
     /* the lens: only when the camera is down low; it is sharp where the camera looks */
     if (c.cam) {
       c.cam.getWorldDirection(tmpV);
-      overhead(smooth((-tmpV.y - 0.5) / 0.35));
+      overhead(smooth((-tmpV.y - 0.5) / 0.35), smooth((-tmpV.y - 0.17) / 0.33));
       const want = smooth((tmpV.y + 0.5) / 0.2), now = u.soft.value + (want - u.soft.value) * Math.min(1, (c.dt || 1) * 5);
       if (Math.abs(want - now) > 0.004) live = true;
       u.soft.value = Math.abs(want - now) > 0.004 ? now : want;
