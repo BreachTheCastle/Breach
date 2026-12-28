@@ -93,6 +93,7 @@ const TINTS = {
   old: { key: "#e8d0a0", sky: "#5a5040", haze: "#2a2418", shadowTint: "#1a1408", lightTint: "#ffe8c0", rim: "#e8d0a0", sat: 0.4 },
 };
 export function indoors(m) {
+  if (m.floor < 0) return true;      /* under the ground there is no sky, whatever lies above */
   const all = Object.keys(m.cells || {}).length || 1; let in2 = 0, out = 0;
   for (const a of m.areas || []) { const n = Object.keys(a.cells || {}).length; if (a.sky === "none" || /stone|wood|tile|carpet/.test(a.step || "")) in2 += n; else if (a.sky || /grass|snow|sand|earth|water/.test(a.step || "")) out += n; }
   if (in2 > all * 0.5) return true;
@@ -101,7 +102,7 @@ export function indoors(m) {
 }
 export function moodOf(m, lamps) {
   const l = m && m.light || "bright", ins = indoors(m || {}), t = m && m.mood || "";
-  let base = l === "bright" ? ins ? "hall" : "day" : l === "dim" ? ins ? "crypt" : "moon" : lamps ? "torch" : ins ? "cave" : "moon";
+  let base = l === "bright" ? m.floor < 0 ? "crypt" : ins ? "hall" : "day" : l === "dim" ? ins ? "crypt" : "moon" : lamps ? "torch" : ins ? "cave" : "moon";
   if (t === "dusk" && !(l === "dark" && lamps)) base = "dusk";
   if (t === "cold") base = l === "dark" && lamps ? "torch" : "moon";
   return TINTS[t] ? base + "+" + t : base;

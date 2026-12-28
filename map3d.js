@@ -303,7 +303,7 @@ function build(m, fresh) {
       if (gr.is === "grass") put("tuft", "scatter", p.x, p.y, p.z, r * 6, c.clone().multiplyScalar(1.12), 0.9 + r * 0.4, 0.7 + r * 0.7, b);
       if (x.k === "rough") put("rubble", "scatter", p.x, p.y, p.z, r * 6, gr.is === "tile" ? C("#9d9184") : c, 1.1, 1, b);
       if (x.k === "cover") put(gr.is === "grass" || grassy > keys.length / 3 ? "rubble" : "crates", "scatter", p.x, p.y, p.z, r * 6, gr.is === "grass" ? C("#8d867b") : woodC, gr.is === "grass" ? 1.7 : 1, gr.is === "grass" ? 2.2 : 1, b, hid);
-      if (x.k === "full" || (g.cover === 2 && !["wall", "full"].includes(x.k))) put(grassy > keys.length / 3 ? "tree" : "pillar", "scatter", p.x, p.y, p.z, r * 6, grassy > keys.length / 3 ? woodC : C("#aaa093"), 1, 0.95 + r * 0.1, b, hid);
+      if (x.k === "full" || (g.cover === 2 && !["wall", "full"].includes(x.k))) { const tree = gr.is === "grass" || grassy > keys.length / 3; put(tree ? "tree" : "pillar", "scatter", p.x, p.y, p.z, r * 6, tree ? woodC : C("#aaa093"), 1, 0.95 + r * 0.1, b, hid); }   // green ground grows a tree, whatever the rest of the map is
     }
     // The ground under it, wherever a side can be seen.
     if (f >= 0 && f <= F && !x.gap && !x.s) { const thick = f > 0 && !(+x.e) ? 0.14 : p.y - f * FLOOR + (low ? 0.4 : 0.34); if (f > 0 || +x.e > 0 || A.near(k).some(n => !set.has(n) || topOf(n) < p.y - 0.05)) put("under", "wall", p.x, p.y - 0.09 - thick / 2, p.z, 0, C(gr.is === "tile" ? "#6f655a" : "#5e4a35"), 1, thick, b, hid); }
@@ -435,7 +435,7 @@ function wayTo(m, a, b) {
   if (prev[b] == null) return [b]; const out = []; for (let q = b; q && q !== a; q = prev[q]) out.unshift(q); return out;
 }
 function people(m, fresh) {
-  const F = m.floor || 0, keep = new Set(), by = {}; const list = m.tokens.filter(t => t.at && (m.edit || m.cells[t.at]) && (A.fl(t.at) <= F || A.fl(t.at) === F + 1) && (A.fl(t.at) >= F || F > 0) && (A.fl(t.at) >= F || shownSet.has(t.at))).map(t => { const l = t.kind !== "thing" && A.look(t); return l ? { ...t, mini: l.id, miniLook: l } : t; });
+  const F = m.floor || 0, keep = new Set(), by = {}; const list = m.tokens.filter(t => t.at && (m.edit || m.cells[t.at]) && (A.fl(t.at) <= F || (F >= 0 && A.fl(t.at) === F + 1)) && (A.fl(t.at) >= F || F > 0) && (A.fl(t.at) >= F || shownSet.has(t.at))).map(t => { const l = t.kind !== "thing" && A.look(t); return l ? { ...t, mini: l.id, miniLook: l } : t; });
   for (const t of list) (by[t.at] = by[t.at] || []).push(t);
   for (const t of list) {
     keep.add(t.id); const look = JSON.stringify([t.kind, t.name, t.pic ? t.pic.length + t.pic.slice(-24) : "", t.cut ? t.cut.length + t.cut.slice(-24) : "", t.col, t.color, t.hide, t.sneak, t.icon, t.mini, t.miniLook, t.rig && [t.rig.k, t.rig.look, t.rig.war, t.rig.on, t.tone]]); let x = minis.get(t.id);

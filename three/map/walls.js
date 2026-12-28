@@ -193,10 +193,10 @@ export function wallShape(c) {
     /* a long tall wall has piers, about four spaces apart */
     else if (d[0][4] && d[1][4] && ((Math.round(o.x) + Math.round(o.z)) % 4 + 4) % 4 === 0) { block(S, o.x, o.z, d[0][0], d[0][1], 0.17, 0.235, o.y - 0.05, o.top + LIFT - 0.1, o.y); block(S, o.x, o.z, d[0][0], d[0][1], 0.22, 0.285, o.y - 0.05, o.y + 0.22, o.y); }
   }
-  /* tall cover is a column, unless the place is green: there map3d.js plants a tree */
+  /* tall cover is a column, unless its own ground or most of the place is green: there map3d.js plants a tree */
   let grassy = 0; for (const k of keys) if (c.groundOf(m.cells[k], A.kind(m.cells[k].k)).is === "grass") grassy++;
   if (grassy <= keys.length / 3) for (const k of keys) {
-    const x = m.cells[k], g = A.kind(x.k); if (x.gap || x.k === "wall" || !(x.k === "full" || g.cover === 2)) continue;
+    const x = m.cells[k], g = A.kind(x.k); if (x.gap || x.k === "wall" || !(x.k === "full" || g.cover === 2) || c.groundOf(x, g).is === "grass") continue;
     const p = A.xy(k), px = p.x * U, pz = p.y * U, r = hash(Math.round(px * 50), Math.round(pz * 50), 7);
     riser({ x: px, z: pz }); column(S, px, pz, topOf(k), 1.5 + r * 0.14, r > 0.8, LIFT - 0.38 - r * 0.14);
   }

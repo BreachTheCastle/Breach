@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798450274280">
+<meta name="bh-build" content="1798450802702">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3546,7 +3546,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798450274280"></script>
+<script src="rules.js?v=1798450802702"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4681,7 +4681,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798450274280"></script>
+<script src="cloud.js?v=1798450802702"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -11269,7 +11269,7 @@ function fsOpenMap(M) {
   for (const t of d.things) if (d.tk[t.id]?.big) { d.big[t.id] = d.tk[t.id].big; delete d.tk[t.id].big; }
   d.party.forEach((p, i) => { d.pos[p.id] = d.start[i % d.start.length]; }); fsUse(d); for (const [id, x] of Object.entries(M.ride || {})) if (d.pos[id]) d.ride[id] = { ...x }; for (const id in d.rigs) if (!fsPulls(d, id)) fsSettle(d, id); fsTracks.clear(); fsUndo = []; fsSel = fsT.area = ""; fsT.lvl = 0; fsT.mode = "move"; fsT.build = false; fsT.side = "people"; fsOpen.guide = !d.party.length; fsViews.o = null; d.live = { seen: d.live?.seen }; fsExplore();
 }
-const fsMapsHtml = () => `<div class="fs-kinds">${fsAct("fs-map-open", "Open The Cold Forge", 'data-id="forge"', "")}</div><div class="hint">A small dungeon for Eldros, alone: 5 rooms on 1 floor, 3 foes, and 1 key to find.</div><div class="fs-kinds">${fsAct("fs-map-open", "Open The Old Road", 'data-id="road" data-name="The Old Road"', "")}</div><div class="hint">For everyone: a mail coach to drive, 2 horses to ride, a stream to jump and 3 robbers past the bridge.</div>`;
+const fsMapsHtml = () => `<div class="fs-kinds">${fsAct("fs-map-open", "Open The Cold Forge", 'data-id="forge"', "")}</div><div class="hint">A small dungeon for Eldros, alone: 5 rooms on 1 floor, 3 foes, and 1 key to find.</div><div class="fs-kinds">${fsAct("fs-map-open", "Open The Old Road", 'data-id="road" data-name="The Old Road"', "")}</div><div class="hint">For everyone: a mail coach to drive, 2 horses to ride, a stream to jump and 3 robbers past the bridge.</div><div class="fs-kinds">${fsAct("fs-map-open", "Open The Proving Grounds", 'data-id="proving" data-name="The Proving Grounds"', "")}</div><div class="hint">For trying everything: a village with houses to go into, forest, mountain, fort, desert, marsh, graveyard, lake and lava, and caves, a tomb, a crypt and a sunken temple below. Purple stones take you from one to the next.</div>`;
 /* ---------- What just happened: for the figures on the map ---------- */
 /* d.ev is a short list of events, each { id, ts, k: what, who, at, ... }. The maps play each new one once. Players only get the ones they can see. */
 const FS_WKINDS = [["shield", /shield|buckler|fighting cloak/i], ["crossbow", /crossbow|arbalest/i], ["bow", /\bbow\b|longbow|shortbow|greatbow|heartseeker/i], ["pistol", /pistol|revolver|pepperbox/i], ["rifle", /rifle|musket|shotgun|arquebus|cannon|launcher|blunderbuss|serpentine/i], ["thrown", /thrown|throwing|sling|javelin|dart|boomerang|bola|\bnet\b|blowgun|deck of|star\b/i], ["wand", /wand|focus|foci|orb|tome|grimoire|rod\b/i], ["dagger", /dagger|knife|stiletto|sickle|scalpel|gauche|stake|needle|shard|\bfork\b/i], ["whip", /whip|flail|chain|lasso|kusari|wire|hook\b|grappler/i], ["scythe", /scythe/i], ["greatsword", /greatsword|claymore|zweihander/i], ["sword", /sword|sabre|saber|katana|rapier|cutlass|falchion|estoc|scimitar|blade|machete|fan\b/i], ["greataxe", /greataxe|labrys|sledge axe|woodcutter/i], ["axe", /axe|hatchet|cleaver|war pick/i], ["hammer", /hammer|maul|anvil/i], ["mace", /mace|club|baton|bat\b|morningstar|sap\b|pin\b|skillet|log\b|torch|lantern|bottle/i], ["spear", /spear|pike|lance|halberd|glaive|trident|poleaxe|pitchfork|bec de|polearm|rake/i], ["staff", /staff|stave|parachute|poker|pole/i], ["claw", /claw|bite|fang|talon|tail|horn|teeth|maw|sting|tentacle/i], ["fist", /fist|knuckle|gauntlet|unarmed|punch|slam|kick|ring|cestus|katar/i]];
@@ -11890,7 +11890,7 @@ function fsAction(a, el) {
   switch (a) {
     case "fs-move": fsRemember(); if (el.dataset.k) d.move = "grid"; else delete d.move; fsUse(d); fsRender(); break;
     case "fs-live": { if (!!el.dataset.on === !!d.live?.on) break; fsRemember(); if (el.dataset.on) { fsExplore(); fsGrace = Date.now() + 5000; setStatus("Everyone moves freely. Foes walk their routes and look around."); } else fsSpotted(null, "The fight starts!"); fsRender(); break; }
-    case "fs-map-open": { if ((g.fight2.length || Object.keys(d.cells).length) && !confirm(el.dataset.id === "road" ? "Open The Old Road? It takes the place of the fight and map you have now. The party stays." : "Open The Cold Forge? It takes the place of the fight and map you have now, with only Eldros on it.")) break; setStatus("Opening the map..."); fsMapsLoad().then(() => { const M = window.BH_MAPS.find(x => x.id === el.dataset.id); fsOpenMap(M); fsRender(); setStatus(d.party.length ? M.solo ? `Ready. ${fsMember(d.party[0]).name} is at the entrance.` : "Ready. Everyone in the group is on it. Take people off under People." : !M.solo ? "Ready. Add your players under People." : "Ready. Add Eldros under People, and the dungeon starts at the entrance."); }).catch(e => { console.error(e); setStatus("The map didn't load. Check your connection and try again."); }); break; }
+    case "fs-map-open": { if ((g.fight2.length || Object.keys(d.cells).length) && !confirm(el.dataset.id === "forge" ? "Open The Cold Forge? It takes the place of the fight and map you have now, with only Eldros on it." : `Open ${el.dataset.name}? It takes the place of the fight and map you have now. The party stays.`)) break; setStatus("Opening the map..."); fsMapsLoad().then(() => { const M = window.BH_MAPS.find(x => x.id === el.dataset.id); fsOpenMap(M); fsRender(); setStatus(d.party.length ? M.solo ? `Ready. ${fsMember(d.party[0]).name} is at the entrance.` : "Ready. Everyone in the group is on it. Take people off under People." : !M.solo ? "Ready. Add your players under People." : "Ready. Add Eldros under People, and the dungeon starts at the entrance."); }).catch(e => { console.error(e); setStatus("The map didn't load. Check your connection and try again."); }); break; }
     case "fs-hush": if (el.tagName === "INPUT") { if (el.checked) delete d.hush; else d.hush = 1; } fsDone(); break;
     case "fs-auto": d.auto = d.auto || {}; d.auto.on = d.auto.on ? 0 : 1; fsPlanAll(); fsDone(); setStatus(d.auto.on ? "Each foe tells you what it wants to do. You say yes or no." : "You play every foe yourself."); break;
     case "fs-doit": { const f = g.fight2.find(x => x.fid === el.dataset.f); if (f && fsDoIt(f, el.dataset.u)) fsDone(); break; }
