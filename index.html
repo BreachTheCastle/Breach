@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798638372476">
+<meta name="bh-build" content="1798647857936">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3546,7 +3546,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798638372476"></script>
+<script src="rules.js?v=1798647857936"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4681,7 +4681,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798638372476"></script>
+<script src="cloud.js?v=1798647857936"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6171,9 +6171,8 @@ function resetUsed(level) {
       if (ms.used && usedScope(m?.text) <= level) { delete ms.used; n++; }
       if (ms.advUsed0 && usedScope(m?.advText) <= level) { delete ms.advUsed0; n++; }
     }
-    // Called Creatures and Self-Driven Gadgets get their Resist tokens back every Scene.
-    for (const ms of Object.values(p.moves || {})) for (const c of Object.values(ms?.cre || {})) if (c?.wardUsed && Object.values(c.wardUsed).some(v => +v)) { c.wardUsed = {}; n++; }
   });
+  // Self-Driven Gadgets get their Resist tokens back every Scene.
   for (const g of Object.values(s.move?.gad || {})) if (g?.np?.used && Object.values(g.np.used).some(v => +v)) { g.np.used = {}; n++; }
   // Group Specialties: only a new Session clears these.
   if (level >= 2) (s.grp?.specs || []).forEach(sp => Object.values(sp.moves || {}).forEach(ms => { if (ms.used) { delete ms.used; n++; } }));
@@ -12305,7 +12304,7 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
       ? `<div class="move-fields">` + m.fields.map(f => {
           const [lab, tip, flag] = String(f).split("||");
           // "||mag" adds a ᴍᴀɢ picker beside the box (a Stolen Spell's ᴍᴀɢ, for example).
-          const magSel = flag === "mag" ? (() => { const mp = `${pre}.fldMag.${dotless(lab)}`, cur = String(getField(mp) ?? ""); return `<label class="row" style="gap:3px;flex:none"><span class="label">ᴍᴀɢ</span><select class="write" data-path="${mp}" aria-label="${escapeHtml(lab)} ᴍᴀɢ"><option value="">–</option>${[1, 2, 3, 4, 5].map(k => `<option${cur === String(k) ? " selected" : ""}>${k}</option>`).join("")}</select></label>`; })() : "";
+          const magSel = flag === "mag" ? (() => { const mp = `${pre}.fldMag.${dotless(lab)}`, cur = String(getField(mp) ?? ""); return `<label class="row" style="gap:3px;flex:none"><span class="label">ᴍᴀɢ</span><select class="write" data-path="${mp}" aria-label="${escapeHtml(lab)} ᴍᴀɢ"><option value="">–</option>${[0, 1, 2, 3, 4, 5].map(k => `<option${cur === String(k) ? " selected" : ""}>${k}</option>`).join("")}</select></label>`; })() : "";
           const box = textBox(`${pre}.fld.${dotless(lab)}`, `placeholder="${escapeHtml(lab)}"`);
           return `<label class="stack"><span class="label">${tip ? withTip(escapeHtml(lab), tip) : escapeHtml(lab)}</span>${magSel ? `<span class="row" style="gap:6px;align-items:flex-start"><span style="flex:1;min-width:0">${box}</span>${magSel}</span>` : box}</label>`;
         }).join("") + `</div>` : "";
@@ -12732,7 +12731,7 @@ function swAddToInventory(pre, quiet = false) {
   changed(true);
 }
 
-/** Conjurer: build and track your Called Creatures (ᴍᴀɢ sets HP, Stress, attack and Trait count). */
+/** Conjurer: build and track your Called Creatures (ᴍᴀɢ, 0 to 5, sets HP, Escalations, ᴅᴍɢ and Traits, as the table in the Move says). */
 function creatureBuilder(m, pre, ms) {
   const cre = getField(`${pre}.cre`) || {};
   const ids = Object.keys(cre).sort((a, b) => (cre[a].at || 0) - (cre[b].at || 0));
@@ -12740,17 +12739,17 @@ function creatureBuilder(m, pre, ms) {
   const traits = (m.options || []).map((o, oi) => ({ ...splitOption(o.name), oi, g: o.group })).filter(o => o.g === "Traits");
   const mine = callings.filter(c => getField(`${pre}.opt${c.oi}`));
   const flood = !!ms.adv0, max = flood ? 3 : 1;
-  const AFF = AFFLICTIONS;
   const REPEAT = ["Skilled", "Strange Gift"];
   const card = id => {
-    const c = cre[id], cp = `${pre}.cre.${id}`, mag = Math.max(1, Math.min(5, +c.mag || 1)), lesser = flood && !!c.lesser;
+    const c = cre[id], cp = `${pre}.cre.${id}`, mag = Math.max(0, Math.min(5, +(c.mag ?? 1) || 0)), lesser = flood && !!c.lesser;
+    const real = lesser ? Math.max(0, mag - 1) : mag;
     const n = t => REPEAT.includes(t) ? Math.max(0, +c.tr?.[t] || 0) : (c.tr?.[t] ? 1 : 0);
     const has = t => n(t) > 0;
     const calls = [c.calling, c.calling2].filter((x, i, a) => x && a.indexOf(x) === i);
     const planar = calls.includes("Planar Binder");
     const used = traits.reduce((sum, t) => sum + n(t.title), 0) - (planar && has("Strange Gift") ? 1 : 0);
-    const hpMax = (lesser ? 2 : 3) * mag, stressMax = mag + 2, slots = Math.max(0, mag - (lesser ? 1 : 0));
-    const wardSum = AFF.reduce((sum, a) => sum + (+c.wards?.[a] || 0), 0);
+    const hpMax = 2 + 3 * real + (ms.adv4 ? 3 : 0), stressMax = real + 2, slots = Math.max(1, real) + (ms.adv5 ? 1 : 0);
+    const dmg = 1 + Math.ceil(real / 2) + (has("Mighty") ? 1 : 0);
     const sel = (f, opts, lab) => `<select class="write" data-path="${cp}.${f}" data-redraw="1" aria-label="${lab}"><option value="">${lab}…</option>${opts.map(o => `<option${String(c[f] || "") === o ? " selected" : ""}>${escapeHtml(o)}</option>`).join("")}</select>`;
     const traitChip = t => REPEAT.includes(t.title)
       ? `<span class="opt-chip ${has(t.title) ? "on" : ""}" data-tip="${escapeHtml(`**${t.title}.** ${stripMarks(t.rest || "")}`)}"><span>${escapeHtml(t.title)}</span>${stepper(`${cp}.tr.${t.title}`, 0, 5, v => v ? "×" + v : "0", t.title)}</span>`
@@ -12760,15 +12759,15 @@ function creatureBuilder(m, pre, ms) {
     if (calls.includes("Demonologist")) extra.push(`<label class="sw-f"><span class="label">Terms of its binding (Demonologist)</span>${textBox(`${cp}.terms`, 'placeholder="What it agreed to, and what you owe it"')}</label>`);
     if (has("Mobile")) extra.push(`<label class="sw-f"><span class="label">How it moves (Mobile)</span>${textBox(`${cp}.move`, 'placeholder="Flies, swims, burrows, climbs, passes through fire…"')}</label>`);
     if (has("Skilled")) extra.push(`<label class="sw-f"><span class="label">Its trade${n("Skilled") > 1 ? "s" : ""} (Skilled ×${n("Skilled")})</span>${textBox(`${cp}.trades`, 'placeholder="Smith, guide, scholar, cook…"')}</label>`);
-    if (has("Strange Gift") || planar) extra.push(`<label class="sw-f"><span class="label">Strange Gift${n("Strange Gift") + (planar ? 1 : 0) > 1 ? "s" : ""} <span class="hint">(each at ᴍᴀɢ 1; raise one by taking it again)</span></span>${textBox(`${cp}.gifts`, 'placeholder="e.g. Breathes sleeping gas (ᴍᴀɢ 1), sees through lies (ᴍᴀɢ 2)"')}</label>`);
+    if (has("Strange Gift") || planar) extra.push(`<label class="sw-f"><span class="label">Strange Gift${n("Strange Gift") + (planar ? 1 : 0) > 1 ? "s" : ""} <span class="hint">(at ᴍᴀɢ ${Math.min(2, real)})</span></span>${textBox(`${cp}.gifts`, 'placeholder="Breathes sleeping gas, sees through lies…"')}</label>`);
     return `<div class="cre-card">
       <div class="row" style="gap:6px;flex-wrap:wrap">${textBox(`${cp}.name`, 'placeholder="Name your creature" style="flex:2;min-width:140px;font-weight:700"')}
-        <label class="row" style="gap:3px"><span class="label">ᴍᴀɢ</span><select class="write" data-path="${cp}.mag" data-redraw="1" aria-label="ᴍᴀɢ">${[1, 2, 3, 4, 5].map(k => `<option${mag === k ? " selected" : ""}>${k}</option>`).join("")}</select></label>
+        <label class="row" style="gap:3px"><span class="label">ᴍᴀɢ</span><select class="write" data-path="${cp}.mag" data-redraw="1" aria-label="ᴍᴀɢ">${[0, 1, 2, 3, 4, 5].map(k => `<option${mag === k ? " selected" : ""}>${k}</option>`).join("")}</select></label>
         ${sel("calling", (mine.length ? mine : callings).map(x => x.title), "Calling")}${sel("calling2", (mine.length ? mine : callings).map(x => x.title), "Mixed with")}
         ${flood ? `<label class="row" style="gap:3px">${tickBox(`${cp}.lesser`, 0, "Lesser")}<span>Lesser</span></label>` : ""}
         <button class="btn small outline" data-action="cre-del" data-pre="${escapeHtml(pre)}" data-id="${id}" title="It leaves (dismissed, or gone at Make Camp)">Dismiss</button></div>
       ${calls.map(nm => { const k = callings.find(x => x.title === nm); return k ? `<div class="hint"><b>${escapeHtml(nm)}:</b> ${formatRules(k.rest || "").replace(/^<p>|<\/p>$/g, "")}</div>` : ""; }).join("")}
-      ${c.calling2 && c.calling2 !== c.calling ? `<div class="hint">Two Callings mixed: +1 ᴍᴀɢ (count it in the ᴍᴀɢ above, up to 5).</div>` : ""}
+      ${c.calling2 && c.calling2 !== c.calling ? `<div class="hint">Two Callings mixed: +1 ᴍᴀɢ, up to your Casting Limit. Count it in the ᴍᴀɢ above.</div>` : ""}
       <div class="cre-tags">${(() => {
         const T = ["#Summoned", "#Companion"];
         const CT = { Gravebinder: "#Undead", Demonologist: "#Fiend", Primalist: "#Elemental", Beastcaller: "#Beast", "Planar Binder": "#Outsider" };
@@ -12783,19 +12782,18 @@ function creatureBuilder(m, pre, ms) {
         ${calls.includes("Demonologist") ? `<select class="write" data-path="${cp}.fiend" data-redraw="1" aria-label="Devil or Demon"><option value="">Devil or Demon?</option>${["Devil", "Demon"].map(o => `<option${c.fiend === o ? " selected" : ""}>${o}</option>`).join("")}</select>` : ""}
         ${planar ? `<select class="write" data-path="${cp}.plane" data-redraw="1" aria-label="Outsider type"><option value="">Which plane?</option>${["Celestial", "Fey", "Etheric", "Shadow", "Fiend", "Elemental"].map(o => `<option${c.plane === o ? " selected" : ""}>${o}</option>`).join("")}</select>` : ""}
         <input class="write" data-path="${cp}.xtags" value="${escapeHtml(c.xtags || "")}" placeholder="+ more tags" aria-label="More tags" style="min-width:150px;flex:1"></div>
-      <div class="cre-stats"><span><b>HP</b> ${hpMax}</span><span><b>Escalations</b> ${stressMax}</span><span><b>Attack</b> ${1 + (+mag || 0)} ᴅᴍɢ, #Step${has("Mighty") ? ", #Deadly (2)" : ""}</span><span><b>Want</b> carry out your command</span></div>
+      <div class="cre-stats"><span><b>HP</b> ${hpMax}</span><span><b>Escalations</b> ${stressMax}</span><span><b>Attack</b> ${dmg} ᴅᴍɢ, #Step${has("Mighty") ? " (Mighty counted)" : ""}</span><span><b>Want</b> carry out your command</span></div>
       <div class="row" style="gap:10px;flex-wrap:wrap;align-items:center"><span class="label">HP lost</span>${pips(`${cp}.hp`, hpMax, "HP lost")}
-        <span class="label" data-tip="It marks 1 Escalation when it suffers a real setback (Oracle's call). You can mark 1 to push it: it acts right away, or does something beyond what it would normally manage. When the track is full, it Breaks and vanishes back to where it came from.">Escalations ⓘ</span>${pips(`${cp}.st`, stressMax, "Escalations")}
+        <span class="label" data-tip="It marks 1 Escalation when something goes badly wrong for it. Once per round, you can mark 1 to push it: it follows 1 more command, or adds 1 Boost die to its attack. When every box is marked, it vanishes.">Escalations ⓘ</span>${pips(`${cp}.st`, stressMax, "Escalations")}
         ${has("Armored") ? `<span class="label">Armor Uses</span>${pips(`${cp}.armor`, 2, "Armor Uses spent")}` : ""}</div>
-      <div class="label" style="margin-top:4px">Traits <span class="hint">${used}/${slots} chosen${used > slots ? " (too many for its ᴍᴀɢ)" : ""}${planar ? " · Planar Binder: 1 free Strange Gift, starting at ᴍᴀɢ 2" : ""}</span></div>
+      <div class="label" style="margin-top:4px">Traits <span class="hint">${used}/${slots} chosen${used > slots ? " (too many for its ᴍᴀɢ)" : ""}${planar ? " · Planar Binder: 1 Strange Gift is free" : ""}${real < 1 && (has("Mighty") || has("Massive")) ? `<span class="bad"> · Mighty and Massive need ᴍᴀɢ 1 or more</span>` : ""}</span></div>
       <div class="opt-chips">${traits.map(traitChip).join("")}</div>
       ${extra.join("")}
-      <div class="label">${withTip("Resist tokens", "Spend 1 to ignore every stack of that Affliction from one hit or Move. Tick a token when you spend it; they all come back when the Scene ends.")} <span class="hint ${wardSum > 4 ? "bad" : ""}">${wardSum}/4 split${wardSum > 4 ? ": too many" : ""}</span></div>
-      <div class="cre-wards">${AFF.map(a => `<span class="cre-ward${+c.wards?.[a] ? " on" : ""}" style="--hue:${AFFLICTION_COLOUR[a] || "var(--accent)"}">${withTip(a, R.aff?.[a] || "", "cre-ward-name")}${stepper(`${cp}.wards.${a}`, 0, 4, v => String(v), a + " Resist tokens")}${+c.wards?.[a] ? pips(`${cp}.wardUsed.${a}`, +c.wards[a], a + " tokens spent") : ""}</span>`).join("")}</div>
+      <label class="sw-f"><span class="label">${withTip("Resilient to", "1 kind of ᴅᴍɢ that fits it. Each hit of that kind deals it 1 less.")}</span>${textBox(`${cp}.resText`, 'placeholder="Fire, poison, frost…"')}</label>
       ${textBox(`${cp}.notes`, 'placeholder="What it looks like, what it does, what you told it"')}
     </div>`;
   };
-  return `<div class="cre-wrap"><div class="move-heading">Your Called Creature${max > 1 ? "s" : ""} <span class="hint">(${ids.length}/${max}${flood ? ", only one at full strength" : ""})</span></div>
+  return `<div class="cre-wrap"><div class="move-heading">Your Called Creature${max > 1 ? "s" : ""} <span class="hint">(${ids.length}/${max}${flood ? ", one at full strength, each other one Lesser" : ""})</span></div>
     ${ids.map(card).join("") || `<div class="hint">None called yet.</div>`}
     ${ids.length < max ? `<button class="add-btn" data-action="cre-add" data-pre="${escapeHtml(pre)}">＋ Call Forth a creature</button>` : ""}</div>`;
 }

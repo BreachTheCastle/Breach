@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798638372476,
-  "version": "v3.28",
-  "vname": "Matching Pair"
+  "stamp": 1798647857936,
+  "version": "v3.29",
+  "vname": "Something Answers"
  },
  "ref": {
   "notes": {
@@ -9577,7 +9577,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Conjuration Magic",
-      "text": "**Already have Schools of Magic** (as a #Weaver or from another Path): you always have Conjuration Prepared, on top of your usual number, and it gains the verbs *bind* and *sustain*.\n\n**If not:** gain the Weaver's Starting Move, **Schools of Magic**, with only Conjuration. Its substance is *objects or outsiders*, and its verbs are *briefly create* and *momentarily summon*. You have no Focus Benefit, and you Prepare no more Schools as you level.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Call Forth:** when you *Cast a Spell* to summon a creature, you can call one of your own. It must fit your **Calling** (tick 1 below, and change it when you *Make Camp*). With 2 Callings ticked, a creature that mixes both gets +1 ᴍᴀɢ, up to your Casting Limit. Choose 2 on a Success, or 1 on a Success with Threat:\n✦ *True Command:* it follows what you mean, not just what you say\n✦ *Closed Circle:* nothing unwanted comes through with it\n✦ *Long Service:* it stays after you *Make Camp*\n✦ *Swift Arrival:* it appears anywhere within #Room and acts right away\n\n**Your Called Creature** is a #Summoned #Companion that stays until you *Make Camp*. It does what you command without rolling, and the Oracle says how well. Its ᴍᴀɢ sets the rest:\n✦ **HP:** 3 × ᴍᴀɢ\n✦ **Attack:** 1 + ᴍᴀɢ ᴅᴍɢ (max 4) within #Step\n✦ **Traits:** 1 for each ᴍᴀɢ\n✦ **Resilient** to 2 hazards that fit it, like fire or poison\n\n**Escalations:** it marks 1 when something goes badly wrong for it. You can also mark 1 to **push it**: it acts right away, or does more than it normally could. At 2, it vanishes.",
+      "text": "**Already have Schools of Magic** (as a #Weaver or from another Path): you always have Conjuration Prepared, on top of your usual number, and it gains the verbs *bind* and *sustain*.\n\n**If not:** gain the Weaver's Starting Move, **Schools of Magic**, with only Conjuration. Its substance is *objects or outsiders*, and its verbs are *briefly create* and *momentarily summon*. You have no Focus Benefit, and you Prepare no more Schools as you level.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Call Forth.** **Action.** *Cast a Spell* to call a creature of your own. Say what it is, and pick its ᴍᴀɢ from **0** up to your Casting Limit. It must fit your **Calling** (tick 1 below, and change it when you *Make Camp*). You can have 1 at a time, and it stays until you *Make Camp*.\n\n@success It comes, and it does as you say. Choose 2 from the list.\n@plus Choose 1 more.\n@threat But choose 1 fewer.\n@failure Nothing answers, or the wrong thing does. The Oracle makes a soft Move. Mark 1 Experience.\n@advantage But the way is still open: your next try adds 1 {boost} die.\n@worse And something on the other side now knows your name.\n@triumph Choose 1:\n\n- *More than you asked:* it counts as 1 ᴍᴀɢ higher (5 at most), even past your Casting Limit\n- *Glad to come:* the first time you push it, it marks no Escalation\n- *Rush of power:* clear 1 Condition\n\n@despair Something comes, but it isn't yours. It wants something, and it won't leave until it has it.\n\n- *True Command:* it does what you mean, not just what you say\n- *Closed Circle:* nothing unwanted slips through with it\n- *Long Service:* it stays through your next *Make Camp*, and has full HP again after it\n- *Swift Arrival:* it appears anywhere within #Room and follows 1 command right away\n\n**Your Called Creature** is a #Summoned #Companion. It never rolls. Its ᴍᴀɢ sets the rest:\n\n| **ᴍᴀɢ** | **HP** | **ᴅᴍɢ** | **Traits** | **Escalations** | **Like** |\n| **0** | 2 | 1 | 1 | 2 | a tiny sprite |\n| **1** | 5 | 2 | 1 | 3 | a sly imp |\n| **2** | 8 | 2 | 2 | 4 | an elemental servant |\n| **3** | 11 | 3 | 3 | 5 | a demonic guardian |\n| **4** | 14 | 3 | 4 | 6 | a fiendish lord |\n| **5** | 17 | 4 | 5 | 7 | a behemoth |\n\n✦ **Command it (Maneuver):** it moves up to 6 steps and does 1 thing it can do, with no roll\n✦ **Attack through it (Action):** roll *Trade Blows* with your Key Stat. It reaches #Step, it deals its ᴅᴍɢ, and a foe that hits back hits the creature, not you\n✦ **Push it:** once per round, it marks 1 Escalation to follow 1 more command, or to add 1 {boost} die to its attack\n✦ **Resilient:** name 1 kind of ᴅᴍɢ that fits it, like fire or poison. Each hit of that kind deals it 1 less\n\nIt also marks 1 Escalation when something goes badly wrong for it. At 0 HP, or with every Escalation marked, it vanishes.",
       "options": [
        {
         "name": "**Gravebinder**; it's #Undead. The first time it would reach 0 HP, it stays at 1 HP.",
@@ -9585,32 +9585,32 @@ window.BH_RULES = {
         "group": "Calling"
        },
        {
-        "name": "**Demonologist**; it's a #Fiend bound by terms you set (write them in its box). It's #Intelligent, always bargains, and has *True Command* while the terms are kept.",
+        "name": "**Demonologist**; it's a #Fiend bound by terms you set (write them in its box). It's #Intelligent and always bargains. You get *True Command* for free while you keep the terms.",
         "text": "",
         "group": "Calling"
        },
        {
-        "name": "**Primalist**; it's an #Elemental of an element you choose (write it in its box). It's Resilient to that element and moves through it freely.",
+        "name": "**Primalist**; it's an #Elemental of an element you choose (write it in its box). That element deals it no ᴅᴍɢ, and it moves through it freely.",
         "text": "",
         "group": "Calling"
        },
        {
-        "name": "**Beastcaller**; it's a #Beast. The first #Member to attack something it attacked adds 1 Boost die.",
+        "name": "**Beastcaller**; it's a #Beast. Once per round, the first #Player to attack something it attacked adds 1 Boost die.",
         "text": "",
         "group": "Calling"
        },
        {
-        "name": "**Planar Binder**; it's an #Outsider from another plane. It gets the *Strange Gift* Trait for free, at ᴍᴀɢ 2.",
+        "name": "**Planar Binder**; it's an #Outsider from another plane. It has the *Strange Gift* Trait for free.",
         "text": "",
         "group": "Calling"
        },
        {
-        "name": "**Mighty**; its attack gains #Deadly (1), and it can lift, break and carry what no person could.",
+        "name": "**Mighty**; its attack gains #Deadly (1), and it can lift, break and carry what no person could. It needs ᴍᴀɢ 1 or more.",
         "text": "",
         "group": "Traits"
        },
        {
-        "name": "**Armored**; it has #Block (1 All) and 2 armor Uses. They come back when you *Call it Forth* again.",
+        "name": "**Armored**; it has #Block (1 All) with 2 Uses of its own. They come back when you *Take a Breather*.",
         "text": "",
         "group": "Traits"
        },
@@ -9625,12 +9625,12 @@ window.BH_RULES = {
         "group": "Traits"
        },
        {
-        "name": "**Guardian**; when a #Member it can reach would take ᴅᴍɢ, it can take the hit instead.",
+        "name": "**Guardian**; once per round, when a #Member within #Step of it would take ᴅᴍɢ, it takes the hit instead.",
         "text": "",
         "group": "Traits"
        },
        {
-        "name": "**Massive**; it's huge and gains #Mount. A #Player whose Move its size helps adds 1 Boost die.",
+        "name": "**Massive**; it's huge and gains #Mount. A #Player whose Move its size helps adds 1 Boost die. It needs ᴍᴀɢ 1 or more.",
         "text": "",
         "group": "Traits"
        },
@@ -9640,18 +9640,18 @@ window.BH_RULES = {
         "group": "Traits"
        },
        {
-        "name": "**Sapient**; it's #Intelligent: it speaks a language you share, and carries out complex orders on its own.",
+        "name": "**Sapient**; it's #Intelligent: it speaks a language you share, and 1 command can hold a plan of up to 3 steps.",
         "text": "",
         "group": "Traits"
        },
        {
-        "name": "**Strange Gift**; it has 1 magical ability at ᴍᴀɢ 1 (write it in its box). It uses it when you command, with no roll, and marks 1 Escalation each time. Take this again for another ability, or to raise its ᴍᴀɢ by 1.",
+        "name": "**Strange Gift**; it has 1 magical ability at its own ᴍᴀɢ, 2 at most (write it in its box). Using it is a command and marks 1 Escalation, with no roll. To hurt someone with it, *Unleash a Spell* instead. You can take this again for another ability.",
         "text": "",
         "group": "Traits"
        }
       ],
       "adv": 6,
-      "advText": "Advance this Move:\n\n(A) Advance\nOpen the Floodgates. Keep up to 3 Called Creatures. All but one are Lesser: 2 × ᴍᴀɢ HP and 1 Trait fewer.\n\n(B) Advance\nMaster of the Circle. When you *Call Forth*, choose 3 on a Success, or all 4 on a Triumph.\n\n(C) Advance\nAnother Calling. Tick 1 more Calling.\n\n(D) Advance\nAnother Calling. Tick 1 more Calling.\n\n(E) Advance\nAnother Calling. Tick 1 more Calling.\n\n(F) Advance\nAnother Calling. Tick 1 more Calling.",
+      "advText": "Advance this Move:\n\n(A) Advance\nOpen the Floodgates. Keep up to 3 Called Creatures. One is at full strength, and each other one counts as 1 ᴍᴀɢ lower (0 at least). 1 command can go to all of them. When several attack the same foe, roll once with the strongest and add 1 Boost die for each other one.\n\n(B) Advance\nMaster of the Circle. When you *Call Forth*, choose 1 more from the list.\n\n(C) Advance\nMore Callings. Tick 2 more Callings. A creature that mixes 2 of them counts as 1 ᴍᴀɢ higher once it arrives, up to your Casting Limit.\n\n(D) Advance\nEvery Calling. Tick all 5 Callings.\n\n(E) Advance\nBuilt to Last. Each Called Creature has 3 more HP.\n\n(F) Advance\nShaped to Order. Each Called Creature has 1 more Trait.",
       "used": false,
       "advX": [
        {},
@@ -9671,27 +9671,31 @@ window.BH_RULES = {
       "advText": "Advance this Move:\n**Deeper Pocket.** It holds up to 20 items, and magic can't find what's inside.",
       "used": false,
       "fields": [
-       "STORED ITEMS (up to 10)"
+       "STORED ITEMS (up to 10)||10 items, or 20 with Deeper Pocket."
       ],
       "trackers": [
        {
         "id": "stored",
         "name": "Items stored",
         "kind": "count",
-        "max": 10
+        "max": 10,
+        "maxIf": {
+         "adv": "Pocket Dimension:A",
+         "max": 20
+        }
        }
       ]
      },
      {
       "name": "Conjure Tools",
-      "text": "**Action.** Take **1 Condition** (Ashamed or Exhausted) to conjure a nonmagical object you can picture clearly, like a rope, a ladder, a cart, a sword or a cage. It appears in your hand or within #Leap, with no roll, and lasts until the Scene ends or you dismiss it.",
+      "text": "**Action.** Conjure a nonmagical object you can picture clearly, like a rope, a lantern, a ladder, a sword or a cart. It appears in your hand or within #Leap, with no roll. It costs nothing if you could hold it in one hand. Anything bigger marks **1 Strain**.\n\nIt lasts until the Scene ends, you dismiss it or you conjure another.",
       "adv": 0,
       "advText": "",
       "used": false
      },
      {
       "name": "Final Command",
-      "text": "**Free.** When one of your Called Creatures reaches 0 HP or you dismiss it, it does 1 last thing, or 2 if its ᴍᴀɢ is 3 or more:\n✦ *Last strike:* it attacks a creature it can reach\n✦ *Protect them:* it takes a hit meant for someone within #Leap of it\n✦ *Carry us through:* it moves you and willing #Members somewhere it could reach\n✦ *Leave something behind:* a body, an object, a clue or a brief magical effect",
+      "text": "**Free.** When one of your Called Creatures reaches 0 HP or you dismiss it, it does 1 last thing, or 2 if its ᴍᴀɢ is 3 or more:\n✦ *Last strike:* it deals its ᴅᴍɢ to a creature it can reach, with no roll\n✦ *Protect them:* it takes a hit meant for someone within #Leap of it\n✦ *Carry us through:* it moves you and willing #Members somewhere it could reach\n✦ *Leave something behind:* a body, an object, a clue or a brief magical effect",
       "adv": 0,
       "advText": "",
       "used": false
