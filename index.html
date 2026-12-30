@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798647857936">
+<meta name="bh-build" content="1798648038515">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1646,7 +1646,7 @@ body.compact .cguide{display:none}
 .ex-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; align-items: start; } .ex-grid > div { display: grid; gap: 12px; }
 .ex-box { padding: 11px 14px 13px; border: 1.5px solid var(--rule); border-radius: 10px; overflow-wrap: anywhere; } .ex-box h3 { margin: 0 0 5px; font: 700 18px/1.2 Cinzel, var(--caps); color: var(--ink); } .ex-box h4 { margin: 10px 0 4px; font-size: 14px; opacity: .8; } .ex-box h3 + h4 { margin-top: 2px; } .ex-box p { margin: 0 0 8px; line-height: 1.45; }
 .ex-box .ex-hint { margin: -2px 0 8px; font-size: 14px; opacity: .8; } .ex-said { font-style: italic; } .ex-box .ex-said { margin: 5px 0 0; } .ex-small { font-size: 13.5px; opacity: .8; }
-.ex .ex-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; } .ex .ex-list > li { margin: 0; padding: 0; } .ex .ex-list > li::before { content: none; } .ex .mv-rest { display: none; }
+.ex .ex-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; } .ex .ex-list > li { margin: 0; padding: 0; } .ex .ex-list > li::before { content: none; } .ex :is(.mv-rest, .res-from, .mv > :not(:has(.res:not(.res-from)))) { display: none; }
 .ex-dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0; } .ex-dl dt { font-weight: 700; } .ex-dl dd { margin: 0; }
 .ex-chips { display: flex; flex-wrap: wrap; gap: 7px; } .ex-chips span { padding: 4px 12px; border: 1.5px solid var(--rule); border-radius: 16px; font-weight: 600; }
 @media (max-width: 700px) { .ex-grid { grid-template-columns: minmax(0, 1fr); } .ex-stats { grid-template-columns: repeat(3, 1fr); } }
@@ -1704,7 +1704,7 @@ body.compact .cguide{display:none}
 .cm-main { display: grid; gap: 12px; }
 .cm-opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 8px; }
 .cm-opt, .cm-stat { display: flex; gap: 11px; align-items: flex-start; text-align: left; padding: 11px 13px; min-height: 48px; border: 1.5px solid var(--rule); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
-.cm-opt .mv-rest { display: none; }
+.cm-opt :is(.mv-rest, .res-from, .mv > :not(:has(.res:not(.res-from)))) { display: none; }
 .cm-opt .statw { cursor: inherit; }
 .cm-opt[hidden], .cm-group[hidden] { display: none; }
 .cm-opt:hover, .cm-stat:hover, .cm-chip:hover { border-color: var(--gold); }
@@ -3546,7 +3546,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798647857936"></script>
+<script src="rules.js?v=1798648038515"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4681,7 +4681,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798647857936"></script>
+<script src="cloud.js?v=1798648038515"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -5727,7 +5727,7 @@ const autoSymbols = s => String(s).replace(/\b(Boost|Setback|Challenge|Difficult
   .replace(/\b(\d+) (Advantage|Threat|Triumph|Despair)\b/g, (m, n, w) => `${n} {${w.toLowerCase()}}`);
 /** The results a power leaves out. It takes them from the Move its text names: an attack is Trade Blows, and anything else uses the shared lines (e2.anyRoll).
  A Grimoire with several Spells can name more than one Move, and gets one list for each. */
-function restSpecs(text) {
+function restSpecs(text, each) {
   const out = new Map(), parts = String(text).split(/^(?=[ \t]*✷ \*\*Success:\*\*)/m), moves = E2R().moves || [];
   for (let i = 1; i < parts.length; i++) {
     const before = i > 1 ? parts[i - 1].replace(/^\s*✷.*$/gm, "") : parts[0];   // the words that lead into these results
@@ -5739,16 +5739,39 @@ function restSpecs(text) {
     let md = m?.md || E2R().anyRoll || "";
     // "Choose 1 more" needs the list it chooses from.
     if (keys.includes("plus") && !keys.includes("success")) { const opts = (moveBlock(md, "success").match(/^- .*$/gm) || []).join("\n"); if (opts) md = md.replace(/^(@plus .*)$/m, `$1\n\n${opts}`); }
-    if (keys.length && !out.has(id)) out.set(id, { name: m?.name || "", md, keys });
+    if (each) out.set(i, { md, keys }); else if (keys.length && !out.has(id)) out.set(id, { name: m?.name || "", md, keys });
   }
   return [...out.values()];
 }
 /** One result's lines (with any list under them) out of a Move's text. */
 const moveBlock = (md, key) => (new RegExp(`^@${key} [\\s\\S]*?(?=^@\\w+ |(?![\\s\\S]))`, "m").exec(String(md || ""))?.[0] || "").trim();
+const RES_KEY = { "Success": "success", "Success with Advantage": "plus", "Success with Threat": "threat", "Failure": "failure", "Failure with Advantage": "advantage", "Failure with Threat": "worse", "Triumph": "triumph", "Despair": "despair" };
+/** A power's text with each run of ✷ results drawn as a full Move: its own lines, and the Move's for the ones it leaves out (not the notes under the Move). */
+function fullResults(text, opts) {
+  const specs = restSpecs(text, true), out = []; let words = [], own = null, last = "", n = 0;
+  const say = () => { const t = words.join("\n").trim(); if (t) out.push(formatRulesText(t, opts)); words = []; };
+  const roll = () => {
+    if (!own) return;
+    const x = specs[n++], from = x || { md: "", keys: [] };
+    const mine = own; own = null;
+    // A Move's list to choose from can sit under its last result: here it goes with the "Choose 1 more" that needs it.
+    const [despair, ...under] = moveBlock(from.md, "despair").split("\n\n"), list = under.find(x => /^- /.test(x));
+    const block = k => k === "despair" ? despair : moveBlock(from.md, k) + (k === "plus" && list && /choose/i.test(moveBlock(from.md, k)) ? "\n\n" + list : "");
+    const html = e2md(Object.values(RES_KEY).map(k => mine[k] ? `@${k} ${mine[k].charAt(0).toUpperCase()}${mine[k].slice(1)}` : from.keys.includes(k) ? block(k) : "").filter(Boolean).join("\n"));
+    out.push(html.replace(/class="res res-(\w+)/g, (m, k) => mine[k] ? m : `class="res res-from res-${k}`));   // short lists show only the card's own lines
+  };
+  for (const l of String(text).split("\n")) {
+    const m = /^\s*✷ \*\*([A-Za-z ]+):\*\*\s*(.*)$/.exec(l), k = m && RES_KEY[m[1]];
+    if (k) { if (k === "success") roll(); say(); own = own || {}; own[k] = (own[k] ? own[k] + " " : "") + m[2]; last = k; }
+    else if (own && /^\s*✦ /.test(l) && /:(\n- .*)*$/.test(own[last])) own[last] += "\n- " + l.replace(/^\s*✦ /, "");   // a list right after "…:" is part of that result
+    else { if (own && l.trim()) roll(); words.push(l); }
+  }
+  roll(); say();
+  return `<div class="mv-full">${out.join("")}</div>`;
+}
 /** A card's own ✷ results written the way a Move's are, with the Move's lines for the results it leaves out. */
 function cardRollMd(text) {
-  const KEY = { "Success": "success", "Success with Advantage": "plus", "Success with Threat": "threat", "Failure": "failure", "Failure with Advantage": "advantage", "Failure with Threat": "worse", "Triumph": "triumph", "Despair": "despair" };
-  const own = {};
+  const KEY = RES_KEY, own = {};
   for (const m of String(text).matchAll(/^\s*✷ \*\*([A-Za-z ]+):\*\*\s*(.*)$/gm)) { const k = KEY[m[1]]; if (k) own[k] = (own[k] ? own[k] + " " : "") + m[2]; }
   if (!own.success) return "";
   const first = restSpecs(text)[0], out = [];
@@ -5762,9 +5785,9 @@ function restResults(text) {
   return restSpecs(text).map(x => `<details class="mv-rest"><summary>Every other result${x.name ? ` <span class="hint">from ${escapeHtml(x.name)}</span>` : ""}</summary>${e2md(x.md, x.keys)}</details>`).join("");
 }
 function formatRules(text, opts = {}) {
-  // A power with all 8 results reads the same as a Move. One with only some of them offers the rest below.
+  // A power with all 8 results reads the same as a Move. One with only some of them gets the rest from the Move it rolls.
   if (typeof text === "string" && /^@success /m.test(text)) return e2md(text);
-  if (typeof text === "string" && opts.tips !== false && window.BHMD && /^\s*✷ \*\*Success:\*\*/m.test(text)) return formatRulesText(text, opts) + restResults(text);
+  if (typeof text === "string" && opts.tips !== false && window.BHMD && /^\s*✷ \*\*Success:\*\*/m.test(text)) return fullResults(text, opts);
   return formatRulesText(text, opts);
 }
 window.bhRest = restResults; window.bhFmt = t => formatRules(t);   // tests read these
@@ -14036,7 +14059,7 @@ function e2MeaningHtml(r, move) {
     if (n.triumph) out.push(`<b>Triumph:</b> choose from the Move's Triumph list${r.success ? "" : ". You still fail, so choose something that makes sense"}.`);
     if (n.despair) out.push(`<b>Despair:</b> the Move's Despair line happens too${r.success ? ". You still succeed" : ""}.`);
   } else if (n.triumph && !r.success && /^@triumph [^\n]*:\s*$/m.test(m.md)) out.push("You still fail, so choose something from the Triumph list that makes sense.");
-  if (r.success && adv >= 2) out.push("<b>2 or more Advantage:</b> instead of the extra, you can clear 1 Condition or take another Maneuver.");
+  if (r.success && adv >= 2) out.push("<b>2 or more Advantage:</b> instead of the extra, you can clear 1 Condition or 1 Strain, or take another Maneuver.");
   if (r.success && thr && m && /^(Cast|Unleash) a Spell$/.test(m.name)) out.push(...spellCosts());
   if (r.success && thr >= 3) out.push("<b>3 or more Threat:</b> the Oracle chooses a second cost.");
   if (!r.success && thr >= 3) out.push("<b>3 or more Threat:</b> the Oracle's Move is a hard one.");
@@ -14130,7 +14153,7 @@ function e2DiceGuide() {
     <li><b>Triumph or Despair:</b> add that line too, whatever else you rolled. You can get both.</li></ol>
     <p>A Triumph never turns a Failure into a Success, and a Despair never takes a Success away. <i>A Failure with Advantage and a Triumph:</i> you fail, some good comes of it, and you choose from the Triumph list.</p>
     <table class="e2-combo"><tr><th>Left over</th><th>What else it does</th></tr>
-    <tr><td><b>2 Advantage</b></td><td>On a Success, you can clear 1 Condition or take another Maneuver instead of the Move's extra.</td></tr>
+    <tr><td><b>2 Advantage</b></td><td>On a Success, you can clear 1 Condition or 1 Strain, or take another Maneuver, instead of the Move's extra.</td></tr>
     <tr><td><b>3 Advantage</b></td><td>A hit is a Critical: +2 ᴅᴍɢ.</td></tr>
     <tr><td><b>3 Threat</b></td><td>On a Success, the Oracle chooses a second cost. On a Failure, the Oracle's Move is a hard one.</td></tr></table>
     <h4>Every die and every side</h4>
@@ -21102,7 +21125,7 @@ function sbOutcome(c) {
 function sbRollHtml(c) {
   const r = sb.res, o = sbOutcome(c), P = sb.picks || [], u = sbUnit(c), pick = (kind, x, off) => `<button type="button" class="cm-chip sb-pick" data-action="sb-pick" data-id="${escapeHtml(kind + ":" + x.name)}" aria-pressed="${P.includes(kind + ":" + x.name)}"${off && !P.includes(kind + ":" + x.name) ? " disabled" : ""}><b>${escapeHtml(x.name)}</b>${x.text ? ` ${sbLine(x.text)}` : ""}</button>`;
   const also = o.ok && c.useA.find(a => a.fx.also), later = o.ok && c.useA.find(a => a.fx.later), one = P.filter(x => x.startsWith("one:")).length, trio = o.n.triumph ? sbList1(c.md, "triumph") : [], notes = sbRiders(c, o.ok), conds = [...new Set([...(o.ok && o.n.adv < 0 ? [...stripMarks(moveBlock(c.md, "threat")).matchAll(/\b(Exhausted|Torn|Angry|Ashamed|Afraid)\b/g)].map(m => m[1]) : [])])];
-  const spend = o.ok && o.adv >= 2 ? [...[c.way, c.join].filter(Boolean).flatMap(w => w.methods).filter(m => /spend 2 \{advantage\}/.test(m.text) && /Unleash a Spell/.test(m.text) && c.hit).map(m => ({ name: m.name, text: m.text.replace(/^.*?spend 2 \{advantage\}(?: to|:)? ?/, "") })), { name: "Steady yourself", text: "clear 1 Condition" }, { name: "Quick", text: "take another Maneuver" }] : [];
+  const spend = o.ok && o.adv >= 2 ? [...[c.way, c.join].filter(Boolean).flatMap(w => w.methods).filter(m => /spend 2 \{advantage\}/.test(m.text) && /Unleash a Spell/.test(m.text) && c.hit).map(m => ({ name: m.name, text: m.text.replace(/^.*?spend 2 \{advantage\}(?: to|:)? ?/, "") })), { name: "Steady yourself", text: "clear 1 Condition or 1 Strain" }, { name: "Quick", text: "take another Maneuver" }] : [];
   const after = sbAfter(c), keys = e2ResultKeys(r), md = c.hit && !c.card ? c.md.replace(/^- .*$/gm, "") : c.md;
   const faces = (r.dice || []).map((x, j) => { const can = sb.flip && (!sb.flip.mine || /ability|proficiency/.test(x.kind)); return `<${can ? "button type=\"button\" data-action=\"sb-flip\"" : "span"} class="e2-face${can ? " can" : ""}" data-id="${j}" style="--i:${j}">${e2Die(x.kind)}${x.syms.length ? x.syms.map(y => e2Sym(E2_CODE[y])).join("") : '<small class="hint">blank</small>'}</${can ? "button" : "span"}>`; }).join("");
   return `<div class="sb-out ${o.ok ? "hit" : "miss"}" role="status"><div class="sb-word">${e2Word(r)}</div>${c.amount && (o.ok || o.total) ? `<div class="sb-total"><b>${o.total}</b> ${escapeHtml(u)}${c.d.target ? ` <small>to ${escapeHtml(c.d.target)}</small>` : ""}${o.crit ? ' <em>Critical</em>' : ""}</div><div class="hint keep">${escapeHtml(o.sum)}</div>` : ""}
