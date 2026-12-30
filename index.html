@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798464900045">
+<meta name="bh-build" content="1798638372476">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3546,7 +3546,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798464900045"></script>
+<script src="rules.js?v=1798638372476"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4681,7 +4681,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798464900045"></script>
+<script src="cloud.js?v=1798638372476"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -15427,14 +15427,19 @@ function addItem(name, extra = {}) {
   return p;
 }
 
-// Characters generally cannot carry duplicate copies of the same item (except custom items, trinkets, loose coin, and ammo).
-function alreadyCarried(name) {
+/** Can you own several of this item? Weapons and lasting gear: yes. Armor, carriers, Artifacts and anything with Uses or used up: one, plus a spare to hand over. */
+function canOwnMany(name) {
   const r = itemRules(name);
-  return sheet().inv.some(q => q.name === name)
-    && !r.blankinfo
-    && r.type !== "Trinket"
-    && name !== "Loose Coin" && name !== "Coin Purse"
-    && !/^Ammunition/.test(name);
+  if (r.blankinfo || r.type === "Trinket" || r.type === "Weapon" || name === "Loose Coin" || name === "Coin Purse" || /^Ammunition/.test(name)) return true;
+  return !["Armor", "Carrier", "Artifact"].includes(r.type) && !r.uses && !isConsumable(r) && name !== "Hearty Feast";
+}
+const alreadyCarried = name => !canOwnMany(name) && sheet().inv.some(q => q.name === name);
+/** A second one of a one-of-each item: refill the first if it's low, or ask if it's a spare for someone else. `place` puts the spare in the bag. */
+function secondOne(name, place) {
+  const qs = sheet().inv.filter(x => x.name === name), full = q => +(q.usesMax ?? itemInfo(q).uses) || 0, low = qs.find(q => full(q) && +q.uses < full(q));
+  if (low) { low.uses = full(low); selectedItem = low.uid; changed(true); setStatus(name + " refilled"); return; }
+  if (itemRules(name).type === "Artifact") { showSlotReminder(`You already carry ${name}. There is only one.`); return; }
+  openDialog("Carry a spare?", `<p>You already carry <b>${escapeHtml(name)}</b>${full(qs[0]) ? ", and its Uses are full" : ""}. You can carry a spare only to hand it to someone in your group.</p><div class="toolbar"><button class="btn" data-action="dialog-save">Carry a spare</button><button class="btn outline" data-action="dialog-close">Cancel</button></div>`, place);
 }
 
 /** Asks the price (half the listed cost to start), then trades the item for Coin. */
@@ -20221,20 +20226,14 @@ document.addEventListener("click", e => {
     // --- Inventory ---
     case "add-item": {
       const name = el.dataset.name;
-      if (alreadyCarried(name)) {
-        const q = s.inv.find(x => x.name === name), max = q.usesMax ?? itemInfo(q).uses;
-        if (max && +q.uses < +max) { q.uses = +max; selectedItem = q.uid; changed(true); setStatus(name + " refilled"); }
-        else showSlotReminder("You already carry " + name + (max ? ". Its Uses are full." : "."));
-        return;
-      }
-      const p = addItem(name);
-      selectedItem = p.uid;
-      changed(true);
-      if (p.area === "ground") {
-        showSlotReminder(`No free slot for ${name}, so it was placed in Set down.`);
-      } else {
-        setStatus("Added " + name);
-      }
+      const put = () => {
+        const p = addItem(name);
+        selectedItem = p.uid;
+        changed(true);
+        if (p.area === "ground") showSlotReminder(`No free slot for ${name}, so it was placed in Set down.`);
+        else setStatus("Added " + name);
+      };
+      if (alreadyCarried(name)) secondOne(name, put); else put();
       break;
     }
     case "item-close": {
@@ -22317,16 +22316,20 @@ function giveStartingGear() {
   const ok = n => !blocked.includes(String(n).toLowerCase());
   const carriers = names.filter(n => itemRules(n)?.type === "Carrier" && ok(n));
   const rest     = names.filter(n => itemRules(n) && itemRules(n).type !== "Carrier" && ok(n));
-  const added = [];
+  const added = [], wanted = {};
 
+  // The same weapon picked for both hands is two weapons. Picking again never adds what's already there.
   for (const n of [...carriers, ...rest, ...q.other.filter(Boolean)]) {
-    if (itemRules(n) && !s.inv.some(p => p.name === n)) {
+    if (!itemRules(n)) continue;
+    wanted[n] = (wanted[n] || 0) + 1;
+    if (s.inv.filter(p => p.name === n).length < (canOwnMany(n) ? wanted[n] : 1)) {
       addItem(n);
       added.push(n);
     }
   }
   for (const n of rest) { const a = grantAmmoFor(n); if (a) added.push(a); }
-  for (const k of ["TH", "OP", "OS", "FW", "MD"]) { const it = q.picks[k] && q[k] ? s.inv.find(p => p.name === q[k]) : null; if (it) { if (q.why?.[k]) it.why = q.why[k]; if (q.whyText?.[k]) it.whyText = q.whyText[k]; } }
+  const told = new Set();
+  for (const k of ["TH", "OP", "OS", "FW", "MD"]) { const it = q.picks[k] && q[k] ? s.inv.find(p => p.name === q[k] && !told.has(p)) : null; if (it) { told.add(it); if (q.why?.[k]) it.why = q.why[k]; if (q.whyText?.[k]) it.whyText = q.whyText[k]; } }
   if (!s.inv.some(p => p.name === "Coin Purse")) {
     addItem("Coin Purse");
     added.push("a Coin Purse");
@@ -22684,14 +22687,14 @@ document.addEventListener("pointerup", e => {
       showSlotReminder(reason);
       return;
     }
-    if (alreadyCarried(d.p.name)) {
-      showSlotReminder("You already carry " + d.p.name + ". Another one refills it instead.");
-      return;
-    }
-    Object.assign(d.p, { area: spot.group.id, x: spot.x, y: spot.y, rot: spot.turned });
-    s.inv.push(d.p);
-    selectedItem = d.p.uid;
-    setStatus("Added " + d.p.name);
+    const put = () => {
+      Object.assign(d.p, { area: spot.group.id, x: spot.x, y: spot.y, rot: spot.turned });
+      s.inv.push(d.p);
+      selectedItem = d.p.uid;
+      setStatus("Added " + d.p.name);
+    };
+    if (alreadyCarried(d.p.name)) { secondOne(d.p.name, () => { put(); changed(true); }); return; }
+    put();
   } else if (spot?.haul) {
     if (canHaul(d.p)) d.p.area = "haul";
     else showSlotReminder(`You can only haul ${haulMax()} (Brawn + 2). Set something down first.`);
