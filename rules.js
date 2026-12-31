@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798701796583,
-  "version": "v3.37",
-  "vname": "Plain to See"
+  "stamp": 1798706177764,
+  "version": "v3.38",
+  "vname": "Drink Deep"
  },
  "ref": {
   "notes": {
@@ -3255,7 +3255,7 @@ window.BH_RULES = {
        {
         "t": "row",
         "label": "Draining",
-        "md": "If you're at half your HP or less and the Spell costs a living creature HP, friend or #Foe, regain 1 HP. Tiny creatures like rats and insects don't have enough life to take, and neither do constructs, objects or most undead.",
+        "md": "When the Spell costs a living creature HP, friend or #Foe, regain 1 HP. Tiny creatures like rats and insects don't have enough life to take, and neither do constructs, objects or most undead.",
         "ctl": "check"
        },
        {
