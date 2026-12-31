@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798735061506,
-  "version": "v3.48",
-  "vname": "Hard-Won"
+  "stamp": 1798745638803,
+  "version": "v3.49",
+  "vname": "In Plain Sight"
  },
  "ref": {
   "notes": {

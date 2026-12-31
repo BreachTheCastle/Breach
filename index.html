@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798735061506">
+<meta name="bh-build" content="1798745638803">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -1974,7 +1974,6 @@ select.dd-open { outline: 2px solid var(--gold); outline-offset: 1px; }
 .topbar { padding-top: 6px; }
 .topbar-row { flex-wrap: nowrap; gap: 10px; }
 .brand { flex: none; font-size: 19px; }
-.ver-tag { flex: none; font-size: 11px; opacity: .7; white-space: nowrap; }
 .top-controls { flex-wrap: nowrap; gap: 8px; min-width: 0; }
 .top-group { display: inline-flex; align-items: stretch; flex: none; border: 1px solid color-mix(in srgb, var(--gold) 55%, rgba(255,255,255,.3)); border-radius: 8px; overflow: hidden; background: rgba(0,0,0,.12); }
 .top-group > .top-btn, .top-group > .top-select { border: 0; border-radius: 0; background: transparent; padding: 4px 10px; font-size: 13.5px; }
@@ -1987,7 +1986,7 @@ select.dd-open { outline: 2px solid var(--gold); outline-offset: 1px; }
 .top-end { margin-left: 0; gap: 6px; }
 .top-end > .top-btn, .top-end .top-more > summary { border-color: color-mix(in srgb, var(--gold) 55%, rgba(255,255,255,.3)); padding: 4px 10px; }
 .top-btn, .top-select, .top-more > summary { white-space: nowrap; }
-@media (max-width: 700px) { .ver-tag { display: none; } } @media (max-width: 1320px) { .save-status { max-width: 150px; } }
+@media (max-width: 1320px) { .save-status { max-width: 150px; } }
 .save-status { margin-left: auto; text-align: right; min-width: 0; max-width: 260px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
 .save-status { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.2; }
 body.ro-sheet .creation-guide, body.ro-sheet [data-action="arrange"], body.ro-sheet [data-kind="section"], body.ro-sheet .sd-move, body.ro-sheet .resize-grip, body.ro-sheet .resize-edge-r, body.ro-sheet .resize-edge-b, body.ro-sheet .drag-handle { display: none !important; }
@@ -2032,7 +2031,7 @@ body.ro-sheet .creation-guide, body.ro-sheet [data-action="arrange"], body.ro-sh
 
 /* Play mode */
 @media (min-width: 701px) and (max-width: 1240px) { :is(#undoBtn, #redoBtn) .tl { display: none; } }   /* room for the Play button */
-body.playing :is(.tabs, #newChar, #looksBtn, #readBtn, .ver-tag) { display: none; }
+body.playing :is(.tabs, #newChar, #looksBtn, #readBtn) { display: none; }
 body.playing .topbar { padding-bottom: 7px; }
 .tv-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; margin: 2px 0 10px; }
 .tv-name b { font: 700 22px Cinzel, var(--caps); color: var(--accent); }
@@ -2133,7 +2132,7 @@ body.playing .topbar { padding-bottom: 7px; }
 @media (max-width: 700px) { .top-group .tl { display: none; } }
 .top-group > .top-btn { padding: 4px 9px; font-size: 15px; }
 .top-more > summary { padding: 4px 10px; }
-.top-menu .ver-tag { display: block; font-size: 12px; opacity: .8; padding: 2px 6px 6px; border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
+.top-menu .ver-tag { color: var(--ink); font-size: 13px; opacity: .85; padding: 2px 6px 6px; overflow-wrap: anywhere; border-bottom: 1px solid var(--rule); margin-bottom: 4px; }
 .top-menu .ver-tag:empty { display: none; }
 .top-menu #dlBtn { color: inherit; background: none; font-weight: 700; }
 @media (min-width: 701px) { .tabs { flex-wrap: wrap; overflow: visible; row-gap: 2px; } }
@@ -2192,7 +2191,7 @@ body.playing .topbar { padding-bottom: 7px; }
 <style>.domain-card{border-left:5px solid var(--dc,#888)}.domain-card .card-name{color:var(--dc,inherit)}.dom-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}.card-extras{gap:6px;margin:4px 0}</style>
 <style></style>
 <style>.hide-adv .adv-panel,.hide-adv .spec-adv{display:none!important}</style>
-<style>.ver-tag{font-size:13px;opacity:.9;margin-left:10px;align-self:center;white-space:nowrap}.ver-in{font:inherit;background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:4px;padding:1px 5px}</style>
+<style>.ver-in{font:inherit;background:none;color:inherit;border:1px solid var(--rule);border-radius:4px;padding:1px 5px}</style>
 <style>.jump-bar{display:flex;flex-wrap:wrap;gap:5px;align-items:center;position:sticky;top:96px;z-index:5;background:var(--paper,#fff);padding:6px 0;border-bottom:1px solid var(--rule)}.doc-h{scroll-margin-top:150px}.doc-h.flash{background:rgba(255,220,0,.4)}</style>
 <style>.gs-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:999;display:flex;justify-content:center;padding-top:8vh}.gs-box{background:var(--paper,#fff);color:var(--ink,#222);width:min(720px,94vw);max-height:80vh;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px}.gs-results{overflow:auto;display:grid;gap:4px}.gs-hit{text-align:left;display:grid;gap:2px;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;background:transparent;cursor:pointer;font:inherit;color:inherit}.gs-hit:hover{background:rgba(0,0,0,.06)}.gs-hit small{opacity:.7}</style>
 <style>b.term{cursor:help;border-bottom:1px dotted currentColor}</style>
@@ -2457,7 +2456,6 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
 <style>.paths-grid{grid-auto-flow:row dense}.spec-under{max-width:150px;font-size:12px;padding:2px 4px}</style><style>.spec-drag{cursor:grab;font-size:15px;padding:0 6px;user-select:none;color:inherit;opacity:.85}.spec-drag:active{cursor:grabbing}.spec-drop-after{box-shadow:0 5px 0 0 var(--accent,#c00)}.spec-drop-before{box-shadow:0 -5px 0 0 var(--accent,#c00)}.path-slot[data-spec-slot]{border-radius:8px}</style><style>.spec-drag{touch-action:none}.spec-dragging{cursor:grabbing;user-select:none}.spec-ghost{position:fixed;z-index:9999;pointer-events:none;background:var(--ink,#222);color:#fff;font:700 12px sans-serif;padding:4px 8px;border-radius:6px;box-shadow:0 2px 8px #0005}
 @media (max-width: 600px) {
   .topbar .save-status{display:none}
-  .topbar .ver-tag{font-size:11px}
   .top-controls{gap:4px}
   .top-controls .top-btn,.top-controls .top-select{font-size:13px;padding:3px 7px}
   #dlBtn{font-size:0}#dlBtn::before{content:"⬇";font-size:15px}
@@ -3501,7 +3499,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 @media (max-width: 700px) { [data-gen] .sheet-divider .sd-name { font-size: 18px !important; } [data-look="arcade"] .sheet-divider .sd-name { font-size: 10px !important; } [data-look="stars"] .lk-pic { width: 152px; } .lk-photo { font-size: 11px; padding: 3px 8px; } }
 
 /* Room for the Looks button on smaller computer screens */
-@media (min-width: 901px) { .topbar-row > .top-controls { flex: none; } } @media (min-width: 901px) and (max-width: 1260px) { .topbar .ver-tag { display: none; } } .topbar .ver-tag { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 901px) { .topbar-row > .top-controls { flex: none; } }
 /* Inventory slots, Domain cards and the Rules menu in each look */
 [data-look="stars"] .cell { border: 1px solid #cfae6288; background: radial-gradient(circle, #f3d98a66 0 1.5px, #0000 2px), #0c1236; } [data-look="stars"] .domain-card { border: 1.5px solid #cfae62; border-radius: 12px; box-shadow: inset 0 0 0 3px #0c1236, inset 0 0 0 4px #cfae6266; padding: 13px; } [data-look="stars"] .domain-card .card-name { font: 700 19px/1.2 var(--lk-disp); text-align: center; }
 [data-look="tide"] .cell { border: 2px solid #4d8c96; border-radius: 45%; background: radial-gradient(circle at 32% 26%, #ffffff66 0 9%, #0000 11%), radial-gradient(#0a3c49, #11606f); } [data-look="tide"] .domain-card { border-radius: 18px; border-width: 2px; }
@@ -3546,7 +3544,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 </defs></svg>
 <header class="topbar">
   <div class="topbar-row">
-    <div class="brand">Brightheart</div><div id="verTag" class="ver-tag" title="Rules version"></div>
+    <div class="brand">Brightheart</div>
     <div class="top-controls">
       <span class="top-group top-who"><select class="top-select" id="charSel" aria-label="Character"></select><button class="top-btn" id="newChar" title="Make a new character">＋<span class="tl"> New</span></button></span>
       <span class="top-group" role="group" aria-label="Undo and redo"><button class="top-btn ico" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶<span class="tl"> Undo</span></button><button class="top-btn ico" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷<span class="tl"> Redo</span></button></span>
@@ -3556,6 +3554,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
     <div class="top-controls top-end">
       <details class="top-more"><summary class="top-btn" title="Files, display, editing and downloads">⋯ More</summary>
         <div class="top-menu">
+          <div id="verTag" class="ver-tag" title="Rules version"></div>
           <div class="tm-cols">
           <div class="top-menu-g tm-file">
       <button class="top-btn" id="dlBtn" title="Download the newest version of the sheet and your characters">⬇ Download</button>
@@ -3607,7 +3606,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798735061506"></script>
+<script src="rules.js?v=1798745638803"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4747,7 +4746,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798735061506"></script>
+<script src="cloud.js?v=1798745638803"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
