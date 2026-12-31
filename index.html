@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798678580370">
+<meta name="bh-build" content="1798678745525">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2358,7 +2358,7 @@ select{background-color:#fff;color:#222}
 .item-notes{margin-top:8px}
 </style>
 <style>
-.tip:not(.tag):not(.chip):not(.tag-chip .tip):not(.fx):not(.move-ref)::after{content:"ⓘ";font-size:.72em;margin-left:3px;vertical-align:super;color:var(--accent,#7a1f1a);opacity:.85;font-weight:700}
+.tip:not(.tag):not(.chip):not(.tag-chip .tip):not(.fx):not(.move-ref):not(.quiet)::after{content:"ⓘ";font-size:.72em;margin-left:3px;vertical-align:super;color:var(--accent,#7a1f1a);opacity:.85;font-weight:700}
 .tip:not(.tag){cursor:help}
 .tip:not(.tag):hover,.tip:not(.tag):focus{background:color-mix(in srgb,var(--accent,#7a1f1a) 10%,transparent);border-radius:4px}
 </style>
@@ -3546,7 +3546,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798678580370"></script>
+<script src="rules.js?v=1798678745525"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -3623,7 +3623,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
     s = s.replace(/\*\*([^*]+?)\*\*/g, "<b>$1</b>");
     s = s.replace(/(^|[^\w*])\*([^*\n]+?)\*(?!\w)/g, (m, pre, t) => { const tip = window.bhMoveTip ? window.bhMoveTip(t) : ""; return pre + (tip ? `<i class="tip move-ref" data-tip="${esc(tip).replace(/\n/g, "&#10;").replace(/#(?=[A-Z])/g, "&#35;")}">${t}</i>` : `<i>${t}</i>`); });
     s = s.replace(/(^|[\s(>])#([A-Z][A-Za-z-]+)/g, (m, pre, name) => { const tip = window.bhTagTip ? window.bhTagTip(name) : ""; return tip ? `${pre}<span class="tag tip" data-tip="${tip.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/\n/g, "&#10;")}">#${name}</span>` : `${pre}<span class="tag">#${name}</span>`; });
-    return s;
+    return window.bhTipStates ? window.bhTipStates(s) : s;
   }
 
   const RES = {
@@ -4681,7 +4681,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798678580370"></script>
+<script src="cloud.js?v=1798678745525"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -5680,6 +5680,39 @@ function termTip(name) {
   return termMap.get(String(name).replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase()) || "";
 }
 
+/** Hover text for a Condition, an effect on a foe (Harried, Vulnerable…), a Burden or another named state. */
+function stateTip(w) {
+  const ec = (E2R().conditions || []).find(c => c.name === w), bd = (R.burdens || []).find(b => b.name === w);
+  if (ec) return `Condition. ${ec.text.replace(/Ends:/, "Usually ends:").replace(/\{(boost|setback|challenge|difficulty|ability|proficiency)\}/g, (m, d) => d[0].toUpperCase() + d.slice(1))}`;
+  return (bd ? `${bd.kind}. ${bd.text}` : "") || PRED_TIPS[w] || R.domainTerms?.[w] || (w === "Strain" ? E2R().strainTip : "") || "";
+}
+const STATE_EFFECTS = ["Harried", "Vulnerable", "Restrained", "Slowed", "Hypnotized", "Stunned", "Flensed", "Captivated", "Enraptured", "Invisible", "Cloaked", "Reckless", "Drained", "Unraveling"];
+const STATE_CONDS = ["Angry", "Exhausted", "Ashamed", "Afraid", "Torn", "Prone", "Pinned", "Hidden", "Suffering", "Encumbered", "Helpless"];
+// A capital letter marks the game term. "Hidden Pocket", "Hidden doors", "Too Angry to Die" and "#Invisible" are only words.
+const STATE_RE = new RegExp(`(?<![\\w#'’-]|\\bToo )(${[...STATE_CONDS, ...STATE_EFFECTS].join("|")}|Escalations?|Strain)(?![\\w'’-]| [A-Z]| (?:doors|things)\\b)`, "g");
+/** Gives every Condition, effect and Strain named in finished rules HTML its hover text, however it was written (bold, plain or [[bracketed]]). */
+function tipStates(html) {
+  STATE_RE.lastIndex = 0;
+  if (!STATE_RE.test(html)) return html;
+  const seen = new Set(["Strain"]);   // the ⓘ shows once per text for each word, and never on Strain, which is everywhere
+  let inTip = 0;   // how deep we are inside something that already has a tooltip
+  const parts = html.split(/(<[^>]+>)/);
+  return parts.map((x, i) => {
+    if (i % 2) {
+      if (/^<\//.test(x)) { if (inTip) inTip--; } else if (!/\/>$|^<(?:br|hr|img|input)\b/.test(x) && (inTip || /\sdata-tip=/.test(x))) inTip++;
+      return x;
+    }
+    return inTip || !x ? x : x.replace(STATE_RE, (w, _, at) => {
+      // Reckless is also a Trait, so in a list of Traits it stays plain.
+      if (w === "Reckless" && !(x === w && /^<(?:b|strong)>$/.test(parts[i - 1] || "")) && !/(?:yourself|you|you're|are|is|be|while|become|becomes) $/i.test(x.slice(0, at))) return w;
+      const tip = stateTip(w);
+      const quiet = seen.has(w) ? " quiet" : ""; if (tip) seen.add(w);
+      return tip ? `<span class="tip state${quiet}" data-tip="${escapeHtml(tip).replace(/\n/g, "&#10;")}">${w}</span>` : w;
+    });
+  }).join("");
+}
+window.bhTipStates = tipStates;   // the Markdown renderer above lives outside this script
+
 /** Hover text for a Move named in *italics*: only its real name counts, so ordinary italics stay plain. */
 window.bhMoveTip = raw => { const name = String(raw).replace(/&amp;/g, "&"); return (E2R().moves || []).some(m => m.name === name) ? termTip(name) : ""; };
 
@@ -5796,11 +5829,12 @@ function formatRulesText(text, opts = {}) {
   let h = formatRulesBase(text, opts);
   // A Move named alone in italics shows its text on hover, the same as on the rules pages.
   if (opts.tips !== false) h = h.replace(/<i>([A-Z][^<>]{2,40})<\/i>/g, (m, t) => { const tip = window.bhMoveTip(t.replace(/&#39;/g, "'")); return tip ? `<i class="tip move-ref" data-tip="${escapeHtml(tip).replace(/\n/g, "&#10;").replace(/#(?=[A-Z])/g, "&#35;")}">${t}</i>` : m; });
-  if (!window.BHMD || !/\{(?:die:|sym:)?[a-z]+\}/.test(h)) return h;
-  return h.replace(/\{die:([a-z]+)\}/g, (m, k) => BHMD.die(k) || m)
+  const states = x => opts.tips === false ? x : tipStates(x);
+  if (!window.BHMD || !/\{(?:die:|sym:)?[a-z]+\}/.test(h)) return states(h);
+  return states(h.replace(/\{die:([a-z]+)\}/g, (m, k) => BHMD.die(k) || m)
     .replace(/\{sym:([a-z]+)\}/g, (m, k) => BHMD.sym(k) || m)
     .replace(/\{(ability|proficiency|boost|difficulty|challenge|setback|darkness)\}/g, (m, k) => BHMD.die(k) + " " + k.charAt(0).toUpperCase() + k.slice(1))
-    .replace(/\{(success|failure|advantage|threat|triumph|despair)\}/g, (m, k) => (BHMD.sym(k) || "") + " " + k.charAt(0).toUpperCase() + k.slice(1));
+    .replace(/\{(success|failure|advantage|threat|triumph|despair)\}/g, (m, k) => (BHMD.sym(k) || "") + " " + k.charAt(0).toUpperCase() + k.slice(1)));
 }
 function formatRulesBase(text, opts = {}) {
   if (text == null || text === "") return "";
@@ -5841,9 +5875,7 @@ function formatRulesBase(text, opts = {}) {
     // Game terms are marked explicitly in the rules text as [[Term]]: Afflictions get their colour, Burdens and other terms get a hover tip.
     s = s.replace(/\[\[([^\]\n]{1,40})\]\]/g, (m, w) => {
       if (AFFLICTIONS.includes(w)) return `<span class="affw${tips && R.aff?.[w] ? " tip" : ""}" style="color:${AFFLICTION_COLOUR[w] || "inherit"}"${tips && R.aff?.[w] ? ` data-tip="${escapeHtml(stripMarks(R.aff[w]).replace(/'/g, "’")).replace(/#/g, "&#35;").replace(/\n/g, "&#10;").replace(/&lt;br&gt;/g, "&#10;")}"` : ""}>${w}</span>`;
-      const bd = (R.burdens || []).find(b => b.name === w);
-      const ec = (R.e2?.conditions || []).find(c => c.name === w);
-      const tip = (ec ? `Condition. ${ec.text.replace(/Ends:/, "Usually ends:").replace(/\{(boost|setback|challenge|difficulty|ability|proficiency)\}/g, (m, d) => d[0].toUpperCase() + d.slice(1))}` : "") || (bd ? `${bd.kind}. ${bd.text}` : "") || PRED_TIPS[w] || R.domainTerms?.[w] || "";
+      const tip = stateTip(w);
       return tips && tip ? `<span class="pred tip" data-tip="${escapeHtml(tip.replace(/'/g, "’")).replace(/#/g, "&#35;").replace(/\n/g, "&#10;").replace(/\*/g, "&#42;").replace(/❮/g, "&#10094;").replace(/✷/g, "&#10039;").replace(/✦/g, "&#10022;")}">${w}</span>` : `<span class="pred">${w}</span>`;
     });
     // Tags go last so their hover text is never rewritten by the passes above.
@@ -8261,7 +8293,7 @@ function n2bHtml({ oracle = false } = {}) {
       <div class="hint">One line each. A Trick can be always on, cost Threat from a #Player's roll, happen once per fight, or be a warning that lands at the end of the round unless the #Players stop it.</div>
       ${n2List("tricks", [["name", "Name", 2], ["kind", "When", 1.4, N2_KINDS], ["cost", "Threat", 0.5, "num"], ["text", "What it does", 3, "area"]], "Add a Trick")}
       <h4>4. Escalations</h4>
-      <div class="hint">Its feelings: it never takes Conditions like Angry or Afraid. ${escapeHtml(stripMarks(c.R.name))}: ${c.esc} boxes. Write what it does when a box is reached: a new target, a plea, a call for help. When the track is full, it Breaks.</div>
+      <div class="hint">Its feelings: it never takes Conditions like ${tipStates("Angry or Afraid")}. ${escapeHtml(stripMarks(c.R.name))}: ${c.esc} boxes. Write what it does when a box is reached: a new target, a plea, a call for help. When the track is full, it Breaks.</div>
       ${n2List("esc", [["at", "Box", 0.5, "num"], ["name", "Feeling, like Insulted", 2], ["text", "What it does about it", 3, "area"]], "Add a reaction")}
       <h4>5. Weak spots, and when it Breaks</h4>
       <div class="np-grid">${n2In("weak", "Weak to", "Fire, holy light, a bribe…")}${n2In("resists", "Resilient to", "Venom, Dread…")}${n2In("morale", "When it Breaks (every Escalation box marked)", "it flees, surrenders, or makes one last desperate play", { w: 2 })}${c.boss ? n2In("phase2", "Phase two", "What changes when its HP first reaches 0", { area: true, w: 2 }) : ""}${n2In("notes", "Oracle notes", "Tactics, lair, what they know, how to run them", { area: true, w: 2 })}</div>
@@ -14333,7 +14365,7 @@ function e2Speed(s = sheet()) {
 }
 function e2SpeedHtml() {
   const n = e2Speed(), rider = sheet().cls === "rider";
-  return `<div class="row e2-speed"><span class="sp-ico">${rbIco("boot")}</span>${withTip('<span class="label">Stride</span>', `**Stride.** How far you move with 1 *Reposition*: ${n} step${n === 1 ? "" : "s"}. A step is the next space on the map. Mark 1 Strain to move that far again. Rough ground counts as 2 steps for each 1. You can jump a gap up to 2 steps wide, or up 1 step, for free. Being Prone or Encumbered makes your Stride 1 step.`)}<b class="sp-n">${n} step${n === 1 ? "" : "s"}</b><span class="sp-say">each <i>Reposition</i>, or ${2 * n} with 1 Strain</span>${rider ? `<label class="row sp-ride">${tickBox("e2.riding", false, "Riding your Mount")}<span>Riding</span></label>` : ""}${plusStep("speed", "Stride change", "**Stride change.** If something makes you faster or slower, change it here.")}</div>`;
+  return `<div class="row e2-speed"><span class="sp-ico">${rbIco("boot")}</span>${withTip('<span class="label">Stride</span>', `**Stride.** How far you move with 1 *Reposition*: ${n} step${n === 1 ? "" : "s"}. A step is the next space on the map. Mark 1 Strain to move that far again. Rough ground counts as 2 steps for each 1. You can jump a gap up to 2 steps wide, or up 1 step, for free. Being Prone or Encumbered makes your Stride 1 step.`)}<b class="sp-n">${n} step${n === 1 ? "" : "s"}</b><span class="sp-say">each <i>Reposition</i>, or ${2 * n} with 1 ${tipStates("Strain")}</span>${rider ? `<label class="row sp-ride">${tickBox("e2.riding", false, "Riding your Mount")}<span>Riding</span></label>` : ""}${plusStep("speed", "Stride change", "**Stride change.** If something makes you faster or slower, change it here.")}</div>`;
 }
 /** Strain: 3 boxes that some rules spend instead of a Condition. The Stamina Talent adds a fourth. */
 const e2StrainMax = () => Math.max(0, 3 + ((sheet()?.talents || []).includes("Stamina") ? 1 : 0) + plusOf("strain"));
@@ -16204,7 +16236,7 @@ function drawInventory() {
     <div class="iv-two">
     <div class="slot-group haul-group ${hauling.length ? "on" : ""}" id="iv-haul">
       <div class="slot-group-name">${haulName}</div>
-      <div class="set-down haul" data-group="haul">${hauling.map(p => drawItemCard(p)).join("") || '<span class="hint">Drag something here to carry it without a slot. You\'ll be Encumbered.</span>'}</div>
+      <div class="set-down haul" data-group="haul">${hauling.map(p => drawItemCard(p)).join("") || '<span class="hint">Drag something here to carry it without a slot. You\'ll be ' + tipStates("Encumbered") + '.</span>'}</div>
     </div>
     <div class="slot-group">
       <div class="slot-group-name">${rbIco("ground")} ${withTip("Set down", "Things you've put down or that don't fit. They aren't carried.")}<span class="count">${setDown.length}</span></div>
@@ -19331,7 +19363,8 @@ function tipKind(el, text, name) {
   if (el.classList.contains("statw") || el.classList.contains("stat-name")) return "Stat";
   if (el.classList.contains("pred") || el.classList.contains("tip")) {
     const n = String(name || "").replace(/^#/, "").trim();
-    if ((R.conds || []).some(c => c.name === n)) return "Condition";
+    if (STATE_CONDS.includes(n) || (R.conds || []).some(c => c.name === n)) return "Condition";
+    if (STATE_EFFECTS.includes(n)) return "Effect";
     if ((R.debil || []).some(c => String(c.name).split(" (")[0] === n)) return "Debility";
     if (AFFLICTIONS.includes(n)) return "Affliction";
     if (R.domainTerms?.[n]) return "Effect";

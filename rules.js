@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798678580370,
-  "version": "v3.31",
-  "vname": "Voices & Legends"
+  "stamp": 1798678745525,
+  "version": "v3.32",
+  "vname": "Plain to See"
  },
  "ref": {
   "notes": {
