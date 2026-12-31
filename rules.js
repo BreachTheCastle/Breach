@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798681048319,
-  "version": "v3.35",
-  "vname": "Fair Price of Power"
+  "stamp": 1798699607470,
+  "version": "v3.36",
+  "vname": "Show Off"
  },
  "ref": {
   "notes": {
@@ -10676,24 +10676,14 @@ window.BH_RULES = {
      },
      {
       "name": "Grand Flourish",
-      "text": "You have **3 uses**, and they come back when you *Make Camp*. When you cast a Spell, spend 1 to give it room for ***1 more Minor Art***, even beside a Major Art. This adds to *Deep Well*.",
+      "text": "Your Spells have room for ***1 more Minor Art***, even beside a Major Art. This adds to *Deep Well*.\n\nA Spell that uses this room is a show. Everyone who can see you knows you cast it, so it can't have *Subtle* or *Veiled*.",
       "adv": 1,
-      "advText": "Advance this Move:\n**Four Arts.** You can spend 2 uses on the same Spell, for room for 2 more Minor Arts.",
-      "used": false,
-      "trackers": [
-       {
-        "id": "flourish",
-        "name": "Flourishes used",
-        "kind": "count",
-        "max": 3,
-        "hint": "Raise it each time you use Grand Flourish. Make Camp clears it.",
-        "clear": "camp"
-       }
-      ]
+      "advText": "Advance this Move:\n**Packed House.** When 3 or more people who aren't #Companions can see you cast, the Spell has room for 2 more Minor Arts instead of 1.",
+      "used": false
      },
      {
       "name": "Signature Trick",
-      "text": "Choose 1 Art you know and make it yours. Pick 1:\n✦ *Practiced:* once per Scene, it takes no room on a Spell\n✦ *Easy for me:* using it costs 1 less Strain (0 at least)\n✦ *Crowd favorite:* the first time you use it each Scene, add 1 {boost} die\n✦ *In my favor* (*Steady* only): turn 1 of the {setback} dice it removes into 1 {boost} die. Only 1 per Spell\n✦ *A twist of my own:* a new trigger or a small change, agreed with the Oracle. It never undoes a price, and never adds more than 1 {boost} die\n\nYou can also choose this when you *Enjoy Downtime*:\n✦ *Rehearse* (1 Downtime): change your Signature Trick",
+      "text": "Choose 1 Art you know and make it yours. Pick 1:\n✦ *Practiced:* once per Scene, it takes no room on a Spell\n✦ *Easy for me:* using it costs 1 less Strain (0 at least)\n✦ *Crowd favorite:* the first time you use it each Scene, add 1 {boost} die\n✦ *A twist of my own:* a new trigger or a small change, agreed with the Oracle. It never undoes a price, and never adds more than 1 {boost} die\n\nYou can also choose this when you *Enjoy Downtime*:\n✦ *Rehearse* (1 Downtime): change your Signature Trick",
       "adv": 1,
       "advText": "Advance this Move:\n**Second Signature.** Choose a second Art, and pick 1 for it too.",
       "used": false,
@@ -30171,7 +30161,11 @@ window.BH_RULES = {
       "at": "room",
       "room": 1,
       "boost": 0,
-      "uses": "flourish"
+      "auto": 1,
+      "loud": [
+       "Subtle",
+       "Veiled"
+      ]
      },
      "Signature Trick": {
       "at": "room",
@@ -30284,6 +30278,15 @@ window.BH_RULES = {
      },
      "Renewing": {
       "at": "after"
+     },
+     "Packed House": {
+      "at": "room",
+      "room": 1,
+      "boost": 0,
+      "loud": [
+       "Subtle",
+       "Veiled"
+      ]
      }
     },
     "own": {
