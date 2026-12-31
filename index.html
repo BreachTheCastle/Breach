@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798713240045">
+<meta name="bh-build" content="1798719339229">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3057,6 +3057,13 @@ body.reading textarea.write, body.reading input.write, body.reading select.write
 .dialog .cp-part { width: auto; flex: 0 0 auto; }
 .dialog label.row { align-items: center; justify-content: flex-start; flex-wrap: nowrap; }
 /* Phone tab bar: the fade says more tabs wait to the right. */
+.tab-all { display: none; }
+.all-tabs .label { margin: 10px 0 4px; }
+.all-tabs-g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.all-tabs-g .btn { min-height: 44px; }
+.lvup-step { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.lvup-step .btn { flex: none; min-height: 40px; min-width: 84px; }
+@media (max-width: 700px) { .tabs .tab-all { display: block; position: sticky; left: 0; z-index: 2; background: var(--class); color: var(--on-class); box-shadow: -14px 0 0 var(--class), 6px 0 8px -4px rgba(0,0,0,.45); border: 1px solid currentColor; opacity: 1; } }
 @media (max-width: 700px) { .tabs { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); } }
 /* Stats: dice stay on one line beside their Stat. */
 .e2-stat-dice { white-space: nowrap; min-width: 52px; }
@@ -3595,7 +3602,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798713240045"></script>
+<script src="rules.js?v=1798719339229"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4730,7 +4737,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798713240045"></script>
+<script src="cloud.js?v=1798719339229"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6095,7 +6102,9 @@ const tickBox = (path, disabled, name = "Tick") =>
   `<button class="tick" data-action="toggle" data-path="${escapeHtml(path)}" aria-pressed="${!!getField(path)}" ${disabled ? "disabled" : ""} aria-label="${escapeHtml(name)}"></button>`;
 
 /** Experience past a full track carries into the next Level: shown as a small badge beside the pips. */
-const xpExtra = v => (+v || 0) > 5 ? `<span class="chip tip" data-tip="${escapeHtml("Experience past 5 carries over when you Level Up.")}">+${(+v || 0) - 5}</span>` : "";
+/** Experience that fills a Level: 5 up to Level 4, and 8 from Level 5. */
+const xpNeed = (lv = e2Lv()) => lv >= 5 ? 8 : 5;
+const xpExtra = v => (+v || 0) > xpNeed() ? `<span class="chip tip" data-tip="${escapeHtml("Experience past a full track carries over when you Level Up.")}">+${(+v || 0) - xpNeed()}</span>` : "";
 function pips(path, count, name, cls = "") {
   const filled = +getField(path) || 0;
   const dots = Array.from({ length: count }, (_, i) =>
@@ -6436,7 +6445,7 @@ function endSessionDialog() {
 function applyEndSession() {
   const s = sheet(), e = e2(), box = $("#modal"), yes = g => [...box.querySelectorAll(`input[data-eos="${g}"]:checked`)], done = [];
   const xp = yes("xp").length;
-  if (xp) { const b = +e.xp || 0; e.xp = b + xp; done.push(`+${xp} Experience`); if (b + xp >= 5) done.push("Experience full: press Level Up"); }
+  if (xp) { const b = +e.xp || 0; e.xp = b + xp; done.push(`+${xp} Experience`); if (b + xp >= xpNeed()) done.push("Experience full: press Level Up"); }
   if (yes("own").length) {
     const pick = $("#eosOwn")?.value || "hp";
     if (pick.startsWith("c:")) { const c = pick.slice(2); if (e.conds?.[c]) { e.conds[c] = 0; done.push(`${c} cleared`); } }
@@ -7354,7 +7363,7 @@ function drawBanner() {
       </div>
       <div class="level-box">
         <span class="label">${label("level", "Level")}</span>
-        <div class="row">${stepper("level", 1, 30, null, "Level")}<span>Experience</span>${pips("e2.xp", 5, "Experience")}${xpExtra(s.e2?.xp)}<span class="hint">${withTip("Failures", "**Experience from Failures.** Tick one when a Failure marks Experience: it marks the track too. Two a Session at most; End the Session clears them.")}</span>${pips("e2.failXp", 2, "Experience from Failures")}${+(s.e2?.xp) >= 5 ? `<button class="btn small lvl-up" data-action="e2-levelup" data-tip="Your Experience track is full: clear it, add 1 to your Level, then choose 1 Advancement and take your Level's feature.">⬆ Level Up!</button>` : ""}</div>
+        <div class="row">${stepper("level", 1, 30, null, "Level")}<span>Experience</span>${pips("e2.xp", xpNeed(), "Experience")}${xpExtra(s.e2?.xp)}<span class="hint">${withTip("Failures", "**Experience from Failures.** Tick one when a Failure marks Experience: it marks the track too. Two a Session at most; End the Session clears them.")}</span>${pips("e2.failXp", 2, "Experience from Failures")}${+(s.e2?.xp) >= xpNeed() ? `<button class="btn small lvl-up" data-action="e2-levelup" data-tip="Your Experience track is full: clear it, add 1 to your Level, then choose 1 Advancement and take your Level's feature.">⬆ Level Up!</button>` : ""}</div>
       </div>
     </div>
     <div class="banner-body e2b" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
@@ -8192,7 +8201,7 @@ function fightRating(foes, party) {
     const more = Math.max(0, Math.floor(c.hp / usual.hp) - 1) + Math.max(0, dmg - usual.dmg);
     return sum + FIGHT_COST[rank] + more * (c.boss ? 3 : 1);
   }, 0);
-  const [easy, hard, deadly] = fightMax(n).map(x => x + (lv >= 10 ? n : 0)), over = points > deadly;
+  const [easy, hard, deadly] = fightMax(n).map(x => x + (lv >= 5 ? n : 0)), over = points > deadly;
   const word = points <= easy ? "Easy" : points <= hard ? "Hard" : "Deadly", who = `${n} player${n === 1 ? "" : "s"}`;
   const why = over ? `${points} points, and ${who} can take ${deadly} at most. Leave them a way out.`
     : `${points} points. For ${who}, Easy is up to ${easy}, Hard up to ${hard} and Deadly up to ${deadly}.`;
@@ -14061,7 +14070,7 @@ const e2fmt = t => formatRules(String(t || "").replace(/(^|[\s(\/,+−-])(\+?)(B
 const e2StatWords = h => h.replace(/(^|[\s(\/,>+−-])(\+?)(BRA|AGI|INT|CUN|WIL|PRE)\b(?![^<]*>)/g, (m, pre, plus, st) => `${pre}<span class="statw st-${st} tip" data-tip="${escapeHtml(`**${E2_FROM_SHORT[st]}.** ` + ((E2R().stats || []).find(x => x.name === E2_FROM_SHORT[st])?.use || ""))}">${plus}${st}</span>`);
 /* Every Failure costs the same two things, so they read as two small marks instead of a sentence on every card. */
 const FX_SOFT = `<span class="fx fx-soft tip" data-tip="${escapeHtml("**Soft Move.** The Oracle makes things worse, but you get a chance to react.")}">soft Move</span>`;
-const FX_XP = `<span class="fx fx-xp tip" data-tip="${escapeHtml("**Mark 1 Experience.** You learn from it. 5 boxes make a Level, and Failures give 2 a Session at most.")}">+1 Experience</span>`;
+const FX_XP = `<span class="fx fx-xp tip" data-tip="${escapeHtml("**Mark 1 Experience.** You learn from it. A full track is a Level, and Failures give 2 a Session at most.")}">+1 Experience</span>`;
 const e2Fx = h => h.replace(/The Oracle makes a soft Move\. Mark 1 Experience\./g, FX_SOFT + " " + FX_XP).replace(/(?<=\S )Mark 1 Experience\.(?=<\/)/g, FX_XP);
 const e2md = (t, only) => e2Fx(e2StatWords(window.BHMD ? BHMD.render(autoSymbols(String(t || "")), { symbols: true, only }) : formatRules(t)));
 const e2inline = t => e2StatWords(window.BHMD ? BHMD.inline(escapeHtml(autoSymbols(String(t || "")))) : escapeHtml(String(t || "")));
@@ -14636,9 +14645,9 @@ function e2PickNote(x) {
 const e2UsedTick = x => /first time each fight/i.test(x.text) && /^(Hard to Kill|Unbroken)$/.test(x.name) ? `<label class="row hint">${tickBox(x.name === "Unbroken" ? "e2.unb" : "e2.htk", false, `${x.name} used this fight`)} used this fight</label>` : /\bonce (?:per|a) (?:scene|camp|session|fight)\b/i.test(stripMarks(x.text)) ? (() => { const w = SCOPE_WORD[usedScope(x.text)]; return `<label class="row hint">${tickBox(`e2.used.${dotless(x.name)}`, false, `${x.name} used this ${w}`)} used this ${w}</label>`; })() : "";
 function e2LevelsSection() {
   const s = sheet(), e = e2(), k = e2Class(s), lv = e2Lv();
-  const head = `<div class="row"><b>Level ${lv}</b> ${stepper("level", 1, 30, null, "Level")}<span class="label">Experience</span>${pips("e2.xp", 5, "Experience")}${xpExtra(e.xp)}<span class="hint">${withTip("Failures", "**Experience from Failures.** Tick one when a Failure marks Experience: it marks the track too. Two a Session at most; End the Session clears them.")}</span>${pips("e2.failXp", 2, "Experience from Failures")}
-    <button class="btn small" data-action="e2-levelup" ${(+e.xp || 0) < 5 ? "disabled" : ""}>Level Up</button></div>
-    <div class="hint">Mark Experience from End the Session, and from Failures (2 a Session). Five boxes fill a Level. Each Level Up: choose 1 Advancement and take your Level's feature.</div>`;
+  const head = `<div class="row"><b>Level ${lv}</b> ${stepper("level", 1, 30, null, "Level")}<span class="label">Experience</span>${pips("e2.xp", xpNeed(), "Experience")}${xpExtra(e.xp)}<span class="hint">${withTip("Failures", "**Experience from Failures.** Tick one when a Failure marks Experience: it marks the track too. Two a Session at most; End the Session clears them.")}</span>${pips("e2.failXp", 2, "Experience from Failures")}
+    <button class="btn small" data-action="e2-levelup" ${(+e.xp || 0) < xpNeed() ? "disabled" : ""}>Level Up</button></div>
+    <div class="hint">Mark Experience from End the Session, and from Failures (2 a Session). A Level takes 5 boxes, and 8 from Level 5. Each Level Up: choose 1 Advancement and take your Level's feature.</div>`;
   if (!k) return section("levels", "Levels", head + `<div class="callout">UNFINISHED: ${escapeHtml(charClass().name)}'s Feats and Class Features come with its rework. Until then its Starting Move and Class Options work as they are.</div>` + ownFeatsHtml() + e2TalentsHtml());
   const table = k.levels.map(t => !noClassArts() ? t : t.split(" · ").filter(x => !/Minor Art/.test(x)).join(" · ").replace("Avatar, Limitless or Master of Arts", "Avatar or Limitless") || "An Advancement").map((t, i) => `<div class="e2-lv${i + 1 <= lv ? " got" : ""}"><b>${i + 1}</b> ${escapeHtml(t)}</div>`).join("");
   const needTxt = x => { const n = e2FeatNeeds(s.cls, x.name); return n && !Object.values(e.feats || {}).includes(n) && !e2Has(n) ? `<div class="hint bad">You need ${escapeHtml(n)} first: this Feat does nothing until you take it.</div>` : ""; };
@@ -14662,6 +14671,18 @@ function e2LevelsSection() {
     + (lv >= 7 ? `<div class="stack"><span class="label">Level 7 Class Feature</span>${pick("e2.feature", k.features, "Choose a Class Feature…")}</div>` : "")
     + (lv >= 10 ? `<div class="stack"><span class="label">Level 10 capstone</span>${pick("e2.capstone", k.capstones, "Choose your capstone…")}</div>` : "")
     + ownFeatsHtml() + e2TalentsHtml());
+}
+
+/** After a Level Up: what this Level gives, with a button to each place where you choose it. */
+function levelUpDialog() {
+  const s = sheet(), k = e2Class(s), lv = e2Lv(), row = (k?.levels || [])[lv - 1] || "";
+  const go = (t, sec, name) => `<button class="btn small" data-action="guide-go" data-t="${t}" data-sec="${sec}">${name}</button>`;
+  const step = (name, text, btn) => `<div class="lvup-step"><div><b>${name}</b><div class="hint keep">${text}</div></div>${btn}</div>`;
+  openDialog(`You're Level ${lv}!`, `<div class="lvup">
+    ${step("Choose 1 Advancement", "A Stat, a Path, a Domain card, training or a Talent.", go("sheet", "advancements", "Choose"))}
+    ${row ? step("Take what your class gives", escapeHtml(row), go("sheet", "levels", "Open")) : ""}
+    ${step("Look at your Domain cards", `Cards up to Level ${lv} are open to you now.`, go("domains", "", "Look"))}
+    </div><div class="toolbar"><button class="btn outline" data-action="dialog-close">Later</button></div>`);
 }
 
 /** Option lists written as "- " lines read as ✦ bullets, like every other pick list. */
@@ -14714,7 +14735,7 @@ function e2GlanceHtml() {
   return `<button class="g-item g-hp${deb.length ? " wounded" : ""}" ${go("wounds")} aria-label="Hit Points"><span class="g-ico">♥</span><b>${hp}/${m}</b><span class="g-bar"><i style="width:${Math.max(0, Math.min(100, hp / m * 100))}%"></i></span>${deb.map(d => `<span class="g-chip">${escapeHtml(d.name)}</span>`).join("")}</button>`
     + `<button class="g-item g-strain${e2Strain() >= e2StrainMax() ? " full" : ""}" ${go("wounds")} aria-label="Strain ${e2Strain()} of ${e2StrainMax()}"><span class="g-ico"><svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M7 0L1.500 7H5L4 12L10.500 4.500H6.500z" fill="currentColor"/></svg></span><b>Strain</b><span class="g-st">${e2StrainBoxes().map(i => `<i class="${e2Strain() >= i ? "on" : ""}"></i>`).join("")}</span></button>`
     + `<button class="g-item g-cond" ${go("conditions")}><span class="g-ico">●</span><span class="g-lbl">Conditions</span>${conds.length ? conds.map(c => `<span class="g-chip">${escapeHtml(c)}</span>`).join("") : none}</button>`
-    + `<button class="g-item g-hope" ${go("levels")}><span class="g-ico">◆</span><b>Level ${e2Lv()}</b><span class="g-lbl">${+e.xp || 0}/5 Experience</span></button>`;
+    + `<button class="g-item g-hope" ${go("levels")}><span class="g-ico">◆</span><b>Level ${e2Lv()}</b><span class="g-lbl">${+e.xp || 0}/${xpNeed()} Experience</span></button>`;
 }
 
 /** One second-edition Move as a card, coloured by its group like the site's Moves always were. */
@@ -15150,7 +15171,7 @@ function drawPlay() {
   const trackers = (s.custom.trackers || []).length ? SHEET_SECTIONS.trackers() : "";
   sectionsOffBoard = false;
   return `<div class="tv-top"><div class="tv-name"><b>${escapeHtml(s.name || "Unnamed")}</b> <span class="hint keep">${escapeHtml(charClass()?.name || "")} · Level ${e2Lv()}</span></div>
-      <div class="row tv-xp"><span class="label">Experience</span>${pips("e2.xp", 5, "Experience")}${withTip('<span class="label">Failures</span>', "**Experience from Failures.** Tick one when a Failure marks Experience: it marks the track too. Two a Session at most.")}${pips("e2.failXp", 2, "Experience from Failures")}</div>
+      <div class="row tv-xp"><span class="label">Experience</span>${pips("e2.xp", xpNeed(), "Experience")}${withTip('<span class="label">Failures</span>', "**Experience from Failures.** Tick one when a Failure marks Experience: it marks the track too. Two a Session at most.")}${pips("e2.failXp", 2, "Experience from Failures")}</div>
       <div class="row tv-session"><button class="btn small" data-action="new-scene">${ico("scene")} New Scene</button><button class="btn small" data-action="breather">${ico("wind")} Breather…</button><button class="btn small" data-action="make-camp">${ico("camp")} Camp…</button><button class="btn small" data-action="end-session">${ico("moon")} End Session…</button><button class="btn small outline" data-action="play-toggle" data-keep="1">✕ Full sheet</button></div></div>
     <div class="tv-grid"><div class="tv-side">${card("HP &amp; Strain", hp, e2DebOn().length ? "wounded" : "")}${card("Conditions", condHtml)}${items ? card("Items", `<div class="tv-list">${items}</div>`, "tv-late") : ""}${trackers ? card("Trackers", trackers, "tv-late") : ""}</div>
     <div class="tv-mainc">${card("Dice", `<div id="playDice">${playDiceHtml()}</div>`)}${card("Moves", playMovesHtml(), "tv-moves", isRO() ? "" : `${sbBtn()}<button class="btn small${playEdit ? "" : " outline"}" data-action="play-edit" aria-pressed="${playEdit}">${playEdit ? "Done" : "Choose Moves"}</button>`)}</div></div>`;
@@ -17117,10 +17138,15 @@ function rbToc(now, chapters) {
   </nav>`;
 }
 const rbSearchBox = id => `<div class="rb-find">${ico("search")}<input id="${id}" class="write" type="search" data-rb-search="1" placeholder="Search the rules: Prone, cover, healing…" value="${escapeHtml(rbQuery)}" aria-label="Search the rules" autocomplete="off"></div>`;
+/** Words people look for that the rules call something else. */
+const SEARCH_ALSO = { initiative: "who goes first", "turn order": "who goes first", dodge: "dodging", dodging: "dodge", evade: "dodging", hide: "hidden", hiding: "hidden", stealth: "sneak past", attack: "trade blows", hit: "trade blows", damage: "ᴅᴍɢ", dmg: "ᴅᴍɢ", heal: "recover", rest: "make camp", xp: "experience", gold: "coin", money: "coin", speed: "stride", gm: "oracle", npc: "nonplayer", monster: "enemies", death: "face death" };
+/** The words of a search. Each is a list: the word itself, then what the rules call it. */
+const searchTerms = q => { q = q.toLowerCase().trim(); if (SEARCH_ALSO[q]) return [[q, SEARCH_ALSO[q]]]; return q.split(/\s+/).filter(Boolean).map(w => SEARCH_ALSO[w] ? [w, SEARCH_ALSO[w]] : [w]); };
+const termIn = (t, w) => w.some(x => t.includes(x));
 /** What the search finds: sections of the rules first, then Moves, classes, tags and the rest. */
 let rbIndex = null;
 function rbHits(q) {
-  const terms = q.toLowerCase().split(/\s+/).filter(Boolean); if (!terms.length) return [];
+  const terms = searchTerms(q); if (!terms.length) return [];
   if (!rbIndex) {
     const plain = t => stripMarks(String(t || "")).replace(/@(success|plus|threat|failure|advantage|worse|triumph|despair)\b/g, "").replace(/\{(?:\w+:)?(\w+)\}/g, (m, w) => w[0].toUpperCase() + w.slice(1)).replace(/\|[\s:|-]*\|(?=\n|$)/g, "").replace(/\s*\|\s*/g, " · ").replace(/^[ ·]+|[ ·]+$/gm, "").replace(/^(?:#+|[-✦]) /gm, "");
     rbIndex = [];
@@ -17129,24 +17155,25 @@ function rbHits(q) {
       const e2 = p.k.startsWith("e2:"), pg = p.k.startsWith("pg:");
       if (!e2 && !pg) { rbIndex.push({ n: p.n, kind: c.n, t: p.sum, k: p.k, w: 3 }); continue; }
       const src = e2 ? rbText(E2R().pages[rbE2Page(p.k.slice(3))].md) : R.pages[rbPgPage(p.k.slice(3))].text;
-      src.split(/^(?=#{2,3} )/m).forEach((x, i) => { const m = /^#{2,3} (.+)\n?/.exec(x), h = m ? stripMarks(m[1]).trim() : ""; rbIndex.push({ n: h || p.n, kind: h ? p.n : c.n, t: plain(m ? x.slice(m[0].length) : x), k: p.k, id: h ? "h-" + slugOf(m[1]) : "", w: h ? 2 : 3 }); });
+      src.split(/^(?=#{2,3} )/m).forEach((x, i) => { const m = /^#{2,3} (.+)\n?/.exec(x), h = m ? stripMarks(m[1]).trim() : ""; rbIndex.push({ n: h || p.n, kind: h ? p.n : c.n, t: plain(m ? x.slice(m[0].length) : x), k: p.k, id: h ? "h-" + slugOf(m[1]) : "", w: h ? 2 : 3 });
+        if (p.n === "Conditions") for (const r of x.matchAll(/^\| \*\*([^*|]+)\*\* \|(.+)\|$/gm)) rbIndex.push({ n: r[1], kind: p.n, t: plain(r[2]), k: p.k, id: h ? "h-" + slugOf(m[1]) : "", w: 3 }); });
     }
     (E2R().moves || []).filter(m => m.group !== "reference").forEach(m => rbIndex.push({ n: m.name, kind: "Move", t: plain(m.md), move: m.name, w: 2 }));
     buildSearchIndex().filter(e => e.go.rt && !["core", "pages", "moves"].includes(e.go.rt)).forEach(e => rbIndex.push({ n: e.name, kind: e.kind, t: e.text, go: e.go, w: 1 }));
   }
   return rbIndex.map(e => {
     const n = e.n.toLowerCase(), t = e.t.toLowerCase(), kd = e.kind.toLowerCase();
-    if (!terms.every(w => n.includes(w) || t.includes(w) || kd.includes(w))) return null;
+    if (!terms.every(w => termIn(n, w) || termIn(t, w) || termIn(kd, w))) return null;
     // A section that defines the word (it opens a line or a table row) beats one that only mentions it.
-    return { e, s: e.w + terms.reduce((a, w) => a + (n === w ? 14 : n.startsWith(w) ? 8 : n.includes(w) ? 6 : 0) + (new RegExp(`(^|\\n)${w.replace(/[^\w ]/g, "\\$&")}`).test(t) ? 5 : 0) + (kd.includes(w) ? 1 : 0), 0) };
+    return { e, s: e.w + terms.reduce((a, ws) => a + Math.max(...ws.map(w => (n === w ? 14 : n.startsWith(w) ? 8 : n.includes(w) ? 6 : 0) + (new RegExp(`(^|\\n)${w.replace(/[^\w ]/g, "\\$&")}`).test(t) ? 5 : 0) + (kd.includes(w) ? 1 : 0))), 0) };
   }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 40).map(x => x.e);
 }
 let rbFound = [];
 function rbShowHits() {
   const out = document.getElementById("rbHits"), page = document.getElementById("rbPage"); if (!out) return;
   const q = rbQuery.trim(); out.hidden = !q; if (page) page.hidden = !!q; if (!q) { out.innerHTML = ""; return; }
-  rbFound = rbHits(q); const w = q.toLowerCase().split(/\s+/)[0];
-  const bit = t => { const l = t.toLowerCase(), at = Math.max(0, l.indexOf(w) - 40), s = t.slice(at, at + 170).replace(/\s+/g, " "), i = s.toLowerCase().indexOf(w); return (at ? "…" : "") + (i < 0 ? escapeHtml(s) : escapeHtml(s.slice(0, i)) + "<mark>" + escapeHtml(s.slice(i, i + w.length)) + "</mark>" + escapeHtml(s.slice(i + w.length))); };
+  rbFound = rbHits(q); const first = searchTerms(q)[0];
+  const bit = t => { const w = first.find(x => t.toLowerCase().includes(x)) || first[0]; return bitOf(t, w); }, bitOf = (t, w) => { const l = t.toLowerCase(), at = Math.max(0, l.indexOf(w) - 40), s = t.slice(at, at + 170).replace(/\s+/g, " "), i = s.toLowerCase().indexOf(w); return (at ? "…" : "") + (i < 0 ? escapeHtml(s) : escapeHtml(s.slice(0, i)) + "<mark>" + escapeHtml(s.slice(i, i + w.length)) + "</mark>" + escapeHtml(s.slice(i + w.length))); };
   out.innerHTML = `<div class="hint" role="status">${rbFound.length ? `${rbFound.length}${rbFound.length === 40 ? " or more" : ""} found` : "Nothing found. Try a shorter word."}</div>` + rbFound.map((e, i) => `<button class="rb-hit" data-action="rb-hit" data-i="${i}"><b>${escapeHtml(e.n)}</b> <span class="chip">${escapeHtml(e.kind)}</span><small>${bit(e.t)}</small></button>`).join("");
 }
 function rbOpenMove(name) {
@@ -18056,7 +18083,7 @@ function drawTabs() {
   let last = null; const seen = new Set();
   $("#tabs").innerHTML = all
     .map(([k, n]) => { const g = grp(k), sep = g !== last ? `<span class="tab-sep${last ? "" : " first"}" aria-hidden="true"></span>` : ""; last = g; seen.add(g); return sep + `<button role="tab" draggable="true" data-tab="${escapeHtml(k)}" data-grp="${g}" aria-selected="${k === tab}" title="Drag to reorder">${escapeHtml(n)}</button>`; })
-    .join("")
+    .join("").replace(/^/, `<button type="button" class="tab-all" data-tab-all="1" aria-haspopup="dialog">All tabs</button>`)
     + `<button role="tab" class="tab-add" data-tab-add="1" title="Add a tab of your own" aria-label="Add a tab">＋</button>`;
   if (cloud?.fightView?.()?.on || (canOracle() && gm?.fs?.on)) $('#tabs [data-tab="fight"]')?.classList.add("live");
   // On a phone the tab row scrolls: keep the open tab in view.
@@ -18100,7 +18127,9 @@ function buildSearchIndex() {
   (R.drives || []).forEach(t => add("Drive", t.name, String(t.combined || [t.ask, t.pursue && "Pursue: " + t.pursue, t.fulfill && "Fulfill: " + t.fulfill].filter(Boolean).join(" ")).normalize("NFKC"), { rt: "drives" }));
   (R.quirks || []).forEach(t => add("Flaw", t.name, t.desc || t.text || t.rules, { rt: "quirks" }));
   (E2R().moves || []).forEach(c => add("Move" + (c.group ? " · " + c.group : ""), c.name, c.md, { rt: "moves" }));
-  (E2R().pages || []).forEach((p, i) => add("Rules", p.title, p.md, { rt: "core", key: "e2", i }));
+  (E2R().pages || []).forEach((p, i) => String(p.md || "").split(/^(?=### )/m).forEach(x => { const h = /^### (.+)\n?/.exec(x); if (h || x.trim()) add(h ? "Rules · " + p.title : "Rules", h ? h[1] : p.title, h ? x.slice(h[0].length) : x, { rt: "core", key: "e2", i, id: h ? "h-" + slugOf(h[1].trim()) : "" });
+    // Each Condition and effect has its own row on the Conditions page, so its name finds that row.
+    if (p.title === "Conditions") for (const m of x.matchAll(/^\| \*\*([^*|]+)\*\* \|(.+)\|$/gm)) add("Rules · Conditions", m[1], m[2].replace(/ \| /g, ". "), { rt: "core", key: "e2", i, id: h ? "h-" + slugOf(h[1].trim()) : "" }); }));
   // Old pages kept only in the Archive group stay out of search.
   const ARCHIVED = /^(Hope|Knacks|Initiative|Quests|Menace|#Nonplayers|Burdens|Afflictions)\b/i;
   (R.pages || []).forEach((p, i) => { if (!ARCHIVED.test(stripMarks(p.title || ""))) add("Reference", p.title, p.text, { rt: "pages", key: "pages", i }); });
@@ -18149,15 +18178,17 @@ function openSearch() {
   document.body.appendChild(o);
   const inp = o.querySelector("#gsInput"), out = o.querySelector("#gsResults");
   const run = () => {
-    const terms = inp.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const terms = searchTerms(inp.value);
     if (!terms.length) { out.innerHTML = `<div class="hint">Type to search.</div>`; return; }
     const hits = searchIndex.map(e => {
       const n = e.name.toLowerCase(), t = e.text.toLowerCase();
-      if (!terms.every(w => n.includes(w) || t.includes(w) || e.kind.toLowerCase().includes(w))) return null;
-      return { e, score: terms.reduce((a, w) => a + (n === w ? 6 : n.startsWith(w) ? 4 : n.includes(w) ? 3 : 1), 0) };
+      if (!terms.every(w => termIn(n, w) || termIn(t, w) || termIn(e.kind.toLowerCase(), w))) return null;
+      // A rule or a Move of that name comes before the cards and items that use it.
+      const rule = /^(Rules|Move)\b/.test(e.kind) && terms.some(w => termIn(n, w)) ? 6 : e.kind === "Tag" || e.kind === "This character" ? 1 : 0;
+      return { e, score: rule + terms.reduce((a, ws) => a + Math.max(...ws.map(w => n === w ? 6 : n.startsWith(w) ? 4 : n.includes(w) ? 3 : 1)), 0) };
     }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 60);
     window.__gsHits = hits.map(h => h.e);
-    out.innerHTML = hits.map((h, i) => { const t = h.e.text; const at = Math.max(0, t.toLowerCase().indexOf(terms[0]) - 30); return `<button class="gs-hit" data-gs="${i}"><b>${escapeHtml(h.e.name)}</b> <span class="chip">${escapeHtml(h.e.kind)}</span><small>${escapeHtml(t.slice(at, at + 110))}</small></button>`; }).join("") || `<div class="hint">Nothing found.</div>`;
+    out.innerHTML = hits.map((h, i) => { const t = h.e.text; const at = Math.max(0, Math.max(...terms[0].map(w => t.toLowerCase().indexOf(w))) - 30); return `<button class="gs-hit" data-gs="${i}"><b>${escapeHtml(h.e.name)}</b> <span class="chip">${escapeHtml(h.e.kind)}</span><small>${escapeHtml(t.slice(at, at + 110))}</small></button>`; }).join("") || `<div class="hint">Nothing found.</div>`;
   };
   inp.addEventListener("input", run);
   o.addEventListener("click", e => {
@@ -18170,6 +18201,7 @@ function openSearch() {
     else { tab = "rules"; rulesTab = g.rt; if (g.key) rulesSel[g.key] = g.i; }
     render({ top: true });
     if (g.item) showItemDetail();
+    else if (g.id) setTimeout(() => { HOLD.moved = true; document.getElementById(g.id)?.scrollIntoView({ block: "start" }); }, 120);
     else if (!g.key) landOn(g.land || window.__gsName);
   });
   inp.focus(); run();
@@ -20044,7 +20076,7 @@ document.addEventListener("click", e => {
     case "e2-wound": e2WoundDialog(Math.max(1, +e2().woundDue || 0)); break;
     case "e2-wound-later": { const e = e2(); e.woundDue = e2PendingWounds; closeDialog(); changed(true); setStatus(`${e.woundDue} Wound${e.woundDue === 1 ? "" : "s"} still to mark. Press Take a Wound when you're ready.`); break; }
     case "e2-deb-mark": e2MarkDebility(el.dataset.d); break;
-    case "e2-levelup": { const e = e2(); if ((+e.xp || 0) < 5) break; s.level = e2Lv() + 1; e.xp = Math.max(0, (+e.xp || 0) - 5); e2SyncHp(); changed(true); setStatus(`Level ${s.level}! Choose 1 Advancement.`); break; }
+    case "e2-levelup": { const e = e2(); const need = xpNeed(); if ((+e.xp || 0) < need) break; s.level = e2Lv() + 1; e.xp = Math.max(0, (+e.xp || 0) - need); e2SyncHp(); changed(true); levelUpDialog(); break; }
     case "e2-adv-stat": { const e = e2(), st = el.dataset.st, mx = +el.dataset.max || 4; closeDialog(); if ((+e.stats[st] || 0) >= mx) { setStatus(`${st} is already at its max (${mx}).`); break; } e.stats[st] = (+e.stats[st] || 0) + 1; changed(true); setStatus(`${st} is now ${e.stats[st]}.`); break; }
     case "e2-group": listSearch.e2group = el.dataset.g; render(); break;
     case "e2-turn": listSearch.e2turn = el.dataset.g; render(); break;
@@ -20120,6 +20152,8 @@ document.addEventListener("click", e => {
     case "roll-move": {
       const m = rolledMoves().find(x => x.name === el.dataset.n); if (!m) break;
       Object.assign(rollerState, { open: true, e2move: m.name, e2yes: 0, e2stat: (E2R().moves || []).find(x => x.name === m.name)?.yes ? "none" : moveStat(m.md) || rollerState.e2stat });
+      // Start with the training that fits, unless the player picked one themselves.
+      if ((rollerState.e2train ?? "") === (rollerState.e2guess ?? "")) rollerState.e2train = rollerState.e2guess = trainGuess(m.name);
       drawRoller();
       break;
     }
@@ -20532,13 +20566,17 @@ document.addEventListener("click", e => {
       break;
     case "guide-hide": { s.guideHidden = 1; changed(true); break; }
     case "guide-tick": { s.guide = s.guide || {}; s.guide[el.dataset.k] = 1; changed(true); break; }
+    case "tab-go": closeDialog(); document.querySelector(`#tabs [data-tab="${CSS.escape(el.dataset.t)}"]`)?.click(); break;
     case "guide-go": {
+      if (el.closest(".lvup")) closeDialog();
       const t = el.dataset.t, sec = el.dataset.sec;
       const box = sec && sec !== "banner" ? `[data-section="${sec}"]` : ".banner";
       if (t === "sheet" && sec && playing() && !document.querySelector(box)) prefs.play = false;   // the full sheet has it
-      if (tab !== t || (t === "sheet" && document.body.classList.contains("playing") && !prefs.play)) { tab = t; render({ top: true }); }
-      requestAnimationFrame(() => { const target = sec === "banner" ? document.querySelector(".banner") : sec ? document.querySelector(`[data-section="${sec}"]`) : null;
-        if (target) { target.scrollIntoView({ behavior: "smooth", block: "start" }); target.classList.add("flash"); setTimeout(() => target.classList.remove("flash"), 1500); } });
+      const moved = tab !== t || (t === "sheet" && document.body.classList.contains("playing") && !prefs.play);
+      if (moved) { tab = t; render({ top: true }); }
+      // A new tab is still being laid out, and goes back to its top: scroll once that's done.
+      (moved ? f => setTimeout(f, 150) : requestAnimationFrame)(() => { HOLD.moved = true; const target = sec === "banner" ? document.querySelector(".banner") : sec ? document.querySelector(`[data-section="${sec}"]`) : null;
+        if (target) { target.scrollIntoView({ behavior: moved ? "auto" : "smooth", block: "start" }); target.classList.add("flash"); setTimeout(() => target.classList.remove("flash"), 1500); } });
       break;
     }
     case "add-quest": { (s.quests = s.quests || []).push({ name: "", rank: "Dangerous", ticks: 0 }); changed(true); break; }
@@ -22601,7 +22639,8 @@ function giveStartingGear() {
   const told = new Set();
   for (const k of ["TH", "OP", "OS", "FW", "MD"]) { const it = q.picks[k] && q[k] ? s.inv.find(p => p.name === q[k] && !told.has(p)) : null; if (it) { told.add(it); if (q.why?.[k]) it.why = q.why[k]; if (q.whyText?.[k]) it.whyText = q.whyText[k]; } }
   if (!s.inv.some(p => p.name === "Coin Purse")) {
-    addItem("Coin Purse");
+    const purse = addItem("Coin Purse");
+    if (purse && (+s.level || 1) <= 1 && !s.inv.some(p => +p.coin > 0)) purse.coin = 100;   // what everyone starts with
     added.push("a Coin Purse");
   }
   // Gadgeteers start with a free Gadget Belt, and every Gadget they've built goes in it.
@@ -23003,6 +23042,12 @@ document.addEventListener("pointercancel", () => {
 $("#tabs").addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
+  if (b.dataset.tabAll) {
+    // Phones show about 5 tabs at a time: this lists every one, in the same groups.
+    const all = [...document.querySelectorAll("#tabs [data-tab]")], groups = [...new Set(all.map(x => x.dataset.grp))];
+    openDialog("All tabs", `<div class="all-tabs">${groups.map(g => `<div class="label">${g}</div><div class="all-tabs-g">${all.filter(x => x.dataset.grp === g).map(x => `<button class="btn${x.dataset.tab === tab ? "" : " outline"}" data-action="tab-go" data-t="${escapeHtml(x.dataset.tab)}"${x.dataset.tab === tab ? ' aria-current="page"' : ""}>${escapeHtml(x.textContent)}</button>`).join("")}</div>`).join("")}</div>`);
+    return;
+  }
   if (b.dataset.tabAdd) {
     const s = sheet();
     if (!s) { setStatus("Make a character first"); return; }
@@ -23073,6 +23118,22 @@ function rollerWeapons() {
     return { name: p.custom?.name || info.name, dmg: m ? m[1].replace(/\s+/g, "") : "", stat: best, stats };
   });
 }
+/** Which training words fit which Moves. A guess to start from: the player can always change it. */
+const TRAIN_FITS = [
+  [/^(Trade Blows|All Out Attack)$/, /sword|blade|fenc|axe|spear|pole|lance|hammer|mace|club|staff|stave|flail|whip|knife|knives|dagger|archer|bow|gun|rifle|pistol|shoot|marksman|sling|throw|brawl|box|wrestl|fist|martial|weapon|fight|duel/i],
+  [/^(Unleash a Spell|Cast a Spell)$/, /arcan|magic|spell|sorcer|witch|wizard|ritual|pray|divin|elemental|necromanc|conjur|hex/i],
+  [/^Sneak Past$/, /sneak|stealth|hid(e|ing)|shadow/i],
+  [/^(Treat a Debility|Patch Up|Patch Yourself Up)$/, /medic|heal|surg|first aid|herbal|nurs/i],
+  [/^(Give Chase|Break Away)$/, /run|sprint|athlet|acrobat|parkour|chase/i],
+];
+/** The place in the training list of the best word for a Move, or "" when nothing clearly fits. A word named after the weapon you carry goes first. */
+function trainGuess(move) {
+  const fit = TRAIN_FITS.find(([m]) => m.test(move))?.[1]; if (!fit) return "";
+  const mine = fit === TRAIN_FITS[0][1] ? rollerWeapons().map(w => w.name.toLowerCase()).join(" ") : "";
+  const own = w => { const x = w.toLowerCase().replace(/(play|manship|s)$/, ""); return x.length > 2 && mine.includes(x) ? 10 : 0; };
+  const best = e2().train.map((t, i) => ({ i, s: t.w && (fit.test(t.w) || (mine && own(t.w))) ? 1 + own(t.w) + (+t.r || 0) : 0 })).sort((a, b) => b.s - a.s)[0];
+  return best?.s ? String(best.i) : "";
+}
 /** A Move that uses no Stat (Recall Lore) counts 1 + the "Yes" answers in its place. Gives the most "Yes" answers it has, or 0. */
 const rlYesMax = () => +(E2R().moves || []).find(m => m.name === rollerState.e2move)?.yes || 0;
 const rlNoStat = () => rollerState.e2stat === "none" && rlYesMax() > 0;
@@ -23108,7 +23169,8 @@ function drawRoller() {
      return `<div class="rl-sec"><div class="rl-t">Move roll</div>
     ${R_.e2move ? `<div class="hint keep rl-move">Move: <b>${escapeHtml(R_.e2move)}</b> <button class="btn small outline" data-rl="e2nomove">Any Move</button></div>` : ""}
     <div class="rl-line"><label>Stat <select class="write" data-rl="e2stat">${rlYesMax() ? `<option value="none" ${st === "none" ? "selected" : ""}>No Stat</option>` : ""}${E2_STATS.map(x => `<option value="${x}" ${st === x ? "selected" : ""}>${E2_SHORT[x]} ${x} ${+e.stats[x] || 0}</option>`).join("")}</select></label>
-     <label>Training <select class="write" data-rl="e2train"><option value="">none</option>${e.train.map((t, i) => t.w ? `<option value="${i}" ${String(tr) === String(i) ? "selected" : ""}>${escapeHtml(t.w)} ${+t.r || 0}</option>` : "").join("")}</select></label></div>
+     <label>Training <select class="write" data-rl="e2train"><option value="">none fits</option>${e.train.map((t, i) => t.w ? `<option value="${i}" ${String(tr) === String(i) ? "selected" : ""}>${escapeHtml(t.w)} ${+t.r || 0}</option>` : "").join("")}</select></label></div>
+    ${e.train.some(t => t.w) ? `<div class="hint">${tr === "" ? "Does one of your training words fit? Pick it: it makes your dice better." : R_.e2guess && String(tr) === R_.e2guess ? `${escapeHtml(e.train[+tr]?.w || "")} looks like it fits. Change it if another word fits better.` : ""}</div>` : ""}
     ${st === "none" ? `<div class="rl-line"><span class="rl-step">"Yes" answers <button class="btn small outline" data-rl="e2yes" data-d="-1" aria-label="Fewer Yes answers">−</button><b>${+R_.e2yes || 0}</b><button class="btn small outline" data-rl="e2yes" data-d="1" aria-label="More Yes answers">+</button></span></div>` : ""}
     <div class="rl-line"><label>Difficulty <select class="write" data-rl="e2diff">${diffs.map((d, i) => `<option value="${i}" ${+(R_.e2diff ?? 2) === i ? "selected" : ""}>${d} (${i})</option>`).join("")}</select></label>
      <label class="row"><input type="checkbox" data-rl="e2pers" ${R_.e2pers ? "checked" : ""}> your Ancestry or a Trait fits</label></div>
