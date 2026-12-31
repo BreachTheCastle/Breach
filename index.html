@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798678745525">
+<meta name="bh-build" content="1798679081091">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3546,7 +3546,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798678745525"></script>
+<script src="rules.js?v=1798679081091"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4681,7 +4681,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798678745525"></script>
+<script src="cloud.js?v=1798679081091"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -20974,13 +20974,16 @@ function sbCalc() {
   // Room for Arts: 2 Minor, a Major takes both, and extra room only ever holds Minor Arts.
   const trick = useM.some(m => m.fx.trick) ? d.trick || {} : {}, room = 2 + useM.reduce((n, m) => n + (+m.fx.room || 0) * (m.uses ? sbTimes(m, d) : 1), 0) + (+d.room || 0), nMaj = useA.filter(a => a.major).length, filled = useA.reduce((n, a) => n + (trick.art === a.name && trick.how === "room" ? 0 : a.major ? 2 : 1), 0);
   const free = useM.some(m => m.fx.freeMajor), majCost = Math.floor((mag || 0) / 2), over1 = (join ? 1 : 0), cards = card ? sbFx(card.text.split(/\n✷/)[0]) : null, voices = useA.some(a => a.fx.count) ? Math.min(3, +d.voices || 0) : 0;
-  const strain = Math.max(0, over1 + use.reduce((n, x) => n + (x.major ? (free ? 0 : majCost) : 0) + (x.fx.count ? 0 : x.fx.at === "after" ? 0 : +x.fx.strain || 0), 0) - (trick.how === "strain" && useA.some(a => a.name === trick.art) ? 1 : 0)) + (cards?.strain || 0);
+  let strain = Math.max(0, over1 + use.reduce((n, x) => n + (x.major ? (free ? 0 : majCost) : 0) + (x.fx.count ? 0 : x.fx.at === "after" ? 0 : +x.fx.strain || 0), 0) - (trick.how === "strain" && useA.some(a => a.name === trick.art) ? 1 : 0)) + (cards?.strain || 0);
   const conds = [...use.filter(x => x.fx.at !== "after" && x.fx.cond?.length).map(x => ({ name: x.name, list: x.fx.cond })), ...(cards?.cond.length ? [{ name: card.name, list: cards.cond }] : [])], hp = use.reduce((n, x) => n + (x.fx.at !== "after" ? +x.fx.hp || 0 : 0), 0) + (cards?.hp || 0);
   const cross = way && !join && way.job !== (kind || way.job) ? (d.cross === 0 ? 0 : e2Version() === "Single-Minded" ? 2 : 1) : 0;
   const lim = canCast() ? castingLimit() + useM.reduce((n, m) => n + (+m.fx.limit || 0), 0) : 0, eff = Math.max(0, (mag || 0) - useA.reduce((n, a) => n + (+a.fx.limit || 0), 0)), over = card ? 0 : Math.max(0, eff - lim), past = useM.reduce((n, m) => Math.max(n, +m.fx.over || 0), 0);
+  const beyond = !card && canCast() && mag > lim && useA.some(a => a.fx.limit) ? 1 : 0; strain += beyond;   // Transcendent past your Casting Limit
   const base = card ? 2 : eff < lim ? 2 : 3, diff = Math.max(0, base + (+d.diff || 0));
   const P = e2Pool(E2_STATS.includes(e.key) ? e.key : "Willpower", { train: d.train ?? "", diff, pers: !!d.pers, boost: sum("boost") + voices + (trick.how === "boost" ? 1 : 0) + (+d.boost || 0), setback: sum("setback") + cross + (+d.setback || 0), upMine: sum("up"), upTheirs: +d.upTheirs || 0 });
   const unset = Math.min(P.pool.setback, sum("unset")); P.pool.setback -= unset;
+  // Signature Trick, "In my favor": a removed Setback die becomes a Boost die, if the place or a foe gave it
+  const turned = trick.how === "turn" && useA.some(a => a.name === trick.art && a.fx.unset) && unset && +d.setback > 0 && P.pool.boost < 3 ? 1 : 0; P.pool.boost += turned;
   const table = D.dmg || [], plain = !amount ? 0 : card ? cardDmg : table[mag || 0] ?? (mag || 0) + 1, own = plain * use.reduce((n, x) => n * (+x.fx.times || 1), 1), most = hit && +D.most ? plain * +D.most : Infinity, full = amount ? own + (hit ? sum("dmg") : 0) : 0, dmg = Math.min(most, full);
   const tag = R.ranges.find(x => x.name === d.range), reach = useA.some(a => a.fx.reach) && tag ? R.ranges[Math.min(R.ranges.length - 2, R.ranges.indexOf(tag) + 1)] : tag;
   const stop = [];
@@ -20995,7 +20998,7 @@ function sbCalc() {
   for (const c of conds) if (!c.list.includes(d.cond?.[c.name])) stop.push(["cast", `Choose the Condition ${c.name} costs`]);
   const m = move => (E2R().moves || []).find(x => x.name === move), move = hit ? "Unleash a Spell" : "Cast a Spell";
   const T = E2R().mags || [], far = tag ? R.ranges.indexOf(tag) : -1, needs = card || mag == null ? 0 : Math.max(area ? 1 : 0, far < 0 ? 0 : T.findIndex(x => { const i = R.ranges.findIndex(y => "#" + y.name === x.range); return i < 0 || i >= far; })), small = needs > mag ? { mag: needs, why: far >= 0 && T[mag] && R.ranges.findIndex(y => "#" + y.name === T[mag].range) < far && R.ranges.findIndex(y => "#" + y.name === T[mag].range) >= 0 ? `${tag.name} is farther than ᴍᴀɢ ${mag} reaches` : `An area is more than ᴍᴀɢ ${mag} covers` } : null;
-  return { small, d, card, kind, from, way, join, mag, lim, eff, over, past, arts, mods, use, useA, useM, fits, room, filled, nMaj, free, majCost, strain, conds, hp, cross, diff, P, unset, own, most, full, dmg, amount, area, hit, reach, stop, voices, trick, move, md: card ? cardRollMd(card.text) : m(move)?.md || "", act: useM.find(x => x.fx.act)?.fx.act || "Action", type: d.type || (card && (/\d+ (\w+) ᴅᴍɢ/.exec(stripMarks(card.text)) || [])[1]) || "", noRoll: !!useM.find(x => x.name === "Prestidigitation") && !!d.harmless && !hit };
+  return { small, d, card, kind, from, way, join, mag, lim, eff, over, past, arts, mods, use, useA, useM, fits, room, filled, nMaj, free, majCost, beyond, strain, conds, hp, cross, diff, P, unset, own, most, full, dmg, amount, area, hit, reach, stop, voices, trick, move, md: card ? cardRollMd(card.text) : m(move)?.md || "", act: useM.find(x => x.fx.act)?.fx.act || "Action", type: d.type || (card && (/\d+ (\w+) ᴅᴍɢ/.exec(stripMarks(card.text)) || [])[1]) || "", noRoll: !!useM.find(x => x.name === "Prestidigitation") && !!d.harmless && !hit };
 }
 /** What the Spell also does because of what they chose once: Methods, a Spirit's gift, a Hex. What the numbers already count is left out. */
 function sbRiders(c, ok = true) {
@@ -21044,7 +21047,7 @@ const sbStep = (k, label, n, min, max) => `<span class="sb-step"><span>${label}<
 function sbTags(x, c) {
   const f = x.fx, t = [], bad = (n, w) => n && t.push(`<i class="bad">${n} ${w}</i>`);
   if (f.times) t.push(`<i>×${f.times} ᴅᴍɢ</i>`); if (f.dmg) t.push(`<i>+${f.dmg} ᴅᴍɢ</i>`); if ((f.dmg || f.times) && c.hit && c.amount && c.dmg >= c.most && !c.use.includes(x)) t.push(`<i class="bad">Already at the most</i>`); if (f.boost) t.push(`<i>+${f.boost} ${e2Die("boost")}</i>`); if (f.up) t.push(`<i>${e2Die("ability")} to ${e2Die("proficiency")}</i>`); if (f.setback) t.push(`<i class="bad">+${f.setback} ${e2Die("setback")}</i>`);
-  bad((x.major ? (c.free ? 0 : c.majCost) : 0) + (f.count ? 0 : +f.strain || 0), "Strain"); bad(f.hp, "HP"); if (f.cond?.length) t.push(`<i class="bad">1 Condition</i>`);
+  bad((x.major ? (c.free ? 0 : c.majCost) + (f.limit ? c.beyond : 0) : 0) + (f.count ? 0 : +f.strain || 0), "Strain"); bad(f.hp, "HP"); if (f.cond?.length) t.push(`<i class="bad">1 Condition</i>`);
   return t.join("");
 }
 const sbUsed = (x, on) => x.uses ? !on && sbLeft(x) < 1 ? "No uses left until you Make Camp" : "" : x.used && +getField(x.used) && !on ? `Already used this ${SCOPE_WORD[usedScope(x.text)]}` : "";
@@ -21096,7 +21099,7 @@ const SB_HTML = {
     }).join("");
     const minor = row(false), major = row(true);
     return `<div class="sb-room" role="status"><span class="sb-slots">${Array.from({ length: Math.max(c.room, c.filled) }, (_, i) => `<i class="${i < c.filled ? "on" : ""}"></i>`).join("")}</span><b>${c.filled} of ${c.room}</b> room used${major ? `<span class="hint">A Major Art takes 2, and costs ${c.majCost} Strain at ᴍᴀɢ ${c.mag}.</span>` : ""}</div>`
-      + (rooms.length || trick ? `<div class="cm-group"><div class="label">Make it easier</div><div class="cm-opts">${rooms.map(m => sbOpt("sb-more", m.name, c.useM.includes(m), m.name, m.text, { off: m.fx.auto ? "" : sbUsed(m, c.useM.includes(m)), tag: m.fx.auto ? "<i>Always on</i>" : m.uses ? `<i>${sbLeft(m)} of ${m.uses.max} uses left</i>` : "" })).join("")}${trick ? sbOpt("sb-more", trick.name, c.useM.includes(trick), trick.name, `Yours: ${Object.entries(sbPathMoves().find(x => x.m.name === trick.name)?.st.fld || {}).map(x => x[1]).filter(Boolean).join(", ") || "not written on your sheet yet"}`) : ""}</div>${trick && c.useM.includes(trick) ? `<div class="cm-chips">${c.useA.map(a => sbChip("trick.art", a.name, c.trick.art === a.name, escapeHtml(a.name))).join("") || `<span class="hint">Choose the Art below first.</span>`}</div><div class="cm-chips">${[["room", "Practiced: takes no room"], ["strain", "Easy for me: 1 less Strain"], ["boost", "Crowd favorite: +1 Boost"]].map(([v, n]) => sbChip("trick.how", v, c.trick.how === v, n)).join("")}</div>` : ""}</div>` : "")
+      + (rooms.length || trick ? `<div class="cm-group"><div class="label">Make it easier</div><div class="cm-opts">${rooms.map(m => sbOpt("sb-more", m.name, c.useM.includes(m), m.name, m.text, { off: m.fx.auto ? "" : sbUsed(m, c.useM.includes(m)), tag: m.fx.auto ? "<i>Always on</i>" : m.uses ? `<i>${sbLeft(m)} of ${m.uses.max} uses left</i>` : "" })).join("")}${trick ? sbOpt("sb-more", trick.name, c.useM.includes(trick), trick.name, `Yours: ${Object.entries(sbPathMoves().find(x => x.m.name === trick.name)?.st.fld || {}).map(x => x[1]).filter(Boolean).join(", ") || "not written on your sheet yet"}`) : ""}</div>${trick && c.useM.includes(trick) ? `<div class="cm-chips">${c.useA.map(a => sbChip("trick.art", a.name, c.trick.art === a.name, escapeHtml(a.name))).join("") || `<span class="hint">Choose the Art below first.</span>`}</div><div class="cm-chips">${[["room", "Practiced: takes no room"], ["strain", "Easy for me: 1 less Strain"], ["boost", "Crowd favorite: +1 Boost"], ...(c.useA.some(a => a.name === c.trick.art && a.fx.unset) ? [["turn", "In my favor: Setback to Boost"]] : [])].map(([v, n]) => sbChip("trick.how", v, c.trick.how === v, n)).join("")}</div>` : ""}</div>` : "")
       + rooms.filter(m => m.uses?.once > 1 && c.useM.includes(m)).map(m => `<div>${sbStep("times", `Uses of ${escapeHtml(m.name)} on this Spell`, sbTimes(m, d), 1, Math.min(m.uses.once, sbLeft(m)))}</div>`).join("")
       + (minor ? `<div class="cm-group"><div class="label">Minor Arts</div><div class="cm-opts">${minor}</div></div>` : "") + (major ? `<div class="cm-group"><div class="label">Major Arts</div><div class="cm-opts">${major}</div></div>` : "")
       + (c.useA.some(a => a.fx.count) ? `<div>${sbStep("voices", "#Companions who lend their voice", c.voices, 0, 3).replace("#", "")}</div>` : "");
@@ -21220,7 +21223,7 @@ function openSpellBuilder() {
   sbDraw(true);
   const box = $("#modal"), gone = new MutationObserver(() => { if (document.getElementById("spellb")) return; gone.disconnect(); sb = null; if (sheet()) { render(); if (+e2().woundDue) e2WoundDialog(+e2().woundDue); } }); gone.observe(box, { childList: true });
 }
-window.openSpellBuilder = openSpellBuilder; window.bhSpell = { done: () => sbDone(), arts: () => sbArts(), mods: () => sbMods(), sheet: () => sheet() };   // tests read these
+window.openSpellBuilder = openSpellBuilder; window.bhSpell = { done: () => sbDone(), calc: () => sbCalc(), arts: () => sbArts(), mods: () => sbMods(), sheet: () => sheet() };   // tests read these
 function sbDraw(top) {
   const box = document.getElementById("spellb"); if (!box || !sb) return;
   const c = sb.res ? sb.calc : sbCalc(), steps = sbSteps(c); let i = steps.findIndex(x => x.id === sb.at); if (i < 0) { i = 0; sb.at = steps[0].id; }
