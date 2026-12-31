@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798710128375">
+<meta name="bh-build" content="1798713240045">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2080,9 +2080,22 @@ body.playing .topbar { padding-bottom: 7px; }
 .tie-main { display: grid; gap: 14px; min-width: 0; align-content: start; } .tie-bar .tie-h { width: 100%; font: 700 15px var(--caps); letter-spacing: .04em; color: var(--accent); }
 .tie-two .tie-bar { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; padding: 12px; border-radius: 10px; background: var(--paper); color: var(--ink); } .tie-two .tie { width: 100%; border-radius: 9px; border-color: transparent; padding: 6px 10px 6px 6px; } .tie-two .tie[aria-pressed="true"] { border-color: var(--bc, var(--accent)); } .tie-two .tie > span:last-child { min-width: 0; overflow-wrap: anywhere; } .tie-two .tie-new { margin-top: 4px; }
 .tie-main .bt-grid { grid-template-columns: minmax(0, 1fr); } .bt-more + .bt-more { margin-top: 16px; } .bt-sub { margin: 0 0 4px; font: 700 17px var(--caps); color: var(--accent); } .bt-more .sub-move { margin-top: 10px; padding: 0; border: 0; background: none !important; opacity: 1; } .bt-more .sub-name { font-size: 18px; font-weight: 800; } .bt-head h4 { font-size: 19px; }
-.tie-main > .tk-fold { background: var(--paper); color: var(--ink); } .tie-up { justify-self: start; } .tie-main { scroll-margin-top: 90px; }
+.tk-ties .tie-main > .tk-fold { background: var(--paper); color: var(--ink); } .tie-up { justify-self: start; } .tie-main { scroll-margin-top: 90px; }
 @media (min-width: 900px) { .tie-two { display: grid !important; grid-template-columns: 270px minmax(0, 1fr); gap: 14px; align-items: start; } .tie-two .tie-bar { position: sticky; top: 90px; max-height: calc(100dvh - 110px); overflow-y: auto; } .tie-up { display: none; } }
 @media (max-width: 899px) { .tie-two .tie { padding: 4px 8px 4px 4px; } .tie-two .tie-bar { gap: 2px; } }
+
+/* ---------- Closed until you click: what you don't have or can't use yet ---------- */
+.shut-h { margin: 18px 0 6px; } .shut-h b { font: 700 16px var(--caps); letter-spacing: .03em; color: var(--accent); }
+.shut > summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; cursor: pointer; list-style: none; } .shut > summary::-webkit-details-marker { display: none; }
+.shut > summary::after { content: "▸"; margin-left: auto; color: var(--muted); font-size: 15px; transition: transform .15s; } .shut[open] > summary::after { transform: rotate(90deg); } .shut > summary:hover { color: var(--accent); }
+.path-move.shut { padding: 0; margin-top: 6px; } .path-move.shut > summary { padding: 6px 12px; } .path-move.shut > summary > .pm-head { flex: 1; margin: 0; padding: 0; border: 0; } .path-move.shut .pm-name { font-size: 17.5px; } .shut:not([open]) .pm-head .pin-btn:not([aria-pressed="true"]) { display: none; } .path-move.shut > .pm-body { padding: 0 14px 12px; }
+.adv-card.shut { display: block; } .adv-card.shut > .adv-body { padding: 4px 0 4px 30px; } .adv-card.shut > summary { justify-content: flex-start; } .adv-card.shut .adv-box { display: inline-flex; align-items: center; gap: 4px; }
+.shut-list { margin: 12px 0; } .art-group.mine { margin-bottom: 4px; }
+.dom-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; } .dom-bar > #domFind { flex: 1 1 240px; min-width: 0; } .dom-bar > select { flex: 0 1 140px; }
+.dom-rows { display: grid; gap: 6px; } .domain-card[hidden], .dom-lk[hidden] { display: none !important; }
+.domain-card.shut { display: block; padding: 0 !important; } .domain-card.shut > summary { padding: 6px 10px; } .domain-card.shut .card-name { font-size: 17px !important; line-height: 1.25; } .domain-card.shut > .card-in { display: grid; gap: 8px; padding: 2px 12px 12px; } .domain-card.shut > summary { flex-wrap: nowrap; } .domain-card.shut .sh-t { flex: 1; min-width: 0; } .domain-card.shut .card-meta { display: inline-block; } .domain-card.shut .card-add { flex: none; }
+.dom-grid .domain-card.in-loadout { padding: 12px 14px; gap: 7px; font-size: 16.5px; line-height: 1.5; } .dom-grid .domain-card.in-loadout .rules { font-size: inherit; line-height: inherit; }
+@media print { .shut > summary::after { display: none; } }
 
 /* ---------- What a Path's Starting Move asks for ---------- */
 .gr-box { display: grid; gap: 10px; margin: 12px 0; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--rule)); border-radius: 9px; } .gr-h { font: 700 16.5px var(--caps); letter-spacing: .03em; color: var(--accent); } .gr-t { display: block; margin-top: 12px; font: 700 16.5px var(--caps); color: var(--accent); }
@@ -2192,7 +2205,8 @@ select{background-color:#fff;color:#222}
 .dom-title{font-size:24px;font-weight:800;letter-spacing:.3px}
 .domain-card{background:color-mix(in srgb,var(--dc,#888) 16%,var(--paper));border-left:5px solid var(--dc,#888)}
 .domain-card .card-name{color:var(--ink)!important;font-size:19px}
-.domain-card.in-loadout{background:color-mix(in srgb,var(--dc,#888) 30%,var(--paper))}
+.domain-card.in-loadout{background:color-mix(in srgb,var(--dc,#888) 9%,var(--paper))}
+.domain-card.shut{background:color-mix(in srgb,var(--dc,#888) 6%,var(--paper))}
 
 </style>
 <style>
@@ -3581,7 +3595,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798710128375"></script>
+<script src="rules.js?v=1798713240045"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4716,7 +4730,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798710128375"></script>
+<script src="cloud.js?v=1798713240045"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -7415,6 +7429,7 @@ function drawStartingMoveSection() {
   const specRow = isSpec ? schoolRows.find(i => stripMarks(move.blocks[i].label) === state.fields?.spec) : undefined;
   const lockedSchool = i => schoolRows.includes(i) && (has("Master of All Schools") || i === specRow);
   const prepN = schoolRows.filter(i => lockedSchool(i) || +state.checks?.[i]).length + ownList("lines").filter(x => +x.on).length;
+  const unready = [];   // Schools that aren't Prepared wait in a fold
   const skillRows = isSavant ? move.blocks.map((b, i) => b.t === "row" && b.ctl === "write" ? i : -1).filter(i => i >= 0) : [];
   const ver = e2Version();
   const skillMax = Math.min(skillRows.length, (ver === "Improviser" ? 2 : 3) + 2 * [3, 5, 7, 9].filter(L => L <= lv).length + (has("New Tricks") ? 2 : 0));
@@ -7534,11 +7549,15 @@ function drawStartingMoveSection() {
         + (fk === "w1" && String(state.fields?.[2] ?? "").trim() ? `<div class="hint keep">Your note: ${escapeHtml(String(state.fields[2]).trim())} <button class="btn small outline" data-action="clear-field" data-path="move.fields.2">Clear</button></div>` : "")
         + (editingRules ? `<details class="gm-bar" style="display:block"><summary>Edit the options</summary>${(b.opts || []).map((x, j) => `<div><b>${escapeHtml(x.name)}</b>${ruleText(`${base}.blocks.${i}.opts.${j}.text`)}</div>`).join("")}</details>` : "");
     }
-    body += `<div class="move-row${/^(write|pick|way)$/.test(b.ctl || "") ? " has-write" : ""}${control ? "" : " no-ctl"}">`
+    const wait = isWeaver && schoolRows.includes(i) && prepN && !editingRules && !lockedSchool(i) && !+state.checks?.[i] && !+state.forgot?.[i];
+    const rowHtml = `<div class="move-row${/^(write|pick|way)$/.test(b.ctl || "") ? " has-write" : ""}${control ? "" : " no-ctl"}">`
       + `<span>${control}</span>`
       + `<span>${b.tip ? withTip(labelHtml, b.tip) : labelHtml}</span>`
       + `<div class="stack">${b.counter ? `<div class="row-with-counter"><div>${text}</div><div class="row-counter">${withTip(`<b>${escapeHtml(b.counter.label)}</b>`, b.counter.tip || "")}${stepper(`move.nums.c${i}`, 0, +b.counter.max || 99, v => v + (b.counter.max ? " / " + b.counter.max : ""), b.counter.label)}</div></div>` : text}${pickHtml}${write}${gmTools}</div>`
       + `</div>`;
+    if (isWeaver && !prepN) tkOpen[shutKey("schools")] = true;   // it doesn't close on you while you choose
+    if (wait) { unready.push(rowHtml); } else body += rowHtml;
+    if (i === schoolRows[schoolRows.length - 1] && unready.length) body += tkFold(shutKey("schools"), `<b>${unready.length} School${unready.length > 1 ? "s" : ""} you don't have Prepared</b>`, unready.join(""), false, "shut-list");
   });
 
   if (k.id === "conduit") {
@@ -7629,7 +7648,6 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
 
   const sh = sheet();
   const key = foreign ? `${k.id}_${si}` : String(si);
-  const hideOn = !!sh.xhide?.[key];
   const ticks = sec.blocks.map((b, bi) => b.ctl === "check" ? bi : -1).filter(x => x >= 0);
   const chosen = ticks.filter(bi => getField(tp(bi)));
   const order = sec.blocks.map((b, bi) => bi);
@@ -7645,7 +7663,6 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
     if (b.t === "text") {
       return ruleText(`ref.classes.${ki}.extras.${si}.blocks.${bi}.md`);
     }
-    if (hideOn && b.ctl === "check" && !getField(tp(bi))) return "";
     const tick = b.ctl === "check" ? tickBox(tp(bi), 0, stripMarks(b.label) || "Tick") : "";
     const note = forGroups && b.ctl === "check" ? String(sh.xnotes?.[key]?.[bi] || "").trim() : "";
     if (forGroups && b.ctl === "check") return `<div class="move-row art-row${getField(tp(bi)) ? " chosen" : ""}"><span>${tick}</span><span class="row-label-pin">${ruleText(`ref.classes.${ki}.extras.${si}.blocks.${bi}.label`, { line: true, tag: "span", cls: "row-label" })}${b.label && !sec.ref ? pinBtn(`cls:${k.id}|${si}|${bi}`, stripMarks(b.label)) : ""}</span>`
@@ -7658,22 +7675,26 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
       + (k.id === "conduit" && b.ctl === "check" && getField(tp(bi)) ? onceTick(stripMarks(b.label), b.md) : "")
       + `</div>`;
   };
-  const listed = order.map(bi => [sec.blocks[bi], bi]);
-  let rows = "";
+  const listed = order.map(bi => [sec.blocks[bi], bi]), isOpt = ([b]) => b.ctl === "check", mineOf = x => isOpt(x) && !!getField(tp(x[1]));
+  // Yours are on the page. The rest wait together in one fold, with every word of their text.
+  const split = !editingRules && ticks.length > 3, others = listed.filter(x => isOpt(x) && (!split || !mineOf(x)));
+  let list = "";
   if (forGroups) {
     const at = nm => forGroups.findIndex(g => g[1].includes(nm)), pick = artPick[currentId + key] || "", names = [...forGroups.map(g => g[0]), "Other"];
-    const groups = names.map((n, gi) => [n, listed.filter(([b, bi]) => b.ctl === "check" && (!hideOn || getField(tp(bi))) && (at(stripMarks(b.label)) < 0 ? names.length - 1 : at(stripMarks(b.label))) === gi)]).filter(g => g[1].length);
+    const groups = names.map((n, gi) => [n, others.filter(([b]) => (at(stripMarks(b.label)) < 0 ? names.length - 1 : at(stripMarks(b.label))) === gi)]).filter(g => g[1].length);
     const now = groups.some(g => g[0] === pick) ? pick : "";
-    rows = listed.filter(([b]) => b.ctl !== "check").map(row).join("")
-      + (groups.length > 1 ? `<div class="fchips art-chips" role="group" aria-label="What it's for"><button class="fchip" data-action="art-pick" data-keep data-k="${escapeHtml(key)}" data-v="" aria-pressed="${!now}">All</button>${groups.map(([n, l]) => `<button class="fchip" data-action="art-pick" data-keep data-k="${escapeHtml(key)}" data-v="${escapeHtml(n)}" aria-pressed="${now === n}">${escapeHtml(n)} <small>${l.length}</small></button>`).join("")}</div>` : "")
+    list = (groups.length > 1 ? `<div class="fchips art-chips" role="group" aria-label="What it's for"><button class="fchip" data-action="art-pick" data-keep data-k="${escapeHtml(key)}" data-v="" aria-pressed="${!now}">All</button>${groups.map(([n, l]) => `<button class="fchip" data-action="art-pick" data-keep data-k="${escapeHtml(key)}" data-v="${escapeHtml(n)}" aria-pressed="${now === n}">${escapeHtml(n)} <small>${l.length}</small></button>`).join("")}</div>` : "")
       + groups.filter(g => !now || g[0] === now).map(([n, l]) => `<div class="art-group"><h3>${escapeHtml(n)}</h3>${l.map(row).join("")}</div>`).join("");
-  } else rows = listed.map(row).join("");
+  } else if (split) list = others.map(row).join("");
+  const what = stripMarks(sec.title || "options");
+  const rows = split || forGroups
+    ? listed.filter(x => !isOpt(x)).map(row).join("")
+      + (split && chosen.length ? `<div class="art-group mine"><h3>Yours</h3>${listed.filter(mineOf).map(row).join("")}</div>` : "")
+      + (split && others.length ? tkFold(shutKey("list:" + key), `<b>${others.length} ${escapeHtml(what)} you don't have</b>`, list, !chosen.length, "shut-list") : list)
+    : listed.map(row).join("");
 
   let tools = "";
-  if (ticks.length > 3) {
-    const hidden = ticks.length - chosen.length;
-    tools += `<div class="xtools"><button class="btn small outline" data-action="xhide" data-k="${escapeHtml(key)}">${hideOn ? `Show all ${ticks.length}` : `Hide the ${hidden} I didn't choose`}</button><span class="hint">${sec.know && !foreign ? `<b class="${chosen.length > pipCount({ pips: sec.know, plus: sec.plus }) ? "over" : ""}">${chosen.length} of ${pipCount({ pips: sec.know, plus: sec.plus })}</b> known` : `${chosen.length} chosen`}</span></div>`;
-  }
+  if (ticks.length > 3) tools += `<div class="xtools"><span class="hint">${sec.know && !foreign ? `<b class="${chosen.length > pipCount({ pips: sec.know, plus: sec.plus }) ? "over" : ""}">${chosen.length} of ${pipCount({ pips: sec.know, plus: sec.plus })}</b> known` : `${chosen.length} chosen`}</span></div>`;
   if (ticks.length) {
     const selKey = sh.xsel?.[key];
     const selBi = chosen.includes(+selKey) ? +selKey : (chosen[0] ?? -1);
@@ -12321,16 +12342,24 @@ function advancePanel(m, pre, ms, st) {
   const n = m.adv;
   const box = a => st ? tickBox(`${pre}.adv${a}`, 0, "Advance " + (a + 1)) : "";
   const done = st ? Array.from({ length: n }, (_, a) => ms["adv" + a]).filter(Boolean).length : 0;
+  const single = n === 1 && (!note || !entries.length);
+  // An Advance you haven't taken shows its name. Click it to read it.
+  const card = (k, on, boxes, title, tip, used, text, more) => {
+    const nm = title ? withTip(`<b>${escapeHtml(title)}.</b>`, tip || "") + " " : "";
+    if (!st || on) return `<div class="adv-card ${on ? "on" : ""}"><span class="adv-box">${boxes}</span><div class="adv-body">${used}${single ? '<span class="adv-k">Advance</span> ' : ""}${nm}${text}${more}</div></div>`;
+    return shutBox(`adv:${pre}|${k}`, "adv-card", `<span class="adv-box">${boxes}</span>${single ? '<span class="adv-k">Advance</span> ' : ""}<b>${escapeHtml(title || (single ? "" : "Advance"))}</b>`, `<div class="adv-body">${text}${more}</div>`, isFilled(more));
+  };
   let cards;
   if (entries.length >= 1 && entries.length >= n) {
-    cards = entries.slice(0, n).map((e, a) => `<div class="adv-card ${ms["adv" + a] ? "on" : ""}"><span class="adv-box">${box(a)}<span class="adv-badge">${escapeHtml(e.label)}</span></span><div class="adv-body">${st && /once (?:per|a) (scene|session|camp)/i.test(e.body) ? `<label class="used-row row" style="gap:4px;float:right">${tickBox(`${pre}.advUsed${a}`, 0, "Used")}<b>Used</b></label>` : ""}${e.title ? withTip(`<b>${escapeHtml(e.title)}.</b>`, (m.advX?.[a]?.tip) || "") + " " : ""}${advHtml(e.body)}${st ? advExtras(m, a, pre, ms) : ""}</div></div>`).join("");
+    cards = entries.slice(0, n).map((e, a) => card(a, !!ms["adv" + a], box(a) + (single ? "" : `<span class="adv-badge">${escapeHtml(e.label)}</span>`), e.title, m.advX?.[a]?.tip,
+      st && /once (?:per|a) (scene|session|camp)/i.test(e.body) ? `<label class="used-row row" style="gap:4px;float:right">${tickBox(`${pre}.advUsed${a}`, 0, "Used")}<b>Used</b></label>` : "", advHtml(e.body), st ? advExtras(m, a, pre, ms) : "")).join("");
   } else {
     let body = entries[0]?.body || note || m.advText || "Advance this Move.", title = entries[0]?.title || "";
     if (!title) { const mt = /^\*\*([^*\n]{2,36}?)\.?\*\*\.?\s+([\s\S]*)$/.exec(body) || /^([A-Z][^.!?\n]{1,34})\.\s+([\s\S]*)$/.exec(body); if (mt) { title = mt[1]; body = mt[2]; } }
     const usedTick = st && n === 1 && /once (?:per|a) (scene|session|camp)/i.test(body) ? `<label class="used-row row" style="gap:4px;float:right">${tickBox(`${pre}.advUsed0`, 0, "Used")}<b>Used</b></label>` : "";
-    cards = `<div class="adv-card ${done ? "on" : ""}"><span class="adv-box">${Array.from({ length: n }, (_, a) => box(a)).join("") || `<span class="adv-badge">★</span>`}</span><div class="adv-body">${usedTick}${n > 1 ? "<b>Each box:</b> " : ""}${title ? withTip(`<b>${escapeHtml(title)}.</b>`, m.advX?.[0]?.tip || "") + " " : ""}${advHtml(body)}${st && n === 1 ? advExtras(m, 0, pre, ms) : ""}</div></div>`;
+    cards = card("all", !!done, Array.from({ length: n }, (_, a) => box(a)).join("") || `<span class="adv-badge">★</span>`, title, m.advX?.[0]?.tip, usedTick, (n > 1 ? "<b>Each box:</b> " : "") + advHtml(body), st && n === 1 ? advExtras(m, 0, pre, ms) : "");
   }
-  if (n === 1 && (!note || !entries.length)) return `<div class="adv-panel one">${cards.replace(/<span class="adv-badge">[^<]*<\/span>/, "").replace('<div class="adv-body">', '<div class="adv-body"><span class="adv-k">Advance</span> ')}</div>`;
+  if (single) return `<div class="adv-panel one">${cards}</div>`;
   return `<div class="adv-panel"><div class="adv-head"><b>Advance${n > 1 ? "s" : ""}</b>${st ? `<span class="chip ${done === n ? "strong" : ""}">${done} / ${n}</span>` : ""}<span class="hint">${n > 1 ? "Click a box for each Advance you've taken." : "Click the box once you've taken it."}${entries.length > 1 ? (/^\d/.test(entries[0].label) ? " Take them in order." : " Any order.") : ""}</span></div>${note && entries.length ? `<div class="hint adv-note">${formatRules(note).replace(/^<p>|<\/p>$/g, "")}</div>` : ""}${cards}</div>`;
 }
 
@@ -12426,6 +12455,13 @@ function grantHtml(path, pi, m, ms) {
   (c.write || []).forEach(l => out.push(grantRow(l, textBox(key(l), `placeholder="${escapeHtml(l)}"`))));
   return out.length ? `<div class="gr-box"><b class="gr-h">Your ${escapeHtml(k.move.name)}</b>${out.join("")}</div>` : "";
 }
+/* ---------- What you don't have, or can't use yet, starts closed ----------
+   The name shows, and a click opens it. What a player opened stays open. A box with something in it never starts closed. */
+const shutKey = k => `shut:${currentId}:${k}`;
+const isFilled = html => /<textarea[^>]*>[^<]|<option selected|aria-pressed="true"|<input[^>]* value="[^"]/.test(html);
+const shutH = (n, what) => `<div class="shut-h"><b>${n} ${what}</b> <span class="hint">Click one to read it.</span></div>`;
+const shutBox = (key, cls, head, body, open = false, attrs = "") => `<details class="${cls} shut" data-tk="${escapeHtml(shutKey(key))}"${attrs}${(tkOpen[shutKey(key)] ?? open) ? " open" : ""}><summary>${head}</summary>${body}</details>`;
+
 /** The boxes of a row for a Level 1 character: "L+2" is 3. */
 const grantPips = b => { const x = /^[TRL]\+(\d+)$|^(\d+)\+[TRL]$/.exec(b.pips || ""); return x ? +(x[1] || x[2]) + 1 : +b.pips || 3; };
 /** A bloodline's 3 Ways, a box for each. What was written in the old single box stays above them. */
@@ -12440,7 +12476,7 @@ function ownUpgrades(text, path, pi) {
 }
 
 function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, only = null } = {}) {
-  const st = stateKey ? sheet().paths[pi] : null;
+  const st = stateKey ? sheet().paths[pi] : null, later = [];
   const rows = path.moves.map((m, mi) => {
     if (only != null && m.name !== only) return "";
     const key = dotless(moveKey(m));
@@ -12475,9 +12511,10 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
         return head + `<label class="opt-chip ${on && tickable ? "on" : ""}" data-tip="${escapeHtml(`**${title}.** ${stripMarks(rest || "")}`)}">${tickable ? tickBox(`${pre}.opt${oi}`, 0, title) : ""}<span>${escapeHtml(title)}</span></label>`;
       }).join("") + `</div></div><button class="btn small outline" data-action="opt-full" data-k="${escapeHtml(path.name + "|" + m.name)}">Show full descriptions</button>`;
     } else if (m.options?.length && !(st && m.name === "Attuned Focus")) {
-      let lastGroup = null;
-      opts = (m.compact && !editing ? `<button class="btn small outline" data-action="opt-full" data-k="${escapeHtml(path.name + "|" + m.name)}">Show names only</button>` : "") + `<div class="opt-grid">` + m.options.map((o, oi) => {
-        const head = o.group && o.group !== lastGroup ? `<div class="opt-group">${escapeHtml(o.group)}</div>` : "";
+      const chosen = st && ms.have && !editing ? m.options.filter((_, oi) => getField(`${pre}.opt${oi}`)).length : 0;
+      const grid = keep => { let lastGroup = null; return m.options.map((o, oi) => {
+        if (!keep(oi)) return "";
+         const head = o.group && o.group !== lastGroup ? `<div class="opt-group">${escapeHtml(o.group)}</div>` : "";
         lastGroup = o.group || lastGroup;
         const { title, rest } = splitOption(o.name);
         const inner = editing
@@ -12485,7 +12522,10 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
           : `<b class="opt-title">${escapeHtml(title)}</b>${rest ? `<span class="opt-rest">${formatRules(rest)}</span>` : ""}`;
         const on = st && getField(`${pre}.opt${oi}`);
         return head + `<label class="opt ${on ? "on" : ""}">${st ? tickBox(`${pre}.opt${oi}`, 0, title) : ""}<span class="opt-body">${inner}</span></label>`;
-      }).join("") + `</div>`;
+      }).join(""); }, on = oi => !!getField(`${pre}.opt${oi}`), rest = m.options.length - chosen, foldKey = shutKey("opt:" + path.name + "|" + m.name);
+      if (st && ms.have && !chosen) tkOpen[foldKey] = true;   // it doesn't close on you while you choose
+      opts = (m.compact && !editing ? `<button class="btn small outline" data-action="opt-full" data-k="${escapeHtml(path.name + "|" + m.name)}">Show names only</button>` : "") + `<div class="opt-grid">${grid(chosen ? on : () => true)}</div>`
+        + (chosen && rest ? tkFold(foldKey, `<b>${rest} you didn't choose</b>`, `<div class="opt-grid">${grid(oi => !on(oi))}</div>`, false, "quiet") : "");
     }
     const after = m.after ? `<div class="move-after">${ruleText(`${base}.moves.${mi}.after`)}</div>` : "";
 
@@ -12494,7 +12534,7 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
     const G_OLD = /^(Spirit|Vow|Beast Trait|Mount Trait|Signature Dish|Sabotage|Ancestor|Sect|Act|Field|Folk Remedy|Curse|Suggestion|Technique|Treatment|Contact|Discipline|Grace|Order|Bound Spirit|Gimmick or Teaching|Racket|Plane|Rune|Shot|Guardian Technique|Trick|Hunter's Edge|Rage Gift|Supplies)$/;
     const written = f => String(getField(`${pre}.fld.${dotless(String(f).split("||")[0])}`) || "").trim();
     // A box the list or the counter now does better shows only while something is written in it.
-    const shows = f => { const l = String(f).split("||")[0]; return !(grant && G_OLD.test(l) && !written(f)) && !(isBlood && /What It Does$/.test(l) && !written(f)) && !(/^3rd/.test(l) && !ms.adv0 && !written(f)); };
+    const shows = f => { const l = String(f).split("||")[0]; return !(grant && G_OLD.test(l) && !written(f)) && !(isBlood && /What It Does$/.test(l) && !written(f)) && !((/^3rd/.test(l) || /\|\|Only with /.test(f)) && !ms.adv0 && !written(f)); };
     // A box to write in waits until you have the Move, and a box for one Gift until you have that Gift.
     const gifts = path.moves.flatMap(x => (x.picks || []).map((_, k) => getField(`paths.${pi}.moves.${dotless(moveKey(x))}.pk.${k}`)));
     const ONLY = { "Unyielding Stat": "Unyielding", "Gift Details": "Your Gift", "Your Upgrade (for Your Gift)": "Your Gift" };
@@ -12526,16 +12566,18 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
     const disguiseBox = st && m.disguise ? disguiseList(pre) : "";
     const focusBox = st && m.name === "Attuned Focus" ? focusPicks(m, pre, advDone) : "";
 
-    return `<div class="path-move ${!st ? "" : ms.have ? "own" : "off"}">`
-      + `<div class="pm-head">${have}`
+    const shut = st && !ms.have && !editing;
+    const head = `<div class="pm-head">${have}`
       + `<span class="pm-name">${m.flavor ? withTip(escapeHtml(m.name), m.flavor) : escapeHtml(m.name)}</span>${st ? pinBtn(`path:${path.name}|${m.name}`, m.name) : ""}`
-      + `${mi === 0 ? '<span class="chip">Starting Move</span>' : ""}${usedBox}${m.trkInHead ? `<span style="margin-left:auto">${trks}</span>` : ""}${adv}</div>`
-      + `<div class="pm-body">`
+      + `${mi === 0 ? '<span class="chip">Starting Move</span>' : ""}${shut ? "" : usedBox}${m.trkInHead ? `<span style="margin-left:auto">${trks}</span>` : ""}${adv}</div>`;
+    const body = `<div class="pm-body">`
       + (editing ? moveControls(base, mi, path.moves.length, { adv: true }) : "")
       + (editing && isOwn(base) ? "" : m.name === "Bloodline Ascendant" && ms.have && !editing && !editingRules ? `<div class="rules">${formatRules(ownUpgrades(m.text, path, pi))}</div>` : ruleText(`${base}.moves.${mi}.text`)) + classMoveRefs(m.text) + ignoring + opts + (m.creatures && st && ms.have ? creatureBuilder(m, pre, ms) : "") + (m.sigweapon && st && ms.have ? sigWeaponBuilder(path, st, pre) : "") + drawFields(early) + (isBlood && st && ms.have && m.name === "Innate Power" && charClass().id === "conduit" ? bloodWays(pi, 1) : "") + grant + picks + after + (m.adv ? advancePanel(m, pre, ms, st) : "") + (m.trkInHead ? "" : trks) + disguiseBox + focusBox + statPicks + fields + mine
-      + `</div></div>`;
+      + `</div>`;
+    if (shut) { later.push(shutBox(`mv:${path.name}|${m.name}`, "path-move off", head, body, isFilled(fields + picks) || !!mine)); return ""; }
+    return `<div class="path-move ${st ? (ms.have ? "own" : "off") : ""}">${head}${body}</div>`;
   }).join("");
-  return rows + (editing ? `<button class="add-btn" data-action="struct-add-move" data-base="${escapeHtml(base)}" data-kind="path">＋ Add a Move</button>` : "");
+  return rows + (later.length ? shutH(later.length, `Move${later.length > 1 ? "s" : ""} you don't have`) + later.join("") : "") + (editing ? `<button class="add-btn" data-action="struct-add-move" data-base="${escapeHtml(base)}" data-kind="path">＋ Add a Move</button>` : "");
 }
 
 
@@ -13350,7 +13392,8 @@ const strugChip = k => k === "+" ? '<span class="chip strong">Benefit (+)</span>
 /** Chooses a Struggle, with its track at the start. */
 function pickStruggle(pfx, name) {
   const pick = R.struggles.find(x => x.name === name); if (!pick || getField(pfx)?.type === name) return;
-  setField(pfx, { type: pick.name, q: "", track: pick.track?.start ?? 0, fame: pick.track?.start ?? 1, opts: {} });
+  const notes = getField(pfx)?.notes;
+  setField(pfx, { type: pick.name, q: "", track: pick.track?.start ?? 0, fame: pick.track?.start ?? 1, opts: {}, ...(notes ? { notes } : {}) });
 }
 /** Each question of a Struggle on its own line. */
 const strugQs = html => html.includes("data-edit") ? html : html.replace(/\?\s+(?=[A-Z])/g, "?</p><p>");
@@ -13386,12 +13429,12 @@ function drawStruggleCard(pfx = "sc", extraIdx = null) {
     detail = `<div class="hint keep">No Struggle chosen yet. Tap one to read its questions, Benefit and Drawback.</div>${tkRow("struggles", -1, pfx)}`;
   }
 
-  const more = `<button class="btn small outline" data-action="struggle-add" title="Some Moves and abilities give you another Struggle">＋ Gain another Struggle</button>`;
   return section(
     extraIdx == null ? "struggleCard" : "struggleCard" + extraIdx,
     extraIdx == null ? label("secStruggle", "Your Struggle") : "Another Struggle",
     detail + (extraIdx == null ? drawResolutions() : "")
-      + (st ? tkFold("chg:" + pfx, "<b>Change this Struggle</b>", picker + (extraIdx == null ? more : `<div class="hint keep">A second Struggle, gained from a Move or ability.</div><button class="btn small outline" data-action="struggle-del" data-i="${extraIdx}">Remove this Struggle</button>`), false, "quiet")
+      + (st ? sc.notes ? `<div class="bm-notes"><span class="label">Notes</span>${notesBox(`${pfx}.notes`, "Add notes", { min: 40, placeholder: "Notes about this Struggle" })}</div>` : `<div>${notesBox(`${pfx}.notes`, "Add notes for this Struggle")}</div>` : "")
+      + (st ? tkFold("chg:" + pfx, "<b>Change this Struggle</b>", picker + (extraIdx == null ? "" : `<div class="hint keep">A second Struggle, gained from a Move or ability.</div><button class="btn small outline" data-action="struggle-del" data-i="${extraIdx}">Remove this Struggle</button>`), false, "quiet")
         : picker + (extraIdx == null ? "" : `<button class="btn small outline" data-action="struggle-del" data-i="${extraIdx}">Remove this Struggle</button>`)),
     { notes: false, onBoard: false }
   );
@@ -13432,12 +13475,13 @@ function drawBondsTab() {
   </div>`;
 }
 
-/** The Struggles tab: what eats at you. The buttons on top only show when you have more than one. */
+/** The Struggles tab: what eats at you. Pick one to see it, like Bonds. */
 function drawStrugglesTab() {
   const more = sheet().moreSc || [], at = tkAt("struggles");
   const tie = (p, id) => { const sc = getField(p), st = R.struggles.find(x => x.name === sc?.type), t = st?.track; return tkTie(id, at, st ? strugLook(st.name) : "flame", st ? st.name : "Not chosen yet", t ? `${t.label} ${t.boxes ? `${+sc.track || 0}/${t.boxes}` : +sc.fame || 0}` : id === "sc" ? "Your Struggle" : "Another Struggle"); };
-  return `<div class="tk tk-ties${more.length ? " tie-two" : ""}">
-    ${tkTies("Your Struggles", more.length ? [tie("sc", "sc"), ...more.map((_, i) => tie(`moreSc.${i}`, "sc" + i))] : [])}
+  const any = more.length || R.struggles.some(x => x.name === getField("sc")?.type);
+  return `<div class="tk tk-ties${any ? " tie-two" : ""}">
+    ${tkTies("Your Struggles", any ? [tie("sc", "sc"), ...more.map((_, i) => tie(`moreSc.${i}`, "sc" + i))] : [], isRO() || !any ? "" : `<button class="btn outline tie-new" data-action="struggle-add" title="Some Moves and abilities give you another Struggle">＋ New Struggle</button>`)}
     <div class="tie-main">${tkPane("sc", at, drawStruggleCard())}
     ${more.map((_, i) => tkPane("sc" + i, at, drawStruggleCard(`moreSc.${i}`, i))).join("")}
     ${more.length ? tkUp("Struggles") : ""}
@@ -16558,6 +16602,15 @@ function drawItemList(beside) {
    12. Domain Cards Tab
    ============================================================================ */
 let gmDomain = null;
+let domQuery = "";
+/** Shows only the cards with the word in them. Cards for a higher Level are looked through too. */
+function applyDomFind() {
+  const q = domQuery.trim().toLowerCase(), els = [...document.querySelectorAll("#main :is(.domain-card, .dom-lk)")];
+  let shown = 0;
+  els.forEach(e => { const hit = !q || (e.textContent + " " + [...e.querySelectorAll("textarea, input")].map(x => x.value).join(" ")).toLowerCase().includes(q); e.hidden = !hit; if (hit) shown++; });
+  document.querySelectorAll("#main .dom-locked").forEach(e => { if (q) { if (!e.open) { e.dataset.found = 1; e.open = true; } } else if (e.dataset.found) { delete e.dataset.found; e.open = false; } });
+  const n = $("#domFindN"); if (n) n.textContent = q ? `${shown} card${shown === 1 ? "" : "s"} found` : "";
+}
 
 function drawDomainCards() {
   const s = sheet();
@@ -16569,16 +16622,15 @@ function drawDomainCards() {
   const info = section(
     "domainInfo",
     label("secDomainInfo", "Domain Cards"),
-    `${ruleText("ref.domainRules.reading")}${ruleText("ref.domainRules.swap")}
-    <div class="row">
-      <span class="label">Loadout slots</span>
-      <b class="number">${domainSlots()}</b>
-      <span class="hint">${withTip("Bonus slots", R.notes.domainLimit)}</span>${stepper("domainBonus", 0, 10, null, "Bonus loadout slots")}
+    `<div class="dom-bar">
+      <input class="write" type="search" id="domFind" placeholder="Find a card by name or word…" value="${escapeHtml(domQuery)}" aria-label="Find a card" autocomplete="off">
+      <select class="write" data-path="domSort" data-redraw="1" aria-label="Sort cards">${[["default", "My order"], ["level", "By level"], ["name", "By name"]].map(([v, l]) => `<option value="${v}"${(s.domSort || "default") === v ? " selected" : ""}>${l}</option>`).join("")}</select>
+      <span class="row"><span class="label">Loadout slots</span><b class="number">${domainSlots()}</b><span class="hint">${withTip("Bonus", R.notes.domainLimit)}</span>${stepper("domainBonus", 0, 10, null, "Bonus loadout slots")}</span>
+      <span class="row"><span class="label">Domains per row</span>${[1, 2, 3].map(n => `<button class="btn small outline" data-action="dom-cols" data-n="${n}" aria-pressed="${domPerRow() === n}">${n}</button>`).join("")}</span>
     </div>
-    <div class="row"><span class="label">Sort cards</span><select class="write" data-path="domSort" data-redraw="1" aria-label="Sort cards">${[["default", "My order (use ▲▼)"], ["level", "By level"], ["name", "By name"], ["loadout", "Loadout first"]].map(([v, l]) => `<option value="${v}"${(s.domSort || "default") === v ? " selected" : ""}>${l}</option>`).join("")}</select></div>
-    <div class="row"><span class="label">Domains per row</span>${[1, 2, 3].map(n => `<button class="btn small outline" data-action="dom-cols" data-n="${n}" aria-pressed="${domPerRow() === n}">${n}</button>`).join("")}</div>
-    ${(() => { const o = chosen.flatMap(n => (domainByName[n]?.cards || []).filter(c => !getField(`cardNotes.${dotless(n + "|" + c.name)}`)).map(c => `<option value="cardNotes.${escapeHtml(dotless(n + "|" + c.name))}">${escapeHtml(c.name)} (${escapeHtml(n)})</option>`)); return o.length ? `<div class="row"><span class="label">Notes</span><select class="write" data-card-note aria-label="Add a note to a card"><option value="">＋ Add a note to a card…</option>${o.join("")}</select></div>` : ""; })()}
-    ${inLoadout > domainSlots() ? `<div class="notice">You have more cards in your loadout than slots (${domainSlots()}).</div>` : ""}`,
+    <div class="hint" id="domFindN" role="status"></div>
+    ${inLoadout > domainSlots() ? `<div class="notice">You have more cards in your loadout than slots (${domainSlots()}).</div>` : ""}
+    ${tkFold("domRules", `${rbIco("book")} <b>How Domain cards work</b>`, ruleText("ref.domainRules.reading") + ruleText("ref.domainRules.swap"), editingRules, "quiet")}`,
     { notes: false, onBoard: false, extra: `<b>Loadout</b> ${inLoadout} of ${domainSlots()}` }
   );
 
@@ -16596,14 +16648,14 @@ function drawDomainCards() {
 
     const hue = d.color || `hsl(${(di * 47) % 360} 45% 38%)`;
     const order = (s.cardOrder?.[name]) || [];
-    const sortMode = /^(level|name|loadout)$/.test(s.domSort) ? s.domSort : "default";
+    const sortMode = /^(level|name)$/.test(s.domSort) ? s.domSort : "default";
     let idxs = d.cards.map((c, ci) => ci);
     if (sortMode === "level") idxs.sort((a, b) => d.cards[a].lv - d.cards[b].lv || a - b);
     else if (sortMode === "name") idxs.sort((a, b) => d.cards[a].name.localeCompare(d.cards[b].name));
-    else if (sortMode === "loadout") idxs.sort((a, b) => ((s.cards[name + "|" + d.cards[b].name] === "L") - (s.cards[name + "|" + d.cards[a].name] === "L")) || a - b);
     else if (order.length) idxs.sort((a, b) => { const ia = order.indexOf(d.cards[a].name), ib = order.indexOf(d.cards[b].name); return (ia < 0 ? 999 + a : ia) - (ib < 0 ? 999 + b : ib); });
     const lockedIdx = editingRules ? [] : idxs.filter(ci => d.cards[ci].lv > lv);
     const lockedList = lockedIdx.length ? `<details class="dom-locked"><summary><b>${lockedIdx.length} more card${lockedIdx.length === 1 ? "" : "s"}</b> unlock at higher Levels</summary>${lockedIdx.slice().sort((a, b) => d.cards[a].lv - d.cards[b].lv).map(ci => { const c = d.cards[ci]; return `<details class="dom-lk"><summary><span class="lk-lv">Lv ${escapeHtml(c.lv)}</span> <b>${escapeHtml(c.name)}</b> <span class="hint">${escapeHtml(c.type)}</span></summary><div class="lk-body">${ruleText(`domains.${di}.cards.${ci}.text`)}</div></details>`; }).join("")}</details>` : "";
+    const rest = [];   // cards you could swap in: one line each until you click
     const cards = idxs.filter(ci => !lockedIdx.includes(ci)).map((ci, pos) => {
       const c = d.cards[ci];
       const key = name + "|" + c.name;
@@ -16619,9 +16671,18 @@ function drawDomainCards() {
         : "";
 
       const onceC = /once (?:per|a) (session|scene|camp|day)/i.exec(c.text || "");
-      const cardExtras = locked ? "" : cardTracker(c, key) + `<div class="row card-extras">${onceC ? `<label class="row" style="gap:4px">${tickBox(`cardUsed.${dotless(key)}`, 0, "Used")}<span>${withTip("Used this " + onceC[1].toLowerCase(), "Once per " + onceC[1].toLowerCase() + ". Tick it when used.")}</span></label>` : ""}${sortMode === "default" ? `<button class="btn small outline" data-action="card-move" data-dn="${escapeHtml(name)}" data-cn="${escapeHtml(c.name)}" data-d="-1" aria-label="Move up">▲</button><button class="btn small outline" data-action="card-move" data-dn="${escapeHtml(name)}" data-cn="${escapeHtml(c.name)}" data-d="1" aria-label="Move down">▼</button>` : ""}</div>${(getField(`cardNotes.${dotless(key)}`) ? richBox(`cardNotes.${dotless(key)}`, { min: 0, placeholder: "Notes, what you chose, how you use it" }) : "")}`;
+      const cardExtras = locked ? "" : cardTracker(c, key) + `<div class="row card-extras">${onceC ? `<label class="row" style="gap:4px">${tickBox(`cardUsed.${dotless(key)}`, 0, "Used")}<span>${withTip("Used this " + onceC[1].toLowerCase(), "Once per " + onceC[1].toLowerCase() + ". Tick it when used.")}</span></label>` : ""}${sortMode === "default" ? `<button class="btn small outline" data-action="card-move" data-dn="${escapeHtml(name)}" data-cn="${escapeHtml(c.name)}" data-d="-1" aria-label="Move up">▲</button><button class="btn small outline" data-action="card-move" data-dn="${escapeHtml(name)}" data-cn="${escapeHtml(c.name)}" data-d="1" aria-label="Move down">▼</button>` : ""}${getField(`cardNotes.${dotless(key)}`) ? "" : notesBox(`cardNotes.${dotless(key)}`, "Add a note")}</div>${(getField(`cardNotes.${dotless(key)}`) ? richBox(`cardNotes.${dotless(key)}`, { min: 0, placeholder: "Notes, what you chose, how you use it" }) : "")}`;
+      const meta = `<span class="card-meta">Lv ${escapeHtml(c.lv)} · ${escapeHtml(c.type)} · <span title="${+c.recall >= 4 ? "Swap it in only at Make Camp or Enjoy Downtime" : +c.recall ? `Mid-Scene swap: ${escapeHtml(c.recall)} Strain` : "Mid-Scene swap: free"}">Recall ${escapeHtml(c.recall)}</span></span>`;
+      if (!editingRules && !locked && state !== "L" && !(state !== "X" && freeCard(c))) {
+        rest.push(shutBox(`card:${key}`, `domain-card${state === "X" ? " gone" : ""}`, `<span class="sh-t"><span class="card-name">${escapeHtml(c.name)}</span> ${meta}</span>${state === "X" ? '<span class="chip">Put away</span>' : `<button class="btn small outline card-add" data-action="card" data-key="${escapeHtml(key)}" data-v="L" aria-label="Add ${escapeHtml(c.name)} to your loadout">＋ Loadout</button>`}`,
+          `<div class="card-in"><div class="row card-costs">${costChips(c.text)}</div>
+          ${state === "X" ? `<div class="gone-note"><b>Put away for good.</b> <span class="hint">A card or effect removed this one permanently. It can't be swapped back in.</span> <button class="btn small outline" data-action="card" data-key="${escapeHtml(key)}" data-v="X">Bring it back</button></div>` : ""}
+          ${ruleText(`domains.${di}.cards.${ci}.text`)}${cardExtras}
+          ${state === "X" ? "" : `<div><button class="btn small outline" data-action="card" data-key="${escapeHtml(key)}" data-v="X" data-tip="For cards that say they're gone for good once used. It leaves your loadout and can't be swapped back in.">Put away</button></div>`}</div>`, false, ` style="--dc:${hue}"`));
+        return "";
+      }
       return `<div class="domain-card ${locked ? "locked" : ""} ${state === "L" ? "in-loadout" : ""} ${state === "X" ? "gone" : ""}" style="--dc:${hue}">
-        <div class="card-top"><span class="card-name">${escapeHtml(c.name)}</span><span class="card-meta">Lv ${escapeHtml(c.lv)} · ${escapeHtml(c.type)} · <span title="${+c.recall >= 4 ? "Swap it in only at Make Camp or Enjoy Downtime" : +c.recall ? `Mid-Scene swap: ${escapeHtml(c.recall)} Strain` : "Mid-Scene swap: free"}">Recall ${escapeHtml(c.recall)}</span></span></div>
+        <div class="card-top"><span class="card-name">${escapeHtml(c.name)}</span>${meta}</div>
         ${locked ? "" : `<div class="row card-costs">${costChips(c.text)}</div>`}
         ${locked
           ? `<div class="hint">Reach Level ${c.lv} to take this card.</div>`
@@ -16640,26 +16701,27 @@ function drawDomainCards() {
     return section(
       "dom-" + name,
       `<span class="dom-title" style="--dc:${hue};--dt:${lightHue(hue) ? "#1d1410" : "#fff"}">${escapeHtml(d.name)}</span>`,
-      `<div class="dom-strip" style="--dc:${hue};--dt:${lightHue(hue) ? "#1d1410" : "#fff"}">${ruleText(`domains.${di}.desc`)}</div><div class="dom-grid">${cards}</div>${lockedList}`
+      `<div class="dom-strip" style="--dc:${hue};--dt:${lightHue(hue) ? "#1d1410" : "#fff"}">${ruleText(`domains.${di}.desc`)}</div>${cards ? `<div class="dom-grid">${cards}</div>` : `<div class="hint keep">None of these cards are in your loadout.</div>`}${rest.length ? shutH(rest.length, `card${rest.length > 1 ? "s" : ""} not in your loadout`) + `<div class="dom-rows">${rest.join("")}</div>` : ""}${lockedList}`
       + (editingRules ? `<button class="gm-btn" data-action="card-add" data-d="${di}">＋ Add a card to ${escapeHtml(d.name)}</button>` : ""),
       { notes: false, onBoard: false }
     );
   };
 
-  const otherCards = s.other.map((o, i) =>
-    `<div class="domain-card ${o.st === "L" ? "in-loadout" : ""}">
-      <div class="row" style="flex-wrap:wrap">
+  const otherCards = s.other.map((o, i) => {
+    const on = o.st === "L", body = `<div class="row" style="flex-wrap:wrap">
         ${textBox(`other.${i}.name`, 'maxlength="60" placeholder="Card name" style="flex:1 1 100%"')}
         <span class="hint">Lv</span>${numberBox(`other.${i}.lv`)}
         ${textBox(`other.${i}.type`, 'maxlength="60" placeholder="Type" style="flex:1;min-width:120px"')}
         <button class="remove" data-action="remove-row" data-list="other" data-i="${i}" aria-label="Remove">×</button>
       </div>
       <div class="choice">
-        <button data-action="other-card" data-i="${i}" data-v="${o.st === "L" ? "V" : "L"}" aria-pressed="${o.st === "L"}">${o.st === "L" ? "In your loadout" : "Add to loadout"}</button>
+        <button data-action="other-card" data-i="${i}" data-v="${on ? "V" : "L"}" aria-pressed="${on}">${on ? "In your loadout" : "Add to loadout"}</button>
       </div>
-      ${richBox(`other.${i}.text`, { min: 60, placeholder: "What it does" })}
-    </div>`
-  ).join("");
+      ${richBox(`other.${i}.text`, { min: 60, placeholder: "What it does" })}`;
+    // A card you're still writing stays open.
+    return on || !String(o.name || "").trim() || !String(o.text || "").trim() ? `<div class="domain-card${on ? " in-loadout" : ""}">${body}</div>`
+      : shutBox(`other:${o.name}`, "domain-card", `<span class="sh-t"><span class="card-name">${escapeHtml(o.name)}</span> <span class="card-meta">Lv ${escapeHtml(o.lv ?? 0)}${o.type ? " · " + escapeHtml(o.type) : ""}</span></span>`, `<div class="card-in">${body}</div>`);
+  }  ).join("");
 
   const other = section(
     "otherCards",
@@ -16736,7 +16798,8 @@ function movesRefHtml() {
 
 /** One group Move. With a `st` (the group's own state) it gets its ticks; without, it's just the rules. */
 function specMoves(gi, ci, cat, st, pre) {
-  return cat.moves.map((m, i) => grpMoveHtml(gi, ci, i, m, st, pre)).join("");
+  const all = cat.moves.map((m, i) => [grpMoveHtml(gi, ci, i, m, st, pre), !st || editingRules || !!getField(`${pre}.moves.${i}.have`)]), rest = all.filter(x => !x[1]);
+  return all.filter(x => x[1]).map(x => x[0]).join("") + (rest.length ? shutH(rest.length, `Move${rest.length > 1 ? "s" : ""} the group doesn't have`) + rest.map(x => x[0]).join("") : "");
 }
 
 function mascotBits(m, mi, st, pre) {
@@ -16756,10 +16819,10 @@ function grpMoveHtml(gi, ci, mi, m, st, pre) {
   if (st && mi === 0 && getField(`${pre}.moves.${mi}.have`) == null) setField(`${pre}.moves.${mi}.have`, 1);
   const ms = st ? (getField(`${pre}.moves.${mi}`) || {}) : {};
   const used = st && once ? `<label class="row used-row" style="gap:4px">${tickBox(`${pre}.moves.${mi}.used`, 0, "Used")}<span>${withTip("Used this " + once[1].toLowerCase(), "Once per " + once[1].toLowerCase() + ". Tick it when used. Clear it when the " + once[1].toLowerCase() + " ends.")}</span></label>` : "";
-  return `<div class="path-move ${st && !ms.have ? "off" : ""}">`
-    + `<div class="pm-head">${st ? tickBox(`${pre}.moves.${mi}.have`, 0, "Have this Move") : ""}<span class="pm-name">${escapeHtml(stripMarks(m.name))}</span>`
+  const head = `<div class="pm-head">${st ? tickBox(`${pre}.moves.${mi}.have`, 0, "Have this Move") : ""}<span class="pm-name">${escapeHtml(stripMarks(m.name))}</span>`
     + (mi === 0 ? `<span class="chip">Starting Move</span>` : "")
-    + used + `</div><div class="pm-body">${ruleText(`${base}.text`)}${grpExtras(m, mi, st, pre)}${mascotBits(m, mi, st, pre)}</div></div>`;
+    + used + `</div>`, extra = grpExtras(m, mi, st, pre) + mascotBits(m, mi, st, pre), body = `<div class="pm-body">${ruleText(`${base}.text`)}${extra}</div>`;
+  return st && !ms.have && !editingRules ? shutBox(`grp:${pre}|${mi}`, "path-move off", head, body) : `<div class="path-move ${st ? (ms.have ? "own" : "off") : ""}">${head}${body}</div>`;
 }
 /** Numbers a group Move asks you to keep: Coin in the Chest, Renown (2, or 3 when taken again). */
 function grpExtras(m, mi, st, pre) {
@@ -19413,6 +19476,7 @@ function render({ top = false } = {}) {
     if (isRO()) main.querySelectorAll("input,textarea,select,button[data-action]").forEach(e => { if (!e.closest("[data-keep]")) e.disabled = true; });
   }
   if (tab === "rules" && rulesQuery) applyRulesFilter();
+  if (tab === "domains" && domQuery) applyDomFind();
   if (tab === "rules" && rbQuery) rbShowHits();
   main.querySelectorAll(".dom-title").forEach(t => {
     const h = t.closest(".section-head"); if (!h) return;
@@ -20240,12 +20304,6 @@ document.addEventListener("click", e => {
       changed(true);
       break;
     case "art-pick": artPick[currentId + el.dataset.k] = el.dataset.v; render(); break;
-    case "xhide": {
-      const sh = sheet(); sh.xhide = sh.xhide || {};
-      sh.xhide[el.dataset.k] = !sh.xhide[el.dataset.k];
-      changed(true);
-      break;
-    }
     case "extra-from-del":
       s.extraFrom = (s.extraFrom || []).filter(id => id !== el.dataset.id);
       changed(true);
@@ -23606,9 +23664,9 @@ async function start() {
 }
 
 // Printing shows every result of every Move.
-addEventListener("beforeprint", () => document.querySelectorAll("details.mv-row:not([open])").forEach(d => { d.dataset.shut = 1; d.open = true; }));
+addEventListener("beforeprint", () => document.querySelectorAll("details:is(.mv-row, .shut):not([open])").forEach(d => { d.dataset.shut = 1; d.open = true; }));
 addEventListener("afterprint", () => document.querySelectorAll("details.mv-row[data-shut]").forEach(d => { delete d.dataset.shut; d.open = false; }));
-document.addEventListener("input", e => { if (e.target.dataset.rbSearch) { rbQuery = e.target.value; rbShowHits(); return; } if (e.target.id === "rulesFind") { rulesQuery = e.target.value; applyRulesFilter(); } });
+document.addEventListener("input", e => { if (e.target.dataset.rbSearch) { rbQuery = e.target.value; rbShowHits(); return; } if (e.target.id === "domFind") { domQuery = e.target.value; applyDomFind(); } if (e.target.id === "rulesFind") { rulesQuery = e.target.value; applyRulesFilter(); } });
 start();
 
 /* ---- Drag character tags to reorder them ---- */
