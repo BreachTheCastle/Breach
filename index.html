@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798706177764">
+<meta name="bh-build" content="1798708372981">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2069,88 +2069,15 @@ body.playing .topbar { padding-bottom: 7px; }
 .tv-pickrow > i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 5px; font: 700 14px/1 var(--serif); }
 .tv-pickrow > b { min-width: 0; overflow-wrap: anywhere; } .tv-pickrow > span { margin-left: auto; font-size: 12.5px; color: var(--muted); text-align: right; }
 .tv-pickrow[aria-checked="true"] > i { background: var(--accent); color: var(--paper); } .tv-pickrow[aria-checked="false"] > b { opacity: .6; } .tv-pickrow:hover { background: var(--tint); }
-/* ---------- Reading: a locked sheet looks printed ---------- */
-body.viewing #main .lk-f { background: none !important; border-color: transparent !important; box-shadow: none !important; padding-left: 0; padding-right: 0; resize: none; color: inherit; opacity: 1; cursor: default; outline: none; -webkit-text-fill-color: currentColor; }
-body.viewing #main select.lk-f { appearance: none; -webkit-appearance: none; background-image: none !important; text-overflow: ellipsis; font-weight: 700; }
-body.viewing #main textarea.lk-f { min-height: 0; padding-top: 2px; padding-bottom: 2px; }
-body.viewing #main .lk-none, body.viewing #main [data-section="levels"] .stepper:has([data-path="level"]) { display: none !important; }
-body.viewing #main .lk-r { border-color: transparent; padding-left: 0; cursor: default; min-height: 0 !important; } body.viewing #main .lk-r .rich-pen { display: none; }
-body.viewing #main .lk-b { cursor: default; } body.viewing #main .stepper:has(.lk-b) button { display: none; }
-body.viewing #main :is(.add-btn, .remove, .add-notes, .plus-step:has(.lk-b), .path-tools, .stat-build, [data-action="add-row"], [data-action="remove-row"], [data-action="arrange"], [data-action$="-add"]:not([data-action^="tk"]), [data-action$="-del"], [data-action="browse-talents"], [data-action="e2-train-adv"], [data-action="e2-sb-open"], [data-action="change-class"], [data-action="e2-version-open"], [data-action="rel-sort"], [data-action="path-create"], [data-action="toggle-adv"], [data-card-note], #newCTag, .notice-row:has(#addExtraFrom), .look-idea, .sd-look, .sd-move, .xnotes, .xown:not(:has(.move-row)), .path-spend-row) { display: none !important; }
-body.viewing #main .stepper:has(.lk-b) { background: none; border-color: transparent; font-weight: 700; color: inherit; } body.viewing #main .stepper:has(.lk-b) > span { color: inherit; background: none; }
-body.viewing #main .sheet-toolbar > .hint { display: none; }
-
-/* ---------- The bar at the bottom ---------- */
-.track-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 29; display: flex; align-items: center; gap: 6px; padding: 6px 10px; background: var(--class); color: var(--on-class); box-shadow: 0 -2px 12px rgba(0,0,0,.28); border-top: 2px solid var(--gold, #c9a24b); } .track-bar[hidden] { display: none; }
-[data-look] .track-bar { background: var(--lk-top); color: #fff; }
-.tb-in { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 16px; max-height: 132px; overflow-y: auto; }
-.tb-part { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; font-size: 15px; } .tb-part > b { font: 700 14.5px var(--caps); letter-spacing: .03em; } .tb-part small { font-size: 13px; opacity: .88; }
-.tb-part .pip { border-color: currentColor; } .tb-part .pip[aria-pressed="true"] { background: currentColor; } .tb-part .stepper { color: var(--ink); }
-.track-bar .st-box { --st: #f0a04b; width: 30px; height: 26px; background: rgba(255,255,255,.12); } .track-bar .st-box[aria-pressed="true"] { background: var(--st); }
-.tb-blood button, .tb-use, .tb-scene, .tb-fold { min-height: 32px; padding: 3px 10px; border: 1.5px solid currentColor; border-radius: 8px; background: rgba(255,255,255,.1); color: inherit; font: 600 14.5px/1.15 var(--serif); cursor: pointer; }
-.tb-blood button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .tb-blood button { display: inline-flex; align-items: center; gap: 6px; max-width: 170px; text-align: left; opacity: .8; } .tb-blood i { flex: none; width: 11px; height: 15px; background: var(--k); clip-path: polygon(50% 0, 100% 30%, 85% 75%, 50% 100%, 15% 75%, 0 30%); box-shadow: 0 0 0 2px #fff; } .tb-blood button[aria-pressed="true"] { background: #fff; color: #1d1410; opacity: 1; }
-.tb-use[aria-pressed="true"] { opacity: .5; text-decoration: line-through; border-style: dashed; } .tb-scene { background: #e3b64d; border-color: transparent; color: #1d1410; font-weight: 700; } .tb-fold { flex: none; align-self: flex-start; padding: 3px 8px; border-color: transparent; background: none; font-size: 12px; }
-html:has(.has-bar) { scroll-padding-bottom: calc(var(--trk, 60px) + 8px); } .has-bar .page { padding-bottom: calc(var(--trk, 60px) + 16px) !important; } .has-bar #roller { bottom: calc(var(--trk, 60px) + 8px) !important; max-height: calc(100dvh - var(--trk, 60px) - 22px) !important; } .has-bar .topbar .save-status.toast { bottom: calc(var(--trk, 60px) + 8px) !important; }
-.bar-fold .track-bar { left: auto; right: 14px; border-radius: 10px 10px 0 0; }
-@media (max-width: 700px) {
-  .tb-in { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .tb-in > * { flex: none; } .tb-part { flex-wrap: nowrap; } .tb-in::-webkit-scrollbar { display: none; } .track-bar { padding: 6px 4px 6px 8px; } .tb-blood button, .tb-use, .tb-scene { min-height: 38px; white-space: nowrap; } .tb-blood button { overflow: hidden; } .track-bar .st-box { width: 32px; height: 32px; }
-  .tb-in { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 26px), transparent); padding-right: 20px; }
-  body.playing .tb-strain { display: none; } .bar-fold .track-bar { left: auto; right: 0; } .bar-fold .tb-in { -webkit-mask-image: none; mask-image: none; padding-right: 0; }
-}
-body.viewing #main .xtools { margin-bottom: 4px; }
-
 /* ---------- Class lists by what each option is for ---------- */
-.art-group h3 { margin: 12px 0 2px; font: 700 16px var(--caps); letter-spacing: .03em; color: var(--accent); }
+.art-group h3 { margin: 14px 0 2px; font: 700 16px var(--caps); letter-spacing: .03em; color: var(--accent); }
 .art-chips { margin: 8px 0 2px; }
-.move-row.art-row { display: grid; grid-template-columns: 26px minmax(120px, 30%) minmax(0, 1fr); gap: 2px 10px; align-items: start; } .art-row > .once-row { grid-column: 3; }
-.art-text { min-width: 0; cursor: pointer; } .art-row:not(.open) .art-text .rules, .art-row:not(.open) .art-text > :not(.art-note) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; } .art-row:not(.open) .art-note { display: none; } .art-row:not(.open) .art-text :is(p, ul), .art-text p:first-child { margin: 0; }
+.move-row.art-row { display: grid; grid-template-columns: 26px minmax(120px, 26%) minmax(0, 1fr); gap: 2px 10px; align-items: start; } .art-row > .once-row { grid-column: 3; }
+.art-text { min-width: 0; } .art-text p:first-child { margin-top: 0; }
 .art-note { margin-top: 4px; padding-left: 10px; border-left: 3px solid var(--accent); }
 @media (max-width: 700px) { .move-row.art-row { grid-template-columns: 26px minmax(0, 1fr); } .art-row > .art-text, .art-row > .once-row { grid-column: 2; } }
 
-/* ---------- Domain cards as a table ---------- */
-.dom-table { width: 100%; border-collapse: collapse; font-size: 16.5px; } .dom-table th { padding: 0; border-bottom: 2px solid var(--accent); text-align: left; } .dom-table th button { width: 100%; padding: 6px 8px; border: 0; background: none; color: var(--accent); font: 700 14.5px var(--caps); letter-spacing: .03em; text-align: inherit; cursor: pointer; white-space: nowrap; } .dom-table th.dt-n { text-align: center; } .dom-table th.dt-go { text-align: right; }
-.dt-row > td { padding: 2px 8px; border-bottom: 1px solid var(--rule); } .dt-row > td:first-child { padding: 0; border-left: 5px solid var(--dc); } .dt-row.on > td { background: color-mix(in srgb, var(--dc) 13%, var(--paper)); } .dt-row.gone { opacity: .55; } .dt-row:hover > td { background: color-mix(in srgb, var(--dc) 18%, var(--paper)); }
-.dt-card button { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; width: 100%; min-height: 42px; padding: 6px 10px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; align-content: center; } .dt-card b { font-size: 17.5px; } .dt-card small { font-size: 13.5px; color: var(--muted); } .dt-row.open .dt-card b { text-decoration: underline; text-underline-offset: 3px; }
-.dt-sm { display: none; } .dt-dom { font-weight: 700; color: color-mix(in srgb, var(--dc) 75%, var(--ink)); } .dt-n { width: 74px; text-align: center; font-variant-numeric: tabular-nums; } .dt-go { width: 118px; text-align: right; } .dt-full > td { padding: 8px 0 14px; } .dt-full .domain-card { margin: 0; }
-.dom-how { margin-top: 10px; } .dom-how > summary { cursor: pointer; font-weight: 700; } .dom-slots:empty { display: none; }
-@media (max-width: 700px) { .dom-table .dt-dom { display: none; } .dt-sm { display: inline; } .dt-n { width: 50px; } .dt-row > td.dt-n { padding: 2px; } .dt-go { width: 88px; } .dom-table th button { padding: 6px 4px; font-size: 13px; } .dt-card small { flex-basis: 100%; } }
-
-/* ---------- Moves: names until you tap one ---------- */
-.rc-open { flex: 1 1 auto; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .rc-open .rc-name::after { content: " ▸"; font-size: .7em; opacity: .7; } .e2-move.open .rc-name::after { content: " ▾"; } .e2-move:not(.open) { padding-bottom: 6px; } .e2-move:not(.open) .rc-head { margin-bottom: 0; }
-
 .play-dock { display: none; }
-/* ---------- Paths as a skill tree, and the Scion's crystal ---------- */
-.tr-tree { position: relative; margin: 14px 0 4px; display: grid; gap: 14px; }
-.tr-tree::before { content: ""; position: absolute; left: calc(50% - 1.5px); top: 30px; bottom: 60px; width: 3px; background: color-mix(in srgb, var(--accent) 35%, var(--paper)); }
-.tr-row { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 150px)); justify-content: center; }
-.tr-node { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; padding: 0 3px 4px; border: 0; background: none; color: var(--ink); font: 600 15px/1.2 var(--serif); cursor: pointer; }
-.tr-row .tr-node::before { content: ""; position: absolute; top: 26px; left: 0; right: 0; height: 3px; background: color-mix(in srgb, var(--accent) 35%, var(--paper)); }
-.tr-row .tr-node:first-child::before { left: 50%; } .tr-row .tr-node:last-child::before { right: 50%; }
-.tr-node > i { position: relative; display: grid; place-items: center; width: 54px; height: 54px; border: 3px solid color-mix(in srgb, var(--accent) 45%, var(--paper)); border-radius: 50%; background: var(--paper); color: #fff; font: 400 24px/1 var(--serif); font-style: normal; }
-.tr-node.root > i { width: 66px; height: 66px; font-size: 30px; } .tr-node.root::before { display: none; }
-.tr-node.own > i { border-color: var(--gold, #c9a24b); background: radial-gradient(circle at 35% 28%, color-mix(in srgb, var(--accent) 60%, #fff), var(--accent) 62%); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 16px color-mix(in srgb, var(--accent) 55%, transparent); }
-.tr-node.used > i { filter: saturate(.35) brightness(.8); }
-.tr-node > b { position: relative; padding: 0 3px; background: var(--paper); overflow-wrap: anywhere; hyphens: auto; font-weight: 700; } .tr-node:not(.own) > b { color: var(--muted); font-weight: 500; }
-.tr-node:hover > i { border-color: var(--accent); } .tr-node[aria-pressed="true"] > i { outline: 3px solid var(--ink); outline-offset: 3px; } .tr-node[aria-pressed="true"] > b { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-.tr-adv { position: relative; display: flex; gap: 5px; margin-top: -14px; padding: 2px 4px; }
-.tr-adv s, .tr-key s { display: inline-block; width: 11px; height: 11px; border: 2px solid var(--accent); background: var(--paper); transform: rotate(45deg); } .tr-adv s.on, .tr-key s.on { background: var(--gold, #c9a24b); } .tr-node:not(.own) .tr-adv s { border-color: color-mix(in srgb, var(--accent) 45%, var(--paper)); }
-.tr-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; margin-bottom: 8px; font-size: 13.5px; color: var(--muted); } .tr-key s { width: 9px; height: 9px; margin-right: 4px; }
-.tr-card .path-move { border-width: 2px; border-color: var(--accent); }
-.gem-panel { margin: 10px 0 6px; padding: 12px 14px; border: 2px solid var(--k); border-radius: 12px; background: color-mix(in srgb, var(--k) 6%, var(--paper)); }
-.gem-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.gem-tabs button { flex: 1 1 140px; min-width: 0; min-height: 50px; padding: 6px 10px; border: 2px solid var(--k); border-radius: 9px; background: var(--paper); color: var(--ink); font: 600 15px/1.2 var(--serif); text-align: left; cursor: pointer; } .gem-tabs button b { display: block; overflow-wrap: anywhere; font-size: 16.5px; } .gem-tabs button small { font-size: 13px; opacity: .85; }
-.gem-tabs button[aria-pressed="true"] { background: color-mix(in srgb, var(--k) 86%, #000); color: #fff; }
-.gem-main { display: grid; grid-template-columns: minmax(96px, 170px) minmax(0, 1fr); gap: 16px; align-items: center; } .gem { width: 100%; height: auto; display: block; }
-.gem-say h3 { margin: 0 0 6px; font: 700 23px/1.15 var(--caps); color: color-mix(in srgb, var(--k) 78%, var(--ink)); overflow-wrap: anywhere; }
-.gem-ways { display: grid; gap: 3px; margin: 0; font-size: 17px; line-height: 1.35; } .gem-ways > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 8px; } .gem-ways dt { font-weight: 800; } .gem-ways dd { margin: 0; overflow-wrap: anywhere; } .gem-ways small { margin-left: 4px; padding: 1px 8px; border: 1px solid var(--k); border-radius: 9px; font-size: 13px; white-space: nowrap; }
-.gem-line { margin: 6px 0 0; font-size: 16px; line-height: 1.4; } .gem-write { display: grid; gap: 8px; }
-.gem-gift { margin-top: 10px; padding: 8px 12px; border-left: 4px solid var(--k); background: var(--paper); font-size: 16px; line-height: 1.45; } .gem-gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; } .gem-gh > b { font-size: 18px; } .gem-gift .gift-text p, .gem-rest .gift-text p { margin: 2px 0; }
-.gift-mine { margin-top: 4px; white-space: pre-line; } .gift-mine p { margin: 2px 0; }
-.gem-rest { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-top: 10px; font-size: 16px; } .gem-rest details[open] { flex: 1 1 100%; } .gem-rest summary { display: inline-block; padding: 4px 12px; border: 2px solid var(--k); border-radius: 999px; background: var(--paper); font-weight: 700; cursor: pointer; list-style: none; } .gem-rest summary::-webkit-details-marker { display: none; } .gem-rest details > div { margin-top: 5px; padding: 4px 12px; border-left: 4px solid var(--rule); }
-.gem-scene { margin-top: 12px; padding-top: 10px; border-top: 1px solid color-mix(in srgb, var(--k) 45%, transparent); display: grid; gap: 7px; } .gem-sh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; } .gem-strain { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .gem-strain .st-box { --st: #b35c12; width: 34px; height: 26px; }
-.gem-use { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 16px; } .gem-use label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; } .gem-use > span { flex: 1 1 200px; min-width: 0; } .gem-use select { flex: 1 1 100%; } .gem-use .gift-text { flex: 1 1 100%; }
-.rb-move .rc-open { pointer-events: none; } .rb-move .rc-open .rc-name::after { content: none !important; }
-@media (max-width: 700px) { .gem-panel { padding: 10px; } .gem-main { grid-template-columns: minmax(0, 1fr); gap: 6px; } .gem { width: 118px; margin: 0 auto; } .gem-say h3 { text-align: center; } .tr-node { font-size: 14px; } .tr-node > i { width: 48px; height: 48px; } .tr-row .tr-node::before { top: 23px; } .paths-grid { grid-template-columns: minmax(0, 1fr) !important; } }
 @media (max-width: 900px) { .tv-grid { grid-template-columns: minmax(0, 1fr); } .tv-side, .tv-mainc { display: contents; } .tv-late { order: 1; } }
 @media (max-width: 700px) {
   .tv-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2485,7 +2412,7 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
 .book-chk { display: flex !important; flex-direction: row !important; gap: 6px; align-items: center; white-space: nowrap; } .book-chk input { width: auto !important; margin: 0 !important; flex: none; }
 .book-grid input[type=range] { width: 100%; accent-color: var(--class, #5b1a1a); }
 #musicBtn.muted { opacity: .6; }
-.top-more{position:relative}.top-more>summary{list-style:none;cursor:pointer}.top-more>summary::-webkit-details-marker{display:none}.top-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:grid;gap:6px;min-width:190px;padding:10px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.top-menu .top-btn{width:100%;text-align:left;color:var(--ink,#222);background:transparent;border-color:var(--rule,#ccc)}.top-menu-h{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-top:4px}
+.top-more{position:relative}.top-more>summary{list-style:none;cursor:pointer}.top-more>summary::-webkit-details-marker{display:none}.top-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:60;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:6px 12px;width:min(680px,calc(100vw - 20px));max-height:calc(100dvh - var(--mt,60px) - 10px);overflow-y:auto;overscroll-behavior:contain;padding:10px;background:var(--paper);border:1px solid var(--rule);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.25)}.top-menu-g{display:grid;gap:6px;min-width:0}@media (max-width:700px){.top-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.tm-char{grid-row:1/3}}.top-menu .top-btn{width:100%;text-align:left;color:var(--ink,#222);background:transparent;border-color:var(--rule,#ccc)}.top-menu-h{color:var(--muted);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-top:4px}
 .note-page{border-left:6px solid var(--nc);background:color-mix(in srgb,var(--nc) 10%,transparent);border-radius:8px;padding:6px 8px;margin-top:8px}.note-head{gap:6px;align-items:center}.note-color{width:34px;height:28px;padding:0;border:none;background:none;cursor:pointer}
 .look-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:6px 0}.look-f{align-content:start}.look-f textarea{width:100%}.look-h{justify-content:space-between;flex-wrap:nowrap;gap:6px}.look-idea{width:auto;max-width:80px;text-align-last:right;border:0;background:none;color:var(--accent);font:inherit;font-size:13px;cursor:pointer}.look-idea option{background:var(--paper);color:var(--ink)}
 .npb-out{border:2px solid var(--accent);border-radius:8px;padding:8px 12px;margin:8px 0;background:var(--cell)}
@@ -2602,7 +2529,7 @@ button.top-btn.ico { width: auto; height: auto; overflow: visible; }
   @page { margin: 12mm; }
   :root { --paper: #fff !important; }
   body { background: #fff !important; }
-  .topbar, .play-dock, .track-bar, .tabs, .glance, .session-bar, #roller, .creation-guide, .popover, .add-btn, .add-notes, .section-toggle::before, .drag-handle, .resize-grip, [data-action="layout-toggle"], .hp-tools, select#pinMoveSel, select#scarAdd, select#addPath, .toolbar, .row:has(> [data-action="play-toggle"]), .notice, #status { display: none !important; }
+  .topbar, .play-dock, .tabs, .glance, .session-bar, #roller, .creation-guide, .popover, .add-btn, .add-notes, .section-toggle::before, .drag-handle, .resize-grip, [data-action="layout-toggle"], .hp-tools, select#pinMoveSel, select#scarAdd, select#addPath, .toolbar, .row:has(> [data-action="play-toggle"]), .notice, #status { display: none !important; }
   #main { zoom: 1 !important; padding: 0 !important; }
   .board > [data-section], .banner { break-inside: avoid; box-shadow: none !important; }
   .section, .banner { border: 1px solid #999 !important; }
@@ -3580,14 +3507,13 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
     <div class="top-controls">
       <span class="top-group top-who"><select class="top-select" id="charSel" aria-label="Character"></select><button class="top-btn" id="newChar" title="Make a new character">＋<span class="tl"> New</span></button></span>
       <span class="top-group" role="group" aria-label="Undo and redo"><button class="top-btn ico" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled>↶<span class="tl"> Undo</span></button><button class="top-btn ico" id="redoBtn" title="Redo (Ctrl+Y)" aria-label="Redo" disabled>↷<span class="tl"> Redo</span></button></span>
-      <span class="top-group" role="group" aria-label="Tools"><button class="top-btn" id="playBtn" aria-pressed="false" title="Play mode: one screen with your HP, Strain, dice and Moves"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="tl"> Play</span></button><button class="top-btn" id="editBtn" aria-pressed="false" hidden>✎<span class="tl"> Edit</span></button><button class="top-btn" id="rollBtn" title="Dice roller: narrative dice pools, and any other dice"><svg class="ico" aria-hidden="true"><use href="#i-die"/></svg><span class="tl"> Roll</span></button><button class="top-btn" id="looksBtn" title="Looks and effects: change the style of the whole site, page changes, click effects, backgrounds, sound and music"><svg class="ico" aria-hidden="true"><use href="#i-look"/></svg><span class="tl"> Looks</span></button><button class="top-btn" id="searchBtn" title="Search everything (Ctrl+K)"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="tl"> Search</span></button><button class="top-btn" id="readBtn" title="Hide empty boxes, buttons, hints and unchosen options, so you only read what's written"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span class="tl"> Reading</span></button><button class="top-btn ico" id="musicBtn" title="Music on or off" aria-label="Music" aria-pressed="false">♪<span class="tl"> Music</span></button></span>
+      <span class="top-group" role="group" aria-label="Tools"><button class="top-btn" id="playBtn" aria-pressed="false" title="Play mode: one screen with your HP, Strain, dice and Moves"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg><span class="tl"> Play</span></button><button class="top-btn" id="rollBtn" title="Dice roller: narrative dice pools, and any other dice"><svg class="ico" aria-hidden="true"><use href="#i-die"/></svg><span class="tl"> Roll</span></button><button class="top-btn" id="looksBtn" title="Looks and effects: change the style of the whole site, page changes, click effects, backgrounds, sound and music"><svg class="ico" aria-hidden="true"><use href="#i-look"/></svg><span class="tl"> Looks</span></button><button class="top-btn" id="searchBtn" title="Search everything (Ctrl+K)"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg><span class="tl"> Search</span></button><button class="top-btn" id="readBtn" title="Hide empty boxes, buttons, hints and unchosen options, so you only read what's written"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg><span class="tl"> Reading</span></button><button class="top-btn ico" id="musicBtn" title="Music on or off" aria-label="Music" aria-pressed="false">♪<span class="tl"> Music</span></button></span>
     </div>
     <div class="save-status" id="status" role="status">Loading…</div>
     <div class="top-controls top-end">
       <details class="top-more"><summary class="top-btn" title="Files, display, editing and downloads">⋯ More</summary>
         <div class="top-menu">
-      <button class="top-btn" id="dlBtn" title="Download the newest version of the sheet and your characters">⬇ Download</button>
-      <a class="top-btn" id="appLink" href="app.html" title="Put Brightheart on this computer or phone, so it opens like an app" style="text-decoration:none">Get the app</a>
+          <div class="top-menu-g tm-char">
           <div class="top-menu-h">Character</div>
       <button class="top-btn" id="expChar" title="Save your character as a file">Export</button>
       <label class="top-btn" for="impFile" title="Load a character file">Import</label>
@@ -3597,15 +3523,22 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
       <button class="top-btn" data-action="history" title="Go back to an earlier version of this character"><svg class="ico" aria-hidden="true"><use href="#i-history"/></svg> Sheet history…</button>
       <button class="top-btn" data-action="change-class" title="Switch to another class, keeping everything else">⇄ Change class</button>
       <button class="top-btn" id="delChar" title="Delete this character for good"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg> Delete character</button>
+          </div>
+          <div class="top-menu-g tm-file">
+      <button class="top-btn" id="dlBtn" title="Download the newest version of the sheet and your characters">⬇ Download</button>
+      <a class="top-btn" id="appLink" href="app.html" title="Put Brightheart on this computer or phone, so it opens like an app" style="text-decoration:none">Get the app</a>
           <div class="top-menu-h">Edit</div>
       <button class="top-btn" id="custBtn" title="Change any text, for this character only">✎ Customize text</button>
       <button class="top-btn" id="gmBtn">Edit Rules</button>
+          </div>
+          <div class="top-menu-g tm-show">
           <div class="top-menu-h">Display</div>
       <button class="top-btn" id="themeBtn" title="Switch between light, dark and automatic colours">◐ Auto</button>
       <span class="top-btn txt-size" role="group" aria-label="Text size"><button class="top-btn" id="txtDown" title="Smaller text" aria-label="Smaller text">A−</button><span id="txtVal">100%</span><button class="top-btn" id="txtUp" title="Bigger text" aria-label="Bigger text">A+</button></span>
       <button class="top-btn" id="bookBtn" title="Page turns, marking effects, sound and music"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg> Looks, effects &amp; colour…</button>
       <button class="top-btn" id="compactBtn" aria-pressed="false" title="Compact reading: hides the extra explanations so only names and what Moves do remain">☰ Compact</button>
       <button class="top-btn" id="extrasBtn" aria-pressed="false" title="Shows the buttons that add things beyond your class: extra Feats, Talents, Conditions and Cunning Skills, and higher limits. What you already added always shows.">＋ Extras: off</button>
+          </div>
         </div>
       </details>
     </div>
@@ -3623,12 +3556,11 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
   </nav>
 </header>
 <div id="playDock" class="play-dock" role="group" aria-label="HP, Strain and dice" hidden></div>
-<div id="trackBar" class="track-bar" role="group" aria-label="What you can still use" hidden></div>
 <nav class="jump-row jump-rail" id="jumpRow" aria-label="Jump to a part of the sheet" hidden></nav>
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798706177764"></script>
+<script src="rules.js?v=1798708372981"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4763,7 +4695,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798706177764"></script>
+<script src="cloud.js?v=1798708372981"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6308,8 +6240,6 @@ function resetUsed(level) {
       if (ms.used && usedScope(m?.text) <= level) { delete ms.used; n++; }
       if (ms.advUsed0 && usedScope(m?.advText) <= level) { delete ms.advUsed0; n++; }
     }
-    if (p.vein) p.vein = "";
-    if (+p.unyield) { p.unyield = 0; n++; }
   });
   // Self-Driven Gadgets get their Resist tokens back every Scene.
   for (const g of Object.values(s.move?.gad || {})) if (g?.np?.used && Object.values(g.np.used).some(v => +v)) { g.np.used = {}; n++; }
@@ -7663,7 +7593,7 @@ const LIST_FOR = {
   "alchemist|0": [["Hit harder", ["Elemental Charge", "Shrapnel", "Wide Burst"]], ["Protect", ["Careful Blast", "Healing Mist"]], ["Hold them back", ["Flashpowder", "Itching Dust", "Smoke Cloud", "Tar Bomb", "Thunderclap"]], ["Trick", ["Field Alchemy", "Long Fuse"]]],
   "crafter|0": [["Weapons", ["Balanced", "Elemental Edge", "Honed", "Superior Make"]], ["Armor and heavy gear", ["Lightweight", "Plate-Backed", "Tailored", "Warded Lining"]], ["Anything", ["Built to Last", "Concealed", "Extra Capacity", "Living Legend", "Secret Mechanism", "Signed", "Well-Worn"]]],
 };
-const artAll = {}, artPick = {}, artOpen = new Set();   // lists shown in full, the purpose picked, and the rows opened
+const artPick = {};   // the purpose picked on each list
 
 /**
  * Renders one independent board section per class extra (e.g., Conduit's
@@ -7678,12 +7608,9 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
 
   const sh = sheet();
   const key = foreign ? `${k.id}_${si}` : String(si);
+  const hideOn = !!sh.xhide?.[key];
   const ticks = sec.blocks.map((b, bi) => b.ctl === "check" ? bi : -1).filter(x => x >= 0);
   const chosen = ticks.filter(bi => getField(tp(bi)));
-  // Reading: only what you know. Editing: the whole list.
-  const showAll = artAll[currentId + key] ?? (!chosen.length || (sheetEditing() && !sh.xhide?.[key]));
-  const hideOn = ticks.length > 3 && !showAll && chosen.length > 0;
-  const forGroups = !editingRules && sh.e2 ? (LIST_FOR[k.id + "|" + si] || null) : null;
   const order = sec.blocks.map((b, bi) => bi);
   if (sec.alpha) order.sort((x, y) => {
     const bx = sec.blocks[x], by = sec.blocks[y];
@@ -7691,6 +7618,7 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
     return stripMarks(bx.label || "").localeCompare(stripMarks(by.label || ""));
   });
   const gadHere = !foreign && k.move?.gadgets && /^Gadget/i.test(stripMarks(sec.title || ""));
+  const forGroups = !editingRules && sh.e2 ? (LIST_FOR[k.id + "|" + si] || null) : null;
   const row = ([b, bi]) => {
     if (gadHere && b.t === "text") return "";
     if (b.t === "text") {
@@ -7698,12 +7626,10 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
     }
     if (hideOn && b.ctl === "check" && !getField(tp(bi))) return "";
     const tick = b.ctl === "check" ? tickBox(tp(bi), 0, stripMarks(b.label) || "Tick") : "";
-    if (forGroups && b.ctl === "check") {
-      const id = `${key}|${bi}`, open = artOpen.has(id), nm = stripMarks(b.label), note = String(sh.xnotes?.[key]?.[bi] || "").trim();
-      return `<div class="move-row art-row${getField(tp(bi)) ? " chosen" : ""}${open ? " open" : ""}"><span>${tick}</span><span class="row-label-pin">${ruleText(`ref.classes.${ki}.extras.${si}.blocks.${bi}.label`, { line: true, tag: "span", cls: "row-label" })}${b.label && !sec.ref ? pinBtn(`cls:${k.id}|${si}|${bi}`, nm) : ""}</span>`
-        + `<div class="art-text" data-action="art-open" data-keep data-id="${escapeHtml(id)}" role="button" tabindex="0" aria-expanded="${open}" aria-label="${escapeHtml(nm)}: read all of it">${ruleText(`ref.classes.${ki}.extras.${si}.blocks.${bi}.md`)}${note ? `<div class="art-note">${escapeHtml(note)}</div>` : ""}</div>`
-        + (k.id === "conduit" && getField(tp(bi)) ? onceTick(nm, b.md) : "") + `</div>`;
-    }
+    const note = forGroups && b.ctl === "check" ? String(sh.xnotes?.[key]?.[bi] || "").trim() : "";
+    if (forGroups && b.ctl === "check") return `<div class="move-row art-row${getField(tp(bi)) ? " chosen" : ""}"><span>${tick}</span><span class="row-label-pin">${ruleText(`ref.classes.${ki}.extras.${si}.blocks.${bi}.label`, { line: true, tag: "span", cls: "row-label" })}${b.label && !sec.ref ? pinBtn(`cls:${k.id}|${si}|${bi}`, stripMarks(b.label)) : ""}</span>`
+      + `<div class="art-text">${ruleText(`ref.classes.${ki}.extras.${si}.blocks.${bi}.md`)}${note ? `<div class="art-note">${formatRules(note)}</div>` : ""}</div>`
+      + (k.id === "conduit" && getField(tp(bi)) ? onceTick(stripMarks(b.label), b.md) : "") + `</div>`;
     return `<div class="move-row${b.ctl === "check" && getField(tp(bi)) ? " chosen" : ""}">`
       + `<span>${tick}</span>`
       + `<span class="row-label-pin">${ruleText(`ref.classes.${ki}.extras.${si}.blocks.${bi}.label`, { line: true, tag: "span", cls: "row-label" })}${b.label && !sec.ref ? pinBtn(`cls:${k.id}|${si}|${bi}`, stripMarks(b.label)) : ""}</span>`
@@ -7724,7 +7650,8 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
 
   let tools = "";
   if (ticks.length > 3) {
-    tools += `<div class="xtools"><button class="btn small outline" data-action="xhide" data-keep data-k="${escapeHtml(key)}" data-on="${hideOn ? 1 : ""}">${hideOn ? `Show all ${ticks.length}` : `Show only mine`}</button><span class="hint">${sec.know && !foreign ? `<b class="${chosen.length > pipCount({ pips: sec.know, plus: sec.plus }) ? "over" : ""}">${chosen.length} of ${pipCount({ pips: sec.know, plus: sec.plus })}</b> known` : `${chosen.length} chosen`}</span></div>`;
+    const hidden = ticks.length - chosen.length;
+    tools += `<div class="xtools"><button class="btn small outline" data-action="xhide" data-k="${escapeHtml(key)}">${hideOn ? `Show all ${ticks.length}` : `Hide the ${hidden} I didn't choose`}</button><span class="hint">${sec.know && !foreign ? `<b class="${chosen.length > pipCount({ pips: sec.know, plus: sec.plus }) ? "over" : ""}">${chosen.length} of ${pipCount({ pips: sec.know, plus: sec.plus })}</b> known` : `${chosen.length} chosen`}</span></div>`;
   }
   if (ticks.length) {
     const selKey = sh.xsel?.[key];
@@ -12416,7 +12343,7 @@ function resolvePath(p) {
   return idx < 0 ? null : { path: R.paths[idx], base: `ref.paths.${idx}`, own: false, key: p.name };
 }
 
-function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, only = null, tree = false } = {}) {
+function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, only = null } = {}) {
   const st = stateKey ? sheet().paths[pi] : null;
   const rows = path.moves.map((m, mi) => {
     if (only != null && m.name !== only) return "";
@@ -12466,9 +12393,7 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
     }
     const after = m.after ? `<div class="move-after">${ruleText(`${base}.moves.${mi}.after`)}</div>` : "";
 
-    // In the skill tree a Scion's bloodlines and Gifts are written in the crystal, not on the Moves.
-    const inGem = tree && isScion(path) && /^(Innate Power|Mixed Blood)$/.test(m.name);
-    const fields = st && m.fields?.length && !inGem
+    const fields = st && m.fields?.length
       ? `<div class="move-fields">` + m.fields.map(f => {
           const [lab, tip, flag] = String(f).split("||");
           // "||mag" adds a ᴍᴀɢ picker beside the box (a Stolen Spell's ᴍᴀɢ, for example).
@@ -12478,7 +12403,7 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
         }).join("") + `</div>` : "";
     const ascI = path.moves.findIndex(x => x.name === "Bloodline Ascendant");
     const ascOn = st && ascI >= 0 && !!getField(`paths.${pi}.moves.${dotless(moveKey(path.moves[ascI]))}.have`);
-    const picks = st && m.picks?.length && !inGem
+    const picks = st && m.picks?.length
       ? `<div class="move-picks">` + m.picks.map((pk, k) => {
           const cur = getField(`${pre}.pk.${k}`) || "";
           const o = pk.opts.find(x => x.name === cur);
@@ -12497,8 +12422,7 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
       + `${mi === 0 ? '<span class="chip">Starting Move</span>' : ""}${usedBox}${m.trkInHead ? `<span style="margin-left:auto">${trks}</span>` : ""}${adv}</div>`
       + `<div class="pm-body">`
       + (editing ? moveControls(base, mi, path.moves.length, { adv: true }) : "")
-      + (editing && isOwn(base) ? "" : tree && isScion(path) && m.name === "Bloodline Ascendant" && ms.have && !editingRules ? formatRules(ownUpgrades(m.text, pi)) : ruleText(`${base}.moves.${mi}.text`)) + classMoveRefs(m.text) + ignoring + opts + (m.creatures && st && ms.have ? creatureBuilder(m, pre, ms) : "") + (m.sigweapon && st && ms.have ? sigWeaponBuilder(path, st, pre) : "") + picks + after + (m.adv ? advancePanel(m, pre, ms, st) : "") + (m.trkInHead ? "" : trks) + disguiseBox + focusBox + statPicks + fields + mine
-      + (tree && !mine && ms.have ? `<div>${notesBox(`${pre}.notes`, "Add a note", { min: 40 })}</div>` : "")
+      + (editing && isOwn(base) ? "" : ruleText(`${base}.moves.${mi}.text`)) + classMoveRefs(m.text) + ignoring + opts + (m.creatures && st && ms.have ? creatureBuilder(m, pre, ms) : "") + (m.sigweapon && st && ms.have ? sigWeaponBuilder(path, st, pre) : "") + picks + after + (m.adv ? advancePanel(m, pre, ms, st) : "") + (m.trkInHead ? "" : trks) + disguiseBox + focusBox + statPicks + fields + mine
       + `</div></div>`;
   }).join("");
   return rows + (editing ? `<button class="add-btn" data-action="struct-add-move" data-base="${escapeHtml(base)}" data-kind="path">＋ Add a Move</button>` : "");
@@ -12998,269 +12922,6 @@ function pathHeadHtml(base, path, pi) {
     </div>` : ""}`;
 }
 
-
-/* ============================================================================
-   Reading and editing. A finished character opens locked: what's filled in looks printed,
-   empty boxes and add buttons are out of the way, and only the things you mark in play
-   (uses, pips, HP, notes) react. The Edit button opens everything.
-   ============================================================================ */
-const LOCK_TABS = ["sheet", "classOptions", "paths", "bonds", "struggles", "domains"];
-const editOn = {};   // character id -> true while its Edit is on
-const canLock = () => !!sheet()?.e2 && !isRO() && LOCK_TABS.includes(tab) && !playing();
-function sheetEditing() {
-  if (!sheet()?.e2 || editingRules || customizing || arranging) return true;
-  if (!(currentId in editOn)) editOn[currentId] = !String(sheet().name || "").trim() || !!creationGuide();
-  return editOn[currentId];
-}
-// Boxes that stay open while you read: what changes in play.
-const LIVE_FIELD = /^(notes$|hp\.|e2\.(hp|thp|strain|deb|breath)|cardAbsorb|cardTook|inv\.)/;
-// Choices still to make stay open while they're empty.
-const DUE_FIELD = /^(e2\.(feats|feature|capstone|sigPick|version|pick)|talents\.|domains\.|drive$|move\.fields\.w\dp)/;
-// Ticks, pips and steppers that say what you have, not what you've used.
-const LOCK_PATH = /^(level$|e2\.(stats|train|styles|plus)\.|adv\.|extra\.|xown\.|paths\.\d+\.moves\.[^.]+\.(have|adv\d+|opt\d+)$|bonds\.\d+\.moves|rel\.\d+\.dm|depthAll|strug\.|pathExtra|bondExtra|domainBonus|cast\.bonus|relAuto|driveUp|e2\.own\.styles)/;
-function applyLock() {
-  const can = canLock(), edit = !can || sheetEditing(), b = $("#editBtn");
-  document.body.classList.toggle("viewing", !edit);
-  if (b) { b.hidden = !can; b.classList.toggle("on", can && edit); b.setAttribute("aria-pressed", String(can && edit)); b.innerHTML = edit ? `✓<span class="tl"> Done</span>` : `✎<span class="tl"> Edit</span>`; b.title = edit ? "Done: lock the sheet so nothing changes by accident" : "Edit: open every box on your sheet to write in it"; b.setAttribute("aria-label", edit ? "Done editing" : "Edit the sheet"); }
-  if (edit) return;
-  const main = $("#main");
-  main.querySelectorAll("textarea[data-path], input[data-path]:not([type=checkbox]):not([type=color]), select[data-path]").forEach(f => {
-    const p = f.dataset.path, v = String(f.value || "").trim();
-    if (f.dataset.live || LIVE_FIELD.test(p) || (!v && (DUE_FIELD.test(p) || (f.tagName === "SELECT" && /^move\.fields\./.test(p))))) return;
-    f.classList.add("lk-f"); if (f.tagName === "SELECT") f.disabled = true; else f.readOnly = true;
-    if (!v || (f.type === "number" && !+v)) {
-      f.classList.add("lk-none"); (f.closest("label, .own-row") || f).classList.add("lk-try");
-      // Its name goes too, when nothing else stands beside it.
-      let up = f.parentElement;
-      for (let i = 0; i < 2 && up && up !== main && !up.matches("section, td, .section-body"); i++, up = up.parentElement) { if (up.querySelector("button:not(.tip), .rich-box, select:not(.look-idea):not(.lk-f)") || [...up.querySelectorAll("textarea, input")].some(x => !x.classList.contains("lk-none")) || [...up.childNodes].reduce((n, x) => n + (x.nodeType === 3 || !x.matches?.("select, textarea, details, datalist") ? x.textContent.trim().length : 0), 0) > 44) break; up.classList.add("lk-none"); }
-    }
-  });
-  main.querySelectorAll("textarea.lk-f:not(.lk-none)").forEach(t => { t.style.height = "auto"; t.style.height = t.scrollHeight + 2 + "px"; });
-  // A label or row whose every box is empty goes with them.
-  main.querySelectorAll(".lk-try, .quirk-row, .xp-item, tr").forEach(r => { const fs = [...r.querySelectorAll("textarea, input:not([type=checkbox]):not([type=color]), select")]; if (r.matches("textarea,input,select") || (fs.length && fs.every(f => f.classList.contains("lk-none")))) r.classList.add("lk-none"); });
-  main.querySelectorAll("button[data-path]").forEach(x => { if (LOCK_PATH.test(x.dataset.path) && !x.dataset.live) { x.classList.add("lk-b"); x.setAttribute("aria-disabled", "true"); } });
-  main.querySelectorAll('[data-action="cast-mode"]').forEach(x => { x.classList.add("lk-b"); x.setAttribute("aria-disabled", "true"); });
-  main.querySelectorAll('.rich-box[data-action="rich-edit"]').forEach(x => { if (!LIVE_FIELD.test(x.dataset.path)) x.classList.add("lk-r"); });
-}
-let lockSaid = 0;
-document.addEventListener("click", e => {
-  if (!document.body.classList.contains("viewing")) return;
-  const t = e.target.closest?.("#main .lk-b, #main .lk-r, #main .lk-f"), lab = !t && e.target.closest?.("#main label")?.querySelector(".lk-b");
-  if (!t && !lab) return;
-  if (t && t.matches(".lk-r") && e.target.closest("[data-roll], .tip, a, summary")) return;
-  if (!t?.matches(".lk-f")) { e.preventDefault(); e.stopImmediatePropagation(); }
-  if (Date.now() - lockSaid > 1500) { lockSaid = Date.now(); setStatus("Press Edit at the top to change this"); }
-}, true);
-function setEditing(on) {
-  if (!sheet()) return;
-  editOn[currentId] = !!on;
-  for (const k of Object.keys(treeOpen)) if (!on || treeOpen[k] === "") delete treeOpen[k];
-  render(); setStatus(on ? "Edit is on: every box is open" : "Locked: only what you mark in play changes");
-}
-
-/* ============================================================================
-   The bar at the bottom of every tab: Strain, pools, the bloodline you cast through,
-   and everything you can use only so often. Counters only, never rules text.
-   ============================================================================ */
-const BAR_USE = /^(e2\.(once|used)\.|e2\.(sigUsed|htk|unb)$|talentUsed\.|cardUsed\.|e2\.own\.(feats|talents)\.\d+\.used$)/, BAR_PIPS = /^(cardBoxes\.|move\.pips\.)/, BAR_STEP = /^(cardCount\.|move\.nums\.)/;
-/** Everything countable this character owns, read from the same boxes the sheet draws. */
-function barItems() {
-  const s = sheet(), e = e2(), uses = [], pools = [], seen = new Set();
-  const t = document.createElement("template"); t.innerHTML = playOwn(() => "", true).map(x => x.html).join("");
-  const clean = n => String(n || "").replace(/^✦\s*/, "").replace(/ (?:used(?: this .*)?|uses|boxes)$/i, "").trim();
-  const use = (path, name, sc, w = SCOPE_WORD[sc]) => { if (seen.has(path) || !name) return; seen.add(path); uses.push({ path, name, sc, w }); };
-  const g = E2R().classes?.[s.cls]?.signature, sig = g?.choice ? g.choice.find(x => x.name === e.sigPick) : g;
-  const cards = Object.keys(s.cards || {}).filter(k => s.cards[k] === "L");
-  t.content.querySelectorAll('button.tick[data-path]').forEach(b => {
-    const p = b.dataset.path; if (!BAR_USE.test(p)) return;
-    let name = clean(b.getAttribute("aria-label")), txt = b.closest("label")?.textContent || "", m = /this (scene|fight|camp|session|day|settlement)/i.exec(txt), sc = m ? usedScope("once per " + m[1]) : 0;
-    if (p === "e2.sigUsed") name = sig?.name || "";
-    else if (/^talentUsed\./.test(p)) name = s.talents?.[+p.split(".")[1]] || "";
-    else if (/^cardUsed\./.test(p)) { const k = cards.find(x => "cardUsed." + dotless(x) === p), c = k && cardOfKey(k); name = c?.name || ""; if (c) sc = usedScope(c.text); }
-    use(p, name, sc);
-  });
-  t.content.querySelectorAll('[role=group][aria-label], .stepper[aria-label]').forEach(b => {
-    const p = b.querySelector("[data-path]")?.dataset.path || "", name = clean(b.getAttribute("aria-label")); if (!p || seen.has(p)) return;
-    if (BAR_PIPS.test(p)) { seen.add(p); const n = b.querySelectorAll(".pip").length; if (n > 0 && n <= 12) pools.push({ path: p, name, n }); }
-    else if (BAR_STEP.test(p)) { seen.add(p); const q = b.querySelector("button[data-max]"); pools.push({ path: p, name, step: 1, max: +q?.dataset.max || 99, min: +q?.dataset.min || 0 }); }
-  });
-  if (sig?.pool && e2Lv() >= (g.level || 1)) pools.unshift({ path: "e2." + sig.pool, name: sig.poolName || sig.name, n: Math.ceil(e2Lv() / 2), spent: 1 });
-  // Arts you know that work once a Scene, Camp or Session.
-  if (s.cls === "conduit") (charClass().extras || []).forEach((x, si) => (x.blocks || []).forEach((b, bi) => { if (b.ctl === "check" && getField(`extra.${si}.${bi}`) && ONCE_RE.test(stripMarks(b.md || ""))) { const nm = stripMarks(b.label), sc = usedScope(b.md); use(`e2.once.${sc}_${dotless(nm)}`, nm, sc); } }));
-  // Path Moves you have: once-per uses, and the counters some of them keep.
-  (s.paths || []).forEach((p, pi) => {
-    const def = resolvePath(p)?.path; if (!def) return;
-    def.moves.forEach(m => {
-      const k = dotless(moveKey(m)), ms = p.moves?.[k], pre = `paths.${pi}.moves.${k}`; if (!ms?.have) return;
-      const txt = stripMarks(m.text || ""), once = /once (?:per|a) (?:session|scene|camp|day)/i.test(txt);
-      if (once) use(pre + ".used", m.name, usedScope(txt)); else if (/until you Level Up/i.test(txt)) use(pre + ".used", m.name, 2, "Level");
-      if (ms.adv0 && +m.adv === 1 && /once (?:per|a) (?:scene|session|camp)/i.test(m.advText || "")) use(pre + ".advUsed0", parseAdvances(m).entries[0]?.title || /\*\*([^*]+?)\.?\*\*/.exec(m.advText)?.[1] || m.name, usedScope(m.advText));
-      (m.trackers || []).forEach(t2 => { if (t2.kind !== "condition") pools.push({ path: `${pre}.trk.${t2.id}`, name: t2.name, step: 1, min: 0, max: trackerMax(t2, p, def) ?? 999 }); });
-    });
-  });
-  return { uses: uses.sort((a, b) => a.sc - b.sc), pools };
-}
-function drawTrackBar() {
-  const bar = $("#trackBar"), s = sheet(), on = !!s?.e2 && !isRO() && !/^(fight|fight-view|oracle|editor|table)$/.test(tab) && !document.body.classList.contains("vt-on");
-  bar.hidden = !on; document.body.classList.toggle("has-bar", on); document.body.classList.toggle("bar-fold", on && !!prefs.barFold);
-  if (!on) { bar.innerHTML = ""; return; }
-  const left = bar.querySelector(".tb-in")?.scrollLeft || 0, fold = !!prefs.barFold, n = e2Strain(), max = e2StrainMax();
-  const strain = `<span class="tb-part tb-strain"><b>Strain</b>${e2StrainBoxes().map(i => `<button class="st-box" data-action="pips" data-path="e2.strain" data-n="${i}" aria-pressed="${n >= i}" aria-label="Strain ${i}"></button>`).join("")}</span>`;
-  let rest = "";
-  if (!fold) {
-    const { uses, pools } = barItems(), pi = scionAt(), L = pi >= 0 ? gemList(R.paths.find(x => x.name === "Scion"), pi) : [], cur = L.length ? gemOn(L, pi) : null;
-    const blood = L.length > 1 ? `<span class="tb-part tb-blood" role="group" aria-label="The bloodline you cast through">${L.map(b => `<button data-action="blood" data-pi="${pi}" data-n="${b.i}" aria-pressed="${b === cur}" style="--k:${escapeHtml(b.col)}"><i></i><span>${escapeHtml(b.say)}</span></button>`).join("")}</span>` : "";
-    const pool = pools.map(p => `<span class="tb-part"><b>${escapeHtml(p.name)}</b>${p.step ? stepper(p.path, p.min, p.max, null, p.name) : pips(p.path, p.n, p.name)}${p.spent ? `<small>${Math.max(0, p.n - (+getField(p.path) || 0))} left</small>` : ""}</span>`).join("");
-    const words = [...new Set(uses.map(u => u.w))];
-    const use = words.map(w => `<span class="tb-part tb-uses"><small>Once a ${w}</small>${uses.filter(u => u.w === w).map(u => `<button class="tb-use" data-action="toggle" data-path="${escapeHtml(u.path)}" aria-pressed="${!!getField(u.path)}" aria-label="${escapeHtml(`${u.name}: ${getField(u.path) ? "used" : "ready"}`)}">${escapeHtml(u.name)}</button>`).join("")}</span>`).join("");
-    rest = pool + blood + use;
-  }
-  bar.innerHTML = `<div class="tb-in">${strain}${rest}<button class="tb-scene" data-action="new-scene">${ico("scene")} New Scene</button></div><button class="tb-fold" data-action="bar-fold" aria-expanded="${!fold}" aria-label="${fold ? "Show everything on the bar" : "Show only Strain on the bar"}" title="${fold ? "Show everything" : "Only Strain"}">${fold ? "▲" : "▼"}</button>`;
-  bar.querySelector(".tb-in").scrollLeft = left;
-  requestAnimationFrame(placeTrackBar);
-}
-/** The bar sits above whatever else is fixed to the bottom on a phone, and the page leaves room for it. */
-function placeTrackBar() {
-  const bar = $("#trackBar"); if (!bar || bar.hidden) { document.documentElement.style.removeProperty("--trk"); return; }
-  const under = [$("#tabs"), $("#playDock")].reduce((y, x) => { if (!x || x.hidden || getComputedStyle(x).position !== "fixed") return y; return Math.max(y, x.offsetHeight); }, 0);
-  bar.style.bottom = under + "px"; document.documentElement.style.setProperty("--trk", bar.offsetHeight + under + "px");
-}
-addEventListener("resize", placeTrackBar);
-
-/* ============================================================================
-   A Path as a skill tree. The starting Move sits on top, the rest branch off it:
-   the ones you have are lit, small diamonds count the Advances, and tapping one
-   opens its card underneath.
-   ============================================================================ */
-const treeOpen = {};   // Path key -> the Move whose card is open ("" = none)
-function pathTreeHtml(base, path, pi, key) {
-  const st = sheet().paths[pi], slot = currentId + "|" + pi + "|" + key;
-  if (!(slot in treeOpen)) treeOpen[slot] = sheetEditing() ? path.moves[0].name : "";
-  const open = treeOpen[slot], hideAdv = !!sheet().hideAdv;
-  const node = (m, mi) => {
-    const ms = st.moves?.[dotless(moveKey(m))] || {}, n = +m.adv || 0, done = Array.from({ length: n }, (_, a) => !!ms["adv" + a]);
-    const got = done.filter(Boolean).length, can = ms.have && got < n && !hideAdv;
-    const say = `${m.name}: ${ms.have ? "yours" : "not taken yet"}${n && !hideAdv ? `, ${got} of ${n} Advance${n > 1 ? "s" : ""}` : ""}${ms.used ? ", used" : ""}`;
-    return `<button class="tr-node${ms.have ? " own" : ""}${can ? " can" : ""}${ms.used ? " used" : ""}${mi ? "" : " root"}" data-action="tree-node" data-slot="${escapeHtml(slot)}" data-n="${escapeHtml(m.name)}" aria-pressed="${open === m.name}" aria-label="${escapeHtml(say)}"><i>${ms.have ? "✦" : ""}</i>${n && !hideAdv ? `<span class="tr-adv">${done.map(d => `<s${d ? ' class="on"' : ""}></s>`).join("")}</span>` : ""}<b>${escapeHtml(m.name)}</b></button>`;
-  };
-  const rest = path.moves.slice(1), rows = Math.ceil(rest.length / 4), html = [];
-  for (let r = 0, at = 0; r < rows; r++) { const take = Math.ceil((rest.length - at) / (rows - r)); html.push(`<div class="tr-row" style="--n:${take}">${rest.slice(at, at + take).map((m, i) => node(m, at + i + 1)).join("")}</div>`); at += take; }
-  const have = path.moves.filter(m => st.moves?.[dotless(moveKey(m))]?.have).length;
-  const card = open && path.moves.some(m => m.name === open) ? `<div class="tr-card">${pathMovesHtml(base, path, { stateKey: true, pi, only: open, tree: true })}</div>` : "";
-  return `<div class="tr-tree"><div class="tr-row" style="--n:1">${node(path.moves[0], 0)}</div>${html.join("")}</div>
-    <div class="tr-key"><span>${have} of ${path.moves.length} Moves</span>${hideAdv ? "" : `<span><s class="on"></s> Advance taken</span><span><s></s> Advance open</span>`}<span>Tap a Move to read it</span></div>${card}`;
-}
-
-/* ============================================================================
-   The Scion's crystal: the bloodline you cast through is lit and open, the others
-   wait as buttons, and every Gift stays on.
-   ============================================================================ */
-const isScion = path => path?.name === "Scion" && R.paths.includes(path);
-const GEM_WORDS = [["crimson|scarlet|ruby|red|blood-red", "#c4281b"], ["aquamarine|turquoise|teal|cyan|aqua", "#1f9c9c"], ["sapphire|azure|blue|ice|frost", "#2c62c4"], ["purple|violet|amethyst|lilac", "#7d34b8"], ["emerald|jade|green", "#2b8a45"], ["gold|golden|yellow|amber|topaz|sun", "#c28a12"], ["orange|flame|flames|ember|embers|fire", "#d0601a"], ["pink|rose|magenta", "#c2407f"], ["silver|white|pearl|moon|grey|gray", "#8b95a6"], ["black|obsidian|onyx|shadow|shadows|night", "#3f3850"]];
-const GEM_OTHER = ["#c4281b", "#1f9c9c", "#7d34b8"];
-/** The first colour a text names, or null. */
-function gemWord(text) {
-  let at = 1e9, col = null;
-  for (const [w, c] of GEM_WORDS) { const m = new RegExp(`\\b(?:${w})\\b`, "i").exec(text || ""); if (m && m.index < at) { at = m.index; col = c; } }
-  return col;
-}
-/** "with fire, my scales, small flames", or "Fight: fire. Protect: life. Every day: water", as its 3 Ways; null when it's neither. */
-function gemWays(text) {
-  const t = String(text || "").trim(); if (!t) return null;
-  const LAB = /(?:^|[\s,;.\n])(?:how i )?(fights?|attacks?|protects?|shields?|helps?(?: and hinders?)?|every ?day|day[- ]to[- ]day|daily)\s*[:=]\s*/gi, hits = [...t.matchAll(LAB)];
-  const slot = w => /^(fight|attack)/i.test(w) ? 0 : /^(protect|shield|help)/i.test(w) ? 1 : 2;
-  if (hits.length > 1) { const out = ["", "", ""]; hits.forEach((h, i) => { out[slot(h[1])] = t.slice(h.index + h[0].length, hits[i + 1]?.index ?? t.length).replace(/[\s,;.]+$/, ""); }); return out; }
-  const parts = t.split(/\s*[,;\n]+\s*/).filter(Boolean);
-  return parts.length === 3 ? parts.map(p => p.replace(/^and\s+/i, "").replace(/\.$/, "")) : null;
-}
-/** A Scion's bloodlines, in order, with where each part is saved. */
-function gemList(path, pi) {
-  const inn = path.moves.find(m => m.name === "Innate Power"), mix = path.moves.find(m => m.name === "Mixed Blood");
-  const at = m => `paths.${pi}.moves.${dotless(moveKey(m))}`, st = sheet().paths[pi], ms = mix ? getField(at(mix)) || {} : {};
-  const L = [], add = (m, k, n, name, what, how, title) => {
-    const pre = at(m), o = { i: L.length, title, name: `${pre}.fld.${dotless(name)}`, what: `${pre}.fld.${dotless(what)}`, how: `${pre}.fld.${dotless(how)}`, pk: `${pre}.pk.${k}`, pko: `${pre}.pko.${k}`, pkw: `${pre}.pkw.${k}`, pick: m.picks?.[k], n, pre };
-    o.gift = getField(o.pk) || ""; o.def = o.pick?.opts.find(x => x.name === o.gift);
-    o.say = String(getField(o.name) || "").trim() || title;
-    o.col = st.bloodCol?.[o.i] || gemWord(getField(o.how)) || gemWord(getField(o.name)) || GEM_OTHER[o.i];
-    L.push(o);
-  };
-  if (inn) add(inn, 0, 1, "Bloodline", "What It Does", "How It Shows", "Bloodline");
-  if (mix && ms.have) {
-    add(mix, 0, 2, "2nd Bloodline", "2nd: What It Does", "2nd: How It Shows", "2nd bloodline");
-    const f = ms.fld || {};
-    if (ms.adv0 || ms.pk?.[1] || Object.keys(f).some(k => /^3rd/.test(k) && String(f[k] || "").trim())) add(mix, 1, 3, "3rd Bloodline", "3rd: What It Does", "3rd: How It Shows", "3rd bloodline");
-  }
-  return L;
-}
-const gemMs = (pi, name) => { const p = sheet()?.paths?.[pi], m = R.paths.find(x => x.name === "Scion")?.moves.find(x => x.name === name); return (p && m && p.moves?.[dotless(moveKey(m))]) || {}; };
-const gemOn = (L, pi) => L[Math.max(0, Math.min(L.length - 1, +sheet().paths[pi].blood || 0))];
-/** Where the sheet keeps its Scion Path, or -1. */
-const scionAt = () => (sheet()?.paths || []).findIndex(p => !p.pid && p.name === "Scion");
-/** A Gift as it works for you now: the stronger version once you have Bloodline Ascendant. */
-const giftNow = (o, asc) => !o ? "" : !asc || !o.up ? o.text : o.now || `${o.text}\n${o.up}`;
-/** Bloodline Ascendant's text with only the lines for the Gifts you have. */
-function ownUpgrades(text, pi) {
-  const L = gemList(R.paths.find(x => x.name === "Scion"), pi), mine = new Set(L.map(b => b.gift === OWN_PICK ? "Your Gift" : b.gift).filter(Boolean));
-  if (!mine.size) return text;
-  return String(text).split("\n").filter(l => { const m = /^✦ \*\*(.+?):\*\*/.exec(l); return !m || mine.has(m[1]); }).join("\n");
-}
-/** The drawn crystal. The whole gem is the 1st bloodline, the point in it the 2nd, the jagged line round it the 3rd. */
-function gemSvg(L, on) {
-  const c = L[0]?.col || GEM_OTHER[0], lit = on === 0, mix = (p, w) => `color-mix(in srgb, ${c} ${p}%, ${w})`, id = "gem" + on, k = L[on]?.col || c;
-  const f = (a, b) => `style="fill:${lit ? a : b}"`;
-  return `<svg class="gem" viewBox="0 0 200 230" role="img" aria-label="Crystal: ${escapeHtml(L[on]?.say || "")} is lit"><defs><radialGradient id="${id}"><stop offset="0" stop-color="${k}" stop-opacity=".6"/><stop offset="1" stop-color="${k}" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="115" r="98" fill="url(#${id})"/>`
-    + (L[2] ? `<path d="M100 8 118 30 138 28 142 52 166 66 156 92 170 118 154 142 150 172 126 184 100 222 76 186 50 174 46 142 30 118 44 92 34 66 58 52 62 28 84 30Z" fill="none" stroke="${L[2].col}" stroke-width="${on === 2 ? 6 : 2}" stroke-opacity="${on === 2 ? 1 : .35}"/>` : "")
-    + `<path d="M100 28 146 76 138 154 100 204 62 154 54 76Z" ${f(c, mix(74, "#000"))}/><path d="M100 28 54 76 84 88Z" ${f(mix(70, "#fff"), mix(88, "#fff"))}/><path d="M54 76 84 88 78 146 62 154Z" ${f(mix(88, "#fff"), mix(82, "#000"))}/><path d="M84 88 116 88 122 146 100 164 78 146Z" ${f(mix(68, "#fff"), mix(94, "#fff"))}/><path d="M116 88 146 76 138 154 122 146Z" ${f(mix(80, "#000"), mix(62, "#000"))}/><path d="M78 146 100 164 100 204 62 154Z" ${f(mix(72, "#000"), mix(54, "#000"))}/><path d="M100 164 122 146 138 154 100 204Z" ${f(mix(58, "#000"), mix(42, "#000"))}/><path d="M100 28 146 76 116 88 84 88Z" ${f(mix(56, "#fff"), mix(80, "#fff"))}/>`
-    + (L[1] ? `<circle cx="100" cy="122" r="${on === 1 ? 18 : 6}" fill="${L[1].col}" opacity="${on === 1 ? .55 : .5}"/><circle cx="100" cy="122" r="${on === 1 ? 8 : 2.5}" fill="${on === 1 ? `color-mix(in srgb, ${L[1].col} 22%, #fff)` : L[1].col}"/>` : "") + `</svg>`;
-}
-/** Every Method a Way can have, from the Conduit's own list: Deeper Vein adds 1 for the Scene. */
-const wayBlocks = () => (R.classes.find(c => c.id === "conduit")?.move?.blocks || []).filter(b => b.ctl === "way");
-function gemHtml(path, pi) {
-  const L = gemList(path, pi); if (!L.length) return "";
-  const s = sheet(), cur = gemOn(L, pi), asc = !!gemMs(pi, "Bloodline Ascendant").have, edit = sheetEditing();
-  const tabs = L.length > 1 ? `<div class="gem-tabs" role="group" aria-label="The bloodline you cast through">${L.map(b => `<button data-action="blood" data-pi="${pi}" data-n="${b.i}" aria-pressed="${b === cur}" style="--k:${escapeHtml(b.col)}"><b>${escapeHtml(b.say)}</b><small>${b === cur ? "You cast through this one" : "Switch: Maneuver"}</small></button>`).join("")}</div>` : "";
-  const WAYS = ["Fight", "Protect", "Every day"], ways = gemWays(getField(cur.what)), meth = s.cls === "conduit" ? ["w1p", "w2p", "w3p"].map(k => s.move?.fields?.[k]) : [];
-  const box = (lab, path2, ph, tag = textBox) => `<label class="stack"><span class="label">${lab}</span>${tag(path2, `data-redraw="1" placeholder="${escapeHtml(ph)}"`)}</label>`;
-  const read = (ways ? `<dl class="gem-ways">${ways.map((w, i) => `<div><dt>${WAYS[i]}</dt><dd>${escapeHtml(w || "—")}${meth[i] && meth[i] !== OWN_PICK ? ` <small>${escapeHtml(meth[i])}</small>` : ""}</dd></div>`).join("")}</dl>` : getField(cur.what) ? `<p class="gem-line">${escapeHtml(getField(cur.what))}</p>` : "")
-    + (getField(cur.how) ? `<p class="gem-line"><b>How it shows:</b> ${escapeHtml(getField(cur.how))}</p>` : "");
-  const write = `<div class="gem-write">${box(cur.title, cur.name, "Dragon, fey, fiend, celestial, giant…")}${box("What it does: fight, protect, every day", cur.what, "with fire, my scales, small flames")}${box("How it shows", cur.how, "my eyes glow, scales rise on my arms")}<label class="row"><span class="label">Color</span><input type="color" data-action="blood-col" data-pi="${pi}" data-n="${cur.i}" value="${escapeHtml(cur.col)}" aria-label="Color of ${escapeHtml(cur.say)}"></label></div>`;
-  const giftBody = b => {
-    const own = b.gift === OWN_PICK, details = String(getField(b.pkw) || "").trim(), extra = b.gift === "Unyielding" ? "Unyielding Stat" : b.gift === "Your Gift" ? "Gift Details" : "", exPath = extra && `${L[0].pre}.fld.${extra}`;
-    return (own ? `<div class="gift-text">${formatRules(getField(b.pko) || "")}</div>` : b.def ? `<div class="gift-text">${formatRules(giftNow(b.def, asc))}</div>` : "")
-      + (extra && getField(exPath) && !(edit && b === cur) ? `<div class="gift-text"><b>${escapeHtml(extra)}:</b> ${escapeHtml(getField(exPath))}</div>` : "")
-      + (details && !(edit && b === cur) ? `<div class="gift-mine">${formatRules(details)}</div>` : "")
-      + (edit && b === cur ? (extra ? box(extra, exPath, extra) : "") + (own || b.def ? box("Your choices for this Gift", b.pkw, "What you chose for this Gift") : "") + (own ? ownBox(b.gift, b.pko) : "") : "");
-  };
-  const giftName = b => b.gift === OWN_PICK ? "My own Gift" : b.gift;
-  const pick = edit && cur.pick ? `<select class="write" data-path="${cur.pk}" data-redraw="1" aria-label="${escapeHtml(cur.pick.label)}"><option value="">Pick a Gift…</option>${cur.pick.opts.map(x => `<option${x.name === cur.gift ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}${ownOpt(cur.gift)}</select>` : `<b>${escapeHtml(giftName(cur) || "No Gift yet")}</b>`;
-  const gift = `<div class="gem-gift"><div class="gem-gh"><span class="label">Gift</span>${pick}${asc && cur.gift ? `<span class="chip">Upgraded</span>` : ""}</div>${giftBody(cur)}</div>`;
-  const rest = L.filter(b => b !== cur && b.gift);
-  const others = rest.length ? `<div class="gem-rest"><span class="label">Always on too</span>${rest.map(b => `<details data-gift="${b.i}"${gemGift[pi + "|" + b.i] ? " open" : ""}><summary style="--k:${escapeHtml(b.col)}">${escapeHtml(giftName(b))}</summary><div>${giftBody(b)}</div></details>`).join("")}</div>` : "";
-  return `<div class="gem-panel" style="--k:${escapeHtml(cur.col)}">${tabs}<div class="gem-main">${gemSvg(L, cur.i)}<div class="gem-say"><h3>${escapeHtml(cur.say)}</h3>${edit ? write : read}${edit ? "" : gift}</div></div>${edit ? gift : ""}${others}${gemSceneHtml(path, pi)}</div>`;
-}
-const gemGift = {};   // which of the other Gifts are open
-/** What a Scion can still use this Scene, ticked right under the crystal. */
-function gemSceneHtml(path, pi) {
-  const pre = n => `paths.${pi}.moves.${dotless(moveKey(path.moves.find(m => m.name === n)))}`, has = n => path.moves.some(m => m.name === n) && gemMs(pi, n).have;
-  const row = (tick, name, say, extra = "") => `<div class="gem-use"><label>${tick}<b>${name}</b></label><span>${say}</span>${extra}</div>`, rows = [];
-  if (has("Birthright")) { const m = gemMs(pi, "Birthright"); rows.push(row(tickBox(`${pre("Birthright")}.used`, 0, "Birthright used this Scene"), "Birthright", m.adv0 ? "A failed Spell becomes a Success." : "A failed Spell becomes a Success with Threat.")); }
-  if (has("In the Blood")) { const m = gemMs(pi, "In the Blood"), free = m.adv0 && !m.advUsed0; rows.push(`<div class="gem-use"><button class="btn small" data-action="blood-boost" data-pi="${pi}">+1 Boost die</button><span><b>In the Blood:</b> when a Spell clearly shows your bloodline. ${free ? "The first one each Scene is free." : "Marks 1 Strain."}</span></div>`); }
-  if (has("Deeper Vein")) {
-    const m = gemMs(pi, "Deeper Vein"), v = sheet().paths[pi].vein || "", o = wayBlocks().flatMap(b => b.opts || []).find(x => x.name === v);
-    rows.push(row(tickBox(`${pre("Deeper Vein")}.used`, 0, "Deeper Vein used this Scene"), "Deeper Vein", `1 more Method until the Scene ends. ${m.adv0 ? "Free." : "Marks 1 Strain."}`, m.used ? `<select class="write" data-live="1" data-path="paths.${pi}.vein" data-redraw="1" aria-label="The Method Deeper Vein gives you"><option value="">Choose the Method…</option>${wayBlocks().map(b => `<optgroup label="${escapeHtml(stripMarks(b.label))}">${(b.opts || []).map(x => `<option${x.name === v ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}</optgroup>`).join("")}</select>${o ? `<div class="gift-text">${formatRules(o.text || "")}</div>` : ""}` : ""));
-  }
-  if (gemList(path, pi).some(b => b.gift === "Unyielding")) { const n = gemMs(pi, "Bloodline Ascendant").have ? 2 : 1; rows.push(`<div class="gem-use"><label>${pips(`paths.${pi}.unyield`, n, "Unyielding used this Scene")}<b>Unyielding</b></label><span>+1 Boost die to a roll with your chosen Stat.</span></div>`); }
-  const strain = `<div class="gem-strain"><span class="label">Strain</span><div class="st-boxes" role="group" aria-label="Strain">${e2StrainBoxes().map(i => `<button class="st-box" data-action="pips" data-path="e2.strain" data-n="${i}" aria-pressed="${e2Strain() >= i}" aria-label="Strain ${i}"></button>`).join("")}</div><button class="btn small outline" data-action="new-scene">${ico("scene")} New Scene</button></div>`;
-  return `<div class="gem-scene"><div class="gem-sh"><b class="label">This Scene</b>${strain}</div>${rows.join("")}</div>`;
-}
-/** Marks 1 Strain, or says there's none left. */
-function payStrain(what) {
-  const e = e2(); if (e2Strain() >= e2StrainMax()) { setStatus(`${what}: you have no Strain left to spend.`); return false; }
-  e.strain = e2Strain() + 1; return true;
-}
-document.addEventListener("toggle", e => { const d = e.target; if (d?.matches?.(".gem-rest details")) { const pi = scionAt(); gemGift[pi + "|" + d.dataset.gift] = d.open; } }, true);
-document.addEventListener("change", e => { const t = e.target; if (t?.dataset?.action !== "blood-col" || !sheet()) return; const p = sheet().paths[+t.dataset.pi]; if (!p) return; p.bloodCol = { ...(p.bloodCol || {}), [t.dataset.n]: t.value }; changed(true); });
-
 /** Renders the dedicated Paths tab so players can manage owned Paths and their Moves cleanly. */
 const domCols = () => Math.min(3, Math.max(1, +sheet()?.custom?.domCols || 1));
 const domPerRow = () => Math.min(3, Math.max(1, +sheet()?.custom?.domPerRow || 2));
@@ -13298,14 +12959,14 @@ function drawPaths() {
     const r = resolvePath(p);
     if (!r) return "";
     const { path, base, own, key } = r;
-    const editing = own ? !!editOpen[key] : editingRules, tree = !!s.e2 && !editing && path.moves.length > 1;
+    const editing = own ? !!editOpen[key] : editingRules;
     const color = path.color || "#5b3a8c";
 
     const practiceTip = "Answer this when you End the Session. If the answer is Yes, tick 1 Practice. When both are ticked, clear them and gain a Move from this Path.";
     const body = (editing ? pathEditor(base) : "")
       + pathHeadHtml(base, path, pi)
-      + (tree ? "" : (() => { const o = path.moves.map(m => ({ m, k: dotless(moveKey(m)) })).filter(x => getField(`paths.${pi}.moves.${x.k}.notes`) == null || getField(`paths.${pi}.moves.${x.k}.notes`) === "").map(x => `<option value="paths.${pi}.moves.${escapeHtml(x.k)}.notes">${escapeHtml(x.m.name)}</option>`); return o.length ? `<div class="row"><select class="write" data-card-note aria-label="Add a note to a Move"><option value="">＋ Add a note to a Move…</option>${o.join("")}</select></div>` : ""; })())
-      + (tree ? (isScion(path) ? gemHtml(path, pi) : "") + pathTreeHtml(base, path, pi, key) : pathMovesHtml(base, path, { stateKey: true, pi, editing }))
+      + (() => { const o = path.moves.map(m => ({ m, k: dotless(moveKey(m)) })).filter(x => getField(`paths.${pi}.moves.${x.k}.notes`) == null || getField(`paths.${pi}.moves.${x.k}.notes`) === "").map(x => `<option value="paths.${pi}.moves.${escapeHtml(x.k)}.notes">${escapeHtml(x.m.name)}</option>`); return o.length ? `<div class="row"><select class="write" data-card-note aria-label="Add a note to a Move"><option value="">＋ Add a note to a Move…</option>${o.join("")}</select></div>` : ""; })()
+      + pathMovesHtml(base, path, { stateKey: true, pi, editing })
       + `<div>${notesBox(`paths.${pi}.notes`, "Add notes for this Path", { min: 40, placeholder: "Notes about this Path" })}</div>`;
 
     const editBtn = own ? `<button class="btn small outline" data-action="path-edit" data-key="${escapeHtml(key)}" style="background:var(--paper)">${editing ? "Done" : "✎ Edit"}</button>` : "";
@@ -13328,8 +12989,8 @@ function drawPaths() {
   const headerCard = section(
     "pathsHeader",
     label("secPaths", "Paths"),
-    `<div class="hint${owned ? " path-spend-row" : ""}">${s.e2 ? pathSpendHtml(s) : "Gain a Path when you Level Up or Broaden Your Training. Tick the Moves you own and mark Practice at the end of each session."}</div><div><button class="btn small outline" data-action="toggle-adv">${sheet().hideAdv ? "Show advances" : "Hide advances"}</button></div>`
-    + `<div class="row"><select class="write${owned ? " path-spend-row" : ""}" id="addPath" aria-label="Add a Path" style="flex:1 1 200px;width:100%;max-width:100%;min-width:0"><option value="">＋ Add a Path…</option>${options}</select>`
+    `<div class="hint">${s.e2 ? pathSpendHtml(s) : "Gain a Path when you Level Up or Broaden Your Training. Tick the Moves you own and mark Practice at the end of each session."}</div><div><button class="btn small outline" data-action="toggle-adv">${sheet().hideAdv ? "Show advances" : "Hide advances"}</button></div>`
+    + `<div class="row"><select class="write" id="addPath" aria-label="Add a Path" style="flex:1 1 200px;width:100%;max-width:100%;min-width:0"><option value="">＋ Add a Path…</option>${options}</select>`
     + `<button class="btn small outline" data-action="path-create">✦ Make my own Path</button>`
     + (editingRules ? `<button class="btn small outline" data-action="path-new-rules">＋ New shared Path</button>` : "")
     + `<button class="btn small outline" data-action="new-session" title="Clear every “used this session” box on your Paths and Group">↺ New session</button>`
@@ -14894,15 +14555,13 @@ function e2GlanceHtml() {
 }
 
 /** One second-edition Move as a card, coloured by its group like the site's Moves always were. */
-function e2MoveCard(m, gi, g, all = false) {
+function e2MoveCard(m, gi, g) {
   const turnTip = { Action: "In a fight, this takes your Action.", Maneuver: "In a fight, this takes your Maneuver.", Free: "This happens to you, so it costs no Action or Maneuver.", "Not in a fight": "This takes minutes or hours, so you can't do it mid-fight.", Reaction: "Reaction: this happens on someone else's turn, and costs no Action or Maneuver." };
   const turn = m.turn ? `<span class="e2-turn e2-turn-${m.turn.split(" ")[0].toLowerCase()} tip" data-tip="${escapeHtml(turnTip[m.turn] || "")}">${escapeHtml(m.turn)}</span>` : "";
   const roll = m.roll && !/^(No roll|Reference)$/.test(m.roll) ? `<div class="e2-roll"><span class="e2-ends-k">Roll</span> ${e2inline(m.roll)}</div>` : "";
-  const open = all || moveOpen.has(m.name);
-  return `<div class="rcard e2-move${open ? " open" : ""}" style="--cc:${CAT_HUES[gi % CAT_HUES.length]}"><div class="rc-head"><button class="rc-open" data-action="move-open" data-keep data-n="${escapeHtml(m.name)}" aria-expanded="${open}"><b class="rc-name">${escapeHtml(m.name)}</b></button><span class="rc-cat">${escapeHtml(g?.name || "")}</span>${turn}${pinBtn(m.name, m.name)}</div>
-    <div${open ? "" : " hidden"}>${roll}<div class="rules">${e2md(m.md)}</div></div></div>`;
+  return `<div class="rcard e2-move" style="--cc:${CAT_HUES[gi % CAT_HUES.length]}"><div class="rc-head"><b class="rc-name">${escapeHtml(m.name)}</b><span class="rc-cat">${escapeHtml(g?.name || "")}</span>${turn}${pinBtn(m.name, m.name)}</div>
+    ${roll}<div class="rules">${e2md(m.md)}</div></div>`;
 }
-const moveOpen = new Set();   // Moves opened on the Moves tab: the rest show only their names
 function e2MovesHtml() {
   const D = E2R(), gs = D.groups || [], q = (listSearch.e2moves || "").trim().toLowerCase(), pick = listSearch.e2group || "", turnPick = listSearch.e2turn || "";
   const turns = ["Action", "Maneuver", "Reaction", "Free", "Not in a fight"].filter(x => x !== "Reaction" || (D.moves || []).some(m => m.turn === x));
@@ -14911,9 +14570,9 @@ function e2MovesHtml() {
   const chips = [`<button class="fchip" data-action="e2-group" data-g="" aria-pressed="${!pick}">All</button>`].concat(gs.map((g, gi) => `<button class="fchip" style="--cc:${CAT_HUES[gi % CAT_HUES.length]}" data-action="e2-group" data-g="${g.id}" aria-pressed="${pick === g.id}">${escapeHtml(g.name)} <small>${count(g)}</small></button>`)).join("");
   const cards = (D.moves || []).map(m => [m, gs.findIndex(g => g.id === m.group)])
     .filter(([m]) => (!pick || m.group === pick) && (!turnPick || m.turn === turnPick) && (!q || (m.name + " " + m.md + " " + m.roll).toLowerCase().includes(q)))
-    .map(([m, gi], i, list) => e2MoveCard(m, Math.max(0, gi), gs[gi], !!prefs.movesFull || (!!q && list.length < 4))).join("");
+    .map(([m, gi]) => e2MoveCard(m, Math.max(0, gi), gs[gi])).join("");
   const intro = pick ? gs.find(g => g.id === pick)?.intro : "";
-  return `<div class="row" style="margin-bottom:8px"><input class="write" id="e2MoveSearch" data-e2-search="1" placeholder="Search moves" value="${escapeHtml(listSearch.e2moves || "")}" style="flex:1;max-width:360px"><button class="fchip" data-action="moves-full" aria-pressed="${!!prefs.movesFull}">Open every Move</button></div><div class="hint keep" style="margin:-2px 0 8px">Tap a Move to read it.</div><div class="fchips">${chips}</div>${turnChips}${intro ? `<p class="hint">${escapeHtml(intro)}</p>` : ""}<div class="masonry rcards">${cards || '<div class="hint">Nothing matches.</div>'}</div>`;
+  return `<div class="row" style="margin-bottom:8px"><input class="write" id="e2MoveSearch" data-e2-search="1" placeholder="Search moves" value="${escapeHtml(listSearch.e2moves || "")}" style="flex:1;max-width:360px"><button class="fchip" data-action="moves-full" aria-pressed="${!!prefs.movesFull}">Open every result</button></div><div class="fchips">${chips}</div>${turnChips}${intro ? `<p class="hint">${escapeHtml(intro)}</p>` : ""}<div class="masonry rcards">${cards || '<div class="hint">Nothing matches.</div>'}</div>`;
 }
 
 
@@ -16781,26 +16440,6 @@ function drawItemList(beside) {
    ============================================================================ */
 let gmDomain = null;
 
-const domPick = {}, domOpen = new Set();   // the filter picked, and the cards opened in the table
-/** Every Domain card you can use as one table: tap a row to read the card, tap a heading to sort. */
-function domTableHtml(chosen, lv, cardHtml) {
-  const s = sheet(), sort = s.domSort || "default", all = chosen.flatMap(n => (domainByName[n]?.cards || []).map((c, ci) => ({ n, c, ci, key: n + "|" + c.name, on: s.cards[n + "|" + c.name] === "L", gone: s.cards[n + "|" + c.name] === "X" })));
-  const hue = n => { const di = RULES.domains.findIndex(d => d.name === n); return RULES.domains[di]?.color || `hsl(${(di * 47) % 360} 45% 38%)`; };
-  const mine = (n, name) => { const i = (s.cardOrder?.[n] || []).indexOf(name); return i < 0 ? 999 : i; };
-  const by = { name: (a, b) => a.c.name.localeCompare(b.c.name), domain: (a, b) => chosen.indexOf(a.n) - chosen.indexOf(b.n) || a.c.lv - b.c.lv, level: (a, b) => a.c.lv - b.c.lv, recall: (a, b) => +a.c.recall - +b.c.recall || a.c.lv - b.c.lv, loadout: (a, b) => b.on - a.on || a.c.lv - b.c.lv }[sort];
-  const cmp = by ? (a, b) => (s.domDesc ? -1 : 1) * by(a, b) || a.ci - b.ci : (a, b) => b.on - a.on || a.gone - b.gone || chosen.indexOf(a.n) - chosen.indexOf(b.n) || mine(a.n, a.c.name) - mine(b.n, b.c.name) || a.c.lv - b.c.lv || a.ci - b.ci;
-  const open = all.filter(x => x.c.lv <= lv), pick = domPick[currentId] || "", inLoad = open.filter(x => x.on).length;
-  const rows = open.filter(x => !pick || (pick === "L" ? x.on : x.n === pick)).sort(cmp);
-  const chip = (v, n, c) => `<button class="fchip" data-action="dom-pick" data-keep data-v="${escapeHtml(v)}" aria-pressed="${pick === v}"${c ? ` style="--cc:${c}"` : ""}>${n}</button>`;
-  const th = (k, n, cls = "") => `<th class="${cls}" aria-sort="${sort === k ? (s.domDesc ? "descending" : "ascending") : "none"}"><button data-action="dom-sort" data-v="${k}">${n}<span aria-hidden="true">${sort === k ? (s.domDesc ? " ▼" : " ▲") : ""}</span></button></th>`;
-  const tr = x => { const id = currentId + x.key, o = domOpen.has(id), rec = +x.c.recall || 0, used = s.cardUsed?.[dotless(x.key)];
-    return `<tr class="dt-row${x.on ? " on" : ""}${x.gone ? " gone" : ""}${o ? " open" : ""}" style="--dc:${hue(x.n)}"><td class="dt-card"><button data-action="dom-row" data-keep data-k="${escapeHtml(x.key)}" aria-expanded="${o}"><b>${escapeHtml(x.c.name)}</b><small>${escapeHtml(x.c.type)}${used ? " · used" : ""}<span class="dt-sm"> · ${escapeHtml(x.n)}</span></small></button></td><td class="dt-dom">${escapeHtml(x.n)}</td><td class="dt-n">${escapeHtml(x.c.lv)}</td><td class="dt-n" title="${rec >= 4 ? "Swap it in only at Make Camp or Enjoy Downtime" : rec ? `Mid-Scene swap: ${rec} Strain` : "Mid-Scene swap: free"}">${escapeHtml(x.c.recall)}</td><td class="dt-go">${x.gone ? `<span class="hint">Put away</span>` : `<button class="btn small${x.on ? "" : " outline"}" data-action="card" data-key="${escapeHtml(x.key)}" data-v="${x.on ? "V" : "L"}" aria-pressed="${x.on}" aria-label="${escapeHtml(x.c.name)}: ${x.on ? "in your loadout" : "add to loadout"}">${x.on ? "In loadout" : "Add"}</button>`}</td></tr>`
-      + (o ? `<tr class="dt-full"><td colspan="5">${cardHtml(x.n, x.ci, sort === "default" && sheetEditing() ? "default" : "")}${getField(`cardNotes.${dotless(x.key)}`) ? "" : `<div>${notesBox(`cardNotes.${dotless(x.key)}`, "Add a note", { min: 40 })}</div>`}</td></tr>` : ""); };
-  const locked = all.filter(x => x.c.lv > lv).sort((a, b) => a.c.lv - b.c.lv || a.c.name.localeCompare(b.c.name));
-  return `<div class="fchips">${chip("", `All <small>${open.length}</small>`)}${chip("L", `In loadout <small>${inLoad}</small>`)}${chosen.length > 1 ? chosen.map(n => chip(n, `${escapeHtml(n)} <small>${open.filter(x => x.n === n).length}</small>`, hue(n))).join("") : ""}</div>
-    <table class="dom-table"><thead><tr>${th("name", "Card")}${th("domain", "Domain", "dt-dom")}${th("level", "Level", "dt-n")}${th("recall", "Recall", "dt-n")}${th("loadout", "Loadout", "dt-go")}</tr></thead><tbody>${rows.map(tr).join("") || `<tr><td colspan="5"><div class="hint">No cards here yet.</div></td></tr>`}</tbody></table>
-    ${locked.length ? `<details class="dom-locked"><summary><b>${locked.length} more card${locked.length === 1 ? "" : "s"}</b> unlock at higher Levels</summary>${locked.map(x => `<details class="dom-lk"><summary><span class="lk-lv">Lv ${escapeHtml(x.c.lv)}</span> <b>${escapeHtml(x.c.name)}</b> <span class="hint">${escapeHtml(x.n)} · ${escapeHtml(x.c.type)}</span></summary><div class="lk-body">${ruleText(`domains.${RULES.domains.indexOf(domainByName[x.n])}.cards.${x.ci}.text`)}</div></details>`).join("")}</details>` : ""}`;
-}
 function drawDomainCards() {
   const s = sheet();
   const lv = level();
@@ -16831,41 +16470,6 @@ function drawDomainCards() {
       + `</select><button class="gm-btn" data-action="domain-new">＋ New Domain</button></div>`
     : "";
 
-  // One card with everything on it: its text, trackers, notes and buttons.
-  const cardHtml = (name, ci, sortMode) => {
-    const d = domainByName[name], di = RULES.domains.indexOf(d), hue = d.color || `hsl(${(di * 47) % 360} 45% 38%)`;
-    const c = d.cards[ci];
-    const key = name + "|" + c.name;
-    const state = s.cards[key] || "V";
-    const locked = c.lv > lv;
-
-    const gmFields = editingRules
-      ? `<div class="simple-grid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px">`
-        + [["name", "Name"], ["lv", "Level"], ["type", "Type"], ["recall", "Recall"]].map(([k, n]) =>
-            `<label class="stack"><span class="label">${n}</span><input class="write" data-card-rule="${di}|${ci}|${k}" value="${escapeHtml(c[k])}"></label>`
-          ).join("")
-        + `</div><button class="gm-btn" data-action="card-delete" data-d="${di}" data-c="${ci}">Delete card</button>`
-      : "";
-
-    const onceC = /once (?:per|a) (session|scene|camp|day)/i.exec(c.text || "");
-    const cardExtras = locked ? "" : cardTracker(c, key) + `<div class="row card-extras">${onceC ? `<label class="row" style="gap:4px">${tickBox(`cardUsed.${dotless(key)}`, 0, "Used")}<span>${withTip("Used this " + onceC[1].toLowerCase(), "Once per " + onceC[1].toLowerCase() + ". Tick it when used.")}</span></label>` : ""}${sortMode === "default" ? `<button class="btn small outline" data-action="card-move" data-dn="${escapeHtml(name)}" data-cn="${escapeHtml(c.name)}" data-d="-1" aria-label="Move up">▲</button><button class="btn small outline" data-action="card-move" data-dn="${escapeHtml(name)}" data-cn="${escapeHtml(c.name)}" data-d="1" aria-label="Move down">▼</button>` : ""}</div>${(getField(`cardNotes.${dotless(key)}`) ? richBox(`cardNotes.${dotless(key)}`, { min: 0, placeholder: "Notes, what you chose, how you use it" }) : "")}`;
-    return `<div class="domain-card ${locked ? "locked" : ""} ${state === "L" ? "in-loadout" : ""} ${state === "X" ? "gone" : ""}" style="--dc:${hue}">
-      <div class="card-top"><span class="card-name">${escapeHtml(c.name)}</span><span class="card-meta">Lv ${escapeHtml(c.lv)} · ${escapeHtml(c.type)} · <span title="${+c.recall >= 4 ? "Swap it in only at Make Camp or Enjoy Downtime" : +c.recall ? `Mid-Scene swap: ${escapeHtml(c.recall)} Strain` : "Mid-Scene swap: free"}">Recall ${escapeHtml(c.recall)}</span></span></div>
-      ${locked ? "" : `<div class="row card-costs">${costChips(c.text)}</div>`}
-      ${locked
-        ? `<div class="hint">Reach Level ${c.lv} to take this card.</div>`
-        : state === "X"
-        ? `<div class="gone-note"><b>Put away for good.</b> <span class="hint">A card or effect removed this one permanently. It can't be swapped back in.</span> <button class="btn small outline" data-action="card" data-key="${escapeHtml(key)}" data-v="X">Bring it back</button></div>`
-        : `<div class="choice" role="group" aria-label="${escapeHtml(c.name)}">
-            <button data-action="card" data-key="${escapeHtml(key)}" data-v="${state === "L" ? "V" : "L"}" aria-pressed="${state === "L"}">${state === "L" ? "In your loadout" : "Add to loadout"}</button>
-            <button class="put-away" data-action="card" data-key="${escapeHtml(key)}" data-v="X" data-tip="For cards that say they're gone for good once used. It leaves your loadout and can't be swapped back in.">Put away</button>
-          </div>`}
-      ${ruleText(`domains.${di}.cards.${ci}.text`)}
-      ${cardExtras}
-      ${gmFields}
-    </div>`;
-  };
-
   const drawDomainColumn = name => {
     const d = domainByName[name];
     if (!d) return "";
@@ -16873,7 +16477,7 @@ function drawDomainCards() {
 
     const hue = d.color || `hsl(${(di * 47) % 360} 45% 38%)`;
     const order = (s.cardOrder?.[name]) || [];
-    const sortMode = s.domSort || "default";
+    const sortMode = /^(level|name|loadout)$/.test(s.domSort) ? s.domSort : "default";
     let idxs = d.cards.map((c, ci) => ci);
     if (sortMode === "level") idxs.sort((a, b) => d.cards[a].lv - d.cards[b].lv || a - b);
     else if (sortMode === "name") idxs.sort((a, b) => d.cards[a].name.localeCompare(d.cards[b].name));
@@ -16881,7 +16485,38 @@ function drawDomainCards() {
     else if (order.length) idxs.sort((a, b) => { const ia = order.indexOf(d.cards[a].name), ib = order.indexOf(d.cards[b].name); return (ia < 0 ? 999 + a : ia) - (ib < 0 ? 999 + b : ib); });
     const lockedIdx = editingRules ? [] : idxs.filter(ci => d.cards[ci].lv > lv);
     const lockedList = lockedIdx.length ? `<details class="dom-locked"><summary><b>${lockedIdx.length} more card${lockedIdx.length === 1 ? "" : "s"}</b> unlock at higher Levels</summary>${lockedIdx.slice().sort((a, b) => d.cards[a].lv - d.cards[b].lv).map(ci => { const c = d.cards[ci]; return `<details class="dom-lk"><summary><span class="lk-lv">Lv ${escapeHtml(c.lv)}</span> <b>${escapeHtml(c.name)}</b> <span class="hint">${escapeHtml(c.type)}</span></summary><div class="lk-body">${ruleText(`domains.${di}.cards.${ci}.text`)}</div></details>`; }).join("")}</details>` : "";
-    const cards = idxs.filter(ci => !lockedIdx.includes(ci)).map(ci => cardHtml(name, ci, sortMode)).join("");
+    const cards = idxs.filter(ci => !lockedIdx.includes(ci)).map((ci, pos) => {
+      const c = d.cards[ci];
+      const key = name + "|" + c.name;
+      const state = s.cards[key] || "V";
+      const locked = c.lv > lv;
+
+      const gmFields = editingRules
+        ? `<div class="simple-grid" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px">`
+          + [["name", "Name"], ["lv", "Level"], ["type", "Type"], ["recall", "Recall"]].map(([k, n]) =>
+              `<label class="stack"><span class="label">${n}</span><input class="write" data-card-rule="${di}|${ci}|${k}" value="${escapeHtml(c[k])}"></label>`
+            ).join("")
+          + `</div><button class="gm-btn" data-action="card-delete" data-d="${di}" data-c="${ci}">Delete card</button>`
+        : "";
+
+      const onceC = /once (?:per|a) (session|scene|camp|day)/i.exec(c.text || "");
+      const cardExtras = locked ? "" : cardTracker(c, key) + `<div class="row card-extras">${onceC ? `<label class="row" style="gap:4px">${tickBox(`cardUsed.${dotless(key)}`, 0, "Used")}<span>${withTip("Used this " + onceC[1].toLowerCase(), "Once per " + onceC[1].toLowerCase() + ". Tick it when used.")}</span></label>` : ""}${sortMode === "default" ? `<button class="btn small outline" data-action="card-move" data-dn="${escapeHtml(name)}" data-cn="${escapeHtml(c.name)}" data-d="-1" aria-label="Move up">▲</button><button class="btn small outline" data-action="card-move" data-dn="${escapeHtml(name)}" data-cn="${escapeHtml(c.name)}" data-d="1" aria-label="Move down">▼</button>` : ""}</div>${(getField(`cardNotes.${dotless(key)}`) ? richBox(`cardNotes.${dotless(key)}`, { min: 0, placeholder: "Notes, what you chose, how you use it" }) : "")}`;
+      return `<div class="domain-card ${locked ? "locked" : ""} ${state === "L" ? "in-loadout" : ""} ${state === "X" ? "gone" : ""}" style="--dc:${hue}">
+        <div class="card-top"><span class="card-name">${escapeHtml(c.name)}</span><span class="card-meta">Lv ${escapeHtml(c.lv)} · ${escapeHtml(c.type)} · <span title="${+c.recall >= 4 ? "Swap it in only at Make Camp or Enjoy Downtime" : +c.recall ? `Mid-Scene swap: ${escapeHtml(c.recall)} Strain` : "Mid-Scene swap: free"}">Recall ${escapeHtml(c.recall)}</span></span></div>
+        ${locked ? "" : `<div class="row card-costs">${costChips(c.text)}</div>`}
+        ${locked
+          ? `<div class="hint">Reach Level ${c.lv} to take this card.</div>`
+          : state === "X"
+          ? `<div class="gone-note"><b>Put away for good.</b> <span class="hint">A card or effect removed this one permanently. It can't be swapped back in.</span> <button class="btn small outline" data-action="card" data-key="${escapeHtml(key)}" data-v="X">Bring it back</button></div>`
+          : `<div class="choice" role="group" aria-label="${escapeHtml(c.name)}">
+              <button data-action="card" data-key="${escapeHtml(key)}" data-v="${state === "L" ? "V" : "L"}" aria-pressed="${state === "L"}">${state === "L" ? "In your loadout" : "Add to loadout"}</button>
+              <button class="put-away" data-action="card" data-key="${escapeHtml(key)}" data-v="X" data-tip="For cards that say they're gone for good once used. It leaves your loadout and can't be swapped back in.">Put away</button>
+            </div>`}
+        ${ruleText(`domains.${di}.cards.${ci}.text`)}
+        ${cardExtras}
+        ${gmFields}
+      </div>`;
+    }).join("");
 
     return section(
       "dom-" + name,
@@ -16920,13 +16555,6 @@ function drawDomainCards() {
     ? `<div class="notice">Pick your Domains in the banner on the Sheet tab, and their cards show up here.</div>`
     : "";
 
-  if (!editingRules && s.e2) {
-    const how = `<details class="dom-how"><summary>How Domain Cards work</summary>${ruleText("ref.domainRules.reading")}${ruleText("ref.domainRules.swap")}${chosen.map(n => { const di = RULES.domains.findIndex(d => d.name === n); return di < 0 ? "" : `<p><b>${escapeHtml(n)}:</b></p>${ruleText(`domains.${di}.desc`)}`; }).join("")}</details>`;
-    const slots = `<div class="row dom-slots">${extrasOn() || sheetEditing() || +s.domainBonus ? `<span class="hint">${withTip("Bonus slots", R.notes.domainLimit)}</span>${stepper("domainBonus", 0, 10, null, "Bonus loadout slots")}` : ""}</div>`;
-    const over = inLoadout > domainSlots() ? `<div class="notice">You have more cards in your loadout than slots (${domainSlots()}).</div>` : "";
-    return section("dom-table", label("secDomainInfo", "Domain Cards"), over + (chosen.length ? domTableHtml(chosen, lv, cardHtml) : empty) + slots + how, { notes: false, onBoard: false, extra: `<b>Loadout</b> ${inLoadout} of ${domainSlots()}` })
-      + (s.other.length || sheetEditing() ? `<div style="margin-top:16px">${other}</div>` : "");
-  }
   return gmPicker + info + empty + `<div class="card-columns" style="margin-top:16px;grid-template-columns:repeat(${domPerRow()}, minmax(0, 1fr))">${chosen.map(drawDomainColumn).join("")}${other}</div>`;
 }
 
@@ -17342,7 +16970,7 @@ function rbShowHits() {
 function rbOpenMove(name) {
   const gs = E2R().groups || [], m = (E2R().moves || []).find(x => x.name === name); if (!m) return;
   const gi = gs.findIndex(g => g.id === m.group);
-  openDialog(m.name, `<div class="rb-move">${e2MoveCard(m, Math.max(0, gi), gs[gi], true)}</div><div class="toolbar"><button class="btn outline" data-action="dialog-close">Close</button></div>`);
+  openDialog(m.name, `<div class="rb-move">${e2MoveCard(m, Math.max(0, gi), gs[gi])}</div><div class="toolbar"><button class="btn outline" data-action="dialog-close">Close</button></div>`);
 }
 // On a rules page, pressing a Move's name opens its card.
 document.addEventListener("click", e => { const m = e.target.closest?.(".rb .move-ref, .rb-move .move-ref, .tk .move-ref"); if (m && !m.closest("[data-edit]")) { e.preventDefault(); rbOpenMove(m.textContent); } });
@@ -19603,7 +19231,6 @@ function render({ top = false } = {}) {
   drawTabs();
   drawJumpRow();
   drawPlayBar();
-  drawTrackBar();
   requestAnimationFrame(() => { const tb = document.querySelector(".topbar"); if (tb) document.documentElement.style.setProperty("--tbh", tb.offsetHeight + "px"); });
   drawCustomBar();
 
@@ -19693,7 +19320,6 @@ function render({ top = false } = {}) {
       try { if (caret != null) el.setSelectionRange(caret, caret); } catch (e) {}
     }
   }
-  applyLock();
   applyReading();
   redrawRollerIfOpen();
   requestAnimationFrame(() => {
@@ -20235,7 +19861,7 @@ document.addEventListener("click", e => {
     case "e2-wound": e2WoundDialog(Math.max(1, +e2().woundDue || 0)); break;
     case "e2-wound-later": { const e = e2(); e.woundDue = e2PendingWounds; closeDialog(); changed(true); setStatus(`${e.woundDue} Wound${e.woundDue === 1 ? "" : "s"} still to mark. Press Take a Wound when you're ready.`); break; }
     case "e2-deb-mark": e2MarkDebility(el.dataset.d); break;
-    case "e2-levelup": { const e = e2(); if ((+e.xp || 0) < 5) break; s.level = e2Lv() + 1; e.xp = Math.max(0, (+e.xp || 0) - 5); e2SyncHp(); editOn[currentId] = true; changed(true); setStatus(`Level ${s.level}! Choose 1 Advancement. Edit is on: press Done when you've finished.`); break; }
+    case "e2-levelup": { const e = e2(); if ((+e.xp || 0) < 5) break; s.level = e2Lv() + 1; e.xp = Math.max(0, (+e.xp || 0) - 5); e2SyncHp(); changed(true); setStatus(`Level ${s.level}! Choose 1 Advancement.`); break; }
     case "e2-adv-stat": { const e = e2(), st = el.dataset.st, mx = +el.dataset.max || 4; closeDialog(); if ((+e.stats[st] || 0) >= mx) { setStatus(`${st} is already at its max (${mx}).`); break; } e.stats[st] = (+e.stats[st] || 0) + 1; changed(true); setStatus(`${st} is now ${e.stats[st]}.`); break; }
     case "e2-group": listSearch.e2group = el.dataset.g; render(); break;
     case "e2-turn": listSearch.e2turn = el.dataset.g; render(); break;
@@ -20255,35 +19881,8 @@ document.addEventListener("click", e => {
       break;
     }
     // --- Character fields ---
-    case "move-open": { const n = el.dataset.n; moveOpen.has(n) ? moveOpen.delete(n) : moveOpen.add(n); render(); break; }
-    case "art-open": { const id = el.dataset.id; artOpen.has(id) ? artOpen.delete(id) : artOpen.add(id); const on = artOpen.has(id); el.setAttribute("aria-expanded", on); el.closest(".art-row").classList.toggle("open", on); break; }
-    case "art-pick": artPick[currentId + el.dataset.k] = el.dataset.v; render(); break;
-    case "dom-pick": domPick[currentId] = el.dataset.v; render(); break;
-    case "dom-row": { const k = currentId + el.dataset.k; domOpen.has(k) ? domOpen.delete(k) : domOpen.add(k); render(); break; }
-    case "dom-sort": { const k = el.dataset.v; if (s.domSort === k) s.domDesc = !s.domDesc; else { s.domSort = k; s.domDesc = false; } changed(true); break; }
-    case "bar-fold": prefs.barFold = !prefs.barFold; store.set("bh-ui", prefs); render(); break;
-    case "tree-node": { const k = el.dataset.slot; treeOpen[k] = treeOpen[k] === el.dataset.n ? "" : el.dataset.n; render(); break; }
-    case "blood": {
-      const p = s.paths[+el.dataset.pi], L = gemList(R.paths.find(x => x.name === "Scion"), +el.dataset.pi), n = +el.dataset.n; if (!p || !L[n]) break;
-      if ((+p.blood || 0) === n) break;
-      p.blood = n; changed(true); setStatus(`You cast through ${L[n].say}. Mid-Scene, that's your Maneuver.`);
-      break;
-    }
-    case "blood-col": return;
-    case "blood-boost": {
-      const m = gemMs(+el.dataset.pi, "In the Blood");
-      if (m.adv0 && !m.advUsed0) { m.advUsed0 = 1; changed(true); setStatus("In the Blood: add 1 Boost die. This one was free."); break; }
-      if (payStrain("In the Blood")) { changed(true); setStatus("In the Blood: 1 Strain marked, add 1 Boost die."); }
-      break;
-    }
     case "toggle": {
       const on = !getField(el.dataset.path);
-      // Deeper Vein costs 1 Strain when you use it; taking the tick back gives it back.
-      const dv = /^paths\.(\d+)\.moves\.Deeper Vein\.used$/.exec(el.dataset.path || "");
-      if (dv && s.e2 && isScion(resolvePath(s.paths[+dv[1]])?.path)) {
-        if (!on) s.paths[+dv[1]].vein = "";
-        if (!gemMs(+dv[1], "Deeper Vein").adv0) { if (on) { if (!payStrain("Deeper Vein")) break; } else e2().strain = Math.max(0, e2Strain() - 1); }
-      }
       setField(el.dataset.path, on ? 1 : 0);
       // Ticking a Path Move's Advance means you have the Move too.
       const pm = /^(paths\.\d+\.moves\.[^.]+)\.adv\d+$/.exec(el.dataset.path || "");
@@ -20520,9 +20119,11 @@ document.addEventListener("click", e => {
       s.tags = null;
       changed(true);
       break;
+    case "art-pick": artPick[currentId + el.dataset.k] = el.dataset.v; render(); break;
     case "xhide": {
-      artAll[currentId + el.dataset.k] = !!el.dataset.on;
-      render();
+      const sh = sheet(); sh.xhide = sh.xhide || {};
+      sh.xhide[el.dataset.k] = !sh.xhide[el.dataset.k];
+      changed(true);
       break;
     }
     case "extra-from-del":
@@ -23642,7 +23243,6 @@ $("#rollBtn").onclick = () => { rollerState.open = !rollerState.open; drawRoller
 $("#searchBtn").onclick = openSearch;
 addEventListener("storage", e => { if (e.key === "bh-groupsheets" && !cloud) applySharedGroups(); });
 $("#playBtn").onclick = () => togglePlay();
-$("#editBtn").onclick = () => setEditing(!sheetEditing());
 $("#readBtn").onclick = () => { prefs.reading = !prefs.reading; store.set("bh-ui", prefs); render(); };
 $("#undoBtn").onclick = () => { undoSheet(); updateUndoButtons(); };
 $("#redoBtn").onclick = () => { redoSheet(); updateUndoButtons(); };
@@ -23932,6 +23532,8 @@ start();
 })();
 
 </script>
-<script>document.addEventListener("click",e=>{const m=document.querySelector(".top-more");if(m&&m.open&&(!m.contains(e.target)||(e.target.closest(".top-menu .top-btn")&&!e.target.closest(".txt-size"))))m.open=false;});document.addEventListener("pointerdown",e=>{const r=document.querySelector(".jump-rail.open");if(r&&!r.contains(e.target))r.classList.remove("open");});document.addEventListener("click",e=>{if(e.target.closest('[data-action="div-add"]'))document.querySelector(".jump-rail.open")?.classList.remove("open");},true);</script>
+<script>/* The More menu always fits: never taller than the screen, never past its edges. */
+(()=>{const d=document.querySelector(".top-more"),m=d?.querySelector(".top-menu");if(!m)return;const fit=()=>{if(!d.open)return;m.style.translate="";const r=m.getBoundingClientRect(),w=document.documentElement.clientWidth;m.style.setProperty("--mt",Math.max(0,r.top)+"px");const x=r.left<8?8-r.left:r.right>w-8?w-8-r.right:0;if(x)m.style.translate=x+"px 0";};d.addEventListener("toggle",fit);addEventListener("resize",fit);})();
+document.addEventListener("click",e=>{const m=document.querySelector(".top-more");if(m&&m.open&&(!m.contains(e.target)||(e.target.closest(".top-menu .top-btn")&&!e.target.closest(".txt-size"))))m.open=false;});document.addEventListener("pointerdown",e=>{const r=document.querySelector(".jump-rail.open");if(r&&!r.contains(e.target))r.classList.remove("open");});document.addEventListener("click",e=>{if(e.target.closest('[data-action="div-add"]'))document.querySelector(".jump-rail.open")?.classList.remove("open");},true);</script>
 </body>
 </html>

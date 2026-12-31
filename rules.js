@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798706177764,
-  "version": "v3.38",
-  "vname": "Drink Deep"
+  "stamp": 1798708372981,
+  "version": "v3.39",
+  "vname": "Familiar Pages"
  },
  "ref": {
   "notes": {
@@ -11545,7 +11545,7 @@ window.BH_RULES = {
     "moves": [
      {
       "name": "Innate Power",
-      "text": "Your magic is in your blood. Write down your **bloodline**, and choose the **Gift** that fits it.\n\n**Not a #Conduit:** gain the Conduit's Starting Move, **Living Power**, with your bloodline as your Source. Choose its 3 Ways and their Methods as a Conduit does, but you learn no Minor Arts.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Already a #Conduit:** your Source is your bloodline, or you gain it as a second Source with its own look for each of your Ways.",
+      "text": "Your magic is in your blood. Write your **bloodline** below, and choose the **Gift** that fits it.\n\n**Not a #Conduit:** gain the Conduit's Starting Move, **Living Power**, with your bloodline as your Source. Choose its 3 Ways and their Methods as a Conduit does, but you learn no Minor Arts.\n\nIf you couldn't *Cast a Spell* before, you're a **Pathcaster**: your Casting Limit is 1, plus any bonus you earn.\n\n**Already a #Conduit:** your Source is your bloodline, or you gain it as a second Source with its own look for each of your Ways.",
       "adv": 0,
       "advText": "",
       "used": false,
@@ -11563,56 +11563,47 @@ window.BH_RULES = {
          {
           "name": "Elemental Hide",
           "text": "Choose a hazard that fits your bloodline, like fire, frost or poison. Ordinary contact with it can't harm you, and you add 1 Boost die to *Weather It* against it.",
-          "up": "You add 2 Boost dice instead, and even strong contact with it can't harm you.",
-          "now": "Choose a hazard that fits your bloodline, like fire, frost or poison. Even strong contact with it can't harm you, and you add 2 Boost dice to *Weather It* against it."
+          "up": "You add 2 Boost dice instead, and even strong contact with it can't harm you."
          },
          {
           "name": "Spellsense",
           "text": "You feel active magic within #Leap, but not what it does.",
-          "up": "You feel it within #Field, and know its kind, like arcane, divine, cursed or illusory.",
-          "now": "You feel active magic within #Field, and know its kind, like arcane, divine, cursed or illusory."
+          "up": "You feel it within #Field, and know its kind, like arcane, divine, cursed or illusory."
          },
          {
           "name": "Hallowed",
           "text": "Name 1 thing your bloodline holds sacred and 1 it holds profane, agreed with the Oracle. Keep the profane narrow, like the undead or one cult, not everyone who fights. You know either on sight. Add 1 Boost die to *Face the Odds* against magic from the profane.",
-          "up": "The Boost die also applies to your battle Moves against the profane.",
-          "now": "Name 1 thing your bloodline holds sacred and 1 it holds profane, agreed with the Oracle. Keep the profane narrow, like the undead or one cult, not everyone who fights. You know either on sight. Add 1 Boost die to *Face the Odds* against magic from the profane, and to your battle Moves against the profane."
+          "up": "The Boost die also applies to your battle Moves against the profane."
          },
          {
           "name": "Glamour",
           "text": "Choose an otherworldly feature you can show or hide at will. While it shows, add 1 Boost die to *Pull Strings* to charm someone.",
-          "up": "While it shows, you can *Pull Strings* even when it couldn't normally work, if they could do what you ask. The Oracle first names a price of 1 or 2 Strain.",
-          "now": "Choose an otherworldly feature you can show or hide at will. While it shows, add 1 Boost die to *Pull Strings* to charm someone. You can also *Pull Strings* when it couldn't normally work, if they could do what you ask: the Oracle first names a price of 1 or 2 Strain."
+          "up": "While it shows, you can *Pull Strings* even when it couldn't normally work, if they could do what you ask. The Oracle first names a price of 1 or 2 Strain."
          },
          {
           "name": "Rooted",
           "text": "Choose a kind of land that fits your bloodline. There, natural ground never slows you, you never get lost, and ordinary weather can't harm you.",
-          "up": "There, you also add 1 Boost die to *Face the Odds* against its natural dangers.",
-          "now": "Choose a kind of land that fits your bloodline. There, natural ground never slows you, you never get lost, and ordinary weather can't harm you. There, you also add 1 Boost die to *Face the Odds* against its natural dangers."
+          "up": "There, you also add 1 Boost die to *Face the Odds* against its natural dangers."
          },
          {
           "name": "Nightborn",
           "text": "You see normally in ordinary darkness. While you're in the dark, add 1 Boost die to *Sneak Past*.",
-          "up": "It works in magical darkness too.",
-          "now": "You see normally in darkness, magical darkness too. While you're in the dark, add 1 Boost die to *Sneak Past*."
+          "up": "It works in magical darkness too."
          },
          {
           "name": "Warped",
           "text": "Choose an unnatural feature, like extra eyes, tentacles or a stretching maw. Work out with the Oracle what it lets you do that your body couldn't. It can't *Cast a Spell*.",
-          "up": "Gain another feature, or make the one you have do much more. Work it out with the Oracle.",
-          "now": "Choose an unnatural feature, like extra eyes, tentacles or a stretching maw. Work out with the Oracle what it lets you do that your body couldn't. It can't *Cast a Spell*. You also have another feature, or the first does much more, worked out with the Oracle."
+          "up": "Gain another feature, or make the one you have do much more. Work it out with the Oracle."
          },
          {
           "name": "Unyielding",
           "text": "Choose a Stat your bloodline shaped. Once per Scene, add 1 Boost die to a roll with it.",
-          "up": "You can use it twice per Scene, but only once on the same roll.",
-          "now": "Choose a Stat your bloodline shaped. Twice per Scene, add 1 Boost die to a roll with it, but only once on the same roll."
+          "up": "You can use it twice per Scene, but only once on the same roll."
          },
          {
           "name": "Your Gift",
           "text": "Write your own Gift below, as strong as the others. The Oracle has the last word.",
-          "up": "Write your Gift's upgrade below, worked out with the Oracle.",
-          "now": "The Gift you wrote, with its upgrade. The Oracle has the last word."
+          "up": "Write your Gift's upgrade below, worked out with the Oracle."
          }
         ]
        }
@@ -11660,56 +11651,47 @@ window.BH_RULES = {
          {
           "name": "Elemental Hide",
           "text": "Choose a hazard that fits your bloodline, like fire, frost or poison. Ordinary contact with it can't harm you, and you add 1 Boost die to *Weather It* against it.",
-          "up": "You add 2 Boost dice instead, and even strong contact with it can't harm you.",
-          "now": "Choose a hazard that fits your bloodline, like fire, frost or poison. Even strong contact with it can't harm you, and you add 2 Boost dice to *Weather It* against it."
+          "up": "You add 2 Boost dice instead, and even strong contact with it can't harm you."
          },
          {
           "name": "Spellsense",
           "text": "You feel active magic within #Leap, but not what it does.",
-          "up": "You feel it within #Field, and know its kind, like arcane, divine, cursed or illusory.",
-          "now": "You feel active magic within #Field, and know its kind, like arcane, divine, cursed or illusory."
+          "up": "You feel it within #Field, and know its kind, like arcane, divine, cursed or illusory."
          },
          {
           "name": "Hallowed",
           "text": "Name 1 thing your bloodline holds sacred and 1 it holds profane, agreed with the Oracle. Keep the profane narrow, like the undead or one cult, not everyone who fights. You know either on sight. Add 1 Boost die to *Face the Odds* against magic from the profane.",
-          "up": "The Boost die also applies to your battle Moves against the profane.",
-          "now": "Name 1 thing your bloodline holds sacred and 1 it holds profane, agreed with the Oracle. Keep the profane narrow, like the undead or one cult, not everyone who fights. You know either on sight. Add 1 Boost die to *Face the Odds* against magic from the profane, and to your battle Moves against the profane."
+          "up": "The Boost die also applies to your battle Moves against the profane."
          },
          {
           "name": "Glamour",
           "text": "Choose an otherworldly feature you can show or hide at will. While it shows, add 1 Boost die to *Pull Strings* to charm someone.",
-          "up": "While it shows, you can *Pull Strings* even when it couldn't normally work, if they could do what you ask. The Oracle first names a price of 1 or 2 Strain.",
-          "now": "Choose an otherworldly feature you can show or hide at will. While it shows, add 1 Boost die to *Pull Strings* to charm someone. You can also *Pull Strings* when it couldn't normally work, if they could do what you ask: the Oracle first names a price of 1 or 2 Strain."
+          "up": "While it shows, you can *Pull Strings* even when it couldn't normally work, if they could do what you ask. The Oracle first names a price of 1 or 2 Strain."
          },
          {
           "name": "Rooted",
           "text": "Choose a kind of land that fits your bloodline. There, natural ground never slows you, you never get lost, and ordinary weather can't harm you.",
-          "up": "There, you also add 1 Boost die to *Face the Odds* against its natural dangers.",
-          "now": "Choose a kind of land that fits your bloodline. There, natural ground never slows you, you never get lost, and ordinary weather can't harm you. There, you also add 1 Boost die to *Face the Odds* against its natural dangers."
+          "up": "There, you also add 1 Boost die to *Face the Odds* against its natural dangers."
          },
          {
           "name": "Nightborn",
           "text": "You see normally in ordinary darkness. While you're in the dark, add 1 Boost die to *Sneak Past*.",
-          "up": "It works in magical darkness too.",
-          "now": "You see normally in darkness, magical darkness too. While you're in the dark, add 1 Boost die to *Sneak Past*."
+          "up": "It works in magical darkness too."
          },
          {
           "name": "Warped",
           "text": "Choose an unnatural feature, like extra eyes, tentacles or a stretching maw. Work out with the Oracle what it lets you do that your body couldn't. It can't *Cast a Spell*.",
-          "up": "Gain another feature, or make the one you have do much more. Work it out with the Oracle.",
-          "now": "Choose an unnatural feature, like extra eyes, tentacles or a stretching maw. Work out with the Oracle what it lets you do that your body couldn't. It can't *Cast a Spell*. You also have another feature, or the first does much more, worked out with the Oracle."
+          "up": "Gain another feature, or make the one you have do much more. Work it out with the Oracle."
          },
          {
           "name": "Unyielding",
           "text": "Choose a Stat your bloodline shaped. Once per Scene, add 1 Boost die to a roll with it.",
-          "up": "You can use it twice per Scene, but only once on the same roll.",
-          "now": "Choose a Stat your bloodline shaped. Twice per Scene, add 1 Boost die to a roll with it, but only once on the same roll."
+          "up": "You can use it twice per Scene, but only once on the same roll."
          },
          {
           "name": "Your Gift",
           "text": "Write your own Gift below, as strong as the others. The Oracle has the last word.",
-          "up": "Write your Gift's upgrade below, worked out with the Oracle.",
-          "now": "The Gift you wrote, with its upgrade. The Oracle has the last word."
+          "up": "Write your Gift's upgrade below, worked out with the Oracle."
          }
         ]
        },
@@ -11719,56 +11701,47 @@ window.BH_RULES = {
          {
           "name": "Elemental Hide",
           "text": "Choose a hazard that fits your bloodline, like fire, frost or poison. Ordinary contact with it can't harm you, and you add 1 Boost die to *Weather It* against it.",
-          "up": "You add 2 Boost dice instead, and even strong contact with it can't harm you.",
-          "now": "Choose a hazard that fits your bloodline, like fire, frost or poison. Even strong contact with it can't harm you, and you add 2 Boost dice to *Weather It* against it."
+          "up": "You add 2 Boost dice instead, and even strong contact with it can't harm you."
          },
          {
           "name": "Spellsense",
           "text": "You feel active magic within #Leap, but not what it does.",
-          "up": "You feel it within #Field, and know its kind, like arcane, divine, cursed or illusory.",
-          "now": "You feel active magic within #Field, and know its kind, like arcane, divine, cursed or illusory."
+          "up": "You feel it within #Field, and know its kind, like arcane, divine, cursed or illusory."
          },
          {
           "name": "Hallowed",
           "text": "Name 1 thing your bloodline holds sacred and 1 it holds profane, agreed with the Oracle. Keep the profane narrow, like the undead or one cult, not everyone who fights. You know either on sight. Add 1 Boost die to *Face the Odds* against magic from the profane.",
-          "up": "The Boost die also applies to your battle Moves against the profane.",
-          "now": "Name 1 thing your bloodline holds sacred and 1 it holds profane, agreed with the Oracle. Keep the profane narrow, like the undead or one cult, not everyone who fights. You know either on sight. Add 1 Boost die to *Face the Odds* against magic from the profane, and to your battle Moves against the profane."
+          "up": "The Boost die also applies to your battle Moves against the profane."
          },
          {
           "name": "Glamour",
           "text": "Choose an otherworldly feature you can show or hide at will. While it shows, add 1 Boost die to *Pull Strings* to charm someone.",
-          "up": "While it shows, you can *Pull Strings* even when it couldn't normally work, if they could do what you ask. The Oracle first names a price of 1 or 2 Strain.",
-          "now": "Choose an otherworldly feature you can show or hide at will. While it shows, add 1 Boost die to *Pull Strings* to charm someone. You can also *Pull Strings* when it couldn't normally work, if they could do what you ask: the Oracle first names a price of 1 or 2 Strain."
+          "up": "While it shows, you can *Pull Strings* even when it couldn't normally work, if they could do what you ask. The Oracle first names a price of 1 or 2 Strain."
          },
          {
           "name": "Rooted",
           "text": "Choose a kind of land that fits your bloodline. There, natural ground never slows you, you never get lost, and ordinary weather can't harm you.",
-          "up": "There, you also add 1 Boost die to *Face the Odds* against its natural dangers.",
-          "now": "Choose a kind of land that fits your bloodline. There, natural ground never slows you, you never get lost, and ordinary weather can't harm you. There, you also add 1 Boost die to *Face the Odds* against its natural dangers."
+          "up": "There, you also add 1 Boost die to *Face the Odds* against its natural dangers."
          },
          {
           "name": "Nightborn",
           "text": "You see normally in ordinary darkness. While you're in the dark, add 1 Boost die to *Sneak Past*.",
-          "up": "It works in magical darkness too.",
-          "now": "You see normally in darkness, magical darkness too. While you're in the dark, add 1 Boost die to *Sneak Past*."
+          "up": "It works in magical darkness too."
          },
          {
           "name": "Warped",
           "text": "Choose an unnatural feature, like extra eyes, tentacles or a stretching maw. Work out with the Oracle what it lets you do that your body couldn't. It can't *Cast a Spell*.",
-          "up": "Gain another feature, or make the one you have do much more. Work it out with the Oracle.",
-          "now": "Choose an unnatural feature, like extra eyes, tentacles or a stretching maw. Work out with the Oracle what it lets you do that your body couldn't. It can't *Cast a Spell*. You also have another feature, or the first does much more, worked out with the Oracle."
+          "up": "Gain another feature, or make the one you have do much more. Work it out with the Oracle."
          },
          {
           "name": "Unyielding",
           "text": "Choose a Stat your bloodline shaped. Once per Scene, add 1 Boost die to a roll with it.",
-          "up": "You can use it twice per Scene, but only once on the same roll.",
-          "now": "Choose a Stat your bloodline shaped. Twice per Scene, add 1 Boost die to a roll with it, but only once on the same roll."
+          "up": "You can use it twice per Scene, but only once on the same roll."
          },
          {
           "name": "Your Gift",
           "text": "Write your own Gift below, as strong as the others. The Oracle has the last word.",
-          "up": "Write your Gift's upgrade below, worked out with the Oracle.",
-          "now": "The Gift you wrote, with its upgrade. The Oracle has the last word."
+          "up": "Write your Gift's upgrade below, worked out with the Oracle."
          }
         ]
        }
