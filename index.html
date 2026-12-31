@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798708372981">
+<meta name="bh-build" content="1798710128375">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2069,6 +2069,27 @@ body.playing .topbar { padding-bottom: 7px; }
 .tv-pickrow > i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid var(--accent); border-radius: 5px; font: 700 14px/1 var(--serif); }
 .tv-pickrow > b { min-width: 0; overflow-wrap: anywhere; } .tv-pickrow > span { margin-left: auto; font-size: 12.5px; color: var(--muted); text-align: right; }
 .tv-pickrow[aria-checked="true"] > i { background: var(--accent); color: var(--paper); } .tv-pickrow[aria-checked="false"] > b { opacity: .6; } .tv-pickrow:hover { background: var(--tint); }
+/* ---------- Paths: easier to read ---------- */
+.path-move { padding: 12px 14px; margin-top: 10px; } .path-move.off { opacity: 1; background: color-mix(in srgb, var(--accent) 3%, var(--paper)); border-style: dashed; } .path-move.own { border-left: 5px solid var(--accent); }
+.pm-name { font-size: 19.5px; } .path-move.off .pm-name { color: color-mix(in srgb, var(--accent) 70%, var(--muted)); } .path-move .pm-body { font-size: 16.5px; line-height: 1.5; } .path-move .pm-body .rules { font-size: inherit; line-height: inherit; }
+.adv-panel.one { border: 0; border-top: 1px solid var(--rule); border-radius: 0; margin: 10px 0 0; } .adv-panel.one .adv-card { border: 0; padding: 8px 0 0; background: none; } .adv-k { margin-right: 4px; font: 700 13px var(--caps); letter-spacing: .04em; color: var(--accent); } .adv-card .adv-body { min-width: 0; flex: 1; }
+.path-move .gift-card { background: color-mix(in srgb, var(--accent) 7%, var(--paper)); color: var(--ink); padding: 10px 14px; font-size: 16.5px; line-height: 1.5; } .path-move .gift-card p { margin: 0; } .path-move .gift-up { margin-top: 8px; opacity: .8; } .path-move .gift-up.on { font-weight: 400; opacity: 1; }
+.path-move .pick-block > label.stack { margin-top: 10px; } .pick-block.blood { margin-top: 14px; padding-top: 10px; border-top: 2px solid color-mix(in srgb, var(--accent) 35%, var(--paper)); } .path-move .move-fields { grid-template-columns: minmax(0, 1fr); gap: 10px; } .path-move .move-fields textarea, .path-move .pick-block textarea { font-size: 16px; line-height: 1.4; }
+
+/* ---------- Bonds and Struggles: a list, and one page beside it ---------- */
+.tie-main { display: grid; gap: 14px; min-width: 0; align-content: start; } .tie-bar .tie-h { width: 100%; font: 700 15px var(--caps); letter-spacing: .04em; color: var(--accent); }
+.tie-two .tie-bar { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; padding: 12px; border-radius: 10px; background: var(--paper); color: var(--ink); } .tie-two .tie { width: 100%; border-radius: 9px; border-color: transparent; padding: 6px 10px 6px 6px; } .tie-two .tie[aria-pressed="true"] { border-color: var(--bc, var(--accent)); } .tie-two .tie > span:last-child { min-width: 0; overflow-wrap: anywhere; } .tie-two .tie-new { margin-top: 4px; }
+.tie-main .bt-grid { grid-template-columns: minmax(0, 1fr); } .bt-more + .bt-more { margin-top: 16px; } .bt-sub { margin: 0 0 4px; font: 700 17px var(--caps); color: var(--accent); } .bt-more .sub-move { margin-top: 10px; padding: 0; border: 0; background: none !important; opacity: 1; } .bt-more .sub-name { font-size: 18px; font-weight: 800; } .bt-head h4 { font-size: 19px; }
+.tie-main > .tk-fold { background: var(--paper); color: var(--ink); } .tie-up { justify-self: start; } .tie-main { scroll-margin-top: 90px; }
+@media (min-width: 900px) { .tie-two { display: grid !important; grid-template-columns: 270px minmax(0, 1fr); gap: 14px; align-items: start; } .tie-two .tie-bar { position: sticky; top: 90px; max-height: calc(100dvh - 110px); overflow-y: auto; } .tie-up { display: none; } }
+@media (max-width: 899px) { .tie-two .tie { padding: 4px 8px 4px 4px; } .tie-two .tie-bar { gap: 2px; } }
+
+/* ---------- What a Path's Starting Move asks for ---------- */
+.gr-box { display: grid; gap: 10px; margin: 12px 0; padding: 10px 12px; border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--rule)); border-radius: 9px; } .gr-h { font: 700 16.5px var(--caps); letter-spacing: .03em; color: var(--accent); } .gr-t { display: block; margin-top: 12px; font: 700 16.5px var(--caps); color: var(--accent); }
+.gr-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 12px; align-items: start; } .gr-row > .label { padding-top: 7px; overflow-wrap: anywhere; } .gr-row > .stack { gap: 6px; min-width: 0; } .gr-row select { width: 100%; } .gr-row .rules p { margin: 0; } .move-write { margin-top: 8px; }
+@media (max-width: 700px) { .gr-row { grid-template-columns: minmax(0, 1fr); } .gr-row > .label { padding-top: 0; } }
+@container (max-width: 380px) { .gr-row { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- Class lists by what each option is for ---------- */
 .art-group h3 { margin: 14px 0 2px; font: 700 16px var(--caps); letter-spacing: .03em; color: var(--accent); }
 .art-chips { margin: 8px 0 2px; }
@@ -3560,7 +3581,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798708372981"></script>
+<script src="rules.js?v=1798710128375"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4695,7 +4716,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798708372981"></script>
+<script src="cloud.js?v=1798710128375"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -12309,6 +12330,7 @@ function advancePanel(m, pre, ms, st) {
     const usedTick = st && n === 1 && /once (?:per|a) (scene|session|camp)/i.test(body) ? `<label class="used-row row" style="gap:4px;float:right">${tickBox(`${pre}.advUsed0`, 0, "Used")}<b>Used</b></label>` : "";
     cards = `<div class="adv-card ${done ? "on" : ""}"><span class="adv-box">${Array.from({ length: n }, (_, a) => box(a)).join("") || `<span class="adv-badge">★</span>`}</span><div class="adv-body">${usedTick}${n > 1 ? "<b>Each box:</b> " : ""}${title ? withTip(`<b>${escapeHtml(title)}.</b>`, m.advX?.[0]?.tip || "") + " " : ""}${advHtml(body)}${st && n === 1 ? advExtras(m, 0, pre, ms) : ""}</div></div>`;
   }
+  if (n === 1 && (!note || !entries.length)) return `<div class="adv-panel one">${cards.replace(/<span class="adv-badge">[^<]*<\/span>/, "").replace('<div class="adv-body">', '<div class="adv-body"><span class="adv-k">Advance</span> ')}</div>`;
   return `<div class="adv-panel"><div class="adv-head"><b>Advance${n > 1 ? "s" : ""}</b>${st ? `<span class="chip ${done === n ? "strong" : ""}">${done} / ${n}</span>` : ""}<span class="hint">${n > 1 ? "Click a box for each Advance you've taken." : "Click the box once you've taken it."}${entries.length > 1 ? (/^\d/.test(entries[0].label) ? " Take them in order." : " Any order.") : ""}</span></div>${note && entries.length ? `<div class="hint adv-note">${formatRules(note).replace(/^<p>|<\/p>$/g, "")}</div>` : ""}${cards}</div>`;
 }
 
@@ -12341,6 +12363,80 @@ function resolvePath(p) {
   }
   const idx = R.paths.findIndex(x => x.name === p.name);
   return idx < 0 ? null : { path: R.paths[idx], base: `ref.paths.${idx}`, own: false, key: p.name };
+}
+
+/* ---------- A Path that gives you another class's Starting Move: what you choose, write and count for it ----------
+   Kept in paths.N.sm by the row's name. A Path with nothing here follows the usual rule: 1 option from the class's list,
+   1 more with its Advance, and the rows of a Level 1 character. `not` is for other classes, `is` for that class itself. */
+const GRANTS = {
+  Artisan: { not: a => ({ picks: {}, pips: { Supplies: 2 + a[0] }, skip: /^(Crafting Trade|Hallmark to build in)$/ }), is: () => ({ lists: [["Hallmark", 1, extraOpts("crafter", 0)]] }) },
+  Augur: { not: () => ({ picks: { Sphere: 2 } }), is: () => ({ picks: { Sphere: 1 } }) },
+  Bandolier: { not: () => ({ pips: { "✦ Always Prepared": 1 }, write: ["Flask 1", "Flask 2"] }), is: () => ({}) },
+  Busker: { not: () => ({ skip: /./ }), is: () => ({}) },
+  Distiller: { not: a => ({ lists: [["Formula", 2 + 2 * a[1], extraOpts("alchemist", 0)]] }), is: a => ({ lists: [["Formula", 2 + 2 * a[1], extraOpts("alchemist", 0)]] }) },
+  Dollmaker: { not: a => ({ picks: { Sect: 1 }, pips: { "Spirit Points": 2 + a[0] }, skip: /^Bound effigies$/ }), is: () => ({ picks: { "Supernal Favor": 1 } }) },
+  Oathsworn: { not: a => ({ picks: { Oath: 1, Grace: 1 + a[0] } }), is: a => ({ picks: { Grace: 1 + a[0] } }) },
+  Pathfinder: { not: a => ({ pips: { Focus: 2 + a[0] }, join: ["Gimmick or Teaching", ["Gimmick", "Teaching"]] }), is: () => ({ picks: { Teaching: 1 } }) },
+  Specialist: { not: a => ({ skip: /^/, write: a[0] ? ["2nd Cunning Skill"] : [] }), is: a => ({ write: ["2nd Cunning Skill", ...(a[0] ? ["3rd Cunning Skill"] : [])] }) },
+  Vessel: { not: () => ({}), is: () => ({}) },
+  Veteran: { not: () => ({ lists: [["Style", 1, styleOpts()]] }), is: () => ({ lists: [["Style", 1, styleOpts()]] }) },
+  Wizard: { not: () => ({ skip: /./, lists: [["School", 1, schoolOpts()]] }), is: () => ({ lists: [["School", 1, schoolOpts()]] }) },
+};
+const extraOpts = (id, i) => (R.classes.find(k => k.id === id)?.extras?.[i]?.blocks || []).filter(b => b.ctl === "check").map(b => ({ name: stripMarks(b.label || ""), text: b.md || "" }));
+const styleOpts = () => (E2R().classes?.warrior?.styles || []).map(x => ({ name: x.name, text: x.learned }));
+const schoolOpts = () => (R.classes.find(k => k.id === "weaver")?.move?.blocks || []).filter(b => b.t === "row" && b.ctl === "check").map(b => ({ name: stripMarks(b.label), text: b.md || "" }));
+/** The class whose Starting Move a Path's first Move gives, or null. A Path about 1 School of Magic has nothing to choose. */
+function grantOf(path, m) {
+  const g = m === path.moves[0] && /gain the ([\w-]+).s Starting Move/.exec(m.text || "");
+  return g && (g[1] !== "Weaver" || path.name === "Wizard") ? R.classes.find(k => k.name === g[1]) || null : null;
+}
+/** One list to pick from, with the text of what you picked and every option to read first. */
+function grantPick(at, label, opts, taken = []) {
+  const cur = getField(at) || "", o = opts.find(x => x.name === cur), groups = [...new Set(opts.map(x => x.g || ""))], txt = x => formatRules(tierText(x.text || "", 1)).replace(/^<p>|<\/p>$/g, "");
+  const list = g => opts.filter(x => (x.g || "") === g && (x.name === cur || !taken.includes(x.name))).map(x => `<option${x.name === cur ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("");
+  return `<select class="write pick-sel" data-path="${escapeHtml(at)}" data-redraw="1" aria-label="${escapeHtml(label)}"><option value="">Choose…</option>${groups.map(g => g ? `<optgroup label="${escapeHtml(g)}">${list(g)}</optgroup>` : list(g)).join("")}${ownOpt(cur)}</select>`
+    + (o ? `<div class="pick-text"><b>${escapeHtml(o.name)}.</b> ${txt(o)}</div>${onceTick(o.name, o.text)}` : ownBox(cur, at + "_own", "Write what it does, and agree it with the Oracle"))
+    + `<details class="way-all"><summary>Read all ${opts.length}</summary>${groups.map(g => `${g ? `<div class="label">${escapeHtml(g)}</div>` : ""}${opts.filter(x => (x.g || "") === g).map(x => `<p><b>${escapeHtml(x.name)}.</b> ${txt(x)}</p>`).join("")}`).join("")}</details>`;
+}
+const grantRow = (label, html, tip = "") => `<div class="gr-row"><span class="label">${tip ? withTip(escapeHtml(label), tip) : escapeHtml(label)}</span><div class="stack">${html}</div></div>`;
+/** Everything a Path's Starting Move asks for, ready to fill in. */
+function grantHtml(path, pi, m, ms) {
+  const k = grantOf(path, m); if (!k || !ms.have) return "";
+  const is = charClass().id === k.id, at = `paths.${pi}.sm`, key = l => `${at}.${dotless(l)}`, adv = Array.from({ length: 6 }, (_, a) => +!!ms["adv" + a]);
+  if (path.name === "Scion") return is ? "" : `<div class="gr-box"><b class="gr-h">Your ${escapeHtml(k.move.name)}</b>${k.move.blocks.filter(b => b.ctl === "way").map(b => grantRow(b.label, textBox(key(b.k), `placeholder="${escapeHtml(b.ph || "What it looks like")}"`) + grantPick(key(b.k + "p"), b.label + ": Method", b.opts || []), b.tip)).join("")}</div>`;
+  const rule = GRANTS[path.name], c = rule ? rule[is ? "is" : "not"](adv) : {}, blocks = k.move.blocks, out = [];
+  const optsOf = g => { const b = blocks.find(x => x.grp === g && x.opts); return b ? b.opts : []; };
+  const groups = [...new Set(blocks.filter(b => b.grp && !b.feat).map(b => b.grp))];
+  // How many of each list: 1, and 1 more with the Advance, unless this Path says otherwise.
+  const many = c.picks || (c.lists || c.join || rule ? {} : Object.fromEntries(groups.map(g => [g, 1 + adv[0]])));
+  const list = (name, n, opts) => { if (!opts.length) return; const keys = Array.from({ length: Math.max(n, 6) }, (_, i) => key(name + (i ? " " + (i + 1) : "")));
+    keys.forEach((at2, i) => { if (i < n || getField(at2)) out.push(grantRow(name + (i ? " " + (i + 1) : ""), grantPick(at2, name + (i ? " " + (i + 1) : ""), opts, keys.filter(x => x !== at2).map(x => getField(x)).filter(Boolean)))); }); };
+  const have = new Set((m.fields || []).map(f => f.split("||")[0]));
+  if (!is) blocks.forEach(b => {
+    const l = stripMarks(b.label || "").replace(/:$/, "").trim();
+    if (b.t === "h" && b.hold && blocks.some(x => x.ctl === "num" && !x.of)) { const held = blocks.reduce((n, x) => n + (x.ctl === "num" && !x.of ? +getField(key(stripMarks(x.label))) || 0 : 0), 0), max = grantPips({ pips: b.hold }); out.push(`<div class="hint keep"><b>${escapeHtml(stripMarks(b.md))}:</b> <b class="${held > max ? "bad" : ""}">${held} of ${max}</b> held.</div>`); return; }
+    if (b.t !== "row" || !b.ctl || b.grp || b.old || b.feat || b.lv > 1 || !l || have.has(l) || c.skip?.test(l)) return;
+    if (b.ctl === "write") out.push(grantRow(l, textBox(key(l), `placeholder="${escapeHtml(l)}"`), b.tip));
+    if (b.ctl === "pips") { const n = c.pips?.[l] || grantPips(b); out.push(grantRow(l, `<div class="row">${pips(key(l), n, l)}<span class="hint">${Math.min(n, +getField(key(l)) || 0)} / ${n}</span></div>`, b.tip)); }
+    if (b.ctl === "num") { const max = b.of ? b.of[0] + b.of[1] : 9; if (b.of && getField(key(l)) == null) setField(key(l), max); out.push(grantRow(l, `<div class="row">${stepper(key(l), 0, max, null, l)}${b.of ? `<span class="hint">of ${max}</span>` : ""}</div>${b.md ? `<div class="rules">${formatRules(tierText(b.md, 1))}</div>` : ""}`, b.tip)); }
+  });
+  Object.entries(many).forEach(([g, n]) => list(g, n, optsOf(g)));
+  (c.lists || []).forEach(([name, n, opts]) => list(name, n, opts));
+  if (c.join) list(c.join[0], 1, c.join[1].flatMap(g => optsOf(g).map(o => ({ ...o, g }))));
+  (c.write || []).forEach(l => out.push(grantRow(l, textBox(key(l), `placeholder="${escapeHtml(l)}"`))));
+  return out.length ? `<div class="gr-box"><b class="gr-h">Your ${escapeHtml(k.move.name)}</b>${out.join("")}</div>` : "";
+}
+/** The boxes of a row for a Level 1 character: "L+2" is 3. */
+const grantPips = b => { const x = /^[TRL]\+(\d+)$|^(\d+)\+[TRL]$/.exec(b.pips || ""); return x ? +(x[1] || x[2]) + 1 : +b.pips || 3; };
+/** A bloodline's 3 Ways, a box for each. What was written in the old single box stays above them. */
+const bloodWays = (pi, n) => { const k = R.classes.find(x => x.id === "conduit"), F = charClass().id === "conduit" ? sheet().move?.fields || {} : sheet().paths[pi].sm || {};
+  return `<div class="gr-box"><b class="gr-h">Its 3 Ways</b>${(k?.move?.blocks || []).filter(b => b.ctl === "way").map(b => { const meth = F[b.k + "p"]; return grantRow(b.label, textBox(`paths.${pi}.sm.b${n}${b.k}`, `placeholder="${escapeHtml(b.ph || "What it looks like")}"`) + (meth && meth !== OWN_PICK ? `<span class="hint keep">Method: ${escapeHtml(meth)}</span>` : ""), b.tip); }).join("")}</div>`; };
+
+/** Bloodline Ascendant's text with only the lines for the Gifts you have. */
+function ownUpgrades(text, path, pi) {
+  const mine = new Set(path.moves.flatMap(m => (m.picks || []).map((_, k) => getField(`paths.${pi}.moves.${dotless(moveKey(m))}.pk.${k}`))).filter(Boolean).map(g => g === OWN_PICK ? "Your Gift" : g));
+  if (!mine.size) return text;
+  return String(text).split("\n").filter(l => { const m = /^✦ \*\*(.+?):\*\*/.exec(l); return !m || mine.has(m[1]); }).join("\n");
 }
 
 function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, only = null } = {}) {
@@ -12393,36 +12489,50 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
     }
     const after = m.after ? `<div class="move-after">${ruleText(`${base}.moves.${mi}.after`)}</div>` : "";
 
-    const fields = st && m.fields?.length
-      ? `<div class="move-fields">` + m.fields.map(f => {
+    const isBlood = path.name === "Scion" && R.paths.includes(path);
+    const grant = st && !editing ? grantHtml(path, pi, m, ms) : "";
+    const G_OLD = /^(Spirit|Vow|Beast Trait|Mount Trait|Signature Dish|Sabotage|Ancestor|Sect|Act|Field|Folk Remedy|Curse|Suggestion|Technique|Treatment|Contact|Discipline|Grace|Order|Bound Spirit|Gimmick or Teaching|Racket|Plane|Rune|Shot|Guardian Technique|Trick|Hunter's Edge|Rage Gift|Supplies)$/;
+    const written = f => String(getField(`${pre}.fld.${dotless(String(f).split("||")[0])}`) || "").trim();
+    // A box the list or the counter now does better shows only while something is written in it.
+    const shows = f => { const l = String(f).split("||")[0]; return !(grant && G_OLD.test(l) && !written(f)) && !(isBlood && /What It Does$/.test(l) && !written(f)) && !(/^3rd/.test(l) && !ms.adv0 && !written(f)); };
+    // A box to write in waits until you have the Move, and a box for one Gift until you have that Gift.
+    const gifts = path.moves.flatMap(x => (x.picks || []).map((_, k) => getField(`paths.${pi}.moves.${dotless(moveKey(x))}.pk.${k}`)));
+    const ONLY = { "Unyielding Stat": "Unyielding", "Gift Details": "Your Gift", "Your Upgrade (for Your Gift)": "Your Gift" };
+    const wanted = !st ? [] : (m.fields || []).filter(shows).filter(f => { const lab = String(f).split("||")[0]; return String(getField(`${pre}.fld.${dotless(lab)}`) || "").trim() || (ms.have && (!ONLY[lab] || gifts.includes(ONLY[lab]) || (ONLY[lab] === "Your Gift" && gifts.includes(OWN_PICK)))); });
+    const bloods = m.picks?.length > 1 ? m.picks.map((_, k) => wanted.filter(f => f.startsWith(["2nd", "3rd"][k]))) : null;   // each bloodline's boxes sit with its Gift
+    const drawFields = list => list.length
+      ? `<div class="move-fields">` + list.map(f => {
           const [lab, tip, flag] = String(f).split("||");
           // "||mag" adds a ᴍᴀɢ picker beside the box (a Stolen Spell's ᴍᴀɢ, for example).
           const magSel = flag === "mag" ? (() => { const mp = `${pre}.fldMag.${dotless(lab)}`, cur = String(getField(mp) ?? ""); return `<label class="row" style="gap:3px;flex:none"><span class="label">ᴍᴀɢ</span><select class="write" data-path="${mp}" aria-label="${escapeHtml(lab)} ᴍᴀɢ"><option value="">–</option>${[0, 1, 2, 3, 4, 5].map(k => `<option${cur === String(k) ? " selected" : ""}>${k}</option>`).join("")}</select></label>`; })() : "";
           const box = textBox(`${pre}.fld.${dotless(lab)}`, `placeholder="${escapeHtml(lab)}"`);
           return `<label class="stack"><span class="label">${tip ? withTip(escapeHtml(lab), tip) : escapeHtml(lab)}</span>${magSel ? `<span class="row" style="gap:6px;align-items:flex-start"><span style="flex:1;min-width:0">${box}</span>${magSel}</span>` : box}</label>`;
         }).join("") + `</div>` : "";
+    const early = !bloods && m.picks?.length ? wanted.filter(f => !ONLY[f.split("||")[0]]) : [];   // the bloodline is written before its Gift is picked
+    const fields = drawFields(wanted.filter(f => !early.includes(f) && !bloods?.some(b => b.includes(f))));
     const ascI = path.moves.findIndex(x => x.name === "Bloodline Ascendant");
     const ascOn = st && ascI >= 0 && !!getField(`paths.${pi}.moves.${dotless(moveKey(path.moves[ascI]))}.have`);
-    const picks = st && m.picks?.length
+    const picks = st && m.picks?.length && (ms.have || m.picks.some((_, k) => getField(`${pre}.pk.${k}`)))
       ? `<div class="move-picks">` + m.picks.map((pk, k) => {
           const cur = getField(`${pre}.pk.${k}`) || "";
           const o = pk.opts.find(x => x.name === cur);
-          return `<div class="pick-block"><label class="stack"><span class="label">${escapeHtml(pk.label)}</span><select class="write" data-path="${pre}.pk.${k}" data-redraw="1" aria-label="${escapeHtml(pk.label)}"><option value="">Pick one…</option>${pk.opts.map(x => `<option${x.name === cur ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}${ownOpt(cur)}</select></label>`
+          if (k && !cur && !ms.adv0 && bloods && !bloods[k].some(f => String(getField(`${pre}.fld.${dotless(f.split("||")[0])}`) || "").trim())) return "";
+          return `<div class="pick-block${bloods ? " blood" : ""}">${bloods ? drawFields(bloods[k]) + (isBlood && ms.have ? bloodWays(pi, k + 2) : "") : ""}<label class="stack"><span class="label">${escapeHtml(pk.label)}</span><select class="write" data-path="${pre}.pk.${k}" data-redraw="1" aria-label="${escapeHtml(pk.label)}"><option value="">Pick one…</option>${pk.opts.map(x => `<option${x.name === cur ? " selected" : ""}>${escapeHtml(x.name)}</option>`).join("")}${ownOpt(cur)}</select></label>`
             + ownBox(cur, `${pre}.pko.${k}`) + (o ? `<div class="gift-card"><div class="gift-name">${escapeHtml(o.name)}</div><div class="gift-text">${formatRules(o.text)}</div>${o.up ? `<div class="gift-up ${ascOn ? "on" : ""}"><b>${ascOn ? "Upgraded" : "Upgrade (needs Bloodline Ascendant)"}:</b> ${formatRules(o.up)}</div>` : ""}</div>` : `<div class="hint">Pick a Gift to see what it does.</div>`) + (o ? `<label class="stack"><span class="label">Your choices for this Gift <small class="hint">(for example: what is sacred, what is profane)</small></span>${textBox(`${pre}.pkw.${k}`, 'placeholder="Write what you chose for this Gift"')}</label>` : "") + `</div>`;
         }).join("") + `</div>` : "";
     const trks = st && m.trackers?.length
       ? `<div class="trk-row">${m.trackers.map(t => drawTrackerWidget(pre, t, st, path)).join("")}</div>` : "";
-    const mine = st && getField(`${pre}.notes`) != null && getField(`${pre}.notes`) !== "" ? `<details class="move-own" open><summary>My note</summary>${richBox(`${pre}.notes`, { min: 0, placeholder: "Notes for this Move" })}</details>` : "";
+    const mine = st && getField(`${pre}.notes`) != null && getField(`${pre}.notes`) !== "" ? `<details class="move-own" open><summary>My note</summary>${richBox(`${pre}.notes`, { min: 0, placeholder: "Notes for this Move" })}</details>` : st && ms.have ? `<div class="move-write">${notesBox(`${pre}.notes`, "Write something for this Move")}</div>` : "";
     const disguiseBox = st && m.disguise ? disguiseList(pre) : "";
     const focusBox = st && m.name === "Attuned Focus" ? focusPicks(m, pre, advDone) : "";
 
-    return `<div class="path-move ${st && !ms.have ? "off" : ""}">`
+    return `<div class="path-move ${!st ? "" : ms.have ? "own" : "off"}">`
       + `<div class="pm-head">${have}`
       + `<span class="pm-name">${m.flavor ? withTip(escapeHtml(m.name), m.flavor) : escapeHtml(m.name)}</span>${st ? pinBtn(`path:${path.name}|${m.name}`, m.name) : ""}`
       + `${mi === 0 ? '<span class="chip">Starting Move</span>' : ""}${usedBox}${m.trkInHead ? `<span style="margin-left:auto">${trks}</span>` : ""}${adv}</div>`
       + `<div class="pm-body">`
       + (editing ? moveControls(base, mi, path.moves.length, { adv: true }) : "")
-      + (editing && isOwn(base) ? "" : ruleText(`${base}.moves.${mi}.text`)) + classMoveRefs(m.text) + ignoring + opts + (m.creatures && st && ms.have ? creatureBuilder(m, pre, ms) : "") + (m.sigweapon && st && ms.have ? sigWeaponBuilder(path, st, pre) : "") + picks + after + (m.adv ? advancePanel(m, pre, ms, st) : "") + (m.trkInHead ? "" : trks) + disguiseBox + focusBox + statPicks + fields + mine
+      + (editing && isOwn(base) ? "" : m.name === "Bloodline Ascendant" && ms.have && !editing && !editingRules ? `<div class="rules">${formatRules(ownUpgrades(m.text, path, pi))}</div>` : ruleText(`${base}.moves.${mi}.text`)) + classMoveRefs(m.text) + ignoring + opts + (m.creatures && st && ms.have ? creatureBuilder(m, pre, ms) : "") + (m.sigweapon && st && ms.have ? sigWeaponBuilder(path, st, pre) : "") + drawFields(early) + (isBlood && st && ms.have && m.name === "Innate Power" && charClass().id === "conduit" ? bloodWays(pi, 1) : "") + grant + picks + after + (m.adv ? advancePanel(m, pre, ms, st) : "") + (m.trkInHead ? "" : trks) + disguiseBox + focusBox + statPicks + fields + mine
       + `</div></div>`;
   }).join("");
   return rows + (editing ? `<button class="add-btn" data-action="struct-add-move" data-base="${escapeHtml(base)}" data-kind="path">＋ Add a Move</button>` : "");
@@ -12965,7 +13075,6 @@ function drawPaths() {
     const practiceTip = "Answer this when you End the Session. If the answer is Yes, tick 1 Practice. When both are ticked, clear them and gain a Move from this Path.";
     const body = (editing ? pathEditor(base) : "")
       + pathHeadHtml(base, path, pi)
-      + (() => { const o = path.moves.map(m => ({ m, k: dotless(moveKey(m)) })).filter(x => getField(`paths.${pi}.moves.${x.k}.notes`) == null || getField(`paths.${pi}.moves.${x.k}.notes`) === "").map(x => `<option value="paths.${pi}.moves.${escapeHtml(x.k)}.notes">${escapeHtml(x.m.name)}</option>`); return o.length ? `<div class="row"><select class="write" data-card-note aria-label="Add a note to a Move"><option value="">＋ Add a note to a Move…</option>${o.join("")}</select></div>` : ""; })()
       + pathMovesHtml(base, path, { stateKey: true, pi, editing })
       + `<div>${notesBox(`paths.${pi}.notes`, "Add notes for this Path", { min: 40, placeholder: "Notes about this Path" })}</div>`;
 
@@ -13090,6 +13199,7 @@ function drawBondCard(b, bi) {
   const res = b.types.map(resolveBond).filter(Boolean);
   const mix = mixBond(res.map(r => r.bond.name));
   const count = bondCount(b), full = count >= bondLimit(b);
+  let more = "", left = 0, answers = "", written = false;   // what waits in the folds under the Moves you have
 
   const blocks = res.map(r => {
     const { bond, base, own, ref } = r, [art] = bondLook(bond.name);
@@ -13111,7 +13221,10 @@ function drawBondCard(b, bi) {
     // The Moves you have are on the page. The ones you could take wait in a fold.
     const all = bond.moves.map((m, mi) => [m, mi]), has = ([m, mi]) => !!b.moves[bondMoveKey(ref, m, mi)];
     const mine = all.filter(x => editing || has(x)), rest = all.filter(x => !editing && !has(x));
-    const written = !!getField(`bonds.${bi}.q.${dotless(ref)}`);
+    const h = res.length > 1 ? `<h4 class="bt-sub">${escapeHtml(bond.name)}</h4>` : "";
+    if (rest.length) { left += rest.length; more += `<div class="bt-more">${h}${rest.map(x => move(...x)).join("")}</div>`; }
+    if (getField(`bonds.${bi}.q.${dotless(ref)}`)) written = true;
+    answers += `<div class="bt-more">${h}${richBox(`bonds.${bi}.q.${dotless(ref)}`, { min: 50, placeholder: "How did this Bond form? What would break it?" })}</div>`;
     const editBtn = own ? `<button class="btn small outline" data-action="bond-edit" data-ref="${escapeHtml(ref)}">${editing ? "Done" : "✎ Edit"}</button>` : "";
     return `<div class="bond-type">
       <div class="bt-head">${tkIco(bondLook(bond.name))}<div><h4>${escapeHtml(bond.name)}</h4>${bond.desc ? `<small>${escapeHtml(bond.desc)}</small>` : ""}</div>${bond.exclusive ? '<span class="chip">Exclusive</span>' : ""}${editBtn}</div>
@@ -13119,8 +13232,6 @@ function drawBondCard(b, bi) {
       ${fields}
       ${mine.map(x => move(...x)).join("")}
       ${editing ? `<button class="add-btn" data-action="struct-add-move" data-base="${escapeHtml(base)}" data-kind="bond">＋ Add a Move</button>` : ""}
-      <div class="tk-folds">${rest.length ? tkFold(`more:${bi}:${ref}`, `${rest.length} more Move${rest.length > 1 ? "s" : ""}${full ? "" : " to take"}`, rest.map(x => move(...x)).join(""), !mine.length) : ""}
-      ${tkFold(`ans:${bi}:${ref}`, `Your answers${written ? " ✓" : ""}`, `<div class="hint keep">How did this Bond form? What does each of you get from it, and what would break it? Write your answers together.</div>${richBox(`bonds.${bi}.q.${dotless(ref)}`, { min: 50, placeholder: "How did this Bond form? What would break it?" })}`)}</div>
     </div>`;
   }).join("");
 
@@ -13163,8 +13274,10 @@ function drawBondCard(b, bi) {
       <div class="row bm-line">${res.length ? `<span class="${count > bondLimit(b) ? "bad" : ""}" data-tip="${escapeHtml(R.bondRules?.limit || "")}"><b>${count}</b> of ${bondLimit(b)} Bond Moves</span>` : ""}${depth}</div>
     </div>
     ${blocks ? `<div class="bt-grid">${blocks}</div>` : `<div class="hint keep">Pick the first Bond type. It brings its Core Move with it.</div>${isRO() ? "" : tkRow("bonds", bi)}`}
+    ${left ? tkFold("more:" + bi, `<b>${left} Move${left > 1 ? "s" : ""} you ${full ? "don't have" : "can take"}</b>`, more, !count, "quiet") : ""}
+    ${answers ? tkFold("ans:" + bi, `<b>How it began</b>${written ? " ✓" : ""}`, `<div class="hint keep">How did this Bond form? What does each of you get from it, and what would break it? Write your answers together.</div>${answers}`, false, "quiet") : ""}
     ${b.notes ? `<div class="bm-notes"><span class="label">Notes</span>${notesBox(`bonds.${bi}.notes`, "Add notes for this Bond", { min: 40, placeholder: "Notes about this Bond" })}</div>` : ""}
-    ${tkFold("chg:" + bi, "Change this Bond", change, false, "quiet")}
+    ${tkFold("chg:" + bi, "<b>Change this Bond</b>", change, false, "quiet")}
   </div>`;
 }
 
@@ -13268,7 +13381,7 @@ function drawStruggleCard(pfx = "sc", extraIdx = null) {
       + `</div>`).join("");
     detail = `<div class="st-top">${tkIco(icon)}<div><h4>${escapeHtml(st.name)}</h4>${st.desc ? `<p class="tk-desc">${escapeHtml(st.desc)}</p>` : ""}${tracker}</div></div>
       <div class="st-moves">${moves}</div>${st.note ? `<div class="tk-note">${ruleText(`${base}.note`)}</div>` : ""}
-      ${tkFold(`q:${pfx}:${st.name}`, `Questions and your answers${sc.q ? " ✓" : ""}`, `<div class="tk-qs">${strugQs(ruleText(`${base}.questions`))}</div>${richBox(`${pfx}.q`, { min: 90, placeholder: "Write your answers here" })}`, editingRules)}`;
+      ${tkFold(`q:${pfx}:${st.name}`, `<b>Questions and your answers</b>${sc.q ? " ✓" : ""}`, `<div class="tk-qs">${strugQs(ruleText(`${base}.questions`))}</div>${richBox(`${pfx}.q`, { min: 90, placeholder: "Write your answers here" })}`, editingRules)}`;
   } else {
     detail = `<div class="hint keep">No Struggle chosen yet. Tap one to read its questions, Benefit and Drawback.</div>${tkRow("struggles", -1, pfx)}`;
   }
@@ -13276,11 +13389,11 @@ function drawStruggleCard(pfx = "sc", extraIdx = null) {
   const more = `<button class="btn small outline" data-action="struggle-add" title="Some Moves and abilities give you another Struggle">＋ Gain another Struggle</button>`;
   return section(
     extraIdx == null ? "struggleCard" : "struggleCard" + extraIdx,
-    extraIdx == null ? label("secStruggle", "Your Struggle") : `Another Struggle ${extraIdx + 1}`,
+    extraIdx == null ? label("secStruggle", "Your Struggle") : "Another Struggle",
     detail + (extraIdx == null ? drawResolutions() : "")
-      + (st ? tkFold("chg:" + pfx, "Change this Struggle", picker + (extraIdx == null ? more : `<div class="hint keep">A second Struggle, gained from a Move or ability.</div><button class="btn small outline" data-action="struggle-del" data-i="${extraIdx}">Remove this Struggle</button>`), false, "quiet")
+      + (st ? tkFold("chg:" + pfx, "<b>Change this Struggle</b>", picker + (extraIdx == null ? more : `<div class="hint keep">A second Struggle, gained from a Move or ability.</div><button class="btn small outline" data-action="struggle-del" data-i="${extraIdx}">Remove this Struggle</button>`), false, "quiet")
         : picker + (extraIdx == null ? "" : `<button class="btn small outline" data-action="struggle-del" data-i="${extraIdx}">Remove this Struggle</button>`)),
-    { extra: st ? escapeHtml(st.name) : "", notes: false, onBoard: false }
+    { notes: false, onBoard: false }
   );
 }
 
@@ -13293,9 +13406,13 @@ function tkShow(id) {
   tkViews[id[0] === "b" ? "bonds" : "struggles"][currentId] = id;
   document.querySelectorAll("#main .tk-ties [data-pane]").forEach(e => e.classList.toggle("off", e.dataset.pane !== id));
   document.querySelectorAll("#main .tie").forEach(e => e.setAttribute("aria-pressed", e.dataset.id === id));
+  // With the list above the page instead of beside it, go down to what was picked.
+  const list = $("#main .tie-bar"), page = $("#main .tie-main");
+  if (list && page && page.getBoundingClientRect().top >= list.getBoundingClientRect().bottom) page.scrollIntoView({ block: "start" });
 }
 const tkTie = (id, at, icon, name, sub, hue = "") => `<button class="tie" data-action="tk-view" data-id="${id}" aria-pressed="${id === at}"${hue ? ` style="--bc:${hue}"` : ""}>${tkIco(icon)}<span><b>${escapeHtml(name)}</b><small>${escapeHtml(sub)}</small></span></button>`;
-const tkTies = (label, ties, more = "") => ties.length || more ? `<div class="tie-bar"><div class="ties" data-keep role="group" aria-label="${label}">${ties.join("")}</div>${more}</div>` : "";
+const tkTies = (label, ties, more = "") => ties.length || more ? `<div class="tie-bar">${ties.length ? `<b class="tie-h">${label}</b>` : ""}<div class="ties" data-keep role="group" aria-label="${label}">${ties.join("")}</div>${more}</div>` : "";
+const tkUp = what => `<button class="btn outline tie-up" data-keep data-action="tk-up">↑ All your ${what}</button>`;
 const tkBook = (kind, more = "") => `<div class="row" data-keep><button class="btn outline" data-action="tk-gallery" data-kind="${kind}">${rbIco("eye")} ${kind === "bonds" ? "Every Bond type" : "Every Struggle"}</button>${more}</div>`;
 const tkHelp = (key, html) => tkFold(key, `${rbIco("book")} <b>Rules and tips</b>`, html, editingRules);
 
@@ -13303,14 +13420,15 @@ const tkHelp = (key, html) => tkFold(key, `${rbIco("book")} <b>Rules and tips</b
 function drawBondsTab() {
   const at = tkAt("bonds");
   const ties = sheet().bonds.map((b, bi) => { const rs = b.types.map(resolveBond).filter(Boolean); return tkTie("b" + bi, at, rs.length ? bondLook(rs[0].bond.name) : "link", b.with || "Unnamed", rs.map(r => r.bond.name).join(" + ") || "no type yet", bondHue(b, bi)); });
-  return `<div class="tk tk-ties">
+  return `<div class="tk tk-ties${ties.length ? " tie-two" : ""}">
     ${tkTies("Your Bonds", ties, isRO() ? "" : `<button class="btn outline tie-new" data-action="bond-new">＋ New Bond</button>`)}
-    ${drawBondsCard(at)}
+    <div class="tie-main">${drawBondsCard(at)}
+    ${ties.length > 1 ? tkUp("Bonds") : ""}
     ${tkHelp("bondsHelp", `${tkRefs(["rel", "depth", "bonds", "Comfort or Support", "Aid Another", "Forge a Bond"])}
     ${tkBook("bonds", editingRules ? '<button class="btn small outline" data-action="bond-new-rules">＋ New shared Bond type</button>' : "")}
     ${tkTip("bonds")}
     <div class="tk-how"><div><h4>How Bonds work</h4>${ruleText("ref.bondRules.establish")}${ruleText("ref.bondRules.limit")}<p>Exclusive Bonds can't be mixed with other types.</p></div></div>
-    <div class="row"><span class="label">${withTip("Extra Bond Moves with everyone", "Some Moves and abilities raise the limit of 4 Bond Moves. Add it here for every Bond. For one person only, open Change this Bond.")}</span>${stepper("bondExtra", 0, 10, signed, "Extra Bond Moves with everyone")}</div>`)}
+    <div class="row"><span class="label">${withTip("Extra Bond Moves with everyone", "Some Moves and abilities raise the limit of 4 Bond Moves. Add it here for every Bond. For one person only, open Change this Bond.")}</span>${stepper("bondExtra", 0, 10, signed, "Extra Bond Moves with everyone")}</div>`)}</div>
   </div>`;
 }
 
@@ -13318,13 +13436,14 @@ function drawBondsTab() {
 function drawStrugglesTab() {
   const more = sheet().moreSc || [], at = tkAt("struggles");
   const tie = (p, id) => { const sc = getField(p), st = R.struggles.find(x => x.name === sc?.type), t = st?.track; return tkTie(id, at, st ? strugLook(st.name) : "flame", st ? st.name : "Not chosen yet", t ? `${t.label} ${t.boxes ? `${+sc.track || 0}/${t.boxes}` : +sc.fame || 0}` : id === "sc" ? "Your Struggle" : "Another Struggle"); };
-  return `<div class="tk tk-ties">
+  return `<div class="tk tk-ties${more.length ? " tie-two" : ""}">
     ${tkTies("Your Struggles", more.length ? [tie("sc", "sc"), ...more.map((_, i) => tie(`moreSc.${i}`, "sc" + i))] : [])}
-    ${tkPane("sc", at, drawStruggleCard())}
+    <div class="tie-main">${tkPane("sc", at, drawStruggleCard())}
     ${more.map((_, i) => tkPane("sc" + i, at, drawStruggleCard(`moreSc.${i}`, i))).join("")}
+    ${more.length ? tkUp("Struggles") : ""}
     ${tkHelp("strugHelp", `${tkRefs(["strug", "Make Camp"])}
     ${tkBook("struggles")}
-    <div class="tk-how"><div><h4>How Struggles work</h4>${ruleText("ref.struggleRules.origins")}${ruleText("ref.struggleRules.reveal")}${ruleText("ref.struggleRules.one")}</div></div>`)}
+    <div class="tk-how"><div><h4>How Struggles work</h4>${ruleText("ref.struggleRules.origins")}${ruleText("ref.struggleRules.reveal")}${ruleText("ref.struggleRules.one")}</div></div>`)}</div>
   </div>`;
 }
 
@@ -20025,6 +20144,7 @@ document.addEventListener("click", e => {
       break;
     // --- Bonds, Struggles and Inventory tabs ---
     case "tk-view": tkShow(el.dataset.id); break;
+    case "tk-up": scrollTo(0, 0); break;
     case "tk-ref": tkOpenRef(el.dataset.k); break;
     case "tk-move": rbOpenMove(el.dataset.n); break;
     case "tk-tip": tkTipAt[el.dataset.k] = (tkTipAt[el.dataset.k] || 0) + 1; render(); break;

@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798708372981,
-  "version": "v3.39",
-  "vname": "Familiar Pages"
+  "stamp": 1798710128375,
+  "version": "v3.42",
+  "vname": "One at a Time"
  },
  "ref": {
   "notes": {
@@ -9021,7 +9021,10 @@ window.BH_RULES = {
       "text": "With a few quiet minutes, draw a circle big enough for your group and name 1 kind of creature or magic, like #Fiends, #Undead, fire or scrying.\n\nWhat you named can't cross the circle or harm anyone inside it. The circle lasts until it's broken or you *Make Camp*.",
       "adv": 1,
       "advText": "Advance this Move:\n**Greater Circle.** Name 2 things, and anyone inside adds 1 Boost die to *Face the Odds* against them.",
-      "used": false
+      "used": false,
+      "fields": [
+       "What the circle keeps out||The kind of creature or magic you named."
+      ]
      },
      {
       "name": "Warding Bond",
@@ -9852,7 +9855,10 @@ window.BH_RULES = {
       "text": "Name what your family was known for, like sailing, smithing or murder. Add 1 Boost die when you *Recall Lore* about it, and people who knew your family treat you as one of them.",
       "adv": 1,
       "advText": "Advance this Move:\n**Family Secret.** Once per Session, your family hid something useful here. Say what, and the Oracle says where.",
-      "used": false
+      "used": false,
+      "fields": [
+       "What your family was known for"
+      ]
      },
      {
       "name": "Say Their Name",
@@ -10197,7 +10203,11 @@ window.BH_RULES = {
       "text": "With a few quiet minutes, mark **1 Strain**. Name a Spell below your Casting Limit or a Move you have, and what will set it off. When that happens, it goes off by itself. If it needs a roll, add 1 Boost die. You can have 1 waiting at a time.",
       "adv": 0,
       "advText": "",
-      "used": false
+      "used": false,
+      "fields": [
+       "The Spell or Move that waits",
+       "What sets it off"
+      ]
      },
      {
       "name": "Elemental Cloak",
@@ -10654,6 +10664,9 @@ window.BH_RULES = {
          "Extra Minor Art"
         ]
        }
+      ],
+      "fields": [
+       "Arts from this Path||The Arts this Move taught you. Tick them on the Class Options tab too."
       ]
      },
      {
@@ -11095,7 +11108,10 @@ window.BH_RULES = {
       "text": "When you promise someone something out loud, write it down. Add 1 Boost die to the first roll each Scene that helps you keep it. You can hold 1 promise at a time.",
       "adv": 1,
       "advText": "Advance this Move:\n**Word Kept.** When you keep it, clear 1 Condition and mark 1 Experience.",
-      "used": false
+      "used": false,
+      "fields": [
+       "Your promises"
+      ]
      },
      {
       "name": "Stand and Face Me",
@@ -11628,7 +11644,10 @@ window.BH_RULES = {
       "text": "**Maneuver.** Once per Scene, mark **1 Strain** to reach further into your blood. Choose 1 more Method for 1 of your Ways. You have it until the Scene ends.",
       "adv": 1,
       "advText": "Advance this Move:\n**Open Vein.** It costs you no Strain.",
-      "used": false
+      "used": false,
+      "fields": [
+       "Your extra Method this Scene"
+      ]
      },
      {
       "name": "Mixed Blood",
@@ -11873,7 +11892,10 @@ window.BH_RULES = {
       "text": "Name 1 person you protect. When they're in danger, Afraid and Exhausted add nothing to your rolls and take nothing away. Change who it is when you *Make Camp*.",
       "adv": 1,
       "advText": "Advance this Move:\n**Two Names.** Name 2 people.",
-      "used": false
+      "used": false,
+      "fields": [
+       "Who you protect"
+      ]
      }
     ]
    },
