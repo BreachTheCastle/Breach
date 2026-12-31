@@ -2,8 +2,8 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798679564856,
-  "version": "v3.34",
+  "stamp": 1798681048319,
+  "version": "v3.35",
   "vname": "Fair Price of Power"
  },
  "ref": {
@@ -10693,7 +10693,7 @@ window.BH_RULES = {
      },
      {
       "name": "Signature Trick",
-      "text": "Choose 1 Art you know and make it yours. Pick 1:\n✦ *Practiced:* once per Scene, it takes no room on a Spell\n✦ *Easy for me:* using it costs 1 less Strain (0 at least)\n✦ *Crowd favorite:* the first time you use it each Scene, add 1 {boost} die\n✦ *In my favor* (*Steady* only): turn 1 {setback} die that the place or a foe gave you into 1 {boost} die. Only 1 per Spell. *Steady* just removes the other\n✦ *A twist of my own:* a new trigger or a small change, agreed with the Oracle. It never undoes a price, and never adds more than 1 {boost} die\n\nYou can also choose this when you *Enjoy Downtime*:\n✦ *Rehearse* (1 Downtime): change your Signature Trick",
+      "text": "Choose 1 Art you know and make it yours. Pick 1:\n✦ *Practiced:* once per Scene, it takes no room on a Spell\n✦ *Easy for me:* using it costs 1 less Strain (0 at least)\n✦ *Crowd favorite:* the first time you use it each Scene, add 1 {boost} die\n✦ *In my favor* (*Steady* only): turn 1 of the {setback} dice it removes into 1 {boost} die. Only 1 per Spell\n✦ *A twist of my own:* a new trigger or a small change, agreed with the Oracle. It never undoes a price, and never adds more than 1 {boost} die\n\nYou can also choose this when you *Enjoy Downtime*:\n✦ *Rehearse* (1 Downtime): change your Signature Trick",
       "adv": 1,
       "advText": "Advance this Move:\n**Second Signature.** Choose a second Art, and pick 1 for it too.",
       "used": false,
