@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798720951215">
+<meta name="bh-build" content="1798721474326">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -2090,7 +2090,8 @@ body.playing .topbar { padding-bottom: 7px; }
 .shut > summary::after { content: "▸"; margin-left: auto; color: var(--muted); font-size: 15px; transition: transform .15s; } .shut[open] > summary::after { transform: rotate(90deg); } .shut > summary:hover { color: var(--accent); }
 .path-move.shut { padding: 0; margin-top: 6px; } .path-move.shut > summary { padding: 6px 12px; } .path-move.shut > summary > .pm-head { flex: 1; margin: 0; padding: 0; border: 0; } .path-move.shut .pm-name { font-size: 17.5px; } .shut:not([open]) .pm-head .pin-btn:not([aria-pressed="true"]) { display: none; } .path-move.shut > .pm-body { padding: 0 14px 12px; }
 .adv-card.shut { display: block; } .adv-card.shut > .adv-body { padding: 4px 0 4px 30px; } .adv-card.shut > summary { justify-content: flex-start; } .adv-card.shut .adv-box { display: inline-flex; align-items: center; gap: 4px; }
-.shut-list { margin: 12px 0; } .art-group > .shut-list { margin: 6px 0; } .art-group > .shut-list > summary { padding: 5px 12px; font-size: 15px; }
+.shut-list { margin: 12px 0; } .rest-box { margin-top: 16px; } .rest-grid { display: grid; gap: 16px 20px; align-items: start; } .rest-grid.two { grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); } .rest-g { min-width: 0; } .rest-g > .shut-list { margin: 6px 0; } .rest-g > .shut-h { margin: 0 0 6px; } .rest-g > .shut-h b { font: inherit; letter-spacing: 0; color: var(--muted); }
+.rest-h { margin: 0 0 2px; font: 700 18px var(--caps); letter-spacing: .03em; color: var(--accent); } .rest-g:has(.domain-card, .dom-lk):not(:has(:is(.domain-card, .dom-lk):not([hidden]))) { display: none; }
 .dom-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; } .dom-bar > #domFind { flex: 1 1 240px; min-width: 0; } .dom-bar > select { flex: 0 1 140px; }
 .dom-rows { display: grid; gap: 6px; } .domain-card[hidden], .dom-lk[hidden] { display: none !important; }
 .domain-card.shut { display: block; padding: 0 !important; } .domain-card.shut > summary { padding: 6px 10px; } .domain-card.shut .card-name { font-size: 17px !important; line-height: 1.25; } .domain-card.shut > .card-in { display: grid; gap: 8px; padding: 2px 12px 12px; } .domain-card.shut > summary { flex-wrap: nowrap; } .domain-card.shut .sh-t { flex: 1; min-width: 0; } .domain-card.shut .card-meta { display: inline-block; } .domain-card.shut .card-add { flex: none; }
@@ -3606,7 +3607,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798720951215"></script>
+<script src="rules.js?v=1798721474326"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4741,7 +4742,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798720951215"></script>
+<script src="cloud.js?v=1798721474326"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -7570,7 +7571,6 @@ function drawStartingMoveSection() {
       + `</div>`;
     if (isWeaver && !prepN) tkOpen[shutKey("schools")] = true;   // it doesn't close on you while you choose
     if (wait) { unready.push(rowHtml); } else body += rowHtml;
-    if (i === schoolRows[schoolRows.length - 1] && unready.length) body += tkFold(shutKey("schools"), `<b>${unready.length} School${unready.length > 1 ? "s" : ""} you don't have Prepared</b>`, unready.join(""), false, "shut-list");
   });
 
   if (k.id === "conduit") {
@@ -7624,6 +7624,7 @@ function drawStartingMoveSection() {
     + `<span class="label">${label("moveNotes", "Your choices & notes")}</span>`
     + `${notesBox("move.notes", "Add notes", { min: 70, placeholder: "The choices you made for this Move, and anything to remember" })}`
     + `</div>`;
+  if (unready.length) body += tkFold(shutKey("schools"), `<b>${unready.length} School${unready.length > 1 ? "s" : ""} you don't have Prepared</b>`, unready.join(""), false, "shut-list");
 
   const titleHtml = `<span class="move-eyebrow">${label("startingMove", "Core Move")}</span>`
     + `<span class="move-name">${ruleText(base + ".name", { line: true, tag: "span" })}</span>`;
@@ -7689,22 +7690,24 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
       + `</div>`;
   };
   const listed = order.map(bi => [sec.blocks[bi], bi]), isOpt = ([b]) => b.ctl === "check", mineOf = x => isOpt(x) && !!getField(tp(x[1]));
-  // Every option sits under what it's for: yours are open, and the rest of that purpose waits in a fold, with every word of its text.
-  const split = !editingRules && ticks.length > 3, others = listed.filter(x => isOpt(x) && (!split || !mineOf(x)));
-  const what = stripMarks(sec.title || "options"), fold = (k2, n, html, open) => tkFold(shutKey(`list:${key}:${k2}`), `<b>${n} you don't have</b>`, html, open || !chosen.length, "shut-list");
-  let rows = "";
-  if (forGroups) {
-    const at = nm => forGroups.findIndex(g => g[1].includes(nm)), pick = artPick[currentId + key] || "", names = [...forGroups.map(g => g[0]), "Other"];
-    const groups = names.map((n, gi) => [n, listed.filter(x => isOpt(x) && (at(stripMarks(x[0].label)) < 0 ? names.length - 1 : at(stripMarks(x[0].label))) === gi)]).filter(g => g[1].length);
-    const now = groups.some(g => g[0] === pick) ? pick : "";
-    rows = listed.filter(x => !isOpt(x)).map(row).join("")
-      + (groups.length > 1 ? `<div class="fchips art-chips" role="group" aria-label="What it's for"><button class="fchip" data-action="art-pick" data-keep data-k="${escapeHtml(key)}" data-v="" aria-pressed="${!now}">All</button>${groups.map(([n, l]) => `<button class="fchip" data-action="art-pick" data-keep data-k="${escapeHtml(key)}" data-v="${escapeHtml(n)}" aria-pressed="${now === n}">${escapeHtml(n)} <small>${l.length}</small></button>`).join("")}</div>` : "")
-      + groups.filter(g => !now || g[0] === now).map(([n, l]) => { const mine = split ? l.filter(mineOf) : l, rest = split ? l.filter(x => !mineOf(x)) : [];
-        // Picking a purpose opens it.
-        return `<div class="art-group"><h3>${escapeHtml(n)}</h3>${mine.map(row).join("")}${rest.length ? fold(n + (now ? ":only" : ""), rest.length, rest.map(row).join(""), !!now) : ""}</div>`; }).join("");
-  } else rows = split
-    ? listed.filter(x => !isOpt(x)).map(row).join("") + listed.filter(mineOf).map(row).join("") + (others.length ? fold("all", `${others.length} ${escapeHtml(what)}`, others.map(row).join("")) : "")
-    : listed.map(row).join("");
+  // Every option sits under what it's for. Yours are on the page; the rest wait in one fold at the very bottom of the tab, sorted the same way.
+  const split = !editingRules && ticks.length > 3, opts = listed.filter(isOpt), mine = split ? opts.filter(mineOf) : opts, others = split ? opts.filter(x => !mineOf(x)) : [];
+  const at = nm => { const i = forGroups.findIndex(g => g[1].includes(nm)); return i < 0 ? forGroups.length : i; }, byUse = list => [...forGroups.map(g => g[0]), "Other"].map((n, gi) => [n, list.filter(x => at(stripMarks(x[0].label)) === gi)]).filter(g => g[1].length);
+  const showUse = groups => groups.map(([n, l]) => `<div class="art-group"><h3>${escapeHtml(n)}</h3>${l.map(row).join("")}</div>`).join("");
+  let rows = listed.filter(x => !isOpt(x)).map(row).join(""), later = "";
+  if (!split && !forGroups) rows = listed.map(row).join("");
+  else rows += forGroups ? showUse(byUse(mine)) : mine.map(row).join("");
+  if (others.length) {
+    let list = others.map(row).join("");
+    if (forGroups) {
+      const groups = byUse(others), pick = artPick[currentId + key] || "", now = groups.some(g => g[0] === pick) ? pick : "";
+      list = (groups.length > 1 ? `<div class="fchips art-chips" role="group" aria-label="What it's for"><button class="fchip" data-action="art-pick" data-keep data-k="${escapeHtml(key)}" data-v="" aria-pressed="${!now}">All</button>${groups.map(([n, l]) => `<button class="fchip" data-action="art-pick" data-keep data-k="${escapeHtml(key)}" data-v="${escapeHtml(n)}" aria-pressed="${now === n}">${escapeHtml(n)} <small>${l.length}</small></button>`).join("")}</div>` : "")
+        + showUse(groups.filter(g => !now || g[0] === now));
+    }
+    later = tkFold(shutKey("list:" + key), `<b>${others.length} you don't have</b>`, list, !chosen.length, "shut-list");
+    if (gadHere) { rows += later; later = ""; }
+    else { if (!chosen.length) rows += restHint("None ticked yet."); later = putRest((foreign ? escapeHtml(k.name) + ": " : "") + escapeHtml(stripMarks(sec.title || "Options")), later); }
+  }
 
   let tools = "";
   if (ticks.length > 3) tools += `<div class="xtools"><span class="hint">${sec.know && !foreign ? `<b class="${chosen.length > pipCount({ pips: sec.know, plus: sec.plus }) ? "over" : ""}">${chosen.length} of ${pipCount({ pips: sec.know, plus: sec.plus })}</b> known` : `${chosen.length} chosen`}</span></div>`;
@@ -7727,7 +7730,7 @@ function drawExtraSection(si, k = charClass(), foreign = false) {
     return section("extra" + si, title, `<div class="gad-intro">${intro}</div>` + gadgetBuilder(k.move)
       + `<details class="gad-ref"><summary>Feature rules, Forms and #tag lists</summary><div class="gad-ref-rows">${rows}</div></details>`, { onBoard: false, cls: "gad-section" });
   }
-  return section(foreign ? `xextra-${k.id}-${si}` : "extra" + si, title, tools + rows + (sec.ref ? "" : ownRows), { onBoard: false });
+  return section(foreign ? `xextra-${k.id}-${si}` : "extra" + si, title, tools + rows + (sec.ref ? "" : ownRows) + later, { onBoard: false });
 }
 
 /** Default #tags written on the class, as a list. */
@@ -7771,8 +7774,10 @@ function addCharTag() {
   setTimeout(() => $("#newCTag")?.focus(), 0);
 }
 
+/** The Class Options tab, with every option you don't have at the very bottom. */
+function drawClassOptions() { const [top, rest] = gather(drawClassOptionsTop); return top + restBox("classOptions", "What you don't have", rest); }
 /** Renders the dedicated Class Options tab containing all class-specific option panels (e.g., Minor & Major Arts, Gadget Features, Formulas, Hallmarks & Blueprints). */
-function drawClassOptions() {
+function drawClassOptionsTop() {
   const s = sheet();
   const k = charClass();
   const extras = k.extras || [];
@@ -12475,6 +12480,14 @@ const isFilled = html => /<textarea[^>]*>[^<]|<option selected|aria-pressed="tru
 const shutH = (n, what) => `<div class="shut-h"><b>${n} ${what}</b> <span class="hint">Click one to read it.</span></div>`;
 const shutBox = (key, cls, head, body, open = false, attrs = "") => `<details class="${cls} shut" data-tk="${escapeHtml(shutKey(key))}"${attrs}${(tkOpen[shutKey(key)] ?? open) ? " open" : ""}><summary>${head}</summary>${body}</details>`;
 
+/* Everything you don't have waits at the very bottom of its tab, below all you do have, under the name of what it belongs to.
+   A tab that gathers sets restList first and ends with restBox(). Anywhere else the list stays where it's drawn. */
+let restList = null;
+const putRest = (name, html, style = "") => { if (!html) return ""; const g = `<div class="rest-g" style="${style}">${restList ? `<h3 class="rest-h">${name}</h3>` : ""}${html}</div>`; if (!restList) return g; restList.push(g); return ""; };
+const gather = draw => { restList = []; try { const top = draw(), g = restList; return [top, g]; } finally { restList = null; } };
+const restBox = (id, title, groups) => groups.length ? `<div class="rest-box">${section("rest-" + id, title, `<div class="rest-grid${groups.length > 1 ? " two" : ""}">${groups.join("")}</div>`, { notes: false, onBoard: false })}</div>` : "";
+const restHint = text => `<div class="hint keep">${text}${restList ? ` <button class="btn small outline" data-action="to-rest" data-keep>Go to the list ↓</button>` : ""}</div>`;
+
 /** The boxes of a row for a Level 1 character: "L+2" is 3. */
 const grantPips = b => { const x = /^[TRL]\+(\d+)$|^(\d+)\+[TRL]$/.exec(b.pips || ""); return x ? +(x[1] || x[2]) + 1 : +b.pips || 3; };
 /** A bloodline's 3 Ways, a box for each. What was written in the old single box stays above them. */
@@ -12511,7 +12524,7 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
       ? `<div class="ign-banner"><b>Unbowed is on.</b> In combat you ignore penalties from: ${[e2().key || "your Key Stat", ...Array.from({ length: advDone }, (_, a) => statFull(getField(`${pre}.pick${a}`))).filter(Boolean)].map(x => `<span class="chip strong">${escapeHtml(x)}</span>`).join(" ")}</div>` : "";
 
     // Choices that belong to this Move (Schools, Calling, Traits, Topics...), shown as tickable cards.
-    let opts = "";
+    let opts = "", optsLater = "";
     const compact = m.compact && !editing && !prefs.optFull?.[path.name + "|" + m.name];
     if (m.options?.length && compact) {
       let lastGroup = null;
@@ -12537,8 +12550,8 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
         return head + `<label class="opt ${on ? "on" : ""}">${st ? tickBox(`${pre}.opt${oi}`, 0, title) : ""}<span class="opt-body">${inner}</span></label>`;
       }).join(""); }, on = oi => !!getField(`${pre}.opt${oi}`), rest = m.options.length - chosen, foldKey = shutKey("opt:" + path.name + "|" + m.name);
       if (st && ms.have && !chosen) tkOpen[foldKey] = true;   // it doesn't close on you while you choose
-      opts = (m.compact && !editing ? `<button class="btn small outline" data-action="opt-full" data-k="${escapeHtml(path.name + "|" + m.name)}">Show names only</button>` : "") + `<div class="opt-grid">${grid(chosen ? on : () => true)}</div>`
-        + (chosen && rest ? tkFold(foldKey, `<b>${rest} you didn't choose</b>`, `<div class="opt-grid">${grid(oi => !on(oi))}</div>`, false, "quiet") : "");
+      optsLater = chosen && rest ? tkFold(foldKey, `<b>${rest} you didn't choose</b>`, `<div class="opt-grid">${grid(oi => !on(oi))}</div>`, false, "quiet") : "";
+      opts = (m.compact && !editing ? `<button class="btn small outline" data-action="opt-full" data-k="${escapeHtml(path.name + "|" + m.name)}">Show names only</button>` : "") + `<div class="opt-grid">${grid(chosen ? on : () => true)}</div>`;
     }
     const after = m.after ? `<div class="move-after">${ruleText(`${base}.moves.${mi}.after`)}</div>` : "";
 
@@ -12585,12 +12598,12 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
       + `${mi === 0 ? '<span class="chip">Starting Move</span>' : ""}${shut ? "" : usedBox}${m.trkInHead ? `<span style="margin-left:auto">${trks}</span>` : ""}${adv}</div>`;
     const body = `<div class="pm-body">`
       + (editing ? moveControls(base, mi, path.moves.length, { adv: true }) : "")
-      + (editing && isOwn(base) ? "" : m.name === "Bloodline Ascendant" && ms.have && !editing && !editingRules ? `<div class="rules">${formatRules(ownUpgrades(m.text, path, pi))}</div>` : ruleText(`${base}.moves.${mi}.text`)) + classMoveRefs(m.text) + ignoring + opts + (m.creatures && st && ms.have ? creatureBuilder(m, pre, ms) : "") + (m.sigweapon && st && ms.have ? sigWeaponBuilder(path, st, pre) : "") + drawFields(early) + (isBlood && st && ms.have && m.name === "Innate Power" && charClass().id === "conduit" ? bloodWays(pi, 1) : "") + grant + picks + after + (m.adv ? advancePanel(m, pre, ms, st) : "") + (m.trkInHead ? "" : trks) + disguiseBox + focusBox + statPicks + fields + mine
+      + (editing && isOwn(base) ? "" : m.name === "Bloodline Ascendant" && ms.have && !editing && !editingRules ? `<div class="rules">${formatRules(ownUpgrades(m.text, path, pi))}</div>` : ruleText(`${base}.moves.${mi}.text`)) + classMoveRefs(m.text) + ignoring + opts + (m.creatures && st && ms.have ? creatureBuilder(m, pre, ms) : "") + (m.sigweapon && st && ms.have ? sigWeaponBuilder(path, st, pre) : "") + drawFields(early) + (isBlood && st && ms.have && m.name === "Innate Power" && charClass().id === "conduit" ? bloodWays(pi, 1) : "") + grant + picks + after + (m.adv ? advancePanel(m, pre, ms, st) : "") + (m.trkInHead ? "" : trks) + disguiseBox + focusBox + statPicks + fields + mine + optsLater
       + `</div>`;
     if (shut) { later.push(shutBox(`mv:${path.name}|${m.name}`, "path-move off", head, body, isFilled(fields + picks) || !!mine)); return ""; }
     return `<div class="path-move ${st ? (ms.have ? "own" : "off") : ""}">${head}${body}</div>`;
   }).join("");
-  return rows + (later.length ? shutH(later.length, `Move${later.length > 1 ? "s" : ""} you don't have`) + later.join("") : "") + (editing ? `<button class="add-btn" data-action="struct-add-move" data-base="${escapeHtml(base)}" data-kind="path">＋ Add a Move</button>` : "");
+  return rows + (restList && later.length && !rows ? restHint("You have no Moves from this Path yet.") : "") + (later.length ? putRest(escapeHtml(path.name || "Untitled path"), shutH(later.length, `Move${later.length > 1 ? "s" : ""} you don't have.`) + later.join(""), `--class:${path.color || "#5b3a8c"};--accent:${path.color || "#5b3a8c"};--hue:${path.color || "#5b3a8c"};`) : "") + (editing ? `<button class="add-btn" data-action="struct-add-move" data-base="${escapeHtml(base)}" data-kind="path">＋ Add a Move</button>` : "");
 }
 
 
@@ -13117,7 +13130,8 @@ function pathSpendHtml(s) {
     + `<span class="path-spend">Path Advancements spent: Paths ${cnt(nPaths, aP)}, Moves and Advances ${cnt(nMoves, aM)}</span>`
     + (extrasOn() || +sheet()?.pathExtra ? `<span class="row" style="gap:4px"><span class="label">${withTip("Extra Paths", "A Path the Oracle gave you, or one from anywhere else. Broaden Your Training is already counted when you tick it in Struggle Resolutions.")}</span>${stepper("pathExtra", 0, 9, null, "Extra Paths")}</span>` : "");
 }
-function drawPaths() {
+function drawPaths() { const [top, rest] = gather(drawPathsTop); return top + restBox("paths", "Moves you don't have", rest); }
+function drawPathsTop() {
   const s = sheet();
 
   const owned = s.paths.map((p, pi) => {
@@ -13329,10 +13343,10 @@ function drawBondCard(b, bi) {
       <div class="row bm-line">${res.length ? `<span class="${count > bondLimit(b) ? "bad" : ""}" data-tip="${escapeHtml(R.bondRules?.limit || "")}"><b>${count}</b> of ${bondLimit(b)} Bond Moves</span>` : ""}${depth}</div>
     </div>
     ${blocks ? `<div class="bt-grid">${blocks}</div>` : `<div class="hint keep">Pick the first Bond type. It brings its Core Move with it.</div>${isRO() ? "" : tkRow("bonds", bi)}`}
-    ${left ? tkFold("more:" + bi, `<b>${left} Move${left > 1 ? "s" : ""} you ${full ? "don't have" : "can take"}</b>`, more, !count, "quiet") : ""}
     ${answers ? tkFold("ans:" + bi, `<b>How it began</b>${written ? " ✓" : ""}`, `<div class="hint keep">How did this Bond form? What does each of you get from it, and what would break it? Write your answers together.</div>${answers}`, false, "quiet") : ""}
     ${b.notes ? `<div class="bm-notes"><span class="label">Notes</span>${notesBox(`bonds.${bi}.notes`, "Add notes for this Bond", { min: 40, placeholder: "Notes about this Bond" })}</div>` : ""}
     ${tkFold("chg:" + bi, "<b>Change this Bond</b>", change, false, "quiet")}
+    ${left ? tkFold("more:" + bi, `<b>${left} Move${left > 1 ? "s" : ""} you ${full ? "don't have" : "can take"}</b>`, more, !count, "quiet") : ""}
   </div>`;
 }
 
@@ -16637,7 +16651,8 @@ function applyDomFind() {
   const n = $("#domFindN"); if (n) n.textContent = q ? `${shown} card${shown === 1 ? "" : "s"} found` : "";
 }
 
-function drawDomainCards() {
+function drawDomainCards() { const [top, rest] = gather(drawDomainCardsTop); return top + restBox("domains", "Cards not in your loadout", rest); }
+function drawDomainCardsTop() {
   const s = sheet();
   const lv = level();
   const chosen = gmDomain && editingRules ? [gmDomain] : s.domains.filter(Boolean);
@@ -16726,13 +16741,13 @@ function drawDomainCards() {
     return section(
       "dom-" + name,
       `<span class="dom-title" style="--dc:${hue};--dt:${lightHue(hue) ? "#1d1410" : "#fff"}">${escapeHtml(d.name)}</span>`,
-      `<div class="dom-strip" style="--dc:${hue};--dt:${lightHue(hue) ? "#1d1410" : "#fff"}">${ruleText(`domains.${di}.desc`)}</div>${cards ? `<div class="dom-grid">${cards}</div>` : `<div class="hint keep">None of these cards are in your loadout.</div>`}${rest.length ? shutH(rest.length, `card${rest.length > 1 ? "s" : ""} not in your loadout`) + `<div class="dom-rows">${rest.join("")}</div>` : ""}${lockedList}`
+      `<div class="dom-strip" style="--dc:${hue};--dt:${lightHue(hue) ? "#1d1410" : "#fff"}">${ruleText(`domains.${di}.desc`)}</div>${cards ? `<div class="dom-grid">${cards}</div>` : restHint("None of these cards are in your loadout.")}${putRest(escapeHtml(d.name), (rest.length ? shutH(rest.length, `card${rest.length > 1 ? "s" : ""} not in your loadout.`) + `<div class="dom-rows">${rest.join("")}</div>` : "") + lockedList, `--accent:${hue};`)}`
       + (editingRules ? `<button class="gm-btn" data-action="card-add" data-d="${di}">＋ Add a card to ${escapeHtml(d.name)}</button>` : ""),
       { notes: false, onBoard: false }
     );
   };
 
-  const otherCards = s.other.map((o, i) => {
+  const otherOff = [], otherCards = s.other.map((o, i) => {
     const on = o.st === "L", body = `<div class="row" style="flex-wrap:wrap">
         ${textBox(`other.${i}.name`, 'maxlength="60" placeholder="Card name" style="flex:1 1 100%"')}
         <span class="hint">Lv</span>${numberBox(`other.${i}.lv`)}
@@ -16745,15 +16760,15 @@ function drawDomainCards() {
       ${richBox(`other.${i}.text`, { min: 60, placeholder: "What it does" })}`;
     // A card you're still writing stays open.
     return on || !String(o.name || "").trim() || !String(o.text || "").trim() ? `<div class="domain-card${on ? " in-loadout" : ""}">${body}</div>`
-      : shutBox(`other:${o.name}`, "domain-card", `<span class="sh-t"><span class="card-name">${escapeHtml(o.name)}</span> <span class="card-meta">Lv ${escapeHtml(o.lv ?? 0)}${o.type ? " · " + escapeHtml(o.type) : ""}</span></span>`, `<div class="card-in">${body}</div>`);
-  }  ).join("");
+      : (otherOff.push(shutBox(`other:${o.name}`, "domain-card", `<span class="sh-t"><span class="card-name">${escapeHtml(o.name)}</span> <span class="card-meta">Lv ${escapeHtml(o.lv ?? 0)}${o.type ? " · " + escapeHtml(o.type) : ""}</span></span>`, `<div class="card-in">${body}</div>`)), "");
+  }).join("");
 
   const other = section(
     "otherCards",
     label("secOtherCards", "Other Cards"),
     `<div class="hint">Cards from somewhere else: a Domain you don't have, a reward, a gift from the Oracle.</div>`
     + otherCards
-    + `<button class="add-btn" data-action="add-row" data-list="other" data-kind="card">＋ Add a card</button>`,
+    + `<button class="add-btn" data-action="add-row" data-list="other" data-kind="card">＋ Add a card</button>` + putRest("Other Cards", otherOff.length ? shutH(otherOff.length, `card${otherOff.length > 1 ? "s" : ""} not in your loadout.`) + `<div class="dom-rows">${otherOff.join("")}</div>` : ""),
     { notes: false, onBoard: false }
   );
 
@@ -16824,7 +16839,7 @@ function movesRefHtml() {
 /** One group Move. With a `st` (the group's own state) it gets its ticks; without, it's just the rules. */
 function specMoves(gi, ci, cat, st, pre) {
   const all = cat.moves.map((m, i) => [grpMoveHtml(gi, ci, i, m, st, pre), !st || editingRules || !!getField(`${pre}.moves.${i}.have`)]), rest = all.filter(x => !x[1]);
-  return all.filter(x => x[1]).map(x => x[0]).join("") + (rest.length ? shutH(rest.length, `Move${rest.length > 1 ? "s" : ""} the group doesn't have`) + rest.map(x => x[0]).join("") : "");
+  return all.filter(x => x[1]).map(x => x[0]).join("") + (rest.length ? putRest(escapeHtml(cat.name), shutH(rest.length, `Move${rest.length > 1 ? "s" : ""} the group doesn't have.`) + rest.map(x => x[0]).join(""), `--accent:${CAT_HUES[gi % CAT_HUES.length]};--class:${CAT_HUES[gi % CAT_HUES.length]};--hue:${CAT_HUES[gi % CAT_HUES.length]};`) : "");
 }
 
 function mascotBits(m, mi, st, pre) {
@@ -16862,7 +16877,8 @@ function grpExtras(m, mi, st, pre) {
   return "";
 }
 
-function drawGroupTab() {
+function drawGroupTab() { const [top, rest] = gather(drawGroupTabTop); return top + restBox("group", "Moves the group doesn't have", rest); }
+function drawGroupTabTop() {
   applySharedGroups({ quiet: true });
   const s = sheet();
   const G = R.group;
@@ -20341,6 +20357,7 @@ document.addEventListener("click", e => {
       s.tags = null;
       changed(true);
       break;
+    case "to-rest": document.querySelector("#main .rest-box")?.scrollIntoView({ block: "start" }); break;
     case "art-pick": artPick[currentId + el.dataset.k] = el.dataset.v; render(); break;
     case "extra-from-del":
       s.extraFrom = (s.extraFrom || []).filter(id => id !== el.dataset.id);
