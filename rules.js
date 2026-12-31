@@ -2,9 +2,9 @@ window.BH_RULES = {
  "meta": {
   "title": "Brightheart",
   "hideEdit": false,
-  "stamp": 1798648038515,
-  "version": "v3.30",
-  "vname": "Fair Moves"
+  "stamp": 1798678580370,
+  "version": "v3.31",
+  "vname": "Voices & Legends"
  },
  "ref": {
   "notes": {
@@ -13418,12 +13418,12 @@ window.BH_RULES = {
      {
       "name": "Shoulder Devil",
       "kind": "+",
-      "text": "Your Dark Whisperer is a #Nonplayer only you can perceive, and you can't *Sense Motive* on them. Ask them a question, and they usually tell you the truth, or what they want you to do next.\n\nIf you accept their words, mark 1 Whisper and add 1 Boost die to your next roll. With all 5 Whispers marked, you can't do this until you try to reject them."
+      "text": "Your Dark Whisperer is a #Nonplayer only you can perceive, and you can't *Sense Motive* on them. Mark 1 Whisper to choose 1:\n✦ *A secret:* once per Scene, ask about someone or something you can see, like who is lying, what's hidden here or what a #Foe fears. The answer is true, but they can keep something from you\n✦ *A guiding hand:* add 1 Boost die to any roll\n\nWith all 5 Whispers marked, they won't help you."
      },
      {
       "name": "Shadow Puppet",
       "kind": "-",
-      "text": "When you try to reject your Dark Whisperer's words, roll **Willpower** with a training word that fits. Ancestry and Traits don't apply. The Difficulty is **1 {difficulty} die for each Whisper** marked. Then erase your Whispers.\n\n@success You shut them down.\n@plus They stay quiet until you next *Make Camp*.\n@threat But their words stay with you: take Afraid or Torn.\n@failure You obey them, perhaps without realizing it. The Oracle makes a hard Move. Mark 1 Experience.\n@advantage But a #Companion notices, and can try to stop you.\n@worse And you start again with 1 Whisper.\n@triumph Choose 1:\n\n- *Slip of the tongue:* they give away 1 thing they want\n- *Clear head:* clear 1 Condition\n\n@despair They speak through you, out loud, to whoever is there."
+      "text": "*Once per Session*, and each time you mark your 5th Whisper, your Dark Whisperer wants something from you, right now. The Oracle says what. Do it and erase 1 Whisper, or refuse.\n\nWhen you refuse, roll **Willpower** with a training word that fits. Ancestry and Traits don't apply. The Difficulty is **1 {difficulty} die for each Whisper** marked (at least 2). Then erase your Whispers.\n\n@success You shut them down.\n@plus And you catch them off guard: ask for *A secret* now, without marking a Whisper.\n@threat But their words stay with you: take Afraid or Torn.\n@failure You obey them, perhaps without realizing it. The Oracle makes a hard Move. Mark 1 Experience.\n@advantage But a #Companion notices, and can try to stop you.\n@worse And you start again with 1 Whisper.\n@triumph Choose 1:\n\n- *Slip of the tongue:* they give away 1 thing they want\n- *Clear head:* clear 1 Condition\n\n@despair They speak through you, out loud, to whoever is there."
      }
     ],
     "track": {
@@ -13646,7 +13646,7 @@ window.BH_RULES = {
      {
       "name": "Saw It Coming",
       "kind": "+",
-      "text": "When you finish *Make Camp*, gain Wyrd equal to your Cunning (at least 1).\n\nWhen another #Player's roll brings something terrible (your call), spend 1 or 2 Wyrd to let them reroll that many dice. The new result is what really happens."
+      "text": "When you finish *Make Camp*, gain Wyrd equal to your Key Stat.\n\nWhen another #Player's roll brings something terrible (your call), spend 1 or 2 Wyrd to let them reroll that many dice. The new result is what really happens."
      },
      {
       "name": "No Rest for the All-Seeing",
@@ -13713,12 +13713,12 @@ window.BH_RULES = {
      {
       "name": "Rumors & Legends",
       "kind": "+/-",
-      "text": "You start with 1 Fame.\n✦ *When a Session starts:* tell the group a story that a #Nonplayer somewhere has heard about you. At 2 or more Fame, the Oracle can add a twist that someone else heard\n✦ *When you End the Session:* if you lived up to the story (Oracle's call), gain 1 Fame (at most 3). If not, lose 1 Fame (at least 0) and take **1 Condition** (Exhausted or Torn)"
+      "text": "You start with 1 Fame.\n✦ *When a Session starts:* tell the group a story people here tell about you. At 2 or more Fame, the Oracle can add a twist that someone else heard\n✦ *When you End the Session:* if you lived up to the story (Oracle's call), gain 1 Fame (at most 3). If not, lose 1 Fame (at least 0) and take **1 Condition** (Exhausted or Torn)"
      },
      {
       "name": "Larger Than Life",
       "kind": "+",
-      "text": "When you deal with the public, or try to live up to this Session's story, you can roll +Fame instead of a Stat. If you do, lose 1 Fame on a Success with Threat or any Failure."
+      "text": "*Once per Scene*, when you do something the way your stories would tell it, say how. Any roll counts, in a fight too. Add 1 Boost die, or 2 at 3 Fame. On a Failure, lose 1 Fame.\n\n*Once per Session*, when you meet a #Nonplayer, say they've heard of you. They'll do 1 thing for you:\n✦ Put your group up for the night, for free\n✦ Get you in to see someone important\n✦ Tell you what they know about 1 thing you ask"
      }
     ],
     "track": {
