@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798724327732">
+<meta name="bh-build" content="1798735061506">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3607,7 +3607,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798724327732"></script>
+<script src="rules.js?v=1798735061506"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4747,7 +4747,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798724327732"></script>
+<script src="cloud.js?v=1798735061506"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6112,8 +6112,8 @@ const tickBox = (path, disabled, name = "Tick") =>
   `<button class="tick" data-action="toggle" data-path="${escapeHtml(path)}" aria-pressed="${!!getField(path)}" ${disabled ? "disabled" : ""} aria-label="${escapeHtml(name)}"></button>`;
 
 /** Experience past a full track carries into the next Level: shown as a small badge beside the pips. */
-/** Experience that fills a Level: 5 up to Level 8, and 8 from Level 9. */
-const xpNeed = (lv = e2Lv()) => lv >= 9 ? 8 : 5;
+/** Experience that fills a Level: 5 up to Level 4, and 8 from Level 5. */
+const xpNeed = (lv = e2Lv()) => lv >= 5 ? 8 : 5;
 const xpExtra = v => (+v || 0) > xpNeed() ? `<span class="chip tip" data-tip="${escapeHtml("Experience past a full track carries over when you Level Up.")}">+${(+v || 0) - xpNeed()}</span>` : "";
 function pips(path, count, name, cls = "") {
   const filled = +getField(path) || 0;
@@ -14680,7 +14680,7 @@ function e2LevelsSection() {
   const s = sheet(), e = e2(), k = e2Class(s), lv = e2Lv();
   const head = `<div class="row"><b>Level ${lv}</b> ${stepper("level", 1, 30, null, "Level")}<span class="label">Experience</span>${pips("e2.xp", xpNeed(), "Experience")}${xpExtra(e.xp)}<span class="hint">${withTip("Failures", "**Experience from Failures.** Tick one when a Failure marks Experience: it marks the track too. Two a Session at most; End the Session clears them.")}</span>${pips("e2.failXp", 2, "Experience from Failures")}
     <button class="btn small" data-action="e2-levelup" ${(+e.xp || 0) < xpNeed() ? "disabled" : ""}>Level Up</button></div>
-    <div class="hint">Mark Experience from End the Session, and from Failures (2 a Session). A Level takes 5 boxes, and 8 from Level 9. Each Level Up: choose 1 Advancement and take your Level's feature.</div>`;
+    <div class="hint">Mark Experience from End the Session, and from Failures (2 a Session). A Level takes 5 boxes, and 8 from Level 5. Each Level Up: choose 1 Advancement and take your Level's feature.</div>`;
   if (!k) return section("levels", "Levels", head + `<div class="callout">UNFINISHED: ${escapeHtml(charClass().name)}'s Feats and Class Features come with its rework. Until then its Starting Move and Class Options work as they are.</div>` + ownFeatsHtml() + e2TalentsHtml());
   const table = k.levels.map(t => !noClassArts() ? t : t.split(" · ").filter(x => !/Minor Art/.test(x)).join(" · ").replace("Avatar, Limitless or Master of Arts", "Avatar or Limitless") || "An Advancement").map((t, i) => `<div class="e2-lv${i + 1 <= lv ? " got" : ""}"><b>${i + 1}</b> ${escapeHtml(t)}</div>`).join("");
   const needTxt = x => { const n = e2FeatNeeds(s.cls, x.name); return n && !Object.values(e.feats || {}).includes(n) && !e2Has(n) ? `<div class="hint bad">You need ${escapeHtml(n)} first: this Feat does nothing until you take it.</div>` : ""; };
