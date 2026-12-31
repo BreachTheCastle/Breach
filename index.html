@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798721474326">
+<meta name="bh-build" content="1798724327732">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3607,7 +3607,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798721474326"></script>
+<script src="rules.js?v=1798724327732"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4611,12 +4611,17 @@ function statsNow(st) {
 }
 /** The Levels as a map in the look's own style, lit up to the character's Level. */
 function levels(st) { return as("map", () => levelsNow(st)); }
+/** Every map has 10 stops, so each stop is 2 Levels: 1 and 2, 3 and 4... It shows its higher Level, or yours while you're on it. */
+function levelStops(st) {
+  const lv = +st.level || 1, rows = st.levels, n = Math.ceil(rows.length / 2), at = Math.min(Math.ceil(lv / 2), n);
+  return { n, lv: at, stop: i => { const cur = i + 1 === at, two = [2 * i, 2 * i + 1].filter(j => j < rows.length); return { cls: `tip${i < at ? " on" : ""}${cur ? " cur" : ""}`, tip: two.map(j => `**Level ${j + 1}.** ${rows[j]}`).join("\n"), txt: cur ? Math.min(lv, rows.length) : two.at(-1) + 1 }; } };
+}
 function levelsNow(st) {
   if (!st?.levels?.length) return "";
-  if (GEN[look]) { const d = GEN[look].lv, n = st.levels.length, lv = +st.level || 1; colours(st); return my_(`<div class="lk-web" style="--h:${d.h}"><svg viewBox="0 0 360 ${d.h}" aria-hidden="true">${d.svg(n, lv, d.pos)}</svg>${st.levels.map((t, i) => { const [x, y] = d.pos(i); return `<span class="tip${i < lv ? " on" : ""}${i + 1 === Math.min(lv, n) ? " cur" : ""}" tabindex="0" data-tip="${E(`**Level ${i + 1}.** ${t}`)}" style="left:${x / 3.6}%;top:${y / d.h * 100}%">${i + 1}</span>`; }).join("")}</div>`, st); }
-  if (look !== "oath") return ""; const at = i => [180 + (i % 2 ? 1 : -1) * (38 + i * 9.5), 372 - i * 36], lv = +st.level || 1;
+  if (GEN[look]) { const d = GEN[look].lv, { n, lv, stop } = levelStops(st); colours(st); return my_(`<div class="lk-web" style="--h:${d.h}"><svg viewBox="0 0 360 ${d.h}" aria-hidden="true">${d.svg(n, lv, d.pos)}</svg>${A(n, i => { const [x, y] = d.pos(i), s = stop(i); return `<span class="${s.cls}" tabindex="0" data-tip="${E(s.tip)}" style="left:${x / 3.6}%;top:${y / d.h * 100}%">${s.txt}</span>`; })}</div>`, st); }
+  if (look !== "oath") return ""; const at = i => [180 + (i % 2 ? 1 : -1) * (38 + i * 9.5), 372 - i * 36], { n, lv, stop } = levelStops(st);
   const line = (a, b) => { const [x, y] = at(a), [u, w] = at(b); return `<path class="${b < lv ? "on" : ""}" d="M${x} ${y}Q${(x + u) / 2} ${Math.min(y, w) - 6} ${u} ${w}"/>`; };
-  return `<div class="lk-web"><svg viewBox="0 0 360 400" aria-hidden="true">${st.levels.map((_, i) => (i ? line(i - 1, i) : "") + (i > 1 ? line(i - 2, i) : "")).join("")}</svg>${st.levels.map((t, i) => { const [x, y] = at(i); return `<span class="tip${i < lv ? " on" : ""}${i + 1 === Math.min(lv, st.levels.length) ? " cur" : ""}" tabindex="0" data-tip="${E(`**Level ${i + 1}.** ${t}`)}" style="left:${x / 3.6}%;top:${y / 4}%">${i + 1}</span>`; }).join("")}</div>`;
+  return `<div class="lk-web"><svg viewBox="0 0 360 400" aria-hidden="true">${A(n, i => (i ? line(i - 1, i) : "") + (i > 1 ? line(i - 2, i) : ""))}</svg>${A(n, i => { const [x, y] = at(i), s = stop(i); return `<span class="${s.cls}" tabindex="0" data-tip="${E(s.tip)}" style="left:${x / 3.6}%;top:${y / 4}%">${s.txt}</span>`; })}</div>`;
 }
 
 const anim = (el, kf, o) => el && fxOn ? el.animate(kf, { duration: 500, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards", ...o }) : null;
@@ -4742,7 +4747,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798721474326"></script>
+<script src="cloud.js?v=1798724327732"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -6107,8 +6112,8 @@ const tickBox = (path, disabled, name = "Tick") =>
   `<button class="tick" data-action="toggle" data-path="${escapeHtml(path)}" aria-pressed="${!!getField(path)}" ${disabled ? "disabled" : ""} aria-label="${escapeHtml(name)}"></button>`;
 
 /** Experience past a full track carries into the next Level: shown as a small badge beside the pips. */
-/** Experience that fills a Level: 5 up to Level 4, and 8 from Level 5. */
-const xpNeed = (lv = e2Lv()) => lv >= 5 ? 8 : 5;
+/** Experience that fills a Level: 5 up to Level 8, and 8 from Level 9. */
+const xpNeed = (lv = e2Lv()) => lv >= 9 ? 8 : 5;
 const xpExtra = v => (+v || 0) > xpNeed() ? `<span class="chip tip" data-tip="${escapeHtml("Experience past a full track carries over when you Level Up.")}">+${(+v || 0) - xpNeed()}</span>` : "";
 function pips(path, count, name, cls = "") {
   const filled = +getField(path) || 0;
@@ -6136,6 +6141,8 @@ function stepper(path, min, max, show = null, name = "") {
 const level       = () => Math.max(0, +sheet().level || 0);
 const vigor       = () => (sheet().stats.VIG == null || sheet().stats.VIG === "" ? (+charClass().vig || 0) : +sheet().stats.VIG);
 const stressMax   = () => 6 + (+sheet().adv["5-3"] || 0) + (+sheet().adv["10-3"] || 0);
+/** Where an Advancement's ticks are saved. A group keeps the "key" it started with, so moving it to another Level loses no ticks. */
+const advKey = (tier, oi) => `${tier.key ?? tier.from}-${oi}`;
 /** 2 loadout slots, plus 1 for each "Gain a Domain Card" Advancement ticked (found by its tag, wherever it sits in the list). */
 /** A card that says it takes no loadout slot doesn't count against your slots. */
 const freeCard = c => /doesn't take up a loadout slot|takes? no (?:loadout )?slot|doesn't take a (?:loadout )?slot/i.test(c?.text || "");
@@ -6143,7 +6150,7 @@ const cardOfKey = k => { const [dn, cn] = String(k).split("|"); return (domainBy
 const domainSlots = () => {
   const tiers = (Array.isArray(R.adv?.tiers) && R.adv.tiers.length ? R.adv.tiers : FILE_RULES?.ref?.adv?.tiers) || [];
   const adv = sheet().adv || {};
-  const fromAdv = tiers.reduce((n, t) => n + (t.opts || []).reduce((m, o, oi) => m + (o?.[2] === "domain" ? +adv[`${t.from}-${oi}`] || 0 : 0), 0), 0);
+  const fromAdv = tiers.reduce((n, t) => n + (t.opts || []).reduce((m, o, oi) => m + (o?.[2] === "domain" ? +adv[advKey(t, oi)] || 0 : 0), 0), 0);
   return 2 + fromAdv + (+sheet().domainBonus || 0);
 };
 const hpLimit     = () => (+charClass().hpBase || 10) + Math.max(3, 5 * (vigor() + 1)) + (+sheet().hp.limitBonus || 0);
@@ -7393,8 +7400,8 @@ function drawBanner() {
  * resized, folded, or hidden just like every other box on the Sheet tab.
  */
 /* A class not yet rebuilt still reads "Tier" on its core Move. On a second-edition sheet that
-   Tier is the Core Move Rank, set by Level: 1/2/3/4/5/6 at Levels 1/3/5/7/9/10. */
-const coreRank = lv => [1, 3, 5, 7, 9, 10].filter(L => L <= lv).length;
+   Tier is the Core Move Rank, set by Level: 1/2/3/4/5/6 at Levels 1/5/9/13/17/20. */
+const coreRank = lv => [1, 5, 9, 13, 17, 20].filter(L => L <= lv).length;
 /** The options of a pick row. Rows that share one list (Technique, Technique 2...) keep it on the first: the others say "from" which block. */
 const moveOpts = (move, b) => b.opts || move.blocks[b.from]?.opts || [];
 /** Extra boxes a version, Feat, Feature or capstone gives a row: { "Deep Reserves": 2 }. */
@@ -7437,7 +7444,7 @@ function drawStartingMoveSection() {
   const lv = e2Lv(), has = n => !!s.e2 && e2Has(n);
   const isWeaver = k.id === "weaver" && !!s.e2, isSavant = k.id === "savant" && !!s.e2;
   const schoolRows = isWeaver ? move.blocks.map((b, i) => b.t === "row" && b.ctl === "check" ? i : -1).filter(i => i >= 0) : [];
-  const prepMax = plusOf("prep") + (has("Master of All Schools") ? schoolRows.length : 2 + [3, 5, 7, 9].filter(L => L <= lv).length - (e2Version() === "Hedge Weaver" ? 1 : 0));
+  const prepMax = plusOf("prep") + (has("Master of All Schools") ? schoolRows.length : 2 + [5, 9, 13, 17].filter(L => L <= lv).length - (e2Version() === "Hedge Weaver" ? 1 : 0));
   // A Specialist's School and Master of All Schools are locked: always Prepared, never Forgotten.
   const isSpec = isWeaver && e2Version() === "Specialist";
   const specRow = isSpec ? schoolRows.find(i => stripMarks(move.blocks[i].label) === state.fields?.spec) : undefined;
@@ -7446,12 +7453,12 @@ function drawStartingMoveSection() {
   const unready = [];   // Schools that aren't Prepared wait in a fold
   const skillRows = isSavant ? move.blocks.map((b, i) => b.t === "row" && b.ctl === "write" ? i : -1).filter(i => i >= 0) : [];
   const ver = e2Version();
-  const skillMax = Math.min(skillRows.length, (ver === "Improviser" ? 2 : 3) + 2 * [3, 5, 7, 9].filter(L => L <= lv).length + (has("New Tricks") ? 2 : 0));
+  const skillMax = Math.min(skillRows.length, (ver === "Improviser" ? 2 : 3) + 2 * [5, 9, 13, 17].filter(L => L <= lv).length + (has("New Tricks") ? 2 : 0));
   const skillN = skillRows.filter(i => String(state.fields?.[i] ?? "").trim()).length;
   if (/\*\*Fullcaster\*\*/.test(move.blocks?.[0]?.md || "") || sbSchools().length) body += sbBtn("btn");
   body += e2VersionHtml();
   // The Artist's version and Level change who listens and how many options you choose, so say what applies now.
-  if (s.cls === "artist") { const L = +s.level || 1, ver = e2Version(), n = 2 + (L >= 5) + (L >= 9) + (ver === "Confidant") + !!has("Virtuoso");
+  if (s.cls === "artist") { const L = +s.level || 1, ver = e2Version(), n = 2 + (L >= 9) + (L >= 17) + (ver === "Confidant") + !!has("Virtuoso");
     body += `<div class="hint keep art-now"><b>Right now:</b> choose <b>${n}</b> options on a Success. Your audience is ${ver === "Confidant" ? "1 person next to you, and you" : has("Standing Ovation") ? "everyone within Field (12 steps)" : "everyone within Room (6 steps)"}.</div>`; }
   /** A Way's Method: a list in groups, your own, and every Method with its text to read before choosing. */
   const way = (path, opts, name, readAll = true) => {
@@ -7503,7 +7510,7 @@ function drawStartingMoveSection() {
       // A heading that counts the number rows under it, like a Metamorph's Adaptations.
       if (b.hold) { const held = move.blocks.reduce((n, x, j) => n + (x.ctl === "num" && !x.of ? +state.nums?.[j] || 0 : 0), 0), max = pipCount({ pips: b.hold, plus: b.plus }); body += `<div class="hint"><b class="${held > max ? "bad" : ""}">${held} of ${max}</b> held.</div>`; }
       if (isWeaver && schoolRows.length && i < schoolRows[0]) body += `${isSpec ? `<label class="row"><span class="label">Your School</span>${dropdown("move.fields.spec", schoolRows.map(j => stripMarks(move.blocks[j].label)), "Name 1 School…", 'data-redraw="1" aria-label="Your School"')}</label>` : ""}<div class="hint"><b class="${prepN > prepMax ? "over" : ""}">${prepN} of ${prepMax}</b> Schools Prepared. Tick the ones you have Prepared; mark one Forgotten when Casting costs it.</div>${plusStep("prep", "Extra Prepared", "Change this if something lets you Prepare more Schools, or fewer.")}`;
-      if (isSavant && skillRows.length && i < skillRows[0]) body += `<div class="hint"><b class="${skillN > skillMax ? "bad" : ""}">${skillN} of ${skillMax}</b> Cunning Skills${ownList("lines").length ? `, and ${ownList("lines").length} extra` : ""}. More lines open at Levels 3, 5, 7 and 9${has("New Tricks") ? "" : ", and with New Tricks"}.</div>`;
+      if (isSavant && skillRows.length && i < skillRows[0]) body += `<div class="hint"><b class="${skillN > skillMax ? "bad" : ""}">${skillN} of ${skillMax}</b> Cunning Skills${ownList("lines").length ? `, and ${ownList("lines").length} extra` : ""}. More lines open at Levels 5, 9, 13 and 17${has("New Tricks") ? "" : ", and with New Tricks"}.</div>`;
       return;
     }
 
@@ -7633,7 +7640,7 @@ function drawStartingMoveSection() {
   const minorPer = /living power/i.test(move.name || "") ? 2 : (+move.minorPerTier || 0);
   const tierOpts = Array.from({ length: tierMax }, (_, i) => `<option value="${i + 1}"${curTier === i + 1 ? " selected" : ""}>${i + 1}</option>`).join("");
   const tierExtra = rankFromLevel(s)
-    ? `<div class="move-tier">${withTip("<span class=\"label\">Rank</span>", "Your Core Move Rank, set by your Level: 1 at Level 1, then 2, 3, 4, 5 and 6 at Levels 3, 5, 7, 9 and 10. Where this class says Tier, read your Rank.")}<span>${curTier}</span></div>`
+    ? `<div class="move-tier">${withTip("<span class=\"label\">Rank</span>", "Your Core Move Rank, set by your Level: 1 at Level 1, then 2, 3, 4, 5 and 6 at Levels 5, 9, 13, 17 and 20. Where this class says Tier, read your Rank.")}<span>${curTier}</span></div>`
     : `<div class="move-tier">${withTip(label("tier", "Tier"), move.tierNote || R.notes.tier)}<select class="tier-sel" data-path="move.tier" data-num="1" data-redraw="1" aria-label="Grade">${tierOpts}</select></div>`;
 
   // Rebuilt classes grow by Level, not Tier, so their core Move has no Tier picker.
@@ -8192,8 +8199,8 @@ const n2Num = (v, d) => v === "" || v == null || isNaN(+v) ? d : Math.max(0, +v)
 /** The numbers a stat block works out from its Rank, unless the Oracle typed their own. */
 function n2Calc(n) {
   const R2 = N2_RANKS[n.rank] || N2_RANKS.foe, mob = n.rank === "mob";
-  // The party's Level sets the usual HP: ×1.5 from Level 5, ×2 from Level 9.
-  const hpBase = Math.round(R2.hp * (+n.lv >= 9 ? 2 : +n.lv >= 5 ? 1.5 : 1));
+  // The party's Level sets the usual HP: ×1.5 from Level 9, ×2 from Level 17.
+  const hpBase = Math.round(R2.hp * (+n.lv >= 17 ? 2 : +n.lv >= 9 ? 1.5 : 1));
   return { R: R2, mob, boss: n.rank === "boss", hpBase, hp: mob ? 1 : Math.min(999, n2Num(n.hp, hpBase)), uses: Math.min(10, n2Num(n.uses, R2.uses)), esc: R2.esc, block: n2Num(n.block, R2.block || 1), blocks: n2Blocks(n).map(b => ({ n: b.n === "" ? R2.block || 1 : b.n, t: b.t })), dmg: n2Num(n.dmg, R2.dmg), speed: Math.min(20, n2Num(n.speed, 2)), group: Math.min(40, Math.max(2, +n.group || 2 * (+n.party || 4))) };
 }
 /** How hard a fight is, by the points on the Enemies page. foes: stat blocks (a Mob is one). party: the #Players' Levels. */
@@ -8210,7 +8217,7 @@ function fightRating(foes, party) {
     const more = Math.max(0, Math.floor(c.hp / usual.hp) - 1) + Math.max(0, dmg - usual.dmg);
     return sum + FIGHT_COST[rank] + more * (c.boss ? 3 : 1);
   }, 0);
-  const [easy, hard, deadly] = fightMax(n).map(x => x + (lv >= 5 ? n : 0)), over = points > deadly;
+  const [easy, hard, deadly] = fightMax(n).map(x => x + (lv >= 9 ? n : 0)), over = points > deadly;
   const word = points <= easy ? "Easy" : points <= hard ? "Hard" : "Deadly", who = `${n} player${n === 1 ? "" : "s"}`;
   const why = over ? `${points} points, and ${who} can take ${deadly} at most. Leave them a way out.`
     : `${points} points. For ${who}, Easy is up to ${easy}, Hard up to ${hard} and Deadly up to ${deadly}.`;
@@ -8378,7 +8385,7 @@ function n2bHtml({ oracle = false } = {}) {
       <h4>2. Rank and numbers</h4>
       <div class="hint">${escapeHtml(stripMarks(c.R.name))}: ${formatRules(n2Up(c)).replace(/^<p>|<\/p>$/g, "")}; warnings a round: ${escapeHtml(c.R.warn)}; Tricks: ${c.R.tricks}. Leave a number blank to use the Rank's.</div>
       <div class="np-grid">${n2Sel("rank", "Rank", ranks, "Sets how hard the #Players' rolls are, warnings a round, armor Uses, ᴅᴍɢ and how many Tricks.")}
-        ${n2Sel("lv", "Party Level", [["1", "Levels 1 to 4"], ["5", "Levels 5 to 8"], ["9", "Levels 9 and up"]], "Sets the usual HP: higher Levels face tougher foes.")}
+        ${n2Sel("lv", "Party Level", [["1", "Levels 1 to 8"], ["9", "Levels 9 to 16"], ["17", "Levels 17 and up"]], "Sets the usual HP: higher Levels face tougher foes.")}
         <label class="stack"><span class="label">${withTip("Party size", "How many #Players. A Mob has 2 members for each.")}</span><input class="write" type="number" min="1" max="12" data-n2="party" value="${escapeHtml(NP2.party ?? "")}" placeholder="4"></label>
         ${c.mob ? n2In("group", "How many", `${2 * (+NP2.party || 4)} (2 for each #Player)`, { type: "number" }) : `<label class="stack"><span class="label">HP</span><input class="write" type="number" min="1" data-n2="hp" value="${escapeHtml(NP2.hp ?? "")}" placeholder="${c.hpBase}"></label>`}
         <label class="stack"><span class="label">Armor Uses</span><input class="write" type="number" min="0" data-n2="uses" value="${escapeHtml(NP2.uses ?? "")}" placeholder="${c.R.uses}"></label>
@@ -12755,9 +12762,9 @@ const GAD_BANDS = ["Touch", "Step", "Room", "Field"];
 const GAD_REACH = [["Self", 3], ["Touch", 3], ["Step", 2], ["Room", 1]];   // the closer it works, the more each Feature does
 const GAD_KEYS = ["a", "b", "c", "d"];
 const gadChoices = reach => (GAD_REACH.find(r => r[0] === reach) || GAD_REACH[1])[1];
-// Second edition: Features per Gadget come from Level (2 at Level 1, +1 at Levels 3, 6 and 9), not Tier.
+// Second edition: Features per Gadget come from Level (2 at Level 1, +1 at Levels 5, 11 and 17), not Tier.
 const gadE2 = () => !!E2R().classes?.gadgeteer && !!sheet()?.e2;
-const gadTier = s => gadE2() ? [1, 3, 6, 9].filter(L => L <= e2Lv()).length : (+s?.move?.tier || 1);
+const gadTier = s => gadE2() ? [1, 5, 11, 17].filter(L => L <= e2Lv()).length : (+s?.move?.tier || 1);
 const gadTypes = () => { const d = E2R().dmgTypes || {}; return Object.values(d.families || {}).flat(); };
 const gadCount = (s, cfg) => Math.max(gadBase(cfg), +s.move?.gadN || 0);
 // Fourth Gadget carries 1 more.
@@ -12913,7 +12920,7 @@ function gadgetBuilder(move) {
       </div>
       ${form ? `<div class="hint">${escapeHtml(form.text)}</div>` : ""}
       ${field("What it looks like", textBox(`${gp}.look`, 'placeholder="A brass gauntlet with a coiled grapple line…"'))}
-      <div class="label gad-fh">Features <span class="hint">${filled} of ${c.nF} ${gadE2() ? "(2, +1 at Levels 3, 6 and 9)" : "(your Tier + 1)"} · each gives <b>${c.nC}</b> choice${c.nC > 1 ? "s" : ""} at ${escapeHtml(c.baseReach)} · hover a Feature or a choice for its rules</span></div>
+      <div class="label gad-fh">Features <span class="hint">${filled} of ${c.nF} ${gadE2() ? "(2, +1 at Levels 5, 11 and 17)" : "(your Tier + 1)"} · each gives <b>${c.nC}</b> choice${c.nC > 1 ? "s" : ""} at ${escapeHtml(c.baseReach)} · hover a Feature or a choice for its rules</span></div>
       <div class="gad-feats">${Array.from({ length: c.nF }, (_, j) => slot(j)).join("")}</div>
       ${c.lines.length ? `<div class="sw-out">${c.lines.map(l => formatRules(l).replace(/^<p>|<\/p>$/g, "")).join("<br>")}</div>` : ""}
       ${g.form || filled ? `<div class="hint"><b>Inventory:</b> ${formatRules(c.place).replace(/^<p>|<\/p>$/g, "")}</div>` : ""}
@@ -13109,7 +13116,7 @@ const pathCols = () => Math.min(3, Math.max(1, +sheet()?.custom?.pathCols || 2))
 function advTicked(tag) {
   const tiers = (Array.isArray(R.adv?.tiers) && R.adv.tiers.length ? R.adv.tiers : FILE_RULES?.ref?.adv?.tiers) || [];
   const adv = sheet().adv || {};
-  return tiers.reduce((n, t) => n + (t.opts || []).reduce((m, o, oi) => m + (o?.[2] === tag ? +adv[`${t.from}-${oi}`] || 0 : 0), 0), 0);
+  return tiers.reduce((n, t) => n + (t.opts || []).reduce((m, o, oi) => m + (o?.[2] === tag ? +adv[advKey(t, oi)] || 0 : 0), 0), 0);
 }
 /** Paths tab header: how Paths come, the roll rule they share, and what has been spent against the Advancements ticked. */
 function pathSpendHtml(s) {
@@ -13637,7 +13644,7 @@ const SHEET_SECTIONS = {
       const opts = order.map(oi => {
         const opt = tier.opts[oi];
         const [text, boxes] = opt;
-        const key = `${tier.from}-${oi}`;
+        const key = advKey(tier, oi);
         if (boxes === 0) {
           return `<div class="adv-opt inf"><b class="number">∞</b><span class="adv-text">${escapeHtml(text.trim())}</span>${/Change your Class/i.test(text) ? `<button class="btn small outline" data-action="change-class">⇄ Change class…</button>` : ""}${s.e2 && /training word/i.test(text) ? `<button class="btn small outline" data-action="e2-train-adv"${open ? "" : " disabled"}>＋ Add a word</button>` : ""}</div>`;
         }
@@ -13667,7 +13674,7 @@ const SHEET_SECTIONS = {
       return head + opts;
     }).join("");
 
-    const taken = tiers.flatMap(tier => tier.opts.map((opt, oi) => [opt, +s.adv[`${tier.from}-${oi}`] || 0]))
+    const taken = tiers.flatMap(tier => tier.opts.map((opt, oi) => [opt, +s.adv[advKey(tier, oi)] || 0]))
       .filter(([, n]) => n > 0).map(([opt, n]) => `<span class="chip strong">${escapeHtml(opt[0].trim())}${n > 1 ? " ×" + n : ""}</span>`).join("");
     return section("advancements", label("secAdvancements", "Advancements"),
       `<div class="hint">${escapeHtml(intro)}</div>`
@@ -14058,7 +14065,7 @@ const SHEET_SECTIONS = {
 /** Computes the ordered list of section IDs on the Sheet tab, including split class extras and custom sections. */
 /* ============================================================================
    Second edition: narrative dice, six Stats, personality and training, Wounds and
-   Injuries, one Conditions list, Levels 1 to 10. Game data lives in rules.js (ref.e2).
+   Injuries, one Conditions list, Levels 1 to 20. Game data lives in rules.js (ref.e2).
    A character's first-edition fields stay on it untouched; the new ones live in s.e2.
    ============================================================================ */
 const E2R = () => R.e2 || FILE_RULES?.ref?.e2 || {};
@@ -14120,9 +14127,12 @@ const e2Thr = m => [["¾", "three-quarters", 3 / 4], ["½", "half", 1 / 2], ["¼
    Level is lowered, but it does nothing until Level 6 again. Features come at 7, the capstone at 10. */
 const e2FeatNeeds = (cls, name) => (/You need (.+?) first\./.exec((E2R().classes?.[cls]?.feats || []).find(f => f.name === name)?.text || "") || [])[1];
 /* A Feat that needs another ("You need Greater Art first") does nothing until you have that one too. */
-const e2OwnedFeats = e => { const all = Object.entries(e.feats || {}).filter(([L]) => (+L || 0) <= e2Lv()).map(([, n]) => n); return all.filter(n => { const need = e2FeatNeeds(sheet()?.cls, n); return !need || all.includes(need); }); };
-const e2OwnedFeature = e => e2Lv() >= 7 ? e.feature : undefined;
-const e2OwnedCapstone = e => e2Lv() >= 10 ? e.capstone : undefined;
+/** Where the Feat of a Level is saved: "2" for the first one, then "4", "6"... These names never change, so a Feat stays chosen when its Level moves. */
+const featKey = i => 2 * (i + 1);
+const featLevel = (k, key) => k?.featLevels?.[+key / 2 - 1] ?? (+key || 0);
+const e2OwnedFeats = e => { const all = Object.entries(e.feats || {}).filter(([L]) => featLevel(e2Class(), L) <= e2Lv()).map(([, n]) => n); return all.filter(n => { const need = e2FeatNeeds(sheet()?.cls, n); return !need || all.includes(need); }); };
+const e2OwnedFeature = e => e2Lv() >= 13 ? e.feature : undefined;
+const e2OwnedCapstone = e => e2Lv() >= 20 ? e.capstone : undefined;
 const e2Has = name => { const e = sheet().e2 || {}; return e2OwnedFeats(e).includes(name) || e2OwnedFeature(e) === name || e2OwnedCapstone(e) === name || ownFeats().some(f => f.c && f.name === name); };
 /** Every rebuilt class's Feats, Features and capstones, and the ones a player added on top of their Levels. */
 const featsOf = c => { const k = E2R().classes?.[c]; return k ? [["Feat", k.feats], ["Feature", k.features], ["Capstone", k.capstones]].flatMap(([kind, l]) => (l || []).map(f => ({ ...f, kind, c }))) : []; };
@@ -14462,7 +14472,7 @@ function e2StatBuilder() {
     ? `<div class="e2-sb-row key"><b class="st-${E2_SHORT[st]}">${st}</b><span class="chip strong">Key Stat: 3</span></div>`
     : `<div class="e2-sb-row"><b class="st-${E2_SHORT[st]}">${st}</b><span class="hint">${escapeHtml(((E2R().stats || []).find(x => x.name === st) || {}).use || "")}</span>${[2, 1].map(v => `<button class="btn small${+e.stats[st] === v ? "" : " outline"}" data-action="e2-sb-set" data-st="${st}" data-v="${v}" aria-pressed="${+e.stats[st] === v}">${v}</button>`).join("")}</div>`;
   return `<div class="e2-sb">
-    <div class="move-heading">${withTip("Stat builder", "**How assigning Stats works.** Pick your Key Stat: it starts at 3, and your class's core Move rolls it. Give the other five Stats 2, 2, 2, 1 and 1, in any order: put the 2s where you want your character to be good. No Stat starts above 3. Later, Advancements raise any Stat by 1: up to 3 from Level 1, up to 4 from Level 5, up to 5 from Level 10.", "label")}</div>
+    <div class="move-heading">${withTip("Stat builder", "**How assigning Stats works.** Pick your Key Stat: it starts at 3, and your class's core Move rolls it. Give the other five Stats 2, 2, 2, 1 and 1, in any order: put the 2s where you want your character to be good. No Stat starts above 3. Later, Advancements raise any Stat by 1: up to 3 from Level 1, up to 4 from Level 9, up to 5 from Level 17.", "label")}</div>
     <div class="hint keep">1. Pick your Key Stat (it starts at 3). 2. Give the other five 2, 2, 2, 1 and 1: tap 2 or 1 beside each.</div>
     <div class="row">${withTip(label("keyStat", "Key Stat"), "Your class's core Move rolls your Key Stat. It starts at 3.", "label")}${dropdown("e2.key", E2_STATS, "Pick one", 'data-redraw="1"')}</div>
     ${E2_STATS.map(row).join("")}
@@ -14661,23 +14671,28 @@ function e2PickNote(x) {
 
 /** The Used box of a Feat, Feature or capstone that works once per something. */
 const e2UsedTick = x => /first time each fight/i.test(x.text) && /^(Hard to Kill|Unbroken)$/.test(x.name) ? `<label class="row hint">${tickBox(x.name === "Unbroken" ? "e2.unb" : "e2.htk", false, `${x.name} used this fight`)} used this fight</label>` : /\bonce (?:per|a) (?:scene|camp|session|fight)\b/i.test(stripMarks(x.text)) ? (() => { const w = SCOPE_WORD[usedScope(x.text)]; return `<label class="row hint">${tickBox(`e2.used.${dotless(x.name)}`, false, `${x.name} used this ${w}`)} used this ${w}</label>`; })() : "";
+/** What you chose for a Level you haven't reached: it's kept, and says when it works. */
+function waitingPicks(k, e, lv) {
+  const l = [...k.featLevels.map((L, i) => [L, e.feats?.[featKey(i)]]), [13, e.feature], [20, e.capstone]].filter(([L, n]) => n && L > lv);
+  return l.length ? `<div class="hint keep"><b>Chosen for later:</b> ${l.map(([L, n]) => `${escapeHtml(n)} (Level ${L})`).join(", ")}</div>` : "";
+}
 function e2LevelsSection() {
   const s = sheet(), e = e2(), k = e2Class(s), lv = e2Lv();
   const head = `<div class="row"><b>Level ${lv}</b> ${stepper("level", 1, 30, null, "Level")}<span class="label">Experience</span>${pips("e2.xp", xpNeed(), "Experience")}${xpExtra(e.xp)}<span class="hint">${withTip("Failures", "**Experience from Failures.** Tick one when a Failure marks Experience: it marks the track too. Two a Session at most; End the Session clears them.")}</span>${pips("e2.failXp", 2, "Experience from Failures")}
     <button class="btn small" data-action="e2-levelup" ${(+e.xp || 0) < xpNeed() ? "disabled" : ""}>Level Up</button></div>
-    <div class="hint">Mark Experience from End the Session, and from Failures (2 a Session). A Level takes 5 boxes, and 8 from Level 5. Each Level Up: choose 1 Advancement and take your Level's feature.</div>`;
+    <div class="hint">Mark Experience from End the Session, and from Failures (2 a Session). A Level takes 5 boxes, and 8 from Level 9. Each Level Up: choose 1 Advancement and take your Level's feature.</div>`;
   if (!k) return section("levels", "Levels", head + `<div class="callout">UNFINISHED: ${escapeHtml(charClass().name)}'s Feats and Class Features come with its rework. Until then its Starting Move and Class Options work as they are.</div>` + ownFeatsHtml() + e2TalentsHtml());
   const table = k.levels.map(t => !noClassArts() ? t : t.split(" · ").filter(x => !/Minor Art/.test(x)).join(" · ").replace("Avatar, Limitless or Master of Arts", "Avatar or Limitless") || "An Advancement").map((t, i) => `<div class="e2-lv${i + 1 <= lv ? " got" : ""}"><b>${i + 1}</b> ${escapeHtml(t)}</div>`).join("");
   const needTxt = x => { const n = e2FeatNeeds(s.cls, x.name); return n && !Object.values(e.feats || {}).includes(n) && !e2Has(n) ? `<div class="hint bad">You need ${escapeHtml(n)} first: this Feat does nothing until you take it.</div>` : ""; };
   const needArts = x => noClassArts() && NEEDS_ARTS.includes(x.name) && !(x.name === "Deep Well" && pathArts());
   const pick = (path, all, empty) => { const cur = getField(path), list = all.filter(f => f.name === cur || !needArts(f)); const x = list.find(f => f.name === cur); return dropdown(path, list.map(f => f.name), empty, 'data-redraw="1"') + (x ? `<div class="hint keep">${e2fmt(x.text)}</div>${needArts(x) ? `<div class="hint bad">An Untaught Conduit can't learn Arts from this. Choose another.</div>` : ""}${needTxt(x)}${e2UsedTick(x)}${e2PickNote(x)}` : ""); };
-  const feats = k.featLevels.filter(L => L <= lv).map(L => `<div class="stack"><span class="label">Level ${L} Feat</span>${pick(`e2.feats.${L}`, k.feats.filter(f => f.name === e.feats[L] || !Object.values(e.feats).includes(f.name)), "Choose a Feat…")}</div>`).join("");
+  const feats = k.featLevels.map((L, i) => [L, featKey(i)]).filter(([L]) => L <= lv).map(([L, key]) => `<div class="stack"><span class="label">Level ${L} Feat</span>${pick(`e2.feats.${key}`, k.feats.filter(f => f.name === e.feats[key] || !Object.values(e.feats).includes(f.name)), "Choose a Feat…")}</div>`).join("");
   const picks = (k.styleLevels || []).filter(L => L <= lv).length - (e2Version() === "Commander" ? 1 : 0) + plusOf("styles"), used = [...Object.values(e.styles || {}), ...ownList("styles")].reduce((n, x) => n + (x?.l ? 1 : 0) + (x?.m ? 1 : 0), 0);
   const artsN = (si) => { const x = charClass().extras?.[si]; return x ? x.blocks.filter((b, bi) => b.ctl === "check" && getField(`extra.${si}.${bi}`)).length + (s.xown?.[si] || []).filter(o => +o.have).length : 0; };
   const minorMax = k.arts ? Math.max(0, e2MinorArts(k, lv) + pathArtsN().minor) : 0, majorMax = k.arts ? Math.max(0, e2MajorArts(k, e) + pathArtsN().major) : 0;
-  const arts = k.arts && !artsOff() ? `<div class="move-heading">${withTip("Arcane Arts", noClassArts() ? "You know only the Arts your Paths teach. Tick yours on the Class Options tab." : "Tick the Arts you know on the Class Options tab. Minor Arts: 3 at Level 1, and 1 more at Levels 3, 5, 7 and 9. Major Arts: only from a Feat, your Class Feature or your capstone (Paths can add more of either).", "label")}</div>
+  const arts = k.arts && !artsOff() ? `<div class="move-heading">${withTip("Arcane Arts", noClassArts() ? "You know only the Arts your Paths teach. Tick yours on the Class Options tab." : "Tick the Arts you know on the Class Options tab. Minor Arts: 3 at Level 1, and 1 more at Levels 5, 9, 13 and 17. Major Arts: only from a Feat, your Class Feature or your capstone (Paths can add more of either).", "label")}</div>
     <div class="row e2-arts"><span><b>Minor Arts</b> <span class="${artsN(0) > minorMax ? "over" : ""}">${artsN(0)} of ${minorMax}</span> known</span><span><b>Major Arts</b> <span class="${artsN(1) > majorMax ? "over" : ""}">${artsN(1)} of ${majorMax}</span> known</span><button class="btn small outline" data-action="guide-go" data-t="classOptions" data-sec="">Open Class Options</button></div><div class="row">${plusStep("minor", "Extra Minor", "The Magician's Arts are counted already. Set this to how many extra Minor Arts you know in all, Paths included. Write your own Arts on Class Options.")}${plusStep("major", "Extra Major", "The Magician's Arts are counted already. Set this to how many extra Major Arts you know in all, Paths included. Write your own Arts on Class Options.")}</div>` : "";
-  const styles = !k.styles ? arts : `<div class="move-heading">${withTip("Fighting Styles", "Learn 1 Style at Level 1. At Levels 3, 5, 7, 9 and 10, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both.", "label")} <span class="hint"><span class="${used > picks ? "over" : ""}">${used} of ${picks} picks</span></span></div>
+  const styles = !k.styles ? arts : `<div class="move-heading">${withTip("Fighting Styles", "Learn 1 Style at Level 1. At Levels 5, 9, 13, 17 and 20, learn a new Style or **Master** one you know. A learned Style gives its first line; a Mastered Style gives both.", "label")} <span class="hint"><span class="${used > picks ? "over" : ""}">${used} of ${picks} picks</span></span></div>
     <div class="e2-styles">${k.styles.map(st => { const x = e.styles?.[st.name] || {}; return `<div class="e2-style${x.l ? " on" : ""}"><div class="row"><b>${escapeHtml(st.name)}</b><label class="row hint">${tickBox(`e2.styles.${st.name}.l`, !x.l && used >= picks, st.name + " learned")} Learned</label><label class="row hint">${tickBox(`e2.styles.${st.name}.m`, !x.m && (!x.l || used >= picks || (e2Version() === "Adaptable" && lv < 5)), st.name + " mastered")} Mastered</label></div>
       <div class="e2-style-t${x.l ? " got" : ""}"><span class="e2-ends-k">Learned</span> ${e2fmt(st.learned)}</div><div class="e2-style-t${x.m ? " got" : ""}"><span class="e2-ends-k">Mastered</span> ${e2fmt(st.mastered)}</div></div>`; }).join("")}</div>${ownRows("styles", "Style", { ph: "What it does when Learned, and when Mastered", ticks: [["l", "Learned"], ["m", "Mastered"]] })}${plusStep("styles", "Extra picks", "Change this if something lets you learn or Master more Styles, or fewer.")}`;
   const sig = k.signature?.choice ? e2SigChoiceHtml(k.signature, lv, e) : k.signature ? `<div class="e2-feat"><div class="row"><b>Level ${k.signature.level} · ${escapeHtml(k.signature.name)}</b>${lv >= k.signature.level ? (/\bonce (?:per|a)\b/i.test(stripMarks(k.signature.text)) ? `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this " + SCOPE_WORD[usedScope(k.signature.text)])} used this ${SCOPE_WORD[usedScope(k.signature.text)]}</label>` : "") : '<span class="chip">locked</span>'}</div><div class="hint keep">${e2fmt(k.signature.text)}</div></div>` : "";
@@ -14685,9 +14700,10 @@ function e2LevelsSection() {
     + BHLook.levels(lookState())
     + `<details class="e2-table"><summary>${escapeHtml(charClass().name)} levels</summary>${table}</details>`
     + (k.mastery ? `<div class="e2-feat"><b>${escapeHtml(k.mastery.name)}.</b> <span class="hint keep">${e2fmt(k.mastery.text)}</span></div>` : "")
-    + (k.keepStartingMove ? "" : e2VersionHtml()) + (s.cls === "gadgeteer" && lv >= 5 ? `<div class="e2-feat"><b>Free Retool</b> ${onceTick("Free Retool", "once per Session")}</div>` : "") + styles + sig + (feats || `<div class="hint">Levels 2, 4, 6 and 8: a Feat.</div>`)
-    + (lv >= 7 ? `<div class="stack"><span class="label">Level 7 Class Feature</span>${pick("e2.feature", k.features, "Choose a Class Feature…")}</div>` : "")
-    + (lv >= 10 ? `<div class="stack"><span class="label">Level 10 capstone</span>${pick("e2.capstone", k.capstones, "Choose your capstone…")}</div>` : "")
+    + (k.keepStartingMove ? "" : e2VersionHtml()) + (s.cls === "gadgeteer" && lv >= 9 ? `<div class="e2-feat"><b>Free Retool</b> ${onceTick("Free Retool", "once per Session")}</div>` : "") + styles + sig + (feats || `<div class="hint">Levels 3, 7, 11, 15 and 19: a Feat.</div>`)
+    + waitingPicks(k, e, lv)
+    + (lv >= 13 ? `<div class="stack"><span class="label">Level 13 Class Feature</span>${pick("e2.feature", k.features, "Choose a Class Feature…")}</div>` : "")
+    + (lv >= 20 ? `<div class="stack"><span class="label">Level 20 capstone</span>${pick("e2.capstone", k.capstones, "Choose your capstone…")}</div>` : "")
     + ownFeatsHtml() + e2TalentsHtml());
 }
 
@@ -14698,7 +14714,7 @@ function levelUpDialog() {
   const step = (name, text, btn) => `<div class="lvup-step"><div><b>${name}</b><div class="hint keep">${text}</div></div>${btn}</div>`;
   openDialog(`You're Level ${lv}!`, `<div class="lvup">
     ${step("Choose 1 Advancement", "A Stat, a Path, a Domain card, training or a Talent.", go("sheet", "advancements", "Choose"))}
-    ${row ? step("Take what your class gives", escapeHtml(row), go("sheet", "levels", "Open")) : ""}
+    ${row && !/Domain cards open$/.test(row) ? step("Take what your class gives", escapeHtml(row), go("sheet", "levels", "Open")) : ""}
     ${step("Look at your Domain cards", `Cards up to Level ${lv} are open to you now.`, go("domains", "", "Look"))}
     </div><div class="toolbar"><button class="btn outline" data-action="dialog-close">Later</button></div>`);
 }
@@ -14713,7 +14729,7 @@ function e2SigChoiceHtml(g, lv, e) {
   let body = dropdown("e2.sigPick", g.choice.map(c => c.name), "Choose one…", 'data-redraw="1"');
   if (cur) {
     if (cur.scene) { const w = SCOPE_WORD[/\bonce (?:per|a)\b/i.test(stripMarks(cur.text)) ? usedScope(cur.text) : 0]; body += `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this " + w)} used this ${w}</label>`; }
-    if (cur.pool) { const max = Math.ceil(lv / 2); body += `<div class="row"><span class="label">${escapeHtml(cur.poolName || cur.name)} spent</span>${pips("e2." + cur.pool, max, (cur.poolName || cur.name) + " spent")}<span class="hint">${max} in all. Clear them when you Make Camp.</span></div>`; }
+    if (cur.pool) { const max = Math.ceil(lv / 4); body += `<div class="row"><span class="label">${escapeHtml(cur.poolName || cur.name)} spent</span>${pips("e2." + cur.pool, max, (cur.poolName || cur.name) + " spent")}<span class="hint">${max} in all. Clear them when you Make Camp.</span></div>`; }
     body += `<div class="hint keep">${e2fmt(sigBullets(cur.text))}</div>`;
   } else body += `<div class="hint keep">${g.choice.map(c => `<b>${escapeHtml(c.name)}:</b> ${e2fmt(sigBullets(c.text))}`).join("<br><br>")}</div>`;
   return `<div class="e2-feat">${head}${body}</div>`;
@@ -17358,7 +17374,7 @@ function drawRulesTab() {
             ${editingRules ? `<div class="tile"><span class="label">Colour</span><input type="color" data-class-rule="${i}|color" value="${escapeHtml(k.color)}"></div><div class="tile"><span class="label">Tiers</span><input class="write num" data-class-rule="${i}|move.tierMax" value="${escapeHtml(k.move?.tierMax || 6)}"></div>` : ""}
           </div>
           <div>${ruleText(`ref.classes.${i}.title`, { line: true, tag: "b" })} · ${ruleText(`ref.classes.${i}.blurb`, { line: true, tag: "i" })}</div>
-          <div class="ref-block"><span class="label">Level 3</span>${E2R().classes?.[k.id]?.signature && !editingRules ? formatRules(lv3Text(k)) : ruleText(`ref.classes.${i}.hopeFeature`)}</div>
+          <div class="ref-block"><span class="label">Level 5</span>${E2R().classes?.[k.id]?.signature && !editingRules ? formatRules(lv3Text(k)) : ruleText(`ref.classes.${i}.hopeFeature`)}</div>
           <div class="ref-block"><span class="label">Starting Move</span><b class="ref-move-name">${ruleText(`ref.classes.${i}.move.name`, { line: true, tag: "span" })}</b>
             ${(() => {
               const bl = k.move?.blocks || [];
