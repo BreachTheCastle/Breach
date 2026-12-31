@@ -394,9 +394,9 @@ function popup(title, html) {
 
 /* ---------- top bar ---------- */
 function mountTop() {
-  const menu = $(".top-menu"); if (!menu) return;
+  const menu = $(".tm-cols"); if (!menu) return;
   const d = document.createElement("div");
-  d.style.display = "contents";
+  d.className = "top-menu-g tm-acct";
   d.innerHTML = `<div class="top-menu-h">Signed in</div><span class="cl-acct" id="clAcct"></span>${me.role === "oracle" ? `<button class="top-btn" data-cl="viewas" id="clViewAs" title="See the sheet exactly as a player sees it. Press again to come back.">View as player</button>` : ""}<button class="top-btn" data-cl="help">Help &amp; tips</button><button class="top-btn" data-cl="out">Sign out</button>`;
   menu.prepend(d);
   $("#clAcct").textContent = me.name + (isOracle() ? " (Oracle)" : "");
