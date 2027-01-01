@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798745638803">
+<meta name="bh-build" content="1798756926657">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3606,7 +3606,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798745638803"></script>
+<script src="rules.js?v=1798756926657"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4746,7 +4746,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798745638803"></script>
+<script src="cloud.js?v=1798756926657"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -12566,7 +12566,7 @@ function pathMovesHtml(base, path, { stateKey = null, pi = 0, editing = false, o
     const G_OLD = /^(Spirit|Vow|Beast Trait|Mount Trait|Signature Dish|Sabotage|Ancestor|Sect|Act|Field|Folk Remedy|Curse|Suggestion|Technique|Treatment|Contact|Discipline|Grace|Order|Bound Spirit|Gimmick or Teaching|Racket|Plane|Rune|Shot|Guardian Technique|Trick|Hunter's Edge|Rage Gift|Supplies)$/;
     const written = f => String(getField(`${pre}.fld.${dotless(String(f).split("||")[0])}`) || "").trim();
     // A box the list or the counter now does better shows only while something is written in it.
-    const shows = f => { const l = String(f).split("||")[0]; return !(grant && G_OLD.test(l) && !written(f)) && !(isBlood && /What It Does$/.test(l) && !written(f)) && !((/^3rd/.test(l) || /\|\|Only with /.test(f)) && !ms.adv0 && !written(f)); };
+    const shows = f => { const l = String(f).split("||")[0]; return !(grant && G_OLD.test(l) && !written(f)) && !((/^3rd/.test(l) || /\|\|Only with /.test(f)) && !ms.adv0 && !written(f)); };
     // A box to write in waits until you have the Move, and a box for one Gift until you have that Gift.
     const gifts = path.moves.flatMap(x => (x.picks || []).map((_, k) => getField(`paths.${pi}.moves.${dotless(moveKey(x))}.pk.${k}`)));
     const ONLY = { "Unyielding Stat": "Unyielding", "Gift Details": "Your Gift", "Your Upgrade (for Your Gift)": "Your Gift" };
@@ -14471,7 +14471,7 @@ function e2StatBuilder() {
     ? `<div class="e2-sb-row key"><b class="st-${E2_SHORT[st]}">${st}</b><span class="chip strong">Key Stat: 3</span></div>`
     : `<div class="e2-sb-row"><b class="st-${E2_SHORT[st]}">${st}</b><span class="hint">${escapeHtml(((E2R().stats || []).find(x => x.name === st) || {}).use || "")}</span>${[2, 1].map(v => `<button class="btn small${+e.stats[st] === v ? "" : " outline"}" data-action="e2-sb-set" data-st="${st}" data-v="${v}" aria-pressed="${+e.stats[st] === v}">${v}</button>`).join("")}</div>`;
   return `<div class="e2-sb">
-    <div class="move-heading">${withTip("Stat builder", "**How assigning Stats works.** Pick your Key Stat: it starts at 3, and your class's core Move rolls it. Give the other five Stats 2, 2, 2, 1 and 1, in any order: put the 2s where you want your character to be good. No Stat starts above 3. Later, Advancements raise any Stat by 1: up to 3 from Level 1, up to 4 from Level 9, up to 5 from Level 17.", "label")}</div>
+    <div class="move-heading">${withTip("Stat builder", "**How assigning Stats works.** Pick your Key Stat: it starts at 3, and your class's core Move rolls it. Give the other five Stats 2, 2, 2, 1 and 1, in any order: put the 2s where you want your character to be good. No Stat starts above 3. Later, Advancements raise any Stat by 1: up to 3 from Level 1, up to 4 from Level 5, up to 5 from Level 10.", "label")}</div>
     <div class="hint keep">1. Pick your Key Stat (it starts at 3). 2. Give the other five 2, 2, 2, 1 and 1: tap 2 or 1 beside each.</div>
     <div class="row">${withTip(label("keyStat", "Key Stat"), "Your class's core Move rolls your Key Stat. It starts at 3.", "label")}${dropdown("e2.key", E2_STATS, "Pick one", 'data-redraw="1"')}</div>
     ${E2_STATS.map(row).join("")}
@@ -14728,7 +14728,7 @@ function e2SigChoiceHtml(g, lv, e) {
   let body = dropdown("e2.sigPick", g.choice.map(c => c.name), "Choose one…", 'data-redraw="1"');
   if (cur) {
     if (cur.scene) { const w = SCOPE_WORD[/\bonce (?:per|a)\b/i.test(stripMarks(cur.text)) ? usedScope(cur.text) : 0]; body += `<label class="row hint">${tickBox("e2.sigUsed", false, "Used this " + w)} used this ${w}</label>`; }
-    if (cur.pool) { const max = Math.ceil(lv / 4); body += `<div class="row"><span class="label">${escapeHtml(cur.poolName || cur.name)} spent</span>${pips("e2." + cur.pool, max, (cur.poolName || cur.name) + " spent")}<span class="hint">${max} in all. Clear them when you Make Camp.</span></div>`; }
+    if (cur.pool) { const max = Math.ceil(lv / 2); body += `<div class="row"><span class="label">${escapeHtml(cur.poolName || cur.name)} spent</span>${pips("e2." + cur.pool, max, (cur.poolName || cur.name) + " spent")}<span class="hint">${max} in all. Clear them when you Make Camp.</span></div>`; }
     body += `<div class="hint keep">${e2fmt(sigBullets(cur.text))}</div>`;
   } else body += `<div class="hint keep">${g.choice.map(c => `<b>${escapeHtml(c.name)}:</b> ${e2fmt(sigBullets(c.text))}`).join("<br><br>")}</div>`;
   return `<div class="e2-feat">${head}${body}</div>`;
