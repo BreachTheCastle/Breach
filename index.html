@@ -4,7 +4,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; connect-src 'self' blob: https://*.supabase.co wss://*.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
-<meta name="bh-build" content="1798756926657">
+<meta name="bh-build" content="1798849057139">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brightheart Character Sheet</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;0,800;1,400;1,700&family=Alegreya+SC:wght@500;700&family=Cinzel:wght@600;700&display=swap">
@@ -3606,7 +3606,7 @@ b.over, .hint .over, span.over { color: #b3261e; font-weight: 800; }
 <div class="page"><main id="main"><div class="empty">Loading…</div></main></div>
 <div id="modal" hidden></div>
 <script type="application/json" id="rules"></script>
-<script src="rules.js?v=1798756926657"></script>
+<script src="rules.js?v=1798849057139"></script>
 <script>
 /* Brightheart second edition: a small Markdown renderer with drawn dice and symbols.
    Used by the second-edition pages and the Archive page. All marks are original drawings. */
@@ -4746,7 +4746,7 @@ return { fitName, photo, place, photoRatio, LOOKS, FONTS, BODY: READ, PARTS, dre
 </script>
 <script src="config.js"></script>
 <script src="vendor/supabase.js"></script>
-<script src="cloud.js?v=1798756926657"></script>
+<script src="cloud.js?v=1798849057139"></script>
 <script>
 /* ============================================================================
    Brightheart Character Sheet — Interactive Application Script
@@ -8198,8 +8198,8 @@ const n2Num = (v, d) => v === "" || v == null || isNaN(+v) ? d : Math.max(0, +v)
 /** The numbers a stat block works out from its Rank, unless the Oracle typed their own. */
 function n2Calc(n) {
   const R2 = N2_RANKS[n.rank] || N2_RANKS.foe, mob = n.rank === "mob";
-  // The party's Level sets the usual HP: ×1.5 from Level 9, ×2 from Level 17.
-  const hpBase = Math.round(R2.hp * (+n.lv >= 17 ? 2 : +n.lv >= 9 ? 1.5 : 1));
+  // The party's Level sets the usual HP: ×1.5 from Level 5, ×2 from Level 10.
+  const hpBase = Math.round(R2.hp * (+n.lv >= 10 ? 2 : +n.lv >= 5 ? 1.5 : 1));
   return { R: R2, mob, boss: n.rank === "boss", hpBase, hp: mob ? 1 : Math.min(999, n2Num(n.hp, hpBase)), uses: Math.min(10, n2Num(n.uses, R2.uses)), esc: R2.esc, block: n2Num(n.block, R2.block || 1), blocks: n2Blocks(n).map(b => ({ n: b.n === "" ? R2.block || 1 : b.n, t: b.t })), dmg: n2Num(n.dmg, R2.dmg), speed: Math.min(20, n2Num(n.speed, 2)), group: Math.min(40, Math.max(2, +n.group || 2 * (+n.party || 4))) };
 }
 /** How hard a fight is, by the points on the Enemies page. foes: stat blocks (a Mob is one). party: the #Players' Levels. */
@@ -8216,7 +8216,7 @@ function fightRating(foes, party) {
     const more = Math.max(0, Math.floor(c.hp / usual.hp) - 1) + Math.max(0, dmg - usual.dmg);
     return sum + FIGHT_COST[rank] + more * (c.boss ? 3 : 1);
   }, 0);
-  const [easy, hard, deadly] = fightMax(n).map(x => x + (lv >= 9 ? n : 0)), over = points > deadly;
+  const [easy, hard, deadly] = fightMax(n).map(x => x + (lv >= 5 ? n : 0)), over = points > deadly;
   const word = points <= easy ? "Easy" : points <= hard ? "Hard" : "Deadly", who = `${n} player${n === 1 ? "" : "s"}`;
   const why = over ? `${points} points, and ${who} can take ${deadly} at most. Leave them a way out.`
     : `${points} points. For ${who}, Easy is up to ${easy}, Hard up to ${hard} and Deadly up to ${deadly}.`;
@@ -8384,7 +8384,7 @@ function n2bHtml({ oracle = false } = {}) {
       <h4>2. Rank and numbers</h4>
       <div class="hint">${escapeHtml(stripMarks(c.R.name))}: ${formatRules(n2Up(c)).replace(/^<p>|<\/p>$/g, "")}; warnings a round: ${escapeHtml(c.R.warn)}; Tricks: ${c.R.tricks}. Leave a number blank to use the Rank's.</div>
       <div class="np-grid">${n2Sel("rank", "Rank", ranks, "Sets how hard the #Players' rolls are, warnings a round, armor Uses, ᴅᴍɢ and how many Tricks.")}
-        ${n2Sel("lv", "Party Level", [["1", "Levels 1 to 8"], ["9", "Levels 9 to 16"], ["17", "Levels 17 and up"]], "Sets the usual HP: higher Levels face tougher foes.")}
+        ${n2Sel("lv", "Party Level", [[1, 4], [5, 9], [10, 99]].map(([a, b]) => [+NP2.lv >= a && +NP2.lv <= b ? NP2.lv : a, b > 20 ? `Levels ${a} and up` : `Levels ${a} to ${b}`]), "Sets the usual HP: higher Levels face tougher foes.")}
         <label class="stack"><span class="label">${withTip("Party size", "How many #Players. A Mob has 2 members for each.")}</span><input class="write" type="number" min="1" max="12" data-n2="party" value="${escapeHtml(NP2.party ?? "")}" placeholder="4"></label>
         ${c.mob ? n2In("group", "How many", `${2 * (+NP2.party || 4)} (2 for each #Player)`, { type: "number" }) : `<label class="stack"><span class="label">HP</span><input class="write" type="number" min="1" data-n2="hp" value="${escapeHtml(NP2.hp ?? "")}" placeholder="${c.hpBase}"></label>`}
         <label class="stack"><span class="label">Armor Uses</span><input class="write" type="number" min="0" data-n2="uses" value="${escapeHtml(NP2.uses ?? "")}" placeholder="${c.R.uses}"></label>
